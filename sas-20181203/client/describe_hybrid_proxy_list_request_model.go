@@ -15,6 +15,8 @@ type iDescribeHybridProxyListRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *DescribeHybridProxyListRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeHybridProxyListRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeHybridProxyListRequest struct {
@@ -35,7 +37,8 @@ type DescribeHybridProxyListRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeHybridProxyListRequest) String() string {
@@ -58,6 +61,10 @@ func (s *DescribeHybridProxyListRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeHybridProxyListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeHybridProxyListRequest) SetClusterName(v string) *DescribeHybridProxyListRequest {
 	s.ClusterName = &v
 	return s
@@ -70,6 +77,11 @@ func (s *DescribeHybridProxyListRequest) SetCurrentPage(v int32) *DescribeHybrid
 
 func (s *DescribeHybridProxyListRequest) SetPageSize(v int32) *DescribeHybridProxyListRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeHybridProxyListRequest) SetResourceDirectoryAccountId(v int64) *DescribeHybridProxyListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

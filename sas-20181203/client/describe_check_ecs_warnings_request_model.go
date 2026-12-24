@@ -9,11 +9,14 @@ type iDescribeCheckEcsWarningsRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeCheckEcsWarningsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeCheckEcsWarningsRequest
 	GetSourceIp() *string
 }
 
 type DescribeCheckEcsWarningsRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -30,8 +33,17 @@ func (s DescribeCheckEcsWarningsRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeCheckEcsWarningsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeCheckEcsWarningsRequest) GetSourceIp() *string {
 	return s.SourceIp
+}
+
+func (s *DescribeCheckEcsWarningsRequest) SetResourceDirectoryAccountId(v int64) *DescribeCheckEcsWarningsRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeCheckEcsWarningsRequest) SetSourceIp(v string) *DescribeCheckEcsWarningsRequest {

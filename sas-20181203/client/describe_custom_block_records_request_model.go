@@ -15,6 +15,8 @@ type iDescribeCustomBlockRecordsRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *DescribeCustomBlockRecordsRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeCustomBlockRecordsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeCustomBlockRecordsRequest
 	GetResourceOwnerId() *int64
 	SetStatus(v int32) *DescribeCustomBlockRecordsRequest
@@ -39,8 +41,9 @@ type DescribeCustomBlockRecordsRequest struct {
 	// example:
 	//
 	// 20
-	PageSize        *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The status of the defense rule against brute-force attacks. Valid values:
 	//
 	// - **0**: invalid
@@ -75,6 +78,10 @@ func (s *DescribeCustomBlockRecordsRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeCustomBlockRecordsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeCustomBlockRecordsRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -95,6 +102,11 @@ func (s *DescribeCustomBlockRecordsRequest) SetCurrentPage(v int32) *DescribeCus
 
 func (s *DescribeCustomBlockRecordsRequest) SetPageSize(v int32) *DescribeCustomBlockRecordsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeCustomBlockRecordsRequest) SetResourceDirectoryAccountId(v int64) *DescribeCustomBlockRecordsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

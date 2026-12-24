@@ -23,6 +23,8 @@ type iDescribeCheckWarningSummaryRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribeCheckWarningSummaryRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeCheckWarningSummaryRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskName(v string) *DescribeCheckWarningSummaryRequest
 	GetRiskName() *string
 	SetRiskStatus(v int32) *DescribeCheckWarningSummaryRequest
@@ -99,7 +101,8 @@ type DescribeCheckWarningSummaryRequest struct {
 	// example:
 	//
 	// 10
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The name of the baseline check risk item.
 	//
 	// example:
@@ -206,6 +209,10 @@ func (s *DescribeCheckWarningSummaryRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeCheckWarningSummaryRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeCheckWarningSummaryRequest) GetRiskName() *string {
 	return s.RiskName
 }
@@ -270,6 +277,11 @@ func (s *DescribeCheckWarningSummaryRequest) SetLang(v string) *DescribeCheckWar
 
 func (s *DescribeCheckWarningSummaryRequest) SetPageSize(v int32) *DescribeCheckWarningSummaryRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeCheckWarningSummaryRequest) SetResourceDirectoryAccountId(v int64) *DescribeCheckWarningSummaryRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

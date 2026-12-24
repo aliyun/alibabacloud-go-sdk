@@ -22,25 +22,29 @@ type iListCheckRuleInstanceRequest interface {
 }
 
 type ListCheckRuleInstanceRequest struct {
-	// The page number of the current page for a paged query.
+	// The page number of the current page for paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The list of instances.
+	// The instance list.
 	InstanceList []*ListCheckRuleInstanceRequestInstanceList `json:"InstanceList,omitempty" xml:"InstanceList,omitempty" type:"Repeated"`
-	// The maximum number of entries to return on each page for a paged query. Default value: **20**.
+	// The maximum number of entries to return on each page for paging in a paged query. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The ID of the rule.
+	// The rule ID.
 	//
 	// > You can call the [LisCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
 	//
@@ -121,15 +125,15 @@ func (s *ListCheckRuleInstanceRequest) Validate() error {
 type ListCheckRuleInstanceRequestInstanceList struct {
 	// The instance ID of the asset.
 	//
-	// > You can invoke the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+	// > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// i-wz9fdluqx20mp2x7****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The region where the asset resides.
+	// The region where the asset is located.
 	//
-	// > You can call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+	// > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
 	//
 	// example:
 	//

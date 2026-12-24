@@ -13,6 +13,8 @@ type iDescribeExcludeSystemPathRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *DescribeExcludeSystemPathRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeExcludeSystemPathRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeExcludeSystemPathRequest struct {
@@ -31,7 +33,8 @@ type DescribeExcludeSystemPathRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeExcludeSystemPathRequest) String() string {
@@ -50,6 +53,10 @@ func (s *DescribeExcludeSystemPathRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeExcludeSystemPathRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeExcludeSystemPathRequest) SetCurrentPage(v int32) *DescribeExcludeSystemPathRequest {
 	s.CurrentPage = &v
 	return s
@@ -57,6 +64,11 @@ func (s *DescribeExcludeSystemPathRequest) SetCurrentPage(v int32) *DescribeExcl
 
 func (s *DescribeExcludeSystemPathRequest) SetPageSize(v int32) *DescribeExcludeSystemPathRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeExcludeSystemPathRequest) SetResourceDirectoryAccountId(v int64) *DescribeExcludeSystemPathRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -14,6 +14,10 @@ type iGetAuthSummaryRequest interface {
 }
 
 type GetAuthSummaryRequest struct {
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

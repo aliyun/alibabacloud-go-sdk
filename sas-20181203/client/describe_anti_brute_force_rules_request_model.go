@@ -17,6 +17,8 @@ type iDescribeAntiBruteForceRulesRequest interface {
 	GetName() *string
 	SetPageSize(v string) *DescribeAntiBruteForceRulesRequest
 	GetPageSize() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeAntiBruteForceRulesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeAntiBruteForceRulesRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *DescribeAntiBruteForceRulesRequest
@@ -49,8 +51,9 @@ type DescribeAntiBruteForceRulesRequest struct {
 	// example:
 	//
 	// 10
-	PageSize        *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	PageSize                   *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -83,6 +86,10 @@ func (s *DescribeAntiBruteForceRulesRequest) GetPageSize() *string {
 	return s.PageSize
 }
 
+func (s *DescribeAntiBruteForceRulesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeAntiBruteForceRulesRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -108,6 +115,11 @@ func (s *DescribeAntiBruteForceRulesRequest) SetName(v string) *DescribeAntiBrut
 
 func (s *DescribeAntiBruteForceRulesRequest) SetPageSize(v string) *DescribeAntiBruteForceRulesRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeAntiBruteForceRulesRequest) SetResourceDirectoryAccountId(v int64) *DescribeAntiBruteForceRulesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

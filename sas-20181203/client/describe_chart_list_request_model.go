@@ -15,6 +15,8 @@ type iDescribeChartListRequest interface {
 	GetProjectCode() *string
 	SetReportId(v string) *DescribeChartListRequest
 	GetReportId() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeChartListRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeChartListRequest struct {
@@ -45,7 +47,8 @@ type DescribeChartListRequest struct {
 	// example:
 	//
 	// 720549
-	ReportId *string `json:"ReportId,omitempty" xml:"ReportId,omitempty"`
+	ReportId                   *string `json:"ReportId,omitempty" xml:"ReportId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeChartListRequest) String() string {
@@ -68,6 +71,10 @@ func (s *DescribeChartListRequest) GetReportId() *string {
 	return s.ReportId
 }
 
+func (s *DescribeChartListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeChartListRequest) SetLang(v string) *DescribeChartListRequest {
 	s.Lang = &v
 	return s
@@ -80,6 +87,11 @@ func (s *DescribeChartListRequest) SetProjectCode(v string) *DescribeChartListRe
 
 func (s *DescribeChartListRequest) SetReportId(v string) *DescribeChartListRequest {
 	s.ReportId = &v
+	return s
+}
+
+func (s *DescribeChartListRequest) SetResourceDirectoryAccountId(v int64) *DescribeChartListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

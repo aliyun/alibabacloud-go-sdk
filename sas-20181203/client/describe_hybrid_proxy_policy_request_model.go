@@ -11,6 +11,8 @@ type iDescribeHybridProxyPolicyRequest interface {
 	GoString() string
 	SetClusterName(v string) *DescribeHybridProxyPolicyRequest
 	GetClusterName() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeHybridProxyPolicyRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeHybridProxyPolicyRequest struct {
@@ -21,7 +23,8 @@ type DescribeHybridProxyPolicyRequest struct {
 	// example:
 	//
 	// test-idc
-	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
+	ClusterName                *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeHybridProxyPolicyRequest) String() string {
@@ -36,8 +39,17 @@ func (s *DescribeHybridProxyPolicyRequest) GetClusterName() *string {
 	return s.ClusterName
 }
 
+func (s *DescribeHybridProxyPolicyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeHybridProxyPolicyRequest) SetClusterName(v string) *DescribeHybridProxyPolicyRequest {
 	s.ClusterName = &v
+	return s
+}
+
+func (s *DescribeHybridProxyPolicyRequest) SetResourceDirectoryAccountId(v int64) *DescribeHybridProxyPolicyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

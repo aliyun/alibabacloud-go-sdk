@@ -11,6 +11,8 @@ type iDescribeContainerStatisticsRequest interface {
 	GoString() string
 	SetClusterId(v string) *DescribeContainerStatisticsRequest
 	GetClusterId() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeContainerStatisticsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeContainerStatisticsRequest struct {
@@ -23,7 +25,8 @@ type DescribeContainerStatisticsRequest struct {
 	// example:
 	//
 	// Cccfd68c474454665ace07efce924****
-	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	ClusterId                  *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeContainerStatisticsRequest) String() string {
@@ -38,8 +41,17 @@ func (s *DescribeContainerStatisticsRequest) GetClusterId() *string {
 	return s.ClusterId
 }
 
+func (s *DescribeContainerStatisticsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeContainerStatisticsRequest) SetClusterId(v string) *DescribeContainerStatisticsRequest {
 	s.ClusterId = &v
+	return s
+}
+
+func (s *DescribeContainerStatisticsRequest) SetResourceDirectoryAccountId(v int64) *DescribeContainerStatisticsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

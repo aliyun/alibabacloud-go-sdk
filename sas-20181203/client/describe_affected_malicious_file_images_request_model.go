@@ -47,6 +47,8 @@ type iDescribeAffectedMaliciousFileImagesRequest interface {
 	GetRepoNamespace() *string
 	SetRepoRegionId(v string) *DescribeAffectedMaliciousFileImagesRequest
 	GetRepoRegionId() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeAffectedMaliciousFileImagesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanRange(v []*string) *DescribeAffectedMaliciousFileImagesRequest
 	GetScanRange() []*string
 	SetStatus(v string) *DescribeAffectedMaliciousFileImagesRequest
@@ -217,7 +219,8 @@ type DescribeAffectedMaliciousFileImagesRequest struct {
 	// example:
 	//
 	// cn-hangzhou
-	RepoRegionId *string `json:"RepoRegionId,omitempty" xml:"RepoRegionId,omitempty"`
+	RepoRegionId               *string `json:"RepoRegionId,omitempty" xml:"RepoRegionId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The collection of scan ranges.
 	ScanRange []*string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty" type:"Repeated"`
 	// The processing status of the malicious image sample. Valid values:
@@ -320,6 +323,10 @@ func (s *DescribeAffectedMaliciousFileImagesRequest) GetRepoRegionId() *string {
 	return s.RepoRegionId
 }
 
+func (s *DescribeAffectedMaliciousFileImagesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeAffectedMaliciousFileImagesRequest) GetScanRange() []*string {
 	return s.ScanRange
 }
@@ -420,6 +427,11 @@ func (s *DescribeAffectedMaliciousFileImagesRequest) SetRepoNamespace(v string) 
 
 func (s *DescribeAffectedMaliciousFileImagesRequest) SetRepoRegionId(v string) *DescribeAffectedMaliciousFileImagesRequest {
 	s.RepoRegionId = &v
+	return s
+}
+
+func (s *DescribeAffectedMaliciousFileImagesRequest) SetResourceDirectoryAccountId(v int64) *DescribeAffectedMaliciousFileImagesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

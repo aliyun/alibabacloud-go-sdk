@@ -15,6 +15,8 @@ type iDescribeFrontVulPatchListRequest interface {
 	GetLang() *string
 	SetOperateType(v string) *DescribeFrontVulPatchListRequest
 	GetOperateType() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeFrontVulPatchListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *DescribeFrontVulPatchListRequest
 	GetType() *string
 }
@@ -22,11 +24,11 @@ type iDescribeFrontVulPatchListRequest interface {
 type DescribeFrontVulPatchListRequest struct {
 	// The information about the Windows system vulnerability to query. The value is a JSON string that contains the following fields:
 	//
-	// - **name**: the vulnerability name.
+	// - **name**: the name of the vulnerability.
 	//
-	// - **uuid**: the UUID of the server that has the vulnerability.
+	// - **uuid**: the UUID of the server where the vulnerability exists.
 	//
-	// - **tag**: the vulnerability tag. Set this field to **system**, which indicates a system vulnerability.
+	// - **tag**: the tag of the vulnerability. Set the value to **system**, which indicates a system vulnerability.
 	//
 	// This parameter is required.
 	//
@@ -38,13 +40,13 @@ type DescribeFrontVulPatchListRequest struct {
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The method to handle the vulnerability. Set this parameter to **vul_fix**, which indicates fixing the vulnerability.
+	// The operation type for the vulnerability. Set the value to **vul_fix**, which indicates fixing the vulnerability.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +54,15 @@ type DescribeFrontVulPatchListRequest struct {
 	//
 	// vul_fix
 	OperateType *string `json:"OperateType,omitempty" xml:"OperateType,omitempty"`
-	// The type of vulnerability to query. Set this parameter to **sys**, which indicates a Windows vulnerability.
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The type of the vulnerability to query. Set the value to **sys**, which indicates a Windows system vulnerability.
 	//
 	// This parameter is required.
 	//
@@ -82,6 +92,10 @@ func (s *DescribeFrontVulPatchListRequest) GetOperateType() *string {
 	return s.OperateType
 }
 
+func (s *DescribeFrontVulPatchListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeFrontVulPatchListRequest) GetType() *string {
 	return s.Type
 }
@@ -98,6 +112,11 @@ func (s *DescribeFrontVulPatchListRequest) SetLang(v string) *DescribeFrontVulPa
 
 func (s *DescribeFrontVulPatchListRequest) SetOperateType(v string) *DescribeFrontVulPatchListRequest {
 	s.OperateType = &v
+	return s
+}
+
+func (s *DescribeFrontVulPatchListRequest) SetResourceDirectoryAccountId(v int64) *DescribeFrontVulPatchListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

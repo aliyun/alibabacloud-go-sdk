@@ -11,6 +11,8 @@ type iDescribeGroupedTagsRequest interface {
 	GoString() string
 	SetMachineTypes(v string) *DescribeGroupedTagsRequest
 	GetMachineTypes() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeGroupedTagsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeGroupedTagsRequest struct {
@@ -24,6 +26,14 @@ type DescribeGroupedTagsRequest struct {
 	//
 	// ecs
 	MachineTypes *string `json:"MachineTypes,omitempty" xml:"MachineTypes,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeGroupedTagsRequest) String() string {
@@ -38,8 +48,17 @@ func (s *DescribeGroupedTagsRequest) GetMachineTypes() *string {
 	return s.MachineTypes
 }
 
+func (s *DescribeGroupedTagsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeGroupedTagsRequest) SetMachineTypes(v string) *DescribeGroupedTagsRequest {
 	s.MachineTypes = &v
+	return s
+}
+
+func (s *DescribeGroupedTagsRequest) SetResourceDirectoryAccountId(v int64) *DescribeGroupedTagsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

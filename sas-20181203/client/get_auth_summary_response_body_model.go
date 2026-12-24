@@ -48,7 +48,7 @@ type iGetAuthSummaryResponseBody interface {
 }
 
 type GetAuthSummaryResponseBody struct {
-	// Specifies whether to allow pay-as-you-go authorization when you make a new purchase. Valid values:
+	// Specifies whether pay-as-you-go authorization is allowed for new purchases. Valid values:
 	//
 	// - **0**: Not allowed.
 	//
@@ -58,7 +58,7 @@ type GetAuthSummaryResponseBody struct {
 	//
 	// 1
 	AllowPartialBuy *int32 `json:"AllowPartialBuy,omitempty" xml:"AllowPartialBuy,omitempty"`
-	// Specifies whether to allow upgrading to pay-as-you-go authorization during an upgrade. Valid values:
+	// Specifies whether upgrading to pay-as-you-go authorization is allowed during an upgrade. Valid values:
 	//
 	// - **0**: Not allowed.
 	//
@@ -68,7 +68,7 @@ type GetAuthSummaryResponseBody struct {
 	//
 	// 1
 	AllowUpgradePartialBuy *int32 `json:"AllowUpgradePartialBuy,omitempty" xml:"AllowUpgradePartialBuy,omitempty"`
-	// Specifies whether to allow immediate unbinding of all bound assets. Valid values:
+	// Specifies whether all bound assets can be immediately unbound. Valid values:
 	//
 	// - **0**: No.
 	//
@@ -78,7 +78,7 @@ type GetAuthSummaryResponseBody struct {
 	//
 	// 1
 	AllowUserUnbind *int32 `json:"AllowUserUnbind,omitempty" xml:"AllowUserUnbind,omitempty"`
-	// Specifies whether to automatically bind new assets when you activate the subscription service for Security Center. Valid values:
+	// Specifies whether newly added assets are automatically bound when the subscription Host and Container Security service is activated. Valid values:
 	//
 	// - **0**: Disabled.
 	//
@@ -88,7 +88,7 @@ type GetAuthSummaryResponseBody struct {
 	//
 	// 1
 	AutoBind *int32 `json:"AutoBind,omitempty" xml:"AutoBind,omitempty"`
-	// Specifies whether to verify the machine version for cluster nodes. Valid values:
+	// Specifies whether cluster nodes need to verify the machine version. Valid values:
 	//
 	// - **0**: No.
 	//
@@ -98,7 +98,7 @@ type GetAuthSummaryResponseBody struct {
 	//
 	// 1
 	ClusterNodeCheck *int32 `json:"ClusterNodeCheck,omitempty" xml:"ClusterNodeCheck,omitempty"`
-	// Specifies whether to authorize all assets by default. Valid values:
+	// Specifies whether default authorization is applied to all assets. Valid values:
 	//
 	// - **0**: No.
 	//
@@ -124,7 +124,7 @@ type GetAuthSummaryResponseBody struct {
 	//
 	// true
 	HasPreBindSetting *bool `json:"HasPreBindSetting,omitempty" xml:"HasPreBindSetting,omitempty"`
-	// The highest edition of Security Center that you purchased. Valid values:
+	// The highest purchased edition of Security Center. Valid values:
 	//
 	// - **1**: Free Edition
 	//
@@ -154,7 +154,7 @@ type GetAuthSummaryResponseBody struct {
 	//
 	// INVALID_NODE_VERSION
 	InvalidBindStatus *string `json:"InvalidBindStatus,omitempty" xml:"InvalidBindStatus,omitempty"`
-	// Specifies whether multiple editions are used. Valid values:
+	// Specifies whether multiple versions are used. Valid values:
 	//
 	// - **0**: No.
 	//
@@ -166,7 +166,7 @@ type GetAuthSummaryResponseBody struct {
 	IsMultiVersion *int32 `json:"IsMultiVersion,omitempty" xml:"IsMultiVersion,omitempty"`
 	// The asset authorization statistics information.
 	Machine *GetAuthSummaryResponseBodyMachine `json:"Machine,omitempty" xml:"Machine,omitempty" type:"Struct"`
-	// The protection edition of the pay-as-you-go service for Security Center. This is the highest protection edition among all bound hosts. Valid values:
+	// The protection edition of the pay-as-you-go Host and Container Security service. This is the highest protection edition among all bound hosts. Valid values:
 	//
 	// - **1**: Free Edition
 	//
@@ -182,7 +182,7 @@ type GetAuthSummaryResponseBody struct {
 	//
 	// 7
 	PostPaidHighestVersion *string `json:"PostPaidHighestVersion,omitempty" xml:"PostPaidHighestVersion,omitempty"`
-	// Specifies whether to automatically bind new hosts for the pay-as-you-go service of Security Center. Valid values:
+	// Specifies whether newly added hosts are automatically bound for the pay-as-you-go Host and Container Security service. Valid values:
 	//
 	// - **0**: Disabled.
 	//
@@ -192,7 +192,7 @@ type GetAuthSummaryResponseBody struct {
 	//
 	// 1
 	PostPaidHostAutoBind *string `json:"PostPaidHostAutoBind,omitempty" xml:"PostPaidHostAutoBind,omitempty"`
-	// The edition to which new assets are automatically bound for the pay-as-you-go service of Security Center. Valid values:
+	// The edition to which newly added assets are automatically bound for the pay-as-you-go Host and Container Security service. Valid values:
 	//
 	// - **1**: Free Edition
 	//
@@ -208,9 +208,9 @@ type GetAuthSummaryResponseBody struct {
 	//
 	// 7
 	PostPaidHostAutoBindVersion *string `json:"PostPaidHostAutoBindVersion,omitempty" xml:"PostPaidHostAutoBindVersion,omitempty"`
-	// The pay-as-you-go service authorization statistics for Security Center.
+	// The service authorization statistics for the pay-as-you-go Host and Container Security.
 	PostPaidVersionSummary []*GetAuthSummaryResponseBodyPostPaidVersionSummary `json:"PostPaidVersionSummary,omitempty" xml:"PostPaidVersionSummary,omitempty" type:"Repeated"`
-	// The ID of the request. This ID is generated by Alibaba Cloud and can be used to troubleshoot issues.
+	// The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
 	//
 	// example:
 	//
@@ -483,25 +483,25 @@ func (s *GetAuthSummaryResponseBodyEdrSummary) Validate() error {
 }
 
 type GetAuthSummaryResponseBodyMachine struct {
-	// The number of cores for assets that are bound to authorizations.
+	// The number of cores for assets bound with authorization.
 	//
 	// example:
 	//
 	// 10
 	BindCoreCount *int32 `json:"BindCoreCount,omitempty" xml:"BindCoreCount,omitempty"`
-	// The number of assets that are bound to authorizations.
+	// The number of bound assets.
 	//
 	// example:
 	//
 	// 10
 	BindEcsCount *int32 `json:"BindEcsCount,omitempty" xml:"BindEcsCount,omitempty"`
-	// The number of cores for assets that are bound to pay-as-you-go authorizations.
+	// The number of cores for assets bound with pay-as-you-go authorization.
 	//
 	// example:
 	//
 	// 10
 	PostPaidBindCoreCount *int32 `json:"PostPaidBindCoreCount,omitempty" xml:"PostPaidBindCoreCount,omitempty"`
-	// The number of assets that are bound to pay-as-you-go authorizations.
+	// The number of assets bound with pay-as-you-go authorization.
 	//
 	// example:
 	//
@@ -519,7 +519,7 @@ type GetAuthSummaryResponseBodyMachine struct {
 	//
 	// 10
 	RiskEcsCount *int32 `json:"RiskEcsCount,omitempty" xml:"RiskEcsCount,omitempty"`
-	// The total number of cores for assets.
+	// The total number of cores for all assets.
 	//
 	// example:
 	//
@@ -531,13 +531,13 @@ type GetAuthSummaryResponseBodyMachine struct {
 	//
 	// 10
 	TotalEcsCount *int32 `json:"TotalEcsCount,omitempty" xml:"TotalEcsCount,omitempty"`
-	// The number of cores for assets that are not bound to authorizations.
+	// The number of cores for unbound assets.
 	//
 	// example:
 	//
 	// 10
 	UnBindCoreCount *int32 `json:"UnBindCoreCount,omitempty" xml:"UnBindCoreCount,omitempty"`
-	// The number of assets that are not bound to authorizations.
+	// The number of unbound assets.
 	//
 	// example:
 	//
@@ -650,23 +650,23 @@ func (s *GetAuthSummaryResponseBodyMachine) Validate() error {
 type GetAuthSummaryResponseBodyPostPaidVersionSummary struct {
 	// The type of authorization consumed during binding. Valid values:
 	//
-	// - **ASSET**: Consumes the number of authorizations.
+	// - **ASSET**: Consumes asset authorizations.
 	//
-	// - **CORE**: Consumes the number of authorization cores.
+	// - **CORE**: Consumes core authorizations.
 	//
-	// - **ASSET_AND_CORE**: Consumes both the number of authorizations and the number of authorization cores.
+	// - **ASSET_AND_CORE**: Consumes both asset and core authorizations.
 	//
 	// example:
 	//
 	// ASSET
 	AuthBindType *string `json:"AuthBindType,omitempty" xml:"AuthBindType,omitempty"`
-	// The number of free authorization cores.
+	// The number of free core authorizations.
 	//
 	// example:
 	//
 	// 0
 	FreeCoreCount *int32 `json:"FreeCoreCount,omitempty" xml:"FreeCoreCount,omitempty"`
-	// The number of free authorizations.
+	// The number of free asset authorizations.
 	//
 	// example:
 	//
@@ -694,7 +694,7 @@ type GetAuthSummaryResponseBodyPostPaidVersionSummary struct {
 	//
 	// 1
 	Index *int32 `json:"Index,omitempty" xml:"Index,omitempty"`
-	// The number of used authorization cores.
+	// The number of used core authorizations.
 	//
 	// > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
 	//
@@ -702,7 +702,7 @@ type GetAuthSummaryResponseBodyPostPaidVersionSummary struct {
 	//
 	// 10
 	UsedCoreCount *int64 `json:"UsedCoreCount,omitempty" xml:"UsedCoreCount,omitempty"`
-	// The number of used authorizations.
+	// The number of used asset authorizations.
 	//
 	// > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
 	//
@@ -710,7 +710,7 @@ type GetAuthSummaryResponseBodyPostPaidVersionSummary struct {
 	//
 	// 10
 	UsedEcsCount *int64 `json:"UsedEcsCount,omitempty" xml:"UsedEcsCount,omitempty"`
-	// The pay-as-you-go edition bound to the host asset. Valid values:
+	// The pay-as-you-go edition bound to the host assets. Valid values:
 	//
 	// - **1**: Free Edition
 	//
@@ -815,11 +815,11 @@ func (s *GetAuthSummaryResponseBodyPostPaidVersionSummary) Validate() error {
 type GetAuthSummaryResponseBodyVersionSummary struct {
 	// The type of authorization consumed during binding. Valid values:
 	//
-	// - ASSET: Consumes the number of authorizations.
+	// - ASSET: Consumes asset authorizations.
 	//
-	// - CORE: Consumes the number of authorization cores.
+	// - CORE: Consumes core authorizations.
 	//
-	// - ASSET_AND_CORE: Consumes both the number of authorizations and the number of authorization cores.
+	// - ASSET_AND_CORE: Consumes both asset and core authorizations.
 	//
 	// example:
 	//
@@ -841,7 +841,7 @@ type GetAuthSummaryResponseBodyVersionSummary struct {
 	//
 	// 1
 	Index *int32 `json:"Index,omitempty" xml:"Index,omitempty"`
-	// The total number of authorization cores.
+	// The total number of core authorizations.
 	//
 	// > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
 	//
@@ -849,7 +849,7 @@ type GetAuthSummaryResponseBodyVersionSummary struct {
 	//
 	// 10
 	TotalCoreAuthCount *int32 `json:"TotalCoreAuthCount,omitempty" xml:"TotalCoreAuthCount,omitempty"`
-	// The total number of authorizations for the current edition.
+	// The total number of asset authorizations for the current edition.
 	//
 	// > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
 	//
@@ -857,7 +857,7 @@ type GetAuthSummaryResponseBodyVersionSummary struct {
 	//
 	// 10
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The total number of authorizations.
+	// The total number of asset authorizations.
 	//
 	// > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
 	//
@@ -865,7 +865,7 @@ type GetAuthSummaryResponseBodyVersionSummary struct {
 	//
 	// 10
 	TotalEcsAuthCount *int32 `json:"TotalEcsAuthCount,omitempty" xml:"TotalEcsAuthCount,omitempty"`
-	// The number of unused authorizations.
+	// The number of unused asset authorizations.
 	//
 	// > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
 	//
@@ -873,7 +873,7 @@ type GetAuthSummaryResponseBodyVersionSummary struct {
 	//
 	// 10
 	UnUsedCount *int32 `json:"UnUsedCount,omitempty" xml:"UnUsedCount,omitempty"`
-	// The number of unused authorization cores.
+	// The number of unused core authorizations.
 	//
 	// > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
 	//
@@ -881,7 +881,7 @@ type GetAuthSummaryResponseBodyVersionSummary struct {
 	//
 	// 10
 	UnusedCoreAuthCount *int32 `json:"UnusedCoreAuthCount,omitempty" xml:"UnusedCoreAuthCount,omitempty"`
-	// The number of unused authorizations.
+	// The number of unused asset authorizations.
 	//
 	// > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
 	//
@@ -889,7 +889,7 @@ type GetAuthSummaryResponseBodyVersionSummary struct {
 	//
 	// 10
 	UnusedEcsAuthCount *int32 `json:"UnusedEcsAuthCount,omitempty" xml:"UnusedEcsAuthCount,omitempty"`
-	// The number of used authorization cores.
+	// The number of used core authorizations.
 	//
 	// > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
 	//
@@ -897,7 +897,7 @@ type GetAuthSummaryResponseBodyVersionSummary struct {
 	//
 	// 10
 	UsedCoreCount *int32 `json:"UsedCoreCount,omitempty" xml:"UsedCoreCount,omitempty"`
-	// The number of used authorizations.
+	// The number of used asset authorizations.
 	//
 	// > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
 	//

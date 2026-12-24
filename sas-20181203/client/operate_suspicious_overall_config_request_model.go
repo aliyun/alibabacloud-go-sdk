@@ -36,7 +36,7 @@ type OperateSuspiciousOverallConfigRequest struct {
 	//
 	// off
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// Specifies the language type for requests and response messages. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -52,12 +52,16 @@ type OperateSuspiciousOverallConfigRequest struct {
 	//
 	// - **false**: No
 	//
-	// > This value is valid only when **config*	- is set to **on**.
+	// > This value takes effect only when **Config*	- is set to **on**.
 	//
 	// example:
 	//
 	// true
 	NoTargetAsOn *bool `json:"NoTargetAsOn,omitempty" xml:"NoTargetAsOn,omitempty"`
+	// The ID of the member account in the resource folder (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 1766185894104675

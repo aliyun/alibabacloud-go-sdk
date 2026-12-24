@@ -9,11 +9,14 @@ type iDeleteVpcHoneyPotRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DeleteVpcHoneyPotRequest
+	GetResourceDirectoryAccountId() *int64
 	SetVpcId(v string) *DeleteVpcHoneyPotRequest
 	GetVpcId() *string
 }
 
 type DeleteVpcHoneyPotRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The VPC ID of the honeypot instance to be deleted.
 	//
 	// > You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to obtain the VPC ID of the honeypot instance.
@@ -34,8 +37,17 @@ func (s DeleteVpcHoneyPotRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DeleteVpcHoneyPotRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteVpcHoneyPotRequest) GetVpcId() *string {
 	return s.VpcId
+}
+
+func (s *DeleteVpcHoneyPotRequest) SetResourceDirectoryAccountId(v int64) *DeleteVpcHoneyPotRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DeleteVpcHoneyPotRequest) SetVpcId(v string) *DeleteVpcHoneyPotRequest {

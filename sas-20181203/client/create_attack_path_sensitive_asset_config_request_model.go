@@ -18,7 +18,7 @@ type iCreateAttackPathSensitiveAssetConfigRequest interface {
 }
 
 type CreateAttackPathSensitiveAssetConfigRequest struct {
-	// The list of cloud service assets.
+	// The list of cloud assets.
 	//
 	// This parameter is required.
 	AttackPathAssetList []*CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList `json:"AttackPathAssetList,omitempty" xml:"AttackPathAssetList,omitempty" type:"Repeated"`
@@ -32,6 +32,10 @@ type CreateAttackPathSensitiveAssetConfigRequest struct {
 	//
 	// asset_instance
 	ConfigType *string `json:"ConfigType,omitempty" xml:"ConfigType,omitempty"`
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
@@ -87,9 +91,9 @@ func (s *CreateAttackPathSensitiveAssetConfigRequest) Validate() error {
 }
 
 type CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList struct {
-	// The subtype of the cloud service asset.
+	// The subtype of the cloud asset.
 	//
-	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud service asset.
+	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud asset.
 	//
 	// This parameter is required.
 	//
@@ -97,9 +101,9 @@ type CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList struct {
 	//
 	// 0
 	AssetSubType *int32 `json:"AssetSubType,omitempty" xml:"AssetSubType,omitempty"`
-	// The type of the cloud service asset.
+	// The type of the cloud asset.
 	//
-	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud service asset.
+	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud asset.
 	//
 	// This parameter is required.
 	//
@@ -107,9 +111,9 @@ type CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList struct {
 	//
 	// 17
 	AssetType *int32 `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
-	// The instance ID of the cloud service asset.
+	// Instance ID of the cloud asset instance.
 	//
-	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the instance ID of the cloud service asset.
+	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query instance ID of the cloud asset instance.
 	//
 	// This parameter is required.
 	//
@@ -117,9 +121,9 @@ type CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList struct {
 	//
 	// i-8vb0e8qdaj0yyxjo****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The region ID of the cloud service asset instance.
+	// The region ID of the cloud asset instance.
 	//
-	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID of the cloud service asset instance.
+	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID of the cloud asset instance.
 	//
 	// This parameter is required.
 	//
@@ -127,9 +131,9 @@ type CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The vendor of the cloud service asset.
+	// The vendor of the cloud asset.
 	//
-	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the vendor of the cloud service asset.
+	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the vendor of the cloud asset.
 	//
 	// This parameter is required.
 	//

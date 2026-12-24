@@ -114,13 +114,13 @@ type DescribeHybridProxyClusterListResponseBodyClusterList struct {
 	//
 	// test
 	InstallCommand *string `json:"InstallCommand,omitempty" xml:"InstallCommand,omitempty"`
-	// The access address of the cluster, which can be an IP address or a domain name.
+	// The access address of the cluster, which is an IP address or a domain name.
 	//
 	// example:
 	//
 	// 114.115.XXX.XXX
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The timestamp of the last heartbeat from the cluster. Unit: milliseconds.
+	// The timestamp of the last heartbeat of the cluster. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -255,13 +255,13 @@ type DescribeHybridProxyClusterListResponseBodyPageInfo struct {
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page in a paging query.
+	// The page number of the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries returned per page in a paging query.
+	// The maximum number of entries per page during paging in a paged query.
 	//
 	// example:
 	//

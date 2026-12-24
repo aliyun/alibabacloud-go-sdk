@@ -16,10 +16,14 @@ type iDeleteCheckItemRequest interface {
 }
 
 type DeleteCheckItemRequest struct {
-	// The IDs of the check items.
+	// The list of check item IDs.
 	//
 	// This parameter is required.
 	CheckIds []*int64 `json:"CheckIds,omitempty" xml:"CheckIds,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

@@ -11,6 +11,8 @@ type iDeleteUnknownThreatDetectStrategyRequest interface {
 	GoString() string
 	SetIdList(v []*int64) *DeleteUnknownThreatDetectStrategyRequest
 	GetIdList() []*int64
+	SetResourceDirectoryAccountId(v int64) *DeleteUnknownThreatDetectStrategyRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteUnknownThreatDetectStrategyRequest struct {
@@ -19,7 +21,8 @@ type DeleteUnknownThreatDetectStrategyRequest struct {
 	// example:
 	//
 	// 123
-	IdList []*int64 `json:"IdList,omitempty" xml:"IdList,omitempty" type:"Repeated"`
+	IdList                     []*int64 `json:"IdList,omitempty" xml:"IdList,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64   `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteUnknownThreatDetectStrategyRequest) String() string {
@@ -34,8 +37,17 @@ func (s *DeleteUnknownThreatDetectStrategyRequest) GetIdList() []*int64 {
 	return s.IdList
 }
 
+func (s *DeleteUnknownThreatDetectStrategyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteUnknownThreatDetectStrategyRequest) SetIdList(v []*int64) *DeleteUnknownThreatDetectStrategyRequest {
 	s.IdList = v
+	return s
+}
+
+func (s *DeleteUnknownThreatDetectStrategyRequest) SetResourceDirectoryAccountId(v int64) *DeleteUnknownThreatDetectStrategyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

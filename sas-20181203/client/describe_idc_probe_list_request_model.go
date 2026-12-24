@@ -15,6 +15,8 @@ type iDescribeIdcProbeListRequest interface {
 	GetIdcName() *string
 	SetPageSize(v int32) *DescribeIdcProbeListRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeIdcProbeListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v int32) *DescribeIdcProbeListRequest
 	GetStatus() *int32
 }
@@ -39,7 +41,8 @@ type DescribeIdcProbeListRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The status of the probe. Valid values:
 	//
 	// - **0**: Enabled.
@@ -72,6 +75,10 @@ func (s *DescribeIdcProbeListRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeIdcProbeListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeIdcProbeListRequest) GetStatus() *int32 {
 	return s.Status
 }
@@ -88,6 +95,11 @@ func (s *DescribeIdcProbeListRequest) SetIdcName(v string) *DescribeIdcProbeList
 
 func (s *DescribeIdcProbeListRequest) SetPageSize(v int32) *DescribeIdcProbeListRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeIdcProbeListRequest) SetResourceDirectoryAccountId(v int64) *DescribeIdcProbeListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

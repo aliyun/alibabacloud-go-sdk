@@ -9,11 +9,14 @@ type iDeleteIdcProbeRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DeleteIdcProbeRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuid(v string) *DeleteIdcProbeRequest
 	GetUuid() *string
 }
 
 type DeleteIdcProbeRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The UUID of the asset.
 	//
 	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
@@ -34,8 +37,17 @@ func (s DeleteIdcProbeRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DeleteIdcProbeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteIdcProbeRequest) GetUuid() *string {
 	return s.Uuid
+}
+
+func (s *DeleteIdcProbeRequest) SetResourceDirectoryAccountId(v int64) *DeleteIdcProbeRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DeleteIdcProbeRequest) SetUuid(v string) *DeleteIdcProbeRequest {

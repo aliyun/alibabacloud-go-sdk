@@ -36,15 +36,19 @@ type VerifyCheckCustomConfigRequest struct {
 	CustomConfigs []*VerifyCheckCustomConfigRequestCustomConfigs `json:"CustomConfigs,omitempty" xml:"CustomConfigs,omitempty" type:"Repeated"`
 	// The repair parameters supported by the repair feature of the check item.
 	RepairConfigs []*VerifyCheckCustomConfigRequestRepairConfigs `json:"RepairConfigs,omitempty" xml:"RepairConfigs,omitempty" type:"Repeated"`
+	// The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The parameter validation type for Threat Detection Service. Valid values:
 	//
-	// - **REPAIR_CONFIG**: repair and custom parameter validation (default).
+	// - **REPAIR_CONFIG**: repair and custom parameter validation (default)
 	//
-	// - **CHECK_ITEM_CONFIG**: custom check item validation.
+	// - **CHECK_ITEM_CONFIG**: custom check item validation
 	//
 	// example:
 	//
@@ -142,7 +146,7 @@ func (s *VerifyCheckCustomConfigRequest) Validate() error {
 }
 
 type VerifyCheckCustomConfigRequestCustomCheckConfig struct {
-	// The definition rule for the custom check item.
+	// The definition rule of the custom check item.
 	//
 	// example:
 	//
@@ -158,49 +162,49 @@ type VerifyCheckCustomConfigRequestCustomCheckConfig struct {
 	InstanceSubType *string `json:"InstanceSubType,omitempty" xml:"InstanceSubType,omitempty"`
 	// The asset type of the cloud service. Valid values:
 	//
-	// - **ECS**: cloud server.
+	// - **ECS**: Elastic Compute Service (ECS)
 	//
-	// - **SLB**: load balancing.
+	// - **SLB**: Server Load Balancer (SLB)
 	//
-	// - **RDS**: RDS database.
+	// - **RDS**: ApsaraDB RDS
 	//
-	// - **MONGODB**: MongoDB database.
+	// - **MONGODB**: MongoDB database
 	//
-	// - **KVSTORE**: Redis database.
+	// - **KVSTORE**: Redis database
 	//
-	// - **ACR**: Container Registry (ACR).
+	// - **ACR**: Container Registry (ACR)
 	//
-	// - **CSK**: Container Service for Kubernetes (CSK).
+	// - **CSK**: Container Service for Kubernetes (CSK)
 	//
-	// - **VPC**: Virtual Private Cloud (VPC).
+	// - **VPC**: Virtual Private Cloud (VPC)
 	//
-	// - **ACTIONTRAIL**: ActionTrail.
+	// - **ACTIONTRAIL**: ActionTrail
 	//
-	// - **CDN**: Content Delivery Network (CDN).
+	// - **CDN**: Content Delivery Network (CDN)
 	//
-	// - **CAS**: SSL Certificates Service.
+	// - **CAS**: Certificate Management Service (formerly SSL Certificates Service)
 	//
-	// - **RDC**: Apsara Devops.
+	// - **RDC**: Apsara DevOps
 	//
-	// - **RAM**: Resource Access Management (RAM).
+	// - **RAM**: Resource Access Management (RAM)
 	//
-	// - **DDOS**: distributed denial of service.
+	// - **DDOS**: Anti-DDoS
 	//
-	// - **WAF**: Web Application Firewall (WAF).
+	// - **WAF**: Web Application Firewall (WAF)
 	//
-	// - **OSS**: Object Storage Service (OSS).
+	// - **OSS**: Object Storage Service (OSS)
 	//
-	// - **POLARDB**: PolarDB.
+	// - **POLARDB**: PolarDB
 	//
-	// - **POSTGRESQL**: PostgreSQL.
+	// - **POSTGRESQL**: ApsaraDB RDS for PostgreSQL
 	//
-	// - **MSE**: Microservices Engine (MSE).
+	// - **MSE**: Microservices Engine (MSE)
 	//
-	// - **NAS**: File Storage NAS.
+	// - **NAS**: File Storage NAS (NAS)
 	//
-	// - **SDDP**: Sensitive Data Discovery and Protection (SDDP).
+	// - **SDDP**: Sensitive Data Discovery and Protection (SDDP)
 	//
-	// - **EIP**: Elastic IP Address (EIP).
+	// - **EIP**: Elastic IP Address (EIP)
 	//
 	// example:
 	//
@@ -208,15 +212,15 @@ type VerifyCheckCustomConfigRequestCustomCheckConfig struct {
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
 	// The cloud asset vendor. Valid values:
 	//
-	// - **ALIYUN**: Alibaba Cloud.
+	// - **ALIYUN**: Alibaba Cloud
 	//
-	// - **Tencent**: Tencent Cloud.
+	// - **Tencent**: Tencent Cloud
 	//
-	// - **HUAWEICLOUD**: Huawei Cloud.
+	// - **HUAWEICLOUD**: Huawei Cloud
 	//
-	// - **Azure**: Microsoft Azure.
+	// - **Azure**: Microsoft Azure
 	//
-	// - **AWS**: Amazon Web Services (AWS).
+	// - **AWS**: Amazon Web Services (AWS)
 	//
 	// example:
 	//
@@ -332,13 +336,13 @@ func (s *VerifyCheckCustomConfigRequestCustomCheckConfigCloudAssetInstance) Vali
 }
 
 type VerifyCheckCustomConfigRequestCustomConfigs struct {
-	// The name of the custom configuration item for the check item. The name is unique within the same check item.
+	// The name of the custom configuration item for the check item. The name must be unique within the same check item.
 	//
 	// example:
 	//
 	// IPList
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+	// The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
 	//
 	// example:
 	//
@@ -398,13 +402,13 @@ type VerifyCheckCustomConfigRequestRepairConfigs struct {
 	//
 	// 7fec0a3395b345c18f108ffc9fc0****
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// The name of the repair parameter for the check item. The name is unique within the same check item.
+	// The name of the repair parameter for the check item. The name must be unique within the same check item.
 	//
 	// example:
 	//
 	// IPLists
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+	// The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
 	//
 	// example:
 	//

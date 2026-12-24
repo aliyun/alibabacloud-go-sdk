@@ -13,10 +13,12 @@ type iDeleteImageVulWhitelistRequest interface {
 	GetIds() *string
 	SetLang(v string) *DeleteImageVulWhitelistRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteImageVulWhitelistRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteImageVulWhitelistRequest struct {
-	// The IDs of the vulnerability whitelists. Separate multiple IDs with commas (,). This parameter is essentially required. If this parameter is not specified, the API returns an error response with Code: -101 (illegal parameter, param is ids).
+	// The IDs of the vulnerability whitelists. Separate multiple IDs with commas (,). This parameter is required. If this parameter is not specified, the API returns an error response with Code: -101 (illegal parameter, param is ids).
 	//
 	// example:
 	//
@@ -32,6 +34,14 @@ type DeleteImageVulWhitelistRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteImageVulWhitelistRequest) String() string {
@@ -50,6 +60,10 @@ func (s *DeleteImageVulWhitelistRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DeleteImageVulWhitelistRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteImageVulWhitelistRequest) SetIds(v string) *DeleteImageVulWhitelistRequest {
 	s.Ids = &v
 	return s
@@ -57,6 +71,11 @@ func (s *DeleteImageVulWhitelistRequest) SetIds(v string) *DeleteImageVulWhiteli
 
 func (s *DeleteImageVulWhitelistRequest) SetLang(v string) *DeleteImageVulWhitelistRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DeleteImageVulWhitelistRequest) SetResourceDirectoryAccountId(v int64) *DeleteImageVulWhitelistRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

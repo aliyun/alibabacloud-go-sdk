@@ -11,6 +11,8 @@ type iDescribeAllImageBaselineRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeAllImageBaselineRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeAllImageBaselineRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeAllImageBaselineRequest struct {
@@ -23,7 +25,8 @@ type DescribeAllImageBaselineRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeAllImageBaselineRequest) String() string {
@@ -38,8 +41,17 @@ func (s *DescribeAllImageBaselineRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeAllImageBaselineRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeAllImageBaselineRequest) SetLang(v string) *DescribeAllImageBaselineRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeAllImageBaselineRequest) SetResourceDirectoryAccountId(v int64) *DescribeAllImageBaselineRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

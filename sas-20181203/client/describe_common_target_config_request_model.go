@@ -9,11 +9,14 @@ type iDescribeCommonTargetConfigRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeCommonTargetConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *DescribeCommonTargetConfigRequest
 	GetType() *string
 }
 
 type DescribeCommonTargetConfigRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The configuration type. Valid values:
 	//
 	// 	- **kdump_switch**: Active defense experience optimization.
@@ -176,8 +179,17 @@ func (s DescribeCommonTargetConfigRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeCommonTargetConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeCommonTargetConfigRequest) GetType() *string {
 	return s.Type
+}
+
+func (s *DescribeCommonTargetConfigRequest) SetResourceDirectoryAccountId(v int64) *DescribeCommonTargetConfigRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeCommonTargetConfigRequest) SetType(v string) *DescribeCommonTargetConfigRequest {

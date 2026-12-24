@@ -16,10 +16,14 @@ type iDeleteAntiBruteForceRuleRequest interface {
 }
 
 type DeleteAntiBruteForceRuleRequest struct {
-	// The IDs of the brute-force attacks defense rules that you want to delete.
+	// The IDs of the rules against brute-force attacks to delete.
 	//
 	// This parameter is required.
 	Ids []*int64 `json:"Ids,omitempty" xml:"Ids,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

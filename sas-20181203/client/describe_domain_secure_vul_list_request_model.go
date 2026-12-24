@@ -13,6 +13,8 @@ type iDescribeDomainSecureVulListRequest interface {
 	GetFrom() *string
 	SetLang(v string) *DescribeDomainSecureVulListRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeDomainSecureVulListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeDomainSecureVulListRequest
 	GetSourceIp() *string
 	SetType(v string) *DescribeDomainSecureVulListRequest
@@ -35,7 +37,8 @@ type DescribeDomainSecureVulListRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -68,6 +71,10 @@ func (s *DescribeDomainSecureVulListRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeDomainSecureVulListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeDomainSecureVulListRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -83,6 +90,11 @@ func (s *DescribeDomainSecureVulListRequest) SetFrom(v string) *DescribeDomainSe
 
 func (s *DescribeDomainSecureVulListRequest) SetLang(v string) *DescribeDomainSecureVulListRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeDomainSecureVulListRequest) SetResourceDirectoryAccountId(v int64) *DescribeDomainSecureVulListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

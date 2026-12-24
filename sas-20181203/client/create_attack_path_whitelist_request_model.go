@@ -32,7 +32,7 @@ type CreateAttackPathWhitelistRequest struct {
 	//
 	// > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path name.
 	//
-	// > This parameter is required. If this parameter is not specified, the API returns a 400 InvalidParam error.
+	// > This parameter is required. If you do not specify this parameter, the API returns a 400 InvalidParam error.
 	//
 	// example:
 	//
@@ -54,6 +54,10 @@ type CreateAttackPathWhitelistRequest struct {
 	//
 	// test
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
@@ -68,9 +72,9 @@ type CreateAttackPathWhitelistRequest struct {
 	WhitelistName *string `json:"WhitelistName,omitempty" xml:"WhitelistName,omitempty"`
 	// The whitelist type. Valid values:
 	//
-	// - **ALL_ASSET**: all assets.
+	// - **ALL_ASSET**: All assets.
 	//
-	// - **PART_ASSET**: partial assets.
+	// - **PART_ASSET**: Partial assets.
 	//
 	// This parameter is required.
 	//
@@ -181,9 +185,9 @@ type CreateAttackPathWhitelistRequestAttackPathAssetList struct {
 	//
 	// 0
 	AssetType *int32 `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
-	// The instance ID of the cloud service asset.
+	// Instance ID of the cloud service asset instance.
 	//
-	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the instance ID of the cloud service asset.
+	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
 	//
 	// example:
 	//
@@ -191,9 +195,9 @@ type CreateAttackPathWhitelistRequestAttackPathAssetList struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The node type. Valid values:
 	//
-	// - **start**: start node.
+	// - **start**: Start node.
 	//
-	// - **end**: end node.
+	// - **end**: End node.
 	//
 	// example:
 	//

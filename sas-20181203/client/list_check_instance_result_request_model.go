@@ -42,7 +42,7 @@ type ListCheckInstanceResultRequest struct {
 	//
 	// 23
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The page number of the current page returned for a paging query.
+	// The page number of the current page returned during paging for a paged query.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListCheckInstanceResultRequest struct {
 	//
 	// i-uf64w4q6p9jti5gl****
 	InstanceIdKey *string `json:"InstanceIdKey,omitempty" xml:"InstanceIdKey,omitempty"`
-	// The instance IDs of the cloud services to query.
+	// The instance ID set of the cloud services to query.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
 	// The name of the instance for the check item.
 	//
@@ -64,15 +64,15 @@ type ListCheckInstanceResultRequest struct {
 	InstanceNameKey *string `json:"InstanceNameKey,omitempty" xml:"InstanceNameKey,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page for a paging query. Maximum value: 100.
+	// The maximum number of entries to return on each page during paging for a paged query. Maximum value: 100.
 	//
 	// example:
 	//
@@ -84,11 +84,13 @@ type ListCheckInstanceResultRequest struct {
 	//
 	// cn-qingdao
 	RegionIdKey *string `json:"RegionIdKey,omitempty" xml:"RegionIdKey,omitempty"`
+	// The ID of the member accounts in the folder of the resource directory. A member account is an Alibaba Cloud account. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The sort types for the check items.
+	// The sort types of the check items.
 	SortTypes []*string `json:"SortTypes,omitempty" xml:"SortTypes,omitempty" type:"Repeated"`
 	// The statuses of the check items.
 	Statuses []*string `json:"Statuses,omitempty" xml:"Statuses,omitempty" type:"Repeated"`

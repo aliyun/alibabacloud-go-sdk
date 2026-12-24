@@ -9,11 +9,14 @@ type iDescribeCustomizedDictUploadInfoRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeCustomizedDictUploadInfoRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeCustomizedDictUploadInfoRequest
 	GetSourceIp() *string
 }
 
 type DescribeCustomizedDictUploadInfoRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -30,8 +33,17 @@ func (s DescribeCustomizedDictUploadInfoRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeCustomizedDictUploadInfoRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeCustomizedDictUploadInfoRequest) GetSourceIp() *string {
 	return s.SourceIp
+}
+
+func (s *DescribeCustomizedDictUploadInfoRequest) SetResourceDirectoryAccountId(v int64) *DescribeCustomizedDictUploadInfoRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeCustomizedDictUploadInfoRequest) SetSourceIp(v string) *DescribeCustomizedDictUploadInfoRequest {

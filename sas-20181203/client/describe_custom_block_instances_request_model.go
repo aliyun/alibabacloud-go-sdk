@@ -17,6 +17,8 @@ type iDescribeCustomBlockInstancesRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *DescribeCustomBlockInstancesRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeCustomBlockInstancesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeCustomBlockInstancesRequest
 	GetResourceOwnerId() *int64
 	SetStatus(v int32) *DescribeCustomBlockInstancesRequest
@@ -24,44 +26,53 @@ type iDescribeCustomBlockInstancesRequest interface {
 }
 
 type DescribeCustomBlockInstancesRequest struct {
-	// The IP address that you want to specify in the rule.
+	// The IP address blocked to prevent brute-force attacks.
 	//
-	// >  You can call the [DescribeCustomBlockRecords](~~DescribeCustomBlockRecords~~) operation to obtain the IP address.
+	// > Invoke the [DescribeCustomBlockRecords](~~DescribeCustomBlockRecords~~) operation to obtain this parameter.
+	//
+	// This parameter is required. If it is not provided, the service returns an InvalidParam fault (HTTP 400), and the error message is: The parameter blockIp should not be empty.
 	//
 	// example:
 	//
 	// 47.92.33.1xx
 	BlockIp *string `json:"BlockIp,omitempty" xml:"BlockIp,omitempty"`
-	// The traffic direction that you want to specify in the custom rule. Valid values:
+	// The traffic direction disabled in the custom rule.
 	//
-	// 	- **in**: inbound
+	// Valid values:
 	//
-	// 	- **out**: outbound
+	// - **in**: Inbound traffic.
+	//
+	// - **out**: Outbound traffic.
+	//
+	// This parameter is required. If it is not provided, the service returns an InvalidParam fault (HTTP 400), and the error message is: The parameter bound should not be empty.
+	//
+	// > Invoke the [DescribeCustomBlockRecords](~~DescribeCustomBlockRecords~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// in
 	Bound *string `json:"Bound,omitempty" xml:"Bound,omitempty"`
-	// The page number. Default value: **1**.
+	// The page number of the returned results. Default value: **1**.
 	//
 	// example:
 	//
 	// 8
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries per page. Default value: **20**.
+	// The number of check item entries to display on each page during paging in a paged query. Default value: **20**, which indicates that 20 check item entries are displayed on each page.
 	//
 	// example:
 	//
 	// 20
-	PageSize        *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// Specifies whether the rule is enabled for the server.
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The enabling status of the rule for the corresponding instance.
 	//
-	// 	- **2**: enabling failed
+	// - **2**: Failed to enable.
 	//
-	// 	- **1**: enabled
+	// - **1**: Enabled.
 	//
-	// 	- **0**: disabled
+	// - **0**: Disabled.
 	//
 	// example:
 	//
@@ -93,6 +104,10 @@ func (s *DescribeCustomBlockInstancesRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeCustomBlockInstancesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeCustomBlockInstancesRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -118,6 +133,11 @@ func (s *DescribeCustomBlockInstancesRequest) SetCurrentPage(v int32) *DescribeC
 
 func (s *DescribeCustomBlockInstancesRequest) SetPageSize(v int32) *DescribeCustomBlockInstancesRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeCustomBlockInstancesRequest) SetResourceDirectoryAccountId(v int64) *DescribeCustomBlockInstancesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

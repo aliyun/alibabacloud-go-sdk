@@ -11,6 +11,8 @@ type iDescribeDomainSecureStatisticsRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeDomainSecureStatisticsRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeDomainSecureStatisticsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeDomainSecureStatisticsRequest
 	GetSourceIp() *string
 }
@@ -25,7 +27,8 @@ type DescribeDomainSecureStatisticsRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -46,12 +49,21 @@ func (s *DescribeDomainSecureStatisticsRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeDomainSecureStatisticsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeDomainSecureStatisticsRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
 
 func (s *DescribeDomainSecureStatisticsRequest) SetLang(v string) *DescribeDomainSecureStatisticsRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeDomainSecureStatisticsRequest) SetResourceDirectoryAccountId(v int64) *DescribeDomainSecureStatisticsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

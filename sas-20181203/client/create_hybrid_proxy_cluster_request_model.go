@@ -20,7 +20,7 @@ type iCreateHybridProxyClusterRequest interface {
 }
 
 type CreateHybridProxyClusterRequest struct {
-	// The cluster name.
+	// The name of the cluster. This parameter is required. The cluster name must be unique within the same account. If a duplicate name is used, DataExists is returned.
 	//
 	// This parameter is required.
 	//
@@ -32,16 +32,22 @@ type CreateHybridProxyClusterRequest struct {
 	//
 	// > The access IP address or domain name.
 	//
+	// This parameter is required. If it is not provided, ILLEGAL_PARAM is returned.
+	//
 	// example:
 	//
 	// 117.71.xx.xx
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The cluster remark.
+	// The description of the cluster.
 	//
 	// example:
 	//
 	// testRemark
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

@@ -13,6 +13,8 @@ type iDescribeDataSourceRequest interface {
 	GetConfigType() *string
 	SetLang(v string) *DescribeDataSourceRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeDataSourceRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeDataSourceRequest
 	GetSourceIp() *string
 }
@@ -33,7 +35,8 @@ type DescribeDataSourceRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -58,6 +61,10 @@ func (s *DescribeDataSourceRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeDataSourceRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeDataSourceRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -69,6 +76,11 @@ func (s *DescribeDataSourceRequest) SetConfigType(v string) *DescribeDataSourceR
 
 func (s *DescribeDataSourceRequest) SetLang(v string) *DescribeDataSourceRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeDataSourceRequest) SetResourceDirectoryAccountId(v int64) *DescribeDataSourceRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -36,15 +36,19 @@ type VerifyCheckCustomConfigShrinkRequest struct {
 	CustomConfigs []*VerifyCheckCustomConfigShrinkRequestCustomConfigs `json:"CustomConfigs,omitempty" xml:"CustomConfigs,omitempty" type:"Repeated"`
 	// The repair parameters supported by the repair feature of the check item.
 	RepairConfigs []*VerifyCheckCustomConfigShrinkRequestRepairConfigs `json:"RepairConfigs,omitempty" xml:"RepairConfigs,omitempty" type:"Repeated"`
+	// The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The parameter validation type for Threat Detection Service. Valid values:
 	//
-	// - **REPAIR_CONFIG**: repair and custom parameter validation (default).
+	// - **REPAIR_CONFIG**: repair and custom parameter validation (default)
 	//
-	// - **CHECK_ITEM_CONFIG**: custom check item validation.
+	// - **CHECK_ITEM_CONFIG**: custom check item validation
 	//
 	// example:
 	//
@@ -137,13 +141,13 @@ func (s *VerifyCheckCustomConfigShrinkRequest) Validate() error {
 }
 
 type VerifyCheckCustomConfigShrinkRequestCustomConfigs struct {
-	// The name of the custom configuration item for the check item. The name is unique within the same check item.
+	// The name of the custom configuration item for the check item. The name must be unique within the same check item.
 	//
 	// example:
 	//
 	// IPList
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+	// The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
 	//
 	// example:
 	//
@@ -203,13 +207,13 @@ type VerifyCheckCustomConfigShrinkRequestRepairConfigs struct {
 	//
 	// 7fec0a3395b345c18f108ffc9fc0****
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// The name of the repair parameter for the check item. The name is unique within the same check item.
+	// The name of the repair parameter for the check item. The name must be unique within the same check item.
 	//
 	// example:
 	//
 	// IPLists
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+	// The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
 	//
 	// example:
 	//

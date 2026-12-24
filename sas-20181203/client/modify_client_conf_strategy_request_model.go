@@ -24,6 +24,10 @@ type iModifyClientConfStrategyRequest interface {
 }
 
 type ModifyClientConfStrategyRequest struct {
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 1766185894104675
@@ -56,7 +60,7 @@ type ModifyClientConfStrategyRequest struct {
 	//
 	// advanced
 	TagValue *string `json:"TagValue,omitempty" xml:"TagValue,omitempty"`
-	// The UUID of the asset to query. You must specify either the Uuid parameter for a single asset or the Uuids parameter for multiple assets. Otherwise, the API returns a 400 error.
+	// The UUID of the asset. You must specify either the Uuid parameter for a single asset or the Uuids parameter for multiple assets. Otherwise, the API returns a 400 error.
 	//
 	// example:
 	//

@@ -11,6 +11,8 @@ type iDeleteInstallCodeRequest interface {
 	GoString() string
 	SetCaptchaCode(v string) *DeleteInstallCodeRequest
 	GetCaptchaCode() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteInstallCodeRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteInstallCodeRequest struct {
@@ -23,7 +25,8 @@ type DeleteInstallCodeRequest struct {
 	// example:
 	//
 	// 1q****
-	CaptchaCode *string `json:"CaptchaCode,omitempty" xml:"CaptchaCode,omitempty"`
+	CaptchaCode                *string `json:"CaptchaCode,omitempty" xml:"CaptchaCode,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteInstallCodeRequest) String() string {
@@ -38,8 +41,17 @@ func (s *DeleteInstallCodeRequest) GetCaptchaCode() *string {
 	return s.CaptchaCode
 }
 
+func (s *DeleteInstallCodeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteInstallCodeRequest) SetCaptchaCode(v string) *DeleteInstallCodeRequest {
 	s.CaptchaCode = &v
+	return s
+}
+
+func (s *DeleteInstallCodeRequest) SetResourceDirectoryAccountId(v int64) *DeleteInstallCodeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

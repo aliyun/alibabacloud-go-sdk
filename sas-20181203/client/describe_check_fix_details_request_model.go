@@ -13,6 +13,8 @@ type iDescribeCheckFixDetailsRequest interface {
 	GetCheckIds() *string
 	SetLang(v string) *DescribeCheckFixDetailsRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeCheckFixDetailsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskId(v int64) *DescribeCheckFixDetailsRequest
 	GetRiskId() *int64
 }
@@ -35,7 +37,8 @@ type DescribeCheckFixDetailsRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The ID of the baseline.
 	//
 	// > You can call the [DescribeCheckWarningSummary](https://help.aliyun.com/document_detail/116179.html) operation to retrieve the baseline ID.
@@ -62,6 +65,10 @@ func (s *DescribeCheckFixDetailsRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeCheckFixDetailsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeCheckFixDetailsRequest) GetRiskId() *int64 {
 	return s.RiskId
 }
@@ -73,6 +80,11 @@ func (s *DescribeCheckFixDetailsRequest) SetCheckIds(v string) *DescribeCheckFix
 
 func (s *DescribeCheckFixDetailsRequest) SetLang(v string) *DescribeCheckFixDetailsRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeCheckFixDetailsRequest) SetResourceDirectoryAccountId(v int64) *DescribeCheckFixDetailsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

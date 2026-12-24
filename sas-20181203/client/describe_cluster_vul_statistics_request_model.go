@@ -11,6 +11,8 @@ type iDescribeClusterVulStatisticsRequest interface {
 	GoString() string
 	SetClusterId(v string) *DescribeClusterVulStatisticsRequest
 	GetClusterId() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeClusterVulStatisticsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTypes(v string) *DescribeClusterVulStatisticsRequest
 	GetTypes() *string
 }
@@ -21,7 +23,8 @@ type DescribeClusterVulStatisticsRequest struct {
 	// example:
 	//
 	// c471f0f61b9c04f8380556e922cf1****
-	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	ClusterId                  *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The type of vulnerability that you want to query. Valid values:
 	//
 	// - **cve**: Linux software vulnerabilities
@@ -48,12 +51,21 @@ func (s *DescribeClusterVulStatisticsRequest) GetClusterId() *string {
 	return s.ClusterId
 }
 
+func (s *DescribeClusterVulStatisticsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeClusterVulStatisticsRequest) GetTypes() *string {
 	return s.Types
 }
 
 func (s *DescribeClusterVulStatisticsRequest) SetClusterId(v string) *DescribeClusterVulStatisticsRequest {
 	s.ClusterId = &v
+	return s
+}
+
+func (s *DescribeClusterVulStatisticsRequest) SetResourceDirectoryAccountId(v int64) *DescribeClusterVulStatisticsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

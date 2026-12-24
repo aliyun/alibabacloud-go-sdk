@@ -15,6 +15,8 @@ type iDescribeAssetsSecurityEventSummaryRequest interface {
 	GetContainerFieldName() *string
 	SetContainerFieldValue(v string) *DescribeAssetsSecurityEventSummaryRequest
 	GetContainerFieldValue() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeAssetsSecurityEventSummaryRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeAssetsSecurityEventSummaryRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *DescribeAssetsSecurityEventSummaryRequest
@@ -79,8 +81,9 @@ type DescribeAssetsSecurityEventSummaryRequest struct {
 	// example:
 	//
 	// arms-prom-operator
-	ContainerFieldValue *string `json:"ContainerFieldValue,omitempty" xml:"ContainerFieldValue,omitempty"`
-	ResourceOwnerId     *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	ContainerFieldValue        *string `json:"ContainerFieldValue,omitempty" xml:"ContainerFieldValue,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -109,6 +112,10 @@ func (s *DescribeAssetsSecurityEventSummaryRequest) GetContainerFieldValue() *st
 	return s.ContainerFieldValue
 }
 
+func (s *DescribeAssetsSecurityEventSummaryRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeAssetsSecurityEventSummaryRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -129,6 +136,11 @@ func (s *DescribeAssetsSecurityEventSummaryRequest) SetContainerFieldName(v stri
 
 func (s *DescribeAssetsSecurityEventSummaryRequest) SetContainerFieldValue(v string) *DescribeAssetsSecurityEventSummaryRequest {
 	s.ContainerFieldValue = &v
+	return s
+}
+
+func (s *DescribeAssetsSecurityEventSummaryRequest) SetResourceDirectoryAccountId(v int64) *DescribeAssetsSecurityEventSummaryRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

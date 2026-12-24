@@ -9,6 +9,8 @@ type iDescribeBruteForceSummaryRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeBruteForceSummaryRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeBruteForceSummaryRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *DescribeBruteForceSummaryRequest
@@ -16,7 +18,8 @@ type iDescribeBruteForceSummaryRequest interface {
 }
 
 type DescribeBruteForceSummaryRequest struct {
-	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The source IP address of the request.
 	//
 	// example:
@@ -33,12 +36,21 @@ func (s DescribeBruteForceSummaryRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeBruteForceSummaryRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeBruteForceSummaryRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
 
 func (s *DescribeBruteForceSummaryRequest) GetSourceIp() *string {
 	return s.SourceIp
+}
+
+func (s *DescribeBruteForceSummaryRequest) SetResourceDirectoryAccountId(v int64) *DescribeBruteForceSummaryRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeBruteForceSummaryRequest) SetResourceOwnerId(v int64) *DescribeBruteForceSummaryRequest {

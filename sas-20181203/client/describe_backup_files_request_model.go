@@ -15,6 +15,8 @@ type iDescribeBackupFilesRequest interface {
 	GetPageSize() *string
 	SetPath(v string) *DescribeBackupFilesRequest
 	GetPath() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeBackupFilesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSnapshotHash(v string) *DescribeBackupFilesRequest
 	GetSnapshotHash() *string
 	SetUuid(v string) *DescribeBackupFilesRequest
@@ -43,7 +45,8 @@ type DescribeBackupFilesRequest struct {
 	// example:
 	//
 	// “”
-	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	Path                       *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The hash value of the backup file version.
 	//
 	// > You can first call the [DescribeUserBackupMachines](~~DescribeUserBackupMachines~~) operation to obtain the server UUID, and then call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query snapshots. You can obtain this parameter from the Snapshots[].SnapshotHash field in the response.
@@ -86,6 +89,10 @@ func (s *DescribeBackupFilesRequest) GetPath() *string {
 	return s.Path
 }
 
+func (s *DescribeBackupFilesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeBackupFilesRequest) GetSnapshotHash() *string {
 	return s.SnapshotHash
 }
@@ -106,6 +113,11 @@ func (s *DescribeBackupFilesRequest) SetPageSize(v string) *DescribeBackupFilesR
 
 func (s *DescribeBackupFilesRequest) SetPath(v string) *DescribeBackupFilesRequest {
 	s.Path = &v
+	return s
+}
+
+func (s *DescribeBackupFilesRequest) SetResourceDirectoryAccountId(v int64) *DescribeBackupFilesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

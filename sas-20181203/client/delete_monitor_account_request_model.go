@@ -11,6 +11,8 @@ type iDeleteMonitorAccountRequest interface {
 	GoString() string
 	SetAccountId(v string) *DeleteMonitorAccountRequest
 	GetAccountId() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteMonitorAccountRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteMonitorAccountRequest struct {
@@ -23,7 +25,8 @@ type DeleteMonitorAccountRequest struct {
 	// example:
 	//
 	// 1840517068******
-	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
+	AccountId                  *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteMonitorAccountRequest) String() string {
@@ -38,8 +41,17 @@ func (s *DeleteMonitorAccountRequest) GetAccountId() *string {
 	return s.AccountId
 }
 
+func (s *DeleteMonitorAccountRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteMonitorAccountRequest) SetAccountId(v string) *DeleteMonitorAccountRequest {
 	s.AccountId = &v
+	return s
+}
+
+func (s *DeleteMonitorAccountRequest) SetResourceDirectoryAccountId(v int64) *DeleteMonitorAccountRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

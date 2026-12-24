@@ -11,6 +11,8 @@ type iDescribeCloudVendorTrialConfigRequest interface {
 	GoString() string
 	SetAuthId(v int64) *DescribeCloudVendorTrialConfigRequest
 	GetAuthId() *int64
+	SetResourceDirectoryAccountId(v int64) *DescribeCloudVendorTrialConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetVendor(v string) *DescribeCloudVendorTrialConfigRequest
 	GetVendor() *string
 }
@@ -27,7 +29,8 @@ type DescribeCloudVendorTrialConfigRequest struct {
 	// example:
 	//
 	// 23**
-	AuthId *int64 `json:"AuthId,omitempty" xml:"AuthId,omitempty"`
+	AuthId                     *int64 `json:"AuthId,omitempty" xml:"AuthId,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The cloud asset vendor. Valid values:
 	//
 	// - **Tencent**: Tencent Cloud
@@ -54,12 +57,21 @@ func (s *DescribeCloudVendorTrialConfigRequest) GetAuthId() *int64 {
 	return s.AuthId
 }
 
+func (s *DescribeCloudVendorTrialConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeCloudVendorTrialConfigRequest) GetVendor() *string {
 	return s.Vendor
 }
 
 func (s *DescribeCloudVendorTrialConfigRequest) SetAuthId(v int64) *DescribeCloudVendorTrialConfigRequest {
 	s.AuthId = &v
+	return s
+}
+
+func (s *DescribeCloudVendorTrialConfigRequest) SetResourceDirectoryAccountId(v int64) *DescribeCloudVendorTrialConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

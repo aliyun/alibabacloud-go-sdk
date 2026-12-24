@@ -13,6 +13,8 @@ type iDescribeDomainSecureAlarmListRequest interface {
 	GetFrom() *string
 	SetLang(v string) *DescribeDomainSecureAlarmListRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeDomainSecureAlarmListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeDomainSecureAlarmListRequest
 	GetSourceIp() *string
 }
@@ -33,7 +35,8 @@ type DescribeDomainSecureAlarmListRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -58,6 +61,10 @@ func (s *DescribeDomainSecureAlarmListRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeDomainSecureAlarmListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeDomainSecureAlarmListRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -69,6 +76,11 @@ func (s *DescribeDomainSecureAlarmListRequest) SetFrom(v string) *DescribeDomain
 
 func (s *DescribeDomainSecureAlarmListRequest) SetLang(v string) *DescribeDomainSecureAlarmListRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeDomainSecureAlarmListRequest) SetResourceDirectoryAccountId(v int64) *DescribeDomainSecureAlarmListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

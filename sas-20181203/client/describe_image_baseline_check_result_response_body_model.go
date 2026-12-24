@@ -18,9 +18,9 @@ type iDescribeImageBaselineCheckResultResponseBody interface {
 }
 
 type DescribeImageBaselineCheckResultResponseBody struct {
-	// The details of the image baseline check results.
+	// The details of the image baseline check list.
 	BaselineResult []*DescribeImageBaselineCheckResultResponseBodyBaselineResult `json:"BaselineResult,omitempty" xml:"BaselineResult,omitempty" type:"Repeated"`
-	// The paging information for a paged query.
+	// The page information for a paging query.
 	PageInfo *DescribeImageBaselineCheckResultResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
 	// The ID of the request.
 	//
@@ -110,11 +110,11 @@ type DescribeImageBaselineCheckResultResponseBodyBaselineResult struct {
 	BaselineNameKey *string `json:"BaselineNameKey,omitempty" xml:"BaselineNameKey,omitempty"`
 	// The risk level of the baseline. Valid values:
 	//
-	// - **high**: high risk
+	// - **high**: high-risk
 	//
-	// - **medium**: medium risk
+	// - **medium**: medium-risk
 	//
-	// - **low**: low risk
+	// - **low**: low-risk
 	//
 	// example:
 	//
@@ -274,19 +274,19 @@ func (s *DescribeImageBaselineCheckResultResponseBodyBaselineResult) Validate() 
 }
 
 type DescribeImageBaselineCheckResultResponseBodyPageInfo struct {
-	// The number of entries returned on the current page when paging in a paged query.
+	// The number of entries returned on the current page for a paging query.
 	//
 	// example:
 	//
 	// 10
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page when paging in a paged query.
+	// The page number of the current page for a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries returned per page when paging in a paged query.
+	// The maximum number of entries to return on each page for a paging query.
 	//
 	// example:
 	//

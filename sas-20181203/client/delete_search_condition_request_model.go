@@ -11,6 +11,8 @@ type iDeleteSearchConditionRequest interface {
 	GoString() string
 	SetName(v string) *DeleteSearchConditionRequest
 	GetName() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteSearchConditionRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DeleteSearchConditionRequest
 	GetSourceIp() *string
 	SetType(v string) *DeleteSearchConditionRequest
@@ -18,9 +20,9 @@ type iDeleteSearchConditionRequest interface {
 }
 
 type DeleteSearchConditionRequest struct {
-	// The name of the saved search condition.
+	// The name of the frequently used filter condition.
 	//
-	// > Call the [DescribeSearchCondition](~~DescribeSearchCondition~~) operation to obtain the name.
+	// > Call the [DescribeSearchCondition](~~DescribeSearchCondition~~) operation to obtain the value.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +30,15 @@ type DeleteSearchConditionRequest struct {
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The IP address of the access source.
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
@@ -38,7 +48,7 @@ type DeleteSearchConditionRequest struct {
 	//
 	// -  **ecs**: host asset
 	//
-	// -  **cloud_product**: cloud service.
+	// -  **cloud_product**: cloud service
 	//
 	// example:
 	//
@@ -58,6 +68,10 @@ func (s *DeleteSearchConditionRequest) GetName() *string {
 	return s.Name
 }
 
+func (s *DeleteSearchConditionRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteSearchConditionRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -68,6 +82,11 @@ func (s *DeleteSearchConditionRequest) GetType() *string {
 
 func (s *DeleteSearchConditionRequest) SetName(v string) *DeleteSearchConditionRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *DeleteSearchConditionRequest) SetResourceDirectoryAccountId(v int64) *DeleteSearchConditionRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

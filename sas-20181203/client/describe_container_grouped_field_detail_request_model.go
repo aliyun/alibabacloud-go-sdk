@@ -13,6 +13,8 @@ type iDescribeContainerGroupedFieldDetailRequest interface {
 	GetCriteria() *string
 	SetGroupField(v string) *DescribeContainerGroupedFieldDetailRequest
 	GetGroupField() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeContainerGroupedFieldDetailRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeContainerGroupedFieldDetailRequest struct {
@@ -45,7 +47,8 @@ type DescribeContainerGroupedFieldDetailRequest struct {
 	// example:
 	//
 	// pod
-	GroupField *string `json:"GroupField,omitempty" xml:"GroupField,omitempty"`
+	GroupField                 *string `json:"GroupField,omitempty" xml:"GroupField,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeContainerGroupedFieldDetailRequest) String() string {
@@ -64,6 +67,10 @@ func (s *DescribeContainerGroupedFieldDetailRequest) GetGroupField() *string {
 	return s.GroupField
 }
 
+func (s *DescribeContainerGroupedFieldDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeContainerGroupedFieldDetailRequest) SetCriteria(v string) *DescribeContainerGroupedFieldDetailRequest {
 	s.Criteria = &v
 	return s
@@ -71,6 +78,11 @@ func (s *DescribeContainerGroupedFieldDetailRequest) SetCriteria(v string) *Desc
 
 func (s *DescribeContainerGroupedFieldDetailRequest) SetGroupField(v string) *DescribeContainerGroupedFieldDetailRequest {
 	s.GroupField = &v
+	return s
+}
+
+func (s *DescribeContainerGroupedFieldDetailRequest) SetResourceDirectoryAccountId(v int64) *DescribeContainerGroupedFieldDetailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

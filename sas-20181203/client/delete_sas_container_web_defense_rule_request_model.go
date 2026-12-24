@@ -9,11 +9,14 @@ type iDeleteSasContainerWebDefenseRuleRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DeleteSasContainerWebDefenseRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleId(v int64) *DeleteSasContainerWebDefenseRuleRequest
 	GetRuleId() *int64
 }
 
 type DeleteSasContainerWebDefenseRuleRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule ID.
 	//
 	// > You can call the ListContainerWebDefenseRule operation to obtain this parameter.
@@ -34,8 +37,17 @@ func (s DeleteSasContainerWebDefenseRuleRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DeleteSasContainerWebDefenseRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteSasContainerWebDefenseRuleRequest) GetRuleId() *int64 {
 	return s.RuleId
+}
+
+func (s *DeleteSasContainerWebDefenseRuleRequest) SetResourceDirectoryAccountId(v int64) *DeleteSasContainerWebDefenseRuleRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DeleteSasContainerWebDefenseRuleRequest) SetRuleId(v int64) *DeleteSasContainerWebDefenseRuleRequest {

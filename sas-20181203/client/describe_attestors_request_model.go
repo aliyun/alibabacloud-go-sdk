@@ -15,6 +15,8 @@ type iDescribeAttestorsRequest interface {
 	GetName() *string
 	SetPageSize(v int32) *DescribeAttestorsRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeAttestorsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeAttestorsRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *DescribeAttestorsRequest
@@ -39,8 +41,9 @@ type DescribeAttestorsRequest struct {
 	// example:
 	//
 	// 20
-	PageSize        *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -69,6 +72,10 @@ func (s *DescribeAttestorsRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeAttestorsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeAttestorsRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -89,6 +96,11 @@ func (s *DescribeAttestorsRequest) SetName(v string) *DescribeAttestorsRequest {
 
 func (s *DescribeAttestorsRequest) SetPageSize(v int32) *DescribeAttestorsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeAttestorsRequest) SetResourceDirectoryAccountId(v int64) *DescribeAttestorsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -17,6 +17,8 @@ type iDescribeImageRequest interface {
 	GetImageRepoId() *string
 	SetImageTag(v string) *DescribeImageRequest
 	GetImageTag() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeImageRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeImageRequest struct {
@@ -59,7 +61,8 @@ type DescribeImageRequest struct {
 	// example:
 	//
 	// 1.8.0.15
-	ImageTag *string `json:"ImageTag,omitempty" xml:"ImageTag,omitempty"`
+	ImageTag                   *string `json:"ImageTag,omitempty" xml:"ImageTag,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeImageRequest) String() string {
@@ -86,6 +89,10 @@ func (s *DescribeImageRequest) GetImageTag() *string {
 	return s.ImageTag
 }
 
+func (s *DescribeImageRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageRequest) SetImageInstanceId(v string) *DescribeImageRequest {
 	s.ImageInstanceId = &v
 	return s
@@ -103,6 +110,11 @@ func (s *DescribeImageRequest) SetImageRepoId(v string) *DescribeImageRequest {
 
 func (s *DescribeImageRequest) SetImageTag(v string) *DescribeImageRequest {
 	s.ImageTag = &v
+	return s
+}
+
+func (s *DescribeImageRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

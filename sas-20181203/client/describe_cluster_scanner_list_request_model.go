@@ -13,6 +13,8 @@ type iDescribeClusterScannerListRequest interface {
 	GetClusterIdList() []*string
 	SetLang(v string) *DescribeClusterScannerListRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeClusterScannerListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatusList(v []*string) *DescribeClusterScannerListRequest
 	GetStatusList() []*string
 }
@@ -33,7 +35,8 @@ type DescribeClusterScannerListRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of scanner statuses. Valid values:
 	//
 	// - **online**: Running
@@ -64,6 +67,10 @@ func (s *DescribeClusterScannerListRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeClusterScannerListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeClusterScannerListRequest) GetStatusList() []*string {
 	return s.StatusList
 }
@@ -75,6 +82,11 @@ func (s *DescribeClusterScannerListRequest) SetClusterIdList(v []*string) *Descr
 
 func (s *DescribeClusterScannerListRequest) SetLang(v string) *DescribeClusterScannerListRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeClusterScannerListRequest) SetResourceDirectoryAccountId(v int64) *DescribeClusterScannerListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

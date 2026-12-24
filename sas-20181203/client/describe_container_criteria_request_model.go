@@ -13,6 +13,8 @@ type iDescribeContainerCriteriaRequest interface {
 	GetGroupField() *string
 	SetIncludeMulticloud(v bool) *DescribeContainerCriteriaRequest
 	GetIncludeMulticloud() *bool
+	SetResourceDirectoryAccountId(v int64) *DescribeContainerCriteriaRequest
+	GetResourceDirectoryAccountId() *int64
 	SetValue(v string) *DescribeContainerCriteriaRequest
 	GetValue() *string
 }
@@ -41,7 +43,8 @@ type DescribeContainerCriteriaRequest struct {
 	// example:
 	//
 	// true
-	IncludeMulticloud *bool `json:"IncludeMulticloud,omitempty" xml:"IncludeMulticloud,omitempty"`
+	IncludeMulticloud          *bool  `json:"IncludeMulticloud,omitempty" xml:"IncludeMulticloud,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The value of the search field. Fuzzy search is supported for application names, node names, namespaces, cluster names, public IP addresses, pod IP addresses, regions, pods, instance IDs, cluster IDs, and container IDs.
 	//
 	// example:
@@ -66,6 +69,10 @@ func (s *DescribeContainerCriteriaRequest) GetIncludeMulticloud() *bool {
 	return s.IncludeMulticloud
 }
 
+func (s *DescribeContainerCriteriaRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeContainerCriteriaRequest) GetValue() *string {
 	return s.Value
 }
@@ -77,6 +84,11 @@ func (s *DescribeContainerCriteriaRequest) SetGroupField(v string) *DescribeCont
 
 func (s *DescribeContainerCriteriaRequest) SetIncludeMulticloud(v bool) *DescribeContainerCriteriaRequest {
 	s.IncludeMulticloud = &v
+	return s
+}
+
+func (s *DescribeContainerCriteriaRequest) SetResourceDirectoryAccountId(v int64) *DescribeContainerCriteriaRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

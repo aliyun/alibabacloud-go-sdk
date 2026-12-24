@@ -21,6 +21,8 @@ type iDescribeImageBaselineCheckSummaryRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribeImageBaselineCheckSummaryRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeImageBaselineCheckSummaryRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevel(v string) *DescribeImageBaselineCheckSummaryRequest
 	GetRiskLevel() *string
 	SetScanRange(v []*string) *DescribeImageBaselineCheckSummaryRequest
@@ -73,7 +75,8 @@ type DescribeImageBaselineCheckSummaryRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The risk level of the baselines to query. Separate multiple levels with commas (,). Valid values:
 	//
 	// - **high**: high risk
@@ -122,6 +125,10 @@ func (s *DescribeImageBaselineCheckSummaryRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeImageBaselineCheckSummaryRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageBaselineCheckSummaryRequest) GetRiskLevel() *string {
 	return s.RiskLevel
 }
@@ -157,6 +164,11 @@ func (s *DescribeImageBaselineCheckSummaryRequest) SetLang(v string) *DescribeIm
 
 func (s *DescribeImageBaselineCheckSummaryRequest) SetPageSize(v int32) *DescribeImageBaselineCheckSummaryRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeImageBaselineCheckSummaryRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageBaselineCheckSummaryRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

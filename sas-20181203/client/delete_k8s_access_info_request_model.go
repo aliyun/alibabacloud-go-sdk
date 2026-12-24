@@ -19,6 +19,8 @@ type iDeleteK8sAccessInfoRequest interface {
 	GetClusterId() *string
 	SetId(v int64) *DeleteK8sAccessInfoRequest
 	GetId() *int64
+	SetResourceDirectoryAccountId(v int64) *DeleteK8sAccessInfoRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteK8sAccessInfoRequest struct {
@@ -59,7 +61,8 @@ type DeleteK8sAccessInfoRequest struct {
 	// example:
 	//
 	// 200
-	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+	Id                         *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteK8sAccessInfoRequest) String() string {
@@ -90,6 +93,10 @@ func (s *DeleteK8sAccessInfoRequest) GetId() *int64 {
 	return s.Id
 }
 
+func (s *DeleteK8sAccessInfoRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteK8sAccessInfoRequest) SetAliyunYundunGatewayApiName(v string) *DeleteK8sAccessInfoRequest {
 	s.AliyunYundunGatewayApiName = &v
 	return s
@@ -112,6 +119,11 @@ func (s *DeleteK8sAccessInfoRequest) SetClusterId(v string) *DeleteK8sAccessInfo
 
 func (s *DeleteK8sAccessInfoRequest) SetId(v int64) *DeleteK8sAccessInfoRequest {
 	s.Id = &v
+	return s
+}
+
+func (s *DeleteK8sAccessInfoRequest) SetResourceDirectoryAccountId(v int64) *DeleteK8sAccessInfoRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

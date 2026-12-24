@@ -19,6 +19,8 @@ type iDescribeBruteForceRecordsRequest interface {
 	GetPageSize() *int32
 	SetRemark(v string) *DescribeBruteForceRecordsRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeBruteForceRecordsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeBruteForceRecordsRequest
 	GetResourceOwnerId() *int64
 	SetStatus(v int32) *DescribeBruteForceRecordsRequest
@@ -26,25 +28,25 @@ type iDescribeBruteForceRecordsRequest interface {
 }
 
 type DescribeBruteForceRecordsRequest struct {
-	// The IP address that is blocked.
+	// The IP address blocked in defense against brute-force attacks.
 	//
 	// example:
 	//
 	// 175.106.XX.XX
 	BlockIp *string `json:"BlockIp,omitempty" xml:"BlockIp,omitempty"`
-	// The number of the page to return.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The ID of the server.
+	// The instance ID of the server to query.
 	//
 	// example:
 	//
-	// i-bp1g6wxdwps7s9dz****
+	// i-bp1fu4aqltf1huhc****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The number of entries to return on each page. Default value: 20. If you leave this parameter empty, 20 entries are returned on each page. We recommend that you do not leave this parameter empty.
+	// The maximum number of entries to return per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned. Specify a value for this parameter.
 	//
 	// example:
 	//
@@ -54,16 +56,17 @@ type DescribeBruteForceRecordsRequest struct {
 	//
 	// example:
 	//
-	// 1.2.XX.XX
-	Remark          *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The status of the defense rule. Valid values:
+	// 222.185.XX.XX
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The status of the defense rule against brute-force attacks. Valid values:
 	//
-	// 	- **0**: invalid
+	// - **0**: Invalid.
 	//
-	// 	- **1**: enabled
+	// - **1**: Enabled.
 	//
-	// 	- **2**: failed
+	// - **2**: Failed.
 	//
 	// example:
 	//
@@ -99,6 +102,10 @@ func (s *DescribeBruteForceRecordsRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *DescribeBruteForceRecordsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeBruteForceRecordsRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -129,6 +136,11 @@ func (s *DescribeBruteForceRecordsRequest) SetPageSize(v int32) *DescribeBruteFo
 
 func (s *DescribeBruteForceRecordsRequest) SetRemark(v string) *DescribeBruteForceRecordsRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *DescribeBruteForceRecordsRequest) SetResourceDirectoryAccountId(v int64) *DescribeBruteForceRecordsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

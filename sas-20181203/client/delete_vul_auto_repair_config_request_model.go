@@ -13,6 +13,8 @@ type iDeleteVulAutoRepairConfigRequest interface {
 	GetAliasName() *string
 	SetConfigIdList(v []*int64) *DeleteVulAutoRepairConfigRequest
 	GetConfigIdList() []*int64
+	SetResourceDirectoryAccountId(v int64) *DeleteVulAutoRepairConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *DeleteVulAutoRepairConfigRequest
 	GetType() *string
 }
@@ -27,7 +29,8 @@ type DeleteVulAutoRepairConfigRequest struct {
 	// The list of configuration IDs to delete.
 	//
 	// > You can call the [ListVulAutoRepairConfig](~~ListVulAutoRepairConfig~~) operation to retrieve the configuration IDs.
-	ConfigIdList []*int64 `json:"ConfigIdList,omitempty" xml:"ConfigIdList,omitempty" type:"Repeated"`
+	ConfigIdList               []*int64 `json:"ConfigIdList,omitempty" xml:"ConfigIdList,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64   `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The vulnerability type. Valid values:
 	//
 	// - cve: Linux software vulnerability.
@@ -56,6 +59,10 @@ func (s *DeleteVulAutoRepairConfigRequest) GetConfigIdList() []*int64 {
 	return s.ConfigIdList
 }
 
+func (s *DeleteVulAutoRepairConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteVulAutoRepairConfigRequest) GetType() *string {
 	return s.Type
 }
@@ -67,6 +74,11 @@ func (s *DeleteVulAutoRepairConfigRequest) SetAliasName(v string) *DeleteVulAuto
 
 func (s *DeleteVulAutoRepairConfigRequest) SetConfigIdList(v []*int64) *DeleteVulAutoRepairConfigRequest {
 	s.ConfigIdList = v
+	return s
+}
+
+func (s *DeleteVulAutoRepairConfigRequest) SetResourceDirectoryAccountId(v int64) *DeleteVulAutoRepairConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

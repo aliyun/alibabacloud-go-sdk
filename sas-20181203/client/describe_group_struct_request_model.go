@@ -11,6 +11,8 @@ type iDescribeGroupStructRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeGroupStructRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeGroupStructRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeGroupStructRequest struct {
@@ -23,7 +25,8 @@ type DescribeGroupStructRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeGroupStructRequest) String() string {
@@ -38,8 +41,17 @@ func (s *DescribeGroupStructRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeGroupStructRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeGroupStructRequest) SetLang(v string) *DescribeGroupStructRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeGroupStructRequest) SetResourceDirectoryAccountId(v int64) *DescribeGroupStructRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

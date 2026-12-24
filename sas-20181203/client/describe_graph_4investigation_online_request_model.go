@@ -17,6 +17,8 @@ type iDescribeGraph4InvestigationOnlineRequest interface {
 	GetLang() *string
 	SetNamespace(v string) *DescribeGraph4InvestigationOnlineRequest
 	GetNamespace() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeGraph4InvestigationOnlineRequest
+	GetResourceDirectoryAccountId() *int64
 	SetVertexId(v string) *DescribeGraph4InvestigationOnlineRequest
 	GetVertexId() *string
 }
@@ -55,7 +57,8 @@ type DescribeGraph4InvestigationOnlineRequest struct {
 	// example:
 	//
 	// hundun_dc_online
-	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
+	Namespace                  *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The vertex ID. You do not need to specify this parameter.
 	//
 	// example:
@@ -88,6 +91,10 @@ func (s *DescribeGraph4InvestigationOnlineRequest) GetNamespace() *string {
 	return s.Namespace
 }
 
+func (s *DescribeGraph4InvestigationOnlineRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeGraph4InvestigationOnlineRequest) GetVertexId() *string {
 	return s.VertexId
 }
@@ -109,6 +116,11 @@ func (s *DescribeGraph4InvestigationOnlineRequest) SetLang(v string) *DescribeGr
 
 func (s *DescribeGraph4InvestigationOnlineRequest) SetNamespace(v string) *DescribeGraph4InvestigationOnlineRequest {
 	s.Namespace = &v
+	return s
+}
+
+func (s *DescribeGraph4InvestigationOnlineRequest) SetResourceDirectoryAccountId(v int64) *DescribeGraph4InvestigationOnlineRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

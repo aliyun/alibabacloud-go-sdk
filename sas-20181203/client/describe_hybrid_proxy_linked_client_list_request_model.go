@@ -19,6 +19,8 @@ type iDescribeHybridProxyLinkedClientListRequest interface {
 	GetProxyUuid() *string
 	SetRemark(v string) *DescribeHybridProxyLinkedClientListRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeHybridProxyLinkedClientListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuid(v string) *DescribeHybridProxyLinkedClientListRequest
 	GetUuid() *string
 }
@@ -59,7 +61,8 @@ type DescribeHybridProxyLinkedClientListRequest struct {
 	// example:
 	//
 	// test
-	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The unique key of the Security Center client. You can query the asset to obtain the UUID of the Security Center client installed on the server.
 	//
 	// example:
@@ -96,6 +99,10 @@ func (s *DescribeHybridProxyLinkedClientListRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *DescribeHybridProxyLinkedClientListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeHybridProxyLinkedClientListRequest) GetUuid() *string {
 	return s.Uuid
 }
@@ -122,6 +129,11 @@ func (s *DescribeHybridProxyLinkedClientListRequest) SetProxyUuid(v string) *Des
 
 func (s *DescribeHybridProxyLinkedClientListRequest) SetRemark(v string) *DescribeHybridProxyLinkedClientListRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *DescribeHybridProxyLinkedClientListRequest) SetResourceDirectoryAccountId(v int64) *DescribeHybridProxyLinkedClientListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

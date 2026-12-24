@@ -23,6 +23,8 @@ type iDescribeGroupedContainerInstancesRequest interface {
 	GetLogicalExp() *string
 	SetPageSize(v int32) *DescribeGroupedContainerInstancesRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeGroupedContainerInstancesRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeGroupedContainerInstancesRequest struct {
@@ -95,7 +97,8 @@ type DescribeGroupedContainerInstancesRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeGroupedContainerInstancesRequest) String() string {
@@ -134,6 +137,10 @@ func (s *DescribeGroupedContainerInstancesRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeGroupedContainerInstancesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeGroupedContainerInstancesRequest) SetCriteria(v string) *DescribeGroupedContainerInstancesRequest {
 	s.Criteria = &v
 	return s
@@ -166,6 +173,11 @@ func (s *DescribeGroupedContainerInstancesRequest) SetLogicalExp(v string) *Desc
 
 func (s *DescribeGroupedContainerInstancesRequest) SetPageSize(v int32) *DescribeGroupedContainerInstancesRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeGroupedContainerInstancesRequest) SetResourceDirectoryAccountId(v int64) *DescribeGroupedContainerInstancesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

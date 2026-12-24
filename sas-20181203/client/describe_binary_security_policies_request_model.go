@@ -15,6 +15,8 @@ type iDescribeBinarySecurityPoliciesRequest interface {
 	GetName() *string
 	SetPageSize(v int32) *DescribeBinarySecurityPoliciesRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeBinarySecurityPoliciesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeBinarySecurityPoliciesRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *DescribeBinarySecurityPoliciesRequest
@@ -41,8 +43,9 @@ type DescribeBinarySecurityPoliciesRequest struct {
 	// example:
 	//
 	// 20
-	PageSize        *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -81,6 +84,10 @@ func (s *DescribeBinarySecurityPoliciesRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeBinarySecurityPoliciesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeBinarySecurityPoliciesRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -105,6 +112,11 @@ func (s *DescribeBinarySecurityPoliciesRequest) SetName(v string) *DescribeBinar
 
 func (s *DescribeBinarySecurityPoliciesRequest) SetPageSize(v int32) *DescribeBinarySecurityPoliciesRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeBinarySecurityPoliciesRequest) SetResourceDirectoryAccountId(v int64) *DescribeBinarySecurityPoliciesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

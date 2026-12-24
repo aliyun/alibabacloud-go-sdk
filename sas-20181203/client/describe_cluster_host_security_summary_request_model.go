@@ -15,6 +15,8 @@ type iDescribeClusterHostSecuritySummaryRequest interface {
 	GetContainerFieldName() *string
 	SetContainerFieldValue(v string) *DescribeClusterHostSecuritySummaryRequest
 	GetContainerFieldValue() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeClusterHostSecuritySummaryRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeClusterHostSecuritySummaryRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *DescribeClusterHostSecuritySummaryRequest
@@ -65,8 +67,9 @@ type DescribeClusterHostSecuritySummaryRequest struct {
 	// example:
 	//
 	// c1fdb5fd8d42e425d88fd73eec7be****
-	ContainerFieldValue *string `json:"ContainerFieldValue,omitempty" xml:"ContainerFieldValue,omitempty"`
-	ResourceOwnerId     *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	ContainerFieldValue        *string `json:"ContainerFieldValue,omitempty" xml:"ContainerFieldValue,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -105,6 +108,10 @@ func (s *DescribeClusterHostSecuritySummaryRequest) GetContainerFieldValue() *st
 	return s.ContainerFieldValue
 }
 
+func (s *DescribeClusterHostSecuritySummaryRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeClusterHostSecuritySummaryRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -129,6 +136,11 @@ func (s *DescribeClusterHostSecuritySummaryRequest) SetContainerFieldName(v stri
 
 func (s *DescribeClusterHostSecuritySummaryRequest) SetContainerFieldValue(v string) *DescribeClusterHostSecuritySummaryRequest {
 	s.ContainerFieldValue = &v
+	return s
+}
+
+func (s *DescribeClusterHostSecuritySummaryRequest) SetResourceDirectoryAccountId(v int64) *DescribeClusterHostSecuritySummaryRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

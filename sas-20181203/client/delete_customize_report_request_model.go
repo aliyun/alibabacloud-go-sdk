@@ -18,7 +18,7 @@ type iDeleteCustomizeReportRequest interface {
 type DeleteCustomizeReportRequest struct {
 	// The report ID.
 	//
-	// >Call [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) to obtain this parameter.
+	// > Call the [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -26,6 +26,10 @@ type DeleteCustomizeReportRequest struct {
 	//
 	// 123
 	ReportId *int64 `json:"ReportId,omitempty" xml:"ReportId,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

@@ -9,6 +9,8 @@ type iDescribeContainerServiceK8sClustersRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeContainerServiceK8sClustersRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeContainerServiceK8sClustersRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *DescribeContainerServiceK8sClustersRequest
@@ -16,7 +18,8 @@ type iDescribeContainerServiceK8sClustersRequest interface {
 }
 
 type DescribeContainerServiceK8sClustersRequest struct {
-	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -33,12 +36,21 @@ func (s DescribeContainerServiceK8sClustersRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeContainerServiceK8sClustersRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeContainerServiceK8sClustersRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
 
 func (s *DescribeContainerServiceK8sClustersRequest) GetSourceIp() *string {
 	return s.SourceIp
+}
+
+func (s *DescribeContainerServiceK8sClustersRequest) SetResourceDirectoryAccountId(v int64) *DescribeContainerServiceK8sClustersRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeContainerServiceK8sClustersRequest) SetResourceOwnerId(v int64) *DescribeContainerServiceK8sClustersRequest {

@@ -11,6 +11,8 @@ type iDescribeAssetsScaProcessNumRequest interface {
 	GoString() string
 	SetBizType(v string) *DescribeAssetsScaProcessNumRequest
 	GetBizType() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeAssetsScaProcessNumRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuidList(v []*string) *DescribeAssetsScaProcessNumRequest
 	GetUuidList() []*string
 }
@@ -18,14 +20,15 @@ type iDescribeAssetsScaProcessNumRequest interface {
 type DescribeAssetsScaProcessNumRequest struct {
 	// The type of the application process. Default value: java. Valid values:
 	//
-	// 	- **java**
+	// - **java**: Java process.
 	//
-	// 	- **php**
+	// - **php**: PHP process.
 	//
 	// example:
 	//
 	// java
-	BizType *string `json:"BizType,omitempty" xml:"BizType,omitempty"`
+	BizType                    *string `json:"BizType,omitempty" xml:"BizType,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The UUIDs of the servers.
 	//
 	// This parameter is required.
@@ -44,12 +47,21 @@ func (s *DescribeAssetsScaProcessNumRequest) GetBizType() *string {
 	return s.BizType
 }
 
+func (s *DescribeAssetsScaProcessNumRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeAssetsScaProcessNumRequest) GetUuidList() []*string {
 	return s.UuidList
 }
 
 func (s *DescribeAssetsScaProcessNumRequest) SetBizType(v string) *DescribeAssetsScaProcessNumRequest {
 	s.BizType = &v
+	return s
+}
+
+func (s *DescribeAssetsScaProcessNumRequest) SetResourceDirectoryAccountId(v int64) *DescribeAssetsScaProcessNumRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

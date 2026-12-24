@@ -28,11 +28,11 @@ type iCreateOrUpdateAutoTagRuleRequest interface {
 }
 
 type CreateOrUpdateAutoTagRuleRequest struct {
-	// Specifies whether to check the rule on the backend. Valid values:
+	// Specifies whether to perform a backend check. Valid values:
 	//
-	// 	- **true**
+	// - **true**: yes
 	//
-	// 	- **false**
+	// - **false**: no
 	//
 	// example:
 	//
@@ -44,6 +44,8 @@ type CreateOrUpdateAutoTagRuleRequest struct {
 	//
 	// [{"groups":"0","fieldValueType":"string","field":"internetIp","operator":"equals","value":"12.0.0.1"}]
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
+	// The ID of the member accounts in a resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter.
+	//
 	// example:
 	//
 	// 127608589417****
@@ -54,15 +56,13 @@ type CreateOrUpdateAutoTagRuleRequest struct {
 	//
 	// describe
 	RuleDesc *string `json:"RuleDesc,omitempty" xml:"RuleDesc,omitempty"`
-	// The ID of the rule.
-	//
-	// >  You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to query the ID.
+	// The rule ID. You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to obtain the value.
 	//
 	// example:
 	//
 	// 300566
 	RuleId *int64 `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-	// The name of the rule.
+	// The rule name.
 	//
 	// This parameter is required.
 	//
@@ -70,21 +70,21 @@ type CreateOrUpdateAutoTagRuleRequest struct {
 	//
 	// text-001
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The tag specified by the operation type of the rule.
+	// The tagging content.
 	//
-	// 	- If TagType is set to group, set this parameter to {"groupId":XXX}. XXX specifies the ID of the group. You can call the [DescribeGroupStruct](~~DescribeGroupStruct~~) operation to query the ID.
+	// 	- If TagType is set to group, set this parameter to {"groupId":XXX}, where XXX is the group ID. You can call the [DescribeGroupStruct](~~DescribeGroupStruct~~) operation to obtain the value.
 	//
-	// 	- If TagType is set to tag, set this parameter to {"tagId":XXX}. XXX specifies the ID of the tag. You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the ID.
+	// 	- If TagType is set to tag, set this parameter to {"tagId":XXX}, where XXX is the tag ID. You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to obtain the value.
 	//
 	// example:
 	//
 	// {"tagId":7804789}
 	TagContext *string `json:"TagContext,omitempty" xml:"TagContext,omitempty"`
-	// The operation type of the rule. Valid values:
+	// The tagging type. Valid values:
 	//
-	// 	- **group**
+	// - **group**: group
 	//
-	// 	- **tag**
+	// - **tag**: tag
 	//
 	// This parameter is required.
 	//

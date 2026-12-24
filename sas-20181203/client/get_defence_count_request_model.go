@@ -14,6 +14,8 @@ type iGetDefenceCountRequest interface {
 }
 
 type GetDefenceCountRequest struct {
+	// The ID of the member account in the resource directory. The member account is an Alibaba Cloud account. You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

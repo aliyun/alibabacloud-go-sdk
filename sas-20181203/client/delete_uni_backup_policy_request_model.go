@@ -13,6 +13,8 @@ type iDeleteUniBackupPolicyRequest interface {
 	GetPolicyId() *int64
 	SetPolicyIds(v string) *DeleteUniBackupPolicyRequest
 	GetPolicyIds() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteUniBackupPolicyRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteUniBackupPolicyRequest struct {
@@ -27,7 +29,8 @@ type DeleteUniBackupPolicyRequest struct {
 	// example:
 	//
 	// 123,124
-	PolicyIds *string `json:"PolicyIds,omitempty" xml:"PolicyIds,omitempty"`
+	PolicyIds                  *string `json:"PolicyIds,omitempty" xml:"PolicyIds,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteUniBackupPolicyRequest) String() string {
@@ -46,6 +49,10 @@ func (s *DeleteUniBackupPolicyRequest) GetPolicyIds() *string {
 	return s.PolicyIds
 }
 
+func (s *DeleteUniBackupPolicyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteUniBackupPolicyRequest) SetPolicyId(v int64) *DeleteUniBackupPolicyRequest {
 	s.PolicyId = &v
 	return s
@@ -53,6 +60,11 @@ func (s *DeleteUniBackupPolicyRequest) SetPolicyId(v int64) *DeleteUniBackupPoli
 
 func (s *DeleteUniBackupPolicyRequest) SetPolicyIds(v string) *DeleteUniBackupPolicyRequest {
 	s.PolicyIds = &v
+	return s
+}
+
+func (s *DeleteUniBackupPolicyRequest) SetResourceDirectoryAccountId(v int64) *DeleteUniBackupPolicyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

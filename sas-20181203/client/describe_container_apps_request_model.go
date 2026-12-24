@@ -17,6 +17,8 @@ type iDescribeContainerAppsRequest interface {
 	GetFieldValue() *string
 	SetPageSize(v int32) *DescribeContainerAppsRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeContainerAppsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeContainerAppsRequest struct {
@@ -49,7 +51,8 @@ type DescribeContainerAppsRequest struct {
 	// example:
 	//
 	// 200
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeContainerAppsRequest) String() string {
@@ -76,6 +79,10 @@ func (s *DescribeContainerAppsRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeContainerAppsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeContainerAppsRequest) SetClusterId(v string) *DescribeContainerAppsRequest {
 	s.ClusterId = &v
 	return s
@@ -93,6 +100,11 @@ func (s *DescribeContainerAppsRequest) SetFieldValue(v string) *DescribeContaine
 
 func (s *DescribeContainerAppsRequest) SetPageSize(v int32) *DescribeContainerAppsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeContainerAppsRequest) SetResourceDirectoryAccountId(v int64) *DescribeContainerAppsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

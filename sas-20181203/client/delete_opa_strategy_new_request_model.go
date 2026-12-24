@@ -9,11 +9,14 @@ type iDeleteOpaStrategyNewRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DeleteOpaStrategyNewRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStrategyIds(v []*int64) *DeleteOpaStrategyNewRequest
 	GetStrategyIds() []*int64
 }
 
 type DeleteOpaStrategyNewRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of policy IDs.
 	StrategyIds []*int64 `json:"StrategyIds,omitempty" xml:"StrategyIds,omitempty" type:"Repeated"`
 }
@@ -26,8 +29,17 @@ func (s DeleteOpaStrategyNewRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DeleteOpaStrategyNewRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteOpaStrategyNewRequest) GetStrategyIds() []*int64 {
 	return s.StrategyIds
+}
+
+func (s *DeleteOpaStrategyNewRequest) SetResourceDirectoryAccountId(v int64) *DeleteOpaStrategyNewRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DeleteOpaStrategyNewRequest) SetStrategyIds(v []*int64) *DeleteOpaStrategyNewRequest {

@@ -11,6 +11,8 @@ type iDescribeClusterNetworkRequest interface {
 	GoString() string
 	SetEndTime(v int64) *DescribeClusterNetworkRequest
 	GetEndTime() *int64
+	SetResourceDirectoryAccountId(v int64) *DescribeClusterNetworkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStartTime(v int64) *DescribeClusterNetworkRequest
 	GetStartTime() *int64
 }
@@ -26,6 +28,14 @@ type DescribeClusterNetworkRequest struct {
 	//
 	// 1656038940435
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The ID of the member account in the resource folder (Alibaba Cloud account).
+	//
+	// >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The start timestamp. Unit: milliseconds.
 	//
 	// > The difference between the start timestamp and end timestamp cannot exceed **7*	- days.
@@ -50,12 +60,21 @@ func (s *DescribeClusterNetworkRequest) GetEndTime() *int64 {
 	return s.EndTime
 }
 
+func (s *DescribeClusterNetworkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeClusterNetworkRequest) GetStartTime() *int64 {
 	return s.StartTime
 }
 
 func (s *DescribeClusterNetworkRequest) SetEndTime(v int64) *DescribeClusterNetworkRequest {
 	s.EndTime = &v
+	return s
+}
+
+func (s *DescribeClusterNetworkRequest) SetResourceDirectoryAccountId(v int64) *DescribeClusterNetworkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

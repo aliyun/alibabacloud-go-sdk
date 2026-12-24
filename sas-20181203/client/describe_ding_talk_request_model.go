@@ -13,6 +13,8 @@ type iDescribeDingTalkRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *DescribeDingTalkRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeDingTalkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleActionName(v string) *DescribeDingTalkRequest
 	GetRuleActionName() *string
 }
@@ -29,7 +31,8 @@ type DescribeDingTalkRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The notification name.
 	//
 	// example:
@@ -54,6 +57,10 @@ func (s *DescribeDingTalkRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeDingTalkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeDingTalkRequest) GetRuleActionName() *string {
 	return s.RuleActionName
 }
@@ -65,6 +72,11 @@ func (s *DescribeDingTalkRequest) SetCurrentPage(v int32) *DescribeDingTalkReque
 
 func (s *DescribeDingTalkRequest) SetPageSize(v int32) *DescribeDingTalkRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeDingTalkRequest) SetResourceDirectoryAccountId(v int64) *DescribeDingTalkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

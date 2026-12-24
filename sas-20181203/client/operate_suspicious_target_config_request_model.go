@@ -26,14 +26,18 @@ type iOperateSuspiciousTargetConfigRequest interface {
 type OperateSuspiciousTargetConfigRequest struct {
 	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
 	// example:
 	//
 	// 1766185894104675
@@ -44,13 +48,13 @@ type OperateSuspiciousTargetConfigRequest struct {
 	//
 	// 1.2.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// Specifies the proactive defense parameters for servers. The following parameters are included:
+	// The parameters for configuring proactive defense for servers. This includes the following parameters:
 	//
-	// - **targetType**: the dimension of the defense configuration. Currently, only the UUID dimension is supported. Fixed value: **uuid**.
+	// - **targetType**: The dimension of the defense configuration. Currently, only the UUID dimension is supported. Set the value to **uuid**.
 	//
-	// - **target**: the UUID of the server for which you want to configure defense settings.
+	// - **target**: The UUID of the server for which you want to configure proactive defense.
 	//
-	// - **flag**: specifies whether to enable or disable proactive defense for the server. Valid values: **add*	- (enable) and **del*	- (disable).
+	// - **flag**: Specifies whether to enable or disable proactive defense for the server. Valid values: **add*	- (enable) and **del*	- (disable).
 	//
 	// This parameter is required.
 	//
@@ -58,9 +62,7 @@ type OperateSuspiciousTargetConfigRequest struct {
 	//
 	// "[{"targetType":"uuid","target":"0585f81a-dd84-4ddf-9971-f59d12345678","flag":"add"},{"targetType":"uuid","target":"01acfd9d-e6a4-4e61-b9eb-aae012345678","flag":"add"},{"targetType":"uuid","target":"04a0e735-ad32-4835-b635-045812345678","flag":"add"}]"
 	TargetOperations *string `json:"TargetOperations,omitempty" xml:"TargetOperations,omitempty"`
-	// Specifies the dimension for managing proactive defense. Currently, only the server UUID dimension is supported.
-	//
-	// Valid value: **uuid**.
+	// Specifies the dimension for managing proactive defense. Currently, only the server UUID dimension is supported. Valid value: **uuid**.
 	//
 	// This parameter is required.
 	//
@@ -70,15 +72,15 @@ type OperateSuspiciousTargetConfigRequest struct {
 	TargetType *string `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
 	// Specifies the type of proactive defense. Valid values:
 	//
-	// - **auto_breaking**: automatic interception
+	// - **auto_breaking**: Automatic blocking.
 	//
-	// - **webshell_cloud_breaking**: web shell connection defense
+	// - **webshell_cloud_breaking**: Web shell connection defense.
 	//
-	// - **alinet**: malicious network behavior defense
+	// - **alinet**: Malicious network behavior defense.
 	//
-	// - **ransomware_breaking**: anti-ransomware (bait capture)
+	// - **ransomware_breaking**: Anti-ransomware (bait capture).
 	//
-	// - **alisecguard**: client self-protection
+	// - **alisecguard**: Client self-protection.
 	//
 	// This parameter is required.
 	//

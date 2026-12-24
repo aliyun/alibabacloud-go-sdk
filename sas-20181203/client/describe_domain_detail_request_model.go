@@ -11,6 +11,8 @@ type iDescribeDomainDetailRequest interface {
 	GoString() string
 	SetDomainName(v string) *DescribeDomainDetailRequest
 	GetDomainName() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeDomainDetailRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeDomainDetailRequest
 	GetSourceIp() *string
 }
@@ -25,7 +27,8 @@ type DescribeDomainDetailRequest struct {
 	// example:
 	//
 	// example.com
-	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
+	DomainName                 *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -46,12 +49,21 @@ func (s *DescribeDomainDetailRequest) GetDomainName() *string {
 	return s.DomainName
 }
 
+func (s *DescribeDomainDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeDomainDetailRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
 
 func (s *DescribeDomainDetailRequest) SetDomainName(v string) *DescribeDomainDetailRequest {
 	s.DomainName = &v
+	return s
+}
+
+func (s *DescribeDomainDetailRequest) SetResourceDirectoryAccountId(v int64) *DescribeDomainDetailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

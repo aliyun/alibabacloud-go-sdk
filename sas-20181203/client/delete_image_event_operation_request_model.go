@@ -11,6 +11,8 @@ type iDeleteImageEventOperationRequest interface {
 	GoString() string
 	SetId(v int64) *DeleteImageEventOperationRequest
 	GetId() *int64
+	SetResourceDirectoryAccountId(v int64) *DeleteImageEventOperationRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteImageEventOperationRequest struct {
@@ -19,7 +21,8 @@ type DeleteImageEventOperationRequest struct {
 	// example:
 	//
 	// 1404656
-	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+	Id                         *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteImageEventOperationRequest) String() string {
@@ -34,8 +37,17 @@ func (s *DeleteImageEventOperationRequest) GetId() *int64 {
 	return s.Id
 }
 
+func (s *DeleteImageEventOperationRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteImageEventOperationRequest) SetId(v int64) *DeleteImageEventOperationRequest {
 	s.Id = &v
+	return s
+}
+
+func (s *DeleteImageEventOperationRequest) SetResourceDirectoryAccountId(v int64) *DeleteImageEventOperationRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

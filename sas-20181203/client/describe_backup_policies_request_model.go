@@ -17,6 +17,8 @@ type iDescribeBackupPoliciesRequest interface {
 	GetName() *string
 	SetPageSize(v int32) *DescribeBackupPoliciesRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeBackupPoliciesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v string) *DescribeBackupPoliciesRequest
 	GetStatus() *string
 }
@@ -49,7 +51,8 @@ type DescribeBackupPoliciesRequest struct {
 	// example:
 	//
 	// 10
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The status of the anti-ransomware mitigation policy.
 	//
 	// - **enabled**: The policy is manually enabled.
@@ -88,6 +91,10 @@ func (s *DescribeBackupPoliciesRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeBackupPoliciesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeBackupPoliciesRequest) GetStatus() *string {
 	return s.Status
 }
@@ -109,6 +116,11 @@ func (s *DescribeBackupPoliciesRequest) SetName(v string) *DescribeBackupPolicie
 
 func (s *DescribeBackupPoliciesRequest) SetPageSize(v int32) *DescribeBackupPoliciesRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeBackupPoliciesRequest) SetResourceDirectoryAccountId(v int64) *DescribeBackupPoliciesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

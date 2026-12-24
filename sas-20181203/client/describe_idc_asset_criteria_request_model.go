@@ -9,6 +9,8 @@ type iDescribeIdcAssetCriteriaRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeIdcAssetCriteriaRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v int32) *DescribeIdcAssetCriteriaRequest
 	GetStatus() *int32
 	SetValue(v string) *DescribeIdcAssetCriteriaRequest
@@ -16,6 +18,7 @@ type iDescribeIdcAssetCriteriaRequest interface {
 }
 
 type DescribeIdcAssetCriteriaRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Indicates whether the corresponding IP address is valid. Valid values:
 	//
 	// - **0**: valid
@@ -48,12 +51,21 @@ func (s DescribeIdcAssetCriteriaRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeIdcAssetCriteriaRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeIdcAssetCriteriaRequest) GetStatus() *int32 {
 	return s.Status
 }
 
 func (s *DescribeIdcAssetCriteriaRequest) GetValue() *string {
 	return s.Value
+}
+
+func (s *DescribeIdcAssetCriteriaRequest) SetResourceDirectoryAccountId(v int64) *DescribeIdcAssetCriteriaRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeIdcAssetCriteriaRequest) SetStatus(v int32) *DescribeIdcAssetCriteriaRequest {

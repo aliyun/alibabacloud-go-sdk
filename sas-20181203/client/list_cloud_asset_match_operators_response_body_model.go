@@ -373,7 +373,7 @@ type ListCloudAssetMatchOperatorsResponseBodyMatchTypeOperatorsMatchOperators st
 	//
 	// 7. LONG_LT: less than
 	//
-	// 8. LONG_LTE: less than or equal to<details>
+	// 8. LONG_LTE: less than or equal to
 	//
 	// example:
 	//

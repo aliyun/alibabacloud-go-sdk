@@ -17,6 +17,8 @@ type iDescribeBackUpExportInfoRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribeBackUpExportInfoRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeBackUpExportInfoRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeBackUpExportInfoRequest struct {
@@ -51,7 +53,8 @@ type DescribeBackUpExportInfoRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeBackUpExportInfoRequest) String() string {
@@ -78,6 +81,10 @@ func (s *DescribeBackUpExportInfoRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeBackUpExportInfoRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeBackUpExportInfoRequest) SetCurrentPage(v int32) *DescribeBackUpExportInfoRequest {
 	s.CurrentPage = &v
 	return s
@@ -95,6 +102,11 @@ func (s *DescribeBackUpExportInfoRequest) SetLang(v string) *DescribeBackUpExpor
 
 func (s *DescribeBackUpExportInfoRequest) SetPageSize(v int32) *DescribeBackUpExportInfoRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeBackUpExportInfoRequest) SetResourceDirectoryAccountId(v int64) *DescribeBackUpExportInfoRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

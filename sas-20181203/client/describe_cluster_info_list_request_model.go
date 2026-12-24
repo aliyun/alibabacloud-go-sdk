@@ -9,6 +9,8 @@ type iDescribeClusterInfoListRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeClusterInfoListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTarget(v string) *DescribeClusterInfoListRequest
 	GetTarget() *string
 	SetTargetType(v string) *DescribeClusterInfoListRequest
@@ -18,6 +20,7 @@ type iDescribeClusterInfoListRequest interface {
 }
 
 type DescribeClusterInfoListRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The operation value. The value specifies the ID of the cluster.
 	//
 	// example:
@@ -56,6 +59,10 @@ func (s DescribeClusterInfoListRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeClusterInfoListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeClusterInfoListRequest) GetTarget() *string {
 	return s.Target
 }
@@ -66,6 +73,11 @@ func (s *DescribeClusterInfoListRequest) GetTargetType() *string {
 
 func (s *DescribeClusterInfoListRequest) GetType() *string {
 	return s.Type
+}
+
+func (s *DescribeClusterInfoListRequest) SetResourceDirectoryAccountId(v int64) *DescribeClusterInfoListRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeClusterInfoListRequest) SetTarget(v string) *DescribeClusterInfoListRequest {

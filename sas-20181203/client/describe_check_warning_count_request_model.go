@@ -11,6 +11,8 @@ type iDescribeCheckWarningCountRequest interface {
 	GoString() string
 	SetCheckId(v int64) *DescribeCheckWarningCountRequest
 	GetCheckId() *int64
+	SetResourceDirectoryAccountId(v int64) *DescribeCheckWarningCountRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskId(v int64) *DescribeCheckWarningCountRequest
 	GetRiskId() *int64
 	SetStatus(v int32) *DescribeCheckWarningCountRequest
@@ -26,6 +28,14 @@ type DescribeCheckWarningCountRequest struct {
 	//
 	// 926
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
+	// The ID of the member accounts in the resource folder. This is an Alibaba Cloud account.
+	//
+	// >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The ID of the risk item.
 	//
 	// > You can call the [DescribeCheckWarningSummary](~~DescribeCheckWarningSummary~~) operation to obtain the ID of the risk item.
@@ -62,6 +72,10 @@ func (s *DescribeCheckWarningCountRequest) GetCheckId() *int64 {
 	return s.CheckId
 }
 
+func (s *DescribeCheckWarningCountRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeCheckWarningCountRequest) GetRiskId() *int64 {
 	return s.RiskId
 }
@@ -72,6 +86,11 @@ func (s *DescribeCheckWarningCountRequest) GetStatus() *int32 {
 
 func (s *DescribeCheckWarningCountRequest) SetCheckId(v int64) *DescribeCheckWarningCountRequest {
 	s.CheckId = &v
+	return s
+}
+
+func (s *DescribeCheckWarningCountRequest) SetResourceDirectoryAccountId(v int64) *DescribeCheckWarningCountRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -39,6 +39,8 @@ type iDescribeGroupedMaliciousFilesRequest interface {
 	GetRepoNamespace() *string
 	SetRepoRegionId(v string) *DescribeGroupedMaliciousFilesRequest
 	GetRepoRegionId() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeGroupedMaliciousFilesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanRange(v []*string) *DescribeGroupedMaliciousFilesRequest
 	GetScanRange() []*string
 }
@@ -181,7 +183,8 @@ type DescribeGroupedMaliciousFilesRequest struct {
 	// example:
 	//
 	// cn-shanghai
-	RepoRegionId *string `json:"RepoRegionId,omitempty" xml:"RepoRegionId,omitempty"`
+	RepoRegionId               *string `json:"RepoRegionId,omitempty" xml:"RepoRegionId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The scan ranges.
 	ScanRange []*string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty" type:"Repeated"`
 }
@@ -252,6 +255,10 @@ func (s *DescribeGroupedMaliciousFilesRequest) GetRepoNamespace() *string {
 
 func (s *DescribeGroupedMaliciousFilesRequest) GetRepoRegionId() *string {
 	return s.RepoRegionId
+}
+
+func (s *DescribeGroupedMaliciousFilesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *DescribeGroupedMaliciousFilesRequest) GetScanRange() []*string {
@@ -330,6 +337,11 @@ func (s *DescribeGroupedMaliciousFilesRequest) SetRepoNamespace(v string) *Descr
 
 func (s *DescribeGroupedMaliciousFilesRequest) SetRepoRegionId(v string) *DescribeGroupedMaliciousFilesRequest {
 	s.RepoRegionId = &v
+	return s
+}
+
+func (s *DescribeGroupedMaliciousFilesRequest) SetResourceDirectoryAccountId(v int64) *DescribeGroupedMaliciousFilesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

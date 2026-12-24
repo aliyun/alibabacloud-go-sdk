@@ -11,6 +11,8 @@ type iDescribeContainerServiceK8sClusterKritisStatusRequest interface {
 	GoString() string
 	SetClusterId(v string) *DescribeContainerServiceK8sClusterKritisStatusRequest
 	GetClusterId() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeContainerServiceK8sClusterKritisStatusRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeContainerServiceK8sClusterKritisStatusRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *DescribeContainerServiceK8sClusterKritisStatusRequest
@@ -25,8 +27,9 @@ type DescribeContainerServiceK8sClusterKritisStatusRequest struct {
 	// example:
 	//
 	// c0e9efc6dea5f41db93b7e977123c****
-	ClusterId       *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	ClusterId                  *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -47,6 +50,10 @@ func (s *DescribeContainerServiceK8sClusterKritisStatusRequest) GetClusterId() *
 	return s.ClusterId
 }
 
+func (s *DescribeContainerServiceK8sClusterKritisStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeContainerServiceK8sClusterKritisStatusRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -57,6 +64,11 @@ func (s *DescribeContainerServiceK8sClusterKritisStatusRequest) GetSourceIp() *s
 
 func (s *DescribeContainerServiceK8sClusterKritisStatusRequest) SetClusterId(v string) *DescribeContainerServiceK8sClusterKritisStatusRequest {
 	s.ClusterId = &v
+	return s
+}
+
+func (s *DescribeContainerServiceK8sClusterKritisStatusRequest) SetResourceDirectoryAccountId(v int64) *DescribeContainerServiceK8sClusterKritisStatusRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

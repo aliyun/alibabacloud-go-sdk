@@ -4131,7 +4131,7 @@ func (client *Client) CreateAssetSelectionConfig(request *CreateAssetSelectionCo
 
 // Summary:
 //
-// Creates the sensitive asset configuration for attack paths.
+// Creates the attack path sensitive asset configuration.
 //
 // @param request - CreateAttackPathSensitiveAssetConfigRequest
 //
@@ -4183,7 +4183,7 @@ func (client *Client) CreateAttackPathSensitiveAssetConfigWithOptions(request *C
 
 // Summary:
 //
-// Creates the sensitive asset configuration for attack paths.
+// Creates the attack path sensitive asset configuration.
 //
 // @param request - CreateAttackPathSensitiveAssetConfigRequest
 //
@@ -4377,7 +4377,7 @@ func (client *Client) CreateAttestor(request *CreateAttestorRequest) (_result *C
 
 // Summary:
 //
-// Creates an anti-ransomware policy for servers.
+// Creates an anti-ransomware protection policy for servers.
 //
 // @param tmpReq - CreateBackupPolicyRequest
 //
@@ -4455,7 +4455,7 @@ func (client *Client) CreateBackupPolicyWithOptions(tmpReq *CreateBackupPolicyRe
 
 // Summary:
 //
-// Creates an anti-ransomware policy for servers.
+// Creates an anti-ransomware protection policy for servers.
 //
 // @param request - CreateBackupPolicyRequest
 //
@@ -7835,7 +7835,7 @@ func (client *Client) CreateOrUpdateAssetGroup(request *CreateOrUpdateAssetGroup
 
 // Summary:
 //
-// Creates an asset auto-tagging rule or modifies an asset auto-tagging rule that is created on the Asset Management Rule tab.
+// Creates or updates an asset management rule.
 //
 // @param request - CreateOrUpdateAutoTagRuleRequest
 //
@@ -7907,7 +7907,7 @@ func (client *Client) CreateOrUpdateAutoTagRuleWithOptions(request *CreateOrUpda
 
 // Summary:
 //
-// Creates an asset auto-tagging rule or modifies an asset auto-tagging rule that is created on the Asset Management Rule tab.
+// Creates or updates an asset management rule.
 //
 // @param request - CreateOrUpdateAutoTagRuleRequest
 //
@@ -9646,7 +9646,7 @@ func (client *Client) CreateVulAutoRepairConfig(request *CreateVulAutoRepairConf
 
 // Summary:
 //
-// Deletes a specified anti-brute-force attacks rule.
+// Deletes the specified rules against brute-force attacks.
 //
 // @param request - DeleteAntiBruteForceRuleRequest
 //
@@ -9694,7 +9694,7 @@ func (client *Client) DeleteAntiBruteForceRuleWithOptions(request *DeleteAntiBru
 
 // Summary:
 //
-// Deletes a specified anti-brute-force attacks rule.
+// Deletes the specified rules against brute-force attacks.
 //
 // @param request - DeleteAntiBruteForceRuleRequest
 //
@@ -10432,7 +10432,7 @@ func (client *Client) DeleteCheckConfig(request *DeleteCheckConfigRequest) (_res
 
 // Summary:
 //
-// Deletes one or more custom check items in Cloud Security Posture Management (CSPM).
+// Deletes custom check items in Cloud Security Posture Management (CSPM).
 //
 // @param request - DeleteCheckItemRequest
 //
@@ -10480,7 +10480,7 @@ func (client *Client) DeleteCheckItemWithOptions(request *DeleteCheckItemRequest
 
 // Summary:
 //
-// Deletes one or more custom check items in Cloud Security Posture Management (CSPM).
+// Deletes custom check items in Cloud Security Posture Management (CSPM).
 //
 // @param request - DeleteCheckItemRequest
 //
@@ -11975,6 +11975,10 @@ func (client *Client) DeleteIdcProbeWithOptions(request *DeleteIdcProbeRequest, 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuid) {
 		query["Uuid"] = request.Uuid
 	}
@@ -12041,6 +12045,10 @@ func (client *Client) DeleteImageEventOperationWithOptions(request *DeleteImageE
 		query["Id"] = request.Id
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -12084,7 +12092,7 @@ func (client *Client) DeleteImageEventOperation(request *DeleteImageEventOperati
 
 // Summary:
 //
-// Deletes image vulnerability whitelists.
+// Deletes an image vulnerability whitelist.
 //
 // @param request - DeleteImageVulWhitelistRequest
 //
@@ -12105,6 +12113,10 @@ func (client *Client) DeleteImageVulWhitelistWithOptions(request *DeleteImageVul
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -12132,7 +12144,7 @@ func (client *Client) DeleteImageVulWhitelistWithOptions(request *DeleteImageVul
 
 // Summary:
 //
-// Deletes image vulnerability whitelists.
+// Deletes an image vulnerability whitelist.
 //
 // @param request - DeleteImageVulWhitelistRequest
 //
@@ -12167,6 +12179,10 @@ func (client *Client) DeleteInstallCodeWithOptions(request *DeleteInstallCodeReq
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.CaptchaCode) {
 		query["CaptchaCode"] = request.CaptchaCode
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -12212,7 +12228,7 @@ func (client *Client) DeleteInstallCode(request *DeleteInstallCodeRequest) (_res
 
 // Summary:
 //
-// Deletes a microsegmentation interception rule.
+// Deletes microsegmentation interception rules.
 //
 // @param request - DeleteInterceptionRuleRequest
 //
@@ -12229,6 +12245,10 @@ func (client *Client) DeleteInterceptionRuleWithOptions(request *DeleteIntercept
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterId) {
 		query["ClusterId"] = request.ClusterId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleIds) {
@@ -12260,7 +12280,7 @@ func (client *Client) DeleteInterceptionRuleWithOptions(request *DeleteIntercept
 
 // Summary:
 //
-// Deletes a microsegmentation interception rule.
+// Deletes microsegmentation interception rules.
 //
 // @param request - DeleteInterceptionRuleRequest
 //
@@ -12278,7 +12298,7 @@ func (client *Client) DeleteInterceptionRule(request *DeleteInterceptionRuleRequ
 
 // Summary:
 //
-// Deletes active network objects from the container firewall.
+// Deletes active network objects in the container firewall.
 //
 // @param request - DeleteInterceptionTargetRequest
 //
@@ -12293,6 +12313,10 @@ func (client *Client) DeleteInterceptionTargetWithOptions(request *DeleteInterce
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TargetIds) {
 		query["TargetIds"] = request.TargetIds
 	}
@@ -12322,7 +12346,7 @@ func (client *Client) DeleteInterceptionTargetWithOptions(request *DeleteInterce
 
 // Summary:
 //
-// Deletes active network objects from the container firewall.
+// Deletes active network objects in the container firewall.
 //
 // @param request - DeleteInterceptionTargetRequest
 //
@@ -12375,6 +12399,10 @@ func (client *Client) DeleteK8sAccessInfoWithOptions(request *DeleteK8sAccessInf
 		query["Id"] = request.Id
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -12418,7 +12446,7 @@ func (client *Client) DeleteK8sAccessInfo(request *DeleteK8sAccessInfoRequest) (
 
 // Summary:
 //
-// Deletes the basic configuration information from the logon security configurations for a specific asset.
+// Deletes the basic logon security settings for a single asset.
 //
 // @param request - DeleteLoginBaseConfigRequest
 //
@@ -12435,6 +12463,10 @@ func (client *Client) DeleteLoginBaseConfigWithOptions(request *DeleteLoginBaseC
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Config) {
 		query["Config"] = request.Config
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Target) {
@@ -12470,7 +12502,7 @@ func (client *Client) DeleteLoginBaseConfigWithOptions(request *DeleteLoginBaseC
 
 // Summary:
 //
-// Deletes the basic configuration information from the logon security configurations for a specific asset.
+// Deletes the basic logon security settings for a single asset.
 //
 // @param request - DeleteLoginBaseConfigRequest
 //
@@ -12505,6 +12537,10 @@ func (client *Client) DeleteMaliciousFileWhitelistConfigWithOptions(request *Del
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ConfigId) {
 		query["ConfigId"] = request.ConfigId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -12550,7 +12586,7 @@ func (client *Client) DeleteMaliciousFileWhitelistConfig(request *DeleteMaliciou
 
 // Summary:
 //
-// Deletes a note for an agentless detection alert event.
+// Deletes the note for an agentless detection alert event.
 //
 // @param request - DeleteMaliciousNoteRequest
 //
@@ -12567,6 +12603,10 @@ func (client *Client) DeleteMaliciousNoteWithOptions(request *DeleteMaliciousNot
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.NoteId) {
 		query["NoteId"] = request.NoteId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -12594,7 +12634,7 @@ func (client *Client) DeleteMaliciousNoteWithOptions(request *DeleteMaliciousNot
 
 // Summary:
 //
-// Deletes a note for an agentless detection alert event.
+// Deletes the note for an agentless detection alert event.
 //
 // @param request - DeleteMaliciousNoteRequest
 //
@@ -12633,6 +12673,10 @@ func (client *Client) DeleteMonitorAccountWithOptions(request *DeleteMonitorAcco
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AccountId) {
 		query["AccountId"] = request.AccountId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -12697,6 +12741,10 @@ func (client *Client) DeleteOpaStrategyNewWithOptions(request *DeleteOpaStrategy
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.StrategyIds) {
 		query["StrategyIds"] = request.StrategyIds
 	}
@@ -12744,7 +12792,7 @@ func (client *Client) DeleteOpaStrategyNew(request *DeleteOpaStrategyNewRequest)
 
 // Summary:
 //
-// Deletes the configuration of an Object Storage Service (OSS) file detection policy.
+// Deletes the OSS file scan policy configuration.
 //
 // @param request - DeleteOssScanConfigRequest
 //
@@ -12761,6 +12809,10 @@ func (client *Client) DeleteOssScanConfigWithOptions(request *DeleteOssScanConfi
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Id) {
 		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -12788,7 +12840,7 @@ func (client *Client) DeleteOssScanConfigWithOptions(request *DeleteOssScanConfi
 
 // Summary:
 //
-// Deletes the configuration of an Object Storage Service (OSS) file detection policy.
+// Deletes the OSS file scan policy configuration.
 //
 // @param request - DeleteOssScanConfigRequest
 //
@@ -12806,7 +12858,7 @@ func (client *Client) DeleteOssScanConfig(request *DeleteOssScanConfigRequest) (
 
 // Summary:
 //
-// Deletes a private image repository by image repository ID.
+// Deletes a private repository by image repository ID.
 //
 // @param request - DeletePrivateRegistryRequest
 //
@@ -12823,6 +12875,10 @@ func (client *Client) DeletePrivateRegistryWithOptions(request *DeletePrivateReg
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.RegistryId) {
 		query["RegistryId"] = request.RegistryId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -12850,7 +12906,7 @@ func (client *Client) DeletePrivateRegistryWithOptions(request *DeletePrivateReg
 
 // Summary:
 //
-// Deletes a private image repository by image repository ID.
+// Deletes a private repository by image repository ID.
 //
 // @param request - DeletePrivateRegistryRequest
 //
@@ -12883,6 +12939,10 @@ func (client *Client) DeleteSasContainerWebDefenseRuleWithOptions(request *Delet
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleId) {
 		query["RuleId"] = request.RuleId
 	}
@@ -12930,7 +12990,7 @@ func (client *Client) DeleteSasContainerWebDefenseRule(request *DeleteSasContain
 
 // Summary:
 //
-// Deletes a saved search condition from the Assets module of Security Center.
+// Deletes a frequently used search condition when you use the asset center and host asset features of Security Center.
 //
 // @param request - DeleteSearchConditionRequest
 //
@@ -12947,6 +13007,10 @@ func (client *Client) DeleteSearchConditionWithOptions(request *DeleteSearchCond
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Name) {
 		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -12982,7 +13046,7 @@ func (client *Client) DeleteSearchConditionWithOptions(request *DeleteSearchCond
 
 // Summary:
 //
-// Deletes a saved search condition from the Assets module of Security Center.
+// Deletes a frequently used search condition when you use the asset center and host asset features of Security Center.
 //
 // @param request - DeleteSearchConditionRequest
 //
@@ -13444,6 +13508,10 @@ func (client *Client) DeleteUniBackupPolicyWithOptions(request *DeleteUniBackupP
 		query["PolicyIds"] = request.PolicyIds
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -13506,6 +13574,10 @@ func (client *Client) DeleteUnknownThreatDetectProcessWithOptions(request *Delet
 		query["ProcessIdList"] = request.ProcessIdList
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -13566,6 +13638,10 @@ func (client *Client) DeleteUnknownThreatDetectStrategyWithOptions(request *Dele
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.IdList) {
 		query["IdList"] = request.IdList
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -13688,6 +13764,10 @@ func (client *Client) DeleteVpcHoneyPotWithOptions(request *DeleteVpcHoneyPotReq
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.VpcId) {
 		query["VpcId"] = request.VpcId
 	}
@@ -13756,6 +13836,10 @@ func (client *Client) DeleteVulAutoRepairConfigWithOptions(request *DeleteVulAut
 
 	if !dara.IsNil(request.ConfigIdList) {
 		query["ConfigIdList"] = request.ConfigIdList
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Type) {
@@ -14112,6 +14196,10 @@ func (client *Client) DescribeAffectedAssetsWithOptions(request *DescribeAffecte
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -14246,6 +14334,10 @@ func (client *Client) DescribeAffectedMaliciousFileImagesWithOptions(request *De
 		query["RepoRegionId"] = request.RepoRegionId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ScanRange) {
 		query["ScanRange"] = request.ScanRange
 	}
@@ -14367,7 +14459,7 @@ func (client *Client) DescribeAgentInstallStatus(request *DescribeAgentInstallSt
 
 // Summary:
 //
-// Queries the list of assets that contain a specific type of sensitive file detected by the agentless detection feature.
+// Retrieves a list of assets that contain a specific type of sensitive file detected by the agentless detection feature.
 //
 // Description:
 //
@@ -14417,7 +14509,7 @@ func (client *Client) DescribeAgentlessSensitiveFileByKeyWithOptions(tmpReq *Des
 
 // Summary:
 //
-// Queries the list of assets that contain a specific type of sensitive file detected by the agentless detection feature.
+// Retrieves a list of assets that contain a specific type of sensitive file detected by the agentless detection feature.
 //
 // Description:
 //
@@ -14825,6 +14917,10 @@ func (client *Client) DescribeAllImageBaselineWithOptions(request *DescribeAllIm
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -14975,6 +15071,10 @@ func (client *Client) DescribeAntiBruteForceRulesWithOptions(request *DescribeAn
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -15383,7 +15483,7 @@ func (client *Client) DescribeAssetSummary(request *DescribeAssetSummaryRequest)
 
 // Summary:
 //
-// Queries the number of Java processes in an asset by using the asset fingerprints feature of Security Center.
+// Queries the number of Java processes in assets by using the Asset Fingerprints feature of Security Center.
 //
 // @param request - DescribeAssetsScaProcessNumRequest
 //
@@ -15400,6 +15500,10 @@ func (client *Client) DescribeAssetsScaProcessNumWithOptions(request *DescribeAs
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.BizType) {
 		query["BizType"] = request.BizType
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.UuidList) {
@@ -15431,7 +15535,7 @@ func (client *Client) DescribeAssetsScaProcessNumWithOptions(request *DescribeAs
 
 // Summary:
 //
-// Queries the number of Java processes in an asset by using the asset fingerprints feature of Security Center.
+// Queries the number of Java processes in assets by using the Asset Fingerprints feature of Security Center.
 //
 // @param request - DescribeAssetsScaProcessNumRequest
 //
@@ -15474,6 +15578,10 @@ func (client *Client) DescribeAssetsSecurityEventSummaryWithOptions(request *Des
 
 	if !dara.IsNil(request.ContainerFieldValue) {
 		query["ContainerFieldValue"] = request.ContainerFieldValue
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -15717,6 +15825,10 @@ func (client *Client) DescribeAttestorsWithOptions(request *DescribeAttestorsReq
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -16011,6 +16123,10 @@ func (client *Client) DescribeBackUpExportInfoWithOptions(request *DescribeBackU
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -16073,6 +16189,10 @@ func (client *Client) DescribeBackupClientsWithOptions(request *DescribeBackupCl
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SupportRegionId) {
 		query["SupportRegionId"] = request.SupportRegionId
 	}
@@ -16155,6 +16275,10 @@ func (client *Client) DescribeBackupFilesWithOptions(request *DescribeBackupFile
 		query["Path"] = request.Path
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SnapshotHash) {
 		query["SnapshotHash"] = request.SnapshotHash
 	}
@@ -16231,6 +16355,10 @@ func (client *Client) DescribeBackupMachineStatusWithOptions(request *DescribeBa
 
 	if !dara.IsNil(request.PolicyVersion) {
 		query["PolicyVersion"] = request.PolicyVersion
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Uuid) {
@@ -16311,6 +16439,10 @@ func (client *Client) DescribeBackupPoliciesWithOptions(request *DescribeBackupP
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Status) {
 		query["Status"] = request.Status
 	}
@@ -16358,7 +16490,7 @@ func (client *Client) DescribeBackupPolicies(request *DescribeBackupPoliciesRequ
 
 // Summary:
 //
-// Queries the details of an anti-ransomware protection policy for servers.
+// Queries the details of the anti-ransomware protection policy for a server.
 //
 // @param request - DescribeBackupPolicyRequest
 //
@@ -16375,6 +16507,10 @@ func (client *Client) DescribeBackupPolicyWithOptions(request *DescribeBackupPol
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Id) {
 		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -16402,7 +16538,7 @@ func (client *Client) DescribeBackupPolicyWithOptions(request *DescribeBackupPol
 
 // Summary:
 //
-// Queries the details of an anti-ransomware protection policy for servers.
+// Queries the details of the anti-ransomware protection policy for a server.
 //
 // @param request - DescribeBackupPolicyRequest
 //
@@ -16515,6 +16651,10 @@ func (client *Client) DescribeBinarySecurityPoliciesWithOptions(request *Describ
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -16642,7 +16782,7 @@ func (client *Client) DescribeBinarySecurityPolicy(request *DescribeBinarySecuri
 
 // Summary:
 //
-// Queries the IP addresses that are blocked by a defense rule against brute-force attacks.
+// Queries the records of IP addresses blocked by the anti-brute-force policy. These records represent successful blocks based on the anti-brute-force policy configured by the user.
 //
 // @param request - DescribeBruteForceRecordsRequest
 //
@@ -16675,6 +16815,10 @@ func (client *Client) DescribeBruteForceRecordsWithOptions(request *DescribeBrut
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -16710,7 +16854,7 @@ func (client *Client) DescribeBruteForceRecordsWithOptions(request *DescribeBrut
 
 // Summary:
 //
-// Queries the IP addresses that are blocked by a defense rule against brute-force attacks.
+// Queries the records of IP addresses blocked by the anti-brute-force policy. These records represent successful blocks based on the anti-brute-force policy configured by the user.
 //
 // @param request - DescribeBruteForceRecordsRequest
 //
@@ -16743,6 +16887,10 @@ func (client *Client) DescribeBruteForceSummaryWithOptions(request *DescribeBrut
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ResourceOwnerId) {
 		query["ResourceOwnerId"] = request.ResourceOwnerId
 	}
@@ -17221,6 +17369,10 @@ func (client *Client) DescribeChartListWithOptions(request *DescribeChartListReq
 		query["ReportId"] = request.ReportId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -17279,6 +17431,10 @@ func (client *Client) DescribeCheckEcsWarningsWithOptions(request *DescribeCheck
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -17347,6 +17503,10 @@ func (client *Client) DescribeCheckFixDetailsWithOptions(request *DescribeCheckF
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RiskId) {
@@ -17458,6 +17618,10 @@ func (client *Client) DescribeCheckWarningCountWithOptions(request *DescribeChec
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.CheckId) {
 		query["CheckId"] = request.CheckId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RiskId) {
@@ -17740,6 +17904,10 @@ func (client *Client) DescribeCheckWarningSummaryWithOptions(request *DescribeCh
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RiskName) {
@@ -18380,7 +18548,7 @@ func (client *Client) DescribeCloudVendorAccountAKList(request *DescribeCloudVen
 
 // Summary:
 //
-// # Get the cloud product access template for vendors
+// Queries the product integration template configurations for cloud vendors in Agentic SOC.
 //
 // @param request - DescribeCloudVendorProductTemplateConfigRequest
 //
@@ -18397,6 +18565,10 @@ func (client *Client) DescribeCloudVendorProductTemplateConfigWithOptions(reques
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Vendor) {
@@ -18428,7 +18600,7 @@ func (client *Client) DescribeCloudVendorProductTemplateConfigWithOptions(reques
 
 // Summary:
 //
-// # Get the cloud product access template for vendors
+// Queries the product integration template configurations for cloud vendors in Agentic SOC.
 //
 // @param request - DescribeCloudVendorProductTemplateConfigRequest
 //
@@ -18504,7 +18676,7 @@ func (client *Client) DescribeCloudVendorTrialConfig(request *DescribeCloudVendo
 
 // Summary:
 //
-// Queries cluster information by cluster ID.
+// Queries cluster information based on the cluster ID.
 //
 // @param request - DescribeClusterBasicInfoRequest
 //
@@ -18521,6 +18693,10 @@ func (client *Client) DescribeClusterBasicInfoWithOptions(request *DescribeClust
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterId) {
 		query["ClusterId"] = request.ClusterId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TargetType) {
@@ -18556,7 +18732,7 @@ func (client *Client) DescribeClusterBasicInfoWithOptions(request *DescribeClust
 
 // Summary:
 //
-// Queries cluster information by cluster ID.
+// Queries cluster information based on the cluster ID.
 //
 // @param request - DescribeClusterBasicInfoRequest
 //
@@ -18599,6 +18775,10 @@ func (client *Client) DescribeClusterHostSecuritySummaryWithOptions(request *Des
 
 	if !dara.IsNil(request.ContainerFieldValue) {
 		query["ContainerFieldValue"] = request.ContainerFieldValue
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -18699,6 +18879,10 @@ func (client *Client) DescribeClusterImageSecuritySummaryWithOptions(request *De
 		query["ImageTag"] = request.ImageTag
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ResourceOwnerId) {
 		query["ResourceOwnerId"] = request.ResourceOwnerId
 	}
@@ -18765,6 +18949,10 @@ func (client *Client) DescribeClusterInfoListWithOptions(request *DescribeCluste
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Target) {
 		query["Target"] = request.Target
 	}
@@ -18839,6 +19027,10 @@ func (client *Client) DescribeClusterNetworkWithOptions(request *DescribeCluster
 		query["EndTime"] = request.EndTime
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.StartTime) {
 		query["StartTime"] = request.StartTime
 	}
@@ -18909,6 +19101,10 @@ func (client *Client) DescribeClusterScannerListWithOptions(request *DescribeClu
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.StatusList) {
 		query["StatusList"] = request.StatusList
 	}
@@ -18973,6 +19169,10 @@ func (client *Client) DescribeClusterVulStatisticsWithOptions(request *DescribeC
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterId) {
 		query["ClusterId"] = request.ClusterId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Types) {
@@ -19092,7 +19292,7 @@ func (client *Client) DescribeCommonOverallConfig(request *DescribeCommonOverall
 
 // Summary:
 //
-// Queries the configurations of features in proactive defense.
+// Queries the configuration of defense switches.
 //
 // @param request - DescribeCommonOverallConfigListRequest
 //
@@ -19107,6 +19307,10 @@ func (client *Client) DescribeCommonOverallConfigListWithOptions(request *Descri
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -19140,7 +19344,7 @@ func (client *Client) DescribeCommonOverallConfigListWithOptions(request *Descri
 
 // Summary:
 //
-// Queries the configurations of features in proactive defense.
+// Queries the configuration of defense switches.
 //
 // @param request - DescribeCommonOverallConfigListRequest
 //
@@ -19173,6 +19377,10 @@ func (client *Client) DescribeCommonTargetConfigWithOptions(request *DescribeCom
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -19383,6 +19591,10 @@ func (client *Client) DescribeContainerAppsWithOptions(request *DescribeContaine
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -19447,6 +19659,10 @@ func (client *Client) DescribeContainerCriteriaWithOptions(request *DescribeCont
 
 	if !dara.IsNil(request.IncludeMulticloud) {
 		query["IncludeMulticloud"] = request.IncludeMulticloud
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Value) {
@@ -19581,6 +19797,10 @@ func (client *Client) DescribeContainerGroupedFieldDetailWithOptions(request *De
 		query["GroupField"] = request.GroupField
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -19624,7 +19844,7 @@ func (client *Client) DescribeContainerGroupedFieldDetail(request *DescribeConta
 
 // Summary:
 //
-// Retrieves the list of container instance information.
+// Queries a list of container instances.
 //
 // @param request - DescribeContainerInstancesRequest
 //
@@ -19655,6 +19875,10 @@ func (client *Client) DescribeContainerInstancesWithOptions(request *DescribeCon
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -19680,7 +19904,7 @@ func (client *Client) DescribeContainerInstancesWithOptions(request *DescribeCon
 
 // Summary:
 //
-// Retrieves the list of container instance information.
+// Queries a list of container instances.
 //
 // @param request - DescribeContainerInstancesRequest
 //
@@ -19715,6 +19939,10 @@ func (client *Client) DescribeContainerScanConfigWithOptions(request *DescribeCo
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -19781,6 +20009,10 @@ func (client *Client) DescribeContainerServiceK8sClusterKritisStatusWithOptions(
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterId) {
 		query["ClusterId"] = request.ClusterId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -19861,6 +20093,10 @@ func (client *Client) DescribeContainerServiceK8sClusterNamespacesWithOptions(re
 		query["ClusterId"] = request.ClusterId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ResourceOwnerId) {
 		query["ResourceOwnerId"] = request.ResourceOwnerId
 	}
@@ -19931,6 +20167,10 @@ func (client *Client) DescribeContainerServiceK8sClustersWithOptions(request *De
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ResourceOwnerId) {
 		query["ResourceOwnerId"] = request.ResourceOwnerId
 	}
@@ -20003,6 +20243,10 @@ func (client *Client) DescribeContainerStatisticsWithOptions(request *DescribeCo
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterId) {
 		query["ClusterId"] = request.ClusterId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -20093,6 +20337,10 @@ func (client *Client) DescribeContainerTagsWithOptions(request *DescribeContaine
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -20336,7 +20584,7 @@ func (client *Client) DescribeCriteria(request *DescribeCriteriaRequest) (_resul
 
 // Summary:
 //
-// Queries the list of servers on which the custom defense rule against brute-force attacks takes effect.
+// Queries the list of servers on which custom rules against brute-force attacks take effect.
 //
 // @param request - DescribeCustomBlockInstancesRequest
 //
@@ -20365,6 +20613,10 @@ func (client *Client) DescribeCustomBlockInstancesWithOptions(request *DescribeC
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -20400,7 +20652,7 @@ func (client *Client) DescribeCustomBlockInstancesWithOptions(request *DescribeC
 
 // Summary:
 //
-// Queries the list of servers on which the custom defense rule against brute-force attacks takes effect.
+// Queries the list of servers on which custom rules against brute-force attacks take effect.
 //
 // @param request - DescribeCustomBlockInstancesRequest
 //
@@ -20443,6 +20695,10 @@ func (client *Client) DescribeCustomBlockRecordsWithOptions(request *DescribeCus
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -20671,6 +20927,10 @@ func (client *Client) DescribeCustomizedDictWithOptions(request *DescribeCustomi
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -20733,6 +20993,10 @@ func (client *Client) DescribeCustomizedDictUploadInfoWithOptions(request *Descr
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -20947,6 +21211,10 @@ func (client *Client) DescribeDataSourceWithOptions(request *DescribeDataSourceR
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -21009,6 +21277,10 @@ func (client *Client) DescribeDefaultKeyInfoWithOptions(request *DescribeDefault
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -21141,6 +21413,10 @@ func (client *Client) DescribeDingTalkWithOptions(request *DescribeDingTalkReque
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleActionName) {
 		query["RuleActionName"] = request.RuleActionName
 	}
@@ -21203,6 +21479,10 @@ func (client *Client) DescribeDomainCountWithOptions(request *DescribeDomainCoun
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -21271,6 +21551,10 @@ func (client *Client) DescribeDomainDetailWithOptions(request *DescribeDomainDet
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.DomainName) {
 		query["DomainName"] = request.DomainName
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -21355,6 +21639,10 @@ func (client *Client) DescribeDomainListWithOptions(request *DescribeDomainListR
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -21425,6 +21713,10 @@ func (client *Client) DescribeDomainSecureAlarmListWithOptions(request *Describe
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -21493,6 +21785,10 @@ func (client *Client) DescribeDomainSecureRiskListWithOptions(request *DescribeD
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -21631,6 +21927,10 @@ func (client *Client) DescribeDomainSecureStatisticsWithOptions(request *Describ
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -21695,6 +21995,10 @@ func (client *Client) DescribeDomainSecureSuggestsWithOptions(request *DescribeD
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -21765,6 +22069,10 @@ func (client *Client) DescribeDomainSecureVulListWithOptions(request *DescribeDo
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -22283,6 +22591,10 @@ func (client *Client) DescribeExcludeSystemPathWithOptions(request *DescribeExcl
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -22392,7 +22704,7 @@ func (client *Client) DescribeExportInfo(request *DescribeExportInfoRequest) (_r
 
 // Summary:
 //
-// Queries the weak password risks of a specified exposed server.
+// Queries the weak password risks of specified exposed servers.
 //
 // @param request - DescribeExposedCheckWarningRequest
 //
@@ -22409,6 +22721,10 @@ func (client *Client) DescribeExposedCheckWarningWithOptions(request *DescribeEx
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TypeName) {
@@ -22444,7 +22760,7 @@ func (client *Client) DescribeExposedCheckWarningWithOptions(request *DescribeEx
 
 // Summary:
 //
-// Queries the weak password risks of a specified exposed server.
+// Queries the weak password risks of specified exposed servers.
 //
 // @param request - DescribeExposedCheckWarningRequest
 //
@@ -23004,7 +23320,7 @@ func (client *Client) DescribeFixUsedCount(request *DescribeFixUsedCountRequest)
 
 // Summary:
 //
-// Queries the list of prerequisite patches that must be installed for a specified Windows system vulnerability.
+// Queries the list of prerequisite patches required for a specified Windows system vulnerability.
 //
 // @param request - DescribeFrontVulPatchListRequest
 //
@@ -23029,6 +23345,10 @@ func (client *Client) DescribeFrontVulPatchListWithOptions(request *DescribeFron
 
 	if !dara.IsNil(request.OperateType) {
 		query["OperateType"] = request.OperateType
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Type) {
@@ -23060,7 +23380,7 @@ func (client *Client) DescribeFrontVulPatchListWithOptions(request *DescribeFron
 
 // Summary:
 //
-// Queries the list of prerequisite patches that must be installed for a specified Windows system vulnerability.
+// Queries the list of prerequisite patches required for a specified Windows system vulnerability.
 //
 // @param request - DescribeFrontVulPatchListRequest
 //
@@ -23107,6 +23427,10 @@ func (client *Client) DescribeGraph4InvestigationOnlineWithOptions(request *Desc
 
 	if !dara.IsNil(request.Namespace) {
 		query["Namespace"] = request.Namespace
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.VertexId) {
@@ -23173,6 +23497,10 @@ func (client *Client) DescribeGroupStructWithOptions(request *DescribeGroupStruc
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -23259,6 +23587,10 @@ func (client *Client) DescribeGroupedContainerInstancesWithOptions(request *Desc
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -23481,6 +23813,10 @@ func (client *Client) DescribeGroupedMaliciousFilesWithOptions(request *Describe
 		query["RepoRegionId"] = request.RepoRegionId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ScanRange) {
 		query["ScanRange"] = request.ScanRange
 	}
@@ -23545,6 +23881,10 @@ func (client *Client) DescribeGroupedTagsWithOptions(request *DescribeGroupedTag
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.MachineTypes) {
 		query["MachineTypes"] = request.MachineTypes
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -23743,6 +24083,10 @@ func (client *Client) DescribeHcExportInfoWithOptions(request *DescribeHcExportI
 		query["ExportId"] = request.ExportId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -23786,7 +24130,7 @@ func (client *Client) DescribeHcExportInfo(request *DescribeHcExportInfoRequest)
 
 // Summary:
 //
-// Queries the number of honeypot instance authorizations.
+// Queries the number of authorizations for honeypot instances.
 //
 // @param request - DescribeHoneyPotAuthRequest
 //
@@ -23803,6 +24147,10 @@ func (client *Client) DescribeHoneyPotAuthWithOptions(request *DescribeHoneyPotA
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -23830,7 +24178,7 @@ func (client *Client) DescribeHoneyPotAuthWithOptions(request *DescribeHoneyPotA
 
 // Summary:
 //
-// Queries the number of honeypot instance authorizations.
+// Queries the number of authorizations for honeypot instances.
 //
 // @param request - DescribeHoneyPotAuthRequest
 //
@@ -23869,6 +24217,10 @@ func (client *Client) DescribeHoneyPotSuspStatisticsWithOptions(request *Describ
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.StatisticsDays) {
@@ -23922,7 +24274,7 @@ func (client *Client) DescribeHoneyPotSuspStatistics(request *DescribeHoneyPotSu
 
 // Summary:
 //
-// Queries the list of proxy clusters by using paging.
+// Queries the proxy cluster list by using paging in a paged query.
 //
 // @param request - DescribeHybridProxyClusterListRequest
 //
@@ -23947,6 +24299,10 @@ func (client *Client) DescribeHybridProxyClusterListWithOptions(request *Describ
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -23974,7 +24330,7 @@ func (client *Client) DescribeHybridProxyClusterListWithOptions(request *Describ
 
 // Summary:
 //
-// Queries the list of proxy clusters by using paging.
+// Queries the proxy cluster list by using paging in a paged query.
 //
 // @param request - DescribeHybridProxyClusterListRequest
 //
@@ -24025,6 +24381,10 @@ func (client *Client) DescribeHybridProxyLinkedClientListWithOptions(request *De
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Uuid) {
@@ -24101,6 +24461,10 @@ func (client *Client) DescribeHybridProxyListWithOptions(request *DescribeHybrid
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -24163,6 +24527,10 @@ func (client *Client) DescribeHybridProxyPolicyWithOptions(request *DescribeHybr
 		query["ClusterName"] = request.ClusterName
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -24221,6 +24589,10 @@ func (client *Client) DescribeIdcAssetCriteriaWithOptions(request *DescribeIdcAs
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Status) {
 		query["Status"] = request.Status
 	}
@@ -24297,6 +24669,10 @@ func (client *Client) DescribeIdcProbeListWithOptions(request *DescribeIdcProbeL
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Status) {
@@ -24385,6 +24761,10 @@ func (client *Client) DescribeIdcProbeScanResultListWithOptions(request *Describ
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Status) {
 		query["Status"] = request.Status
 	}
@@ -24465,6 +24845,10 @@ func (client *Client) DescribeImageWithOptions(request *DescribeImageRequest, ru
 
 	if !dara.IsNil(request.ImageTag) {
 		query["ImageTag"] = request.ImageTag
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -24551,6 +24935,10 @@ func (client *Client) DescribeImageBaselineCheckResultWithOptions(request *Descr
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RiskLevel) {
@@ -24641,6 +25029,10 @@ func (client *Client) DescribeImageBaselineCheckSummaryWithOptions(request *Desc
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RiskLevel) {
@@ -43392,7 +43784,7 @@ func (client *Client) GetCheckCountStatistic(request *GetCheckCountStatisticRequ
 
 // Summary:
 //
-// Queries the details of a cloud platform configuration check item.
+// Retrieves the details of a cloud platform configuration check item.
 //
 // @param request - GetCheckDetailRequest
 //
@@ -43448,7 +43840,7 @@ func (client *Client) GetCheckDetailWithOptions(request *GetCheckDetailRequest, 
 
 // Summary:
 //
-// Queries the details of a cloud platform configuration check item.
+// Retrieves the details of a cloud platform configuration check item.
 //
 // @param request - GetCheckDetailRequest
 //
@@ -45130,7 +45522,7 @@ func (client *Client) GetDataTrend(request *GetDataTrendRequest) (_result *GetDa
 
 // Summary:
 //
-// Queries the number of alerts handled by precision defense and web tamper-proofing.
+// Queries the number of alerts handled by precise defense and web tamper-proofing.
 //
 // @param request - GetDefenceCountRequest
 //
@@ -45174,7 +45566,7 @@ func (client *Client) GetDefenceCountWithOptions(request *GetDefenceCountRequest
 
 // Summary:
 //
-// Queries the number of alerts handled by precision defense and web tamper-proofing.
+// Queries the number of alerts handled by precise defense and web tamper-proofing.
 //
 // @param request - GetDefenceCountRequest
 //
@@ -54712,7 +55104,7 @@ func (client *Client) ListCheckRule(request *ListCheckRuleRequest) (_result *Lis
 
 // Summary:
 //
-// Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.
+// Queries all instances under a Cloud Security Posture Management (CSPM) rule.
 //
 // @param request - ListCheckRuleInstanceRequest
 //
@@ -54752,7 +55144,7 @@ func (client *Client) ListCheckRuleInstanceWithOptions(request *ListCheckRuleIns
 
 // Summary:
 //
-// Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.
+// Queries all instances under a Cloud Security Posture Management (CSPM) rule.
 //
 // @param request - ListCheckRuleInstanceRequest
 //
@@ -55304,11 +55696,11 @@ func (client *Client) ListCloudAssetInstances(request *ListCloudAssetInstancesRe
 
 // Summary:
 //
-// Gets the list of cloud product configuration rule operators.
+// Retrieves the list of cloud product configuration rule operators.
 //
 // Description:
 //
-// Gets the list of cloud asset data operators.
+// Get the list of cloud asset data operators.
 //
 // @param request - ListCloudAssetMatchOperatorsRequest
 //
@@ -55356,11 +55748,11 @@ func (client *Client) ListCloudAssetMatchOperatorsWithOptions(request *ListCloud
 
 // Summary:
 //
-// Gets the list of cloud product configuration rule operators.
+// Retrieves the list of cloud product configuration rule operators.
 //
 // Description:
 //
-// Gets the list of cloud asset data operators.
+// Get the list of cloud asset data operators.
 //
 // @param request - ListCloudAssetMatchOperatorsRequest
 //
@@ -69965,7 +70357,7 @@ func (client *Client) OperateSuspiciousOverallConfig(request *OperateSuspiciousO
 
 // Summary:
 //
-// Manages the defense scope of proactive defense.
+// Manages the protection scope of proactive defense.
 //
 // @param request - OperateSuspiciousTargetConfigRequest
 //
@@ -70029,7 +70421,7 @@ func (client *Client) OperateSuspiciousTargetConfigWithOptions(request *OperateS
 
 // Summary:
 //
-// Manages the defense scope of proactive defense.
+// Manages the protection scope of proactive defense.
 //
 // @param request - OperateSuspiciousTargetConfigRequest
 //
@@ -72113,7 +72505,7 @@ func (client *Client) ReleaseSasInstance(request *ReleaseSasInstanceRequest) (_r
 
 // Summary:
 //
-// Removes the instance-level whitelist status.
+// Removes the instance-level allowlist status.
 //
 // @param request - RemoveCheckInstanceResultWhiteListRequest
 //
@@ -72165,7 +72557,7 @@ func (client *Client) RemoveCheckInstanceResultWhiteListWithOptions(request *Rem
 
 // Summary:
 //
-// Removes the instance-level whitelist status.
+// Removes the instance-level allowlist status.
 //
 // @param request - RemoveCheckInstanceResultWhiteListRequest
 //
@@ -74454,7 +74846,7 @@ func (client *Client) SubmitFeedback(request *SubmitFeedbackRequest) (_result *S
 
 // Summary:
 //
-// Submits a remediation task for risky check items in cloud product configuration checks, or rolls back a remediation task that has been executed.
+// Submits a repair task for risky check items in cloud service configuration checks, or rolls back an executed repair task.
 //
 // @param request - SubmitOperationTaskRequest
 //
@@ -74522,7 +74914,7 @@ func (client *Client) SubmitOperationTaskWithOptions(request *SubmitOperationTas
 
 // Summary:
 //
-// Submits a remediation task for risky check items in cloud product configuration checks, or rolls back a remediation task that has been executed.
+// Submits a repair task for risky check items in cloud service configuration checks, or rolls back an executed repair task.
 //
 // @param request - SubmitOperationTaskRequest
 //
@@ -75903,7 +76295,7 @@ func (client *Client) UpdateCheckScopeConfig(request *UpdateCheckScopeConfigRequ
 
 // Summary:
 //
-// Modifies the alert settings for a server.
+// Modifies the alert settings for servers.
 //
 // @param request - UpdateClientAlertModeRequest
 //
@@ -75955,7 +76347,7 @@ func (client *Client) UpdateClientAlertModeWithOptions(request *UpdateClientAler
 
 // Summary:
 //
-// Modifies the alert settings for a server.
+// Modifies the alert settings for servers.
 //
 // @param request - UpdateClientAlertModeRequest
 //
@@ -75973,7 +76365,7 @@ func (client *Client) UpdateClientAlertMode(request *UpdateClientAlertModeReques
 
 // Summary:
 //
-// Modifies the general switch configuration.
+// Modifies the configuration of a general switch.
 //
 // @param request - UpdateCommonSwitchConfigRequest
 //
@@ -76025,7 +76417,7 @@ func (client *Client) UpdateCommonSwitchConfigWithOptions(request *UpdateCommonS
 
 // Summary:
 //
-// Modifies the general switch configuration.
+// Modifies the configuration of a general switch.
 //
 // @param request - UpdateCommonSwitchConfigRequest
 //
@@ -79417,7 +79809,7 @@ func (client *Client) ValidateHcWarnings(request *ValidateHcWarningsRequest) (_r
 
 // Summary:
 //
-// Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.
+// Validates whether the configuration information entered by the user meets the requirements of the corresponding parameter configurations.
 //
 // @param tmpReq - VerifyCheckCustomConfigRequest
 //
@@ -79487,7 +79879,7 @@ func (client *Client) VerifyCheckCustomConfigWithOptions(tmpReq *VerifyCheckCust
 
 // Summary:
 //
-// Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.
+// Validates whether the configuration information entered by the user meets the requirements of the corresponding parameter configurations.
 //
 // @param request - VerifyCheckCustomConfigRequest
 //

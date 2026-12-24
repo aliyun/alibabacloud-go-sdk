@@ -21,6 +21,8 @@ type iDescribeIdcProbeScanResultListRequest interface {
 	GetLogicalExp() *string
 	SetPageSize(v int32) *DescribeIdcProbeScanResultListRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeIdcProbeScanResultListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v string) *DescribeIdcProbeScanResultListRequest
 	GetStatus() *string
 }
@@ -69,7 +71,8 @@ type DescribeIdcProbeScanResultListRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The status list of the corresponding probes. Separate multiple values with commas. Valid values:
 	//
 	// - **0**: active
@@ -120,6 +123,10 @@ func (s *DescribeIdcProbeScanResultListRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeIdcProbeScanResultListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeIdcProbeScanResultListRequest) GetStatus() *string {
 	return s.Status
 }
@@ -151,6 +158,11 @@ func (s *DescribeIdcProbeScanResultListRequest) SetLogicalExp(v string) *Describ
 
 func (s *DescribeIdcProbeScanResultListRequest) SetPageSize(v int32) *DescribeIdcProbeScanResultListRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeIdcProbeScanResultListRequest) SetResourceDirectoryAccountId(v int64) *DescribeIdcProbeScanResultListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

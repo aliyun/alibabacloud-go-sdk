@@ -11,6 +11,8 @@ type iDescribeContainerServiceK8sClusterNamespacesRequest interface {
 	GoString() string
 	SetClusterId(v string) *DescribeContainerServiceK8sClusterNamespacesRequest
 	GetClusterId() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeContainerServiceK8sClusterNamespacesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeContainerServiceK8sClusterNamespacesRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *DescribeContainerServiceK8sClusterNamespacesRequest
@@ -23,8 +25,9 @@ type DescribeContainerServiceK8sClusterNamespacesRequest struct {
 	// example:
 	//
 	// cf4435fefd45d4b1b8643f3a0bea3****
-	ClusterId       *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	ClusterId                  *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -45,6 +48,10 @@ func (s *DescribeContainerServiceK8sClusterNamespacesRequest) GetClusterId() *st
 	return s.ClusterId
 }
 
+func (s *DescribeContainerServiceK8sClusterNamespacesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeContainerServiceK8sClusterNamespacesRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -55,6 +62,11 @@ func (s *DescribeContainerServiceK8sClusterNamespacesRequest) GetSourceIp() *str
 
 func (s *DescribeContainerServiceK8sClusterNamespacesRequest) SetClusterId(v string) *DescribeContainerServiceK8sClusterNamespacesRequest {
 	s.ClusterId = &v
+	return s
+}
+
+func (s *DescribeContainerServiceK8sClusterNamespacesRequest) SetResourceDirectoryAccountId(v int64) *DescribeContainerServiceK8sClusterNamespacesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

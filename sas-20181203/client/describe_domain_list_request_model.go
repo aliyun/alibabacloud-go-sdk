@@ -17,6 +17,8 @@ type iDescribeDomainListRequest interface {
 	GetFuzzyDomain() *string
 	SetPageSize(v int32) *DescribeDomainListRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeDomainListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeDomainListRequest
 	GetSourceIp() *string
 }
@@ -49,7 +51,8 @@ type DescribeDomainListRequest struct {
 	// example:
 	//
 	// 10
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -82,6 +85,10 @@ func (s *DescribeDomainListRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeDomainListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeDomainListRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -103,6 +110,11 @@ func (s *DescribeDomainListRequest) SetFuzzyDomain(v string) *DescribeDomainList
 
 func (s *DescribeDomainListRequest) SetPageSize(v int32) *DescribeDomainListRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeDomainListRequest) SetResourceDirectoryAccountId(v int64) *DescribeDomainListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

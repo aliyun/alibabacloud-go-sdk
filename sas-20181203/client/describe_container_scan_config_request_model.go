@@ -11,6 +11,8 @@ type iDescribeContainerScanConfigRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeContainerScanConfigRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeContainerScanConfigRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeContainerScanConfigRequest struct {
@@ -23,7 +25,8 @@ type DescribeContainerScanConfigRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeContainerScanConfigRequest) String() string {
@@ -38,8 +41,17 @@ func (s *DescribeContainerScanConfigRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeContainerScanConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeContainerScanConfigRequest) SetLang(v string) *DescribeContainerScanConfigRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeContainerScanConfigRequest) SetResourceDirectoryAccountId(v int64) *DescribeContainerScanConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

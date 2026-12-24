@@ -9,6 +9,8 @@ type iDescribeCommonOverallConfigListRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeCommonOverallConfigListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeCommonOverallConfigListRequest
 	GetSourceIp() *string
 	SetTypeList(v []*string) *DescribeCommonOverallConfigListRequest
@@ -16,15 +18,14 @@ type iDescribeCommonOverallConfigListRequest interface {
 }
 
 type DescribeCommonOverallConfigListRequest struct {
-	// The source IP address of the request.
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
 	// 119.136.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The types of the configuration items.
-	//
-	// >  You can query up to 50 types at a time.
+	// The list of configuration types. A single query supports a maximum of 50 configuration types.
 	//
 	// This parameter is required.
 	TypeList []*string `json:"TypeList,omitempty" xml:"TypeList,omitempty" type:"Repeated"`
@@ -38,12 +39,21 @@ func (s DescribeCommonOverallConfigListRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeCommonOverallConfigListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeCommonOverallConfigListRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
 
 func (s *DescribeCommonOverallConfigListRequest) GetTypeList() []*string {
 	return s.TypeList
+}
+
+func (s *DescribeCommonOverallConfigListRequest) SetResourceDirectoryAccountId(v int64) *DescribeCommonOverallConfigListRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeCommonOverallConfigListRequest) SetSourceIp(v string) *DescribeCommonOverallConfigListRequest {

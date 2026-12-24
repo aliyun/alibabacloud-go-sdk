@@ -21,6 +21,8 @@ type iDescribeImageBaselineCheckResultRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribeImageBaselineCheckResultRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeImageBaselineCheckResultRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevel(v string) *DescribeImageBaselineCheckResultRequest
 	GetRiskLevel() *string
 	SetScanRange(v []*string) *DescribeImageBaselineCheckResultRequest
@@ -44,13 +46,13 @@ type DescribeImageBaselineCheckResultRequest struct {
 	//
 	// BaselineNameAlias
 	CriteriaType *string `json:"CriteriaType,omitempty" xml:"CriteriaType,omitempty"`
-	// The page number of the current page when paging in a paged query. Default value: 20, which indicates the first page.
+	// The page number of the current page during a paging query. Default value: 20, which indicates the first page.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The UUID of the image.
+	// The image UUID.
 	//
 	// This parameter is required.
 	//
@@ -68,19 +70,27 @@ type DescribeImageBaselineCheckResultRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of logon configuration entries to return on each page when paging in a paged query. Default value: **20**, which indicates that 20 logon configuration entries are displayed on each page.
+	// The number of logon configuration entries to return on each page during a paging query. Default value: **20**, which indicates that 20 logon configuration entries are returned on each page.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The risk level of the baselines to query. Separate multiple risk levels with commas (,). By default, all risk levels are queried. Valid values:
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
 	//
-	// - **high**: high risk
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
-	// - **medium**: medium risk
+	// example:
 	//
-	// - **low**: low risk
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The risk level of the baseline to query. Separate multiple levels with commas (,). By default, all levels are queried. Valid values:
+	//
+	// - **high**: high-risk
+	//
+	// - **medium**: medium-risk
+	//
+	// - **low**: low-risk
 	//
 	// example:
 	//
@@ -122,6 +132,10 @@ func (s *DescribeImageBaselineCheckResultRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeImageBaselineCheckResultRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageBaselineCheckResultRequest) GetRiskLevel() *string {
 	return s.RiskLevel
 }
@@ -157,6 +171,11 @@ func (s *DescribeImageBaselineCheckResultRequest) SetLang(v string) *DescribeIma
 
 func (s *DescribeImageBaselineCheckResultRequest) SetPageSize(v int32) *DescribeImageBaselineCheckResultRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeImageBaselineCheckResultRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageBaselineCheckResultRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

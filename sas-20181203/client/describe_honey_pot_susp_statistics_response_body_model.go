@@ -16,13 +16,10 @@ type iDescribeHoneyPotSuspStatisticsResponseBody interface {
 }
 
 type DescribeHoneyPotSuspStatisticsResponseBody struct {
-	// The ID of the request.
-	//
 	// example:
 	//
 	// 9E3969FA-5ACC-4256-9FDE-BB6918CD0410
-	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of the top 5 VPCs or assets ranked by the number of security alerts.
+	RequestId                      *string                                                                     `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	SuspHoneyPotStatisticsResponse []*DescribeHoneyPotSuspStatisticsResponseBodySuspHoneyPotStatisticsResponse `json:"SuspHoneyPotStatisticsResponse,omitempty" xml:"SuspHoneyPotStatisticsResponse,omitempty" type:"Repeated"`
 }
 
@@ -66,50 +63,26 @@ func (s *DescribeHoneyPotSuspStatisticsResponseBody) Validate() error {
 }
 
 type DescribeHoneyPotSuspStatisticsResponseBodySuspHoneyPotStatisticsResponse struct {
-	// The total number of security alerts on the asset.
-	//
 	// example:
 	//
 	// 8793
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The instance ID of the server.
-	//
-	// > This parameter is returned only when the **StatisticsKeyType*	- request parameter is set to **uuid**.
-	//
 	// example:
 	//
 	// i-p0whhoba24wd28p8****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the server.
-	//
-	// > This parameter is returned only when the **StatisticsKeyType*	- request parameter is set to **uuid**.
-	//
 	// example:
 	//
 	// abc-launch-advisor
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The queried Asset Type. Valid values:
-	//
-	// - **vpcInstanceId**: VPC-connected instance
-	//
-	// - **uuid**: server
-	//
 	// example:
 	//
 	// vpcInstanceId
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The instance ID of the VPC-connected instance.
-	//
-	// > This parameter is returned only when the **StatisticsKeyType*	- request parameter is set to **vpcInstanceId**.
-	//
 	// example:
 	//
 	// vpc-p0wwdsuutdyu1ygkt****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The name of the VPC-connected instance.
-	//
-	// > This parameter is returned only when the **StatisticsKeyType*	- request parameter is set to **vpcInstanceId**.
-	//
 	// example:
 	//
 	// abc01

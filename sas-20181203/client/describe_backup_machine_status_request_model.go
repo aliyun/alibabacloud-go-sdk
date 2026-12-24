@@ -13,6 +13,8 @@ type iDescribeBackupMachineStatusRequest interface {
 	GetPolicyId() *int64
 	SetPolicyVersion(v string) *DescribeBackupMachineStatusRequest
 	GetPolicyVersion() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeBackupMachineStatusRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuid(v string) *DescribeBackupMachineStatusRequest
 	GetUuid() *string
 }
@@ -37,7 +39,8 @@ type DescribeBackupMachineStatusRequest struct {
 	// example:
 	//
 	// 2.0.0
-	PolicyVersion *string `json:"PolicyVersion,omitempty" xml:"PolicyVersion,omitempty"`
+	PolicyVersion              *string `json:"PolicyVersion,omitempty" xml:"PolicyVersion,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The UUID of the server to query.
 	//
 	// >Call the [DescribeBackupPolicy](~~DescribeBackupPolicy~~) operation to obtain this parameter.
@@ -66,6 +69,10 @@ func (s *DescribeBackupMachineStatusRequest) GetPolicyVersion() *string {
 	return s.PolicyVersion
 }
 
+func (s *DescribeBackupMachineStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeBackupMachineStatusRequest) GetUuid() *string {
 	return s.Uuid
 }
@@ -77,6 +84,11 @@ func (s *DescribeBackupMachineStatusRequest) SetPolicyId(v int64) *DescribeBacku
 
 func (s *DescribeBackupMachineStatusRequest) SetPolicyVersion(v string) *DescribeBackupMachineStatusRequest {
 	s.PolicyVersion = &v
+	return s
+}
+
+func (s *DescribeBackupMachineStatusRequest) SetResourceDirectoryAccountId(v int64) *DescribeBackupMachineStatusRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

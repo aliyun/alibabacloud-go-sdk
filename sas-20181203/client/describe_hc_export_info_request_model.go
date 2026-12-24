@@ -11,6 +11,8 @@ type iDescribeHcExportInfoRequest interface {
 	GoString() string
 	SetExportId(v int64) *DescribeHcExportInfoRequest
 	GetExportId() *int64
+	SetResourceDirectoryAccountId(v int64) *DescribeHcExportInfoRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeHcExportInfoRequest struct {
@@ -23,7 +25,8 @@ type DescribeHcExportInfoRequest struct {
 	// example:
 	//
 	// 443285
-	ExportId *int64 `json:"ExportId,omitempty" xml:"ExportId,omitempty"`
+	ExportId                   *int64 `json:"ExportId,omitempty" xml:"ExportId,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeHcExportInfoRequest) String() string {
@@ -38,8 +41,17 @@ func (s *DescribeHcExportInfoRequest) GetExportId() *int64 {
 	return s.ExportId
 }
 
+func (s *DescribeHcExportInfoRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeHcExportInfoRequest) SetExportId(v int64) *DescribeHcExportInfoRequest {
 	s.ExportId = &v
+	return s
+}
+
+func (s *DescribeHcExportInfoRequest) SetResourceDirectoryAccountId(v int64) *DescribeHcExportInfoRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

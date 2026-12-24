@@ -9,11 +9,14 @@ type iDescribeDomainCountRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeDomainCountRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeDomainCountRequest
 	GetSourceIp() *string
 }
 
 type DescribeDomainCountRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -30,8 +33,17 @@ func (s DescribeDomainCountRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeDomainCountRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeDomainCountRequest) GetSourceIp() *string {
 	return s.SourceIp
+}
+
+func (s *DescribeDomainCountRequest) SetResourceDirectoryAccountId(v int64) *DescribeDomainCountRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeDomainCountRequest) SetSourceIp(v string) *DescribeDomainCountRequest {

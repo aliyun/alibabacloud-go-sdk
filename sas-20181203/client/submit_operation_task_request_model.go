@@ -28,7 +28,7 @@ type iSubmitOperationTaskRequest interface {
 type SubmitOperationTaskRequest struct {
 	// The ID of the check item.
 	//
-	// > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the check item ID.
+	// > You can call the [ListCheckResult](~~ListCheckResult~~) operation to retrieve the check item ID.
 	//
 	// This parameter is required.
 	//
@@ -36,37 +36,43 @@ type SubmitOperationTaskRequest struct {
 	//
 	// 132
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The task dimension for the submitted operation task. Valid values:
+	// The dimension of the operation task to submit. Valid values:
 	//
-	// - INSTANCE: instance dimension
+	// - INSTANCE: Instance dimension.
 	//
-	// - CHECK_ID: check item dimension
+	// - CHECK_ID: Check item dimension.
+	//
+	// This parameter is required. If this parameter is not specified, the service returns CspmParamIllegal (HTTP 400).
 	//
 	// example:
 	//
 	// CHECK_ID
 	DimensionType *string `json:"DimensionType,omitempty" xml:"DimensionType,omitempty"`
-	// The asset information required to submit instance tasks.
+	// The asset information required to submit the instance task.
 	OperationTaskInstances []*SubmitOperationTaskRequestOperationTaskInstances `json:"OperationTaskInstances,omitempty" xml:"OperationTaskInstances,omitempty" type:"Repeated"`
-	// The relation key associated with cross-page selection when submitting the operation.
+	// The association key for cross-page selection when submitting the operation.
 	//
-	// > Call the [CreateAssetSelectionConfig](~~CreateAssetSelectionConfig~~) operation and use the BusinessType field to obtain the relation key.
+	// > You can call the [CreateAssetSelectionConfig](~~CreateAssetSelectionConfig~~) operation and use the BusinessType field to obtain the association key.
 	//
 	// example:
 	//
 	// CSPM_OPERATION_RELATION_KEY_173***
 	RelationKey *string `json:"RelationKey,omitempty" xml:"RelationKey,omitempty"`
-	// The temporary parameters required for the remediation task.
+	// The temporary parameters required for the repair task.
 	RepairTempParam []*SubmitOperationTaskRequestRepairTempParam `json:"RepairTempParam,omitempty" xml:"RepairTempParam,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The task type for the submitted task. Valid values:
+	// The type of the task to submit. Valid values:
 	//
-	// - REPAIR: remediation task
+	// - REPAIR: Repair task.
 	//
-	// - ROLLBACK: rollback task
+	// - ROLLBACK: Rollback task.
 	//
 	// This parameter is required.
 	//
@@ -176,13 +182,13 @@ type SubmitOperationTaskRequestOperationTaskInstances struct {
 	//
 	// i-uf6533m4vuo3oa33****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The region ID of the server.
+	// The ID of the region where the server resides.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The task ID to roll back when performing a rollback task.
+	// The ID of the task to roll back.
 	//
 	// example:
 	//
@@ -192,13 +198,13 @@ type SubmitOperationTaskRequestOperationTaskInstances struct {
 	//
 	// - **0**: Alibaba Cloud asset
 	//
-	// - **1**: asset outside the cloud
+	// - **1**: Non-cloud asset
 	//
 	// - **2**: IDC asset
 	//
-	// - **3**, **4**, **5**, **7**: asset from another cloud provider
+	// - **3**, **4**, **5**, **7**: Assets on other clouds
 	//
-	// - **8**: lightweight asset
+	// - **8**: Lightweight asset
 	//
 	// example:
 	//
@@ -255,13 +261,13 @@ func (s *SubmitOperationTaskRequestOperationTaskInstances) Validate() error {
 }
 
 type SubmitOperationTaskRequestRepairTempParam struct {
-	// The name of the temporary remediation parameter.
+	// The name of the temporary repair parameter.
 	//
 	// example:
 	//
 	// IPPort
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The value of the temporary remediation parameter.
+	// The value of the temporary repair parameter.
 	//
 	// example:
 	//

@@ -42,7 +42,7 @@ type GetDefenceCountResponseBody struct {
 	//
 	// 89AD16CC-97EE-50F3-9B12-9E28E5C8****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The number of handled security alerts in Security Center.
+	// The number of security alerts handled by Security Center.
 	//
 	// example:
 	//

@@ -15,6 +15,8 @@ type iDescribeAffectedAssetsRequest interface {
 	GetLevels() *string
 	SetPageSize(v string) *DescribeAffectedAssetsRequest
 	GetPageSize() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeAffectedAssetsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeAffectedAssetsRequest struct {
@@ -43,7 +45,8 @@ type DescribeAffectedAssetsRequest struct {
 	// example:
 	//
 	// 10
-	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeAffectedAssetsRequest) String() string {
@@ -66,6 +69,10 @@ func (s *DescribeAffectedAssetsRequest) GetPageSize() *string {
 	return s.PageSize
 }
 
+func (s *DescribeAffectedAssetsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeAffectedAssetsRequest) SetCurrent(v string) *DescribeAffectedAssetsRequest {
 	s.Current = &v
 	return s
@@ -78,6 +85,11 @@ func (s *DescribeAffectedAssetsRequest) SetLevels(v string) *DescribeAffectedAss
 
 func (s *DescribeAffectedAssetsRequest) SetPageSize(v string) *DescribeAffectedAssetsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeAffectedAssetsRequest) SetResourceDirectoryAccountId(v int64) *DescribeAffectedAssetsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

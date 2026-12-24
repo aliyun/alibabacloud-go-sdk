@@ -23,6 +23,8 @@ type iDescribeContainerTagsRequest interface {
 	GetNamespace() *string
 	SetPageSize(v int32) *DescribeContainerTagsRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeContainerTagsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeContainerTagsRequest struct {
@@ -83,7 +85,8 @@ type DescribeContainerTagsRequest struct {
 	// example:
 	//
 	// 200
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeContainerTagsRequest) String() string {
@@ -122,6 +125,10 @@ func (s *DescribeContainerTagsRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeContainerTagsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeContainerTagsRequest) SetAppName(v string) *DescribeContainerTagsRequest {
 	s.AppName = &v
 	return s
@@ -154,6 +161,11 @@ func (s *DescribeContainerTagsRequest) SetNamespace(v string) *DescribeContainer
 
 func (s *DescribeContainerTagsRequest) SetPageSize(v int32) *DescribeContainerTagsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeContainerTagsRequest) SetResourceDirectoryAccountId(v int64) *DescribeContainerTagsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
