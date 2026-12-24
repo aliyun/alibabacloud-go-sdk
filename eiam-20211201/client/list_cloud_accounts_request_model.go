@@ -9,6 +9,10 @@ type iListCloudAccountsRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetCloudAccountHealth(v string) *ListCloudAccountsRequest
+	GetCloudAccountHealth() *string
+	SetCloudAccountNameStartsWith(v string) *ListCloudAccountsRequest
+	GetCloudAccountNameStartsWith() *string
 	SetFilter(v []*ListCloudAccountsRequestFilter) *ListCloudAccountsRequest
 	GetFilter() []*ListCloudAccountsRequestFilter
 	SetInstanceId(v string) *ListCloudAccountsRequest
@@ -17,9 +21,23 @@ type iListCloudAccountsRequest interface {
 	GetMaxResults() *int32
 	SetNextToken(v string) *ListCloudAccountsRequest
 	GetNextToken() *string
+	SetPrivilegeStatus(v string) *ListCloudAccountsRequest
+	GetPrivilegeStatus() *string
 }
 
 type ListCloudAccountsRequest struct {
+	// The health status of the cloud account. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.
+	//
+	// example:
+	//
+	// healthy
+	CloudAccountHealth *string `json:"CloudAccountHealth,omitempty" xml:"CloudAccountHealth,omitempty"`
+	// The prefix of the cloud account name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.
+	//
+	// example:
+	//
+	// prod
+	CloudAccountNameStartsWith *string `json:"CloudAccountNameStartsWith,omitempty" xml:"CloudAccountNameStartsWith,omitempty"`
 	// The filter conditions.
 	Filter []*ListCloudAccountsRequestFilter `json:"Filter,omitempty" xml:"Filter,omitempty" type:"Repeated"`
 	// The instance ID.
@@ -48,6 +66,12 @@ type ListCloudAccountsRequest struct {
 	//
 	// NTxxxxxexample
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The privilege status. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.
+	//
+	// example:
+	//
+	// enabled
+	PrivilegeStatus *string `json:"PrivilegeStatus,omitempty" xml:"PrivilegeStatus,omitempty"`
 }
 
 func (s ListCloudAccountsRequest) String() string {
@@ -56,6 +80,14 @@ func (s ListCloudAccountsRequest) String() string {
 
 func (s ListCloudAccountsRequest) GoString() string {
 	return s.String()
+}
+
+func (s *ListCloudAccountsRequest) GetCloudAccountHealth() *string {
+	return s.CloudAccountHealth
+}
+
+func (s *ListCloudAccountsRequest) GetCloudAccountNameStartsWith() *string {
+	return s.CloudAccountNameStartsWith
 }
 
 func (s *ListCloudAccountsRequest) GetFilter() []*ListCloudAccountsRequestFilter {
@@ -72,6 +104,20 @@ func (s *ListCloudAccountsRequest) GetMaxResults() *int32 {
 
 func (s *ListCloudAccountsRequest) GetNextToken() *string {
 	return s.NextToken
+}
+
+func (s *ListCloudAccountsRequest) GetPrivilegeStatus() *string {
+	return s.PrivilegeStatus
+}
+
+func (s *ListCloudAccountsRequest) SetCloudAccountHealth(v string) *ListCloudAccountsRequest {
+	s.CloudAccountHealth = &v
+	return s
+}
+
+func (s *ListCloudAccountsRequest) SetCloudAccountNameStartsWith(v string) *ListCloudAccountsRequest {
+	s.CloudAccountNameStartsWith = &v
+	return s
 }
 
 func (s *ListCloudAccountsRequest) SetFilter(v []*ListCloudAccountsRequestFilter) *ListCloudAccountsRequest {
@@ -91,6 +137,11 @@ func (s *ListCloudAccountsRequest) SetMaxResults(v int32) *ListCloudAccountsRequ
 
 func (s *ListCloudAccountsRequest) SetNextToken(v string) *ListCloudAccountsRequest {
 	s.NextToken = &v
+	return s
+}
+
+func (s *ListCloudAccountsRequest) SetPrivilegeStatus(v string) *ListCloudAccountsRequest {
+	s.PrivilegeStatus = &v
 	return s
 }
 

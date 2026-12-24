@@ -107,7 +107,7 @@ type ListApplicationsResponseBodyApplications struct {
 	//
 	// SAML Application
 	ApplicationName *string `json:"ApplicationName,omitempty" xml:"ApplicationName,omitempty"`
-	// The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.
+	// The scenarios of the application. A value of standard indicates a standard application, and a value of model_service indicates a model service application.
 	//
 	// example:
 	//
@@ -147,7 +147,7 @@ type ListApplicationsResponseBodyApplications struct {
 	//
 	// A test application
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The features supported by the application. The value is returned as a JSON array string. Valid values:
+	// The features supported by the application, returned as a JSON array string. Valid values:
 	//
 	// - sso: single sign-on.
 	//
@@ -155,7 +155,7 @@ type ListApplicationsResponseBodyApplications struct {
 	//
 	// - provision: account synchronization.
 	//
-	// - api_invoke: API publication.
+	// - api_invoke: API invocation.
 	//
 	// - m2m_client: M2M client capability.
 	//
@@ -179,7 +179,7 @@ type ListApplicationsResponseBodyApplications struct {
 	//
 	// https://img.alicdn.com/imgextra/i4/O1CN01lvYwpv1aGowQXDML9_!!6000000003303-0-tps-580-580.jpg
 	LogoUrl *string `json:"LogoUrl,omitempty" xml:"LogoUrl,omitempty"`
-	// The ServiceCode of the cloud service that manages the application template.
+	// The service code of the cloud service that manages the application template.
 	//
 	// example:
 	//

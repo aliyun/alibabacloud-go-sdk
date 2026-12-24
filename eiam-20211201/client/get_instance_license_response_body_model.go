@@ -16,7 +16,7 @@ type iGetInstanceLicenseResponseBody interface {
 }
 
 type GetInstanceLicenseResponseBody struct {
-	// The license information.
+	// The returned result.
 	License *GetInstanceLicenseResponseBodyLicense `json:"License,omitempty" xml:"License,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -258,13 +258,13 @@ func (s *GetInstanceLicenseResponseBodyLicense) Validate() error {
 }
 
 type GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail struct {
-	// The conditional access license status.
+	// The license status of conditional access.
 	//
 	// example:
 	//
 	// enabled
 	ConditionalAccessPolicyLicenseStatus *string `json:"ConditionalAccessPolicyLicenseStatus,omitempty" xml:"ConditionalAccessPolicyLicenseStatus,omitempty"`
-	// 一级identity_gateway模块状态，enabled表示已开通，disabled表示未开通。
+	// The license status of the identity security gateway.
 	//
 	// example:
 	//
@@ -306,19 +306,19 @@ type GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail struct {
 	//
 	// 10
 	PamActiveUserPurchasedQuota *int64 `json:"PamActiveUserPurchasedQuota,omitempty" xml:"PamActiveUserPurchasedQuota,omitempty"`
-	// Specifies whether elastic billing for PAM is enabled.
+	// Specifies whether elastic billing is enabled for PAM.
 	//
 	// example:
 	//
 	// true
 	PamElasticBillingEnabled *bool `json:"PamElasticBillingEnabled,omitempty" xml:"PamElasticBillingEnabled,omitempty"`
-	// The Privileged Access Management (PAM) license status.
+	// The license status of Privileged Access Management (PAM).
 	//
 	// example:
 	//
 	// enabled
 	PamLicenseStatus *string `json:"PamLicenseStatus,omitempty" xml:"PamLicenseStatus,omitempty"`
-	// The number of active users in the subscription plan.
+	// The number of active subscription users.
 	//
 	// example:
 	//

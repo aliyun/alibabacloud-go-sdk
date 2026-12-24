@@ -11,6 +11,10 @@ type iListCloudAccountRolesRequest interface {
 	GoString() string
 	SetCloudAccountId(v string) *ListCloudAccountRolesRequest
 	GetCloudAccountId() *string
+	SetCloudAccountRoleHealth(v string) *ListCloudAccountRolesRequest
+	GetCloudAccountRoleHealth() *string
+	SetCloudAccountRoleNameStartsWith(v string) *ListCloudAccountRolesRequest
+	GetCloudAccountRoleNameStartsWith() *string
 	SetFilter(v []*ListCloudAccountRolesRequestFilter) *ListCloudAccountRolesRequest
 	GetFilter() []*ListCloudAccountRolesRequestFilter
 	SetInstanceId(v string) *ListCloudAccountRolesRequest
@@ -19,6 +23,8 @@ type iListCloudAccountRolesRequest interface {
 	GetMaxResults() *int32
 	SetNextToken(v string) *ListCloudAccountRolesRequest
 	GetNextToken() *string
+	SetStatus(v string) *ListCloudAccountRolesRequest
+	GetStatus() *string
 }
 
 type ListCloudAccountRolesRequest struct {
@@ -30,6 +36,18 @@ type ListCloudAccountRolesRequest struct {
 	//
 	// ca_01kmegjc11qa1txxxxx
 	CloudAccountId *string `json:"CloudAccountId,omitempty" xml:"CloudAccountId,omitempty"`
+	// The health status of the cloud role. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.
+	//
+	// example:
+	//
+	// healthy
+	CloudAccountRoleHealth *string `json:"CloudAccountRoleHealth,omitempty" xml:"CloudAccountRoleHealth,omitempty"`
+	// The prefix of the cloud role name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.
+	//
+	// example:
+	//
+	// prod
+	CloudAccountRoleNameStartsWith *string `json:"CloudAccountRoleNameStartsWith,omitempty" xml:"CloudAccountRoleNameStartsWith,omitempty"`
 	// The filter conditions.
 	Filter []*ListCloudAccountRolesRequestFilter `json:"Filter,omitempty" xml:"Filter,omitempty" type:"Repeated"`
 	// The instance ID.
@@ -58,6 +76,12 @@ type ListCloudAccountRolesRequest struct {
 	//
 	// NTxxxxxexample
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The status of the cloud role. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.
+	//
+	// example:
+	//
+	// enabled
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 
 func (s ListCloudAccountRolesRequest) String() string {
@@ -70,6 +94,14 @@ func (s ListCloudAccountRolesRequest) GoString() string {
 
 func (s *ListCloudAccountRolesRequest) GetCloudAccountId() *string {
 	return s.CloudAccountId
+}
+
+func (s *ListCloudAccountRolesRequest) GetCloudAccountRoleHealth() *string {
+	return s.CloudAccountRoleHealth
+}
+
+func (s *ListCloudAccountRolesRequest) GetCloudAccountRoleNameStartsWith() *string {
+	return s.CloudAccountRoleNameStartsWith
 }
 
 func (s *ListCloudAccountRolesRequest) GetFilter() []*ListCloudAccountRolesRequestFilter {
@@ -88,8 +120,22 @@ func (s *ListCloudAccountRolesRequest) GetNextToken() *string {
 	return s.NextToken
 }
 
+func (s *ListCloudAccountRolesRequest) GetStatus() *string {
+	return s.Status
+}
+
 func (s *ListCloudAccountRolesRequest) SetCloudAccountId(v string) *ListCloudAccountRolesRequest {
 	s.CloudAccountId = &v
+	return s
+}
+
+func (s *ListCloudAccountRolesRequest) SetCloudAccountRoleHealth(v string) *ListCloudAccountRolesRequest {
+	s.CloudAccountRoleHealth = &v
+	return s
+}
+
+func (s *ListCloudAccountRolesRequest) SetCloudAccountRoleNameStartsWith(v string) *ListCloudAccountRolesRequest {
+	s.CloudAccountRoleNameStartsWith = &v
 	return s
 }
 
@@ -110,6 +156,11 @@ func (s *ListCloudAccountRolesRequest) SetMaxResults(v int32) *ListCloudAccountR
 
 func (s *ListCloudAccountRolesRequest) SetNextToken(v string) *ListCloudAccountRolesRequest {
 	s.NextToken = &v
+	return s
+}
+
+func (s *ListCloudAccountRolesRequest) SetStatus(v string) *ListCloudAccountRolesRequest {
+	s.Status = &v
 	return s
 }
 

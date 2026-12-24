@@ -10152,11 +10152,11 @@ func (client *Client) GetInstanceGlobalizationConfigWithContext(ctx context.Cont
 
 // Summary:
 //
-// Queries the active license information for an instance.
+// Queries the active license information of an instance.
 //
 // Description:
 //
-// Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+// Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
 //
 // @param request - GetInstanceLicenseRequest
 //
@@ -11544,7 +11544,7 @@ func (client *Client) ListApplicationTokensWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the details of one or more EIAM applications by using paging.
+// Queries the information of one or more EIAM applications by paging.
 //
 // @param request - ListApplicationsRequest
 //
@@ -12615,6 +12615,14 @@ func (client *Client) ListCloudAccountRolesWithContext(ctx context.Context, requ
 		query["CloudAccountId"] = request.CloudAccountId
 	}
 
+	if !dara.IsNil(request.CloudAccountRoleHealth) {
+		query["CloudAccountRoleHealth"] = request.CloudAccountRoleHealth
+	}
+
+	if !dara.IsNil(request.CloudAccountRoleNameStartsWith) {
+		query["CloudAccountRoleNameStartsWith"] = request.CloudAccountRoleNameStartsWith
+	}
+
 	if !dara.IsNil(request.Filter) {
 		query["Filter"] = request.Filter
 	}
@@ -12629,6 +12637,10 @@ func (client *Client) ListCloudAccountRolesWithContext(ctx context.Context, requ
 
 	if !dara.IsNil(request.NextToken) {
 		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["Status"] = request.Status
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -12671,6 +12683,14 @@ func (client *Client) ListCloudAccountsWithContext(ctx context.Context, request 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.CloudAccountHealth) {
+		query["CloudAccountHealth"] = request.CloudAccountHealth
+	}
+
+	if !dara.IsNil(request.CloudAccountNameStartsWith) {
+		query["CloudAccountNameStartsWith"] = request.CloudAccountNameStartsWith
+	}
+
 	if !dara.IsNil(request.Filter) {
 		query["Filter"] = request.Filter
 	}
@@ -12685,6 +12705,10 @@ func (client *Client) ListCloudAccountsWithContext(ctx context.Context, request 
 
 	if !dara.IsNil(request.NextToken) {
 		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.PrivilegeStatus) {
+		query["PrivilegeStatus"] = request.PrivilegeStatus
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -12727,6 +12751,10 @@ func (client *Client) ListCloudPermissionTemplatesWithContext(ctx context.Contex
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ApprovalExemptStatus) {
+		query["ApprovalExemptStatus"] = request.ApprovalExemptStatus
+	}
+
 	if !dara.IsNil(request.CloudAccountId) {
 		query["CloudAccountId"] = request.CloudAccountId
 	}
@@ -12757,6 +12785,10 @@ func (client *Client) ListCloudPermissionTemplatesWithContext(ctx context.Contex
 
 	if !dara.IsNil(request.NextToken) {
 		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["Status"] = request.Status
 	}
 
 	req := &openapiutil.OpenApiRequest{

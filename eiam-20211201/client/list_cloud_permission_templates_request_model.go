@@ -9,6 +9,8 @@ type iListCloudPermissionTemplatesRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetApprovalExemptStatus(v string) *ListCloudPermissionTemplatesRequest
+	GetApprovalExemptStatus() *string
 	SetCloudAccountId(v string) *ListCloudPermissionTemplatesRequest
 	GetCloudAccountId() *string
 	SetCloudPermissionTemplateNamePrefix(v string) *ListCloudPermissionTemplatesRequest
@@ -25,9 +27,17 @@ type iListCloudPermissionTemplatesRequest interface {
 	GetMaxResults() *int64
 	SetNextToken(v string) *ListCloudPermissionTemplatesRequest
 	GetNextToken() *string
+	SetStatus(v string) *ListCloudPermissionTemplatesRequest
+	GetStatus() *string
 }
 
 type ListCloudPermissionTemplatesRequest struct {
+	// The status of the approval exemption configuration. Valid values: enabled and disabled. If this parameter is omitted, this condition is not restricted and intersects with other conditions.
+	//
+	// example:
+	//
+	// enabled
+	ApprovalExemptStatus *string `json:"ApprovalExemptStatus,omitempty" xml:"ApprovalExemptStatus,omitempty"`
 	// The ID of the cloud account.
 	//
 	// This parameter is required.
@@ -80,6 +90,12 @@ type ListCloudPermissionTemplatesRequest struct {
 	//
 	// NTxxxxxexample
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is omitted, this condition is not restricted and intersects with other conditions.
+	//
+	// example:
+	//
+	// initializing
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 
 func (s ListCloudPermissionTemplatesRequest) String() string {
@@ -88,6 +104,10 @@ func (s ListCloudPermissionTemplatesRequest) String() string {
 
 func (s ListCloudPermissionTemplatesRequest) GoString() string {
 	return s.String()
+}
+
+func (s *ListCloudPermissionTemplatesRequest) GetApprovalExemptStatus() *string {
+	return s.ApprovalExemptStatus
 }
 
 func (s *ListCloudPermissionTemplatesRequest) GetCloudAccountId() *string {
@@ -120,6 +140,15 @@ func (s *ListCloudPermissionTemplatesRequest) GetMaxResults() *int64 {
 
 func (s *ListCloudPermissionTemplatesRequest) GetNextToken() *string {
 	return s.NextToken
+}
+
+func (s *ListCloudPermissionTemplatesRequest) GetStatus() *string {
+	return s.Status
+}
+
+func (s *ListCloudPermissionTemplatesRequest) SetApprovalExemptStatus(v string) *ListCloudPermissionTemplatesRequest {
+	s.ApprovalExemptStatus = &v
+	return s
 }
 
 func (s *ListCloudPermissionTemplatesRequest) SetCloudAccountId(v string) *ListCloudPermissionTemplatesRequest {
@@ -159,6 +188,11 @@ func (s *ListCloudPermissionTemplatesRequest) SetMaxResults(v int64) *ListCloudP
 
 func (s *ListCloudPermissionTemplatesRequest) SetNextToken(v string) *ListCloudPermissionTemplatesRequest {
 	s.NextToken = &v
+	return s
+}
+
+func (s *ListCloudPermissionTemplatesRequest) SetStatus(v string) *ListCloudPermissionTemplatesRequest {
+	s.Status = &v
 	return s
 }
 

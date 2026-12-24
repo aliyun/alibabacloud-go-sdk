@@ -62,7 +62,7 @@ type ListApplicationsRequest struct {
 	//
 	// ["Ram Account SSO"]
 	ApplicationIds []*string `json:"ApplicationIds,omitempty" xml:"ApplicationIds,omitempty" type:"Repeated"`
-	// The application name. Only left-side fuzzy matching is supported.
+	// The application name. Only left fuzzy matching is supported.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type ListApplicationsRequest struct {
 	ApplicationTemplateId *string `json:"ApplicationTemplateId,omitempty" xml:"ApplicationTemplateId,omitempty"`
 	// The application access authorization type. Valid values:
 	//
-	// - authorize_required: Explicit authorization is required for access.
+	// - authorize_required: Explicit authorization is required.
 	//
 	// - default_all: All members have access permissions by default.
 	//
@@ -100,7 +100,7 @@ type ListApplicationsRequest struct {
 	//
 	// enabled
 	M2MClientStatus *string `json:"M2MClientStatus,omitempty" xml:"M2MClientStatus,omitempty"`
-	// The ServiceCode of the cloud service that manages the application template.
+	// The service code of the cloud service that manages the application template.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type ListApplicationsRequest struct {
 	//
 	// true
 	ServiceManaged *bool `json:"ServiceManaged,omitempty" xml:"ServiceManaged,omitempty"`
-	// The SSO type search condition. Multiple types can be separated by commas (example: oauth2/m2m,oidc+oauth2/m2m).
+	// The SSO type search condition. Multiple types can be separated by commas (,). Example: oauth2/m2m,oidc+oauth2/m2m.
 	//
 	// example:
 	//
