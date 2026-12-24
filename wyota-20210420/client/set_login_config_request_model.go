@@ -9,6 +9,8 @@ type iSetLoginConfigRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetHideOrgIdPage(v bool) *SetLoginConfigRequest
+	GetHideOrgIdPage() *bool
 	SetMainBizType(v string) *SetLoginConfigRequest
 	GetMainBizType() *string
 	SetOfficeSiteId(v string) *SetLoginConfigRequest
@@ -18,6 +20,12 @@ type iSetLoginConfigRequest interface {
 }
 
 type SetLoginConfigRequest struct {
+	// 控制纳管软终端在登录流程中是否隐藏组织 ID 页面。取值：true（隐藏）、false（不隐藏，默认）。不传时保留分组原有配置。
+	//
+	// example:
+	//
+	// true
+	HideOrgIdPage *bool `json:"HideOrgIdPage,omitempty" xml:"HideOrgIdPage,omitempty"`
 	// The main business type.
 	//
 	// example:
@@ -46,6 +54,10 @@ func (s SetLoginConfigRequest) GoString() string {
 	return s.String()
 }
 
+func (s *SetLoginConfigRequest) GetHideOrgIdPage() *bool {
+	return s.HideOrgIdPage
+}
+
 func (s *SetLoginConfigRequest) GetMainBizType() *string {
 	return s.MainBizType
 }
@@ -56,6 +68,11 @@ func (s *SetLoginConfigRequest) GetOfficeSiteId() *string {
 
 func (s *SetLoginConfigRequest) GetTerminalGroupId() *string {
 	return s.TerminalGroupId
+}
+
+func (s *SetLoginConfigRequest) SetHideOrgIdPage(v bool) *SetLoginConfigRequest {
+	s.HideOrgIdPage = &v
+	return s
 }
 
 func (s *SetLoginConfigRequest) SetMainBizType(v string) *SetLoginConfigRequest {
