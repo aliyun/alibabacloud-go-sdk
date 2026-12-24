@@ -18,19 +18,10 @@ type iSubscriptionOp interface {
 }
 
 type SubscriptionOp struct {
-	// The operation type.
-	//
-	// example:
-	//
-	// create
 	Op *string `json:"op,omitempty" xml:"op,omitempty"`
-	// Required for create and update operations.
+	// create/update 必填
 	Payload *SubscriptionForModify `json:"payload,omitempty" xml:"payload,omitempty"`
-	// Required for update and remove operations.
-	//
-	// example:
-	//
-	// 7076c75c-c804-461e-975f-c6f9ed5af745
+	// update/remove 必填
 	Uuid *string `json:"uuid,omitempty" xml:"uuid,omitempty"`
 }
 

@@ -58,17 +58,17 @@ type IncidentResponsePlanForView struct {
 	//
 	// example:
 	//
-	// "针对支付服务不可用的紧急响应流程"
+	// "Emergency response process for payment service unavailability."
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Indicates whether the response plan is enabled.
+	// Specifies whether the response plan is enabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// A list of the IDs of associated escalation policies.
+	// The list of associated escalation policy IDs.
 	EscalationId []*string `json:"escalationId,omitempty" xml:"escalationId,omitempty" type:"Repeated"`
-	// The response pattern.
+	// The response mode.
 	//
 	// example:
 	//
@@ -80,9 +80,9 @@ type IncidentResponsePlanForView struct {
 	//
 	// "P1-Critical-Response-Plan"
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The push notification settings.
+	// The push settings.
 	PushingSetting *PushingSetting `json:"pushingSetting,omitempty" xml:"pushingSetting,omitempty"`
-	// The settings for repeated notifications.
+	// The recurring notification settings.
 	RepeatNotifySetting *RepeatNotifySetting `json:"repeatNotifySetting,omitempty" xml:"repeatNotifySetting,omitempty"`
 	// The source.
 	//
@@ -96,7 +96,7 @@ type IncidentResponsePlanForView struct {
 	//
 	// "ARMS"
 	SyncFromType *string `json:"syncFromType,omitempty" xml:"syncFromType,omitempty"`
-	// The type of the response plan.
+	// The response plan type.
 	//
 	// example:
 	//

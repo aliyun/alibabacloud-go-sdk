@@ -16,13 +16,13 @@ type iRepeatNotifySetting interface {
 }
 
 type RepeatNotifySetting struct {
-	// The state that ends the management event.
+	// The end incident state.
 	//
 	// example:
 	//
 	// "Resolved"
 	EndIncidentState *string `json:"endIncidentState,omitempty" xml:"endIncidentState,omitempty"`
-	// The interval between repeated notifications.
+	// The interval for recurring notifications.
 	//
 	// example:
 	//

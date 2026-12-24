@@ -16,11 +16,11 @@ type iIndexJsonKey interface {
 }
 
 type IndexJsonKey struct {
-	// Specifies whether the field contains Chinese characters.
+	// Specifies whether Chinese characters are included.
 	//
-	// - `true`: The field contains Chinese characters.
+	// - true: Chinese characters are included.
 	//
-	// - `false`: The field does not contain Chinese characters.
+	// - false: Chinese characters are not included.
 	//
 	// example:
 	//

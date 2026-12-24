@@ -18,24 +18,9 @@ type iIncidentResourceDetail interface {
 }
 
 type IncidentResourceDetail struct {
-	// An additional resource identifier.
-	//
-	// example:
-	//
-	// app-prod-web-01
-	ExtraId *string `json:"extraId,omitempty" xml:"extraId,omitempty"`
-	// The resource ID object.
-	//
-	// example:
-	//
-	// { "type": "ecs", "id": "i-bp1234567890abcdef" }
+	ExtraId    *string                `json:"extraId,omitempty" xml:"extraId,omitempty"`
 	ResourceId map[string]interface{} `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
-	// The resource type. This indicates the cloud product to which the resource belongs.
-	//
-	// example:
-	//
-	// ecs
-	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	Type       *string                `json:"type,omitempty" xml:"type,omitempty"`
 }
 
 func (s IncidentResourceDetail) String() string {

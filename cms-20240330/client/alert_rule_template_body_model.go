@@ -26,43 +26,43 @@ type iAlertRuleTemplateBody interface {
 }
 
 type AlertRuleTemplateBody struct {
-	// The template description.
+	// 模板描述
 	//
 	// example:
 	//
-	// Alert template for sustained CPU usage above 80%
+	// CPU 使用率持续高于 80% 的告警模板
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The business-level key-value labels. This is a JSON object string, such as {"env":"prod"}. The default value is an empty object. An empty string is equivalent to not passing this parameter.
+	// 业务级 key-value 标签，JSON 对象字符串，如 {"env":"prod"}，缺省为空对象；空串等价于不传
 	//
 	// example:
 	//
 	// {"env":"prod"}
 	Labels *string `json:"labels,omitempty" xml:"labels,omitempty"`
-	// The rule configurations. This is a v2 wire JSON object string, and the top level must include datasourceConfig.
+	// 规则配置，v2 wire JSON 对象字符串，顶层必须包含 datasourceConfig
 	//
 	// example:
 	//
 	// {"datasourceConfig":{"type":"PROMETHEUS","regionId":"cn-hangzhou"},"queryConfig":{"type":"PROMQL_QUERY","expr":"up == 0"}}
 	RuleConfigs *string `json:"ruleConfigs,omitempty" xml:"ruleConfigs,omitempty"`
-	// The scenario labels. This is a JSON array string, such as ["Runbook"]. The default value is an empty array. An empty string is equivalent to not passing this parameter.
+	// 场景标签，JSON 数组字符串，如 ["Runbook"]，缺省为空数组；空串等价于不传
 	//
 	// example:
 	//
 	// ["Runbook"]
 	Scenes *string `json:"scenes,omitempty" xml:"scenes,omitempty"`
-	// The schema version of the template. The default value is v2. v1 is rejected by the backend.
+	// 模板 schema 版本，缺省为 v2；v1 已被后端拒绝
 	//
 	// example:
 	//
 	// v2
 	SchemaVersion *string `json:"schemaVersion,omitempty" xml:"schemaVersion,omitempty"`
-	// The enabling status of the template. Valid values: 1: Enabled. 0: Disabled. Default value: 1.
+	// 模板启用状态：1 启用，0 禁用；缺省为 1
 	//
 	// example:
 	//
 	// 1
 	Status *int32 `json:"status,omitempty" xml:"status,omitempty"`
-	// The template name.
+	// 模板名称
 	//
 	// example:
 	//

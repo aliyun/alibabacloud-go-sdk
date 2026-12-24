@@ -32,54 +32,16 @@ type iIncidentStruct interface {
 }
 
 type IncidentStruct struct {
-	// The content of the event.
-	//
-	// example:
-	//
-	// Detected that the connection count of RDS instance rds-bp1234567890abcdef has reached 1000, triggering an alert.
-	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The list of escalation policies.
-	Escalations []*IncidentEscalationStruct `json:"escalations,omitempty" xml:"escalations,omitempty" type:"Repeated"`
-	// The unique ID of the event.
-	//
-	// example:
-	//
-	// incident-001
-	IncidentId *string `json:"incidentId,omitempty" xml:"incidentId,omitempty"`
-	// The associated incident plan.
-	IncidentPlan *IncidentPlanStruct `json:"incidentPlan,omitempty" xml:"incidentPlan,omitempty"`
-	// The details of the associated resource.
-	Resource *IncidentResourceDetail `json:"resource,omitempty" xml:"resource,omitempty"`
-	// The severity level of the event.
-	//
-	// example:
-	//
-	// P1
-	Severity *string `json:"severity,omitempty" xml:"severity,omitempty"`
-	// The current status.
-	//
-	// example:
-	//
-	// OPEN
-	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The timestamp.
-	//
-	// example:
-	//
-	// 1741234567890
-	Time *int64 `json:"time,omitempty" xml:"time,omitempty"`
-	// The title of the event.
-	//
-	// example:
-	//
-	// Excessively high database connection count.
-	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The user ID.
-	//
-	// example:
-	//
-	// user-12345
-	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+	Content      *string                     `json:"content,omitempty" xml:"content,omitempty"`
+	Escalations  []*IncidentEscalationStruct `json:"escalations,omitempty" xml:"escalations,omitempty" type:"Repeated"`
+	IncidentId   *string                     `json:"incidentId,omitempty" xml:"incidentId,omitempty"`
+	IncidentPlan *IncidentPlanStruct         `json:"incidentPlan,omitempty" xml:"incidentPlan,omitempty"`
+	Resource     *IncidentResourceDetail     `json:"resource,omitempty" xml:"resource,omitempty"`
+	Severity     *string                     `json:"severity,omitempty" xml:"severity,omitempty"`
+	Status       *string                     `json:"status,omitempty" xml:"status,omitempty"`
+	Time         *int64                      `json:"time,omitempty" xml:"time,omitempty"`
+	Title        *string                     `json:"title,omitempty" xml:"title,omitempty"`
+	UserId       *string                     `json:"userId,omitempty" xml:"userId,omitempty"`
 }
 
 func (s IncidentStruct) String() string {

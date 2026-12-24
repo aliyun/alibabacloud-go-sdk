@@ -34,55 +34,55 @@ type iObserveGroupDiscoverRulesPreview interface {
 }
 
 type ObserveGroupDiscoverRulesPreview struct {
-	// The global association catalog version used for this preview.
+	// 本次预览使用的全局关联目录版本。
 	//
 	// example:
 	//
 	// 03ac8b5b92cb9c2675119d64c31d2520c069647aa9b88979df1bb115472c02b4
 	CatalogRevision *string `json:"catalogRevision,omitempty" xml:"catalogRevision,omitempty"`
-	// The number of entities returned on this page.
+	// 本页返回实体数量。
 	//
 	// example:
 	//
 	// 10
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The primary entities, associated sub-entities, and total count by entity type.
+	// 按实体类型统计的主实体、关联子实体及总数。
 	EntitySummaries []*ObserveGroupEntitySummary `json:"entitySummaries,omitempty" xml:"entitySummaries,omitempty" type:"Repeated"`
-	// The total count after filtering by entity role, type, and keyword.
+	// 经实体角色、类型与关键词过滤后的总数。
 	//
 	// example:
 	//
 	// 12
 	FilteredCount *int32 `json:"filteredCount,omitempty" xml:"filteredCount,omitempty"`
-	// The list of matched entities on this page.
+	// 本页匹配实体列表。
 	Instances []*ObserveGroupInstance `json:"instances,omitempty" xml:"instances,omitempty" type:"Repeated"`
-	// The deduplicated count of primary entities.
+	// 去重后的主实体数量。
 	//
 	// example:
 	//
 	// 3
 	MainCount *int64 `json:"mainCount,omitempty" xml:"mainCount,omitempty"`
-	// The maximum number of entities returned on this page.
+	// 本页最多返回实体数量。
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The next page token, which is empty if there is no next page.
+	// 下一页令牌，空表示无下一页。
 	//
 	// example:
 	//
 	// eyJvZmZzZXQiOjEwLCJyZXF1ZXN0SGFzaCI6IjAzYWM4YjViOTJjYjljMjY3NTExOWQ2NGMzMWQyNTIwYzA2OTY0N2FhOWI4ODk3OWRmMWJiMTE1NDcyYzAyYjQifQ==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The deduplicated count of associated sub-entities.
+	// 去重后的关联子实体数量。
 	//
 	// example:
 	//
 	// 9
 	RelatedCount *int64 `json:"relatedCount,omitempty" xml:"relatedCount,omitempty"`
-	// The primary entities, associated sub-entities, and total count by rule.
+	// 按规则分别统计的主实体、关联子实体及总数。
 	RuleCounts []*ObserveGroupRuleCount `json:"ruleCounts,omitempty" xml:"ruleCounts,omitempty" type:"Repeated"`
-	// The deduplicated total count of entities.
+	// 去重后的实体总数。
 	//
 	// example:
 	//

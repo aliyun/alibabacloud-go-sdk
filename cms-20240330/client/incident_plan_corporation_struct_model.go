@@ -16,17 +16,7 @@ type iIncidentPlanCorporationStruct interface {
 }
 
 type IncidentPlanCorporationStruct struct {
-	// The channel name.
-	//
-	// example:
-	//
-	// ecs
 	Channel *string `json:"channel,omitempty" xml:"channel,omitempty"`
-	// The unique ID of the robot.
-	//
-	// example:
-	//
-	// robotId-cs-api-test
 	RobotId *string `json:"robotId,omitempty" xml:"robotId,omitempty"`
 }
 

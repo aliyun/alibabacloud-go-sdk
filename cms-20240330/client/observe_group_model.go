@@ -25,6 +25,8 @@ type iObserveGroup interface {
 	GetFavorited() *bool
 	SetGroupId(v string) *ObserveGroup
 	GetGroupId() *string
+	SetGroupKind(v string) *ObserveGroup
+	GetGroupKind() *string
 	SetGroupName(v string) *ObserveGroup
 	GetGroupName() *string
 	SetGroupType(v string) *ObserveGroup
@@ -70,6 +72,8 @@ type ObserveGroup struct {
 	Favorited *bool `json:"favorited,omitempty" xml:"favorited,omitempty"`
 	// 观测分组全局唯一 ID，格式 og-<16位hash>，指标/告警/控制台统一使用。
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
+	// og 为旧版观测分组（默认）；wog 为仅在所属 workspace Entity Store 内生效的观测分组。创建后不可变。
+	GroupKind *string `json:"groupKind,omitempty" xml:"groupKind,omitempty"`
 	// 观测分组名称（同 workspace 下唯一）。
 	GroupName *string `json:"groupName,omitempty" xml:"groupName,omitempty"`
 	// 观测分组类型。
@@ -136,6 +140,10 @@ func (s *ObserveGroup) GetFavorited() *bool {
 
 func (s *ObserveGroup) GetGroupId() *string {
 	return s.GroupId
+}
+
+func (s *ObserveGroup) GetGroupKind() *string {
+	return s.GroupKind
 }
 
 func (s *ObserveGroup) GetGroupName() *string {
@@ -227,6 +235,11 @@ func (s *ObserveGroup) SetFavorited(v bool) *ObserveGroup {
 
 func (s *ObserveGroup) SetGroupId(v string) *ObserveGroup {
 	s.GroupId = &v
+	return s
+}
+
+func (s *ObserveGroup) SetGroupKind(v string) *ObserveGroup {
+	s.GroupKind = &v
 	return s
 }
 

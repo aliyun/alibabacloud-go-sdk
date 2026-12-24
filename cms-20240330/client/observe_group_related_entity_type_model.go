@@ -28,49 +28,49 @@ type iObserveGroupRelatedEntityType interface {
 }
 
 type ObserveGroupRelatedEntityType struct {
-	// The Chinese name of the entity.
+	// 实体中文名称。
 	//
 	// example:
 	//
 	// RocketMQ Topic
 	CnName *string `json:"cnName,omitempty" xml:"cnName,omitempty"`
-	// The association direction, which is currently fixed as outgoing, indicating that associated entities are searched along the direct outgoing edges of the primary entity.
+	// 关联方向，当前固定为 outgoing，表示沿主实体的直接出边查找关联实体。
 	//
 	// example:
 	//
 	// outgoing
 	Direction *string `json:"direction,omitempty" xml:"direction,omitempty"`
-	// The entity domain.
+	// 实体域。
 	//
 	// example:
 	//
 	// acs
 	Domain *string `json:"domain,omitempty" xml:"domain,omitempty"`
-	// The English name of the entity.
+	// 实体英文名称。
 	//
 	// example:
 	//
 	// RocketMQ Topic
 	EnName *string `json:"enName,omitempty" xml:"enName,omitempty"`
-	// The CommonSchema group to which the entity belongs.
+	// 实体所属 CommonSchema group。
 	//
 	// example:
 	//
 	// acs-rocketmq
 	EntityGroup *string `json:"entityGroup,omitempty" xml:"entityGroup,omitempty"`
-	// The direct outgoing edge relationship, such as use, run_on, calls, or contains.
+	// 直接出边关系，use / run_on / calls / contains。
 	//
 	// example:
 	//
 	// contains
 	Relation *string `json:"relation,omitempty" xml:"relation,omitempty"`
-	// The associated entity type.
+	// 关联实体类型。
 	//
 	// example:
 	//
 	// acs.rocketmq.topic
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The effective CommonSchema version.
+	// 生效 CommonSchema 版本。
 	//
 	// example:
 	//

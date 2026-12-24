@@ -16,18 +16,8 @@ type iSlsQueryJoin interface {
 }
 
 type SlsQueryJoin struct {
-	// The list of join conditions for SLS query result sets, which defines the matching rules between multiple SLS query results for cross-logstore data association analysis.
-	//
-	// example:
-	//
-	// [{"lhsField":"$0.hostIp","operator":"==","rhsField":"$1.hostIp"}]
 	Conditions []*SlsJoinCondition `json:"conditions,omitempty" xml:"conditions,omitempty" type:"Repeated"`
-	// The set operation type: InnerJoin / LeftJoin / RightJoin / FullJoin / LeftExclude / RightExclude / CrossJoin / NoJoin / Concat.
-	//
-	// example:
-	//
-	// LEFT
-	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	Type       *string             `json:"type,omitempty" xml:"type,omitempty"`
 }
 
 func (s SlsQueryJoin) String() string {

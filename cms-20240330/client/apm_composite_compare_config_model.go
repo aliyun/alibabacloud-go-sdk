@@ -22,42 +22,18 @@ type iApmCompositeCompareConfig interface {
 }
 
 type ApmCompositeCompareConfig struct {
-	// The aggregate functions.
-	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// AVG
 	Aggregate *string `json:"aggregate,omitempty" xml:"aggregate,omitempty"`
-	// The comparison operator.
-	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// GT
+	// OUT_OF_BAND
 	Operator *string `json:"operator,omitempty" xml:"operator,omitempty"`
-	// The threshold.
-	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// 1
-	Threshold *float32 `json:"threshold,omitempty" xml:"threshold,omitempty"`
-	// The year-over-year time unit. This parameter takes effect only when operator is set to YOY_UP or YOY_DOWN.
-	//
-	// example:
-	//
-	// day
-	YoyTimeUnit *string `json:"yoyTimeUnit,omitempty" xml:"yoyTimeUnit,omitempty"`
-	// The year-over-year time value. This parameter takes effect only when operator is set to YOY_UP or YOY_DOWN.
-	//
-	// example:
-	//
-	// 1
-	YoyTimeValue *int32 `json:"yoyTimeValue,omitempty" xml:"yoyTimeValue,omitempty"`
+	Threshold    *float32 `json:"threshold,omitempty" xml:"threshold,omitempty"`
+	YoyTimeUnit  *string  `json:"yoyTimeUnit,omitempty" xml:"yoyTimeUnit,omitempty"`
+	YoyTimeValue *int32   `json:"yoyTimeValue,omitempty" xml:"yoyTimeValue,omitempty"`
 }
 
 func (s ApmCompositeCompareConfig) String() string {

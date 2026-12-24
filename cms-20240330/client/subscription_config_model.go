@@ -25,10 +25,6 @@ type SubscriptionConfig struct {
 	// - true: Subscribe.
 	//
 	// - false/null: Do not subscribe.
-	//
-	// example:
-	//
-	// false
 	SubscribeLegacyEvent *bool `json:"subscribeLegacyEvent,omitempty" xml:"subscribeLegacyEvent,omitempty"`
 	// The cross-workspace event routing (global subscription) settings.
 	WorkspaceFilterSetting *WorkspaceFilterSetting `json:"workspaceFilterSetting,omitempty" xml:"workspaceFilterSetting,omitempty"`

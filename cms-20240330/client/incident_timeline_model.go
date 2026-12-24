@@ -30,60 +30,15 @@ type iIncidentTimeline interface {
 }
 
 type IncidentTimeline struct {
-	// The child type.
-	//
-	// example:
-	//
-	// comment
-	ChildType *string `json:"childType,omitempty" xml:"childType,omitempty"`
-	// The content.
-	//
-	// example:
-	//
-	// The operations team has been notified to investigate.
-	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The ID of the event.
-	//
-	// example:
-	//
-	// incident-001
-	IncidentId *string `json:"incidentId,omitempty" xml:"incidentId,omitempty"`
-	// The unique ID of the timeline node.
-	//
-	// example:
-	//
-	// timeline-001
+	ChildType          *string `json:"childType,omitempty" xml:"childType,omitempty"`
+	Content            *string `json:"content,omitempty" xml:"content,omitempty"`
+	IncidentId         *string `json:"incidentId,omitempty" xml:"incidentId,omitempty"`
 	IncidentTimelineId *string `json:"incidentTimelineId,omitempty" xml:"incidentTimelineId,omitempty"`
-	// The timestamp.
-	//
-	// example:
-	//
-	// 1741234567890
-	Time *int64 `json:"time,omitempty" xml:"time,omitempty"`
-	// The ID of the timeline.
-	//
-	// example:
-	//
-	// timeline-main-001
-	TimelineId *string `json:"timelineId,omitempty" xml:"timelineId,omitempty"`
-	// The timeline title.
-	//
-	// example:
-	//
-	// The operations team has been contacted.
-	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The type.
-	//
-	// example:
-	//
-	// ACTION
-	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The user ID.
-	//
-	// example:
-	//
-	// user-12345
-	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+	Time               *int64  `json:"time,omitempty" xml:"time,omitempty"`
+	TimelineId         *string `json:"timelineId,omitempty" xml:"timelineId,omitempty"`
+	Title              *string `json:"title,omitempty" xml:"title,omitempty"`
+	Type               *string `json:"type,omitempty" xml:"type,omitempty"`
+	UserId             *string `json:"userId,omitempty" xml:"userId,omitempty"`
 }
 
 func (s IncidentTimeline) String() string {

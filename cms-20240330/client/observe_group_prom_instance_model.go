@@ -20,33 +20,13 @@ type iObserveGroupPromInstance interface {
 }
 
 type ObserveGroupPromInstance struct {
-	// The ID of the Prometheus instance, such as rw-xxxxxxxxxx.
-	//
-	// example:
-	//
-	// prom-12345
+	// Prometheus 实例 ID，如 rw-xxxxxxxxxx。
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The source of the instance. Valid values:
-	//
-	// - system: The system automatically identifies the instance based on the workspace or UModel.
-	//
-	// - custom: The user manually selects the instance in the console.
-	//
-	// example:
-	//
-	// Prometheus
+	// 实例来源：system 表示系统根据 workspace/UModel 自动识别，custom 表示用户在控制台手动选择。
 	Kind *string `json:"kind,omitempty" xml:"kind,omitempty"`
-	// The region where the Prometheus instance resides. If left empty, the backend automatically populates it with the region of the workspace to which the observation group belongs.
-	//
-	// example:
-	//
-	// cn-hangzhou
+	// Prometheus 实例所在地域。为空时后端按观测分组所属 workspace 地域补齐。
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The time when the record is written or selected, in the yyyy-MM-dd HH:mm:ss format.
-	//
-	// example:
-	//
-	// 2024-01-15 10:30:00
+	// 记录写入或选择时间，格式 yyyy-MM-dd HH:mm:ss。
 	Time *string `json:"time,omitempty" xml:"time,omitempty"`
 }
 

@@ -21,10 +21,6 @@ type iResponsePlanDetail interface {
 
 type ResponsePlanDetail struct {
 	// The number of seconds for automatic recovery. If no new trigger occurs within this duration, the event is automatically recovered.
-	//
-	// example:
-	//
-	// 300
 	AutoRecoverSeconds *int64 `json:"autoRecoverSeconds,omitempty" xml:"autoRecoverSeconds,omitempty"`
 	// The list of escalation plan IDs.
 	//
@@ -143,16 +139,8 @@ func (s *ResponsePlanDetailPushingSetting) Validate() error {
 
 type ResponsePlanDetailRepeatNotifySetting struct {
 	// The target event status at which repeated notifications stop.
-	//
-	// example:
-	//
-	// RECOVERED
 	EndIncidentState *string `json:"endIncidentState,omitempty" xml:"endIncidentState,omitempty"`
 	// The interval for repeated notifications, in seconds.
-	//
-	// example:
-	//
-	// 300
 	RepeatInterval *int32 `json:"repeatInterval,omitempty" xml:"repeatInterval,omitempty"`
 }
 

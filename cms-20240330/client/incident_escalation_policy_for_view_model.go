@@ -50,13 +50,13 @@ type IncidentEscalationPolicyForView struct {
 	//
 	// workspace api monitor update test
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Indicates whether the policy is enabled.
+	// Specifies whether it is enabled.
 	//
 	// example:
 	//
 	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The list of escalation stages.
+	// The list of upgrade stages.
 	EscalationStageList []*IncidentEscalationStageForView `json:"escalationStageList,omitempty" xml:"escalationStageList,omitempty" type:"Repeated"`
 	// The name.
 	//
@@ -66,11 +66,11 @@ type IncidentEscalationPolicyForView struct {
 	//
 	// "Critical-Alert-Escalation"
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The owner type.
+	// The owner type. Valid values:
 	//
-	// - **USER**: User. This is the default value.
+	// - **USER**: user type. This is the default value.
 	//
-	// - **APP**: Application.
+	// - **APP**: app type.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type IncidentEscalationPolicyForView struct {
 	//
 	// "MANUAL"
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The source type of the synchronization policy.
+	// The synchronization policy, which indicates the source type.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type IncidentEscalationPolicyForView struct {
 	//
 	// "a1b2c3d4-e5f6-7890-1234-567890abcdef"
 	Uuid *string `json:"uuid,omitempty" xml:"uuid,omitempty"`
-	// The workspace.
+	// The workspace to which it belongs.
 	//
 	// example:
 	//

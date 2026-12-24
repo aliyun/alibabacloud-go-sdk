@@ -22,31 +22,31 @@ type iCustomExtractionStrategy interface {
 }
 
 type CustomExtractionStrategy struct {
-	// Description
+	// The description.
 	//
 	// example:
 	//
 	// test
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Extraction prompt
+	// The extraction prompt.
 	//
 	// example:
 	//
 	// test
 	ExtractionPrompt *string `json:"extractionPrompt,omitempty" xml:"extractionPrompt,omitempty"`
-	// Policy Name
+	// The policy name.
 	//
 	// example:
 	//
 	// test1
 	StrategyName *string `json:"strategyName,omitempty" xml:"strategyName,omitempty"`
-	// Policy type. Supports "Episodic", "Summary", and "Fact".
+	// The policy type. Valid values: Episodic, Summary, and Fact.
 	//
 	// example:
 	//
 	// Fact
 	StrategyType *string `json:"strategyType,omitempty" xml:"strategyType,omitempty"`
-	// Update prompt
+	// The update prompt.
 	//
 	// example:
 	//

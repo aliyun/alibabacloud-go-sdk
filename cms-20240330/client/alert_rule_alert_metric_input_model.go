@@ -20,22 +20,10 @@ type iAlertRuleAlertMetricInput interface {
 }
 
 type AlertRuleAlertMetricInput struct {
-	// The list of filter conditions entered by the user. You can call ListAlertMetrics to query the parameters and filter conditions supported by the metric.
 	FilterValues []*AlertRuleAlertMetricInputFilterValue `json:"filterValues,omitempty" xml:"filterValues,omitempty" type:"Repeated"`
-	// The key of the metric group selected by the user.
-	//
-	// example:
-	//
-	// apm.jvm
-	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The key of the predefined metric selected by the user.
-	//
-	// example:
-	//
-	// appstat.jvm.GcPsMarkSweepCount
-	MetricId *string `json:"metricId,omitempty" xml:"metricId,omitempty"`
-	// The list of input parameters. You can call ListAlertMetrics to query the parameters and filter conditions supported by the metric.
-	ParamValues []*AlertRuleAlertMetricInputParamValue `json:"paramValues,omitempty" xml:"paramValues,omitempty" type:"Repeated"`
+	GroupId      *string                                 `json:"groupId,omitempty" xml:"groupId,omitempty"`
+	MetricId     *string                                 `json:"metricId,omitempty" xml:"metricId,omitempty"`
+	ParamValues  []*AlertRuleAlertMetricInputParamValue  `json:"paramValues,omitempty" xml:"paramValues,omitempty" type:"Repeated"`
 }
 
 func (s AlertRuleAlertMetricInput) String() string {

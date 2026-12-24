@@ -22,41 +22,15 @@ type iAlertTargetConflictPrediction interface {
 }
 
 type AlertTargetConflictPrediction struct {
-	// The predicted action. Valid values: CREATE_OBS, UPDATE_OBS, KEEP_OBS, and REQUIRES_REVIEW. This parameter is returned only when the prediction is available.
-	//
-	// example:
-	//
-	// UPDATE_OBS
+	// CREATE_OBS、UPDATE_OBS、KEEP_OBS 或 REQUIRES_REVIEW；仅在预判可用时返回。
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The predicted reason, such as TARGET_ABSENT, CONTENT_EQUAL, SOURCE_NEWER, TYPE_IMMUTABLE, or SAME_SOURCE_TIME_AMBIGUOUS. This is a security rule code.
-	//
-	// example:
-	//
-	// The preferred source CMS for the policy has available candidates
+	// 例如 TARGET_ABSENT、CONTENT_EQUAL、SOURCE_NEWER、TYPE_IMMUTABLE、SAME_SOURCE_TIME_AMBIGUOUS；是安全规则码。
 	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
-	// The security reference of the selected candidate. This parameter is empty when no candidate is selected.
-	//
-	// example:
-	//
-	// opaque-cms-1
+	// 选定候选的安全引用，未能选定时为空。
 	SelectedCandidateRef *string `json:"selectedCandidateRef,omitempty" xml:"selectedCandidateRef,omitempty"`
-	// The selected source. This parameter is returned only when the algorithm can definitively select a complete source. The priority of CMS is higher than that of ARMS. A lower-priority source is not used as a fallback when the selection is unresolved.
-	//
-	// example:
-	//
-	// CMS
+	// 仅算法确实可选定完整来源时返回，优先级 CMS 高于 ARMS；未决时不以低优先来源兜底。
 	SelectedSource *string `json:"selectedSource,omitempty" xml:"selectedSource,omitempty"`
-	// The prediction state. Valid values:
-	//
-	// - AVAILABLE: Predictable.
-	//
-	// - UNAVAILABLE: Unresolved due to identical source content or sequence order, and no candidate is selected.
-	//
-	// - NOT_ENABLED: The capability is not enabled.
-	//
-	// example:
-	//
-	// AVAILABLE
+	// AVAILABLE：可预判；UNAVAILABLE：同源内容或时间等未决，不任选候选；NOT_ENABLED：能力未启用。
 	State *string `json:"state,omitempty" xml:"state,omitempty"`
 }
 

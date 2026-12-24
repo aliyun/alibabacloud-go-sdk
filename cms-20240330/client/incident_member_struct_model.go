@@ -30,44 +30,15 @@ type iIncidentMemberStruct interface {
 }
 
 type IncidentMemberStruct struct {
-	// The acknowledgment information struct.
-	Acknowledge *IncidentMemberStructAcknowledge `json:"acknowledge,omitempty" xml:"acknowledge,omitempty" type:"Struct"`
-	// The contact ID.
-	//
-	// example:
-	//
-	// user-12345
-	ContactId *string `json:"contactId,omitempty" xml:"contactId,omitempty"`
-	// The contact list.
-	Contacts []*IncidentMemberStructContacts `json:"contacts,omitempty" xml:"contacts,omitempty" type:"Repeated"`
-	// The escalation stage information.
-	Escalation *IncidentMemberStructEscalation `json:"escalation,omitempty" xml:"escalation,omitempty" type:"Struct"`
-	// The incident ID.
-	//
-	// example:
-	//
-	// incident-001
-	IncidentId *string `json:"incidentId,omitempty" xml:"incidentId,omitempty"`
-	// The incident member ID.
-	//
-	// example:
-	//
-	// member-001
-	IncidentMemberId *string `json:"incidentMemberId,omitempty" xml:"incidentMemberId,omitempty"`
-	// The scheduling group.
-	ScheduleGroup *IncidentMemberStructScheduleGroup `json:"scheduleGroup,omitempty" xml:"scheduleGroup,omitempty" type:"Struct"`
-	// The time.
-	//
-	// example:
-	//
-	// 1794984221885
-	Time *int64 `json:"time,omitempty" xml:"time,omitempty"`
-	// The user ID.
-	//
-	// example:
-	//
-	// 4123456
-	UserId *int64 `json:"userId,omitempty" xml:"userId,omitempty"`
+	Acknowledge      *IncidentMemberStructAcknowledge   `json:"acknowledge,omitempty" xml:"acknowledge,omitempty" type:"Struct"`
+	ContactId        *string                            `json:"contactId,omitempty" xml:"contactId,omitempty"`
+	Contacts         []*IncidentMemberStructContacts    `json:"contacts,omitempty" xml:"contacts,omitempty" type:"Repeated"`
+	Escalation       *IncidentMemberStructEscalation    `json:"escalation,omitempty" xml:"escalation,omitempty" type:"Struct"`
+	IncidentId       *string                            `json:"incidentId,omitempty" xml:"incidentId,omitempty"`
+	IncidentMemberId *string                            `json:"incidentMemberId,omitempty" xml:"incidentMemberId,omitempty"`
+	ScheduleGroup    *IncidentMemberStructScheduleGroup `json:"scheduleGroup,omitempty" xml:"scheduleGroup,omitempty" type:"Struct"`
+	Time             *int64                             `json:"time,omitempty" xml:"time,omitempty"`
+	UserId           *int64                             `json:"userId,omitempty" xml:"userId,omitempty"`
 }
 
 func (s IncidentMemberStruct) String() string {
@@ -188,18 +159,8 @@ func (s *IncidentMemberStruct) Validate() error {
 }
 
 type IncidentMemberStructAcknowledge struct {
-	// The acknowledgment level.
-	//
-	// example:
-	//
-	// 2
 	BreakLevel *string `json:"breakLevel,omitempty" xml:"breakLevel,omitempty"`
-	// The verification time.
-	//
-	// example:
-	//
-	// 1741234567890
-	VerifyTime *int64 `json:"verifyTime,omitempty" xml:"verifyTime,omitempty"`
+	VerifyTime *int64  `json:"verifyTime,omitempty" xml:"verifyTime,omitempty"`
 }
 
 func (s IncidentMemberStructAcknowledge) String() string {
@@ -233,17 +194,7 @@ func (s *IncidentMemberStructAcknowledge) Validate() error {
 }
 
 type IncidentMemberStructContacts struct {
-	// The channel.
-	//
-	// example:
-	//
-	// dingtalk
-	Channel *string `json:"channel,omitempty" xml:"channel,omitempty"`
-	// The contact ID (masked).
-	//
-	// example:
-	//
-	// user-12345
+	Channel     *string `json:"channel,omitempty" xml:"channel,omitempty"`
 	ContactMask *string `json:"contactMask,omitempty" xml:"contactMask,omitempty"`
 }
 
@@ -278,36 +229,11 @@ func (s *IncidentMemberStructContacts) Validate() error {
 }
 
 type IncidentMemberStructEscalation struct {
-	// The description.
-	//
-	// example:
-	//
-	// Notify the O&M team
-	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The incident escalation ID.
-	//
-	// example:
-	//
-	// escalation-001
+	Description          *string `json:"description,omitempty" xml:"description,omitempty"`
 	IncidentEscalationId *string `json:"incidentEscalationId,omitempty" xml:"incidentEscalationId,omitempty"`
-	// The name.
-	//
-	// example:
-	//
-	// Stage 1
-	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The escalation stage index.
-	//
-	// example:
-	//
-	// 1
-	StageIndex *string `json:"stageIndex,omitempty" xml:"stageIndex,omitempty"`
-	// The title.
-	//
-	// example:
-	//
-	// Alert escalated to the O&M team
-	Title *string `json:"title,omitempty" xml:"title,omitempty"`
+	Name                 *string `json:"name,omitempty" xml:"name,omitempty"`
+	StageIndex           *string `json:"stageIndex,omitempty" xml:"stageIndex,omitempty"`
+	Title                *string `json:"title,omitempty" xml:"title,omitempty"`
 }
 
 func (s IncidentMemberStructEscalation) String() string {
@@ -368,18 +294,8 @@ func (s *IncidentMemberStructEscalation) Validate() error {
 }
 
 type IncidentMemberStructScheduleGroup struct {
-	// The contact ID.
-	//
-	// example:
-	//
-	// group-001
 	ContactId *string `json:"contactId,omitempty" xml:"contactId,omitempty"`
-	// The name.
-	//
-	// example:
-	//
-	// Night on-call group
-	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	Name      *string `json:"name,omitempty" xml:"name,omitempty"`
 }
 
 func (s IncidentMemberStructScheduleGroup) String() string {

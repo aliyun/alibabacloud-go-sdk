@@ -22,7 +22,7 @@ type iEventResourceForIncidentView interface {
 }
 
 type EventResourceForIncidentView struct {
-  // The domain of the resource type.
+  // The resource type domain.
   // 
   // example:
   // 
@@ -40,7 +40,7 @@ type EventResourceForIncidentView struct {
   // 
   // "Instance"
   EntityType *string `json:"entityType,omitempty" xml:"entityType,omitempty"`
-  // The string that describes the properties of the resource.
+  // The property description string of the resource.
   // 
   // example:
   // 
@@ -50,7 +50,7 @@ type EventResourceForIncidentView struct {
   // 
   // example:
   // 
-  // [{\"value\":\"测试\",\"key\":\"环境\"}]
+  // [{"value":"Test","key":"Environment"}]
   Tags *string `json:"tags,omitempty" xml:"tags,omitempty"`
 }
 

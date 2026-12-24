@@ -24,32 +24,12 @@ type iNotifyStrategyForSNSModify interface {
 }
 
 type NotifyStrategyForSNSModify struct {
-	// The notification channel templates.
-	CustomTemplateEntries []*NotifyStrategyForSNSModifyCustomTemplateEntries `json:"customTemplateEntries,omitempty" xml:"customTemplateEntries,omitempty" type:"Repeated"`
-	// The description.
-	//
-	// example:
-	//
-	// test
-	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Specifies whether to enable incident management.
-	//
-	// example:
-	//
-	// true
-	EnableIncidentManagement *bool `json:"enableIncidentManagement,omitempty" xml:"enableIncidentManagement,omitempty"`
-	// The grouping settings.
-	//
+	CustomTemplateEntries    []*NotifyStrategyForSNSModifyCustomTemplateEntries `json:"customTemplateEntries,omitempty" xml:"customTemplateEntries,omitempty" type:"Repeated"`
+	Description              *string                                            `json:"description,omitempty" xml:"description,omitempty"`
+	EnableIncidentManagement *bool                                              `json:"enableIncidentManagement,omitempty" xml:"enableIncidentManagement,omitempty"`
 	// This parameter is required.
-	GroupingSetting *NotifyStrategyForSNSModifyGroupingSetting `json:"groupingSetting,omitempty" xml:"groupingSetting,omitempty" type:"Struct"`
-	// Specifies whether to send a notification when the alert is restored.
-	//
-	// example:
-	//
-	// true
-	IgnoreRestoredNotification *bool `json:"ignoreRestoredNotification,omitempty" xml:"ignoreRestoredNotification,omitempty"`
-	// The notification channel routing settings.
-	//
+	GroupingSetting            *NotifyStrategyForSNSModifyGroupingSetting `json:"groupingSetting,omitempty" xml:"groupingSetting,omitempty" type:"Struct"`
+	IgnoreRestoredNotification *bool                                      `json:"ignoreRestoredNotification,omitempty" xml:"ignoreRestoredNotification,omitempty"`
 	// This parameter is required.
 	Routes []*NotifyStrategyForSNSModifyRoutes `json:"routes,omitempty" xml:"routes,omitempty" type:"Repeated"`
 }
@@ -144,17 +124,7 @@ func (s *NotifyStrategyForSNSModify) Validate() error {
 }
 
 type NotifyStrategyForSNSModifyCustomTemplateEntries struct {
-	// **[Deprecated]*	- This parameter is deprecated and does not take effect. The actual purpose of the template is determined by the type of the template object referenced by templateUuid.
-	//
-	// example:
-	//
-	// DING
-	TargetType *string `json:"targetType,omitempty" xml:"targetType,omitempty"`
-	// The UUID of the template.
-	//
-	// example:
-	//
-	// adef12efca3f-8728-1928-eeaac12ef9ad92
+	TargetType   *string `json:"targetType,omitempty" xml:"targetType,omitempty"`
 	TemplateUuid *string `json:"templateUuid,omitempty" xml:"templateUuid,omitempty"`
 }
 
@@ -189,26 +159,10 @@ func (s *NotifyStrategyForSNSModifyCustomTemplateEntries) Validate() error {
 }
 
 type NotifyStrategyForSNSModifyGroupingSetting struct {
-	// The grouping keys.
 	GroupingKeys []*string `json:"groupingKeys,omitempty" xml:"groupingKeys,omitempty" type:"Repeated"`
-	// The check period in minutes.
-	//
-	// example:
-	//
-	// 1
-	PeriodMin *int32 `json:"periodMin,omitempty" xml:"periodMin,omitempty"`
-	// The silence duration in seconds.
-	//
-	// example:
-	//
-	// 300
-	SilenceSec *int32 `json:"silenceSec,omitempty" xml:"silenceSec,omitempty"`
-	// The number of times the condition is triggered.
-	//
-	// example:
-	//
-	// 10
-	Times *int32 `json:"times,omitempty" xml:"times,omitempty"`
+	PeriodMin    *int32    `json:"periodMin,omitempty" xml:"periodMin,omitempty"`
+	SilenceSec   *int32    `json:"silenceSec,omitempty" xml:"silenceSec,omitempty"`
+	Times        *int32    `json:"times,omitempty" xml:"times,omitempty"`
 }
 
 func (s NotifyStrategyForSNSModifyGroupingSetting) String() string {
@@ -260,22 +214,13 @@ func (s *NotifyStrategyForSNSModifyGroupingSetting) Validate() error {
 }
 
 type NotifyStrategyForSNSModifyRoutes struct {
-	// The notification channels.
-	Channels []*NotifyStrategyForSNSModifyRoutesChannels `json:"channels,omitempty" xml:"channels,omitempty" type:"Repeated"`
-	// The digital employee name.
-	//
-	// example:
-	//
-	// apsara-ops
-	DigitalEmployeeName *string `json:"digitalEmployeeName,omitempty" xml:"digitalEmployeeName,omitempty"`
-	// The effective time range.
+	Channels            []*NotifyStrategyForSNSModifyRoutesChannels `json:"channels,omitempty" xml:"channels,omitempty" type:"Repeated"`
+	DigitalEmployeeName *string                                     `json:"digitalEmployeeName,omitempty" xml:"digitalEmployeeName,omitempty"`
+	// 通知生效时间段设置，定义在哪些天的哪个时间范围内发送通知
 	EffectTimeRange *NotifyStrategyForSNSModifyRoutesEffectTimeRange `json:"effectTimeRange,omitempty" xml:"effectTimeRange,omitempty" type:"Struct"`
-	// Specifies whether to enable Root Cause Analysis (RCA).
-	EnableRca *bool `json:"enableRca,omitempty" xml:"enableRca,omitempty"`
-	// The route-level filter. This is at a different level from the top-level subscription.filterSetting.
-	FilterSetting *NotifyStrategyForSNSModifyRoutesFilterSetting `json:"filterSetting,omitempty" xml:"filterSetting,omitempty" type:"Struct"`
-	// **[Deprecated]*	- This parameter is deprecated and does not take effect. Route matching only checks filterSetting and effectTimeRange.
-	Severities []*string `json:"severities,omitempty" xml:"severities,omitempty" type:"Repeated"`
+	EnableRca       *bool                                            `json:"enableRca,omitempty" xml:"enableRca,omitempty"`
+	FilterSetting   *NotifyStrategyForSNSModifyRoutesFilterSetting   `json:"filterSetting,omitempty" xml:"filterSetting,omitempty" type:"Struct"`
+	Severities      []*string                                        `json:"severities,omitempty" xml:"severities,omitempty" type:"Repeated"`
 }
 
 func (s NotifyStrategyForSNSModifyRoutes) String() string {
@@ -364,21 +309,21 @@ func (s *NotifyStrategyForSNSModifyRoutes) Validate() error {
 }
 
 type NotifyStrategyForSNSModifyRoutesChannels struct {
-	// The channel type.
+	// 通知渠道类型，必须为以下大写枚举值之一：DING（钉钉机器人）、WEIXIN（企业微信机器人）、FEISHU（飞书机器人）、SLACK、TEAMS、WEBHOOK（自定义 Webhook）、CONTACT（联系人，需配合 enabledSubChannels 指定子渠道）、GROUP（联系人组）、DUTY（值班表）、DING_COOL_APP（钉钉酷应用）。注意：不支持 EMAIL/SMS 等小写值，邮件/短信/电话通知请使用 channelType=CONTACT 并在 enabledSubChannels 中指定 EMAIL/SMS/VOICE。
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// DING
+	// WEBHOOK
 	ChannelType *string `json:"channelType,omitempty" xml:"channelType,omitempty"`
-	// The enabled notification types.
+	// 仅当 channelType 为 CONTACT/GROUP/DUTY 时必填。可选值：EMAIL（邮件）、SMS（短信）、VOICE（电话）、DING（钉钉工作通知）、WEIXIN（企微消息）、FEISHU（飞书消息）、WEBHOOK。例如要邮件+短信通知联系人，设 channelType=CONTACT, enabledSubChannels=["EMAIL","SMS"]。其他 channelType（如 WEBHOOK/DING）无需设置此字段。
 	//
 	// example:
 	//
 	// ["EMAIL","SMS"]
 	EnabledSubChannels []*string `json:"enabledSubChannels,omitempty" xml:"enabledSubChannels,omitempty" type:"Repeated"`
-	// The channel receivers.
+	// 接收方标识列表。WEBHOOK 类型填 webhook uuid；DING/WEIXIN/FEISHU 填机器人 uuid；CONTACT 填联系人 ID；GROUP 填联系人组 ID；DUTY 填排班 uuid。至少一个元素。
 	//
 	// This parameter is required.
 	//
@@ -428,25 +373,25 @@ func (s *NotifyStrategyForSNSModifyRoutesChannels) Validate() error {
 }
 
 type NotifyStrategyForSNSModifyRoutesEffectTimeRange struct {
-	// The effective days of the week (Monday through Sunday).
+	// 一周中哪几天生效，数组元素取值范围 0-6（0=周日，1=周一，2=周二...6=周六）。注意：不支持 7，最大值为 6。全周生效示例：[0,1,2,3,4,5,6]；仅工作日：[1,2,3,4,5]
 	//
 	// example:
 	//
 	// [0,1,2,3,4,5,6]
 	DayInWeek []*int32 `json:"dayInWeek,omitempty" xml:"dayInWeek,omitempty" type:"Repeated"`
-	// The end time in minutes.
+	// 当天结束时间，从00:00起的分钟数，范围 0-1439（23*60+59=1439 表示 23:59）
 	//
 	// example:
 	//
-	// 1
+	// 1439
 	EndTimeInMinute *int32 `json:"endTimeInMinute,omitempty" xml:"endTimeInMinute,omitempty"`
-	// The start time in minutes.
+	// 当天开始时间，从00:00起的分钟数，范围 0-1439（0 表示 00:00）
 	//
 	// example:
 	//
-	// 59
+	// 0
 	StartTimeInMinute *int32 `json:"startTimeInMinute,omitempty" xml:"startTimeInMinute,omitempty"`
-	// The time zone.
+	// IANA 时区标识，如 Asia/Shanghai、America/Los_Angeles
 	//
 	// example:
 	//
@@ -503,20 +448,9 @@ func (s *NotifyStrategyForSNSModifyRoutesEffectTimeRange) Validate() error {
 }
 
 type NotifyStrategyForSNSModifyRoutesFilterSetting struct {
-	// The subscription conditions.
 	Conditions []*NotifyStrategyForSNSModifyRoutesFilterSettingConditions `json:"conditions,omitempty" xml:"conditions,omitempty" type:"Repeated"`
-	// If expression is not empty, it takes precedence and relation is ignored. If expression is empty or not specified, the relation (AND or OR) is used to perform a simple AND/OR operation on all conditions. Condition numbers correspond to the indexes of the conditions array (starting from 1). Each condition evaluates whether a single event field matches by using field (the event field path, which supports dot-separated nesting such as resource.tags.pod), op (the operator, such as CONTAIN, EQ, or IN), and value (the match value).
-	//
-	// example:
-	//
-	// (1 AND 2 )OR 3
-	Expression *string `json:"expression,omitempty" xml:"expression,omitempty"`
-	// The relationship between conditions. If an expression is configured, the expression takes higher precedence.
-	//
-	// example:
-	//
-	// AND
-	Relation *string `json:"relation,omitempty" xml:"relation,omitempty"`
+	Expression *string                                                    `json:"expression,omitempty" xml:"expression,omitempty"`
+	Relation   *string                                                    `json:"relation,omitempty" xml:"relation,omitempty"`
 }
 
 func (s NotifyStrategyForSNSModifyRoutesFilterSetting) String() string {
@@ -568,23 +502,8 @@ func (s *NotifyStrategyForSNSModifyRoutesFilterSetting) Validate() error {
 }
 
 type NotifyStrategyForSNSModifyRoutesFilterSettingConditions struct {
-	// The JSON path of the field, such as labels._cms_rule_name.
-	//
-	// example:
-	//
-	// subject
 	Field *string `json:"field,omitempty" xml:"field,omitempty"`
-	// The comparison operator.
-	//
-	// example:
-	//
-	// EQ
-	Op *string `json:"op,omitempty" xml:"op,omitempty"`
-	// The value.
-	//
-	// example:
-	//
-	// Pod OOM
+	Op    *string `json:"op,omitempty" xml:"op,omitempty"`
 	Value *string `json:"value,omitempty" xml:"value,omitempty"`
 }
 

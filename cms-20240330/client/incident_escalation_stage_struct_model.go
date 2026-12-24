@@ -30,56 +30,15 @@ type iIncidentEscalationStageStruct interface {
 }
 
 type IncidentEscalationStageStruct struct {
-	// The list of contacts.
-	Contact []*IncidentContactStruct `json:"contact,omitempty" xml:"contact,omitempty" type:"Repeated"`
-	// The number of notifications sent per cycle.
-	//
-	// example:
-	//
-	// 3
-	CycleNotifyCount *int32 `json:"cycleNotifyCount,omitempty" xml:"cycleNotifyCount,omitempty"`
-	// The notification interval.
-	//
-	// example:
-	//
-	// 300
-	CycleNotifyTime *int32 `json:"cycleNotifyTime,omitempty" xml:"cycleNotifyTime,omitempty"`
-	// The description.
-	//
-	// example:
-	//
-	// Primary owner responsible for handling production environment alerts.
-	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The effective time.
-	//
-	// example:
-	//
-	// 2025-04-05T00:00:00Z
-	EffectTime *string `json:"effectTime,omitempty" xml:"effectTime,omitempty"`
-	// The name.
-	//
-	// example:
-	//
-	// Operations team.
-	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The stage index.
-	//
-	// example:
-	//
-	// 1
-	StageIndex *int32 `json:"stageIndex,omitempty" xml:"stageIndex,omitempty"`
-	// The time zone.
-	//
-	// example:
-	//
-	// Asia/Shanghai
-	TimeZone *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
-	// The waiting time before the next stage begins.
-	//
-	// example:
-	//
-	// 600
-	WaitToNextStageTime *int32 `json:"waitToNextStageTime,omitempty" xml:"waitToNextStageTime,omitempty"`
+	Contact             []*IncidentContactStruct `json:"contact,omitempty" xml:"contact,omitempty" type:"Repeated"`
+	CycleNotifyCount    *int32                   `json:"cycleNotifyCount,omitempty" xml:"cycleNotifyCount,omitempty"`
+	CycleNotifyTime     *int32                   `json:"cycleNotifyTime,omitempty" xml:"cycleNotifyTime,omitempty"`
+	Description         *string                  `json:"description,omitempty" xml:"description,omitempty"`
+	EffectTime          *string                  `json:"effectTime,omitempty" xml:"effectTime,omitempty"`
+	Name                *string                  `json:"name,omitempty" xml:"name,omitempty"`
+	StageIndex          *int32                   `json:"stageIndex,omitempty" xml:"stageIndex,omitempty"`
+	TimeZone            *string                  `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
+	WaitToNextStageTime *int32                   `json:"waitToNextStageTime,omitempty" xml:"waitToNextStageTime,omitempty"`
 }
 
 func (s IncidentEscalationStageStruct) String() string {

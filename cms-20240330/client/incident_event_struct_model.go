@@ -40,90 +40,20 @@ type iIncidentEventStruct interface {
 }
 
 type IncidentEventStruct struct {
-	// The automatic recovery time.
-	//
-	// example:
-	//
-	// 1741234567890
-	AutoRecoverTime *int64 `json:"autoRecoverTime,omitempty" xml:"autoRecoverTime,omitempty"`
-	// The content.
-	//
-	// example:
-	//
-	// The CPU usage of the user-service instance i-abc123 reached 95%, triggering an alert
-	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The count.
-	//
-	// example:
-	//
-	// 6
-	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The dimension.
-	//
-	// example:
-	//
-	// {"regionId":"cn-hangzhou"}
-	Dimension map[string]*string `json:"dimension,omitempty" xml:"dimension,omitempty"`
-	// The dimension used for grouping.
-	//
-	// example:
-	//
-	// {"severity":"Critical"}
-	GroupBy map[string]*string `json:"groupBy,omitempty" xml:"groupBy,omitempty"`
-	// The incident event ID.
-	//
-	// example:
-	//
-	// event-001
-	IncidentEventId *string `json:"incidentEventId,omitempty" xml:"incidentEventId,omitempty"`
-	// The incident ID.
-	//
-	// example:
-	//
-	// incident-001
-	IncidentId *string `json:"incidentId,omitempty" xml:"incidentId,omitempty"`
-	// The last time.
-	//
-	// example:
-	//
-	// 1741234567890
-	LastTime *int64 `json:"lastTime,omitempty" xml:"lastTime,omitempty"`
-	// The manual recovery time.
-	//
-	// example:
-	//
-	// 1741234567890
-	RecoverTime *int64 `json:"recoverTime,omitempty" xml:"recoverTime,omitempty"`
-	// The resource information associated with the event.
-	//
-	// example:
-	//
-	// {"resourceId":"i-example001"}
-	Resource map[string]*string `json:"resource,omitempty" xml:"resource,omitempty"`
-	// The status.
-	//
-	// example:
-	//
-	// 1
-	Status *int64 `json:"status,omitempty" xml:"status,omitempty"`
-	// The time.
-	//
-	// example:
-	//
-	// 2025-03-11T08:21:58Z
-	Time *string `json:"time,omitempty" xml:"time,omitempty"`
-	// The title.
-	//
-	// example:
-	//
-	// High CPU usage in the user service
-	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The user ID.
-	//
-	// example:
-	//
-	// user-12345
-	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+	AutoRecoverTime *int64             `json:"autoRecoverTime,omitempty" xml:"autoRecoverTime,omitempty"`
+	Content         *string            `json:"content,omitempty" xml:"content,omitempty"`
+	Count           *int32             `json:"count,omitempty" xml:"count,omitempty"`
+	Dimension       map[string]*string `json:"dimension,omitempty" xml:"dimension,omitempty"`
+	GroupBy         map[string]*string `json:"groupBy,omitempty" xml:"groupBy,omitempty"`
+	IncidentEventId *string            `json:"incidentEventId,omitempty" xml:"incidentEventId,omitempty"`
+	IncidentId      *string            `json:"incidentId,omitempty" xml:"incidentId,omitempty"`
+	LastTime        *int64             `json:"lastTime,omitempty" xml:"lastTime,omitempty"`
+	RecoverTime     *int64             `json:"recoverTime,omitempty" xml:"recoverTime,omitempty"`
+	Resource        map[string]*string `json:"resource,omitempty" xml:"resource,omitempty"`
+	Status          *int64             `json:"status,omitempty" xml:"status,omitempty"`
+	Time            *string            `json:"time,omitempty" xml:"time,omitempty"`
+	Title           *string            `json:"title,omitempty" xml:"title,omitempty"`
+	UserId          *string            `json:"userId,omitempty" xml:"userId,omitempty"`
 }
 
 func (s IncidentEventStruct) String() string {

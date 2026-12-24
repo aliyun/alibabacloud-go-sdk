@@ -18,23 +18,8 @@ type iFilterCondition interface {
 }
 
 type FilterCondition struct {
-	// The field name.
-	//
-	// example:
-	//
-	// region
 	Field *string `json:"field,omitempty" xml:"field,omitempty"`
-	// The operator.
-	//
-	// example:
-	//
-	// EQ
-	Op *string `json:"op,omitempty" xml:"op,omitempty"`
-	// The comparison value.
-	//
-	// example:
-	//
-	// cn-hangzhou
+	Op    *string `json:"op,omitempty" xml:"op,omitempty"`
 	Value *string `json:"value,omitempty" xml:"value,omitempty"`
 }
 

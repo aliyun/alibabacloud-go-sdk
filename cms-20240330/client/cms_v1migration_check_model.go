@@ -16,13 +16,13 @@ type iCmsV1MigrationCheck interface {
 }
 
 type CmsV1MigrationCheck struct {
-	// The check result code, where NAME_ indicates a naming issue and UNSUPPORTED_ indicates an unsupported resource.
+	// 检查结果码，NAME_ 表示名称问题，UNSUPPORTED_ 表示资源不支持。
 	//
 	// example:
 	//
 	// NAME_INVALID
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The check result description.
+	// 检查结果说明。
 	//
 	// example:
 	//

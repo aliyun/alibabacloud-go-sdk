@@ -18,7 +18,7 @@ type iNotifyChannel interface {
 }
 
 type NotifyChannel struct {
-	// The type of the notification channel.
+	// The notification channel type.
 	//
 	// example:
 	//

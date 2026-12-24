@@ -30,56 +30,38 @@ type iAlertRuleTemplateApplyRecord interface {
 }
 
 type AlertRuleTemplateApplyRecord struct {
-	// The effective configuration for the rule application.
-	//
 	// example:
 	//
-	// {"workspace":"ws-1","displayName":"CPU alert"}
+	// {"workspace":"ws-1","displayName":"CPU 告警"}
 	ApplyConfig *string `json:"applyConfig,omitempty" xml:"applyConfig,omitempty"`
-	// The time when the record was created.
-	//
 	// example:
 	//
 	// 1680861352600
 	GmtCreate *int64 `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The time when the record was updated.
-	//
 	// example:
 	//
 	// 1680861352600
 	GmtModified *int64 `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The record ID.
-	//
 	// example:
 	//
 	// 1
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// The region ID.
-	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The rule ID.
-	//
 	// example:
 	//
 	// 12345
 	RuleId *string `json:"ruleId,omitempty" xml:"ruleId,omitempty"`
-	// The status.
-	//
 	// example:
 	//
 	// SUCCESS
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The UUID of the alert rule template.
-	//
 	// example:
 	//
 	// template-prometheus-ack-node-cpu-usage-exceeds-85
 	TemplateUuid *string `json:"templateUuid,omitempty" xml:"templateUuid,omitempty"`
-	// The user ID.
-	//
 	// example:
 	//
 	// 1654218965343050

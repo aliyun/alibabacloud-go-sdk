@@ -30,51 +30,51 @@ type iCmsV1MigrationPreview interface {
 }
 
 type CmsV1MigrationPreview struct {
-	// The itemized check results for name and resource support.
+	// 名称和资源支持等分项检查结果。
 	Checks []*CmsV1MigrationCheck `json:"checks,omitempty" xml:"checks,omitempty" type:"Repeated"`
-	// The name of the source application group.
+	// 源应用分组名称。
 	//
 	// example:
 	//
 	// order-service
 	GroupName *string `json:"groupName,omitempty" xml:"groupName,omitempty"`
-	// Indicates whether the dry run is passed.
+	// 是否通过预检。
 	//
 	// example:
 	//
 	// false
 	Migratable *bool `json:"migratable,omitempty" xml:"migratable,omitempty"`
-	// The ID of the target observation group.
+	// 目标观测分组 ID。
 	//
 	// example:
 	//
 	// og-0123456789abcdef
 	ObserveGroupId *string `json:"observeGroupId,omitempty" xml:"observeGroupId,omitempty"`
-	// The ID of the source CloudMonitor 1.0 application group.
+	// 源云监控 1.0 应用分组 ID。
 	//
 	// example:
 	//
 	// 247675311
 	OriginGroupId *string `json:"originGroupId,omitempty" xml:"originGroupId,omitempty"`
-	// The reason for the dry run failure.
+	// 预检失败原因。
 	//
 	// example:
 	//
 	// NAME_INVALID
 	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
-	// Indicates whether the source 1.0 group is persistently read-only.
+	// 源 1.0 分组是否已持久只读。
 	//
 	// example:
 	//
 	// false
 	SourceReadOnly *bool `json:"sourceReadOnly,omitempty" xml:"sourceReadOnly,omitempty"`
-	// The type of the source application group. custom indicates a custom group, tag indicates a tag-based group, and regMgr indicates a resource group-based group.
+	// 来源应用分组类型。custom 为自定义分组，tag 为标签分组，regMgr 为资源组分组。
 	//
 	// example:
 	//
 	// custom
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The name of the target observation group.
+	// 目标观测分组名称。
 	//
 	// example:
 	//

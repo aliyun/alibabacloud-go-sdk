@@ -26,44 +26,13 @@ type iIncidentResourceStruct interface {
 }
 
 type IncidentResourceStruct struct {
-	// The description.
-	//
-	// example:
-	//
-	// Production web server
-	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The incident ID.
-	//
-	// example:
-	//
-	// incident-001
-	IncidentId *string `json:"incidentId,omitempty" xml:"incidentId,omitempty"`
-	// The unique ID of the resource in the incident.
-	//
-	// example:
-	//
-	// res-001
-	IncidentResourceId *string `json:"incidentResourceId,omitempty" xml:"incidentResourceId,omitempty"`
-	// The incident resource details object.
-	Resource *IncidentResourceDetail `json:"resource,omitempty" xml:"resource,omitempty"`
-	// The source.
-	//
-	// example:
-	//
-	// cloudmonitor
-	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The timestamp.
-	//
-	// example:
-	//
-	// 1741234567890
-	Time *int64 `json:"time,omitempty" xml:"time,omitempty"`
-	// The user ID.
-	//
-	// example:
-	//
-	// 123456
-	UserId *int64 `json:"userId,omitempty" xml:"userId,omitempty"`
+	Description        *string                 `json:"description,omitempty" xml:"description,omitempty"`
+	IncidentId         *string                 `json:"incidentId,omitempty" xml:"incidentId,omitempty"`
+	IncidentResourceId *string                 `json:"incidentResourceId,omitempty" xml:"incidentResourceId,omitempty"`
+	Resource           *IncidentResourceDetail `json:"resource,omitempty" xml:"resource,omitempty"`
+	Source             *string                 `json:"source,omitempty" xml:"source,omitempty"`
+	Time               *int64                  `json:"time,omitempty" xml:"time,omitempty"`
+	UserId             *int64                  `json:"userId,omitempty" xml:"userId,omitempty"`
 }
 
 func (s IncidentResourceStruct) String() string {

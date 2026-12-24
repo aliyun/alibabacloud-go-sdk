@@ -16,14 +16,8 @@ type iIncidentPlanFieldPath interface {
 }
 
 type IncidentPlanFieldPath struct {
-	// The field alias.
-	//
-	// example:
-	//
-	// Service name.
-	FieldAlias *string `json:"fieldAlias,omitempty" xml:"fieldAlias,omitempty"`
-	// A list of field paths.
-	FieldPath []*string `json:"fieldPath,omitempty" xml:"fieldPath,omitempty" type:"Repeated"`
+	FieldAlias *string   `json:"fieldAlias,omitempty" xml:"fieldAlias,omitempty"`
+	FieldPath  []*string `json:"fieldPath,omitempty" xml:"fieldPath,omitempty" type:"Repeated"`
 }
 
 func (s IncidentPlanFieldPath) String() string {

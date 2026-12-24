@@ -22,31 +22,15 @@ type iAlertTargetConflictPair interface {
 }
 
 type AlertTargetConflictPair struct {
-	// The conflict category. SOURCE_SOURCE_DIFFERENCE indicates differences between sources. SOURCE_TARGET_DIFFERENCE indicates differences between the source and OBS. SAME_SOURCE_DIFFERENCE indicates differences between candidates from the same source.
-	//
-	// example:
-	//
-	// SOURCE_SOURCE_DIFFERENCE
+	// SOURCE_SOURCE_DIFFERENCE：来源之间不同；SOURCE_TARGET_DIFFERENCE：来源与 OBS 不同；SAME_SOURCE_DIFFERENCE：同源候选不同。
 	ConflictKind *string `json:"conflictKind,omitempty" xml:"conflictKind,omitempty"`
-	// The names or paths of the difference fields saved during detection. New detections retain the original text of dynamic keys without masking.
+	// 检测时保存的差异字段名或路径；新检测保留动态键原文，不脱敏。
 	DifferenceFields []*string `json:"differenceFields,omitempty" xml:"differenceFields,omitempty" type:"Repeated"`
-	// The CandidateRef in the Candidates array.
-	//
-	// example:
-	//
-	// opaque-cms-1
+	// 对应 Candidates 数组中的 CandidateRef。
 	LeftCandidateRef *string `json:"leftCandidateRef,omitempty" xml:"leftCandidateRef,omitempty"`
-	// The opaque identifier of the saved comparison pair, which can be used as the Pair parameter in detail requests. It is valid only within the current result version and ObjectKey.
-	//
-	// example:
-	//
-	// pair-0001
+	// 保存的比较对不透明标识，可作为详情请求 Pair；仅在本结果版本和 ObjectKey 内有效。
 	Pair *string `json:"pair,omitempty" xml:"pair,omitempty"`
-	// The CandidateRef in the Candidates array.
-	//
-	// example:
-	//
-	// opaque-obs-1
+	// 对应 Candidates 数组中的 CandidateRef。
 	RightCandidateRef *string `json:"rightCandidateRef,omitempty" xml:"rightCandidateRef,omitempty"`
 }
 

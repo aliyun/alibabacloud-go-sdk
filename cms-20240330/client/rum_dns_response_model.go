@@ -18,24 +18,9 @@ type iRumDnsResponse interface {
 }
 
 type RumDnsResponse struct {
-	// The domain name for RUM reporting.
-	//
-	// example:
-	//
-	// rum
-	Domain *string `json:"domain,omitempty" xml:"domain,omitempty"`
-	// The message returned if initialization fails.
-	//
-	// example:
-	//
-	// ""
+	Domain  *string `json:"domain,omitempty" xml:"domain,omitempty"`
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The DNS initialization status of the domain name.
-	//
-	// example:
-	//
-	// true
-	Result *bool `json:"result,omitempty" xml:"result,omitempty"`
+	Result  *bool   `json:"result,omitempty" xml:"result,omitempty"`
 }
 
 func (s RumDnsResponse) String() string {

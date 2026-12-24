@@ -20,29 +20,13 @@ type iAlertTargetConflictCountsByType interface {
 }
 
 type AlertTargetConflictCountsByType struct {
-	// The number of conflicting objects of the ALERT_ROBOT type.
-	//
-	// example:
-	//
-	// 1
+	// ALERT_ROBOT 类型的冲突对象数。
 	AlertRobot *int64 `json:"alertRobot,omitempty" xml:"alertRobot,omitempty"`
-	// The number of conflicting objects of the CONTACT type.
-	//
-	// example:
-	//
-	// 3
+	// CONTACT 类型的冲突对象数。
 	Contact *int64 `json:"contact,omitempty" xml:"contact,omitempty"`
-	// The number of conflicting objects of the CONTACT_GROUP type.
-	//
-	// example:
-	//
-	// 2
+	// CONTACT_GROUP 类型的冲突对象数。
 	ContactGroup *int64 `json:"contactGroup,omitempty" xml:"contactGroup,omitempty"`
-	// The number of conflicting objects of the WEBHOOK type.
-	//
-	// example:
-	//
-	// 4
+	// WEBHOOK 类型的冲突对象数。
 	Webhook *int64 `json:"webhook,omitempty" xml:"webhook,omitempty"`
 }
 

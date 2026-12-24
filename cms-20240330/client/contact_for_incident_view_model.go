@@ -16,17 +16,17 @@ type iContactForIncidentView interface {
 }
 
 type ContactForIncidentView struct {
-	// The contact ID.
+	// The ID of the contact.
 	//
 	// example:
 	//
 	// "contact-123456"
 	ContactId *string `json:"contactId,omitempty" xml:"contactId,omitempty"`
-	// The contact name.
+	// The name of the contact.
 	//
 	// example:
 	//
-	// "张三"
+	// "Zhang San"
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 }
 

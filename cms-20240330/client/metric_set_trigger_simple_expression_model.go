@@ -30,100 +30,27 @@ type iMetricSetTriggerSimpleExpression interface {
 }
 
 type MetricSetTriggerSimpleExpression struct {
-	// The minimum deviation or absolute deviation dead zone for the dynamic baseline. Takes effect only for baseline operators. The unit is the same as the metric. The value must be greater than or equal to 0. A value of 0 indicates no restriction.
-	//
 	// example:
 	//
 	// 0.0
 	AbsDeviation *float64 `json:"absDeviation,omitempty" xml:"absDeviation,omitempty"`
-	// The baseline period. Takes effect only for baseline operators. Valid values:
-	//
-	// - AUTO: Automatically identifies the period.
-	//
-	// - DAILY: Daily period.
-	//
-	// - WEEKLY: Weekly period. The backend automatically expands the historical training window to at least 14 days.
-	//
-	// - NONE: No period.
-	//
 	// example:
 	//
 	// AUTO
-	BaselinePeriod *string `json:"baselinePeriod,omitempty" xml:"baselinePeriod,omitempty"`
-	// The expression type. Fixed value: SIMPLE.
-	//
-	// example:
-	//
-	// SIMPLE
-	ExpressionType *string `json:"expressionType,omitempty" xml:"expressionType,omitempty"`
-	// The upper bound of the range. Required when operator is set to IN_RANGE or OUT_OF_RANGE. The value must be greater than or equal to min.
-	//
-	// example:
-	//
-	// 100
-	Max *float64 `json:"max,omitempty" xml:"max,omitempty"`
-	// The lower bound of the range. Required when operator is set to IN_RANGE or OUT_OF_RANGE.
-	//
-	// example:
-	//
-	// 0
-	Min *float64 `json:"min,omitempty" xml:"min,omitempty"`
-	// The comparison operator. Valid values:
-	//
-	// - GT: Greater than.
-	//
-	// - GE: Greater than or equal to.
-	//
-	// - LT: Less than.
-	//
-	// - LE: Less than or equal to.
-	//
-	// - EQ: Equal to.
-	//
-	// - NE: Not equal to.
-	//
-	// - IN_RANGE: Within the range. Both min and max must be specified.
-	//
-	// - OUT_OF_RANGE: Outside the range. Both min and max must be specified.
-	//
-	// - PRESENT: The field exists. The threshold, min, and max parameters are not required.
-	//
-	// - NOT_PRESENT: The field does not exist. The threshold, min, and max parameters are not required.
-	//
-	// - ABOVE_UPPER: Dynamic baseline spike. The sensitivity parameter is required. The threshold, min, and max parameters are not required.
-	//
-	// - BELOW_LOWER: Dynamic baseline drop. The sensitivity parameter is required. The threshold, min, and max parameters are not required.
-	//
-	// - OUT_OF_BAND: Dynamic baseline bidirectional deviation. The sensitivity parameter is required. The threshold, min, and max parameters are not required.
-	//
+	BaselinePeriod *string  `json:"baselinePeriod,omitempty" xml:"baselinePeriod,omitempty"`
+	ExpressionType *string  `json:"expressionType,omitempty" xml:"expressionType,omitempty"`
+	Max            *float64 `json:"max,omitempty" xml:"max,omitempty"`
+	Min            *float64 `json:"min,omitempty" xml:"min,omitempty"`
 	// example:
 	//
 	// OUT_OF_BAND
-	Operator *string `json:"operator,omitempty" xml:"operator,omitempty"`
-	// The referenced query name, corresponding to QueryConfigUnified.queries[].name.
-	//
-	// example:
-	//
-	// cpuQuery
+	Operator  *string `json:"operator,omitempty" xml:"operator,omitempty"`
 	QueryName *string `json:"queryName,omitempty" xml:"queryName,omitempty"`
-	// The dynamic baseline sensitivity. Takes effect only for baseline operators. Valid values:
-	//
-	// - HIGH: The narrowest band and highest sensitivity.
-	//
-	// - MEDIUM: Medium sensitivity.
-	//
-	// - LOW: The widest band and lowest sensitivity.
-	//
 	// example:
 	//
 	// MEDIUM
-	Sensitivity *string `json:"sensitivity,omitempty" xml:"sensitivity,omitempty"`
-	// The comparison threshold. Used when operator is set to GT, GE, LT, LE, EQ, or NE. For IN_RANGE or OUT_OF_RANGE, use min and max instead. Not required for PRESENT or NOT_PRESENT.
-	//
-	// example:
-	//
-	// 80
-	Threshold *float64 `json:"threshold,omitempty" xml:"threshold,omitempty"`
+	Sensitivity *string  `json:"sensitivity,omitempty" xml:"sensitivity,omitempty"`
+	Threshold   *float64 `json:"threshold,omitempty" xml:"threshold,omitempty"`
 }
 
 func (s MetricSetTriggerSimpleExpression) String() string {

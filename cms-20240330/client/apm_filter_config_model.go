@@ -18,35 +18,10 @@ type iApmFilterConfig interface {
 }
 
 type ApmFilterConfig struct {
-	// The name of the dimension key for the APM query filter condition, which specifies the dimension to filter by, such as the hostname or service name.
-	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// host.name
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// The match type of the APM query filter condition. Valid values:
-	//
-	// - ALL: Matches all values.
-	//
-	// - EQ: Matches the exact value.
-	//
-	// - NE: Does not match the value.
-	//
-	// - DISABLED: Disables the filter condition.
-	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// EQ
-	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The filter value. This parameter can be empty when the type is ALL or DISABLED.
-	//
-	// example:
-	//
-	// cn-hangzhou
+	Type  *string `json:"type,omitempty" xml:"type,omitempty"`
 	Value *string `json:"value,omitempty" xml:"value,omitempty"`
 }
 

@@ -30,55 +30,55 @@ type iCmsV1MigrationCandidate interface {
 }
 
 type CmsV1MigrationCandidate struct {
-	// The name of the source application group.
+	// 源应用分组名称。
 	//
 	// example:
 	//
 	// order-service
 	GroupName *string `json:"groupName,omitempty" xml:"groupName,omitempty"`
-	// The current migration or takeover status of the source group. Valid values: NOT_MIGRATED: Not migrated. PROCESSING: In progress. MIGRATED: Migrated. If a historical task lacks proof of source read-only status, NEEDS_REVIEW is returned through rejectionReason.
+	// 来源分组当前迁移或接管状态。NOT_MIGRATED 表示未迁移，PROCESSING 表示处理中，MIGRATED 表示已完成迁移。历史任务缺少源只读证明时，可通过 rejectionReason 返回 NEEDS_REVIEW。
 	//
 	// example:
 	//
 	// PROCESSING
 	MigrationStatus *string `json:"migrationStatus,omitempty" xml:"migrationStatus,omitempty"`
-	// The ID of the target observation group.
+	// 目标观测分组 ID。
 	//
 	// example:
 	//
 	// og-0123456789abcdef
 	ObserveGroupId *string `json:"observeGroupId,omitempty" xml:"observeGroupId,omitempty"`
-	// The ID of the source CloudMonitor 1.0 application group.
+	// 源云监控 1.0 应用分组 ID。
 	//
 	// example:
 	//
 	// 247675311
 	OriginGroupId *string `json:"originGroupId,omitempty" xml:"originGroupId,omitempty"`
-	// The reason why the group cannot be selected.
+	// 不可选择的原因。
 	//
 	// example:
 	//
 	// NEEDS_REVIEW
 	RejectionReason *string `json:"rejectionReason,omitempty" xml:"rejectionReason,omitempty"`
-	// Specifies whether the group can be selected for migration.
+	// 是否允许选择迁移。
 	//
 	// example:
 	//
 	// false
 	Selectable *bool `json:"selectable,omitempty" xml:"selectable,omitempty"`
-	// Specifies whether the source 1.0 group is persistently read-only.
+	// 源 1.0 分组是否已持久只读。
 	//
 	// example:
 	//
 	// false
 	SourceReadOnly *bool `json:"sourceReadOnly,omitempty" xml:"sourceReadOnly,omitempty"`
-	// The type of the source application group. Valid values: custom: Custom group. tag: Tag-based group. regMgr: Resource group-based group.
+	// 来源应用分组类型。custom 为自定义分组，tag 为标签分组，regMgr 为资源组分组。
 	//
 	// example:
 	//
 	// custom
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The name of the target observation group.
+	// 目标观测分组名称。
 	//
 	// example:
 	//

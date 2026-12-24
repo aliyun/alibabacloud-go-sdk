@@ -40,74 +40,20 @@ type iIncidentPlanStruct interface {
 }
 
 type IncidentPlanStruct struct {
-	// The wait time for automatic recovery.
-	//
-	// example:
-	//
-	// 3600
-	AutoRecoverSeconds *int32 `json:"autoRecoverSeconds,omitempty" xml:"autoRecoverSeconds,omitempty"`
-	// The timeout period for closing the incident.
-	//
-	// example:
-	//
-	// 86400000
-	CloseExpire *int64 `json:"closeExpire,omitempty" xml:"closeExpire,omitempty"`
-	// The list of teams or roles involved in the collaboration.
-	Corporation []*IncidentPlanCorporationStruct `json:"corporation,omitempty" xml:"corporation,omitempty" type:"Repeated"`
-	// The plan description.
-	//
-	// example:
-	//
-	// Emergency response plan for excessive database connections
-	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The list of escalation policy IDs.
-	EscalationId []*string `json:"escalationId,omitempty" xml:"escalationId,omitempty" type:"Repeated"`
-	// The creation time.
-	//
-	// example:
-	//
-	// 1741234567890
-	GmtCreate *int64 `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The last modification time.
-	//
-	// example:
-	//
-	// 1741234567890
-	GmtModified *int64 `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The grouping field path.
-	GroupBy []*IncidentPlanFieldPath `json:"groupBy,omitempty" xml:"groupBy,omitempty" type:"Repeated"`
-	// The incident plan ID.
-	//
-	// example:
-	//
-	// plan-001
-	IncidentPlanId *string `json:"incidentPlanId,omitempty" xml:"incidentPlanId,omitempty"`
-	// The plan name.
-	//
-	// example:
-	//
-	// Incident plan for database connection alerts
-	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The list of resource field mapping paths.
-	ResourceFiled []*IncidentPlanFieldPath `json:"resourceFiled,omitempty" xml:"resourceFiled,omitempty" type:"Repeated"`
-	// The status.
-	//
-	// example:
-	//
-	// Running
-	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The user ID.
-	//
-	// example:
-	//
-	// 123456
-	UserId *int64 `json:"userId,omitempty" xml:"userId,omitempty"`
-	// The workspace name.
-	//
-	// example:
-	//
-	// workspace-test
-	Workspace *string `json:"workspace,omitempty" xml:"workspace,omitempty"`
+	AutoRecoverSeconds *int32                           `json:"autoRecoverSeconds,omitempty" xml:"autoRecoverSeconds,omitempty"`
+	CloseExpire        *int64                           `json:"closeExpire,omitempty" xml:"closeExpire,omitempty"`
+	Corporation        []*IncidentPlanCorporationStruct `json:"corporation,omitempty" xml:"corporation,omitempty" type:"Repeated"`
+	Description        *string                          `json:"description,omitempty" xml:"description,omitempty"`
+	EscalationId       []*string                        `json:"escalationId,omitempty" xml:"escalationId,omitempty" type:"Repeated"`
+	GmtCreate          *int64                           `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
+	GmtModified        *int64                           `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
+	GroupBy            []*IncidentPlanFieldPath         `json:"groupBy,omitempty" xml:"groupBy,omitempty" type:"Repeated"`
+	IncidentPlanId     *string                          `json:"incidentPlanId,omitempty" xml:"incidentPlanId,omitempty"`
+	Name               *string                          `json:"name,omitempty" xml:"name,omitempty"`
+	ResourceFiled      []*IncidentPlanFieldPath         `json:"resourceFiled,omitempty" xml:"resourceFiled,omitempty" type:"Repeated"`
+	Status             *string                          `json:"status,omitempty" xml:"status,omitempty"`
+	UserId             *int64                           `json:"userId,omitempty" xml:"userId,omitempty"`
+	Workspace          *string                          `json:"workspace,omitempty" xml:"workspace,omitempty"`
 }
 
 func (s IncidentPlanStruct) String() string {

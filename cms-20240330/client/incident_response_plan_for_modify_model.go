@@ -36,65 +36,18 @@ type iIncidentResponsePlanForModify interface {
 }
 
 type IncidentResponsePlanForModify struct {
-	// The auto-recovery time when no events occur, in seconds.
-	//
-	// example:
-	//
-	// 100
-	AutoRecoverSeconds *int64 `json:"autoRecoverSeconds,omitempty" xml:"autoRecoverSeconds,omitempty"`
-	// The description.
-	//
-	// example:
-	//
-	// Sample description
-	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Indicates whether the response plan is enabled.
-	//
-	// example:
-	//
-	// true
-	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The list of escalation plan IDs.
-	EscalationId []*string `json:"escalationId,omitempty" xml:"escalationId,omitempty" type:"Repeated"`
-	// The lifecycle mode.
-	//
-	// example:
-	//
-	// Sample value
-	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The name.
-	//
-	// example:
-	//
-	// Sample name
-	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The push settings.
-	PushingSetting *PushingSetting `json:"pushingSetting,omitempty" xml:"pushingSetting,omitempty"`
-	// The repeat notification configuration.
+	AutoRecoverSeconds  *int64               `json:"autoRecoverSeconds,omitempty" xml:"autoRecoverSeconds,omitempty"`
+	Description         *string              `json:"description,omitempty" xml:"description,omitempty"`
+	Enabled             *bool                `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	EscalationId        []*string            `json:"escalationId,omitempty" xml:"escalationId,omitempty" type:"Repeated"`
+	Mode                *string              `json:"mode,omitempty" xml:"mode,omitempty"`
+	Name                *string              `json:"name,omitempty" xml:"name,omitempty"`
+	PushingSetting      *PushingSetting      `json:"pushingSetting,omitempty" xml:"pushingSetting,omitempty"`
 	RepeatNotifySetting *RepeatNotifySetting `json:"repeatNotifySetting,omitempty" xml:"repeatNotifySetting,omitempty"`
-	// The source.
-	//
-	// example:
-	//
-	// Sample value
-	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The synchronization source type.
-	//
-	// example:
-	//
-	// default
-	SyncFromType *string `json:"syncFromType,omitempty" xml:"syncFromType,omitempty"`
-	// The type.
-	//
-	// example:
-	//
-	// default
-	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// Required for Update. Can be omitted for Create, in which case the backend generates it. Shared with NotifyStrategy.
-	//
-	// example:
-	//
-	// example-id-001
+	Source              *string              `json:"source,omitempty" xml:"source,omitempty"`
+	SyncFromType        *string              `json:"syncFromType,omitempty" xml:"syncFromType,omitempty"`
+	Type                *string              `json:"type,omitempty" xml:"type,omitempty"`
+	// Update 必填；Create 可省略由后端生成；与 NotifyStrategy 共享 uuid
 	Uuid *string `json:"uuid,omitempty" xml:"uuid,omitempty"`
 }
 

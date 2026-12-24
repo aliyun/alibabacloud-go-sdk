@@ -28,33 +28,21 @@ type iAlertTargetConflictSummary interface {
 }
 
 type AlertTargetConflictSummary struct {
-	// The complete candidate array saved during detection. Business identifiers and names from new detections are returned as-is without masking. Multiple items from the same source are allowed, and source-to-single-value mapping overrides are not used.
+	// 检测时保存的完整候选数组；新检测的业务标识与名称原样返回，不脱敏；同一来源允许多项，不用来源到单值的映射覆盖。
 	Candidates []*AlertTargetConflictCandidate `json:"candidates,omitempty" xml:"candidates,omitempty" type:"Repeated"`
-	// The non-mutually exclusive tags, including inter-source, source-to-target, and same-source candidate differences.
+	// 非互斥标签：来源间、来源与目标、同源候选差异。
 	ConflictKinds []*string `json:"conflictKinds,omitempty" xml:"conflictKinds,omitempty" type:"Repeated"`
-	// The CMS, ARMS, and OBS source tags involved in the conflict.
+	// 参与冲突的 CMS、ARMS、OBS 来源标签。
 	ConflictSources []*string `json:"conflictSources,omitempty" xml:"conflictSources,omitempty" type:"Repeated"`
-	// The difference field names or paths saved during detection. The original text of dynamic keys from new detections is retained without masking.
+	// 检测时保存的差异字段名或路径；新检测保留动态键原文，不脱敏。
 	DifferenceFields []*string `json:"differenceFields,omitempty" xml:"differenceFields,omitempty" type:"Repeated"`
-	// The stable and opaque target identity key, which is not a raw identifier, content hash, or authorization credential.
-	//
-	// example:
-	//
-	// opaque-example-contact-key
+	// 稳定不透明目标身份键；不是裸标识、内容 hash 或授权凭据。
 	ObjectKey *string `json:"objectKey,omitempty" xml:"objectKey,omitempty"`
-	// The object type, such as CONTACT, CONTACT_GROUP, ALERT_ROBOT, or WEBHOOK. Schedules are not included.
-	//
-	// example:
-	//
-	// CONTACT
+	// CONTACT、CONTACT_GROUP、ALERT_ROBOT 或 WEBHOOK；不包含排班。
 	ObjectType *string `json:"objectType,omitempty" xml:"objectType,omitempty"`
-	// The observation time in ISO 8601 format with time zone, indicating the last complete evaluation time for this identity.
-	//
-	// example:
-	//
-	// 2026-11-17T17:00:02+08:00
+	// ISO 8601 格式，包含时区；本身份最后完整评估的观察时间。
 	ObservedAt *string `json:"observedAt,omitempty" xml:"observedAt,omitempty"`
-	// The prediction saved along with the detection. When disabled, the state is NOT_ENABLED.
+	// 与检测一并保存的预判；未启用时 State 为 NOT_ENABLED。
 	Prediction *AlertTargetConflictPrediction `json:"prediction,omitempty" xml:"prediction,omitempty"`
 }
 

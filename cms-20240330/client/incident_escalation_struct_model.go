@@ -28,50 +28,14 @@ type iIncidentEscalationStruct interface {
 }
 
 type IncidentEscalationStruct struct {
-	// The creation time.
-	//
-	// example:
-	//
-	// 1794984055029
-	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The description.
-	//
-	// example:
-	//
-	// Notify the O&M team, on-call manager, and CTO sequentially when an alert is not responded to
-	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The incident escalation ID.
-	//
-	// example:
-	//
-	// 52631388567
-	IncidentEscalationId *string `json:"incidentEscalationId,omitempty" xml:"incidentEscalationId,omitempty"`
-	// The modification time.
-	//
-	// example:
-	//
-	// 1794984055029
-	ModifyTime *int64 `json:"modifyTime,omitempty" xml:"modifyTime,omitempty"`
-	// The name.
-	//
-	// example:
-	//
-	// Production environment alert escalation policy
-	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The region ID.
-	//
-	// example:
-	//
-	// cn-hangzhou
-	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The stage.
-	Stage []*IncidentEscalationStageStruct `json:"stage,omitempty" xml:"stage,omitempty" type:"Repeated"`
-	// The workspace.
-	//
-	// example:
-	//
-	// workspace-test
-	Workspace *string `json:"workspace,omitempty" xml:"workspace,omitempty"`
+	CreateTime           *int64                           `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	Description          *string                          `json:"description,omitempty" xml:"description,omitempty"`
+	IncidentEscalationId *string                          `json:"incidentEscalationId,omitempty" xml:"incidentEscalationId,omitempty"`
+	ModifyTime           *int64                           `json:"modifyTime,omitempty" xml:"modifyTime,omitempty"`
+	Name                 *string                          `json:"name,omitempty" xml:"name,omitempty"`
+	RegionId             *string                          `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	Stage                []*IncidentEscalationStageStruct `json:"stage,omitempty" xml:"stage,omitempty" type:"Repeated"`
+	Workspace            *string                          `json:"workspace,omitempty" xml:"workspace,omitempty"`
 }
 
 func (s IncidentEscalationStruct) String() string {

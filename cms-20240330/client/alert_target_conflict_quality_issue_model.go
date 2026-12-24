@@ -36,77 +36,29 @@ type iAlertTargetConflictQualityIssue interface {
 }
 
 type AlertTargetConflictQualityIssue struct {
-	// The security candidate reference where the configuration quality issue occurs.
-	//
-	// example:
-	//
-	// opaque-obs-1
+	// 发生配置质量问题的安全候选引用。
 	CandidateRef *string `json:"candidateRef,omitempty" xml:"candidateRef,omitempty"`
-	// The secure opaque reference to the associated field, which can be empty.
-	//
-	// example:
-	//
-	// name
+	// 关联字段的安全不透明引用，可为空。
 	FieldRef *string `json:"fieldRef,omitempty" xml:"fieldRef,omitempty"`
-	// The business identifier saved and returned as-is by the new detection without masking.
-	//
-	// example:
-	//
-	// obs-contact-2002
+	// 新检测原样保存并返回业务标识，不脱敏。
 	Identifier *string `json:"identifier,omitempty" xml:"identifier,omitempty"`
-	// The security configuration quality rule code, which does not include the original configuration or parsing exceptions.
-	//
-	// example:
-	//
-	// MISSING_NAME
+	// 安全配置质量规则码，不包含原始配置或解析异常。
 	IssueCode *string `json:"issueCode,omitempty" xml:"issueCode,omitempty"`
-	// The opaque quality prompt key bound to the current version.
-	//
-	// example:
-	//
-	// qi-0001
+	// 绑定当前版本的不透明质量提示键。
 	IssueKey *string `json:"issueKey,omitempty" xml:"issueKey,omitempty"`
-	// The general security description, which does not include URLs, dynamic sensitive keys, credentials, or original configurations.
-	//
-	// example:
-	//
-	// The candidate is missing a name, which may affect O&M identification if retained
+	// 安全通用说明，不包含 URL、动态敏感键、凭证或原始配置。
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The object name saved and returned as-is by the new detection without masking and displayed in plain text.
-	//
-	// example:
-	//
-	// oncall-backup
+	// 新检测原样保存并返回对象名称，不脱敏；按纯文本展示。
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The opaque key associated with the target identity, which does not prove that this object simultaneously has content conflicts.
-	//
-	// example:
-	//
-	// opaque-example-contact-key
+	// 关联目标身份的不透明键，不证明本对象同时有内容冲突。
 	ObjectKey *string `json:"objectKey,omitempty" xml:"objectKey,omitempty"`
-	// The object type. Valid values: CONTACT, CONTACT_GROUP, ALERT_ROBOT, and WEBHOOK.
-	//
-	// example:
-	//
-	// CONTACT
+	// CONTACT、CONTACT_GROUP、ALERT_ROBOT 或 WEBHOOK。
 	ObjectType *string `json:"objectType,omitempty" xml:"objectType,omitempty"`
-	// The complete observation time when this prompt is generated, in ISO 8601 format including the time zone.
-	//
-	// example:
-	//
-	// 2026-11-17T17:00:02+08:00
+	// ISO 8601 格式，包含时区；生成本提示的完整观察时间。
 	ObservedAt *string `json:"observedAt,omitempty" xml:"observedAt,omitempty"`
-	// The security origin type that distinguishes independent objects from contact derivatives.
-	//
-	// example:
-	//
-	// OBS_CONTACT
+	// 区分独立对象和联系人派生产物的安全原点类型。
 	OriginKind *string `json:"originKind,omitempty" xml:"originKind,omitempty"`
-	// The CMS or ARMS source read in the current round or its derivatives, which does not drive OBS-only quality scans.
-	//
-	// example:
-	//
-	// OBS
+	// 本轮读取的 CMS/ARMS 来源或其派生产物；不驱动 OBS-only 质量扫描。
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
 }
 

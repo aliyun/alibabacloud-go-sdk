@@ -18,24 +18,9 @@ type iMetricSetTriggerCompositeExpression interface {
 }
 
 type MetricSetTriggerCompositeExpression struct {
-	// The list of sub-conditions, where each item is a simple comparison expression.
-	//
-	// example:
-	//
-	// [{"expressionType":"SIMPLE","queryName":"cpuQuery","operator":"GT","threshold":80}]
-	Conditions []*MetricSetTriggerSimpleExpression `json:"conditions,omitempty" xml:"conditions,omitempty" type:"Repeated"`
-	// The expression type, which is fixed to COMPOSITE.
-	//
-	// example:
-	//
-	// COMPOSITE
-	ExpressionType *string `json:"expressionType,omitempty" xml:"expressionType,omitempty"`
-	// The logical operator. Valid values: AND (all conditions are met), OR (any condition is met), and UNLESS (the first condition is met and none of the others are met).
-	//
-	// example:
-	//
-	// AND
-	LogicOperator *string `json:"logicOperator,omitempty" xml:"logicOperator,omitempty"`
+	Conditions     []*MetricSetTriggerSimpleExpression `json:"conditions,omitempty" xml:"conditions,omitempty" type:"Repeated"`
+	ExpressionType *string                             `json:"expressionType,omitempty" xml:"expressionType,omitempty"`
+	LogicOperator  *string                             `json:"logicOperator,omitempty" xml:"logicOperator,omitempty"`
 }
 
 func (s MetricSetTriggerCompositeExpression) String() string {

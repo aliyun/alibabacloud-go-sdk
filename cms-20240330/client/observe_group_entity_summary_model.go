@@ -24,37 +24,37 @@ type iObserveGroupEntitySummary interface {
 }
 
 type ObserveGroupEntitySummary struct {
-	// The entity category.
+	// 实体分类。
 	//
 	// example:
 	//
 	// acs
 	EntityCategory *string `json:"entityCategory,omitempty" xml:"entityCategory,omitempty"`
-	// The total count of entities of this type.
+	// 该类型实体总数。
 	//
 	// example:
 	//
 	// 9
 	EntityCount *int32 `json:"entityCount,omitempty" xml:"entityCount,omitempty"`
-	// The entity domain.
+	// 实体域。
 	//
 	// example:
 	//
 	// acs
 	EntityDomain *string `json:"entityDomain,omitempty" xml:"entityDomain,omitempty"`
-	// The entity type.
+	// 实体类型。
 	//
 	// example:
 	//
 	// acs.rocketmq.topic
 	EntityType *string `json:"entityType,omitempty" xml:"entityType,omitempty"`
-	// The count of primary entities of this type.
+	// 该类型主实体数量。
 	//
 	// example:
 	//
 	// 0
 	MainCount *int64 `json:"mainCount,omitempty" xml:"mainCount,omitempty"`
-	// The count of associated child entities of this type.
+	// 该类型关联子实体数量。
 	//
 	// example:
 	//

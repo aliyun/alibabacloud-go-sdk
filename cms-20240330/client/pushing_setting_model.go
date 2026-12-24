@@ -20,7 +20,7 @@ type iPushingSetting interface {
 type PushingSetting struct {
 	// The list of alert action IDs.
 	AlertActionIds []*string `json:"alertActionIds,omitempty" xml:"alertActionIds,omitempty" type:"Repeated"`
-	// The list of restore action IDs.
+	// The list of recovery action IDs.
 	RestoreActionIds []*string `json:"restoreActionIds,omitempty" xml:"restoreActionIds,omitempty" type:"Repeated"`
 	// The UUID of the message template.
 	//

@@ -20,25 +20,25 @@ type iObserveGroupRuleCount interface {
 }
 
 type ObserveGroupRuleCount struct {
-	// The number of deduplicated primary entities.
+	// 去重后的主实体数量。
 	//
 	// example:
 	//
 	// 3
 	MainCount *int64 `json:"mainCount,omitempty" xml:"mainCount,omitempty"`
-	// The number of deduplicated associated child entities.
+	// 去重后的关联子实体数量。
 	//
 	// example:
 	//
 	// 9
 	RelatedCount *int64 `json:"relatedCount,omitempty" xml:"relatedCount,omitempty"`
-	// The stable ID of the managed rule.
+	// 纳管规则稳定 ID。
 	//
 	// example:
 	//
 	// rule-rocketmq-prod
 	RuleId *string `json:"ruleId,omitempty" xml:"ruleId,omitempty"`
-	// The total number of deduplicated entities.
+	// 去重后的实体总数。
 	//
 	// example:
 	//

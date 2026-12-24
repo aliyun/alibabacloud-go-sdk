@@ -20,30 +20,10 @@ type iMetricSetNamedQueryEntry interface {
 }
 
 type MetricSetNamedQueryEntry struct {
-	// The optional label filter conditions, which are independent for each query.
-	//
-	// example:
-	//
-	// [{"name":"env","operator":"=","value":"prod"}]
 	LabelFilters []*LabelFilters `json:"labelFilters,omitempty" xml:"labelFilters,omitempty" type:"Repeated"`
-	// The metric name.
-	//
-	// example:
-	//
-	// cpuUsage
-	Metric *string `json:"metric,omitempty" xml:"metric,omitempty"`
-	// The metric set name.
-	//
-	// example:
-	//
-	// ecs_metrics
-	MetricSet *string `json:"metricSet,omitempty" xml:"metricSet,omitempty"`
-	// The query name, such as $A or $B, referenced by the condition trigger.
-	//
-	// example:
-	//
-	// cpuQuery
-	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	Metric       *string         `json:"metric,omitempty" xml:"metric,omitempty"`
+	MetricSet    *string         `json:"metricSet,omitempty" xml:"metricSet,omitempty"`
+	Name         *string         `json:"name,omitempty" xml:"name,omitempty"`
 }
 
 func (s MetricSetNamedQueryEntry) String() string {
