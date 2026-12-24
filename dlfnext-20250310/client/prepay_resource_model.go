@@ -26,19 +26,53 @@ type iPrepayResource interface {
 }
 
 type PrepayResource struct {
-	// The catalog ID.
+	// The ID of the data catalog.
+	//
+	// example:
+	//
+	// clg-xxxx
 	CatalogId *string `json:"catalogId,omitempty" xml:"catalogId,omitempty"`
-	// The catalog name.
+	// The name of the data catalog.
+	//
+	// example:
+	//
+	// test_catalog
 	CatalogName *string `json:"catalogName,omitempty" xml:"catalogName,omitempty"`
-	// The number of CUs.
+	// The current number of subscription CUs.
+	//
+	// example:
+	//
+	// 10
 	Cu *int32 `json:"cu,omitempty" xml:"cu,omitempty"`
-	// The time when the subscription expires.
+	// The expiration time of the subscription.
+	//
+	// example:
+	//
+	// 1769356800000
 	ExpireTime *int64 `json:"expireTime,omitempty" xml:"expireTime,omitempty"`
-	// The time when the resources are purchased.
+	// The purchase time of the subscription.
+	//
+	// example:
+	//
+	// 1764070447351
 	GmtCreate *int64 `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The instance ID of computing resource.
+	// The instance ID of the subscription compute resource.
+	//
+	// example:
+	//
+	// dlf-cu-quota-xxxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The status of the computing resource.
+	// The status of the subscription compute resource.
+	//
+	// example:
+	//
+	// RUNNING
+	//
+	// UPGRADING
+	//
+	// CEASED
+	//
+	// RELEASED
 	InstanceStatus *string `json:"instanceStatus,omitempty" xml:"instanceStatus,omitempty"`
 }
 

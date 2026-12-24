@@ -29,20 +29,48 @@ type iView interface {
 
 type View struct {
 	// The creation time.
+	//
+	// example:
+	//
+	// 1744970111419
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
 	// The creator.
+	//
+	// example:
+	//
+	// acs:ram::[accountId]:root
 	CreatedBy *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
-	// The UUID of the view.
+	// The view UUID.
+	//
+	// example:
+	//
+	// 1
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The name of the view.
+	// The view name.
+	//
+	// example:
+	//
+	// view_test
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The owner of the view.
+	// The view owner.
+	//
+	// example:
+	//
+	// acs:ram::[accountId]:root
 	Owner *string `json:"owner,omitempty" xml:"owner,omitempty"`
-	// The view schema.
+	// The view structure information.
 	Schema *ViewSchema `json:"schema,omitempty" xml:"schema,omitempty"`
-	// The time of the last update.
+	// The update time.
+	//
+	// example:
+	//
+	// 1744970111419
 	UpdatedAt *int64 `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// The user who last updated the view.
+	// The updater.
+	//
+	// example:
+	//
+	// acs:ram::[accountId]:root
 	UpdatedBy *string `json:"updatedBy,omitempty" xml:"updatedBy,omitempty"`
 }
 
