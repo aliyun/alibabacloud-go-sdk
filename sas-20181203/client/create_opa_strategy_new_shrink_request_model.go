@@ -25,6 +25,8 @@ type iCreateOpaStrategyNewShrinkRequest interface {
 	GetMaliciousImage() *bool
 	SetRegistryScopeShrink(v string) *CreateOpaStrategyNewShrinkRequest
 	GetRegistryScopeShrink() *string
+	SetResourceDirectoryAccountId(v int64) *CreateOpaStrategyNewShrinkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleAction(v int32) *CreateOpaStrategyNewShrinkRequest
 	GetRuleAction() *int32
 	SetScopes(v []*CreateOpaStrategyNewShrinkRequestScopes) *CreateOpaStrategyNewShrinkRequest
@@ -86,6 +88,10 @@ type CreateOpaStrategyNewShrinkRequest struct {
 	MaliciousImage *bool `json:"MaliciousImage,omitempty" xml:"MaliciousImage,omitempty"`
 	// The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.
 	RegistryScopeShrink *string `json:"RegistryScope,omitempty" xml:"RegistryScope,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The action to perform when the policy is matched. Valid values:
 	//
 	// - **1**: Alert.
@@ -174,6 +180,10 @@ func (s *CreateOpaStrategyNewShrinkRequest) GetRegistryScopeShrink() *string {
 	return s.RegistryScopeShrink
 }
 
+func (s *CreateOpaStrategyNewShrinkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateOpaStrategyNewShrinkRequest) GetRuleAction() *int32 {
 	return s.RuleAction
 }
@@ -239,6 +249,11 @@ func (s *CreateOpaStrategyNewShrinkRequest) SetMaliciousImage(v bool) *CreateOpa
 
 func (s *CreateOpaStrategyNewShrinkRequest) SetRegistryScopeShrink(v string) *CreateOpaStrategyNewShrinkRequest {
 	s.RegistryScopeShrink = &v
+	return s
+}
+
+func (s *CreateOpaStrategyNewShrinkRequest) SetResourceDirectoryAccountId(v int64) *CreateOpaStrategyNewShrinkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

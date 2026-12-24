@@ -11,6 +11,8 @@ type iDeleteHybridProxyRequest interface {
 	GoString() string
 	SetClusterName(v string) *DeleteHybridProxyRequest
 	GetClusterName() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteHybridProxyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuid(v string) *DeleteHybridProxyRequest
 	GetUuid() *string
 }
@@ -24,6 +26,10 @@ type DeleteHybridProxyRequest struct {
 	//
 	// IDC-Proxy
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The UUID of the proxy server to delete. The UUID starts with inet-proxy-.
 	//
 	// This parameter is required.
@@ -46,12 +52,21 @@ func (s *DeleteHybridProxyRequest) GetClusterName() *string {
 	return s.ClusterName
 }
 
+func (s *DeleteHybridProxyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteHybridProxyRequest) GetUuid() *string {
 	return s.Uuid
 }
 
 func (s *DeleteHybridProxyRequest) SetClusterName(v string) *DeleteHybridProxyRequest {
 	s.ClusterName = &v
+	return s
+}
+
+func (s *DeleteHybridProxyRequest) SetResourceDirectoryAccountId(v int64) *DeleteHybridProxyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

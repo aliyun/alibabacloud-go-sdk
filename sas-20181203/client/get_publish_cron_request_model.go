@@ -14,6 +14,10 @@ type iGetPublishCronRequest interface {
 }
 
 type GetPublishCronRequest struct {
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

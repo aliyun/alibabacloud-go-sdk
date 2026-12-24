@@ -11,6 +11,8 @@ type iDeleteGroupRequest interface {
 	GoString() string
 	SetGroupId(v int64) *DeleteGroupRequest
 	GetGroupId() *int64
+	SetResourceDirectoryAccountId(v int64) *DeleteGroupRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DeleteGroupRequest
 	GetSourceIp() *string
 }
@@ -25,7 +27,8 @@ type DeleteGroupRequest struct {
 	// example:
 	//
 	// 9454789
-	GroupId *int64 `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
+	GroupId                    *int64 `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -46,12 +49,21 @@ func (s *DeleteGroupRequest) GetGroupId() *int64 {
 	return s.GroupId
 }
 
+func (s *DeleteGroupRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteGroupRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
 
 func (s *DeleteGroupRequest) SetGroupId(v int64) *DeleteGroupRequest {
 	s.GroupId = &v
+	return s
+}
+
+func (s *DeleteGroupRequest) SetResourceDirectoryAccountId(v int64) *DeleteGroupRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

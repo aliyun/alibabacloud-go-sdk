@@ -11,6 +11,8 @@ type iDeleteAttackPathWhitelistRequest interface {
 	GoString() string
 	SetAttackPathWhitelistId(v string) *DeleteAttackPathWhitelistRequest
 	GetAttackPathWhitelistId() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteAttackPathWhitelistRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteAttackPathWhitelistRequest struct {
@@ -24,6 +26,10 @@ type DeleteAttackPathWhitelistRequest struct {
 	//
 	// apwl-b33dec0acf9b42aabde032d656c0****
 	AttackPathWhitelistId *string `json:"AttackPathWhitelistId,omitempty" xml:"AttackPathWhitelistId,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteAttackPathWhitelistRequest) String() string {
@@ -38,8 +44,17 @@ func (s *DeleteAttackPathWhitelistRequest) GetAttackPathWhitelistId() *string {
 	return s.AttackPathWhitelistId
 }
 
+func (s *DeleteAttackPathWhitelistRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteAttackPathWhitelistRequest) SetAttackPathWhitelistId(v string) *DeleteAttackPathWhitelistRequest {
 	s.AttackPathWhitelistId = &v
+	return s
+}
+
+func (s *DeleteAttackPathWhitelistRequest) SetResourceDirectoryAccountId(v int64) *DeleteAttackPathWhitelistRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -24,9 +24,9 @@ type ListAssetCleanConfigResponseBody struct {
 	//
 	// 1
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The asset cleanup configurations.
+	// The list of host cleanup configurations.
 	Data []*ListAssetCleanConfigResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -83,25 +83,25 @@ func (s *ListAssetCleanConfigResponseBody) Validate() error {
 }
 
 type ListAssetCleanConfigResponseBodyData struct {
-	// The number of days before hosts whose provider cannot be identified are automatically cleaned after they enter the offline state. Valid value: an integer that ranges from 1 to 30.
+	// The number of days an external host can remain offline before it is automatically cleaned up. Valid values: integers from 1 to 30.
 	//
 	// example:
 	//
 	// 7
 	CleanDays *int32 `json:"CleanDays,omitempty" xml:"CleanDays,omitempty"`
-	// Indicates whether the configuration takes effect. Valid values:
+	// Indicates whether the configuration is effective. Valid values:
 	//
-	// 	- **0**: The configuration does not take effect.
+	// - **0**: invalid
 	//
-	// 	- **1**: The configuration takes effect.
+	// - **1**: valid
 	//
 	// example:
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The type of hosts that are cleaned.
+	// The type of host to clean up. Valid values:
 	//
-	// 	- The value is set to **1**, which indicates hosts whose provider cannot be identified.
+	// - **1**: external host
 	//
 	// example:
 	//

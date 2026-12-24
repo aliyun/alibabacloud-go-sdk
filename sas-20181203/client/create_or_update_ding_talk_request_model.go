@@ -19,6 +19,8 @@ type iCreateOrUpdateDingTalkRequest interface {
 	GetId() *int64
 	SetIntervalTime(v int64) *CreateOrUpdateDingTalkRequest
 	GetIntervalTime() *int64
+	SetResourceDirectoryAccountId(v int64) *CreateOrUpdateDingTalkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleActionName(v string) *CreateOrUpdateDingTalkRequest
 	GetRuleActionName() *string
 	SetSendUrl(v string) *CreateOrUpdateDingTalkRequest
@@ -75,7 +77,8 @@ type CreateOrUpdateDingTalkRequest struct {
 	// example:
 	//
 	// 0
-	IntervalTime *int64 `json:"IntervalTime,omitempty" xml:"IntervalTime,omitempty"`
+	IntervalTime               *int64 `json:"IntervalTime,omitempty" xml:"IntervalTime,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The name of the chatbot.
 	//
 	// > The name of a chatbot must be 2 to 64 characters in length.
@@ -124,6 +127,10 @@ func (s *CreateOrUpdateDingTalkRequest) GetIntervalTime() *int64 {
 	return s.IntervalTime
 }
 
+func (s *CreateOrUpdateDingTalkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateOrUpdateDingTalkRequest) GetRuleActionName() *string {
 	return s.RuleActionName
 }
@@ -154,6 +161,11 @@ func (s *CreateOrUpdateDingTalkRequest) SetId(v int64) *CreateOrUpdateDingTalkRe
 
 func (s *CreateOrUpdateDingTalkRequest) SetIntervalTime(v int64) *CreateOrUpdateDingTalkRequest {
 	s.IntervalTime = &v
+	return s
+}
+
+func (s *CreateOrUpdateDingTalkRequest) SetResourceDirectoryAccountId(v int64) *CreateOrUpdateDingTalkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

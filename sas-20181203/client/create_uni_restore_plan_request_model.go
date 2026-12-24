@@ -19,6 +19,8 @@ type iCreateUniRestorePlanRequest interface {
 	GetResetScn() *string
 	SetResetTime(v string) *CreateUniRestorePlanRequest
 	GetResetTime() *string
+	SetResourceDirectoryAccountId(v int64) *CreateUniRestorePlanRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRestoreInfo(v string) *CreateUniRestorePlanRequest
 	GetRestoreInfo() *string
 	SetTimePoint(v int64) *CreateUniRestorePlanRequest
@@ -77,7 +79,8 @@ type CreateUniRestorePlanRequest struct {
 	// example:
 	//
 	// 2022-10-29 01:06:24
-	ResetTime *string `json:"ResetTime,omitempty" xml:"ResetTime,omitempty"`
+	ResetTime                  *string `json:"ResetTime,omitempty" xml:"ResetTime,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The database recovery information when the recovered database type is MSSQL. The value is a JSON string that contains the following fields:
 	//
 	// - **name**: the name of the database.
@@ -132,6 +135,10 @@ func (s *CreateUniRestorePlanRequest) GetResetTime() *string {
 	return s.ResetTime
 }
 
+func (s *CreateUniRestorePlanRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateUniRestorePlanRequest) GetRestoreInfo() *string {
 	return s.RestoreInfo
 }
@@ -162,6 +169,11 @@ func (s *CreateUniRestorePlanRequest) SetResetScn(v string) *CreateUniRestorePla
 
 func (s *CreateUniRestorePlanRequest) SetResetTime(v string) *CreateUniRestorePlanRequest {
 	s.ResetTime = &v
+	return s
+}
+
+func (s *CreateUniRestorePlanRequest) SetResourceDirectoryAccountId(v int64) *CreateUniRestorePlanRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -13,6 +13,8 @@ type iDeleteBackupSnapshotRequest interface {
 	GetBackupRegionIdList() []*string
 	SetBackupSnapshotList(v []*DeleteBackupSnapshotRequestBackupSnapshotList) *DeleteBackupSnapshotRequest
 	GetBackupSnapshotList() []*DeleteBackupSnapshotRequestBackupSnapshotList
+	SetResourceDirectoryAccountId(v int64) *DeleteBackupSnapshotRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRetainLatestSnapshot(v bool) *DeleteBackupSnapshotRequest
 	GetRetainLatestSnapshot() *bool
 }
@@ -21,7 +23,8 @@ type DeleteBackupSnapshotRequest struct {
 	// The backup regions.
 	BackupRegionIdList []*string `json:"BackupRegionIdList,omitempty" xml:"BackupRegionIdList,omitempty" type:"Repeated"`
 	// The backup snapshots.
-	BackupSnapshotList []*DeleteBackupSnapshotRequestBackupSnapshotList `json:"BackupSnapshotList,omitempty" xml:"BackupSnapshotList,omitempty" type:"Repeated"`
+	BackupSnapshotList         []*DeleteBackupSnapshotRequestBackupSnapshotList `json:"BackupSnapshotList,omitempty" xml:"BackupSnapshotList,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64                                           `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Specifies whether to retain the latest snapshot. Valid values:
 	//
 	// - **true**: Yes.
@@ -50,6 +53,10 @@ func (s *DeleteBackupSnapshotRequest) GetBackupSnapshotList() []*DeleteBackupSna
 	return s.BackupSnapshotList
 }
 
+func (s *DeleteBackupSnapshotRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteBackupSnapshotRequest) GetRetainLatestSnapshot() *bool {
 	return s.RetainLatestSnapshot
 }
@@ -61,6 +68,11 @@ func (s *DeleteBackupSnapshotRequest) SetBackupRegionIdList(v []*string) *Delete
 
 func (s *DeleteBackupSnapshotRequest) SetBackupSnapshotList(v []*DeleteBackupSnapshotRequestBackupSnapshotList) *DeleteBackupSnapshotRequest {
 	s.BackupSnapshotList = v
+	return s
+}
+
+func (s *DeleteBackupSnapshotRequest) SetResourceDirectoryAccountId(v int64) *DeleteBackupSnapshotRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

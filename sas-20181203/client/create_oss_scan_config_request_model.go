@@ -39,6 +39,8 @@ type iCreateOssScanConfigRequest interface {
 	GetName() *string
 	SetRealTimeIncr(v bool) *CreateOssScanConfigRequest
 	GetRealTimeIncr() *bool
+	SetResourceDirectoryAccountId(v int64) *CreateOssScanConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanDayList(v []*int32) *CreateOssScanConfigRequest
 	GetScanDayList() []*int32
 	SetSource(v string) *CreateOssScanConfigRequest
@@ -132,6 +134,10 @@ type CreateOssScanConfigRequest struct {
 	//
 	// true
 	RealTimeIncr *bool `json:"RealTimeIncr,omitempty" xml:"RealTimeIncr,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The days of the week when the scan is performed, represented by numbers.
 	ScanDayList []*int32 `json:"ScanDayList,omitempty" xml:"ScanDayList,omitempty" type:"Repeated"`
 	// The source service. Valid values:
@@ -220,6 +226,10 @@ func (s *CreateOssScanConfigRequest) GetRealTimeIncr() *bool {
 	return s.RealTimeIncr
 }
 
+func (s *CreateOssScanConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateOssScanConfigRequest) GetScanDayList() []*int32 {
 	return s.ScanDayList
 }
@@ -304,6 +314,11 @@ func (s *CreateOssScanConfigRequest) SetName(v string) *CreateOssScanConfigReque
 
 func (s *CreateOssScanConfigRequest) SetRealTimeIncr(v bool) *CreateOssScanConfigRequest {
 	s.RealTimeIncr = &v
+	return s
+}
+
+func (s *CreateOssScanConfigRequest) SetResourceDirectoryAccountId(v int64) *CreateOssScanConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

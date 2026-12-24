@@ -21,6 +21,8 @@ type iAddIdcProbeRequest interface {
 	GetLinuxPort() *string
 	SetPeriodUnit(v string) *AddIdcProbeRequest
 	GetPeriodUnit() *string
+	SetResourceDirectoryAccountId(v int64) *AddIdcProbeRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuids(v string) *AddIdcProbeRequest
 	GetUuids() *string
 	SetWinPort(v string) *AddIdcProbeRequest
@@ -79,7 +81,8 @@ type AddIdcProbeRequest struct {
 	// example:
 	//
 	// day
-	PeriodUnit *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
+	PeriodUnit                 *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The UUIDs of the servers. Separate multiple UUIDs with commas (,).
 	//
 	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
@@ -132,6 +135,10 @@ func (s *AddIdcProbeRequest) GetPeriodUnit() *string {
 	return s.PeriodUnit
 }
 
+func (s *AddIdcProbeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *AddIdcProbeRequest) GetUuids() *string {
 	return s.Uuids
 }
@@ -167,6 +174,11 @@ func (s *AddIdcProbeRequest) SetLinuxPort(v string) *AddIdcProbeRequest {
 
 func (s *AddIdcProbeRequest) SetPeriodUnit(v string) *AddIdcProbeRequest {
 	s.PeriodUnit = &v
+	return s
+}
+
+func (s *AddIdcProbeRequest) SetResourceDirectoryAccountId(v int64) *AddIdcProbeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

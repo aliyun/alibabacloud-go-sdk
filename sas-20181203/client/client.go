@@ -193,7 +193,7 @@ func (client *Client) AddAssetSelectionCriteria(request *AddAssetSelectionCriter
 
 // Summary:
 //
-// Creates a baseline whitelist record.
+// Adds a baseline whitelist record.
 //
 // @param request - AddBaselineCheckWhiteRecordRequest
 //
@@ -218,6 +218,10 @@ func (client *Client) AddBaselineCheckWhiteRecordWithOptions(request *AddBaselin
 
 	if !dara.IsNil(request.Reason) {
 		query["Reason"] = request.Reason
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -253,7 +257,7 @@ func (client *Client) AddBaselineCheckWhiteRecordWithOptions(request *AddBaselin
 
 // Summary:
 //
-// Creates a baseline whitelist record.
+// Adds a baseline whitelist record.
 //
 // @param request - AddBaselineCheckWhiteRecordRequest
 //
@@ -558,6 +562,10 @@ func (client *Client) AddClientUserDefineRuleWithOptions(request *AddClientUserD
 		query["RegistryKey"] = request.RegistryKey
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TargetDefault) {
 		query["TargetDefault"] = request.TargetDefault
 	}
@@ -746,6 +754,10 @@ func (client *Client) AddCloudVendorTrialConfigWithOptions(request *AddCloudVend
 		query["AuthInfo"] = request.AuthInfo
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Vendor) {
 		query["Vendor"] = request.Vendor
 	}
@@ -793,7 +805,7 @@ func (client *Client) AddCloudVendorTrialConfig(request *AddCloudVendorTrialConf
 
 // Summary:
 //
-// Creates a non-image process defense rule.
+// Creates a non-image program defense rule.
 //
 // @param tmpReq - AddContainerDefenseRuleRequest
 //
@@ -816,6 +828,10 @@ func (client *Client) AddContainerDefenseRuleWithOptions(tmpReq *AddContainerDef
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Description) {
 		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleAction) {
@@ -871,7 +887,7 @@ func (client *Client) AddContainerDefenseRuleWithOptions(tmpReq *AddContainerDef
 
 // Summary:
 //
-// Creates a non-image process defense rule.
+// Creates a non-image program defense rule.
 //
 // @param request - AddContainerDefenseRuleRequest
 //
@@ -889,7 +905,7 @@ func (client *Client) AddContainerDefenseRule(request *AddContainerDefenseRuleRe
 
 // Summary:
 //
-// Creates a defense rule against container escapes.
+// Creates a container escape prevention rule.
 //
 // @param request - AddContainerPluginRuleRequest
 //
@@ -910,6 +926,10 @@ func (client *Client) AddContainerPluginRuleWithOptions(request *AddContainerPlu
 
 	if !dara.IsNil(request.Mode) {
 		query["Mode"] = request.Mode
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleName) {
@@ -957,7 +977,7 @@ func (client *Client) AddContainerPluginRuleWithOptions(request *AddContainerPlu
 
 // Summary:
 //
-// Creates a defense rule against container escapes.
+// Creates a container escape prevention rule.
 //
 // @param request - AddContainerPluginRuleRequest
 //
@@ -1000,6 +1020,10 @@ func (client *Client) AddFileProtectBindMachineWithOptions(request *AddFileProte
 
 	if !dara.IsNil(request.NoneUuids) {
 		query["NoneUuids"] = request.NoneUuids
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -1086,6 +1110,10 @@ func (client *Client) AddIdcProbeWithOptions(request *AddIdcProbeRequest, runtim
 
 	if !dara.IsNil(request.PeriodUnit) {
 		query["PeriodUnit"] = request.PeriodUnit
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Uuids) {
@@ -1182,6 +1210,10 @@ func (client *Client) AddImageEventOperationWithOptions(request *AddImageEventOp
 		query["OperationCode"] = request.OperationCode
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Scenarios) {
 		query["Scenarios"] = request.Scenarios
 	}
@@ -1233,7 +1265,7 @@ func (client *Client) AddImageEventOperation(request *AddImageEventOperationRequ
 
 // Summary:
 //
-// Adds image vulnerabilities to the whitelist.
+// Adds image vulnerabilities to a whitelist.
 //
 // @param request - AddImageVulWhiteListRequest
 //
@@ -1254,6 +1286,10 @@ func (client *Client) AddImageVulWhiteListWithOptions(request *AddImageVulWhiteL
 
 	if !dara.IsNil(request.Reason) {
 		query["Reason"] = request.Reason
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -1297,7 +1333,7 @@ func (client *Client) AddImageVulWhiteListWithOptions(request *AddImageVulWhiteL
 
 // Summary:
 //
-// Adds image vulnerabilities to the whitelist.
+// Adds image vulnerabilities to a whitelist.
 //
 // @param request - AddImageVulWhiteListRequest
 //
@@ -1315,7 +1351,7 @@ func (client *Client) AddImageVulWhiteList(request *AddImageVulWhiteListRequest)
 
 // Summary:
 //
-// Creates a command that is used to install the Security Center agent.
+// Generates the installation command for the agent.
 //
 // @param request - AddInstallCodeRequest
 //
@@ -1354,6 +1390,10 @@ func (client *Client) AddInstallCodeWithOptions(request *AddInstallCodeRequest, 
 		query["ProxyCluster"] = request.ProxyCluster
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.VendorName) {
 		query["VendorName"] = request.VendorName
 	}
@@ -1383,7 +1423,7 @@ func (client *Client) AddInstallCodeWithOptions(request *AddInstallCodeRequest, 
 
 // Summary:
 //
-// Creates a command that is used to install the Security Center agent.
+// Generates the installation command for the agent.
 //
 // @param request - AddInstallCodeRequest
 //
@@ -1574,6 +1614,10 @@ func (client *Client) AddPrivateRegistryWithOptions(request *AddPrivateRegistryR
 		query["RegistryVersion"] = request.RegistryVersion
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TransPerHour) {
 		query["TransPerHour"] = request.TransPerHour
 	}
@@ -1633,7 +1677,7 @@ func (client *Client) AddPrivateRegistry(request *AddPrivateRegistryRequest) (_r
 
 // Summary:
 //
-// # Add or update the whitelist for VPC purchases
+// Adds or updates the VPC purchase whitelist.
 //
 // @param request - AddProtectVpcListRequest
 //
@@ -1654,6 +1698,10 @@ func (client *Client) AddProtectVpcListWithOptions(request *AddProtectVpcListReq
 
 	if !dara.IsNil(request.DelVpcInstanceIdList) {
 		query["DelVpcInstanceIdList"] = request.DelVpcInstanceIdList
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -1681,7 +1729,7 @@ func (client *Client) AddProtectVpcListWithOptions(request *AddProtectVpcListReq
 
 // Summary:
 //
-// # Add or update the whitelist for VPC purchases
+// Adds or updates the VPC purchase whitelist.
 //
 // @param request - AddProtectVpcListRequest
 //
@@ -1728,6 +1776,10 @@ func (client *Client) AddPublishBatchWithOptions(request *AddPublishBatchRequest
 
 	if !dara.IsNil(request.OperationBase) {
 		query["OperationBase"] = request.OperationBase
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.UpgradeVersion) {
@@ -1781,11 +1833,11 @@ func (client *Client) AddPublishBatch(request *AddPublishBatchRequest) (_result 
 
 // Summary:
 //
-// Creates a rule for container tamper-proofing.
+// Adds a container file defense rule.
 //
 // Description:
 //
-// 调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。
+// Before calling this operation, make sure that the container file defense module is enabled for the current account. You can verify this by checking the IsNewContainerVersion field returned by the DescribeVersionConfig operation. If the module is not enabled, this operation returns error code -107.
 //
 // @param request - AddSasContainerWebDefenseRuleRequest
 //
@@ -1802,6 +1854,10 @@ func (client *Client) AddSasContainerWebDefenseRuleWithOptions(request *AddSasCo
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.PathConfDTOList) {
 		query["PathConfDTOList"] = request.PathConfDTOList
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleName) {
@@ -1833,11 +1889,11 @@ func (client *Client) AddSasContainerWebDefenseRuleWithOptions(request *AddSasCo
 
 // Summary:
 //
-// Creates a rule for container tamper-proofing.
+// Adds a container file defense rule.
 //
 // Description:
 //
-// 调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。
+// Before calling this operation, make sure that the container file defense module is enabled for the current account. You can verify this by checking the IsNewContainerVersion field returned by the DescribeVersionConfig operation. If the module is not enabled, this operation returns error code -107.
 //
 // @param request - AddSasContainerWebDefenseRuleRequest
 //
@@ -1855,7 +1911,7 @@ func (client *Client) AddSasContainerWebDefenseRule(request *AddSasContainerWebD
 
 // Summary:
 //
-// Adds a trial for the value-added modules of Security Center, including vulnerability remediation and threat analysis and response.
+// Activates a trial for the value-added features of Security Center, including vulnerability fixing and threat analysis and response.
 //
 // @param request - AddSasModuleTrialRequest
 //
@@ -1876,6 +1932,10 @@ func (client *Client) AddSasModuleTrialWithOptions(request *AddSasModuleTrialReq
 
 	if !dara.IsNil(request.ModuleCode) {
 		query["ModuleCode"] = request.ModuleCode
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -1903,7 +1963,7 @@ func (client *Client) AddSasModuleTrialWithOptions(request *AddSasModuleTrialReq
 
 // Summary:
 //
-// Adds a trial for the value-added modules of Security Center, including vulnerability remediation and threat analysis and response.
+// Activates a trial for the value-added features of Security Center, including vulnerability fixing and threat analysis and response.
 //
 // @param request - AddSasModuleTrialRequest
 //
@@ -2100,6 +2160,10 @@ func (client *Client) AddUnknownThreatDetectProcessWithOptions(request *AddUnkno
 		query["ProcessList"] = request.ProcessList
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.UuidList) {
 		query["UuidList"] = request.UuidList
 	}
@@ -2162,6 +2226,10 @@ func (client *Client) AddVpcHoneyPotWithOptions(request *AddVpcHoneyPotRequest, 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.VpcId) {
 		query["VpcId"] = request.VpcId
 	}
@@ -2306,6 +2374,10 @@ func (client *Client) BatchCreateMaliciousNoteWithOptions(request *BatchCreateMa
 		query["ImageMaliciousFileList"] = request.ImageMaliciousFileList
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -2368,6 +2440,10 @@ func (client *Client) BatchDeleteMaliciousFileWhitelistConfigWithOptions(request
 		query["ConfigIdList"] = request.ConfigIdList
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -2411,7 +2487,7 @@ func (client *Client) BatchDeleteMaliciousFileWhitelistConfig(request *BatchDele
 
 // Summary:
 //
-// Enables or disables multiple features in proactive defense at a time.
+// Modifies the status of defense switches in batches.
 //
 // @param request - BatchOperateCommonOverallConfigRequest
 //
@@ -2428,6 +2504,10 @@ func (client *Client) BatchOperateCommonOverallConfigWithOptions(request *BatchO
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Config) {
 		query["Config"] = request.Config
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TypeList) {
@@ -2459,7 +2539,7 @@ func (client *Client) BatchOperateCommonOverallConfigWithOptions(request *BatchO
 
 // Summary:
 //
-// Enables or disables multiple features in proactive defense at a time.
+// Modifies the status of defense switches in batches.
 //
 // @param request - BatchOperateCommonOverallConfigRequest
 //
@@ -2494,6 +2574,10 @@ func (client *Client) BatchUpdateMaliciousFileWhitelistConfigWithOptions(request
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ConfigList) {
 		query["ConfigList"] = request.ConfigList
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -2719,7 +2803,7 @@ func (client *Client) BindHybridProxy(request *BindHybridProxyRequest) (_result 
 
 // Summary:
 //
-// Cancels the main task.
+// Cancels the execution of a main task.
 //
 // @param request - CancelOnceTaskRequest
 //
@@ -2734,6 +2818,10 @@ func (client *Client) CancelOnceTaskWithOptions(request *CancelOnceTaskRequest, 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TaskId) {
 		query["TaskId"] = request.TaskId
 	}
@@ -2763,7 +2851,7 @@ func (client *Client) CancelOnceTaskWithOptions(request *CancelOnceTaskRequest, 
 
 // Summary:
 //
-// Cancels the main task.
+// Cancels the execution of a main task.
 //
 // @param request - CancelOnceTaskRequest
 //
@@ -3253,7 +3341,7 @@ func (client *Client) ChangeSecurityScoreRule(request *ChangeSecurityScoreRuleRe
 
 // Summary:
 //
-// Modifies the language settings of log analysis. The modification on the language settings takes effect within 12 hours and affects only the language of the descriptions for security events in security logs.
+// Modifies the language settings for log analysis. Log language updates may be delayed by up to 12 hours and only affect the description language of security events in security logs.
 //
 // @param request - ChangeUserLangRequest
 //
@@ -3268,6 +3356,10 @@ func (client *Client) ChangeUserLangWithOptions(request *ChangeUserLangRequest, 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.UserLang) {
 		query["UserLang"] = request.UserLang
 	}
@@ -3297,7 +3389,7 @@ func (client *Client) ChangeUserLangWithOptions(request *ChangeUserLangRequest, 
 
 // Summary:
 //
-// Modifies the language settings of log analysis. The modification on the language settings takes effect within 12 hours and affects only the language of the descriptions for security events in security logs.
+// Modifies the language settings for log analysis. Log language updates may be delayed by up to 12 hours and only affect the description language of security events in security logs.
 //
 // @param request - ChangeUserLangRequest
 //
@@ -3330,6 +3422,10 @@ func (client *Client) CheckSecurityEventIdWithOptions(request *CheckSecurityEven
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SecurityEventIds) {
 		query["SecurityEventIds"] = request.SecurityEventIds
 	}
@@ -3443,11 +3539,11 @@ func (client *Client) CheckStsTokenAuth(request *CheckStsTokenAuthRequest) (_res
 
 // Summary:
 //
-// Checks whether the remaining quota of the vulnerability fixing feature is sufficient for a free trial user of Security Center and queries the quota usage required for the current fix operation.
+// Checks whether the remaining free fix quota for Security Center trial users is sufficient to fix vulnerabilities, and queries the estimated number of fix operations to be consumed.
 //
 // Description:
 //
-// You can call this operation to check whether the remaining quota of the vulnerability fixing feature is sufficient in free trial scenarios. This operation does not trigger vulnerability fixing.
+// Checks the remaining free fix quota for trial users without actually triggering vulnerability fixes.
 //
 // @param request - CheckTrialFixCountRequest
 //
@@ -3464,6 +3560,10 @@ func (client *Client) CheckTrialFixCountWithOptions(request *CheckTrialFixCountR
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Info) {
 		query["Info"] = request.Info
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Type) {
@@ -3503,11 +3603,11 @@ func (client *Client) CheckTrialFixCountWithOptions(request *CheckTrialFixCountR
 
 // Summary:
 //
-// Checks whether the remaining quota of the vulnerability fixing feature is sufficient for a free trial user of Security Center and queries the quota usage required for the current fix operation.
+// Checks whether the remaining free fix quota for Security Center trial users is sufficient to fix vulnerabilities, and queries the estimated number of fix operations to be consumed.
 //
 // Description:
 //
-// You can call this operation to check whether the remaining quota of the vulnerability fixing feature is sufficient in free trial scenarios. This operation does not trigger vulnerability fixing.
+// Checks the remaining free fix quota for trial users without actually triggering vulnerability fixes.
 //
 // @param request - CheckTrialFixCountRequest
 //
@@ -3525,7 +3625,7 @@ func (client *Client) CheckTrialFixCount(request *CheckTrialFixCountRequest) (_r
 
 // Summary:
 //
-// Checks whether Elastic Compute Service (ECS) instances exist.
+// Checks whether the user has Elastic Compute Service (ECS) assets.
 //
 // @param request - CheckUserHasEcsRequest
 //
@@ -3542,6 +3642,10 @@ func (client *Client) CheckUserHasEcsWithOptions(request *CheckUserHasEcsRequest
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -3569,7 +3673,7 @@ func (client *Client) CheckUserHasEcsWithOptions(request *CheckUserHasEcsRequest
 
 // Summary:
 //
-// Checks whether Elastic Compute Service (ECS) instances exist.
+// Checks whether the user has Elastic Compute Service (ECS) assets.
 //
 // @param request - CheckUserHasEcsRequest
 //
@@ -3612,6 +3716,10 @@ func (client *Client) ConfirmVirusEventsWithOptions(request *ConfirmVirusEventsR
 
 	if !dara.IsNil(request.OperationRange) {
 		query["OperationRange"] = request.OperationRange
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -3678,6 +3786,10 @@ func (client *Client) CopyCustomizeReportConfigWithOptions(request *CopyCustomiz
 
 	if !dara.IsNil(request.ReportId) {
 		query["ReportId"] = request.ReportId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -3766,6 +3878,10 @@ func (client *Client) CreateAgentlessScanTaskWithOptions(request *CreateAgentles
 		query["ReleaseAfterScan"] = request.ReleaseAfterScan
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ResourceRegionId) {
 		query["ResourceRegionId"] = request.ResourceRegionId
 	}
@@ -3829,7 +3945,7 @@ func (client *Client) CreateAgentlessScanTask(request *CreateAgentlessScanTaskRe
 
 // Summary:
 //
-// Creates a defense rule against brute-force attacks.
+// Creates a protection rule against brute-force attacks.
 //
 // @param tmpReq - CreateAntiBruteForceRuleRequest
 //
@@ -3868,6 +3984,10 @@ func (client *Client) CreateAntiBruteForceRuleWithOptions(tmpReq *CreateAntiBrut
 
 	if !dara.IsNil(request.ProtocolTypeShrink) {
 		query["ProtocolType"] = request.ProtocolTypeShrink
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -3911,7 +4031,7 @@ func (client *Client) CreateAntiBruteForceRuleWithOptions(tmpReq *CreateAntiBrut
 
 // Summary:
 //
-// Creates a defense rule against brute-force attacks.
+// Creates a protection rule against brute-force attacks.
 //
 // @param request - CreateAntiBruteForceRuleRequest
 //
@@ -4034,6 +4154,10 @@ func (client *Client) CreateAttackPathSensitiveAssetConfigWithOptions(request *C
 		query["ConfigType"] = request.ConfigType
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -4106,6 +4230,10 @@ func (client *Client) CreateAttackPathWhitelistWithOptions(request *CreateAttack
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.WhitelistName) {
@@ -4192,6 +4320,10 @@ func (client *Client) CreateAttestorWithOptions(request *CreateAttestorRequest, 
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -4282,6 +4414,10 @@ func (client *Client) CreateBackupPolicyWithOptions(tmpReq *CreateBackupPolicyRe
 		query["PolicyVersion"] = request.PolicyVersion
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SelectType) {
 		query["SelectType"] = request.SelectType
 	}
@@ -4354,6 +4490,10 @@ func (client *Client) CreateBatchUploadUrlWithOptions(request *CreateBatchUpload
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Md5List) {
 		query["Md5List"] = request.Md5List
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Type) {
@@ -4432,6 +4572,10 @@ func (client *Client) CreateBinarySecurityPolicyWithOptions(request *CreateBinar
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -4866,6 +5010,10 @@ func (client *Client) CreateContainerScanTaskWithOptions(request *CreateContaine
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -4940,6 +5088,10 @@ func (client *Client) CreateContainerScanTaskByAppNameWithOptions(request *Creat
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -5012,6 +5164,10 @@ func (client *Client) CreateCustomBlockRecordWithOptions(request *CreateCustomBl
 
 	if !dara.IsNil(request.ExpireTime) {
 		query["ExpireTime"] = request.ExpireTime
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -5090,6 +5246,10 @@ func (client *Client) CreateCustomizedDictWithOptions(request *CreateCustomizedD
 
 	if !dara.IsNil(request.Override) {
 		query["Override"] = request.Override
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -5556,6 +5716,10 @@ func (client *Client) CreateFileDetectWithOptions(request *CreateFileDetectReque
 		query["OssKey"] = request.OssKey
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -5826,6 +5990,10 @@ func (client *Client) CreateFileDetectUploadUrlWithOptions(request *CreateFileDe
 		query["HashKeyList"] = request.HashKeyList
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -5930,6 +6098,10 @@ func (client *Client) CreateFileProtectClientRuleWithOptions(request *CreateFile
 		query["ProcPaths"] = request.ProcPaths
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleAction) {
 		query["RuleAction"] = request.RuleAction
 	}
@@ -6028,6 +6200,10 @@ func (client *Client) CreateFileProtectRuleWithOptions(request *CreateFileProtec
 
 	if !dara.IsNil(request.ProcPaths) {
 		query["ProcPaths"] = request.ProcPaths
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleAction) {
@@ -6159,9 +6335,9 @@ func (client *Client) CreateFileUploadLimit(request *CreateFileUploadLimitReques
 //
 // Description:
 //
-// Before calling this operation to create a honeypot instance, complete the following steps:
+// Before you call this operation to create a honeypot instance, complete the following prerequisites:
 //
-// 1. If no honeypot management node exists in your account, call the CreateHoneypotNode operation to create a honeypot management node.
+// 1. If no honeypot management node exists under your account, call the CreateHoneypotNode operation to create a honeypot management node.
 //
 // 2. Call the ListHoneypotNode operation to obtain the NodeId of the honeypot management node.
 //
@@ -6200,6 +6376,10 @@ func (client *Client) CreateHoneypotWithOptions(request *CreateHoneypotRequest, 
 		query["NodeId"] = request.NodeId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -6229,9 +6409,9 @@ func (client *Client) CreateHoneypotWithOptions(request *CreateHoneypotRequest, 
 //
 // Description:
 //
-// Before calling this operation to create a honeypot instance, complete the following steps:
+// Before you call this operation to create a honeypot instance, complete the following prerequisites:
 //
-// 1. If no honeypot management node exists in your account, call the CreateHoneypotNode operation to create a honeypot management node.
+// 1. If no honeypot management node exists under your account, call the CreateHoneypotNode operation to create a honeypot management node.
 //
 // 2. Call the ListHoneypotNode operation to obtain the NodeId of the honeypot management node.
 //
@@ -6282,6 +6462,10 @@ func (client *Client) CreateHoneypotNodeWithOptions(request *CreateHoneypotNodeR
 
 	if !dara.IsNil(request.NodeName) {
 		query["NodeName"] = request.NodeName
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SecurityGroupProbeIpList) {
@@ -6368,6 +6552,10 @@ func (client *Client) CreateHoneypotPresetWithOptions(request *CreateHoneypotPre
 
 	if !dara.IsNil(request.PresetName) {
 		query["PresetName"] = request.PresetName
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -6464,6 +6652,10 @@ func (client *Client) CreateHoneypotProbeWithOptions(request *CreateHoneypotProb
 		query["ProxyIp"] = request.ProxyIp
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuid) {
 		query["Uuid"] = request.Uuid
 	}
@@ -6550,6 +6742,10 @@ func (client *Client) CreateHoneypotProbeBindWithOptions(request *CreateHoneypot
 		query["ProbeId"] = request.ProbeId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ServiceIpList) {
 		query["ServiceIpList"] = request.ServiceIpList
 	}
@@ -6626,6 +6822,10 @@ func (client *Client) CreateHybridProxyClusterWithOptions(request *CreateHybridP
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -6716,6 +6916,10 @@ func (client *Client) CreateInterceptionRuleWithOptions(tmpReq *CreateIntercepti
 		query["OrderIndex"] = request.OrderIndex
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleName) {
 		query["RuleName"] = request.RuleName
 	}
@@ -6775,7 +6979,7 @@ func (client *Client) CreateInterceptionRule(request *CreateInterceptionRuleRequ
 
 // Summary:
 //
-// Creates a defense object.
+// Creates an interception target object.
 //
 // @param request - CreateInterceptionTargetRequest
 //
@@ -6808,6 +7012,10 @@ func (client *Client) CreateInterceptionTargetWithOptions(request *CreateInterce
 
 	if !dara.IsNil(request.Namespace) {
 		query["Namespace"] = request.Namespace
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TagList) {
@@ -6847,7 +7055,7 @@ func (client *Client) CreateInterceptionTargetWithOptions(request *CreateInterce
 
 // Summary:
 //
-// Creates a defense object.
+// Creates an interception target object.
 //
 // @param request - CreateInterceptionTargetRequest
 //
@@ -6865,7 +7073,7 @@ func (client *Client) CreateInterceptionTarget(request *CreateInterceptionTarget
 
 // Summary:
 //
-// Creates a Jenkins image repository.
+// Creates a Jenkins image repository and token.
 //
 // @param request - CreateJenkinsImageRegistryRequest
 //
@@ -6880,6 +7088,10 @@ func (client *Client) CreateJenkinsImageRegistryWithOptions(request *CreateJenki
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -6971,7 +7183,7 @@ func (client *Client) CreateJenkinsImageRegistryWithOptions(request *CreateJenki
 
 // Summary:
 //
-// Creates a Jenkins image repository.
+// Creates a Jenkins image repository and token.
 //
 // @param request - CreateJenkinsImageRegistryRequest
 //
@@ -7006,6 +7218,10 @@ func (client *Client) CreateJenkinsImageScanTaskWithOptions(request *CreateJenki
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.JenkinsEnv) {
 		query["JenkinsEnv"] = request.JenkinsEnv
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -7097,7 +7313,7 @@ func (client *Client) CreateJenkinsImageScanTask(request *CreateJenkinsImageScan
 
 // Summary:
 //
-// # Get alert whitelist configuration details
+// Creates a whitelist rule for sensitive file alerts detected by agentless detection.
 //
 // @param request - CreateMaliciousFileWhitelistConfigRequest
 //
@@ -7130,6 +7346,10 @@ func (client *Client) CreateMaliciousFileWhitelistConfigWithOptions(request *Cre
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -7169,7 +7389,7 @@ func (client *Client) CreateMaliciousFileWhitelistConfigWithOptions(request *Cre
 
 // Summary:
 //
-// # Get alert whitelist configuration details
+// Creates a whitelist rule for sensitive file alerts detected by agentless detection.
 //
 // @param request - CreateMaliciousFileWhitelistConfigRequest
 //
@@ -7187,7 +7407,7 @@ func (client *Client) CreateMaliciousFileWhitelistConfig(request *CreateMaliciou
 
 // Summary:
 //
-// Adds remarks to alert events for agentless detection.
+// Creates a note for an agentless detection alert.
 //
 // @param request - CreateMaliciousNoteRequest
 //
@@ -7208,6 +7428,10 @@ func (client *Client) CreateMaliciousNoteWithOptions(request *CreateMaliciousNot
 
 	if !dara.IsNil(request.Note) {
 		query["Note"] = request.Note
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -7235,7 +7459,7 @@ func (client *Client) CreateMaliciousNoteWithOptions(request *CreateMaliciousNot
 
 // Summary:
 //
-// Adds remarks to alert events for agentless detection.
+// Creates a note for an agentless detection alert.
 //
 // @param request - CreateMaliciousNoteRequest
 //
@@ -7253,11 +7477,13 @@ func (client *Client) CreateMaliciousNote(request *CreateMaliciousNoteRequest) (
 
 // Summary:
 //
-// Creates a list of members of the account monitored by Security Center type by using the multi-account management feature.
+// Creates the list of monitored accounts in Security Center for the multi-account management feature.
 //
 // Description:
 //
-// You can call this operation only by using the management account of a resource directory or a delegated administrator account of Security Center.
+// You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.
+//
+// Before you use this operation for the first time, call EnableServiceAccessResourceDirectory to enable the multi-account management feature.
 //
 // @param request - CreateMonitorAccountRequest
 //
@@ -7274,6 +7500,10 @@ func (client *Client) CreateMonitorAccountWithOptions(request *CreateMonitorAcco
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AccountIds) {
 		query["AccountIds"] = request.AccountIds
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -7301,11 +7531,13 @@ func (client *Client) CreateMonitorAccountWithOptions(request *CreateMonitorAcco
 
 // Summary:
 //
-// Creates a list of members of the account monitored by Security Center type by using the multi-account management feature.
+// Creates the list of monitored accounts in Security Center for the multi-account management feature.
 //
 // Description:
 //
-// You can call this operation only by using the management account of a resource directory or a delegated administrator account of Security Center.
+// You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.
+//
+// Before you use this operation for the first time, call EnableServiceAccessResourceDirectory to enable the multi-account management feature.
 //
 // @param request - CreateMonitorAccountRequest
 //
@@ -7323,7 +7555,7 @@ func (client *Client) CreateMonitorAccount(request *CreateMonitorAccountRequest)
 
 // Summary:
 //
-// Installs the components that are required by at-risk image blocking. The components are policy-template-controller, gatekeeper, and logtail-ds.
+// Installs the policy-template-controller, gatekeeper, and logtail-ds policy governance components required for the risky image blocking feature in a cluster.
 //
 // @param request - CreateOpaClusterPluginRequest
 //
@@ -7340,6 +7572,10 @@ func (client *Client) CreateOpaClusterPluginWithOptions(request *CreateOpaCluste
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterIds) {
 		query["ClusterIds"] = request.ClusterIds
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -7367,7 +7603,7 @@ func (client *Client) CreateOpaClusterPluginWithOptions(request *CreateOpaCluste
 
 // Summary:
 //
-// Installs the components that are required by at-risk image blocking. The components are policy-template-controller, gatekeeper, and logtail-ds.
+// Installs the policy-template-controller, gatekeeper, and logtail-ds policy governance components required for the risky image blocking feature in a cluster.
 //
 // @param request - CreateOpaClusterPluginRequest
 //
@@ -7442,6 +7678,10 @@ func (client *Client) CreateOpaStrategyNewWithOptions(tmpReq *CreateOpaStrategyN
 		query["RegistryScope"] = request.RegistryScopeShrink
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleAction) {
 		query["RuleAction"] = request.RuleAction
 	}
@@ -7513,11 +7753,11 @@ func (client *Client) CreateOpaStrategyNew(request *CreateOpaStrategyNewRequest)
 
 // Summary:
 //
-// Modifies the mapping between an asset and an asset group. For example, you can call this operation to modify the server group to which the asset belongs or the asset list of the asset group.
+// Modifies the relationship between assets and asset groups by changing the group to which an asset belongs or updating the list of assets in a specific asset group.
 //
 // Description:
 //
-// A server can belong only to one server group. If you call the CreateOrUpdateAssetGroup operation and the server specified in request parameters belongs to Server Group A, the server is removed from Server Group A and then added to the newly created or specified server group after the call is complete.
+// A server can belong to only one asset group. If the server specified in the request parameters of this operation belongs to another group, the server is removed from the original asset group and added to the newly created or specified asset group after the operation is complete.
 //
 // @param request - CreateOrUpdateAssetGroupRequest
 //
@@ -7538,6 +7778,10 @@ func (client *Client) CreateOrUpdateAssetGroupWithOptions(request *CreateOrUpdat
 
 	if !dara.IsNil(request.GroupName) {
 		query["GroupName"] = request.GroupName
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Uuids) {
@@ -7569,11 +7813,11 @@ func (client *Client) CreateOrUpdateAssetGroupWithOptions(request *CreateOrUpdat
 
 // Summary:
 //
-// Modifies the mapping between an asset and an asset group. For example, you can call this operation to modify the server group to which the asset belongs or the asset list of the asset group.
+// Modifies the relationship between assets and asset groups by changing the group to which an asset belongs or updating the list of assets in a specific asset group.
 //
 // Description:
 //
-// A server can belong only to one server group. If you call the CreateOrUpdateAssetGroup operation and the server specified in request parameters belongs to Server Group A, the server is removed from Server Group A and then added to the newly created or specified server group after the call is complete.
+// A server can belong to only one asset group. If the server specified in the request parameters of this operation belongs to another group, the server is removed from the original asset group and added to the newly created or specified asset group after the operation is complete.
 //
 // @param request - CreateOrUpdateAssetGroupRequest
 //
@@ -7612,6 +7856,10 @@ func (client *Client) CreateOrUpdateAutoTagRuleWithOptions(request *CreateOrUpda
 
 	if !dara.IsNil(request.Expression) {
 		query["Expression"] = request.Expression
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleDesc) {
@@ -7710,6 +7958,10 @@ func (client *Client) CreateOrUpdateDingTalkWithOptions(request *CreateOrUpdateD
 
 	if !dara.IsNil(request.IntervalTime) {
 		query["IntervalTime"] = request.IntervalTime
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleActionName) {
@@ -7826,6 +8078,10 @@ func (client *Client) CreateOssBucketScanTaskWithOptions(request *CreateOssBucke
 
 	if !dara.IsNil(request.LastModifiedStartTime) {
 		query["LastModifiedStartTime"] = request.LastModifiedStartTime
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ScanMode) {
@@ -7972,6 +8228,10 @@ func (client *Client) CreateOssScanConfigWithOptions(request *CreateOssScanConfi
 		query["RealTimeIncr"] = request.RealTimeIncr
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ScanDayList) {
 		query["ScanDayList"] = request.ScanDayList
 	}
@@ -8054,6 +8314,10 @@ func (client *Client) CreateRdDefaultSyncListWithOptions(request *CreateRdDefaul
 		query["FolderIds"] = request.FolderIds
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -8101,11 +8365,11 @@ func (client *Client) CreateRdDefaultSyncList(request *CreateRdDefaultSyncListRe
 
 // Summary:
 //
-// Creates a restoration task.
+// Creates an anti-ransomware restoration task.
 //
 // Description:
 //
-// 调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。
+// Before you call this operation, make sure that the backup client is installed on the target server by calling InstallBackupClient and at least one backup is completed. You can call DescribeBackupClients to query the online status of the backup client. You can call DescribeSnapshots to query the generated snapshots and obtain parameters such as SnapshotId, SnapshotHash, and VaultId.
 //
 // @param request - CreateRestoreJobRequest
 //
@@ -8122,6 +8386,10 @@ func (client *Client) CreateRestoreJobWithOptions(request *CreateRestoreJobReque
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Includes) {
 		query["Includes"] = request.Includes
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SnapshotHash) {
@@ -8177,11 +8445,11 @@ func (client *Client) CreateRestoreJobWithOptions(request *CreateRestoreJobReque
 
 // Summary:
 //
-// Creates a restoration task.
+// Creates an anti-ransomware restoration task.
 //
 // Description:
 //
-// 调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。
+// Before you call this operation, make sure that the backup client is installed on the target server by calling InstallBackupClient and at least one backup is completed. You can call DescribeBackupClients to query the online status of the backup client. You can call DescribeSnapshots to query the generated snapshots and obtain parameters such as SnapshotId, SnapshotHash, and VaultId.
 //
 // @param request - CreateRestoreJobRequest
 //
@@ -8230,6 +8498,10 @@ func (client *Client) CreateSasTrialWithOptions(tmpReq *CreateSasTrialRequest, r
 
 	if !dara.IsNil(request.DryRun) {
 		query["DryRun"] = request.DryRun
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	body := map[string]interface{}{}
@@ -8776,6 +9048,10 @@ func (client *Client) CreateUniBackupPolicyWithOptions(tmpReq *CreateUniBackupPo
 		query["PolicyName"] = request.PolicyName
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Retention) {
 		query["Retention"] = request.Retention
 	}
@@ -8878,6 +9154,10 @@ func (client *Client) CreateUniRestorePlanWithOptions(request *CreateUniRestoreP
 		query["ResetTime"] = request.ResetTime
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RestoreInfo) {
 		query["RestoreInfo"] = request.RestoreInfo
 	}
@@ -8958,6 +9238,10 @@ func (client *Client) CreateUnknownThreatDetectStrategyWithOptions(request *Crea
 
 	if !dara.IsNil(request.Name) {
 		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.StudyMode) {
@@ -9229,6 +9513,10 @@ func (client *Client) CreateVirusScanOnceTaskWithOptions(request *CreateVirusSca
 		query["Param"] = request.Param
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ScanPath) {
 		query["ScanPath"] = request.ScanPath
 	}
@@ -9284,7 +9572,7 @@ func (client *Client) CreateVirusScanOnceTask(request *CreateVirusScanOnceTaskRe
 
 // Summary:
 //
-// Creates a batch list of vulnerabilities that can be automatically fixed. After creation, the list is used for vulnerability selection in vulnerability fix tasks in the task center.
+// Creates a batch list of vulnerabilities that can be automatically fixed. The created list can be used to select vulnerabilities for fix tasks in the task center.
 //
 // @param request - CreateVulAutoRepairConfigRequest
 //
@@ -9301,6 +9589,10 @@ func (client *Client) CreateVulAutoRepairConfigWithOptions(request *CreateVulAut
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Reason) {
 		query["Reason"] = request.Reason
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Type) {
@@ -9336,7 +9628,7 @@ func (client *Client) CreateVulAutoRepairConfigWithOptions(request *CreateVulAut
 
 // Summary:
 //
-// Creates a batch list of vulnerabilities that can be automatically fixed. After creation, the list is used for vulnerability selection in vulnerability fix tasks in the task center.
+// Creates a batch list of vulnerabilities that can be automatically fixed. The created list can be used to select vulnerabilities for fix tasks in the task center.
 //
 // @param request - CreateVulAutoRepairConfigRequest
 //
@@ -9371,6 +9663,10 @@ func (client *Client) DeleteAntiBruteForceRuleWithOptions(request *DeleteAntiBru
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Ids) {
 		query["Ids"] = request.Ids
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -9435,6 +9731,10 @@ func (client *Client) DeleteAttackPathSensitiveAssetConfigWithOptions(request *D
 		query["AttackPathSensitiveAssetConfigId"] = request.AttackPathSensitiveAssetConfigId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -9497,6 +9797,10 @@ func (client *Client) DeleteAttackPathWhitelistWithOptions(request *DeleteAttack
 		query["AttackPathWhitelistId"] = request.AttackPathWhitelistId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -9557,6 +9861,10 @@ func (client *Client) DeleteAttestorWithOptions(request *DeleteAttestorRequest, 
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Name) {
 		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -9625,6 +9933,10 @@ func (client *Client) DeleteAutoTagRulesWithOptions(request *DeleteAutoTagRulesR
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleIdList) {
 		query["RuleIdList"] = request.RuleIdList
 	}
@@ -9672,7 +9984,7 @@ func (client *Client) DeleteAutoTagRules(request *DeleteAutoTagRulesRequest) (_r
 
 // Summary:
 //
-// Deletes ransomware mitigation policies.
+// Deletes an anti-ransomware protection policy.
 //
 // @param request - DeleteBackupPolicyRequest
 //
@@ -9693,6 +10005,10 @@ func (client *Client) DeleteBackupPolicyWithOptions(request *DeleteBackupPolicyR
 
 	if !dara.IsNil(request.PolicyVersion) {
 		query["PolicyVersion"] = request.PolicyVersion
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -9720,7 +10036,7 @@ func (client *Client) DeleteBackupPolicyWithOptions(request *DeleteBackupPolicyR
 
 // Summary:
 //
-// Deletes ransomware mitigation policies.
+// Deletes an anti-ransomware protection policy.
 //
 // @param request - DeleteBackupPolicyRequest
 //
@@ -9738,7 +10054,7 @@ func (client *Client) DeleteBackupPolicy(request *DeleteBackupPolicyRequest) (_r
 
 // Summary:
 //
-// Deletes a server from a specified anti-ransomware policy.
+// Deletes the backup policy and client from a server. If the backup vault associated with the server contains only the backup data of the server to be deleted, the backup vault is also deleted.
 //
 // @param request - DeleteBackupPolicyMachineRequest
 //
@@ -9759,6 +10075,10 @@ func (client *Client) DeleteBackupPolicyMachineWithOptions(request *DeleteBackup
 
 	if !dara.IsNil(request.PolicyVersion) {
 		query["PolicyVersion"] = request.PolicyVersion
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Uuid) {
@@ -9794,7 +10114,7 @@ func (client *Client) DeleteBackupPolicyMachineWithOptions(request *DeleteBackup
 
 // Summary:
 //
-// Deletes a server from a specified anti-ransomware policy.
+// Deletes the backup policy and client from a server. If the backup vault associated with the server contains only the backup data of the server to be deleted, the backup vault is also deleted.
 //
 // @param request - DeleteBackupPolicyMachineRequest
 //
@@ -9833,6 +10153,10 @@ func (client *Client) DeleteBackupSnapshotWithOptions(request *DeleteBackupSnaps
 
 	if !dara.IsNil(request.BackupSnapshotList) {
 		query["BackupSnapshotList"] = request.BackupSnapshotList
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RetainLatestSnapshot) {
@@ -9909,6 +10233,10 @@ func (client *Client) DeleteBaselineCheckWhiteRecordWithOptions(request *DeleteB
 		query["RecordIds"] = request.RecordIds
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Source) {
 		query["Source"] = request.Source
 	}
@@ -9973,6 +10301,10 @@ func (client *Client) DeleteBinarySecurityPolicyWithOptions(request *DeleteBinar
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Name) {
 		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -10236,7 +10568,7 @@ func (client *Client) DeleteCheckPolicy(request *DeleteCheckPolicyRequest) (_res
 
 // Summary:
 //
-// Deletes specified custom defense rules.
+// Deletes the specified user-defined rules.
 //
 // @param request - DeleteClientUserDefineRuleRequest
 //
@@ -10253,6 +10585,10 @@ func (client *Client) DeleteClientUserDefineRuleWithOptions(request *DeleteClien
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.IdList) {
 		query["IdList"] = request.IdList
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -10280,7 +10616,7 @@ func (client *Client) DeleteClientUserDefineRuleWithOptions(request *DeleteClien
 
 // Summary:
 //
-// Deletes specified custom defense rules.
+// Deletes the specified user-defined rules.
 //
 // @param request - DeleteClientUserDefineRuleRequest
 //
@@ -10298,7 +10634,7 @@ func (client *Client) DeleteClientUserDefineRule(request *DeleteClientUserDefine
 
 // Summary:
 //
-// Delete multi-cloud asset synchronization configuration.
+// Deletes the multi-cloud asset synchronization configuration.
 //
 // @param request - DeleteCloudVendorAccountAKRequest
 //
@@ -10319,6 +10655,10 @@ func (client *Client) DeleteCloudVendorAccountAKWithOptions(request *DeleteCloud
 
 	if !dara.IsNil(request.AuthModules) {
 		query["AuthModules"] = request.AuthModules
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -10346,7 +10686,7 @@ func (client *Client) DeleteCloudVendorAccountAKWithOptions(request *DeleteCloud
 
 // Summary:
 //
-// Delete multi-cloud asset synchronization configuration.
+// Deletes the multi-cloud asset synchronization configuration.
 //
 // @param request - DeleteCloudVendorAccountAKRequest
 //
@@ -10364,7 +10704,7 @@ func (client *Client) DeleteCloudVendorAccountAK(request *DeleteCloudVendorAccou
 
 // Summary:
 //
-// Deletes a rule for non-image program defense.
+// Deletes defense rules for non-image programs.
 //
 // @param request - DeleteContainerDefenseRuleRequest
 //
@@ -10379,6 +10719,10 @@ func (client *Client) DeleteContainerDefenseRuleWithOptions(request *DeleteConta
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleIds) {
 		query["RuleIds"] = request.RuleIds
 	}
@@ -10408,7 +10752,7 @@ func (client *Client) DeleteContainerDefenseRuleWithOptions(request *DeleteConta
 
 // Summary:
 //
-// Deletes a rule for non-image program defense.
+// Deletes defense rules for non-image programs.
 //
 // @param request - DeleteContainerDefenseRuleRequest
 //
@@ -10443,6 +10787,10 @@ func (client *Client) DeleteContainerPluginRuleWithOptions(request *DeleteContai
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleId) {
@@ -10511,6 +10859,10 @@ func (client *Client) DeleteCustomBlockRecordWithOptions(request *DeleteCustomBl
 		query["Id"] = request.Id
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ResourceOwnerId) {
 		query["ResourceOwnerId"] = request.ResourceOwnerId
 	}
@@ -10577,6 +10929,10 @@ func (client *Client) DeleteCustomizeReportWithOptions(request *DeleteCustomizeR
 		query["ReportId"] = request.ReportId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -10635,6 +10991,10 @@ func (client *Client) DeleteCustomizedDictWithOptions(request *DeleteCustomizedD
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -10744,7 +11104,7 @@ func (client *Client) DeleteCycleTask(request *DeleteCycleTaskRequest) (_result 
 
 // Summary:
 //
-// Deletes a DingTalk chatbot on the DingTalk Chatbot tab of the Notification Settings page.
+// Deletes a DingTalk chatbot notification in Security Center.
 //
 // @param request - DeleteDingTalkRequest
 //
@@ -10761,6 +11121,10 @@ func (client *Client) DeleteDingTalkWithOptions(request *DeleteDingTalkRequest, 
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Ids) {
 		query["Ids"] = request.Ids
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -10788,7 +11152,7 @@ func (client *Client) DeleteDingTalkWithOptions(request *DeleteDingTalkRequest, 
 
 // Summary:
 //
-// Deletes a DingTalk chatbot on the DingTalk Chatbot tab of the Notification Settings page.
+// Deletes a DingTalk chatbot notification in Security Center.
 //
 // @param request - DeleteDingTalkRequest
 //
@@ -10903,6 +11267,10 @@ func (client *Client) DeleteFileProtectClientRuleWithOptions(request *DeleteFile
 		query["Platform"] = request.Platform
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleAction) {
 		query["RuleAction"] = request.RuleAction
 	}
@@ -10958,7 +11326,7 @@ func (client *Client) DeleteFileProtectClientRule(request *DeleteFileProtectClie
 
 // Summary:
 //
-// Deletes core file protection rules.
+// Deletes the rules for the core file protection feature.
 //
 // @param request - DeleteFileProtectRuleRequest
 //
@@ -10975,6 +11343,10 @@ func (client *Client) DeleteFileProtectRuleWithOptions(request *DeleteFileProtec
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Id) {
 		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -11002,7 +11374,7 @@ func (client *Client) DeleteFileProtectRuleWithOptions(request *DeleteFileProtec
 
 // Summary:
 //
-// Deletes core file protection rules.
+// Deletes the rules for the core file protection feature.
 //
 // @param request - DeleteFileProtectRuleRequest
 //
@@ -11041,6 +11413,10 @@ func (client *Client) DeleteGroupWithOptions(request *DeleteGroupRequest, runtim
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.GroupId) {
 		query["GroupId"] = request.GroupId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -11117,6 +11493,10 @@ func (client *Client) DeleteHoneypotWithOptions(request *DeleteHoneypotRequest, 
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -11181,6 +11561,10 @@ func (client *Client) DeleteHoneypotNodeWithOptions(request *DeleteHoneypotNodeR
 
 	if !dara.IsNil(request.NodeId) {
 		query["NodeId"] = request.NodeId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -11249,6 +11633,10 @@ func (client *Client) DeleteHoneypotPresetWithOptions(request *DeleteHoneypotPre
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -11313,6 +11701,10 @@ func (client *Client) DeleteHoneypotProbeWithOptions(request *DeleteHoneypotProb
 
 	if !dara.IsNil(request.ProbeId) {
 		query["ProbeId"] = request.ProbeId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -11385,6 +11777,10 @@ func (client *Client) DeleteHoneypotProbeBindWithOptions(request *DeleteHoneypot
 		query["ProbeId"] = request.ProbeId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -11447,6 +11843,10 @@ func (client *Client) DeleteHybridProxyWithOptions(request *DeleteHybridProxyReq
 		query["ClusterName"] = request.ClusterName
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuid) {
 		query["Uuid"] = request.Uuid
 	}
@@ -11494,7 +11894,7 @@ func (client *Client) DeleteHybridProxy(request *DeleteHybridProxyRequest) (_res
 
 // Summary:
 //
-// Deletes a proxy cluster by cluster name.
+// Deletes a proxy cluster by name.
 //
 // @param request - DeleteHybridProxyClusterRequest
 //
@@ -11511,6 +11911,10 @@ func (client *Client) DeleteHybridProxyClusterWithOptions(request *DeleteHybridP
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterName) {
 		query["ClusterName"] = request.ClusterName
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -11538,7 +11942,7 @@ func (client *Client) DeleteHybridProxyClusterWithOptions(request *DeleteHybridP
 
 // Summary:
 //
-// Deletes a proxy cluster by cluster name.
+// Deletes a proxy cluster by name.
 //
 // @param request - DeleteHybridProxyClusterRequest
 //
@@ -36791,7 +37195,7 @@ func (client *Client) DescribeVulListPage(request *DescribeVulListPageRequest) (
 
 // Summary:
 //
-// Queries the statistics of vulnerabilities in Security Center.
+// Queries the statistics of the vulnerability library in Security Center.
 //
 // @param request - DescribeVulMetaCountStatisticsRequest
 //
@@ -36835,7 +37239,7 @@ func (client *Client) DescribeVulMetaCountStatisticsWithOptions(request *Describ
 
 // Summary:
 //
-// Queries the statistics of vulnerabilities in Security Center.
+// Queries the statistics of the vulnerability library in Security Center.
 //
 // @param request - DescribeVulMetaCountStatisticsRequest
 //
@@ -47628,7 +48032,7 @@ func (client *Client) GetOnceTaskResultInfo(request *GetOnceTaskResultInfoReques
 
 // Summary:
 //
-// Queries the baselines that are supported by at-risk image blocking.
+// Queries the baselines supported for detection by the risky image blocking feature.
 //
 // @param request - GetOpaClusterBaseLineListRequest
 //
@@ -47672,7 +48076,7 @@ func (client *Client) GetOpaClusterBaseLineListWithOptions(request *GetOpaCluste
 
 // Summary:
 //
-// Queries the baselines that are supported by at-risk image blocking.
+// Queries the baselines supported for detection by the risky image blocking feature.
 //
 // @param request - GetOpaClusterBaseLineListRequest
 //
@@ -52334,7 +52738,7 @@ func (client *Client) ListAiBom(request *ListAiBomRequest) (_result *ListAiBomRe
 
 // Summary:
 //
-// Queries the configurations for cleaning offline hosts whose provider cannot be identified.
+// Queries the cleanup configurations for external hosts.
 //
 // @param request - ListAssetCleanConfigRequest
 //
@@ -52378,7 +52782,7 @@ func (client *Client) ListAssetCleanConfigWithOptions(request *ListAssetCleanCon
 
 // Summary:
 //
-// Queries the configurations for cleaning offline hosts whose provider cannot be identified.
+// Queries the cleanup configurations for external hosts.
 //
 // @param request - ListAssetCleanConfigRequest
 //
@@ -52606,7 +53010,7 @@ func (client *Client) ListAssetSelectionSelectedTarget(request *ListAssetSelecti
 
 // Summary:
 //
-// Queries the required asset.
+// Queries the selected assets.
 //
 // @param request - ListAssetSelectionTargetRequest
 //
@@ -52662,7 +53066,7 @@ func (client *Client) ListAssetSelectionTargetWithOptions(request *ListAssetSele
 
 // Summary:
 //
-// Queries the required asset.
+// Queries the selected assets.
 //
 // @param request - ListAssetSelectionTargetRequest
 //
@@ -54666,7 +55070,7 @@ func (client *Client) ListClientAlertMode(request *ListClientAlertModeRequest) (
 
 // Summary:
 //
-// Queries the supported types of custom defense rules.
+// Queries the supported custom rule types.
 //
 // @param request - ListClientUserDefineRuleTypesRequest
 //
@@ -54710,7 +55114,7 @@ func (client *Client) ListClientUserDefineRuleTypesWithOptions(request *ListClie
 
 // Summary:
 //
-// Queries the supported types of custom defense rules.
+// Queries the supported custom rule types.
 //
 // @param request - ListClientUserDefineRuleTypesRequest
 //

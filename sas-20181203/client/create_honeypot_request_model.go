@@ -19,10 +19,12 @@ type iCreateHoneypotRequest interface {
 	GetMeta() *string
 	SetNodeId(v string) *CreateHoneypotRequest
 	GetNodeId() *string
+	SetResourceDirectoryAccountId(v int64) *CreateHoneypotRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type CreateHoneypotRequest struct {
-	// The honeypot image ID.
+	// The ID of the honeypot image.
 	//
 	// > You can obtain this value from the **HoneypotImageId*	- field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
 	//
@@ -32,7 +34,7 @@ type CreateHoneypotRequest struct {
 	//
 	// sha256:ebc4c102ac407d53733c2373e8888a733ddce86f163ccbe7492ae1cbf26****
 	HoneypotImageId *string `json:"HoneypotImageId,omitempty" xml:"HoneypotImageId,omitempty"`
-	// The honeypot image name.
+	// The name of the honeypot image.
 	//
 	// > You can obtain this value from the **HoneypotImageName*	- field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
 	//
@@ -50,31 +52,31 @@ type CreateHoneypotRequest struct {
 	//
 	// ruoyi
 	HoneypotName *string `json:"HoneypotName,omitempty" xml:"HoneypotName,omitempty"`
-	// The custom configuration of the honeypot in JSON format. The following fields are included:
+	// The custom configurations of the honeypot. The value is in JSON format and includes the following fields:
 	//
-	// - **trojan_git**: The Git counter-intelligence method. Valid values:
+	// - **trojan_git**: the Git countermeasure. Valid values:
 	//
-	//     -   **zip**: Git source code package.
+	//     -   **zip**: Git source code package
 	//
-	//     -  **web**: .git folder leak.
+	//     -  **web**: .git folder leak
 	//
-	//     -  **close**: Shutdown.
+	//     -  **close**: shutdown
 	//
-	// - **trojan_git_addr**: The Git counter-intelligence endpoint.
+	// - **trojan_git_addr**: the endpoint for the Git countermeasure
 	//
-	// - **trojan_git.zip**: The Git counter-intelligence trojan package.
+	// - **trojan_git.zip**: the trojan package for the Git countermeasure
 	//
-	// - **burp**: The Burp counter-intelligence method. Valid values:
+	// - **burp**: the Burp countermeasure. Valid values:
 	//
-	//      - **open**: Enabled.
+	//      - **open**: enabled
 	//
-	//     - **close**: Shutdown.
+	//     - **close**: shutdown
 	//
-	// - **portrait_option**: The tracing configuration. Valid values:
+	// - **portrait_option**: the tracing configuration. Valid values:
 	//
-	//     - **false**: Shutdown.
+	//     - **false**: disabled
 	//
-	//     - **true**: Enabled.
+	//     - **true**: enabled
 	//
 	// example:
 	//
@@ -82,7 +84,7 @@ type CreateHoneypotRequest struct {
 	Meta *string `json:"Meta,omitempty" xml:"Meta,omitempty"`
 	// The ID of the honeypot management node.
 	//
-	// > Call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
+	// > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
 	//
 	// This parameter is required.
 	//
@@ -90,6 +92,14 @@ type CreateHoneypotRequest struct {
 	//
 	// a882e590-b87b-45a6-87b9-d0a3e5a0****
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s CreateHoneypotRequest) String() string {
@@ -120,6 +130,10 @@ func (s *CreateHoneypotRequest) GetNodeId() *string {
 	return s.NodeId
 }
 
+func (s *CreateHoneypotRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateHoneypotRequest) SetHoneypotImageId(v string) *CreateHoneypotRequest {
 	s.HoneypotImageId = &v
 	return s
@@ -142,6 +156,11 @@ func (s *CreateHoneypotRequest) SetMeta(v string) *CreateHoneypotRequest {
 
 func (s *CreateHoneypotRequest) SetNodeId(v string) *CreateHoneypotRequest {
 	s.NodeId = &v
+	return s
+}
+
+func (s *CreateHoneypotRequest) SetResourceDirectoryAccountId(v int64) *CreateHoneypotRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -43,6 +43,8 @@ type iAddClientUserDefineRuleRequest interface {
 	GetRegistryContent() *string
 	SetRegistryKey(v string) *AddClientUserDefineRuleRequest
 	GetRegistryKey() *string
+	SetResourceDirectoryAccountId(v int64) *AddClientUserDefineRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTargetDefault(v string) *AddClientUserDefineRuleRequest
 	GetTargetDefault() *string
 	SetType(v int32) *AddClientUserDefineRuleRequest
@@ -168,6 +170,10 @@ type AddClientUserDefineRuleRequest struct {
 	//
 	// HKEY_DYN_****
 	RegistryKey *string `json:"RegistryKey,omitempty" xml:"RegistryKey,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:
 	//
 	// - **add**: Added by default.
@@ -284,6 +290,10 @@ func (s *AddClientUserDefineRuleRequest) GetRegistryKey() *string {
 	return s.RegistryKey
 }
 
+func (s *AddClientUserDefineRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *AddClientUserDefineRuleRequest) GetTargetDefault() *string {
 	return s.TargetDefault
 }
@@ -374,6 +384,11 @@ func (s *AddClientUserDefineRuleRequest) SetRegistryContent(v string) *AddClient
 
 func (s *AddClientUserDefineRuleRequest) SetRegistryKey(v string) *AddClientUserDefineRuleRequest {
 	s.RegistryKey = &v
+	return s
+}
+
+func (s *AddClientUserDefineRuleRequest) SetResourceDirectoryAccountId(v int64) *AddClientUserDefineRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

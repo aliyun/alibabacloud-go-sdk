@@ -25,6 +25,8 @@ type iCreateFileProtectClientRuleRequest interface {
 	GetPlatform() *string
 	SetProcPaths(v []*string) *CreateFileProtectClientRuleRequest
 	GetProcPaths() []*string
+	SetResourceDirectoryAccountId(v int64) *CreateFileProtectClientRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleAction(v string) *CreateFileProtectClientRuleRequest
 	GetRuleAction() *string
 	SetRuleName(v string) *CreateFileProtectClientRuleRequest
@@ -82,6 +84,10 @@ type CreateFileProtectClientRuleRequest struct {
 	//
 	// This parameter is required.
 	ProcPaths []*string `json:"ProcPaths,omitempty" xml:"ProcPaths,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The action to perform when the rule is matched. Valid values:
 	//
 	// - **monitor**: Generates an alert.
@@ -164,6 +170,10 @@ func (s *CreateFileProtectClientRuleRequest) GetProcPaths() []*string {
 	return s.ProcPaths
 }
 
+func (s *CreateFileProtectClientRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateFileProtectClientRuleRequest) GetRuleAction() *string {
 	return s.RuleAction
 }
@@ -217,6 +227,11 @@ func (s *CreateFileProtectClientRuleRequest) SetPlatform(v string) *CreateFilePr
 
 func (s *CreateFileProtectClientRuleRequest) SetProcPaths(v []*string) *CreateFileProtectClientRuleRequest {
 	s.ProcPaths = v
+	return s
+}
+
+func (s *CreateFileProtectClientRuleRequest) SetResourceDirectoryAccountId(v int64) *CreateFileProtectClientRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

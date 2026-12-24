@@ -11,11 +11,19 @@ type iBatchCreateMaliciousNoteRequest interface {
 	GoString() string
 	SetImageMaliciousFileList(v []*BatchCreateMaliciousNoteRequestImageMaliciousFileList) *BatchCreateMaliciousNoteRequest
 	GetImageMaliciousFileList() []*BatchCreateMaliciousNoteRequestImageMaliciousFileList
+	SetResourceDirectoryAccountId(v int64) *BatchCreateMaliciousNoteRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type BatchCreateMaliciousNoteRequest struct {
 	// The batch list.
 	ImageMaliciousFileList []*BatchCreateMaliciousNoteRequestImageMaliciousFileList `json:"ImageMaliciousFileList,omitempty" xml:"ImageMaliciousFileList,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s BatchCreateMaliciousNoteRequest) String() string {
@@ -30,8 +38,17 @@ func (s *BatchCreateMaliciousNoteRequest) GetImageMaliciousFileList() []*BatchCr
 	return s.ImageMaliciousFileList
 }
 
+func (s *BatchCreateMaliciousNoteRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *BatchCreateMaliciousNoteRequest) SetImageMaliciousFileList(v []*BatchCreateMaliciousNoteRequestImageMaliciousFileList) *BatchCreateMaliciousNoteRequest {
 	s.ImageMaliciousFileList = v
+	return s
+}
+
+func (s *BatchCreateMaliciousNoteRequest) SetResourceDirectoryAccountId(v int64) *BatchCreateMaliciousNoteRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -49,7 +66,7 @@ func (s *BatchCreateMaliciousNoteRequest) Validate() error {
 }
 
 type BatchCreateMaliciousNoteRequestImageMaliciousFileList struct {
-	// The alert ID. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to query this parameter.
+	// The ID of the alert. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to query the ID.
 	//
 	// example:
 	//

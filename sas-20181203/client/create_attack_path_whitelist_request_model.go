@@ -17,6 +17,8 @@ type iCreateAttackPathWhitelistRequest interface {
 	GetPathType() *string
 	SetRemark(v string) *CreateAttackPathWhitelistRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *CreateAttackPathWhitelistRequest
+	GetResourceDirectoryAccountId() *int64
 	SetWhitelistName(v string) *CreateAttackPathWhitelistRequest
 	GetWhitelistName() *string
 	SetWhitelistType(v string) *CreateAttackPathWhitelistRequest
@@ -52,6 +54,10 @@ type CreateAttackPathWhitelistRequest struct {
 	//
 	// test
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The whitelist name.
 	//
 	// This parameter is required.
@@ -98,6 +104,10 @@ func (s *CreateAttackPathWhitelistRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *CreateAttackPathWhitelistRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateAttackPathWhitelistRequest) GetWhitelistName() *string {
 	return s.WhitelistName
 }
@@ -123,6 +133,11 @@ func (s *CreateAttackPathWhitelistRequest) SetPathType(v string) *CreateAttackPa
 
 func (s *CreateAttackPathWhitelistRequest) SetRemark(v string) *CreateAttackPathWhitelistRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *CreateAttackPathWhitelistRequest) SetResourceDirectoryAccountId(v int64) *CreateAttackPathWhitelistRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

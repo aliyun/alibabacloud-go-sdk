@@ -20,9 +20,9 @@ type iCreateJenkinsImageRegistryResponseBody interface {
 }
 
 type CreateJenkinsImageRegistryResponseBody struct {
-	// The result of creating the image repository.
+	// The repository creation result.
 	Data *CreateJenkinsImageRegistryResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The HTTP status code returned.
+	// The HTTP status code.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type CreateJenkinsImageRegistryResponseBody struct {
 	//
 	// 1AF1E723-53F1-55BF-A4B2-15CB7A32****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The time consumed. Unit: seconds.
+	// The time taken to create the repository, in seconds.
 	//
 	// example:
 	//
@@ -102,25 +102,25 @@ type CreateJenkinsImageRegistryResponseBodyData struct {
 	//
 	// 61.9.XXX.XXX
 	BlackList *string `json:"BlackList,omitempty" xml:"BlackList,omitempty"`
-	// The domain name of the image repository.
+	// The domain name of the repository.
 	//
 	// example:
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.
+	// The time when the repository was created. The time is in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-10-16 18:17:16
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The update time. The time is in the yyyy-MM-dd HH:mm:ss format.
+	// The time when the repository was updated. The time is in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-11-21 10:40:01
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The ID of the image repository.
+	// The unique ID.
 	//
 	// example:
 	//
@@ -128,9 +128,9 @@ type CreateJenkinsImageRegistryResponseBodyData struct {
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The network type. Valid values:
 	//
-	// 	- **1**: Internet
+	// - **1**: Internet.
 	//
-	// 	- **2**: VPC
+	// - **2**: VPC.
 	//
 	// example:
 	//
@@ -142,29 +142,29 @@ type CreateJenkinsImageRegistryResponseBodyData struct {
 	//
 	// Harbor******
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The number of days during which assets can be retained.
+	// The retention period of the asset in days.
 	//
 	// example:
 	//
 	// 30
 	PersistenceDay *int32 `json:"PersistenceDay,omitempty" xml:"PersistenceDay,omitempty"`
-	// The type of the protocol. Valid values:
+	// The protocol type. Valid values:
 	//
-	// 	- **1**: HTTP
+	// - **1**: HTTP.
 	//
-	// 	- **2**: HTTPS
+	// - **2**: HTTPS.
 	//
 	// example:
 	//
 	// 1
 	ProtocolType *int32 `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
-	// The region ID of the image repository.
+	// The region ID of the repository.
 	//
 	// example:
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The IP address of the image repository.
+	// The IP address of the repository.
 	//
 	// example:
 	//
@@ -178,7 +178,7 @@ type CreateJenkinsImageRegistryResponseBodyData struct {
 	RegistryName *string `json:"RegistryName,omitempty" xml:"RegistryName,omitempty"`
 	// The type of the image repository. Valid values:
 	//
-	// 	- **CI/CD**: Jenkins
+	// - **CI/CD**: Jenkins environment.
 	//
 	// example:
 	//
@@ -190,7 +190,7 @@ type CreateJenkinsImageRegistryResponseBodyData struct {
 	//
 	// 3c3c602c-fa1f-4bc0-992f-b4b2cac7****
 	Token *string `json:"Token,omitempty" xml:"Token,omitempty"`
-	// The number of images that can be scanned per hour.
+	// The number of scan tasks per hour.
 	//
 	// example:
 	//
@@ -202,7 +202,7 @@ type CreateJenkinsImageRegistryResponseBodyData struct {
 	//
 	// RegistryUser
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
-	// The ID of the VPC.
+	// The instance ID of the VPC.
 	//
 	// example:
 	//

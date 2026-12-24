@@ -22,7 +22,7 @@ type iBatchCreateMaliciousNoteResponseBody interface {
 }
 
 type BatchCreateMaliciousNoteResponseBody struct {
-	// The result code. A value of **200*	- indicates success, whereas other values indicate failure. You can use this field to determine the cause of the failure.
+	// The result code. A value of **200*	- indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
 	//
 	// example:
 	//
@@ -48,9 +48,9 @@ type BatchCreateMaliciousNoteResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the API call was successful. Valid values:
 	//
-	// - **true**: Successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

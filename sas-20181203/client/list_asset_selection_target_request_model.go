@@ -20,7 +20,7 @@ type iListAssetSelectionTargetRequest interface {
 }
 
 type ListAssetSelectionTargetRequest struct {
-	// The number of the page to return. Pages start from page 1. Default value: 1.
+	// The page number of the current page. Pages start from 1. Default value: 1.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type ListAssetSelectionTargetRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries to return on each page.
+	// The maximum number of entries to return on each page during paging.
 	//
 	// This parameter is required.
 	//
@@ -36,11 +36,15 @@ type ListAssetSelectionTargetRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account in the resource folder (Alibaba Cloud account).
+	//
+	// >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The globally unique identifier (GUID) of the asset.
+	// The unique identifier of the current asset selection.
 	//
 	// This parameter is required.
 	//

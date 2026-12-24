@@ -13,6 +13,8 @@ type iCreateCustomizedDictRequest interface {
 	GetLang() *string
 	SetOverride(v bool) *CreateCustomizedDictRequest
 	GetOverride() *bool
+	SetResourceDirectoryAccountId(v int64) *CreateCustomizedDictRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *CreateCustomizedDictRequest
 	GetSourceIp() *string
 }
@@ -38,6 +40,10 @@ type CreateCustomizedDictRequest struct {
 	//
 	// false
 	Override *bool `json:"Override,omitempty" xml:"Override,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -62,6 +68,10 @@ func (s *CreateCustomizedDictRequest) GetOverride() *bool {
 	return s.Override
 }
 
+func (s *CreateCustomizedDictRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateCustomizedDictRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -73,6 +83,11 @@ func (s *CreateCustomizedDictRequest) SetLang(v string) *CreateCustomizedDictReq
 
 func (s *CreateCustomizedDictRequest) SetOverride(v bool) *CreateCustomizedDictRequest {
 	s.Override = &v
+	return s
+}
+
+func (s *CreateCustomizedDictRequest) SetResourceDirectoryAccountId(v int64) *CreateCustomizedDictRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

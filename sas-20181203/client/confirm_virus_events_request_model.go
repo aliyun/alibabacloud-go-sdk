@@ -15,6 +15,8 @@ type iConfirmVirusEventsRequest interface {
 	GetOperationCode() *string
 	SetOperationRange(v string) *ConfirmVirusEventsRequest
 	GetOperationRange() *string
+	SetResourceDirectoryAccountId(v int64) *ConfirmVirusEventsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ConfirmVirusEventsRequest struct {
@@ -51,7 +53,8 @@ type ConfirmVirusEventsRequest struct {
 	// example:
 	//
 	// [{\"type\":\"machine\",\"list\":[\"3aedba3d-bd4d-4dfb-bb0d-xxxxxxxxxxxx\"]}]
-	OperationRange *string `json:"OperationRange,omitempty" xml:"OperationRange,omitempty"`
+	OperationRange             *string `json:"OperationRange,omitempty" xml:"OperationRange,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ConfirmVirusEventsRequest) String() string {
@@ -74,6 +77,10 @@ func (s *ConfirmVirusEventsRequest) GetOperationRange() *string {
 	return s.OperationRange
 }
 
+func (s *ConfirmVirusEventsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ConfirmVirusEventsRequest) SetOperationAll(v int32) *ConfirmVirusEventsRequest {
 	s.OperationAll = &v
 	return s
@@ -86,6 +93,11 @@ func (s *ConfirmVirusEventsRequest) SetOperationCode(v string) *ConfirmVirusEven
 
 func (s *ConfirmVirusEventsRequest) SetOperationRange(v string) *ConfirmVirusEventsRequest {
 	s.OperationRange = &v
+	return s
+}
+
+func (s *ConfirmVirusEventsRequest) SetResourceDirectoryAccountId(v int64) *ConfirmVirusEventsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

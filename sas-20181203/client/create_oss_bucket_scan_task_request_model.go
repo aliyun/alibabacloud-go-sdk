@@ -27,6 +27,8 @@ type iCreateOssBucketScanTaskRequest interface {
 	GetKeySuffixList() []*string
 	SetLastModifiedStartTime(v int64) *CreateOssBucketScanTaskRequest
 	GetLastModifiedStartTime() *int64
+	SetResourceDirectoryAccountId(v int64) *CreateOssBucketScanTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanMode(v int32) *CreateOssBucketScanTaskRequest
 	GetScanMode() *int32
 	SetSource(v string) *CreateOssBucketScanTaskRequest
@@ -70,6 +72,10 @@ type CreateOssBucketScanTaskRequest struct {
 	//
 	// 1724301769834
 	LastModifiedStartTime *int64 `json:"LastModifiedStartTime,omitempty" xml:"LastModifiedStartTime,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The detection mode. Valid values:
 	//
 	// - **1**: full file detection
@@ -138,6 +144,10 @@ func (s *CreateOssBucketScanTaskRequest) GetLastModifiedStartTime() *int64 {
 	return s.LastModifiedStartTime
 }
 
+func (s *CreateOssBucketScanTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateOssBucketScanTaskRequest) GetScanMode() *int32 {
 	return s.ScanMode
 }
@@ -188,6 +198,11 @@ func (s *CreateOssBucketScanTaskRequest) SetKeySuffixList(v []*string) *CreateOs
 
 func (s *CreateOssBucketScanTaskRequest) SetLastModifiedStartTime(v int64) *CreateOssBucketScanTaskRequest {
 	s.LastModifiedStartTime = &v
+	return s
+}
+
+func (s *CreateOssBucketScanTaskRequest) SetResourceDirectoryAccountId(v int64) *CreateOssBucketScanTaskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

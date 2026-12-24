@@ -19,6 +19,8 @@ type iCreateSasTrialShrinkRequest interface {
 	GetLang() *string
 	SetRequestFormShrink(v string) *CreateSasTrialShrinkRequest
 	GetRequestFormShrink() *string
+	SetResourceDirectoryAccountId(v int64) *CreateSasTrialShrinkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTryType(v int32) *CreateSasTrialShrinkRequest
 	GetTryType() *int32
 	SetTryVersion(v int32) *CreateSasTrialShrinkRequest
@@ -56,6 +58,10 @@ type CreateSasTrialShrinkRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The reason for applying for the trial. You must specify a reason for a second trial.
 	RequestFormShrink *string `json:"RequestForm,omitempty" xml:"RequestForm,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The trial type. Valid values:
 	//
 	// - **0**: Trial not allowed.
@@ -113,6 +119,10 @@ func (s *CreateSasTrialShrinkRequest) GetRequestFormShrink() *string {
 	return s.RequestFormShrink
 }
 
+func (s *CreateSasTrialShrinkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateSasTrialShrinkRequest) GetTryType() *int32 {
 	return s.TryType
 }
@@ -143,6 +153,11 @@ func (s *CreateSasTrialShrinkRequest) SetLang(v string) *CreateSasTrialShrinkReq
 
 func (s *CreateSasTrialShrinkRequest) SetRequestFormShrink(v string) *CreateSasTrialShrinkRequest {
 	s.RequestFormShrink = &v
+	return s
+}
+
+func (s *CreateSasTrialShrinkRequest) SetResourceDirectoryAccountId(v int64) *CreateSasTrialShrinkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -13,6 +13,8 @@ type iCreateAttackPathSensitiveAssetConfigRequest interface {
 	GetAttackPathAssetList() []*CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList
 	SetConfigType(v string) *CreateAttackPathSensitiveAssetConfigRequest
 	GetConfigType() *string
+	SetResourceDirectoryAccountId(v int64) *CreateAttackPathSensitiveAssetConfigRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type CreateAttackPathSensitiveAssetConfigRequest struct {
@@ -30,6 +32,10 @@ type CreateAttackPathSensitiveAssetConfigRequest struct {
 	//
 	// asset_instance
 	ConfigType *string `json:"ConfigType,omitempty" xml:"ConfigType,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s CreateAttackPathSensitiveAssetConfigRequest) String() string {
@@ -48,6 +54,10 @@ func (s *CreateAttackPathSensitiveAssetConfigRequest) GetConfigType() *string {
 	return s.ConfigType
 }
 
+func (s *CreateAttackPathSensitiveAssetConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateAttackPathSensitiveAssetConfigRequest) SetAttackPathAssetList(v []*CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList) *CreateAttackPathSensitiveAssetConfigRequest {
 	s.AttackPathAssetList = v
 	return s
@@ -55,6 +65,11 @@ func (s *CreateAttackPathSensitiveAssetConfigRequest) SetAttackPathAssetList(v [
 
 func (s *CreateAttackPathSensitiveAssetConfigRequest) SetConfigType(v string) *CreateAttackPathSensitiveAssetConfigRequest {
 	s.ConfigType = &v
+	return s
+}
+
+func (s *CreateAttackPathSensitiveAssetConfigRequest) SetResourceDirectoryAccountId(v int64) *CreateAttackPathSensitiveAssetConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

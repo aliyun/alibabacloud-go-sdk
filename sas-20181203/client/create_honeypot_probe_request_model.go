@@ -27,6 +27,8 @@ type iCreateHoneypotProbeRequest interface {
 	GetProbeVersion() *string
 	SetProxyIp(v string) *CreateHoneypotProbeRequest
 	GetProxyIp() *string
+	SetResourceDirectoryAccountId(v int64) *CreateHoneypotProbeRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuid(v string) *CreateHoneypotProbeRequest
 	GetUuid() *string
 	SetVpcId(v string) *CreateHoneypotProbeRequest
@@ -104,6 +106,10 @@ type CreateHoneypotProbeRequest struct {
 	//
 	// 192.168.XX.XX
 	ProxyIp *string `json:"ProxyIp,omitempty" xml:"ProxyIp,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The UUID of the instance.
 	//
 	// > This parameter is required when **ProbeType*	- is set to **host_probe**.
@@ -166,6 +172,10 @@ func (s *CreateHoneypotProbeRequest) GetProxyIp() *string {
 	return s.ProxyIp
 }
 
+func (s *CreateHoneypotProbeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateHoneypotProbeRequest) GetUuid() *string {
 	return s.Uuid
 }
@@ -216,6 +226,11 @@ func (s *CreateHoneypotProbeRequest) SetProbeVersion(v string) *CreateHoneypotPr
 
 func (s *CreateHoneypotProbeRequest) SetProxyIp(v string) *CreateHoneypotProbeRequest {
 	s.ProxyIp = &v
+	return s
+}
+
+func (s *CreateHoneypotProbeRequest) SetResourceDirectoryAccountId(v int64) *CreateHoneypotProbeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

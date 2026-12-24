@@ -11,13 +11,16 @@ type iDeleteClientUserDefineRuleRequest interface {
 	GoString() string
 	SetIdList(v []*int64) *DeleteClientUserDefineRuleRequest
 	GetIdList() []*int64
+	SetResourceDirectoryAccountId(v int64) *DeleteClientUserDefineRuleRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteClientUserDefineRuleRequest struct {
-	// The IDs of the custom defense rules.
+	// The list of IDs of the user logon rules to delete.
 	//
 	// This parameter is required.
-	IdList []*int64 `json:"IdList,omitempty" xml:"IdList,omitempty" type:"Repeated"`
+	IdList                     []*int64 `json:"IdList,omitempty" xml:"IdList,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64   `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteClientUserDefineRuleRequest) String() string {
@@ -32,8 +35,17 @@ func (s *DeleteClientUserDefineRuleRequest) GetIdList() []*int64 {
 	return s.IdList
 }
 
+func (s *DeleteClientUserDefineRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteClientUserDefineRuleRequest) SetIdList(v []*int64) *DeleteClientUserDefineRuleRequest {
 	s.IdList = v
+	return s
+}
+
+func (s *DeleteClientUserDefineRuleRequest) SetResourceDirectoryAccountId(v int64) *DeleteClientUserDefineRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

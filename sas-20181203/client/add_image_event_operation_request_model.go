@@ -21,6 +21,8 @@ type iAddImageEventOperationRequest interface {
 	GetNote() *string
 	SetOperationCode(v string) *AddImageEventOperationRequest
 	GetOperationCode() *string
+	SetResourceDirectoryAccountId(v int64) *AddImageEventOperationRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScenarios(v string) *AddImageEventOperationRequest
 	GetScenarios() *string
 	SetSource(v string) *AddImageEventOperationRequest
@@ -74,6 +76,10 @@ type AddImageEventOperationRequest struct {
 	//
 	// whitelist
 	OperationCode *string `json:"OperationCode,omitempty" xml:"OperationCode,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule scope in JSON format. Valid keys:
 	//
 	// - **type**: The scope type.
@@ -132,6 +138,10 @@ func (s *AddImageEventOperationRequest) GetOperationCode() *string {
 	return s.OperationCode
 }
 
+func (s *AddImageEventOperationRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *AddImageEventOperationRequest) GetScenarios() *string {
 	return s.Scenarios
 }
@@ -167,6 +177,11 @@ func (s *AddImageEventOperationRequest) SetNote(v string) *AddImageEventOperatio
 
 func (s *AddImageEventOperationRequest) SetOperationCode(v string) *AddImageEventOperationRequest {
 	s.OperationCode = &v
+	return s
+}
+
+func (s *AddImageEventOperationRequest) SetResourceDirectoryAccountId(v int64) *AddImageEventOperationRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

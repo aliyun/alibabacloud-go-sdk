@@ -19,6 +19,8 @@ type iCreateMaliciousFileWhitelistConfigRequest interface {
 	GetOperator() *string
 	SetRemark(v string) *CreateMaliciousFileWhitelistConfigRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *CreateMaliciousFileWhitelistConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *CreateMaliciousFileWhitelistConfigRequest
 	GetSource() *string
 	SetTargetType(v string) *CreateMaliciousFileWhitelistConfigRequest
@@ -28,63 +30,67 @@ type iCreateMaliciousFileWhitelistConfigRequest interface {
 }
 
 type CreateMaliciousFileWhitelistConfigRequest struct {
-	// Alert name:
+	// The alert name. Valid values:
 	//
-	// - ALL: All alerts
+	// - ALL: All alerts.
 	//
 	// example:
 	//
 	// ALL
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// Field used for whitelist in sensitive file alerts.
+	// The field used to determine the whitelist for sensitive file alerts.
 	//
 	// example:
 	//
 	// fileMd5
 	Field *string `json:"Field,omitempty" xml:"Field,omitempty"`
-	// Expected value of the field to be whitelisted.
+	// The expected field value to be whitelisted.
 	//
 	// example:
 	//
 	// b2cf9747ee49d8d9b105cf16e078cc16
 	FieldValue *string `json:"FieldValue,omitempty" xml:"FieldValue,omitempty"`
-	// Rule judgment operator:
+	// The operator used for rule evaluation. Valid values:
 	//
-	// - strEqual: String equals
+	// - strEqual: String equality.
 	//
 	// example:
 	//
 	// strEqual
 	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
-	// Remarks.
+	// The remark.
 	//
 	// example:
 	//
 	// whitelist
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// Business source:
+	// example:
 	//
-	// - agentless: Agentless detection
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The business source. Valid values:
+	//
+	// - agentless: Agentless detection.
 	//
 	// example:
 	//
 	// agentless
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// Effective target type:
+	// The target type to which the rule applies. Valid values:
 	//
-	// - ALL: All assets
+	// - ALL: All assets.
 	//
-	// - SELECTION_KEY: Assets selected via the asset selection component
+	// - SELECTION_KEY: Assets selected by using the asset selection component.
 	//
 	// example:
 	//
 	// ALL
 	TargetType *string `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
-	// Target effective scope:
+	// The target scope. Valid values:
 	//
-	// - ALL: All assets
+	// - ALL: All assets.
 	//
-	// - Other: Key of the asset range selected by the asset selection component
+	// - Other values: The key of the asset scope selected by using the asset selection component.
 	//
 	// example:
 	//
@@ -118,6 +124,10 @@ func (s *CreateMaliciousFileWhitelistConfigRequest) GetOperator() *string {
 
 func (s *CreateMaliciousFileWhitelistConfigRequest) GetRemark() *string {
 	return s.Remark
+}
+
+func (s *CreateMaliciousFileWhitelistConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *CreateMaliciousFileWhitelistConfigRequest) GetSource() *string {
@@ -154,6 +164,11 @@ func (s *CreateMaliciousFileWhitelistConfigRequest) SetOperator(v string) *Creat
 
 func (s *CreateMaliciousFileWhitelistConfigRequest) SetRemark(v string) *CreateMaliciousFileWhitelistConfigRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *CreateMaliciousFileWhitelistConfigRequest) SetResourceDirectoryAccountId(v int64) *CreateMaliciousFileWhitelistConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

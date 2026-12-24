@@ -9,11 +9,14 @@ type iDeleteAutoTagRulesRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DeleteAutoTagRulesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleIdList(v string) *DeleteAutoTagRulesRequest
 	GetRuleIdList() *string
 }
 
 type DeleteAutoTagRulesRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IDs of the rules. Separate multiple IDs with commas (,).
 	//
 	// > Call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to obtain this parameter.
@@ -34,8 +37,17 @@ func (s DeleteAutoTagRulesRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DeleteAutoTagRulesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteAutoTagRulesRequest) GetRuleIdList() *string {
 	return s.RuleIdList
+}
+
+func (s *DeleteAutoTagRulesRequest) SetResourceDirectoryAccountId(v int64) *DeleteAutoTagRulesRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DeleteAutoTagRulesRequest) SetRuleIdList(v string) *DeleteAutoTagRulesRequest {

@@ -13,6 +13,8 @@ type iCreateOrUpdateAutoTagRuleRequest interface {
 	GetCheckAll() *bool
 	SetExpression(v string) *CreateOrUpdateAutoTagRuleRequest
 	GetExpression() *string
+	SetResourceDirectoryAccountId(v int64) *CreateOrUpdateAutoTagRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleDesc(v string) *CreateOrUpdateAutoTagRuleRequest
 	GetRuleDesc() *string
 	SetRuleId(v int64) *CreateOrUpdateAutoTagRuleRequest
@@ -42,6 +44,10 @@ type CreateOrUpdateAutoTagRuleRequest struct {
 	//
 	// [{"groups":"0","fieldValueType":"string","field":"internetIp","operator":"equals","value":"12.0.0.1"}]
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The description of the rule.
 	//
 	// example:
@@ -104,6 +110,10 @@ func (s *CreateOrUpdateAutoTagRuleRequest) GetExpression() *string {
 	return s.Expression
 }
 
+func (s *CreateOrUpdateAutoTagRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateOrUpdateAutoTagRuleRequest) GetRuleDesc() *string {
 	return s.RuleDesc
 }
@@ -131,6 +141,11 @@ func (s *CreateOrUpdateAutoTagRuleRequest) SetCheckAll(v bool) *CreateOrUpdateAu
 
 func (s *CreateOrUpdateAutoTagRuleRequest) SetExpression(v string) *CreateOrUpdateAutoTagRuleRequest {
 	s.Expression = &v
+	return s
+}
+
+func (s *CreateOrUpdateAutoTagRuleRequest) SetResourceDirectoryAccountId(v int64) *CreateOrUpdateAutoTagRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -9,16 +9,19 @@ type iChangeUserLangRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *ChangeUserLangRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUserLang(v string) *ChangeUserLangRequest
 	GetUserLang() *string
 }
 
 type ChangeUserLangRequest struct {
-	// The new language. Valid values:
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// Sets the language. Valid values:
 	//
-	// 	- zh: Chinese
+	// - zh: Chinese.
 	//
-	// 	- en: English
+	// - en: English.
 	//
 	// example:
 	//
@@ -34,8 +37,17 @@ func (s ChangeUserLangRequest) GoString() string {
 	return s.String()
 }
 
+func (s *ChangeUserLangRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ChangeUserLangRequest) GetUserLang() *string {
 	return s.UserLang
+}
+
+func (s *ChangeUserLangRequest) SetResourceDirectoryAccountId(v int64) *ChangeUserLangRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *ChangeUserLangRequest) SetUserLang(v string) *ChangeUserLangRequest {

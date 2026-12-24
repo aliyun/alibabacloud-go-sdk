@@ -11,6 +11,8 @@ type iCreateRdDefaultSyncListRequest interface {
 	GoString() string
 	SetFolderIds(v string) *CreateRdDefaultSyncListRequest
 	GetFolderIds() *string
+	SetResourceDirectoryAccountId(v int64) *CreateRdDefaultSyncListRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type CreateRdDefaultSyncListRequest struct {
@@ -21,7 +23,8 @@ type CreateRdDefaultSyncListRequest struct {
 	// example:
 	//
 	// fd-BwoXuf****,fd-CFamY7****
-	FolderIds *string `json:"FolderIds,omitempty" xml:"FolderIds,omitempty"`
+	FolderIds                  *string `json:"FolderIds,omitempty" xml:"FolderIds,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s CreateRdDefaultSyncListRequest) String() string {
@@ -36,8 +39,17 @@ func (s *CreateRdDefaultSyncListRequest) GetFolderIds() *string {
 	return s.FolderIds
 }
 
+func (s *CreateRdDefaultSyncListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateRdDefaultSyncListRequest) SetFolderIds(v string) *CreateRdDefaultSyncListRequest {
 	s.FolderIds = &v
+	return s
+}
+
+func (s *CreateRdDefaultSyncListRequest) SetResourceDirectoryAccountId(v int64) *CreateRdDefaultSyncListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

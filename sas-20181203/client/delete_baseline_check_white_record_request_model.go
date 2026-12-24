@@ -15,6 +15,8 @@ type iDeleteBaselineCheckWhiteRecordRequest interface {
 	GetLang() *string
 	SetRecordIds(v []*int64) *DeleteBaselineCheckWhiteRecordRequest
 	GetRecordIds() []*int64
+	SetResourceDirectoryAccountId(v int64) *DeleteBaselineCheckWhiteRecordRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *DeleteBaselineCheckWhiteRecordRequest
 	GetSource() *string
 }
@@ -34,6 +36,10 @@ type DeleteBaselineCheckWhiteRecordRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The list of whitelist record IDs.
 	RecordIds []*int64 `json:"RecordIds,omitempty" xml:"RecordIds,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The data source. Valid values:
 	//
 	// - **default**: server baseline
@@ -66,6 +72,10 @@ func (s *DeleteBaselineCheckWhiteRecordRequest) GetRecordIds() []*int64 {
 	return s.RecordIds
 }
 
+func (s *DeleteBaselineCheckWhiteRecordRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteBaselineCheckWhiteRecordRequest) GetSource() *string {
 	return s.Source
 }
@@ -82,6 +92,11 @@ func (s *DeleteBaselineCheckWhiteRecordRequest) SetLang(v string) *DeleteBaselin
 
 func (s *DeleteBaselineCheckWhiteRecordRequest) SetRecordIds(v []*int64) *DeleteBaselineCheckWhiteRecordRequest {
 	s.RecordIds = v
+	return s
+}
+
+func (s *DeleteBaselineCheckWhiteRecordRequest) SetResourceDirectoryAccountId(v int64) *DeleteBaselineCheckWhiteRecordRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -11,6 +11,8 @@ type iDeleteCustomizeReportRequest interface {
 	GoString() string
 	SetReportId(v int64) *DeleteCustomizeReportRequest
 	GetReportId() *int64
+	SetResourceDirectoryAccountId(v int64) *DeleteCustomizeReportRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteCustomizeReportRequest struct {
@@ -24,6 +26,10 @@ type DeleteCustomizeReportRequest struct {
 	//
 	// 123
 	ReportId *int64 `json:"ReportId,omitempty" xml:"ReportId,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteCustomizeReportRequest) String() string {
@@ -38,8 +44,17 @@ func (s *DeleteCustomizeReportRequest) GetReportId() *int64 {
 	return s.ReportId
 }
 
+func (s *DeleteCustomizeReportRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteCustomizeReportRequest) SetReportId(v int64) *DeleteCustomizeReportRequest {
 	s.ReportId = &v
+	return s
+}
+
+func (s *DeleteCustomizeReportRequest) SetResourceDirectoryAccountId(v int64) *DeleteCustomizeReportRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

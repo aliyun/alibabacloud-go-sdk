@@ -14,7 +14,6 @@ type iQueryIncidentTracingSubNodesCountRequest interface {
 }
 
 type QueryIncidentTracingSubNodesCountRequest struct {
-	// List of key-value pairs composed of node IDs and types, where key-value pairs exist in the form of arrays
 	VertexIdAndTypeList [][]*string `json:"VertexIdAndTypeList,omitempty" xml:"VertexIdAndTypeList,omitempty" type:"Repeated"`
 }
 

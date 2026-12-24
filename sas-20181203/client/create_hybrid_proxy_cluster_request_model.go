@@ -15,6 +15,8 @@ type iCreateHybridProxyClusterRequest interface {
 	GetIp() *string
 	SetRemark(v string) *CreateHybridProxyClusterRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *CreateHybridProxyClusterRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type CreateHybridProxyClusterRequest struct {
@@ -40,6 +42,10 @@ type CreateHybridProxyClusterRequest struct {
 	//
 	// testRemark
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s CreateHybridProxyClusterRequest) String() string {
@@ -62,6 +68,10 @@ func (s *CreateHybridProxyClusterRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *CreateHybridProxyClusterRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateHybridProxyClusterRequest) SetClusterName(v string) *CreateHybridProxyClusterRequest {
 	s.ClusterName = &v
 	return s
@@ -74,6 +84,11 @@ func (s *CreateHybridProxyClusterRequest) SetIp(v string) *CreateHybridProxyClus
 
 func (s *CreateHybridProxyClusterRequest) SetRemark(v string) *CreateHybridProxyClusterRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *CreateHybridProxyClusterRequest) SetResourceDirectoryAccountId(v int64) *CreateHybridProxyClusterRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

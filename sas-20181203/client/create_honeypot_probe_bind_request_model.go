@@ -17,6 +17,8 @@ type iCreateHoneypotProbeBindRequest interface {
 	GetLang() *string
 	SetProbeId(v string) *CreateHoneypotProbeBindRequest
 	GetProbeId() *string
+	SetResourceDirectoryAccountId(v int64) *CreateHoneypotProbeBindRequest
+	GetResourceDirectoryAccountId() *int64
 	SetServiceIpList(v []*string) *CreateHoneypotProbeBindRequest
 	GetServiceIpList() []*string
 }
@@ -54,6 +56,10 @@ type CreateHoneypotProbeBindRequest struct {
 	//
 	// 36bad711-d1ac-4419-ac68-c1aa280f****
 	ProbeId *string `json:"ProbeId,omitempty" xml:"ProbeId,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of listening IP addresses.
 	ServiceIpList []*string `json:"ServiceIpList,omitempty" xml:"ServiceIpList,omitempty" type:"Repeated"`
 }
@@ -82,6 +88,10 @@ func (s *CreateHoneypotProbeBindRequest) GetProbeId() *string {
 	return s.ProbeId
 }
 
+func (s *CreateHoneypotProbeBindRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateHoneypotProbeBindRequest) GetServiceIpList() []*string {
 	return s.ServiceIpList
 }
@@ -103,6 +113,11 @@ func (s *CreateHoneypotProbeBindRequest) SetLang(v string) *CreateHoneypotProbeB
 
 func (s *CreateHoneypotProbeBindRequest) SetProbeId(v string) *CreateHoneypotProbeBindRequest {
 	s.ProbeId = &v
+	return s
+}
+
+func (s *CreateHoneypotProbeBindRequest) SetResourceDirectoryAccountId(v int64) *CreateHoneypotProbeBindRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

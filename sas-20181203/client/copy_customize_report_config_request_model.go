@@ -13,6 +13,8 @@ type iCopyCustomizeReportConfigRequest interface {
 	GetLang() *string
 	SetReportId(v int64) *CopyCustomizeReportConfigRequest
 	GetReportId() *int64
+	SetResourceDirectoryAccountId(v int64) *CopyCustomizeReportConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *CopyCustomizeReportConfigRequest
 	GetSourceIp() *string
 }
@@ -38,6 +40,10 @@ type CopyCustomizeReportConfigRequest struct {
 	//
 	// 492742
 	ReportId *int64 `json:"ReportId,omitempty" xml:"ReportId,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request.
 	//
 	// example:
@@ -62,6 +68,10 @@ func (s *CopyCustomizeReportConfigRequest) GetReportId() *int64 {
 	return s.ReportId
 }
 
+func (s *CopyCustomizeReportConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CopyCustomizeReportConfigRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -73,6 +83,11 @@ func (s *CopyCustomizeReportConfigRequest) SetLang(v string) *CopyCustomizeRepor
 
 func (s *CopyCustomizeReportConfigRequest) SetReportId(v int64) *CopyCustomizeReportConfigRequest {
 	s.ReportId = &v
+	return s
+}
+
+func (s *CopyCustomizeReportConfigRequest) SetResourceDirectoryAccountId(v int64) *CopyCustomizeReportConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

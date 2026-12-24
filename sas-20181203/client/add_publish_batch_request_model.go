@@ -15,6 +15,8 @@ type iAddPublishBatchRequest interface {
 	GetInterval() *int32
 	SetOperationBase(v int32) *AddPublishBatchRequest
 	GetOperationBase() *int32
+	SetResourceDirectoryAccountId(v int64) *AddPublishBatchRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUpgradeVersion(v string) *AddPublishBatchRequest
 	GetUpgradeVersion() *string
 }
@@ -47,7 +49,8 @@ type AddPublishBatchRequest struct {
 	// example:
 	//
 	// 0
-	OperationBase *int32 `json:"OperationBase,omitempty" xml:"OperationBase,omitempty"`
+	OperationBase              *int32 `json:"OperationBase,omitempty" xml:"OperationBase,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Specifies the target upgrade version.
 	//
 	// This parameter is required.
@@ -78,6 +81,10 @@ func (s *AddPublishBatchRequest) GetOperationBase() *int32 {
 	return s.OperationBase
 }
 
+func (s *AddPublishBatchRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *AddPublishBatchRequest) GetUpgradeVersion() *string {
 	return s.UpgradeVersion
 }
@@ -94,6 +101,11 @@ func (s *AddPublishBatchRequest) SetInterval(v int32) *AddPublishBatchRequest {
 
 func (s *AddPublishBatchRequest) SetOperationBase(v int32) *AddPublishBatchRequest {
 	s.OperationBase = &v
+	return s
+}
+
+func (s *AddPublishBatchRequest) SetResourceDirectoryAccountId(v int64) *AddPublishBatchRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

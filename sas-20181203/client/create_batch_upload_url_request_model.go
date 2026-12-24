@@ -11,6 +11,8 @@ type iCreateBatchUploadUrlRequest interface {
 	GoString() string
 	SetMd5List(v []*string) *CreateBatchUploadUrlRequest
 	GetMd5List() []*string
+	SetResourceDirectoryAccountId(v int64) *CreateBatchUploadUrlRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v int32) *CreateBatchUploadUrlRequest
 	GetType() *int32
 }
@@ -20,6 +22,10 @@ type CreateBatchUploadUrlRequest struct {
 	//
 	// This parameter is required.
 	Md5List []*string `json:"Md5List,omitempty" xml:"Md5List,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The file type. Valid values:
 	//
 	// - **0**: Unknown file type.
@@ -44,12 +50,21 @@ func (s *CreateBatchUploadUrlRequest) GetMd5List() []*string {
 	return s.Md5List
 }
 
+func (s *CreateBatchUploadUrlRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateBatchUploadUrlRequest) GetType() *int32 {
 	return s.Type
 }
 
 func (s *CreateBatchUploadUrlRequest) SetMd5List(v []*string) *CreateBatchUploadUrlRequest {
 	s.Md5List = v
+	return s
+}
+
+func (s *CreateBatchUploadUrlRequest) SetResourceDirectoryAccountId(v int64) *CreateBatchUploadUrlRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -11,6 +11,8 @@ type iCreateVulAutoRepairConfigRequest interface {
 	GoString() string
 	SetReason(v string) *CreateVulAutoRepairConfigRequest
 	GetReason() *string
+	SetResourceDirectoryAccountId(v int64) *CreateVulAutoRepairConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *CreateVulAutoRepairConfigRequest
 	GetType() *string
 	SetVulAutoRepairConfigList(v []*CreateVulAutoRepairConfigRequestVulAutoRepairConfigList) *CreateVulAutoRepairConfigRequest
@@ -18,17 +20,25 @@ type iCreateVulAutoRepairConfigRequest interface {
 }
 
 type CreateVulAutoRepairConfigRequest struct {
-	// The reason for adding the vulnerabilities that can be automatically fixed.
+	// The reason for adding the auto-fixable vulnerability.
 	//
 	// example:
 	//
 	// TestAutoRepair
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
-	// The type of the vulnerability. Valid values:
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
 	//
-	// - **cve**: Linux software vulnerability.
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
-	// - **sys**: Windows system vulnerability.
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The vulnerability type. Valid values:
+	//
+	// - **cve**: Linux software vulnerability
+	//
+	// - **sys**: Windows system vulnerability
 	//
 	// This parameter is required.
 	//
@@ -54,6 +64,10 @@ func (s *CreateVulAutoRepairConfigRequest) GetReason() *string {
 	return s.Reason
 }
 
+func (s *CreateVulAutoRepairConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateVulAutoRepairConfigRequest) GetType() *string {
 	return s.Type
 }
@@ -64,6 +78,11 @@ func (s *CreateVulAutoRepairConfigRequest) GetVulAutoRepairConfigList() []*Creat
 
 func (s *CreateVulAutoRepairConfigRequest) SetReason(v string) *CreateVulAutoRepairConfigRequest {
 	s.Reason = &v
+	return s
+}
+
+func (s *CreateVulAutoRepairConfigRequest) SetResourceDirectoryAccountId(v int64) *CreateVulAutoRepairConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

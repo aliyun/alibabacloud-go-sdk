@@ -13,12 +13,14 @@ type iCreateMaliciousNoteRequest interface {
 	GetEventId() *int64
 	SetNote(v string) *CreateMaliciousNoteRequest
 	GetNote() *string
+	SetResourceDirectoryAccountId(v int64) *CreateMaliciousNoteRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type CreateMaliciousNoteRequest struct {
-	// The ID of the alert event to which you want to add remarks.
+	// The ID of the alert event to which you want to add a note.
 	//
-	// >  You can call the [ListAgentlessMaliciousFiles](~~ListAgentlessMaliciousFiles~~) operation to obtain the ID of the alert event from the NoteId parameter.
+	// >You can obtain this parameter by calling the [ListAgentlessMaliciousFiles](~~ListAgentlessMaliciousFiles~~) operation and viewing the NoteId field.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +28,7 @@ type CreateMaliciousNoteRequest struct {
 	//
 	// 80****
 	EventId *int64 `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// The remarks that you want to add.
+	// The note to add.
 	//
 	// This parameter is required.
 	//
@@ -34,6 +36,14 @@ type CreateMaliciousNoteRequest struct {
 	//
 	// Ignore
 	Note *string `json:"Note,omitempty" xml:"Note,omitempty"`
+	// The ID of the resource folder member accounts (Alibaba Cloud accounts).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s CreateMaliciousNoteRequest) String() string {
@@ -52,6 +62,10 @@ func (s *CreateMaliciousNoteRequest) GetNote() *string {
 	return s.Note
 }
 
+func (s *CreateMaliciousNoteRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateMaliciousNoteRequest) SetEventId(v int64) *CreateMaliciousNoteRequest {
 	s.EventId = &v
 	return s
@@ -59,6 +73,11 @@ func (s *CreateMaliciousNoteRequest) SetEventId(v int64) *CreateMaliciousNoteReq
 
 func (s *CreateMaliciousNoteRequest) SetNote(v string) *CreateMaliciousNoteRequest {
 	s.Note = &v
+	return s
+}
+
+func (s *CreateMaliciousNoteRequest) SetResourceDirectoryAccountId(v int64) *CreateMaliciousNoteRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

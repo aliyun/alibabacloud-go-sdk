@@ -11,13 +11,19 @@ type iAddSasContainerWebDefenseRuleRequest interface {
 	GoString() string
 	SetPathConfDTOList(v []*AddSasContainerWebDefenseRuleRequestPathConfDTOList) *AddSasContainerWebDefenseRuleRequest
 	GetPathConfDTOList() []*AddSasContainerWebDefenseRuleRequestPathConfDTOList
+	SetResourceDirectoryAccountId(v int64) *AddSasContainerWebDefenseRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleName(v string) *AddSasContainerWebDefenseRuleRequest
 	GetRuleName() *string
 }
 
 type AddSasContainerWebDefenseRuleRequest struct {
-	// The paths that you want to protect.
+	// The list of defense paths for the rule.
 	PathConfDTOList []*AddSasContainerWebDefenseRuleRequestPathConfDTOList `json:"PathConfDTOList,omitempty" xml:"PathConfDTOList,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The name of the rule.
 	//
 	// example:
@@ -38,12 +44,21 @@ func (s *AddSasContainerWebDefenseRuleRequest) GetPathConfDTOList() []*AddSasCon
 	return s.PathConfDTOList
 }
 
+func (s *AddSasContainerWebDefenseRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *AddSasContainerWebDefenseRuleRequest) GetRuleName() *string {
 	return s.RuleName
 }
 
 func (s *AddSasContainerWebDefenseRuleRequest) SetPathConfDTOList(v []*AddSasContainerWebDefenseRuleRequestPathConfDTOList) *AddSasContainerWebDefenseRuleRequest {
 	s.PathConfDTOList = v
+	return s
+}
+
+func (s *AddSasContainerWebDefenseRuleRequest) SetResourceDirectoryAccountId(v int64) *AddSasContainerWebDefenseRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -72,17 +87,17 @@ type AddSasContainerWebDefenseRuleRequestPathConfDTOList struct {
 	//
 	// /tmp/test
 	BackupPath *string `json:"BackupPath,omitempty" xml:"BackupPath,omitempty"`
-	// The prevention mode. Valid values:
+	// The action to perform. Valid values:
 	//
-	// 	- **block**
+	// - **block**: Block.
 	//
-	// 	- **audit**
+	// - **audit**: Alert.
 	//
 	// example:
 	//
 	// audit
 	DefenseMode *string `json:"DefenseMode,omitempty" xml:"DefenseMode,omitempty"`
-	// The path that you want to protect.
+	// The defense path.
 	//
 	// This parameter is required.
 	//
@@ -90,29 +105,29 @@ type AddSasContainerWebDefenseRuleRequestPathConfDTOList struct {
 	//
 	// /usr/test/
 	DefensePath *string `json:"DefensePath,omitempty" xml:"DefensePath,omitempty"`
-	// The file that you want to exclude.
+	// The excluded files.
 	//
 	// example:
 	//
 	// /usr/test/aa
 	ExcludeFile *string `json:"ExcludeFile,omitempty" xml:"ExcludeFile,omitempty"`
-	// The path to the file that you want to exclude.
+	// The excluded file path.
 	//
 	// example:
 	//
 	// /usr/test/tt
 	ExcludeFilePath *string `json:"ExcludeFilePath,omitempty" xml:"ExcludeFilePath,omitempty"`
-	// The type of the file that you want to exclude.
+	// The excluded file type.
 	//
 	// example:
 	//
 	// jsp
 	ExcludeFileType *string `json:"ExcludeFileType,omitempty" xml:"ExcludeFileType,omitempty"`
-	// The protecion mode. Valid values:
+	// Defense mode. Valid values:
 	//
-	// 	- **0**: basic mode (whitelist)
+	// - **0**: Basic pattern (whitelist).
 	//
-	// 	- **1**: complex mode (blacklist)
+	// - **1**: Complex pattern (blacklist).
 	//
 	// This parameter is required.
 	//
@@ -120,19 +135,19 @@ type AddSasContainerWebDefenseRuleRequestPathConfDTOList struct {
 	//
 	// 0
 	GuardType *int32 `json:"GuardType,omitempty" xml:"GuardType,omitempty"`
-	// The file that you want to include.
+	// The included files.
 	//
 	// example:
 	//
 	// /usr/test/t1
 	IncludeFile *string `json:"IncludeFile,omitempty" xml:"IncludeFile,omitempty"`
-	// The type of the file that you want to include.
+	// The included file type.
 	//
 	// example:
 	//
 	// *.jsp
 	IncludeFileType *string `json:"IncludeFileType,omitempty" xml:"IncludeFileType,omitempty"`
-	// The processes that you want to add to the whitelist.
+	// The list of whitelisted processes.
 	//
 	// This parameter is required.
 	ProcessPathList []*string `json:"ProcessPathList,omitempty" xml:"ProcessPathList,omitempty" type:"Repeated"`

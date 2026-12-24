@@ -14,6 +14,10 @@ type iGetOpaStrategyTemplateSummaryRequest interface {
 }
 
 type GetOpaStrategyTemplateSummaryRequest struct {
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

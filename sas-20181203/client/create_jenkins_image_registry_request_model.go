@@ -31,6 +31,8 @@ type iCreateJenkinsImageRegistryRequest interface {
 	GetRegistryType() *string
 	SetRegistryVersion(v string) *CreateJenkinsImageRegistryRequest
 	GetRegistryVersion() *string
+	SetResourceDirectoryAccountId(v int64) *CreateJenkinsImageRegistryRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *CreateJenkinsImageRegistryRequest
 	GetSourceIp() *string
 	SetTransPerHour(v int32) *CreateJenkinsImageRegistryRequest
@@ -44,17 +46,17 @@ type iCreateJenkinsImageRegistryRequest interface {
 }
 
 type CreateJenkinsImageRegistryRequest struct {
-	// The domain name of the image repository.
+	// The domain name of the repository.
 	//
 	// example:
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The additional parameters of the image repository. The value of this parameter contains the following fields:
+	// The additional parameters for the image repository. Parameters include:
 	//
-	// 	- **namespace**: the namespace
+	// - **namespace**: The namespace.
 	//
-	// 	- **authToken**: the authorization token
+	// - **authToken**: The authorization token.
 	//
 	// example:
 	//
@@ -62,9 +64,9 @@ type CreateJenkinsImageRegistryRequest struct {
 	ExtraParam *string `json:"ExtraParam,omitempty" xml:"ExtraParam,omitempty"`
 	// The network type. Valid values:
 	//
-	// 	- **1**: Internet
+	// - **1**: Internet.
 	//
-	// 	- **2**: Virtual Private Cloud (VPC)
+	// - **2**: VPC.
 	//
 	// example:
 	//
@@ -76,29 +78,29 @@ type CreateJenkinsImageRegistryRequest struct {
 	//
 	// Harbor********
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The number of days during which assets can be retained.
+	// The validity period of the asset in days.
 	//
 	// example:
 	//
 	// 30
 	PersistenceDay *int32 `json:"PersistenceDay,omitempty" xml:"PersistenceDay,omitempty"`
-	// The type of the protocol. Valid values:
+	// The protocol type. Valid values:
 	//
-	// 	- **1**: HTTP
+	// - **1**: HTTP.
 	//
-	// 	- **2**: HTTPS
+	// - **2**: HTTPS.
 	//
 	// example:
 	//
 	// 1
 	ProtocolType *int32 `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
-	// The region ID of the image repository.
+	// The region ID of the repository.
 	//
 	// example:
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The IP address of the image repository.
+	// The IP address of the repository.
 	//
 	// example:
 	//
@@ -112,31 +114,35 @@ type CreateJenkinsImageRegistryRequest struct {
 	RegistryName *string `json:"RegistryName,omitempty" xml:"RegistryName,omitempty"`
 	// The type of the image repository. Valid values:
 	//
-	// 	- **CI/CD**: Jenkins
+	// - **CI/CD**: Jenkins environment.
 	//
 	// example:
 	//
 	// CI/CD
 	RegistryType *string `json:"RegistryType,omitempty" xml:"RegistryType,omitempty"`
-	// The version of the image repository. Default value: -. Valid values:
+	// The version of the image repository. Default value: **-**. Valid values:
 	//
-	// 	- **-**: the default version
+	// - **-**: Default.
 	//
-	// 	- **V1**: V1.0
+	// - **V1**: Version 1.0.
 	//
-	// 	- **V2**: V2.0
+	// - **V2**: Version 2.0.
 	//
 	// example:
 	//
 	// V1
 	RegistryVersion *string `json:"RegistryVersion,omitempty" xml:"RegistryVersion,omitempty"`
-	// The source IP address of the request.
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The IP address of the request source.
 	//
 	// example:
 	//
 	// 41.121.XXX.XXX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The number of images that can be scanned per hour.
+	// The number of images scanned per hour.
 	//
 	// example:
 	//
@@ -148,13 +154,13 @@ type CreateJenkinsImageRegistryRequest struct {
 	//
 	// RegistryUser
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
-	// The ID of the VPC.
+	// The instance ID of the VPC.
 	//
 	// example:
 	//
 	// vpc-2ze4aoqgeu51ydfb8****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The whitelist of IP addresses.
+	// The IP address whitelist.
 	//
 	// example:
 	//
@@ -212,6 +218,10 @@ func (s *CreateJenkinsImageRegistryRequest) GetRegistryType() *string {
 
 func (s *CreateJenkinsImageRegistryRequest) GetRegistryVersion() *string {
 	return s.RegistryVersion
+}
+
+func (s *CreateJenkinsImageRegistryRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *CreateJenkinsImageRegistryRequest) GetSourceIp() *string {
@@ -286,6 +296,11 @@ func (s *CreateJenkinsImageRegistryRequest) SetRegistryType(v string) *CreateJen
 
 func (s *CreateJenkinsImageRegistryRequest) SetRegistryVersion(v string) *CreateJenkinsImageRegistryRequest {
 	s.RegistryVersion = &v
+	return s
+}
+
+func (s *CreateJenkinsImageRegistryRequest) SetResourceDirectoryAccountId(v int64) *CreateJenkinsImageRegistryRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

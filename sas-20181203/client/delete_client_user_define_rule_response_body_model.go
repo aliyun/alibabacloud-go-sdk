@@ -14,7 +14,7 @@ type iDeleteClientUserDefineRuleResponseBody interface {
 }
 
 type DeleteClientUserDefineRuleResponseBody struct {
-	// The ID of the request, which is used to locate and troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//

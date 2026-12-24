@@ -9,11 +9,14 @@ type iDeleteCustomizedDictRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DeleteCustomizedDictRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DeleteCustomizedDictRequest
 	GetSourceIp() *string
 }
 
 type DeleteCustomizedDictRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -30,8 +33,17 @@ func (s DeleteCustomizedDictRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DeleteCustomizedDictRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteCustomizedDictRequest) GetSourceIp() *string {
 	return s.SourceIp
+}
+
+func (s *DeleteCustomizedDictRequest) SetResourceDirectoryAccountId(v int64) *DeleteCustomizedDictRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DeleteCustomizedDictRequest) SetSourceIp(v string) *DeleteCustomizedDictRequest {

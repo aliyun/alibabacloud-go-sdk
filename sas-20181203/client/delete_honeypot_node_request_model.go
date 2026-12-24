@@ -13,6 +13,8 @@ type iDeleteHoneypotNodeRequest interface {
 	GetLang() *string
 	SetNodeId(v string) *DeleteHoneypotNodeRequest
 	GetNodeId() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteHoneypotNodeRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteHoneypotNodeRequest struct {
@@ -35,7 +37,8 @@ type DeleteHoneypotNodeRequest struct {
 	// example:
 	//
 	// 670baeee-86c4-46b9-8200-a2c38141a453
-	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
+	NodeId                     *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteHoneypotNodeRequest) String() string {
@@ -54,6 +57,10 @@ func (s *DeleteHoneypotNodeRequest) GetNodeId() *string {
 	return s.NodeId
 }
 
+func (s *DeleteHoneypotNodeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteHoneypotNodeRequest) SetLang(v string) *DeleteHoneypotNodeRequest {
 	s.Lang = &v
 	return s
@@ -61,6 +68,11 @@ func (s *DeleteHoneypotNodeRequest) SetLang(v string) *DeleteHoneypotNodeRequest
 
 func (s *DeleteHoneypotNodeRequest) SetNodeId(v string) *DeleteHoneypotNodeRequest {
 	s.NodeId = &v
+	return s
+}
+
+func (s *DeleteHoneypotNodeRequest) SetResourceDirectoryAccountId(v int64) *DeleteHoneypotNodeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

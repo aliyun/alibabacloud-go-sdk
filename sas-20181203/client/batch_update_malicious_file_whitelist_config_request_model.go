@@ -11,11 +11,21 @@ type iBatchUpdateMaliciousFileWhitelistConfigRequest interface {
 	GoString() string
 	SetConfigList(v []*BatchUpdateMaliciousFileWhitelistConfigRequestConfigList) *BatchUpdateMaliciousFileWhitelistConfigRequest
 	GetConfigList() []*BatchUpdateMaliciousFileWhitelistConfigRequestConfigList
+	SetResourceDirectoryAccountId(v int64) *BatchUpdateMaliciousFileWhitelistConfigRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type BatchUpdateMaliciousFileWhitelistConfigRequest struct {
 	// The list of whitelist rules for sensitive file alerts in agentless detection.
 	ConfigList []*BatchUpdateMaliciousFileWhitelistConfigRequestConfigList `json:"ConfigList,omitempty" xml:"ConfigList,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s BatchUpdateMaliciousFileWhitelistConfigRequest) String() string {
@@ -30,8 +40,17 @@ func (s *BatchUpdateMaliciousFileWhitelistConfigRequest) GetConfigList() []*Batc
 	return s.ConfigList
 }
 
+func (s *BatchUpdateMaliciousFileWhitelistConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *BatchUpdateMaliciousFileWhitelistConfigRequest) SetConfigList(v []*BatchUpdateMaliciousFileWhitelistConfigRequestConfigList) *BatchUpdateMaliciousFileWhitelistConfigRequest {
 	s.ConfigList = v
+	return s
+}
+
+func (s *BatchUpdateMaliciousFileWhitelistConfigRequest) SetResourceDirectoryAccountId(v int64) *BatchUpdateMaliciousFileWhitelistConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -57,13 +76,13 @@ type BatchUpdateMaliciousFileWhitelistConfigRequestConfigList struct {
 	ConfigId *int64 `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
 	// The alerting name. Valid values:
 	//
-	// - **ALL**: all Alarm Metrics.
+	// - **ALL**: All Alarm Metrics.
 	//
 	// example:
 	//
 	// ALL
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// The field used to determine the whitelist for sensitive file alerts.
+	// The field used for whitelist determination in sensitive file alerts.
 	//
 	// example:
 	//
@@ -75,9 +94,9 @@ type BatchUpdateMaliciousFileWhitelistConfigRequestConfigList struct {
 	//
 	// b2cf9747ee49d8d9b105cf16e078cc16
 	FieldValue *string `json:"FieldValue,omitempty" xml:"FieldValue,omitempty"`
-	// The operator used to evaluate the rule. Valid values:
+	// The operator used for rule determination. Valid values:
 	//
-	// - strEqual: equal to.
+	// - strEqual: String equality.
 	//
 	// example:
 	//
@@ -85,7 +104,7 @@ type BatchUpdateMaliciousFileWhitelistConfigRequestConfigList struct {
 	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
 	// The business source. Valid values:
 	//
-	// - agentless: agentless detection.
+	// - agentless: Agentless detection.
 	//
 	// example:
 	//
@@ -93,19 +112,19 @@ type BatchUpdateMaliciousFileWhitelistConfigRequestConfigList struct {
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The type of the target to which the rule applies. Valid values:
 	//
-	// - ALL: all assets.
+	// - ALL: All assets.
 	//
-	// - SELECTION_KEY: assets selected by using the asset selection component.
+	// - SELECTION_KEY: Assets selected by using the asset selection component.
 	//
 	// example:
 	//
 	// ALL
 	TargetType *string `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
-	// The scope of the target to which the rule applies. Valid values:
+	// The target scope to which the rule applies. Valid values:
 	//
-	// - ALL: all assets.
+	// - ALL: All assets.
 	//
-	// - Other values: the key of the asset scope selected by using the asset selection component.
+	// - Other values: The key of the asset scope selected by using the asset selection component.
 	//
 	// example:
 	//

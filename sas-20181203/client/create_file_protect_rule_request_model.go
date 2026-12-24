@@ -19,6 +19,8 @@ type iCreateFileProtectRuleRequest interface {
 	GetPlatform() *string
 	SetProcPaths(v []*string) *CreateFileProtectRuleRequest
 	GetProcPaths() []*string
+	SetResourceDirectoryAccountId(v int64) *CreateFileProtectRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleAction(v string) *CreateFileProtectRuleRequest
 	GetRuleAction() *string
 	SetRuleName(v string) *CreateFileProtectRuleRequest
@@ -32,45 +34,53 @@ type iCreateFileProtectRuleRequest interface {
 type CreateFileProtectRuleRequest struct {
 	// The alert notification level. Valid values:
 	//
-	// - 0: no alert
+	// - 0: No alert.
 	//
-	// - 1: reminder
+	// - 1: Reminder.
 	//
-	// - 2: suspicious
+	// - 2: Suspicious.
 	//
-	// - 3: high-risk
+	// - 3: High-risk.
 	//
 	// example:
 	//
 	// 0
 	AlertLevel *int32 `json:"AlertLevel,omitempty" xml:"AlertLevel,omitempty"`
-	// The list of file operations.
+	// The list of operations performed on files.
 	//
 	// This parameter is required.
 	FileOps []*string `json:"FileOps,omitempty" xml:"FileOps,omitempty" type:"Repeated"`
-	// The list of file paths to monitor. Wildcards are supported.
+	// The list of monitored file paths. Wildcards are supported.
 	//
 	// This parameter is required.
 	FilePaths []*string `json:"FilePaths,omitempty" xml:"FilePaths,omitempty" type:"Repeated"`
 	// The operating system type. Valid values:
 	//
-	// - **windows**: Windows
+	// - **windows**: Windows.
 	//
-	// - **linux**: Linux
+	// - **linux**: Linux.
 	//
 	// example:
 	//
 	// linux
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
-	// The list of process paths to monitor. Wildcards are supported.
+	// The list of paths monitored by processes. Wildcards are supported.
 	//
 	// This parameter is required.
 	ProcPaths []*string `json:"ProcPaths,omitempty" xml:"ProcPaths,omitempty" type:"Repeated"`
-	// The action that the rule takes on the client. Valid values:
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
 	//
-	// - pass: allow
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
-	// - alert: alert
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The action of the rule on the client. Valid values:
+	//
+	// - pass: Allow.
+	//
+	// - alert: Alert.
 	//
 	// This parameter is required.
 	//
@@ -86,7 +96,7 @@ type CreateFileProtectRuleRequest struct {
 	//
 	// tetsRule
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The rule status. Valid values:
+	// The status of the rule.
 	//
 	// - **1**: Enabled.
 	//
@@ -96,7 +106,7 @@ type CreateFileProtectRuleRequest struct {
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The switch ID associated with the rule.
+	// The ID of the switch associated with the rule.
 	//
 	// example:
 	//
@@ -130,6 +140,10 @@ func (s *CreateFileProtectRuleRequest) GetPlatform() *string {
 
 func (s *CreateFileProtectRuleRequest) GetProcPaths() []*string {
 	return s.ProcPaths
+}
+
+func (s *CreateFileProtectRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *CreateFileProtectRuleRequest) GetRuleAction() *string {
@@ -170,6 +184,11 @@ func (s *CreateFileProtectRuleRequest) SetPlatform(v string) *CreateFileProtectR
 
 func (s *CreateFileProtectRuleRequest) SetProcPaths(v []*string) *CreateFileProtectRuleRequest {
 	s.ProcPaths = v
+	return s
+}
+
+func (s *CreateFileProtectRuleRequest) SetResourceDirectoryAccountId(v int64) *CreateFileProtectRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -19,6 +19,8 @@ type iCreateHoneypotPresetRequest interface {
 	GetNodeId() *string
 	SetPresetName(v string) *CreateHoneypotPresetRequest
 	GetPresetName() *string
+	SetResourceDirectoryAccountId(v int64) *CreateHoneypotPresetRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type CreateHoneypotPresetRequest struct {
@@ -72,6 +74,10 @@ type CreateHoneypotPresetRequest struct {
 	//
 	// WebMin-online
 	PresetName *string `json:"PresetName,omitempty" xml:"PresetName,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s CreateHoneypotPresetRequest) String() string {
@@ -102,6 +108,10 @@ func (s *CreateHoneypotPresetRequest) GetPresetName() *string {
 	return s.PresetName
 }
 
+func (s *CreateHoneypotPresetRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateHoneypotPresetRequest) SetHoneypotImageName(v string) *CreateHoneypotPresetRequest {
 	s.HoneypotImageName = &v
 	return s
@@ -124,6 +134,11 @@ func (s *CreateHoneypotPresetRequest) SetNodeId(v string) *CreateHoneypotPresetR
 
 func (s *CreateHoneypotPresetRequest) SetPresetName(v string) *CreateHoneypotPresetRequest {
 	s.PresetName = &v
+	return s
+}
+
+func (s *CreateHoneypotPresetRequest) SetResourceDirectoryAccountId(v int64) *CreateHoneypotPresetRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

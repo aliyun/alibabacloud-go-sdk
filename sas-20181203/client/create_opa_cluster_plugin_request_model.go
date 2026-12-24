@@ -11,15 +11,21 @@ type iCreateOpaClusterPluginRequest interface {
 	GoString() string
 	SetClusterIds(v []*string) *CreateOpaClusterPluginRequest
 	GetClusterIds() []*string
+	SetResourceDirectoryAccountId(v int64) *CreateOpaClusterPluginRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type CreateOpaClusterPluginRequest struct {
-	// The cluster IDs.
+	// The IDs of the container clusters.
 	//
-	// >  You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query this value.
 	//
 	// This parameter is required.
 	ClusterIds []*string `json:"ClusterIds,omitempty" xml:"ClusterIds,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s CreateOpaClusterPluginRequest) String() string {
@@ -34,8 +40,17 @@ func (s *CreateOpaClusterPluginRequest) GetClusterIds() []*string {
 	return s.ClusterIds
 }
 
+func (s *CreateOpaClusterPluginRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateOpaClusterPluginRequest) SetClusterIds(v []*string) *CreateOpaClusterPluginRequest {
 	s.ClusterIds = v
+	return s
+}
+
+func (s *CreateOpaClusterPluginRequest) SetResourceDirectoryAccountId(v int64) *CreateOpaClusterPluginRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

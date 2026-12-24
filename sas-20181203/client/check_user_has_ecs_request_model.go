@@ -11,19 +11,25 @@ type iCheckUserHasEcsRequest interface {
 	GoString() string
 	SetLang(v string) *CheckUserHasEcsRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *CheckUserHasEcsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type CheckUserHasEcsRequest struct {
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response messages. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s CheckUserHasEcsRequest) String() string {
@@ -38,8 +44,17 @@ func (s *CheckUserHasEcsRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *CheckUserHasEcsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CheckUserHasEcsRequest) SetLang(v string) *CheckUserHasEcsRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *CheckUserHasEcsRequest) SetResourceDirectoryAccountId(v int64) *CheckUserHasEcsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

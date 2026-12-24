@@ -19,6 +19,8 @@ type iCreateInterceptionRuleShrinkRequest interface {
 	GetInterceptType() *int64
 	SetOrderIndex(v int64) *CreateInterceptionRuleShrinkRequest
 	GetOrderIndex() *int64
+	SetResourceDirectoryAccountId(v int64) *CreateInterceptionRuleShrinkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleName(v string) *CreateInterceptionRuleShrinkRequest
 	GetRuleName() *string
 	SetRuleSwitch(v int32) *CreateInterceptionRuleShrinkRequest
@@ -98,6 +100,10 @@ type CreateInterceptionRuleShrinkRequest struct {
 	//
 	// 1
 	OrderIndex *int64 `json:"OrderIndex,omitempty" xml:"OrderIndex,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The name of the rule.
 	//
 	// This parameter is required.
@@ -164,6 +170,10 @@ func (s *CreateInterceptionRuleShrinkRequest) GetOrderIndex() *int64 {
 	return s.OrderIndex
 }
 
+func (s *CreateInterceptionRuleShrinkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateInterceptionRuleShrinkRequest) GetRuleName() *string {
 	return s.RuleName
 }
@@ -202,6 +212,11 @@ func (s *CreateInterceptionRuleShrinkRequest) SetInterceptType(v int64) *CreateI
 
 func (s *CreateInterceptionRuleShrinkRequest) SetOrderIndex(v int64) *CreateInterceptionRuleShrinkRequest {
 	s.OrderIndex = &v
+	return s
+}
+
+func (s *CreateInterceptionRuleShrinkRequest) SetResourceDirectoryAccountId(v int64) *CreateInterceptionRuleShrinkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

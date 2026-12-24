@@ -15,6 +15,8 @@ type iDeleteHoneypotProbeBindRequest interface {
 	GetLang() *string
 	SetProbeId(v string) *DeleteHoneypotProbeBindRequest
 	GetProbeId() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteHoneypotProbeBindRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteHoneypotProbeBindRequest struct {
@@ -40,6 +42,10 @@ type DeleteHoneypotProbeBindRequest struct {
 	//
 	// aa234650-cfcf-4e25-b61f-c58f603f****
 	ProbeId *string `json:"ProbeId,omitempty" xml:"ProbeId,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteHoneypotProbeBindRequest) String() string {
@@ -62,6 +68,10 @@ func (s *DeleteHoneypotProbeBindRequest) GetProbeId() *string {
 	return s.ProbeId
 }
 
+func (s *DeleteHoneypotProbeBindRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteHoneypotProbeBindRequest) SetBindId(v string) *DeleteHoneypotProbeBindRequest {
 	s.BindId = &v
 	return s
@@ -74,6 +84,11 @@ func (s *DeleteHoneypotProbeBindRequest) SetLang(v string) *DeleteHoneypotProbeB
 
 func (s *DeleteHoneypotProbeBindRequest) SetProbeId(v string) *DeleteHoneypotProbeBindRequest {
 	s.ProbeId = &v
+	return s
+}
+
+func (s *DeleteHoneypotProbeBindRequest) SetResourceDirectoryAccountId(v int64) *DeleteHoneypotProbeBindRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

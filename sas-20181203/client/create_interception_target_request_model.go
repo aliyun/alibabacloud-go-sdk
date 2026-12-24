@@ -19,6 +19,8 @@ type iCreateInterceptionTargetRequest interface {
 	GetImageList() []*string
 	SetNamespace(v string) *CreateInterceptionTargetRequest
 	GetNamespace() *string
+	SetResourceDirectoryAccountId(v int64) *CreateInterceptionTargetRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTagList(v []*string) *CreateInterceptionTargetRequest
 	GetTagList() []*string
 	SetTargetName(v string) *CreateInterceptionTargetRequest
@@ -28,7 +30,7 @@ type iCreateInterceptionTargetRequest interface {
 }
 
 type CreateInterceptionTargetRequest struct {
-	// The name of the application to which the network object belongs.
+	// Specifies the application name included in the network object.
 	//
 	// example:
 	//
@@ -46,9 +48,9 @@ type CreateInterceptionTargetRequest struct {
 	//
 	// sas-test-cnnf
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// An array that consists of the images of the network object.
+	// Specifies the list of images included in the network object.
 	ImageList []*string `json:"ImageList,omitempty" xml:"ImageList,omitempty" type:"Repeated"`
-	// The namespace to which the network object belongs.
+	// Specifies the namespace included in the network object.
 	//
 	// This parameter is required.
 	//
@@ -56,9 +58,17 @@ type CreateInterceptionTargetRequest struct {
 	//
 	// default
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// An array that consists of the labels specified for the network object.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// Specifies the list of tags included in the network object.
 	TagList []*string `json:"TagList,omitempty" xml:"TagList,omitempty" type:"Repeated"`
-	// The name of the object to be blocked.
+	// The name of the interception target.
 	//
 	// This parameter is required.
 	//
@@ -66,9 +76,9 @@ type CreateInterceptionTargetRequest struct {
 	//
 	// test
 	TargetName *string `json:"TargetName,omitempty" xml:"TargetName,omitempty"`
-	// The object type. Valid value:
+	// The object type. Valid values:
 	//
-	// 	- **IMAGE**
+	// - **IMAGE**: image
 	//
 	// This parameter is required.
 	//
@@ -106,6 +116,10 @@ func (s *CreateInterceptionTargetRequest) GetNamespace() *string {
 	return s.Namespace
 }
 
+func (s *CreateInterceptionTargetRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateInterceptionTargetRequest) GetTagList() []*string {
 	return s.TagList
 }
@@ -140,6 +154,11 @@ func (s *CreateInterceptionTargetRequest) SetImageList(v []*string) *CreateInter
 
 func (s *CreateInterceptionTargetRequest) SetNamespace(v string) *CreateInterceptionTargetRequest {
 	s.Namespace = &v
+	return s
+}
+
+func (s *CreateInterceptionTargetRequest) SetResourceDirectoryAccountId(v int64) *CreateInterceptionTargetRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

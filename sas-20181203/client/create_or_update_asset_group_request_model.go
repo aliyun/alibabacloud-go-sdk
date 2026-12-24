@@ -13,30 +13,36 @@ type iCreateOrUpdateAssetGroupRequest interface {
 	GetGroupId() *int64
 	SetGroupName(v string) *CreateOrUpdateAssetGroupRequest
 	GetGroupName() *string
+	SetResourceDirectoryAccountId(v int64) *CreateOrUpdateAssetGroupRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuids(v string) *CreateOrUpdateAssetGroupRequest
 	GetUuids() *string
 }
 
 type CreateOrUpdateAssetGroupRequest struct {
-	// The ID of the server group for which you want to add to or remove servers.
+	// The ID of the server group for which you want to modify the server list.
 	//
-	// >  To modify the mapping between an asset and an asset group, you must provide the ID of the asset group. You can call the [DescribeAllGroups](~~DescribeAllGroups~~) to query the IDs of asset groups. If you do not configure this parameter when you call this operation, an asset group is created.
+	// > When you modify the relationship between an asset and an asset group, you must specify the ID of the asset group to be modified. You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to retrieve the ID. If you do not specify this parameter, this operation creates a new asset group.
 	//
 	// example:
 	//
 	// 55426
 	GroupId *int64 `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The name of the server group that you want to create or the server group for which you want to add or remove a server.
+	// The name of the server group for which you want to create or modify the server list.
 	//
-	// >  To modify the mapping between a server and a server group, you must provide the name of the server group. You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the names of server groups. If you do not configure GroupID when you call this operation, a server group is created. In this case, you must configure GroupName.
+	// > When you modify the relationship between a server and a server group, you must specify the name of the server group to be modified. You can invoke the [DescribeAllGroups](~~DescribeAllGroups~~) operation to retrieve the name. If the GroupId request parameter is not specified, this operation creates a new asset group, and you must specify this parameter.
 	//
 	// example:
 	//
 	// test
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The UUID of the server in the server group that you want to create or the server group for which you want to add or remove servers. Separate multiple UUIDs with commas (,).
+	// example:
 	//
-	// >  You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The UUIDs of the servers in the server group to be created or modified. Separate multiple UUIDs with commas (,).
+	//
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve the UUIDs of the servers.
 	//
 	// example:
 	//
@@ -60,6 +66,10 @@ func (s *CreateOrUpdateAssetGroupRequest) GetGroupName() *string {
 	return s.GroupName
 }
 
+func (s *CreateOrUpdateAssetGroupRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateOrUpdateAssetGroupRequest) GetUuids() *string {
 	return s.Uuids
 }
@@ -71,6 +81,11 @@ func (s *CreateOrUpdateAssetGroupRequest) SetGroupId(v int64) *CreateOrUpdateAss
 
 func (s *CreateOrUpdateAssetGroupRequest) SetGroupName(v string) *CreateOrUpdateAssetGroupRequest {
 	s.GroupName = &v
+	return s
+}
+
+func (s *CreateOrUpdateAssetGroupRequest) SetResourceDirectoryAccountId(v int64) *CreateOrUpdateAssetGroupRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

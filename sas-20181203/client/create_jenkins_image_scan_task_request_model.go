@@ -25,6 +25,8 @@ type iCreateJenkinsImageScanTaskRequest interface {
 	GetNamespace() *string
 	SetRepoName(v string) *CreateJenkinsImageScanTaskRequest
 	GetRepoName() *string
+	SetResourceDirectoryAccountId(v int64) *CreateJenkinsImageScanTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *CreateJenkinsImageScanTaskRequest
 	GetSourceIp() *string
 	SetTag(v string) *CreateJenkinsImageScanTaskRequest
@@ -84,6 +86,10 @@ type CreateJenkinsImageScanTaskRequest struct {
 	//
 	// sdk
 	RepoName *string `json:"RepoName,omitempty" xml:"RepoName,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The access source IP address.
 	//
 	// example:
@@ -150,6 +156,10 @@ func (s *CreateJenkinsImageScanTaskRequest) GetRepoName() *string {
 	return s.RepoName
 }
 
+func (s *CreateJenkinsImageScanTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateJenkinsImageScanTaskRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -203,6 +213,11 @@ func (s *CreateJenkinsImageScanTaskRequest) SetNamespace(v string) *CreateJenkin
 
 func (s *CreateJenkinsImageScanTaskRequest) SetRepoName(v string) *CreateJenkinsImageScanTaskRequest {
 	s.RepoName = &v
+	return s
+}
+
+func (s *CreateJenkinsImageScanTaskRequest) SetResourceDirectoryAccountId(v int64) *CreateJenkinsImageScanTaskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

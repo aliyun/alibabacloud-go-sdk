@@ -11,6 +11,8 @@ type iDeleteAttestorRequest interface {
 	GoString() string
 	SetName(v string) *DeleteAttestorRequest
 	GetName() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteAttestorRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DeleteAttestorRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *DeleteAttestorRequest
@@ -23,8 +25,12 @@ type DeleteAttestorRequest struct {
 	// example:
 	//
 	// attestor
-	Name            *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -45,6 +51,10 @@ func (s *DeleteAttestorRequest) GetName() *string {
 	return s.Name
 }
 
+func (s *DeleteAttestorRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteAttestorRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -55,6 +65,11 @@ func (s *DeleteAttestorRequest) GetSourceIp() *string {
 
 func (s *DeleteAttestorRequest) SetName(v string) *DeleteAttestorRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *DeleteAttestorRequest) SetResourceDirectoryAccountId(v int64) *DeleteAttestorRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

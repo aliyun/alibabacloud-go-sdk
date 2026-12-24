@@ -13,14 +13,16 @@ type iAddSasModuleTrialRequest interface {
 	GetLang() *string
 	SetModuleCode(v string) *AddSasModuleTrialRequest
 	GetModuleCode() *string
+	SetResourceDirectoryAccountId(v int64) *AddSasModuleTrialRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type AddSasModuleTrialRequest struct {
 	// The language of the request and response. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
@@ -28,14 +30,22 @@ type AddSasModuleTrialRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The module code. Valid values:
 	//
-	// - **vulFix**: vulnerability remediation
+	// - **vulFix**: Vulnerability fixing.
 	//
-	// - **cloudSiem**: threat analysis and response
+	// - **cloudSiem**: Threat analysis and response.
 	//
 	// example:
 	//
 	// vulFix
 	ModuleCode *string `json:"ModuleCode,omitempty" xml:"ModuleCode,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s AddSasModuleTrialRequest) String() string {
@@ -54,6 +64,10 @@ func (s *AddSasModuleTrialRequest) GetModuleCode() *string {
 	return s.ModuleCode
 }
 
+func (s *AddSasModuleTrialRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *AddSasModuleTrialRequest) SetLang(v string) *AddSasModuleTrialRequest {
 	s.Lang = &v
 	return s
@@ -61,6 +75,11 @@ func (s *AddSasModuleTrialRequest) SetLang(v string) *AddSasModuleTrialRequest {
 
 func (s *AddSasModuleTrialRequest) SetModuleCode(v string) *AddSasModuleTrialRequest {
 	s.ModuleCode = &v
+	return s
+}
+
+func (s *AddSasModuleTrialRequest) SetResourceDirectoryAccountId(v int64) *AddSasModuleTrialRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

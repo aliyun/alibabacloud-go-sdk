@@ -13,6 +13,8 @@ type iDeleteHoneypotPresetRequest interface {
 	GetHoneypotPresetId() *string
 	SetLang(v string) *DeleteHoneypotPresetRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteHoneypotPresetRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteHoneypotPresetRequest struct {
@@ -36,6 +38,10 @@ type DeleteHoneypotPresetRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteHoneypotPresetRequest) String() string {
@@ -54,6 +60,10 @@ func (s *DeleteHoneypotPresetRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DeleteHoneypotPresetRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteHoneypotPresetRequest) SetHoneypotPresetId(v string) *DeleteHoneypotPresetRequest {
 	s.HoneypotPresetId = &v
 	return s
@@ -61,6 +71,11 @@ func (s *DeleteHoneypotPresetRequest) SetHoneypotPresetId(v string) *DeleteHoney
 
 func (s *DeleteHoneypotPresetRequest) SetLang(v string) *DeleteHoneypotPresetRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DeleteHoneypotPresetRequest) SetResourceDirectoryAccountId(v int64) *DeleteHoneypotPresetRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

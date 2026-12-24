@@ -11,6 +11,8 @@ type iCreateRestoreJobRequest interface {
 	GoString() string
 	SetIncludes(v string) *CreateRestoreJobRequest
 	GetIncludes() *string
+	SetResourceDirectoryAccountId(v int64) *CreateRestoreJobRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSnapshotHash(v string) *CreateRestoreJobRequest
 	GetSnapshotHash() *string
 	SetSnapshotId(v string) *CreateRestoreJobRequest
@@ -28,7 +30,7 @@ type iCreateRestoreJobRequest interface {
 }
 
 type CreateRestoreJobRequest struct {
-	// The directory in which the files included in the restoration task are located. This parameter is specified when you create the anti-ransomware policy. The value is a directory that requires protection.
+	// The directories included in the restored files. These directories are specified when the anti-ransomware protection policy is created and indicate the directories to be protected.
 	//
 	// This parameter is required.
 	//
@@ -36,9 +38,13 @@ type CreateRestoreJobRequest struct {
 	//
 	// ["root"]
 	Includes *string `json:"Includes,omitempty" xml:"Includes,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The hash value of the snapshot.
 	//
-	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -46,9 +52,9 @@ type CreateRestoreJobRequest struct {
 	//
 	// d4b399edaad94b038e8f91873f19e3eae010ca30798fc36db3a164dd343f****
 	SnapshotHash *string `json:"SnapshotHash,omitempty" xml:"SnapshotHash,omitempty"`
-	// The ID of the snapshot that you want to use for restoration.
+	// The ID of the snapshot to be restored.
 	//
-	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -56,9 +62,9 @@ type CreateRestoreJobRequest struct {
 	//
 	// s-00023dhaatxp18mh****
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
-	// The version of the backup data.
+	// The restoration version of the server data, which is the backup version.
 	//
-	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -66,17 +72,17 @@ type CreateRestoreJobRequest struct {
 	//
 	// 165570544****
 	SnapshotVersion *string `json:"SnapshotVersion,omitempty" xml:"SnapshotVersion,omitempty"`
-	// The type of the data source. Valid values:
+	// The data source type. Valid values:
 	//
-	// 	- **ECS_FILE**: backup snapshots for Elastic Compute Service (ECS) files
+	// 	- **ECS_FILE**: Backup snapshots of ECS files.
 	//
-	// 	- **File**: backup snapshots for on-premises servers
+	// 	- **File**: Backup snapshots of on-premises servers.
 	//
 	// example:
 	//
 	// ECS_FILE
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The path to which you want to restore data.
+	// The restoration path.
 	//
 	// This parameter is required.
 	//
@@ -84,7 +90,7 @@ type CreateRestoreJobRequest struct {
 	//
 	// /root/testfls
 	Target *string `json:"Target,omitempty" xml:"Target,omitempty"`
-	// The UUID of the server whose data you want to restore.
+	// The UUID of the server to be restored.
 	//
 	// This parameter is required.
 	//
@@ -92,9 +98,9 @@ type CreateRestoreJobRequest struct {
 	//
 	// inet-ecs-4e876cb0-09f7-43b8-82ef-4bc7a93769b5
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
-	// The ID of the backup vault that is used in the restoration task.
+	// The ID of the backup vault for the restoration task.
 	//
-	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -114,6 +120,10 @@ func (s CreateRestoreJobRequest) GoString() string {
 
 func (s *CreateRestoreJobRequest) GetIncludes() *string {
 	return s.Includes
+}
+
+func (s *CreateRestoreJobRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *CreateRestoreJobRequest) GetSnapshotHash() *string {
@@ -146,6 +156,11 @@ func (s *CreateRestoreJobRequest) GetVaultId() *string {
 
 func (s *CreateRestoreJobRequest) SetIncludes(v string) *CreateRestoreJobRequest {
 	s.Includes = &v
+	return s
+}
+
+func (s *CreateRestoreJobRequest) SetResourceDirectoryAccountId(v int64) *CreateRestoreJobRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

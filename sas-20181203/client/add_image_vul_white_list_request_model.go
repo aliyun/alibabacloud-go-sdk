@@ -13,6 +13,8 @@ type iAddImageVulWhiteListRequest interface {
 	GetLang() *string
 	SetReason(v string) *AddImageVulWhiteListRequest
 	GetReason() *string
+	SetResourceDirectoryAccountId(v int64) *AddImageVulWhiteListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *AddImageVulWhiteListRequest
 	GetSource() *string
 	SetTarget(v string) *AddImageVulWhiteListRequest
@@ -34,12 +36,20 @@ type AddImageVulWhiteListRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The reason for adding the whitelist.
+	// The reason for adding the entry to the whitelist.
 	//
 	// example:
 	//
 	// already config in another way
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source of the whitelist. Valid values:
 	//
 	// - **image**: image
@@ -54,7 +64,7 @@ type AddImageVulWhiteListRequest struct {
 	//
 	// - **type**: the target type. Set the value to repo.
 	//
-	// - **target**: the target content. Format: namespace/image repository.
+	// - **target**: the target content. Format: namespace/repository.
 	//
 	// example:
 	//
@@ -74,9 +84,9 @@ type AddImageVulWhiteListRequest struct {
 	//
 	// - **Type**: the vulnerability type. Valid values: cve and sca.
 	//
-	// - **Name**: the name in the vulnerability advisory.
+	// - **Name**: the name in the vulnerability announcement.
 	//
-	// - **AliasName**: the alias in the vulnerability advisory.
+	// - **AliasName**: the alias in the vulnerability announcement.
 	//
 	// example:
 	//
@@ -98,6 +108,10 @@ func (s *AddImageVulWhiteListRequest) GetLang() *string {
 
 func (s *AddImageVulWhiteListRequest) GetReason() *string {
 	return s.Reason
+}
+
+func (s *AddImageVulWhiteListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *AddImageVulWhiteListRequest) GetSource() *string {
@@ -123,6 +137,11 @@ func (s *AddImageVulWhiteListRequest) SetLang(v string) *AddImageVulWhiteListReq
 
 func (s *AddImageVulWhiteListRequest) SetReason(v string) *AddImageVulWhiteListRequest {
 	s.Reason = &v
+	return s
+}
+
+func (s *AddImageVulWhiteListRequest) SetResourceDirectoryAccountId(v int64) *AddImageVulWhiteListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

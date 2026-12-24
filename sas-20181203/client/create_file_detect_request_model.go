@@ -21,6 +21,8 @@ type iCreateFileDetectRequest interface {
 	GetHashKey() *string
 	SetOssKey(v string) *CreateFileDetectRequest
 	GetOssKey() *string
+	SetResourceDirectoryAccountId(v int64) *CreateFileDetectRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *CreateFileDetectRequest
 	GetSourceIp() *string
 	SetType(v int32) *CreateFileDetectRequest
@@ -75,7 +77,8 @@ type CreateFileDetectRequest struct {
 	// example:
 	//
 	// 1/2022/06/23/15/41/16559701077444693a0c6-33b2-4cc2-a99f-9f38b8b8****
-	OssKey *string `json:"OssKey,omitempty" xml:"OssKey,omitempty"`
+	OssKey                     *string `json:"OssKey,omitempty" xml:"OssKey,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -126,6 +129,10 @@ func (s *CreateFileDetectRequest) GetOssKey() *string {
 	return s.OssKey
 }
 
+func (s *CreateFileDetectRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateFileDetectRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -161,6 +168,11 @@ func (s *CreateFileDetectRequest) SetHashKey(v string) *CreateFileDetectRequest 
 
 func (s *CreateFileDetectRequest) SetOssKey(v string) *CreateFileDetectRequest {
 	s.OssKey = &v
+	return s
+}
+
+func (s *CreateFileDetectRequest) SetResourceDirectoryAccountId(v int64) *CreateFileDetectRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -26,43 +26,43 @@ type iCheckTrialFixCountResponseBody interface {
 type CheckTrialFixCountResponseBody struct {
 	// Indicates whether the vulnerability can be fixed. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Supported.
 	//
-	// 	- **false**
+	// - **false**: Not supported.
 	//
 	// example:
 	//
 	// true
 	CanFix *bool `json:"CanFix,omitempty" xml:"CanFix,omitempty"`
-	// The quota usage required for the current fix operation.
+	// The number of fix operations to be consumed by this fix.
 	//
 	// example:
 	//
 	// 10
 	ExpendCount *int32 `json:"ExpendCount,omitempty" xml:"ExpendCount,omitempty"`
-	// The quota that remains after the current fix operation is complete.
+	// The number of remaining available fix operations after the current fix verification passes.
 	//
 	// example:
 	//
 	// 0
 	RemainCount *int32 `json:"RemainCount,omitempty" xml:"RemainCount,omitempty"`
-	// The number of the vulnerabilities that are fixed.
+	// The number of fixed vulnerabilities.
 	//
 	// example:
 	//
 	// 10
 	RepairedCount *int32 `json:"RepairedCount,omitempty" xml:"RepairedCount,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 24A20733-10A0-4AF6-BE6B-E3322413BB68
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether Security Center is in free trial. Valid values:
+	// Indicates whether the edition is a trial edition. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Trial edition.
 	//
-	// 	- **false**
+	// - **false**: Non-trial edition.
 	//
 	// example:
 	//

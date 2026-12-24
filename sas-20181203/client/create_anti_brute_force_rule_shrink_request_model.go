@@ -19,6 +19,8 @@ type iCreateAntiBruteForceRuleShrinkRequest interface {
 	GetName() *string
 	SetProtocolTypeShrink(v string) *CreateAntiBruteForceRuleShrinkRequest
 	GetProtocolTypeShrink() *string
+	SetResourceDirectoryAccountId(v int64) *CreateAntiBruteForceRuleShrinkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *CreateAntiBruteForceRuleShrinkRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *CreateAntiBruteForceRuleShrinkRequest
@@ -30,17 +32,19 @@ type iCreateAntiBruteForceRuleShrinkRequest interface {
 }
 
 type CreateAntiBruteForceRuleShrinkRequest struct {
-	// Specifies whether to set the defense rule as the default rule. Valid values:
+	// Specifies whether the protection rule against brute-force attacks is configured in the Settings as the default rule. Valid values:
 	//
-	// 	- **true**: yes
+	// - **true**: Yes.
 	//
-	// 	- **false**: no
+	// - **false**: No.
+	//
+	// > If an asset is not covered by other rules, the default rule is applied.
 	//
 	// example:
 	//
 	// true
 	DefaultRule *bool `json:"DefaultRule,omitempty" xml:"DefaultRule,omitempty"`
-	// The maximum number of failed logon attempts from an account. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.
+	// Specifies the threshold for the number of account logon failures. Unit: attempts. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.
 	//
 	// This parameter is required.
 	//
@@ -48,27 +52,27 @@ type CreateAntiBruteForceRuleShrinkRequest struct {
 	//
 	// 2
 	FailCount *int32 `json:"FailCount,omitempty" xml:"FailCount,omitempty"`
-	// The period of time during which logons from an account are not allowed. Unit: minutes. Valid values:
+	// Specifies the duration for which an account is blocked from logging on, in minutes. Valid values:
 	//
-	// 	- **5**
+	// - **5**: 5 minutes
 	//
-	// 	- **15**
+	// - **15**: 15 minutes
 	//
-	// 	- **30**
+	// - **30**: 30 minutes
 	//
-	// 	- **60**
+	// - **60**: 1 hour
 	//
-	// 	- **120**
+	// - **120**: 2 hours
 	//
-	// 	- **360**
+	// - **360**: 6 hours
 	//
-	// 	- **720**
+	// - **720**: 12 hours
 	//
-	// 	- **1440**
+	// - **1440**: 24 hours
 	//
-	// 	- **10080**
+	// - **10080**: 7 days
 	//
-	// 	- **52560000**: permanent
+	// - **52560000**: Permanent (100 years)
 	//
 	// This parameter is required.
 	//
@@ -76,7 +80,7 @@ type CreateAntiBruteForceRuleShrinkRequest struct {
 	//
 	// 5
 	ForbiddenTime *int32 `json:"ForbiddenTime,omitempty" xml:"ForbiddenTime,omitempty"`
-	// The name of the defense rule.
+	// The name of the protection rule against brute-force attacks.
 	//
 	// This parameter is required.
 	//
@@ -84,28 +88,32 @@ type CreateAntiBruteForceRuleShrinkRequest struct {
 	//
 	// TestAntiBruteForceRule
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The types of protocols supported for interception by the brute force attack rule creation.
+	// The protocol types supported for interception by the protection rule against brute-force attacks.
 	ProtocolTypeShrink *string `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
-	ResourceOwnerId    *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The source IP address of the request.
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
 	// 192.168.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The maximum period of time during which failed logon attempts from an account can occur. Unit: minutes. Valid values:
+	// The Settings for the time threshold when account logon failed, in minutes. Valid values:
 	//
-	// 	- **1**
+	// - **1**: 1 minute
 	//
-	// 	- **2**
+	// - **2**: 2 minutes
 	//
-	// 	- **5**
+	// - **5**: 5 minutes
 	//
-	// 	- **10**
+	// - **10**: 10 minutes
 	//
-	// 	- **15**
+	// - **15**: 15 minutes
 	//
-	// >  To configure a defense rule, you must specify the Span, FailCount, and ForbiddenTime parameters. If the number of failed logon attempts from an account within the minutes specified by Span exceeds the value specified by FailCount, the account cannot be used for logons within the minutes specified by ForbiddenTime.
+	// > The Span, FailCount, and ForbiddenTime parameters form an array that combines into a protection rule against brute-force attacks. This rule specifies that if an account exceeds the allowed number of times when account logon failed within a specified time span, the account is blocked from logging on for a specified duration.
 	//
 	// This parameter is required.
 	//
@@ -113,7 +121,7 @@ type CreateAntiBruteForceRuleShrinkRequest struct {
 	//
 	// 1
 	Span *int32 `json:"Span,omitempty" xml:"Span,omitempty"`
-	// The UUIDs of the servers to which you want to apply the defense rule.
+	// The list of UUIDs of the servers to which the protection rule against brute-force attacks applies.
 	//
 	// This parameter is required.
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`
@@ -145,6 +153,10 @@ func (s *CreateAntiBruteForceRuleShrinkRequest) GetName() *string {
 
 func (s *CreateAntiBruteForceRuleShrinkRequest) GetProtocolTypeShrink() *string {
 	return s.ProtocolTypeShrink
+}
+
+func (s *CreateAntiBruteForceRuleShrinkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *CreateAntiBruteForceRuleShrinkRequest) GetResourceOwnerId() *int64 {
@@ -185,6 +197,11 @@ func (s *CreateAntiBruteForceRuleShrinkRequest) SetName(v string) *CreateAntiBru
 
 func (s *CreateAntiBruteForceRuleShrinkRequest) SetProtocolTypeShrink(v string) *CreateAntiBruteForceRuleShrinkRequest {
 	s.ProtocolTypeShrink = &v
+	return s
+}
+
+func (s *CreateAntiBruteForceRuleShrinkRequest) SetResourceDirectoryAccountId(v int64) *CreateAntiBruteForceRuleShrinkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

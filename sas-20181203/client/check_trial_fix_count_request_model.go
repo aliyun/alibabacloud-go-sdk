@@ -11,6 +11,8 @@ type iCheckTrialFixCountRequest interface {
 	GoString() string
 	SetInfo(v string) *CheckTrialFixCountRequest
 	GetInfo() *string
+	SetResourceDirectoryAccountId(v int64) *CheckTrialFixCountRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *CheckTrialFixCountRequest
 	GetType() *string
 	SetUuids(v []*string) *CheckTrialFixCountRequest
@@ -20,33 +22,37 @@ type iCheckTrialFixCountRequest interface {
 }
 
 type CheckTrialFixCountRequest struct {
-	// The information about the vulnerability. The value of this parameter is in the JSON format and contains the following fields:
+	// The information about the vulnerability to be handled. This parameter is in JSON format and contains the following fields:
 	//
-	// 	- **name**: the name of the vulnerability.
+	// - **name**: The name of the vulnerability.
 	//
-	// 	- **uuid**: the UUID of the server on which the vulnerability is detected.
+	// - **uuid**: The UUID of the server where the vulnerability exists.
 	//
-	// 	- **tag**: the tag that is added to the vulnerability. Valid values:
+	// - **tag**: The tag of the vulnerability. Valid values:
 	//
-	//     	- **oval**: Linux software vulnerability.
+	//     - **oval**: Linux software vulnerability
 	//
-	//     	- **system**: Windows system vulnerability.
+	//     - **system**: Windows system vulnerability
 	//
-	//     	- **cms**: Web-CMS vulnerability.
+	//     - **cms**: Web-CMS vulnerability
 	//
-	// >  You must specify a value for Info or values for VulNames and Uuids to identify a vulnerability.
+	// > Pass this parameter by using Info or by using a combination of VulNames and Uuids.
 	//
 	// example:
 	//
 	// [{\"name\":\"oval:com.redhat.rhsa:def:20192143\",\"uuid\":\"80ee3226-1f96-4da0-a3ed-55c104e2****\",\"tag\":\"oval\"}]
 	Info *string `json:"Info,omitempty" xml:"Info,omitempty"`
-	// The type of the vulnerability that you want to fix. Valid values:
+	// example:
 	//
-	// 	- **cve**: Linux software vulnerability.
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The type of the vulnerability to be fixed. Valid values:
 	//
-	// 	- **sys**: Windows system vulnerability.
+	// - **cve**: Linux vulnerability
 	//
-	// 	- **cms**: Web-CMS vulnerability.
+	// - **sys**: Windows vulnerability
+	//
+	// - **cms**: Web-CMS vulnerability
 	//
 	// This parameter is required.
 	//
@@ -54,9 +60,9 @@ type CheckTrialFixCountRequest struct {
 	//
 	// cve
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The UUIDs of the servers.
+	// The list of server UUIDs.
 	Uuids []*string `json:"Uuids,omitempty" xml:"Uuids,omitempty" type:"Repeated"`
-	// The names of the vulnerabilities.
+	// The list of vulnerability names.
 	VulNames []*string `json:"VulNames,omitempty" xml:"VulNames,omitempty" type:"Repeated"`
 }
 
@@ -70,6 +76,10 @@ func (s CheckTrialFixCountRequest) GoString() string {
 
 func (s *CheckTrialFixCountRequest) GetInfo() *string {
 	return s.Info
+}
+
+func (s *CheckTrialFixCountRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *CheckTrialFixCountRequest) GetType() *string {
@@ -86,6 +96,11 @@ func (s *CheckTrialFixCountRequest) GetVulNames() []*string {
 
 func (s *CheckTrialFixCountRequest) SetInfo(v string) *CheckTrialFixCountRequest {
 	s.Info = &v
+	return s
+}
+
+func (s *CheckTrialFixCountRequest) SetResourceDirectoryAccountId(v int64) *CheckTrialFixCountRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

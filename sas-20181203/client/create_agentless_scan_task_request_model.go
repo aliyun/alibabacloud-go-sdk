@@ -21,6 +21,8 @@ type iCreateAgentlessScanTaskRequest interface {
 	GetRegionId() *string
 	SetReleaseAfterScan(v bool) *CreateAgentlessScanTaskRequest
 	GetReleaseAfterScan() *bool
+	SetResourceDirectoryAccountId(v int64) *CreateAgentlessScanTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceRegionId(v string) *CreateAgentlessScanTaskRequest
 	GetResourceRegionId() *string
 	SetScanDataDisk(v bool) *CreateAgentlessScanTaskRequest
@@ -74,6 +76,10 @@ type CreateAgentlessScanTaskRequest struct {
 	//
 	// true
 	ReleaseAfterScan *bool `json:"ReleaseAfterScan,omitempty" xml:"ReleaseAfterScan,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The region ID of the resource to be detected, such as cn-hangzhou.
 	//
 	// example:
@@ -146,6 +152,10 @@ func (s *CreateAgentlessScanTaskRequest) GetReleaseAfterScan() *bool {
 	return s.ReleaseAfterScan
 }
 
+func (s *CreateAgentlessScanTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateAgentlessScanTaskRequest) GetResourceRegionId() *string {
 	return s.ResourceRegionId
 }
@@ -193,6 +203,11 @@ func (s *CreateAgentlessScanTaskRequest) SetRegionId(v string) *CreateAgentlessS
 
 func (s *CreateAgentlessScanTaskRequest) SetReleaseAfterScan(v bool) *CreateAgentlessScanTaskRequest {
 	s.ReleaseAfterScan = &v
+	return s
+}
+
+func (s *CreateAgentlessScanTaskRequest) SetResourceDirectoryAccountId(v int64) *CreateAgentlessScanTaskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

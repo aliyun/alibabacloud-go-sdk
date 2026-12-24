@@ -17,6 +17,8 @@ type iCreateUnknownThreatDetectStrategyRequest interface {
 	GetDurationDaysAfterStop() *int32
 	SetName(v string) *CreateUnknownThreatDetectStrategyRequest
 	GetName() *string
+	SetResourceDirectoryAccountId(v int64) *CreateUnknownThreatDetectStrategyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStudyMode(v string) *CreateUnknownThreatDetectStrategyRequest
 	GetStudyMode() *string
 }
@@ -46,6 +48,10 @@ type CreateUnknownThreatDetectStrategyRequest struct {
 	//
 	// strategy****
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The whitelist mode. Valid values:
 	//
 	// - **hash**: process hash
@@ -82,6 +88,10 @@ func (s *CreateUnknownThreatDetectStrategyRequest) GetName() *string {
 	return s.Name
 }
 
+func (s *CreateUnknownThreatDetectStrategyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateUnknownThreatDetectStrategyRequest) GetStudyMode() *string {
 	return s.StudyMode
 }
@@ -103,6 +113,11 @@ func (s *CreateUnknownThreatDetectStrategyRequest) SetDurationDaysAfterStop(v in
 
 func (s *CreateUnknownThreatDetectStrategyRequest) SetName(v string) *CreateUnknownThreatDetectStrategyRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *CreateUnknownThreatDetectStrategyRequest) SetResourceDirectoryAccountId(v int64) *CreateUnknownThreatDetectStrategyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

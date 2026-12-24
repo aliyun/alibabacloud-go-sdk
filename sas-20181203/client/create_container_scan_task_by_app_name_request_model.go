@@ -15,6 +15,8 @@ type iCreateContainerScanTaskByAppNameRequest interface {
 	GetClusterId() *string
 	SetLang(v string) *CreateContainerScanTaskByAppNameRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *CreateContainerScanTaskByAppNameRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type CreateContainerScanTaskByAppNameRequest struct {
@@ -39,7 +41,8 @@ type CreateContainerScanTaskByAppNameRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s CreateContainerScanTaskByAppNameRequest) String() string {
@@ -62,6 +65,10 @@ func (s *CreateContainerScanTaskByAppNameRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *CreateContainerScanTaskByAppNameRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateContainerScanTaskByAppNameRequest) SetAppNames(v string) *CreateContainerScanTaskByAppNameRequest {
 	s.AppNames = &v
 	return s
@@ -74,6 +81,11 @@ func (s *CreateContainerScanTaskByAppNameRequest) SetClusterId(v string) *Create
 
 func (s *CreateContainerScanTaskByAppNameRequest) SetLang(v string) *CreateContainerScanTaskByAppNameRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *CreateContainerScanTaskByAppNameRequest) SetResourceDirectoryAccountId(v int64) *CreateContainerScanTaskByAppNameRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

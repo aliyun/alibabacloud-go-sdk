@@ -19,6 +19,8 @@ type iCreateAttestorRequest interface {
 	GetName() *string
 	SetRemark(v string) *CreateAttestorRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *CreateAttestorRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *CreateAttestorRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *CreateAttestorRequest
@@ -59,8 +61,12 @@ type CreateAttestorRequest struct {
 	// example:
 	//
 	// attestor
-	Remark          *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -97,6 +103,10 @@ func (s *CreateAttestorRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *CreateAttestorRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateAttestorRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -127,6 +137,11 @@ func (s *CreateAttestorRequest) SetName(v string) *CreateAttestorRequest {
 
 func (s *CreateAttestorRequest) SetRemark(v string) *CreateAttestorRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *CreateAttestorRequest) SetResourceDirectoryAccountId(v int64) *CreateAttestorRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

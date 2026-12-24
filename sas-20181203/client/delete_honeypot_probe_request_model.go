@@ -13,6 +13,8 @@ type iDeleteHoneypotProbeRequest interface {
 	GetLang() *string
 	SetProbeId(v string) *DeleteHoneypotProbeRequest
 	GetProbeId() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteHoneypotProbeRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteHoneypotProbeRequest struct {
@@ -33,7 +35,8 @@ type DeleteHoneypotProbeRequest struct {
 	// example:
 	//
 	// 95f0f79c-f7e9-4b09-a6e3-95a4cb6d****
-	ProbeId *string `json:"ProbeId,omitempty" xml:"ProbeId,omitempty"`
+	ProbeId                    *string `json:"ProbeId,omitempty" xml:"ProbeId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteHoneypotProbeRequest) String() string {
@@ -52,6 +55,10 @@ func (s *DeleteHoneypotProbeRequest) GetProbeId() *string {
 	return s.ProbeId
 }
 
+func (s *DeleteHoneypotProbeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteHoneypotProbeRequest) SetLang(v string) *DeleteHoneypotProbeRequest {
 	s.Lang = &v
 	return s
@@ -59,6 +66,11 @@ func (s *DeleteHoneypotProbeRequest) SetLang(v string) *DeleteHoneypotProbeReque
 
 func (s *DeleteHoneypotProbeRequest) SetProbeId(v string) *DeleteHoneypotProbeRequest {
 	s.ProbeId = &v
+	return s
+}
+
+func (s *DeleteHoneypotProbeRequest) SetResourceDirectoryAccountId(v int64) *DeleteHoneypotProbeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

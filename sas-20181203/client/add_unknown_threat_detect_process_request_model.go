@@ -15,6 +15,8 @@ type iAddUnknownThreatDetectProcessRequest interface {
 	GetHandleRemark() *string
 	SetProcessList(v []*AddUnknownThreatDetectProcessRequestProcessList) *AddUnknownThreatDetectProcessRequest
 	GetProcessList() []*AddUnknownThreatDetectProcessRequestProcessList
+	SetResourceDirectoryAccountId(v int64) *AddUnknownThreatDetectProcessRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuidList(v []*string) *AddUnknownThreatDetectProcessRequest
 	GetUuidList() []*string
 }
@@ -30,6 +32,10 @@ type AddUnknownThreatDetectProcessRequest struct {
 	HandleRemark *string `json:"HandleRemark,omitempty" xml:"HandleRemark,omitempty"`
 	// The list of processes.
 	ProcessList []*AddUnknownThreatDetectProcessRequestProcessList `json:"ProcessList,omitempty" xml:"ProcessList,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of asset UUIDs to which the processes are to be added.
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`
 }
@@ -54,6 +60,10 @@ func (s *AddUnknownThreatDetectProcessRequest) GetProcessList() []*AddUnknownThr
 	return s.ProcessList
 }
 
+func (s *AddUnknownThreatDetectProcessRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *AddUnknownThreatDetectProcessRequest) GetUuidList() []*string {
 	return s.UuidList
 }
@@ -70,6 +80,11 @@ func (s *AddUnknownThreatDetectProcessRequest) SetHandleRemark(v string) *AddUnk
 
 func (s *AddUnknownThreatDetectProcessRequest) SetProcessList(v []*AddUnknownThreatDetectProcessRequestProcessList) *AddUnknownThreatDetectProcessRequest {
 	s.ProcessList = v
+	return s
+}
+
+func (s *AddUnknownThreatDetectProcessRequest) SetResourceDirectoryAccountId(v int64) *AddUnknownThreatDetectProcessRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

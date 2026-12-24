@@ -15,6 +15,8 @@ type iCreateCustomBlockRecordRequest interface {
 	GetBound() *string
 	SetExpireTime(v int64) *CreateCustomBlockRecordRequest
 	GetExpireTime() *int64
+	SetResourceDirectoryAccountId(v int64) *CreateCustomBlockRecordRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *CreateCustomBlockRecordRequest
 	GetResourceOwnerId() *int64
 	SetUuids(v string) *CreateCustomBlockRecordRequest
@@ -51,8 +53,12 @@ type CreateCustomBlockRecordRequest struct {
 	// example:
 	//
 	// 1859094550000
-	ExpireTime      *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The UUIDs of the asset instances. Separate multiple UUIDs with commas (,). You can call DescribeCloudCenterInstances to obtain the UUIDs of asset instances.
 	//
 	// This parameter is required.
@@ -83,6 +89,10 @@ func (s *CreateCustomBlockRecordRequest) GetExpireTime() *int64 {
 	return s.ExpireTime
 }
 
+func (s *CreateCustomBlockRecordRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateCustomBlockRecordRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -103,6 +113,11 @@ func (s *CreateCustomBlockRecordRequest) SetBound(v string) *CreateCustomBlockRe
 
 func (s *CreateCustomBlockRecordRequest) SetExpireTime(v int64) *CreateCustomBlockRecordRequest {
 	s.ExpireTime = &v
+	return s
+}
+
+func (s *CreateCustomBlockRecordRequest) SetResourceDirectoryAccountId(v int64) *CreateCustomBlockRecordRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

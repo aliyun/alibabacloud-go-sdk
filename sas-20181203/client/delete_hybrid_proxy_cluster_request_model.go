@@ -11,6 +11,8 @@ type iDeleteHybridProxyClusterRequest interface {
 	GoString() string
 	SetClusterName(v string) *DeleteHybridProxyClusterRequest
 	GetClusterName() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteHybridProxyClusterRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteHybridProxyClusterRequest struct {
@@ -22,6 +24,12 @@ type DeleteHybridProxyClusterRequest struct {
 	//
 	// proxy
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
+	// The ID of the member accounts of the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteHybridProxyClusterRequest) String() string {
@@ -36,8 +44,17 @@ func (s *DeleteHybridProxyClusterRequest) GetClusterName() *string {
 	return s.ClusterName
 }
 
+func (s *DeleteHybridProxyClusterRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteHybridProxyClusterRequest) SetClusterName(v string) *DeleteHybridProxyClusterRequest {
 	s.ClusterName = &v
+	return s
+}
+
+func (s *DeleteHybridProxyClusterRequest) SetResourceDirectoryAccountId(v int64) *DeleteHybridProxyClusterRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

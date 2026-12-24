@@ -25,6 +25,8 @@ type iCreateUniBackupPolicyRequest interface {
 	GetInstanceId() *string
 	SetPolicyName(v string) *CreateUniBackupPolicyRequest
 	GetPolicyName() *string
+	SetResourceDirectoryAccountId(v int64) *CreateUniBackupPolicyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRetention(v int32) *CreateUniBackupPolicyRequest
 	GetRetention() *int32
 	SetSpeedLimiter(v int64) *CreateUniBackupPolicyRequest
@@ -122,6 +124,10 @@ type CreateUniBackupPolicyRequest struct {
 	//
 	// mysql-policy
 	PolicyName *string `json:"PolicyName,omitempty" xml:"PolicyName,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The number of days for which backups are retained.
 	//
 	// This parameter is required.
@@ -196,6 +202,10 @@ func (s *CreateUniBackupPolicyRequest) GetPolicyName() *string {
 	return s.PolicyName
 }
 
+func (s *CreateUniBackupPolicyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateUniBackupPolicyRequest) GetRetention() *int32 {
 	return s.Retention
 }
@@ -249,6 +259,11 @@ func (s *CreateUniBackupPolicyRequest) SetInstanceId(v string) *CreateUniBackupP
 
 func (s *CreateUniBackupPolicyRequest) SetPolicyName(v string) *CreateUniBackupPolicyRequest {
 	s.PolicyName = &v
+	return s
+}
+
+func (s *CreateUniBackupPolicyRequest) SetResourceDirectoryAccountId(v int64) *CreateUniBackupPolicyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

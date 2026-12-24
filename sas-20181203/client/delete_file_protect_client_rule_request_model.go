@@ -19,6 +19,8 @@ type iDeleteFileProtectClientRuleRequest interface {
 	GetIdList() []*int64
 	SetPlatform(v string) *DeleteFileProtectClientRuleRequest
 	GetPlatform() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteFileProtectClientRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleAction(v string) *DeleteFileProtectClientRuleRequest
 	GetRuleAction() *string
 	SetRuleName(v string) *DeleteFileProtectClientRuleRequest
@@ -61,7 +63,8 @@ type DeleteFileProtectClientRuleRequest struct {
 	// example:
 	//
 	// linux
-	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	Platform                   *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The action to be performed by the policy. Valid values:
 	//
 	// - **monitor**: alert
@@ -118,6 +121,10 @@ func (s *DeleteFileProtectClientRuleRequest) GetPlatform() *string {
 	return s.Platform
 }
 
+func (s *DeleteFileProtectClientRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteFileProtectClientRuleRequest) GetRuleAction() *string {
 	return s.RuleAction
 }
@@ -152,6 +159,11 @@ func (s *DeleteFileProtectClientRuleRequest) SetIdList(v []*int64) *DeleteFilePr
 
 func (s *DeleteFileProtectClientRuleRequest) SetPlatform(v string) *DeleteFileProtectClientRuleRequest {
 	s.Platform = &v
+	return s
+}
+
+func (s *DeleteFileProtectClientRuleRequest) SetResourceDirectoryAccountId(v int64) *DeleteFileProtectClientRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

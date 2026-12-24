@@ -11,6 +11,8 @@ type iDeleteCustomBlockRecordRequest interface {
 	GoString() string
 	SetId(v int64) *DeleteCustomBlockRecordRequest
 	GetId() *int64
+	SetResourceDirectoryAccountId(v int64) *DeleteCustomBlockRecordRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DeleteCustomBlockRecordRequest
 	GetResourceOwnerId() *int64
 }
@@ -25,8 +27,9 @@ type DeleteCustomBlockRecordRequest struct {
 	// example:
 	//
 	// 381**
-	Id              *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	Id                         *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 }
 
 func (s DeleteCustomBlockRecordRequest) String() string {
@@ -41,12 +44,21 @@ func (s *DeleteCustomBlockRecordRequest) GetId() *int64 {
 	return s.Id
 }
 
+func (s *DeleteCustomBlockRecordRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteCustomBlockRecordRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
 
 func (s *DeleteCustomBlockRecordRequest) SetId(v int64) *DeleteCustomBlockRecordRequest {
 	s.Id = &v
+	return s
+}
+
+func (s *DeleteCustomBlockRecordRequest) SetResourceDirectoryAccountId(v int64) *DeleteCustomBlockRecordRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

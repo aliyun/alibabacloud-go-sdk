@@ -24,15 +24,15 @@ type iAddImageVulWhiteListResponseBody interface {
 }
 
 type AddImageVulWhiteListResponseBody struct {
-	// The result code. A value of **200*	- indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
+	// The result code. A value of **200*	- indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned processing result. Valid values:
+	// The processing result.
 	//
-	// - **true**: The processing succeeded.
+	// - **true**: The processing is successful.
 	//
 	// - **false**: The processing failed.
 	//
@@ -46,7 +46,7 @@ type AddImageVulWhiteListResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The message returned for the request.
+	// The response message.
 	//
 	// example:
 	//
@@ -58,11 +58,11 @@ type AddImageVulWhiteListResponseBody struct {
 	//
 	// F8B6F758-BCD4-597A-8A2C-DA5A552C****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call was successful. Valid values:
+	// Indicates whether the API operation is successful. Valid values:
 	//
-	// - **true**: The API call was successful.
+	// - **true**: The API operation is successful.
 	//
-	// - **false**: The API call failed.
+	// - **false**: The API operation failed.
 	//
 	// example:
 	//

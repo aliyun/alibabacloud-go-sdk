@@ -13,6 +13,8 @@ type iDeleteBackupPolicyMachineRequest interface {
 	GetPolicyId() *int64
 	SetPolicyVersion(v string) *DeleteBackupPolicyMachineRequest
 	GetPolicyVersion() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteBackupPolicyMachineRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuid(v string) *DeleteBackupPolicyMachineRequest
 	GetUuid() *string
 	SetUuidList(v []*string) *DeleteBackupPolicyMachineRequest
@@ -20,9 +22,9 @@ type iDeleteBackupPolicyMachineRequest interface {
 }
 
 type DeleteBackupPolicyMachineRequest struct {
-	// The ID of the anti-ransomware policy.
+	// The ID of the anti-ransomware backup policy.
 	//
-	// > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to query the IDs of anti-ransomware policies.
+	// > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -30,13 +32,13 @@ type DeleteBackupPolicyMachineRequest struct {
 	//
 	// 11
 	PolicyId *int64 `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-	// The version of the anti-ransomware policy. Valid values:
+	// The version of the policy. Valid values:
 	//
-	// 	- **1.0.0**
+	// - **1.0.0**
 	//
-	// 	- **2.0.0**
+	// - **2.0.0**
 	//
-	// >  You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to query the versions of anti-ransomware policies.
+	// > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -44,17 +46,21 @@ type DeleteBackupPolicyMachineRequest struct {
 	//
 	// 2.0.0
 	PolicyVersion *string `json:"PolicyVersion,omitempty" xml:"PolicyVersion,omitempty"`
-	// The UUID of the server to which the anti-ransomware policy is applied.
+	// example:
 	//
-	// > You must specify at least one of the `UuidList` and `Uuid` parameters.
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The UUID of the server protected by the anti-ransomware backup policy.
+	//
+	// > Either UuidList or UUID must be specified.
 	//
 	// example:
 	//
 	// 083036e9-8411-4a9d-83af-9acbd****
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
-	// The UUIDs of the servers to which the anti-ransomware policy is applied.
+	// The list of UUIDs of the servers protected by the anti-ransomware backup policy.
 	//
-	// > You must specify at least one of the `UuidList` and `Uuid` parameters.
+	// > Either UuidList or UUID must be specified.
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`
 }
 
@@ -74,6 +80,10 @@ func (s *DeleteBackupPolicyMachineRequest) GetPolicyVersion() *string {
 	return s.PolicyVersion
 }
 
+func (s *DeleteBackupPolicyMachineRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteBackupPolicyMachineRequest) GetUuid() *string {
 	return s.Uuid
 }
@@ -89,6 +99,11 @@ func (s *DeleteBackupPolicyMachineRequest) SetPolicyId(v int64) *DeleteBackupPol
 
 func (s *DeleteBackupPolicyMachineRequest) SetPolicyVersion(v string) *DeleteBackupPolicyMachineRequest {
 	s.PolicyVersion = &v
+	return s
+}
+
+func (s *DeleteBackupPolicyMachineRequest) SetResourceDirectoryAccountId(v int64) *DeleteBackupPolicyMachineRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

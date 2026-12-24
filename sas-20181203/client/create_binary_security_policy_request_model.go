@@ -17,6 +17,8 @@ type iCreateBinarySecurityPolicyRequest interface {
 	GetPolicy() *string
 	SetRemark(v string) *CreateBinarySecurityPolicyRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *CreateBinarySecurityPolicyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *CreateBinarySecurityPolicyRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *CreateBinarySecurityPolicyRequest
@@ -59,8 +61,12 @@ type CreateBinarySecurityPolicyRequest struct {
 	// example:
 	//
 	// remark test
-	Remark          *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -103,6 +109,10 @@ func (s *CreateBinarySecurityPolicyRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *CreateBinarySecurityPolicyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateBinarySecurityPolicyRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -132,6 +142,11 @@ func (s *CreateBinarySecurityPolicyRequest) SetPolicy(v string) *CreateBinarySec
 
 func (s *CreateBinarySecurityPolicyRequest) SetRemark(v string) *CreateBinarySecurityPolicyRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *CreateBinarySecurityPolicyRequest) SetResourceDirectoryAccountId(v int64) *CreateBinarySecurityPolicyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -29,6 +29,8 @@ type iAddPrivateRegistryRequest interface {
 	GetRegistryType() *string
 	SetRegistryVersion(v string) *AddPrivateRegistryRequest
 	GetRegistryVersion() *string
+	SetResourceDirectoryAccountId(v int64) *AddPrivateRegistryRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTransPerHour(v int32) *AddPrivateRegistryRequest
 	GetTransPerHour() *int32
 	SetUserName(v string) *AddPrivateRegistryRequest
@@ -137,7 +139,8 @@ type AddPrivateRegistryRequest struct {
 	// example:
 	//
 	// V2
-	RegistryVersion *string `json:"RegistryVersion,omitempty" xml:"RegistryVersion,omitempty"`
+	RegistryVersion            *string `json:"RegistryVersion,omitempty" xml:"RegistryVersion,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The number of images scanned per hour.
 	//
 	// example:
@@ -208,6 +211,10 @@ func (s *AddPrivateRegistryRequest) GetRegistryVersion() *string {
 	return s.RegistryVersion
 }
 
+func (s *AddPrivateRegistryRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *AddPrivateRegistryRequest) GetTransPerHour() *int32 {
 	return s.TransPerHour
 }
@@ -267,6 +274,11 @@ func (s *AddPrivateRegistryRequest) SetRegistryType(v string) *AddPrivateRegistr
 
 func (s *AddPrivateRegistryRequest) SetRegistryVersion(v string) *AddPrivateRegistryRequest {
 	s.RegistryVersion = &v
+	return s
+}
+
+func (s *AddPrivateRegistryRequest) SetResourceDirectoryAccountId(v int64) *AddPrivateRegistryRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

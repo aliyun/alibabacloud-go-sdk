@@ -17,6 +17,8 @@ type iCreateBackupPolicyRequest interface {
 	GetPolicyRegionId() *string
 	SetPolicyVersion(v string) *CreateBackupPolicyRequest
 	GetPolicyVersion() *string
+	SetResourceDirectoryAccountId(v int64) *CreateBackupPolicyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSelectType(v string) *CreateBackupPolicyRequest
 	GetSelectType() *string
 	SetServerType(v string) *CreateBackupPolicyRequest
@@ -90,6 +92,10 @@ type CreateBackupPolicyRequest struct {
 	//
 	// 2.0.0
 	PolicyVersion *string `json:"PolicyVersion,omitempty" xml:"PolicyVersion,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The asset selection method. Valid values:
 	//
 	// - **ALL_MACHINE**: all assets
@@ -140,6 +146,10 @@ func (s *CreateBackupPolicyRequest) GetPolicyVersion() *string {
 	return s.PolicyVersion
 }
 
+func (s *CreateBackupPolicyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateBackupPolicyRequest) GetSelectType() *string {
 	return s.SelectType
 }
@@ -169,6 +179,11 @@ func (s *CreateBackupPolicyRequest) SetPolicyRegionId(v string) *CreateBackupPol
 
 func (s *CreateBackupPolicyRequest) SetPolicyVersion(v string) *CreateBackupPolicyRequest {
 	s.PolicyVersion = &v
+	return s
+}
+
+func (s *CreateBackupPolicyRequest) SetResourceDirectoryAccountId(v int64) *CreateBackupPolicyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

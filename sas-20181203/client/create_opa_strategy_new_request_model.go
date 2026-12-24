@@ -25,6 +25,8 @@ type iCreateOpaStrategyNewRequest interface {
 	GetMaliciousImage() *bool
 	SetRegistryScope(v *CreateOpaStrategyNewRequestRegistryScope) *CreateOpaStrategyNewRequest
 	GetRegistryScope() *CreateOpaStrategyNewRequestRegistryScope
+	SetResourceDirectoryAccountId(v int64) *CreateOpaStrategyNewRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleAction(v int32) *CreateOpaStrategyNewRequest
 	GetRuleAction() *int32
 	SetScopes(v []*CreateOpaStrategyNewRequestScopes) *CreateOpaStrategyNewRequest
@@ -86,6 +88,10 @@ type CreateOpaStrategyNewRequest struct {
 	MaliciousImage *bool `json:"MaliciousImage,omitempty" xml:"MaliciousImage,omitempty"`
 	// The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.
 	RegistryScope *CreateOpaStrategyNewRequestRegistryScope `json:"RegistryScope,omitempty" xml:"RegistryScope,omitempty" type:"Struct"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The action to perform when the policy is matched. Valid values:
 	//
 	// - **1**: Alert.
@@ -174,6 +180,10 @@ func (s *CreateOpaStrategyNewRequest) GetRegistryScope() *CreateOpaStrategyNewRe
 	return s.RegistryScope
 }
 
+func (s *CreateOpaStrategyNewRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateOpaStrategyNewRequest) GetRuleAction() *int32 {
 	return s.RuleAction
 }
@@ -239,6 +249,11 @@ func (s *CreateOpaStrategyNewRequest) SetMaliciousImage(v bool) *CreateOpaStrate
 
 func (s *CreateOpaStrategyNewRequest) SetRegistryScope(v *CreateOpaStrategyNewRequestRegistryScope) *CreateOpaStrategyNewRequest {
 	s.RegistryScope = v
+	return s
+}
+
+func (s *CreateOpaStrategyNewRequest) SetResourceDirectoryAccountId(v int64) *CreateOpaStrategyNewRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

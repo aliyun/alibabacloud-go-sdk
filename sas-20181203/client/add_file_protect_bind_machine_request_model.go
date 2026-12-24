@@ -15,6 +15,8 @@ type iAddFileProtectBindMachineRequest interface {
 	GetBlockUuids() []*string
 	SetNoneUuids(v []*string) *AddFileProtectBindMachineRequest
 	GetNoneUuids() []*string
+	SetResourceDirectoryAccountId(v int64) *AddFileProtectBindMachineRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type AddFileProtectBindMachineRequest struct {
@@ -24,6 +26,10 @@ type AddFileProtectBindMachineRequest struct {
 	BlockUuids []*string `json:"BlockUuids,omitempty" xml:"BlockUuids,omitempty" type:"Repeated"`
 	// The list of servers for which the file protection feature is disabled.
 	NoneUuids []*string `json:"NoneUuids,omitempty" xml:"NoneUuids,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s AddFileProtectBindMachineRequest) String() string {
@@ -46,6 +52,10 @@ func (s *AddFileProtectBindMachineRequest) GetNoneUuids() []*string {
 	return s.NoneUuids
 }
 
+func (s *AddFileProtectBindMachineRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *AddFileProtectBindMachineRequest) SetAlertUuids(v []*string) *AddFileProtectBindMachineRequest {
 	s.AlertUuids = v
 	return s
@@ -58,6 +68,11 @@ func (s *AddFileProtectBindMachineRequest) SetBlockUuids(v []*string) *AddFilePr
 
 func (s *AddFileProtectBindMachineRequest) SetNoneUuids(v []*string) *AddFileProtectBindMachineRequest {
 	s.NoneUuids = v
+	return s
+}
+
+func (s *AddFileProtectBindMachineRequest) SetResourceDirectoryAccountId(v int64) *AddFileProtectBindMachineRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

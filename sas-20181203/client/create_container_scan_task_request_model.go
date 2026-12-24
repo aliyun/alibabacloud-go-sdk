@@ -15,26 +15,28 @@ type iCreateContainerScanTaskRequest interface {
 	GetContainerIds() *string
 	SetLang(v string) *CreateContainerScanTaskRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *CreateContainerScanTaskRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type CreateContainerScanTaskRequest struct {
 	// The ID of the container cluster.
 	//
-	// > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to obtain the value of this parameter.
+	// > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to retrieve this parameter.
 	//
 	// example:
 	//
 	// c22143730ab6e40b09ec7c1c51d4d****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The IDs of the containers.
+	// The container IDs.
 	//
-	// This parameter is actually required. If you do not specify container IDs, the scan task cannot be created.
+	// This parameter is required. If no container ID is provided, the scan task cannot be created.
 	//
 	// example:
 	//
 	// c927cf190e886696db53cda0efb57145394ccf0bf9f525353fa5c22a26e4****
 	ContainerIds *string `json:"ContainerIds,omitempty" xml:"ContainerIds,omitempty"`
-	// The language of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -44,6 +46,14 @@ type CreateContainerScanTaskRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s CreateContainerScanTaskRequest) String() string {
@@ -66,6 +76,10 @@ func (s *CreateContainerScanTaskRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *CreateContainerScanTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateContainerScanTaskRequest) SetClusterId(v string) *CreateContainerScanTaskRequest {
 	s.ClusterId = &v
 	return s
@@ -78,6 +92,11 @@ func (s *CreateContainerScanTaskRequest) SetContainerIds(v string) *CreateContai
 
 func (s *CreateContainerScanTaskRequest) SetLang(v string) *CreateContainerScanTaskRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *CreateContainerScanTaskRequest) SetResourceDirectoryAccountId(v int64) *CreateContainerScanTaskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

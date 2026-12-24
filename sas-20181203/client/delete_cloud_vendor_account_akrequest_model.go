@@ -13,10 +13,16 @@ type iDeleteCloudVendorAccountAKRequest interface {
 	GetAuthId() *int64
 	SetAuthModules(v []*string) *DeleteCloudVendorAccountAKRequest
 	GetAuthModules() []*string
+	SetResourceDirectoryAccountId(v int64) *DeleteCloudVendorAccountAKRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteCloudVendorAccountAKRequest struct {
-	// The unique ID of the AccessKey pair.
+	// The unique ID of the AccessKey (AK).
+	//
+	// > You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain the AuthId.
+	//
+	// > -
 	//
 	// This parameter is required.
 	//
@@ -24,8 +30,9 @@ type DeleteCloudVendorAccountAKRequest struct {
 	//
 	// 2363
 	AuthId *int64 `json:"AuthId,omitempty" xml:"AuthId,omitempty"`
-	// The modules that are associated with the AccessKey pair.
-	AuthModules []*string `json:"AuthModules,omitempty" xml:"AuthModules,omitempty" type:"Repeated"`
+	// The list of modules associated with the AK.
+	AuthModules                []*string `json:"AuthModules,omitempty" xml:"AuthModules,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64    `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteCloudVendorAccountAKRequest) String() string {
@@ -44,6 +51,10 @@ func (s *DeleteCloudVendorAccountAKRequest) GetAuthModules() []*string {
 	return s.AuthModules
 }
 
+func (s *DeleteCloudVendorAccountAKRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteCloudVendorAccountAKRequest) SetAuthId(v int64) *DeleteCloudVendorAccountAKRequest {
 	s.AuthId = &v
 	return s
@@ -51,6 +62,11 @@ func (s *DeleteCloudVendorAccountAKRequest) SetAuthId(v int64) *DeleteCloudVendo
 
 func (s *DeleteCloudVendorAccountAKRequest) SetAuthModules(v []*string) *DeleteCloudVendorAccountAKRequest {
 	s.AuthModules = v
+	return s
+}
+
+func (s *DeleteCloudVendorAccountAKRequest) SetResourceDirectoryAccountId(v int64) *DeleteCloudVendorAccountAKRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

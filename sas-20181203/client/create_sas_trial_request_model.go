@@ -19,6 +19,8 @@ type iCreateSasTrialRequest interface {
 	GetLang() *string
 	SetRequestForm(v *CreateSasTrialRequestRequestForm) *CreateSasTrialRequest
 	GetRequestForm() *CreateSasTrialRequestRequestForm
+	SetResourceDirectoryAccountId(v int64) *CreateSasTrialRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTryType(v int32) *CreateSasTrialRequest
 	GetTryType() *int32
 	SetTryVersion(v int32) *CreateSasTrialRequest
@@ -56,6 +58,10 @@ type CreateSasTrialRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The reason for applying for the trial. You must specify a reason for a second trial.
 	RequestForm *CreateSasTrialRequestRequestForm `json:"RequestForm,omitempty" xml:"RequestForm,omitempty" type:"Struct"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The trial type. Valid values:
 	//
 	// - **0**: Trial not allowed.
@@ -113,6 +119,10 @@ func (s *CreateSasTrialRequest) GetRequestForm() *CreateSasTrialRequestRequestFo
 	return s.RequestForm
 }
 
+func (s *CreateSasTrialRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateSasTrialRequest) GetTryType() *int32 {
 	return s.TryType
 }
@@ -143,6 +153,11 @@ func (s *CreateSasTrialRequest) SetLang(v string) *CreateSasTrialRequest {
 
 func (s *CreateSasTrialRequest) SetRequestForm(v *CreateSasTrialRequestRequestForm) *CreateSasTrialRequest {
 	s.RequestForm = v
+	return s
+}
+
+func (s *CreateSasTrialRequest) SetResourceDirectoryAccountId(v int64) *CreateSasTrialRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

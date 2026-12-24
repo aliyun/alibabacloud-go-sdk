@@ -11,6 +11,8 @@ type iDeleteAntiBruteForceRuleRequest interface {
 	GoString() string
 	SetIds(v []*int64) *DeleteAntiBruteForceRuleRequest
 	GetIds() []*int64
+	SetResourceDirectoryAccountId(v int64) *DeleteAntiBruteForceRuleRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteAntiBruteForceRuleRequest struct {
@@ -18,6 +20,10 @@ type DeleteAntiBruteForceRuleRequest struct {
 	//
 	// This parameter is required.
 	Ids []*int64 `json:"Ids,omitempty" xml:"Ids,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteAntiBruteForceRuleRequest) String() string {
@@ -32,8 +38,17 @@ func (s *DeleteAntiBruteForceRuleRequest) GetIds() []*int64 {
 	return s.Ids
 }
 
+func (s *DeleteAntiBruteForceRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteAntiBruteForceRuleRequest) SetIds(v []*int64) *DeleteAntiBruteForceRuleRequest {
 	s.Ids = v
+	return s
+}
+
+func (s *DeleteAntiBruteForceRuleRequest) SetResourceDirectoryAccountId(v int64) *DeleteAntiBruteForceRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -13,6 +13,8 @@ type iCreateFileDetectUploadUrlRequest interface {
 	GetHashKeyContextList() []*CreateFileDetectUploadUrlRequestHashKeyContextList
 	SetHashKeyList(v []*string) *CreateFileDetectUploadUrlRequest
 	GetHashKeyList() []*string
+	SetResourceDirectoryAccountId(v int64) *CreateFileDetectUploadUrlRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v int32) *CreateFileDetectUploadUrlRequest
 	GetType() *int32
 }
@@ -26,6 +28,10 @@ type CreateFileDetectUploadUrlRequest struct {
 	//
 	// > **HashKeyList*	- and **HashKeyContextList*	- cannot be empty at the same time.
 	HashKeyList []*string `json:"HashKeyList,omitempty" xml:"HashKeyList,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The file type. Valid values:
 	//
 	// - **0**: Uncertain file type.
@@ -54,6 +60,10 @@ func (s *CreateFileDetectUploadUrlRequest) GetHashKeyList() []*string {
 	return s.HashKeyList
 }
 
+func (s *CreateFileDetectUploadUrlRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateFileDetectUploadUrlRequest) GetType() *int32 {
 	return s.Type
 }
@@ -65,6 +75,11 @@ func (s *CreateFileDetectUploadUrlRequest) SetHashKeyContextList(v []*CreateFile
 
 func (s *CreateFileDetectUploadUrlRequest) SetHashKeyList(v []*string) *CreateFileDetectUploadUrlRequest {
 	s.HashKeyList = v
+	return s
+}
+
+func (s *CreateFileDetectUploadUrlRequest) SetResourceDirectoryAccountId(v int64) *CreateFileDetectUploadUrlRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

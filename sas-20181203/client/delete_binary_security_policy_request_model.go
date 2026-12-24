@@ -11,6 +11,8 @@ type iDeleteBinarySecurityPolicyRequest interface {
 	GoString() string
 	SetName(v string) *DeleteBinarySecurityPolicyRequest
 	GetName() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteBinarySecurityPolicyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DeleteBinarySecurityPolicyRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *DeleteBinarySecurityPolicyRequest
@@ -25,8 +27,16 @@ type DeleteBinarySecurityPolicyRequest struct {
 	// example:
 	//
 	// policy-auto-bfu7pm
-	Name            *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The ID of the member accounts in the resource directory folder. This is an Alibaba Cloud account.
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -47,6 +57,10 @@ func (s *DeleteBinarySecurityPolicyRequest) GetName() *string {
 	return s.Name
 }
 
+func (s *DeleteBinarySecurityPolicyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteBinarySecurityPolicyRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -57,6 +71,11 @@ func (s *DeleteBinarySecurityPolicyRequest) GetSourceIp() *string {
 
 func (s *DeleteBinarySecurityPolicyRequest) SetName(v string) *DeleteBinarySecurityPolicyRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *DeleteBinarySecurityPolicyRequest) SetResourceDirectoryAccountId(v int64) *DeleteBinarySecurityPolicyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

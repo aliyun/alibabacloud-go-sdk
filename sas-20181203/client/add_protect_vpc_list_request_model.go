@@ -13,25 +13,35 @@ type iAddProtectVpcListRequest interface {
 	GetAddVpcInstanceIdList() *string
 	SetDelVpcInstanceIdList(v string) *AddProtectVpcListRequest
 	GetDelVpcInstanceIdList() *string
+	SetResourceDirectoryAccountId(v int64) *AddProtectVpcListRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type AddProtectVpcListRequest struct {
-	// Collection of new VPC instance IDs.
+	// The list of VPC-connected instance IDs to add.
 	//
-	// > Call the [DescribeVpcList](~~DescribeVpcList~~) interface to obtain this parameter.
+	// > Call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// ["vpc-bp1vnpgotyzay6p5i****","vpc-bp1vnpgotyzay6p5i****"]
 	AddVpcInstanceIdList *string `json:"AddVpcInstanceIdList,omitempty" xml:"AddVpcInstanceIdList,omitempty"`
-	// Collection of VPC instance IDs to be deleted.
+	// The list of VPC-connected instance IDs to delete.
 	//
-	// > Call the [DescribeVpcList](~~DescribeVpcList~~) interface to obtain this parameter.
+	// > Call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// ["vpc-bp1vnpgotyzay6p5i****","vpc-bp1vnpgotyzay6p5i****"]
 	DelVpcInstanceIdList *string `json:"DelVpcInstanceIdList,omitempty" xml:"DelVpcInstanceIdList,omitempty"`
+	// The ID of the member account in the resource folder (Alibaba Cloud account).
+	//
+	// > Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s AddProtectVpcListRequest) String() string {
@@ -50,6 +60,10 @@ func (s *AddProtectVpcListRequest) GetDelVpcInstanceIdList() *string {
 	return s.DelVpcInstanceIdList
 }
 
+func (s *AddProtectVpcListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *AddProtectVpcListRequest) SetAddVpcInstanceIdList(v string) *AddProtectVpcListRequest {
 	s.AddVpcInstanceIdList = &v
 	return s
@@ -57,6 +71,11 @@ func (s *AddProtectVpcListRequest) SetAddVpcInstanceIdList(v string) *AddProtect
 
 func (s *AddProtectVpcListRequest) SetDelVpcInstanceIdList(v string) *AddProtectVpcListRequest {
 	s.DelVpcInstanceIdList = &v
+	return s
+}
+
+func (s *AddProtectVpcListRequest) SetResourceDirectoryAccountId(v int64) *AddProtectVpcListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -15,6 +15,8 @@ type iAddBaselineCheckWhiteRecordRequest interface {
 	GetLang() *string
 	SetReason(v string) *AddBaselineCheckWhiteRecordRequest
 	GetReason() *string
+	SetResourceDirectoryAccountId(v int64) *AddBaselineCheckWhiteRecordRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *AddBaselineCheckWhiteRecordRequest
 	GetSource() *string
 	SetTargetType(v string) *AddBaselineCheckWhiteRecordRequest
@@ -46,6 +48,14 @@ type AddBaselineCheckWhiteRecordRequest struct {
 	//
 	// Invalid
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The data source. If this parameter is left empty, servers are queried by default. Valid values:
 	//
 	// - **default**: server
@@ -88,6 +98,10 @@ func (s *AddBaselineCheckWhiteRecordRequest) GetReason() *string {
 	return s.Reason
 }
 
+func (s *AddBaselineCheckWhiteRecordRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *AddBaselineCheckWhiteRecordRequest) GetSource() *string {
 	return s.Source
 }
@@ -108,6 +122,11 @@ func (s *AddBaselineCheckWhiteRecordRequest) SetLang(v string) *AddBaselineCheck
 
 func (s *AddBaselineCheckWhiteRecordRequest) SetReason(v string) *AddBaselineCheckWhiteRecordRequest {
 	s.Reason = &v
+	return s
+}
+
+func (s *AddBaselineCheckWhiteRecordRequest) SetResourceDirectoryAccountId(v int64) *AddBaselineCheckWhiteRecordRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
