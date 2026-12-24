@@ -511,18 +511,24 @@ func (client *Client) CreateEndpointWithContext(ctx context.Context, request *Cr
 //
 // Creates a Langfuse instance.
 //
-// @param request - CreateLangfuseInstanceRequest
+// @param tmpReq - CreateLangfuseInstanceRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateLangfuseInstanceResponse
-func (client *Client) CreateLangfuseInstanceWithContext(ctx context.Context, request *CreateLangfuseInstanceRequest, runtime *dara.RuntimeOptions) (_result *CreateLangfuseInstanceResponse, _err error) {
+func (client *Client) CreateLangfuseInstanceWithContext(ctx context.Context, tmpReq *CreateLangfuseInstanceRequest, runtime *dara.RuntimeOptions) (_result *CreateLangfuseInstanceResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &CreateLangfuseInstanceShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.MultiZone) {
+		request.MultiZoneShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.MultiZone, dara.String("MultiZone"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClickHouseInstanceId) {
 		query["ClickHouseInstanceId"] = request.ClickHouseInstanceId
@@ -534,6 +540,10 @@ func (client *Client) CreateLangfuseInstanceWithContext(ctx context.Context, req
 
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.MultiZoneShrink) {
+		query["MultiZone"] = request.MultiZoneShrink
 	}
 
 	if !dara.IsNil(request.RegionId) {
@@ -2315,7 +2325,7 @@ func (client *Client) DescribeLangfuseProjectsWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the SSO logon configuration of a Langfuse instance.
+// Queries the SSO logon configuration information of a Langfuse instance.
 //
 // @param request - DescribeLangfuseSSOSettingsRequest
 //
@@ -3567,7 +3577,7 @@ func (client *Client) ModifyDBInstanceConnectionStringWithContext(ctx context.Co
 
 // Summary:
 //
-// Updates the logon configuration of a Langfuse instance.
+// Modifies the logon configuration of a Langfuse instance.
 //
 // @param request - ModifyLangfuseLoginSettingsRequest
 //

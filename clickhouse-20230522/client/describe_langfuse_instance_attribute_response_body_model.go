@@ -62,7 +62,7 @@ func (s *DescribeLangfuseInstanceAttributeResponseBody) Validate() error {
 }
 
 type DescribeLangfuseInstanceAttributeResponseBodyData struct {
-	// The name of the associated AI gateway instance, in the format of cgw- followed by 16 hexadecimal characters. This parameter is empty if no AI gateway is associated.
+	// The name of the associated AI gateway instance. The format is cgw- followed by 16 hexadecimal characters. If no AI gateway is associated, an empty value is returned.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type DescribeLangfuseInstanceAttributeResponseBodyData struct {
 	//
 	// enterprise
 	ClickhouseInstanceType *string `json:"ClickhouseInstanceType,omitempty" xml:"ClickhouseInstanceType,omitempty"`
-	// The creation time of the cluster in the yyyy-MM-ddTHH:mm:ssZ format.
+	// The creation time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
@@ -106,11 +106,11 @@ type DescribeLangfuseInstanceAttributeResponseBodyData struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The zone deployment status of the cluster. Valid values:
 	//
-	// - single_az: The server is deployed in the primary zone specified by ZoneId.
+	// - single_az: The server is deployed to the primary zone specified by ZoneId.
 	//
-	// - multi_az: The server is deployed in multiple zones specified by MultiZones.
+	// - multi_az: The server is deployed to multiple zones specified by MultiZones.
 	//
-	// The keeper is always deployed in multiple zones specified by MultiZones.
+	// The keeper is always deployed to multiple zones specified by MultiZones.
 	//
 	// example:
 	//
@@ -128,15 +128,15 @@ type DescribeLangfuseInstanceAttributeResponseBodyData struct {
 	//
 	// - false: Registration is allowed.
 	//
-	// Default value: false.
+	// If this parameter is not specified, false is returned.
 	DisableSignup *bool `json:"DisableSignup,omitempty" xml:"DisableSignup,omitempty"`
-	// Specifies whether username and password logon is disabled. Valid values:
+	// Specifies whether logon with a username and password is disabled. Valid values:
 	//
-	// - true: Disabled.
+	// - true: Logon with a username and password is disabled.
 	//
-	// - false: Allowed.
+	// - false: Logon with a username and password is allowed.
 	//
-	// Default value: false. If username and password logon is disabled, users can only log on through SSO.
+	// If this parameter is not specified, false is returned. After logon with a username and password is disabled, users can only log on through SSO.
 	DisableUsernamePassword *bool `json:"DisableUsernamePassword,omitempty" xml:"DisableUsernamePassword,omitempty"`
 	// The engine type.
 	//
@@ -150,7 +150,9 @@ type DescribeLangfuseInstanceAttributeResponseBodyData struct {
 	//
 	// 23.8
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	// The expiration time of the cluster in the yyyy-MM-ddTHH:mm:ssZ format. This parameter is empty for pay-as-you-go clusters.
+	// The expiration time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.
+	//
+	// > For pay-as-you-go clusters, no expiration time is available and an empty value is returned.
 	//
 	// example:
 	//
@@ -182,13 +184,13 @@ type DescribeLangfuseInstanceAttributeResponseBodyData struct {
 	//
 	// nolock
 	LockReason *string `json:"LockReason,omitempty" xml:"LockReason,omitempty"`
-	// The type of the logon access endpoint, which determines whether the SSO callback base URL uses a public endpoint or a VPC internal endpoint. Valid values:
+	// The type of the logon access endpoint, which determines whether the public endpoint or the VPC internal endpoint is used as the base URL for SSO callbacks. Valid values:
 	//
-	// - public: Public network.
+	// - public: The public endpoint.
 	//
-	// - vpc: VPC internal network.
+	// - vpc: The VPC internal endpoint.
 	//
-	// Default value: public.
+	// If this parameter is not specified, public is returned.
 	//
 	// example:
 	//
@@ -232,7 +234,7 @@ type DescribeLangfuseInstanceAttributeResponseBodyData struct {
 	//
 	// ACTIVATION
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The scheduled switchover time for the upgrade last requested by calling UpgradeLangfuseMinorVersion, in the yyyy-MM-ddTHH:mm:ssZ format (UTC time). This parameter is empty if no upgrade is scheduled.
+	// The scheduled switchover time for the upgrade last requested by calling UpgradeLangfuseMinorVersion. Format: yyyy-MM-ddTHH:mm:ssZ (UTC). If no upgrade is scheduled, an empty value is returned.
 	//
 	// example:
 	//

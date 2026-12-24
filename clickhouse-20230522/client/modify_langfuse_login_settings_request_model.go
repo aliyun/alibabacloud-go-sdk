@@ -48,7 +48,7 @@ type ModifyLangfuseLoginSettingsRequest struct {
 	//
 	// This parameter is required.
 	DisableUsernamePassword *bool `json:"DisableUsernamePassword,omitempty" xml:"DisableUsernamePassword,omitempty"`
-	// The logon access endpoint type, which determines whether the SSO callback base URL uses a public endpoint or a VPC internal endpoint. Valid values:
+	// The type of the logon endpoint. This parameter determines whether the SSO callback base URL uses a public endpoint or a VPC internal endpoint. Valid values:
 	//
 	// - public: public network.
 	//

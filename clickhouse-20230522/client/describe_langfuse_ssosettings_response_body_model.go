@@ -103,13 +103,13 @@ type DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs struct {
 	//
 	// true
 	AuthAllowAccountLinking *string `json:"AuthAllowAccountLinking,omitempty" xml:"AuthAllowAccountLinking,omitempty"`
-	// The authentication check parameters of the SSO configuration. Valid values: pkce, state, nonce, and none. Separate multiple parameters with commas (,).
+	// The authentication check parameter of the SSO configuration. Valid values: pkce, state, nonce, and none. Separate multiple values with commas (,).
 	//
 	// example:
 	//
 	// pkce,state
 	AuthChecks *string `json:"AuthChecks,omitempty" xml:"AuthChecks,omitempty"`
-	// The email domain names that require SSO logon. Separate multiple domain names with commas (,).
+	// The email address domains that require SSO logon. Separate multiple domains with commas (,).
 	//
 	// example:
 	//
@@ -143,7 +143,7 @@ type DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs struct {
 	//
 	// 24cf6d23*****
 	ClientID *string `json:"ClientID,omitempty" xml:"ClientID,omitempty"`
-	// The parameter in the SSO endpoint response used to retrieve the user\"s email address.
+	// The parameter in the response from the SSO endpoint used to retrieve the user\"s email address.
 	//
 	// example:
 	//
@@ -155,7 +155,7 @@ type DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs struct {
 	//
 	// true
 	EnableSSOAuth *string `json:"EnableSSOAuth,omitempty" xml:"EnableSSOAuth,omitempty"`
-	// Indicates whether to use the ID token. This parameter must be set to true for OIDC SSO logon.
+	// Indicates whether the ID token is used. This parameter must be set to true for OIDC SSO logon.
 	//
 	// example:
 	//
@@ -167,13 +167,13 @@ type DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs struct {
 	//
 	// https://0pmkjn****.com
 	Issuer *string `json:"Issuer,omitempty" xml:"Issuer,omitempty"`
-	// The parameter in the SSO endpoint response used to retrieve the username.
+	// The parameter in the response from the SSO endpoint used to retrieve the username.
 	//
 	// example:
 	//
 	// name
 	NameClaim *string `json:"NameClaim,omitempty" xml:"NameClaim,omitempty"`
-	// The scope parameter of the SSO configuration. Separate multiple parameters with spaces.
+	// The scope parameter of the SSO configuration. Separate multiple values with spaces.
 	//
 	// example:
 	//
@@ -191,7 +191,7 @@ type DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs struct {
 	//
 	// SSO_Config_name
 	SsoConfigName *string `json:"SsoConfigName,omitempty" xml:"SsoConfigName,omitempty"`
-	// The parameter in the SSO endpoint response used to retrieve the unique ID of the user.
+	// The parameter in the response from the SSO endpoint used to retrieve the unique ID of the user.
 	//
 	// example:
 	//
