@@ -14,7 +14,7 @@ type iUpdateChunksShrinkRequest interface {
 }
 
 type UpdateChunksShrinkRequest struct {
-	// 同一资产内最多 100 条。
+	// A maximum of 100 items within the same asset.
 	//
 	// This parameter is required.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`

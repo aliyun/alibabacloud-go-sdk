@@ -372,6 +372,8 @@ func (s *ConvertMcpToFreeEditResponseBodyData) Validate() error {
 }
 
 type ConvertMcpToFreeEditResponseBodyDataDeploymentConfig struct {
+	// Deprecated
+	//
 	// The MCP entry access control.
 	AccessControl *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAccessControl `json:"accessControl,omitempty" xml:"accessControl,omitempty" type:"Struct"`
 	// The agent identity configuration.
@@ -610,15 +612,21 @@ func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfig) Validate() error 
 }
 
 type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAccessControl struct {
-	// References an AgentCore credential when the mode is set to CREDENTIAL.
+	// Deprecated
+	//
+	// The ID of the AgentCore credential referenced when mode is set to CREDENTIAL.
 	//
 	// example:
 	//
 	// credential-id
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
+	// Deprecated
+	//
 	// Specifies whether to enable entry access control.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// ANONYMOUS indicates anonymous access. CREDENTIAL indicates that AgentCore access credentials are used.
+	// Deprecated
+	//
+	// The access control mode. A value of ANONYMOUS indicates anonymous access, and a value of CREDENTIAL indicates the use of AgentCore access credentials.
 	//
 	// example:
 	//
@@ -747,6 +755,18 @@ type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration struc
 	//
 	// python3.13
 	Language *string `json:"language,omitempty" xml:"language,omitempty"`
+	// The name of the OSS bucket that belongs to the current Alibaba Cloud account, resides in the same region as the workspace, and starts with agentcore-. This name matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. You must provide this parameter together with ossObjectName. This parameter is mutually exclusive with codePackageToken. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries, and the platform does not retain a copy.
+	//
+	// example:
+	//
+	// agentcore-my-bucket-hz
+	OssBucketName *string `json:"ossBucketName,omitempty" xml:"ossBucketName,omitempty"`
+	// The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and cannot start with / or \. You must provide this parameter together with ossBucketName. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries.
+	//
+	// example:
+	//
+	// mcp/releases/server-v1.zip
+	OssObjectName *string `json:"ossObjectName,omitempty" xml:"ossObjectName,omitempty"`
 }
 
 func (s ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration) String() string {
@@ -769,6 +789,14 @@ func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration) 
 	return s.Language
 }
 
+func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration) GetOssBucketName() *string {
+	return s.OssBucketName
+}
+
+func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration) GetOssObjectName() *string {
+	return s.OssObjectName
+}
+
 func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration) SetCodePackageToken(v string) *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration {
 	s.CodePackageToken = &v
 	return s
@@ -781,6 +809,16 @@ func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration) 
 
 func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration) SetLanguage(v string) *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration {
 	s.Language = &v
+	return s
+}
+
+func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration) SetOssBucketName(v string) *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration {
+	s.OssBucketName = &v
+	return s
+}
+
+func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration) SetOssObjectName(v string) *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration {
+	s.OssObjectName = &v
 	return s
 }
 

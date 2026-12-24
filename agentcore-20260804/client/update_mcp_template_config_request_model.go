@@ -366,7 +366,9 @@ func (s *UpdateMcpTemplateConfigRequestBodyAuthHttpToMcp) Validate() error {
 }
 
 type UpdateMcpTemplateConfigRequestBodyDeploymentConfig struct {
-	// The MCP ingress access control.
+	// Deprecated
+	//
+	// The MCP entry point access control.
 	AccessControl *UpdateMcpTemplateConfigRequestBodyDeploymentConfigAccessControl `json:"accessControl,omitempty" xml:"accessControl,omitempty" type:"Struct"`
 	// The Agent Identity configuration.
 	AgentIdentityConfiguration *UpdateMcpTemplateConfigRequestBodyDeploymentConfigAgentIdentityConfiguration `json:"agentIdentityConfiguration,omitempty" xml:"agentIdentityConfiguration,omitempty" type:"Struct"`
@@ -604,15 +606,21 @@ func (s *UpdateMcpTemplateConfigRequestBodyDeploymentConfig) Validate() error {
 }
 
 type UpdateMcpTemplateConfigRequestBodyDeploymentConfigAccessControl struct {
-	// The AgentCore credential referenced when the mode is set to CREDENTIAL.
+	// Deprecated
+	//
+	// The ID of the AgentCore credential referenced when mode is set to CREDENTIAL.
 	//
 	// example:
 	//
 	// credential-id
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
-	// Specifies whether to enable ingress access control.
+	// Deprecated
+	//
+	// Specifies whether to enable entry point access control.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates authentication using AgentCore access credentials.
+	// Deprecated
+	//
+	// The access control mode. Valid values: ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
 	//
 	// example:
 	//
@@ -741,6 +749,18 @@ type UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration struct 
 	//
 	// python3.13
 	Language *string `json:"language,omitempty" xml:"language,omitempty"`
+	// The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. You must provide this parameter together with ossObjectName. It is mutually exclusive with codePackageToken. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries, and the platform does not store a copy.
+	//
+	// example:
+	//
+	// agentcore-my-bucket-hz
+	OssBucketName *string `json:"ossBucketName,omitempty" xml:"ossBucketName,omitempty"`
+	// The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and must not start with / or \. You must provide this parameter together with ossBucketName. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries.
+	//
+	// example:
+	//
+	// mcp/releases/server-v1.zip
+	OssObjectName *string `json:"ossObjectName,omitempty" xml:"ossObjectName,omitempty"`
 }
 
 func (s UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration) String() string {
@@ -763,6 +783,14 @@ func (s *UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration) Ge
 	return s.Language
 }
 
+func (s *UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration) GetOssBucketName() *string {
+	return s.OssBucketName
+}
+
+func (s *UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration) GetOssObjectName() *string {
+	return s.OssObjectName
+}
+
 func (s *UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration) SetCodePackageToken(v string) *UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration {
 	s.CodePackageToken = &v
 	return s
@@ -775,6 +803,16 @@ func (s *UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration) Se
 
 func (s *UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration) SetLanguage(v string) *UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration {
 	s.Language = &v
+	return s
+}
+
+func (s *UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration) SetOssBucketName(v string) *UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration {
+	s.OssBucketName = &v
+	return s
+}
+
+func (s *UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration) SetOssObjectName(v string) *UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration {
+	s.OssObjectName = &v
 	return s
 }
 

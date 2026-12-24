@@ -207,6 +207,11 @@ type CreateManagedAgentResponseBodyData struct {
 	//
 	// succeeded
 	LatestVersionStatus *string `json:"latestVersionStatus,omitempty" xml:"latestVersionStatus,omitempty"`
+	// 托管智能体已保存的记忆范围配置（memory.scope），由 CreateManagedAgent、UpdateManagedAgent 和 GetManagedAgent 返回。该字段反映控制面保存的目标配置，不代表运行时已生效。
+	//
+	// if can be null:
+	// true
+	Memory *CreateManagedAgentResponseBodyDataMemory `json:"memory,omitempty" xml:"memory,omitempty" type:"Struct"`
 	// The model configuration information.
 	Model *CreateManagedAgentResponseBodyDataModel `json:"model,omitempty" xml:"model,omitempty" type:"Struct"`
 	// The name of the managed Harness agent.
@@ -333,6 +338,10 @@ func (s *CreateManagedAgentResponseBodyData) GetLatestSpecVersion() *int64 {
 
 func (s *CreateManagedAgentResponseBodyData) GetLatestVersionStatus() *string {
 	return s.LatestVersionStatus
+}
+
+func (s *CreateManagedAgentResponseBodyData) GetMemory() *CreateManagedAgentResponseBodyDataMemory {
+	return s.Memory
 }
 
 func (s *CreateManagedAgentResponseBodyData) GetModel() *CreateManagedAgentResponseBodyDataModel {
@@ -480,6 +489,11 @@ func (s *CreateManagedAgentResponseBodyData) SetLatestVersionStatus(v string) *C
 	return s
 }
 
+func (s *CreateManagedAgentResponseBodyData) SetMemory(v *CreateManagedAgentResponseBodyDataMemory) *CreateManagedAgentResponseBodyData {
+	s.Memory = v
+	return s
+}
+
 func (s *CreateManagedAgentResponseBodyData) SetModel(v *CreateManagedAgentResponseBodyDataModel) *CreateManagedAgentResponseBodyData {
 	s.Model = v
 	return s
@@ -596,6 +610,11 @@ func (s *CreateManagedAgentResponseBodyData) Validate() error {
 	}
 	if s.Hitl != nil {
 		if err := s.Hitl.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Memory != nil {
+		if err := s.Memory.Validate(); err != nil {
 			return err
 		}
 	}
@@ -1376,6 +1395,164 @@ func (s *CreateManagedAgentResponseBodyDataHitlAskUser) SetEnabled(v bool) *Crea
 }
 
 func (s *CreateManagedAgentResponseBodyDataHitlAskUser) Validate() error {
+	return dara.Validate(s)
+}
+
+type CreateManagedAgentResponseBodyDataMemory struct {
+	// 托管智能体的记忆范围配置，投影输出到 agent.yaml 的 spec.memory.scope。
+	//
+	// if can be null:
+	// true
+	Scope *CreateManagedAgentResponseBodyDataMemoryScope `json:"scope,omitempty" xml:"scope,omitempty" type:"Struct"`
+}
+
+func (s CreateManagedAgentResponseBodyDataMemory) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateManagedAgentResponseBodyDataMemory) GoString() string {
+	return s.String()
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemory) GetScope() *CreateManagedAgentResponseBodyDataMemoryScope {
+	return s.Scope
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemory) SetScope(v *CreateManagedAgentResponseBodyDataMemoryScope) *CreateManagedAgentResponseBodyDataMemory {
+	s.Scope = v
+	return s
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemory) Validate() error {
+	if s.Scope != nil {
+		if err := s.Scope.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type CreateManagedAgentResponseBodyDataMemoryScope struct {
+	// 仅在 mode 为 custom_mapping 时有效（其他模式包括 custom 禁止传入）。通过单值 JSONPath 从请求体提取 agentId、userId、teamId（sessionId 为预留字段，当前运行时不消费，由系统自动管理）；省略、传 null 或 {} 时按 none 默认模式处理。
+	//
+	// if can be null:
+	// true
+	Mapping *CreateManagedAgentResponseBodyDataMemoryScopeMapping `json:"mapping,omitempty" xml:"mapping,omitempty" type:"Struct"`
+	// 记忆范围策略模式，支持 none（默认模式）、agent_identity（用户认证）、appflow（IM 集成）、custom（显式传参）、custom_mapping（参数指定）。
+	//
+	// example:
+	//
+	// custom
+	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
+}
+
+func (s CreateManagedAgentResponseBodyDataMemoryScope) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateManagedAgentResponseBodyDataMemoryScope) GoString() string {
+	return s.String()
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemoryScope) GetMapping() *CreateManagedAgentResponseBodyDataMemoryScopeMapping {
+	return s.Mapping
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemoryScope) GetMode() *string {
+	return s.Mode
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemoryScope) SetMapping(v *CreateManagedAgentResponseBodyDataMemoryScopeMapping) *CreateManagedAgentResponseBodyDataMemoryScope {
+	s.Mapping = v
+	return s
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemoryScope) SetMode(v string) *CreateManagedAgentResponseBodyDataMemoryScope {
+	s.Mode = &v
+	return s
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemoryScope) Validate() error {
+	if s.Mapping != nil {
+		if err := s.Mapping.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type CreateManagedAgentResponseBodyDataMemoryScopeMapping struct {
+	// 可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 agentId；未配置或未命中时省略。
+	//
+	// example:
+	//
+	// $.forwardedProps.customer.agentId
+	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
+	// 预留字段，当前运行时不消费（sessionId 由系统自动管理）。可选的单值 JSONPath（以 $ 开头，≤ 256 字节）；控制面校验格式并保留存储与返回，不投影到运行时配置。
+	//
+	// example:
+	//
+	// $.threadId
+	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
+	// 可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 teamId；未配置或未命中时省略。
+	//
+	// example:
+	//
+	// $.forwardedProps.customer.teamId
+	TeamId *string `json:"teamId,omitempty" xml:"teamId,omitempty"`
+	// 可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 userId；未配置或未命中时省略。
+	//
+	// example:
+	//
+	// $.forwardedProps.customer.uid
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s CreateManagedAgentResponseBodyDataMemoryScopeMapping) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateManagedAgentResponseBodyDataMemoryScopeMapping) GoString() string {
+	return s.String()
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemoryScopeMapping) GetAgentId() *string {
+	return s.AgentId
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemoryScopeMapping) GetSessionId() *string {
+	return s.SessionId
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemoryScopeMapping) GetTeamId() *string {
+	return s.TeamId
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemoryScopeMapping) GetUserId() *string {
+	return s.UserId
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemoryScopeMapping) SetAgentId(v string) *CreateManagedAgentResponseBodyDataMemoryScopeMapping {
+	s.AgentId = &v
+	return s
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemoryScopeMapping) SetSessionId(v string) *CreateManagedAgentResponseBodyDataMemoryScopeMapping {
+	s.SessionId = &v
+	return s
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemoryScopeMapping) SetTeamId(v string) *CreateManagedAgentResponseBodyDataMemoryScopeMapping {
+	s.TeamId = &v
+	return s
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemoryScopeMapping) SetUserId(v string) *CreateManagedAgentResponseBodyDataMemoryScopeMapping {
+	s.UserId = &v
+	return s
+}
+
+func (s *CreateManagedAgentResponseBodyDataMemoryScopeMapping) Validate() error {
 	return dara.Validate(s)
 }
 

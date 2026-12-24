@@ -63,7 +63,7 @@ type UpdateMemoryRuleRequestBody struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The memory extraction strategy, including the strategy type and custom extraction requirements.
 	Strategy *UpdateMemoryRuleRequestBodyStrategy `json:"strategy,omitempty" xml:"strategy,omitempty" type:"Struct"`
-	// If omitted, the original configuration is retained. If an object is passed, the original configuration is completely replaced. Missing conditions are filled with the default values of 6 messages, 5,000 tokens, and 20 seconds. Extraction is triggered when any condition is met. If an empty object {} is passed, the system default strategy is restored.
+	// The newly configured conditions replace the existing conditions. Extraction is triggered when any condition is met. If omitted, the original settings are retained. If {} is passed, the system default policy is restored.
 	//
 	// if can be null:
 	// false
@@ -183,7 +183,7 @@ func (s *UpdateMemoryRuleRequestBodyStrategy) Validate() error {
 }
 
 type UpdateMemoryRuleRequestBodyTrigger struct {
-	// The time interval after which extraction is triggered. Timing starts when the server receives the earliest message to be extracted in the same session. Subsequent messages do not reset the timer. Extraction is not triggered if there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.
+	// Timing starts from the first new message in the same session. Extraction is triggered after the specified time elapses. Valid values: 10 to 3000.
 	//
 	// if can be null:
 	// false
@@ -192,7 +192,7 @@ type UpdateMemoryRuleRequestBodyTrigger struct {
 	//
 	// 60
 	IntervalSeconds *int32 `json:"intervalSeconds,omitempty" xml:"intervalSeconds,omitempty"`
-	// The threshold for the cumulative number of messages to be extracted in the same session. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.
+	// Extraction is triggered when the cumulative number of new messages in the same session reaches the specified threshold. Valid values: 1 to 50.
 	//
 	// if can be null:
 	// false
@@ -201,7 +201,7 @@ type UpdateMemoryRuleRequestBodyTrigger struct {
 	//
 	// 5
 	MessageCount *int32 `json:"messageCount,omitempty" xml:"messageCount,omitempty"`
-	// The threshold for the cumulative number of tokens in the text of messages to be extracted in the same session. Valid values: 100 to 500,000. Default value: 5,000.
+	// Extraction is triggered when the cumulative number of tokens in the text of new messages within the same session reaches the specified threshold. Valid values: 100 to 500000. If the message count is not configured simultaneously, extraction is also triggered when the cumulative number of messages reaches 100.
 	//
 	// if can be null:
 	// false

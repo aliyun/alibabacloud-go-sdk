@@ -1104,6 +1104,8 @@ func (s *ListMcpsResponseBodyItemsAuthHttpToMcp) Validate() error {
 }
 
 type ListMcpsResponseBodyItemsDeploymentConfig struct {
+	// Deprecated
+	//
 	// The MCP entry access control.
 	AccessControl *ListMcpsResponseBodyItemsDeploymentConfigAccessControl `json:"accessControl,omitempty" xml:"accessControl,omitempty" type:"Struct"`
 	// The Agent Identity configuration.
@@ -1342,15 +1344,21 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfig) Validate() error {
 }
 
 type ListMcpsResponseBodyItemsDeploymentConfigAccessControl struct {
-	// The reference to the AgentCore credential when the mode is CREDENTIAL.
+	// Deprecated
+	//
+	// The ID of the AgentCore credential that is referenced when mode is set to CREDENTIAL.
 	//
 	// example:
 	//
 	// credential-id
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
-	// Specifies whether entry access control is enabled.
+	// Deprecated
+	//
+	// Specifies whether to enable entry access control.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates that AgentCore access credentials are used.
+	// Deprecated
+	//
+	// The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
 	//
 	// example:
 	//
@@ -1479,6 +1487,18 @@ type ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration struct {
 	//
 	// python3.13
 	Language *string `json:"language,omitempty" xml:"language,omitempty"`
+	// The name of the OSS bucket that belongs to the current Alibaba Cloud account, resides in the same region as the workspace, and starts with agentcore-. This prefix matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. You must provide this parameter together with ossObjectName. This parameter is mutually exclusive with codePackageToken. Explicitly specifying this parameter during an update triggers a new deployment generation. The original value is returned as-is in queries, and the platform does not retain a copy.
+	//
+	// example:
+	//
+	// agentcore-my-bucket-hz
+	OssBucketName *string `json:"ossBucketName,omitempty" xml:"ossBucketName,omitempty"`
+	// The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and cannot start with a forward slash (/) or a backslash (\). You must provide this parameter together with ossBucketName. Explicitly specifying this parameter during an update triggers a new deployment generation. The original value is returned as-is in queries.
+	//
+	// example:
+	//
+	// mcp/releases/server-v1.zip
+	OssObjectName *string `json:"ossObjectName,omitempty" xml:"ossObjectName,omitempty"`
 }
 
 func (s ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration) String() string {
@@ -1501,6 +1521,14 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration) GetLanguage
 	return s.Language
 }
 
+func (s *ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration) GetOssBucketName() *string {
+	return s.OssBucketName
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration) GetOssObjectName() *string {
+	return s.OssObjectName
+}
+
 func (s *ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration) SetCodePackageToken(v string) *ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration {
 	s.CodePackageToken = &v
 	return s
@@ -1513,6 +1541,16 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration) SetCommand(
 
 func (s *ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration) SetLanguage(v string) *ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration {
 	s.Language = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration) SetOssBucketName(v string) *ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration {
+	s.OssBucketName = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration) SetOssObjectName(v string) *ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration {
+	s.OssObjectName = &v
 	return s
 }
 

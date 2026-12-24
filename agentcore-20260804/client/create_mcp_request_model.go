@@ -74,7 +74,7 @@ type CreateMcpRequestBody struct {
 	BackendMcpProtocol *string `json:"backendMcpProtocol,omitempty" xml:"backendMcpProtocol,omitempty"`
 	// The custom tags. Multiple tags are supported.
 	CustomTags []*string `json:"customTags,omitempty" xml:"customTags,omitempty" type:"Repeated"`
-	// The code deployment configuration. Required when Type is set to CODE_PACKAGE. When creating a code artifact, you must specify either CodeConfiguration.CodePackageToken or CodePackageUrl, but not both. CodePackageUrl only supports public Alibaba Cloud OSS HTTP(S) URLs.
+	// The code deployment configuration. Required when Type is CODE_PACKAGE. When creating a Code artifact, you must specify exactly one of CodeConfiguration.CodePackageToken and CodePackageUrl. CodePackageUrl only supports public Alibaba Cloud OSS HTTP(S) URLs.
 	DeploymentConfig *CreateMcpRequestBodyDeploymentConfig `json:"deploymentConfig,omitempty" xml:"deploymentConfig,omitempty" type:"Struct"`
 	// The description.
 	//
@@ -529,7 +529,9 @@ func (s *CreateMcpRequestBodyAuthHttpToMcp) Validate() error {
 }
 
 type CreateMcpRequestBodyDeploymentConfig struct {
-	// The MCP entry access control configuration.
+	// Deprecated
+	//
+	// The MCP entry access control.
 	AccessControl *CreateMcpRequestBodyDeploymentConfigAccessControl `json:"accessControl,omitempty" xml:"accessControl,omitempty" type:"Struct"`
 	// The Agent Identity configuration.
 	AgentIdentityConfiguration *CreateMcpRequestBodyDeploymentConfigAgentIdentityConfiguration `json:"agentIdentityConfiguration,omitempty" xml:"agentIdentityConfiguration,omitempty" type:"Struct"`
@@ -767,15 +769,21 @@ func (s *CreateMcpRequestBodyDeploymentConfig) Validate() error {
 }
 
 type CreateMcpRequestBodyDeploymentConfigAccessControl struct {
-	// The AgentCore Credential referenced when the mode is CREDENTIAL.
+	// Deprecated
+	//
+	// The AgentCore credential referenced when mode is CREDENTIAL.
 	//
 	// example:
 	//
 	// credential-id
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
+	// Deprecated
+	//
 	// Specifies whether to enable entry access control.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// ANONYMOUS indicates anonymous access. CREDENTIAL indicates the use of AgentCore access credentials.
+	// Deprecated
+	//
+	// The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
 	//
 	// example:
 	//
@@ -910,6 +918,18 @@ type CreateMcpRequestBodyDeploymentConfigCodeConfiguration struct {
 	//
 	// python3.13
 	Language *string `json:"language,omitempty" xml:"language,omitempty"`
+	// The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. This parameter must be provided in pairs with ossObjectName and is mutually exclusive with codePackageToken and codePackageUrl. Function Compute directly pulls the code for deployment, and the platform does not retain a copy.
+	//
+	// example:
+	//
+	// agentcore-my-bucket-hz
+	OssBucketName *string `json:"ossBucketName,omitempty" xml:"ossBucketName,omitempty"`
+	// The relative object key of the ZIP code package in the customer-owned same-region OSS bucket. The key must end with .zip and cannot start with / or \. This parameter must be provided in pairs with ossBucketName.
+	//
+	// example:
+	//
+	// mcp/releases/server-v1.zip
+	OssObjectName *string `json:"ossObjectName,omitempty" xml:"ossObjectName,omitempty"`
 }
 
 func (s CreateMcpRequestBodyDeploymentConfigCodeConfiguration) String() string {
@@ -936,6 +956,14 @@ func (s *CreateMcpRequestBodyDeploymentConfigCodeConfiguration) GetLanguage() *s
 	return s.Language
 }
 
+func (s *CreateMcpRequestBodyDeploymentConfigCodeConfiguration) GetOssBucketName() *string {
+	return s.OssBucketName
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigCodeConfiguration) GetOssObjectName() *string {
+	return s.OssObjectName
+}
+
 func (s *CreateMcpRequestBodyDeploymentConfigCodeConfiguration) SetCodePackageToken(v string) *CreateMcpRequestBodyDeploymentConfigCodeConfiguration {
 	s.CodePackageToken = &v
 	return s
@@ -953,6 +981,16 @@ func (s *CreateMcpRequestBodyDeploymentConfigCodeConfiguration) SetCommand(v []*
 
 func (s *CreateMcpRequestBodyDeploymentConfigCodeConfiguration) SetLanguage(v string) *CreateMcpRequestBodyDeploymentConfigCodeConfiguration {
 	s.Language = &v
+	return s
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigCodeConfiguration) SetOssBucketName(v string) *CreateMcpRequestBodyDeploymentConfigCodeConfiguration {
+	s.OssBucketName = &v
+	return s
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigCodeConfiguration) SetOssObjectName(v string) *CreateMcpRequestBodyDeploymentConfigCodeConfiguration {
+	s.OssObjectName = &v
 	return s
 }
 

@@ -1020,7 +1020,9 @@ func (s *CreateMcpResponseBodyDataAuthHttpToMcp) Validate() error {
 }
 
 type CreateMcpResponseBodyDataDeploymentConfig struct {
-	// The MCP entry access control configuration.
+	// Deprecated
+	//
+	// The MCP entry access control.
 	AccessControl *CreateMcpResponseBodyDataDeploymentConfigAccessControl `json:"accessControl,omitempty" xml:"accessControl,omitempty" type:"Struct"`
 	// The Agent Identity configuration.
 	AgentIdentityConfiguration *CreateMcpResponseBodyDataDeploymentConfigAgentIdentityConfiguration `json:"agentIdentityConfiguration,omitempty" xml:"agentIdentityConfiguration,omitempty" type:"Struct"`
@@ -1258,15 +1260,21 @@ func (s *CreateMcpResponseBodyDataDeploymentConfig) Validate() error {
 }
 
 type CreateMcpResponseBodyDataDeploymentConfigAccessControl struct {
-	// The AgentCore Credential referenced when the mode is CREDENTIAL.
+	// Deprecated
+	//
+	// The AgentCore credential referenced when mode is CREDENTIAL.
 	//
 	// example:
 	//
 	// credential-id
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
+	// Deprecated
+	//
 	// Specifies whether to enable entry access control.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// ANONYMOUS indicates anonymous access. CREDENTIAL indicates the use of AgentCore access credentials.
+	// Deprecated
+	//
+	// The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
 	//
 	// example:
 	//
@@ -1395,6 +1403,18 @@ type CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration struct {
 	//
 	// python3.13
 	Language *string `json:"language,omitempty" xml:"language,omitempty"`
+	// The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. This parameter must be provided in pairs with ossObjectName and is mutually exclusive with codePackageToken. Explicitly passing this parameter during an update triggers a new deployment generation. The original value is returned as is during a query, and the platform does not retain a copy.
+	//
+	// example:
+	//
+	// agentcore-my-bucket-hz
+	OssBucketName *string `json:"ossBucketName,omitempty" xml:"ossBucketName,omitempty"`
+	// The relative object key of the ZIP code package in the customer-owned same-region OSS bucket. The key must end with .zip and cannot start with / or \. This parameter must be provided in pairs with ossBucketName. Explicitly passing this parameter during an update triggers a new deployment generation, and the original value is returned as is during a query.
+	//
+	// example:
+	//
+	// mcp/releases/server-v1.zip
+	OssObjectName *string `json:"ossObjectName,omitempty" xml:"ossObjectName,omitempty"`
 }
 
 func (s CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration) String() string {
@@ -1417,6 +1437,14 @@ func (s *CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration) GetLanguage
 	return s.Language
 }
 
+func (s *CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration) GetOssBucketName() *string {
+	return s.OssBucketName
+}
+
+func (s *CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration) GetOssObjectName() *string {
+	return s.OssObjectName
+}
+
 func (s *CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration) SetCodePackageToken(v string) *CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration {
 	s.CodePackageToken = &v
 	return s
@@ -1429,6 +1457,16 @@ func (s *CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration) SetCommand(
 
 func (s *CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration) SetLanguage(v string) *CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration {
 	s.Language = &v
+	return s
+}
+
+func (s *CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration) SetOssBucketName(v string) *CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration {
+	s.OssBucketName = &v
+	return s
+}
+
+func (s *CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration) SetOssObjectName(v string) *CreateMcpResponseBodyDataDeploymentConfigCodeConfiguration {
+	s.OssObjectName = &v
 	return s
 }
 

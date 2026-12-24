@@ -74,7 +74,7 @@ type UpdateMcpRequestBody struct {
 	BackendMcpProtocol *string `json:"backendMcpProtocol,omitempty" xml:"backendMcpProtocol,omitempty"`
 	// The custom tags. Multiple tags are supported. Pass an empty list to clear the tags.
 	CustomTags []*string `json:"customTags,omitempty" xml:"customTags,omitempty" type:"Repeated"`
-	// The deployment configuration patch for CODE_PACKAGE MCP. Object fields are merged hierarchically. To retain the current code package, omit CodeConfiguration.CodePackageToken and the server reuses the deployed code package. To replace the code package, pass a new non-empty token. CodePackageUrl is supported only in CreateMcp and is not supported during updates.
+	// The deployment configuration patch for CODE_PACKAGE MCP. Object fields are merged hierarchically. To retain the current code package, omit CodeConfiguration.CodePackageToken, and the server reuses the currently deployed code package. To replace the code package, pass a new non-empty token. CodePackageUrl is only supported in CreateMcp and is not supported during updates.
 	DeploymentConfig *UpdateMcpRequestBodyDeploymentConfig `json:"deploymentConfig,omitempty" xml:"deploymentConfig,omitempty" type:"Struct"`
 	// The description.
 	//
@@ -510,6 +510,8 @@ func (s *UpdateMcpRequestBodyAuthHttpToMcp) Validate() error {
 }
 
 type UpdateMcpRequestBodyDeploymentConfig struct {
+	// Deprecated
+	//
 	// The MCP entry access control.
 	AccessControl *UpdateMcpRequestBodyDeploymentConfigAccessControl `json:"accessControl,omitempty" xml:"accessControl,omitempty" type:"Struct"`
 	// The Agent Identity configuration.
@@ -748,15 +750,21 @@ func (s *UpdateMcpRequestBodyDeploymentConfig) Validate() error {
 }
 
 type UpdateMcpRequestBodyDeploymentConfigAccessControl struct {
-	// The AgentCore credential referenced when the mode is CREDENTIAL.
+	// Deprecated
+	//
+	// References an AgentCore credential when mode is set to CREDENTIAL.
 	//
 	// example:
 	//
 	// credential-id
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
+	// Deprecated
+	//
 	// Specifies whether to enable entry access control.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates authentication using AgentCore access credentials.
+	// Deprecated
+	//
+	// ANONYMOUS indicates anonymous access. CREDENTIAL indicates the use of AgentCore access credentials.
 	//
 	// example:
 	//
@@ -885,6 +893,18 @@ type UpdateMcpRequestBodyDeploymentConfigCodeConfiguration struct {
 	//
 	// python3.13
 	Language *string `json:"language,omitempty" xml:"language,omitempty"`
+	// The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore- (matching the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore). This parameter must be provided in pairs with ossObjectName and is mutually exclusive with codePackageToken. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as-is during queries, and the platform does not retain a copy.
+	//
+	// example:
+	//
+	// agentcore-my-bucket-hz
+	OssBucketName *string `json:"ossBucketName,omitempty" xml:"ossBucketName,omitempty"`
+	// The relative object key of the ZIP code package in the customer\"s OSS bucket in the same region. The key must end with .zip and cannot start with / or \. This parameter must be provided in pairs with ossBucketName. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as-is during queries.
+	//
+	// example:
+	//
+	// mcp/releases/server-v1.zip
+	OssObjectName *string `json:"ossObjectName,omitempty" xml:"ossObjectName,omitempty"`
 }
 
 func (s UpdateMcpRequestBodyDeploymentConfigCodeConfiguration) String() string {
@@ -907,6 +927,14 @@ func (s *UpdateMcpRequestBodyDeploymentConfigCodeConfiguration) GetLanguage() *s
 	return s.Language
 }
 
+func (s *UpdateMcpRequestBodyDeploymentConfigCodeConfiguration) GetOssBucketName() *string {
+	return s.OssBucketName
+}
+
+func (s *UpdateMcpRequestBodyDeploymentConfigCodeConfiguration) GetOssObjectName() *string {
+	return s.OssObjectName
+}
+
 func (s *UpdateMcpRequestBodyDeploymentConfigCodeConfiguration) SetCodePackageToken(v string) *UpdateMcpRequestBodyDeploymentConfigCodeConfiguration {
 	s.CodePackageToken = &v
 	return s
@@ -919,6 +947,16 @@ func (s *UpdateMcpRequestBodyDeploymentConfigCodeConfiguration) SetCommand(v []*
 
 func (s *UpdateMcpRequestBodyDeploymentConfigCodeConfiguration) SetLanguage(v string) *UpdateMcpRequestBodyDeploymentConfigCodeConfiguration {
 	s.Language = &v
+	return s
+}
+
+func (s *UpdateMcpRequestBodyDeploymentConfigCodeConfiguration) SetOssBucketName(v string) *UpdateMcpRequestBodyDeploymentConfigCodeConfiguration {
+	s.OssBucketName = &v
+	return s
+}
+
+func (s *UpdateMcpRequestBodyDeploymentConfigCodeConfiguration) SetOssObjectName(v string) *UpdateMcpRequestBodyDeploymentConfigCodeConfiguration {
+	s.OssObjectName = &v
 	return s
 }
 

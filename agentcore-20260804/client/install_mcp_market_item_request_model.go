@@ -422,7 +422,9 @@ func (s *InstallMcpMarketItemRequestBodyAuthHttpToMcp) Validate() error {
 }
 
 type InstallMcpMarketItemRequestBodyDeploymentConfig struct {
-	// The MCP entry access control.
+	// Deprecated
+	//
+	// The MCP entry point access control.
 	AccessControl *InstallMcpMarketItemRequestBodyDeploymentConfigAccessControl `json:"accessControl,omitempty" xml:"accessControl,omitempty" type:"Struct"`
 	// The agent identity configuration.
 	AgentIdentityConfiguration *InstallMcpMarketItemRequestBodyDeploymentConfigAgentIdentityConfiguration `json:"agentIdentityConfiguration,omitempty" xml:"agentIdentityConfiguration,omitempty" type:"Struct"`
@@ -660,15 +662,21 @@ func (s *InstallMcpMarketItemRequestBodyDeploymentConfig) Validate() error {
 }
 
 type InstallMcpMarketItemRequestBodyDeploymentConfigAccessControl struct {
-	// References an AgentCore credential when the mode is CREDENTIAL.
+	// Deprecated
+	//
+	// References an AgentCore credential when mode is set to CREDENTIAL.
 	//
 	// example:
 	//
 	// credential-id
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
-	// Specifies whether to enable entry access control.
+	// Deprecated
+	//
+	// Specifies whether to enable entry point access control.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
+	// Deprecated
+	//
+	// ANONYMOUS indicates anonymous access. CREDENTIAL indicates that AgentCore access credentials are used.
 	//
 	// example:
 	//
@@ -803,6 +811,18 @@ type InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration struct {
 	//
 	// python3.13
 	Language *string `json:"language,omitempty" xml:"language,omitempty"`
+	// The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. You must provide this parameter together with ossObjectName. This parameter is mutually exclusive with codePackageToken and codePackageUrl. Function Compute directly pulls the package for deployment, and the platform does not retain a copy.
+	//
+	// example:
+	//
+	// agentcore-my-bucket-hz
+	OssBucketName *string `json:"ossBucketName,omitempty" xml:"ossBucketName,omitempty"`
+	// The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and cannot start with / or \. You must provide this parameter together with ossBucketName.
+	//
+	// example:
+	//
+	// mcp/releases/server-v1.zip
+	OssObjectName *string `json:"ossObjectName,omitempty" xml:"ossObjectName,omitempty"`
 }
 
 func (s InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration) String() string {
@@ -829,6 +849,14 @@ func (s *InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration) GetLa
 	return s.Language
 }
 
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration) GetOssBucketName() *string {
+	return s.OssBucketName
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration) GetOssObjectName() *string {
+	return s.OssObjectName
+}
+
 func (s *InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration) SetCodePackageToken(v string) *InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration {
 	s.CodePackageToken = &v
 	return s
@@ -846,6 +874,16 @@ func (s *InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration) SetCo
 
 func (s *InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration) SetLanguage(v string) *InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration {
 	s.Language = &v
+	return s
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration) SetOssBucketName(v string) *InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration {
+	s.OssBucketName = &v
+	return s
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration) SetOssObjectName(v string) *InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration {
+	s.OssObjectName = &v
 	return s
 }
 

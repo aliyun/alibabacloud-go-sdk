@@ -74,6 +74,15 @@ type GetSkillDetailResponseBodyData struct {
 	//
 	// Sample description to illustrate the purpose of the resource
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The display name of the skill. This value is null if not configured.
+	//
+	// if can be null:
+	// true
+	//
+	// example:
+	//
+	// Code Review Assistant
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// The total number of downloads.
 	//
 	// example:
@@ -174,6 +183,10 @@ func (s *GetSkillDetailResponseBodyData) GetDescription() *string {
 	return s.Description
 }
 
+func (s *GetSkillDetailResponseBodyData) GetDisplayName() *string {
+	return s.DisplayName
+}
+
 func (s *GetSkillDetailResponseBodyData) GetDownloadCount() *int64 {
 	return s.DownloadCount
 }
@@ -249,6 +262,11 @@ func (s *GetSkillDetailResponseBodyData) SetBizTags(v string) *GetSkillDetailRes
 
 func (s *GetSkillDetailResponseBodyData) SetDescription(v string) *GetSkillDetailResponseBodyData {
 	s.Description = &v
+	return s
+}
+
+func (s *GetSkillDetailResponseBodyData) SetDisplayName(v string) *GetSkillDetailResponseBodyData {
+	s.DisplayName = &v
 	return s
 }
 

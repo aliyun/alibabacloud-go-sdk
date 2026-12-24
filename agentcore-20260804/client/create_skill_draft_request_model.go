@@ -57,6 +57,12 @@ type CreateSkillDraftRequestBody struct {
 	//
 	// Initial version
 	CommitMsg *string `json:"commitMsg,omitempty" xml:"commitMsg,omitempty"`
+	// The display name of the skill. This parameter is optional. The name can be up to 128 Unicode characters in length and cannot contain line breaks or control characters.
+	//
+	// example:
+	//
+	// Code Review Assistant
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// The JSON string of the skill card, which contains the complete skill information.
 	//
 	// example:
@@ -95,6 +101,10 @@ func (s *CreateSkillDraftRequestBody) GetCommitMsg() *string {
 	return s.CommitMsg
 }
 
+func (s *CreateSkillDraftRequestBody) GetDisplayName() *string {
+	return s.DisplayName
+}
+
 func (s *CreateSkillDraftRequestBody) GetSkillCard() *string {
 	return s.SkillCard
 }
@@ -114,6 +124,11 @@ func (s *CreateSkillDraftRequestBody) SetBasedOnVersion(v string) *CreateSkillDr
 
 func (s *CreateSkillDraftRequestBody) SetCommitMsg(v string) *CreateSkillDraftRequestBody {
 	s.CommitMsg = &v
+	return s
+}
+
+func (s *CreateSkillDraftRequestBody) SetDisplayName(v string) *CreateSkillDraftRequestBody {
+	s.DisplayName = &v
 	return s
 }
 

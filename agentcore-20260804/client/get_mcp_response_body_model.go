@@ -1096,6 +1096,8 @@ func (s *GetMcpResponseBodyDataAuthHttpToMcp) Validate() error {
 }
 
 type GetMcpResponseBodyDataDeploymentConfig struct {
+	// Deprecated
+	//
 	// The MCP entry access control.
 	AccessControl *GetMcpResponseBodyDataDeploymentConfigAccessControl `json:"accessControl,omitempty" xml:"accessControl,omitempty" type:"Struct"`
 	// The Agent identity configuration.
@@ -1334,14 +1336,20 @@ func (s *GetMcpResponseBodyDataDeploymentConfig) Validate() error {
 }
 
 type GetMcpResponseBodyDataDeploymentConfigAccessControl struct {
-	// The AgentCore credential referenced when the mode is set to CREDENTIAL.
+	// Deprecated
+	//
+	// The ID of the AgentCore credential referenced when mode is set to CREDENTIAL.
 	//
 	// example:
 	//
 	// credential-id
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
+	// Deprecated
+	//
 	// Specifies whether to enable entry access control.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	// Deprecated
+	//
 	// The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
 	//
 	// example:
@@ -1471,6 +1479,18 @@ type GetMcpResponseBodyDataDeploymentConfigCodeConfiguration struct {
 	//
 	// python3.13
 	Language *string `json:"language,omitempty" xml:"language,omitempty"`
+	// The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This prefix matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. This parameter must be provided together with ossObjectName and is mutually exclusive with codePackageToken. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries, and the platform does not store a copy.
+	//
+	// example:
+	//
+	// agentcore-my-bucket-hz
+	OssBucketName *string `json:"ossBucketName,omitempty" xml:"ossBucketName,omitempty"`
+	// The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and cannot start with / or \. This parameter must be provided together with ossBucketName. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries.
+	//
+	// example:
+	//
+	// mcp/releases/server-v1.zip
+	OssObjectName *string `json:"ossObjectName,omitempty" xml:"ossObjectName,omitempty"`
 }
 
 func (s GetMcpResponseBodyDataDeploymentConfigCodeConfiguration) String() string {
@@ -1493,6 +1513,14 @@ func (s *GetMcpResponseBodyDataDeploymentConfigCodeConfiguration) GetLanguage() 
 	return s.Language
 }
 
+func (s *GetMcpResponseBodyDataDeploymentConfigCodeConfiguration) GetOssBucketName() *string {
+	return s.OssBucketName
+}
+
+func (s *GetMcpResponseBodyDataDeploymentConfigCodeConfiguration) GetOssObjectName() *string {
+	return s.OssObjectName
+}
+
 func (s *GetMcpResponseBodyDataDeploymentConfigCodeConfiguration) SetCodePackageToken(v string) *GetMcpResponseBodyDataDeploymentConfigCodeConfiguration {
 	s.CodePackageToken = &v
 	return s
@@ -1505,6 +1533,16 @@ func (s *GetMcpResponseBodyDataDeploymentConfigCodeConfiguration) SetCommand(v [
 
 func (s *GetMcpResponseBodyDataDeploymentConfigCodeConfiguration) SetLanguage(v string) *GetMcpResponseBodyDataDeploymentConfigCodeConfiguration {
 	s.Language = &v
+	return s
+}
+
+func (s *GetMcpResponseBodyDataDeploymentConfigCodeConfiguration) SetOssBucketName(v string) *GetMcpResponseBodyDataDeploymentConfigCodeConfiguration {
+	s.OssBucketName = &v
+	return s
+}
+
+func (s *GetMcpResponseBodyDataDeploymentConfigCodeConfiguration) SetOssObjectName(v string) *GetMcpResponseBodyDataDeploymentConfigCodeConfiguration {
+	s.OssObjectName = &v
 	return s
 }
 

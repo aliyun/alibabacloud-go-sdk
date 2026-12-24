@@ -51,6 +51,12 @@ type UploadSkillViaOssRequestBody struct {
 	//
 	// Update documentation
 	CommitMsg *string `json:"commitMsg,omitempty" xml:"commitMsg,omitempty"`
+	// The display name of the skill. This parameter is optional. The name can be up to 128 Unicode characters in length and cannot contain line breaks or control characters.
+	//
+	// example:
+	//
+	// Code Review Assistant
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// The name of the OSS object.
 	//
 	// This parameter is required.
@@ -65,7 +71,7 @@ type UploadSkillViaOssRequestBody struct {
 	//
 	// false
 	Overwrite *bool `json:"overwrite,omitempty" xml:"overwrite,omitempty"`
-	// Specifies the target version number for the upload. This parameter is optional and serves as a fallback when no version information is included in the ZIP package.
+	// Specifies the target version for the upload. This parameter is optional and serves as a fallback when the ZIP file does not contain version information.
 	//
 	// example:
 	//
@@ -85,6 +91,10 @@ func (s *UploadSkillViaOssRequestBody) GetCommitMsg() *string {
 	return s.CommitMsg
 }
 
+func (s *UploadSkillViaOssRequestBody) GetDisplayName() *string {
+	return s.DisplayName
+}
+
 func (s *UploadSkillViaOssRequestBody) GetOssObjectName() *string {
 	return s.OssObjectName
 }
@@ -99,6 +109,11 @@ func (s *UploadSkillViaOssRequestBody) GetTargetVersion() *string {
 
 func (s *UploadSkillViaOssRequestBody) SetCommitMsg(v string) *UploadSkillViaOssRequestBody {
 	s.CommitMsg = &v
+	return s
+}
+
+func (s *UploadSkillViaOssRequestBody) SetDisplayName(v string) *UploadSkillViaOssRequestBody {
+	s.DisplayName = &v
 	return s
 }
 

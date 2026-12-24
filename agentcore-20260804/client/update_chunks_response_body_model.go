@@ -24,13 +24,37 @@ type iUpdateChunksResponseBody interface {
 }
 
 type UpdateChunksResponseBody struct {
+	// The stable result code.
+	//
+	// example:
+	//
+	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// 同步返回 COMPLETED 表示本次写入结束，不改变资产原有处理状态；逐项返回 SUCCEEDED 或 FAILED，允许部分成功，不保证整批原子性或并发发布的新结果继承本次修改。无需轮询。
-	Data           *UpdateChunksResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	HttpStatusCode *int32                        `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	Message        *string                       `json:"message,omitempty" xml:"message,omitempty"`
-	RequestId      *string                       `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// true 表示请求已处理，不表示每一项都成功；检查 results 和 failedCount。令牌过期或资源状态等整次拒绝时为 false。
+	// The asset processing status. A synchronous return of COMPLETED indicates that the current write operation is complete, which does not change the original processing status of the asset. SUCCEEDED or FAILED is returned for each item. Partial success is allowed. Atomicity of the entire batch or inheritance of the current modification by concurrently published new results is not guaranteed. Polling is not required.
+	Data *UpdateChunksResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+	// The actual HTTP status code.
+	//
+	// example:
+	//
+	// 200
+	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
+	// The desensitized result description.
+	//
+	// example:
+	//
+	// success
+	Message *string `json:"message,omitempty" xml:"message,omitempty"`
+	// The request tracking ID.
+	//
+	// example:
+	//
+	// 01A00000-0000-0000-0000-000000000001
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// Indicates whether the request is successful. Valid values:
+	//
+	// - true: The request has been processed, but this does not mean that every item is successful. Check results and failedCount.
+	//
+	// - false: The entire request is rejected due to token expiration or resource status.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 }
 
@@ -106,41 +130,41 @@ func (s *UpdateChunksResponseBody) Validate() error {
 }
 
 type UpdateChunksResponseBodyData struct {
-	// 处理目标资产。
+	// The target asset for processing.
 	//
 	// example:
 	//
 	// asset-001
 	AssetId *string `json:"assetId,omitempty" xml:"assetId,omitempty"`
-	// UpdateChunk 或 UpdateChunks 返回的逐项结果。同步启停直接返回最终结果；异步内容编辑返回受理结果，幂等重放返回已记录的请求结果。文档当前状态通过 GetAsset 查询，GetAsset 不返回此字段。逐项结果不由接口顶层 success 表示。
+	// The item-by-item results returned by UpdateChunk or UpdateChunks. Synchronous enablement or disablement directly returns the final results. Asynchronous content editing returns the acceptance results, and idempotent replay returns the recorded request results. You can query the current status of the document by calling GetAsset. GetAsset does not return this field. The item-by-item results are not represented by the top-level success of the API operation.
 	ChunkUpdate *UpdateChunksResponseBodyDataChunkUpdate `json:"chunkUpdate,omitempty" xml:"chunkUpdate,omitempty" type:"Struct"`
-	// 目标知识库。
+	// The target knowledge base.
 	//
 	// example:
 	//
 	// kb-001
 	KnowledgeBaseId *string `json:"knowledgeBaseId,omitempty" xml:"knowledgeBaseId,omitempty"`
-	// 当前处理的脱敏错误摘要。
+	// The desensitized error summary of the current processing.
 	LastError *UpdateChunksResponseBodyDataLastError `json:"lastError,omitempty" xml:"lastError,omitempty" type:"Struct"`
-	// 考虑禁用和墓碑后的已发布结果可用性。
+	// Indicates whether the published result is available after considering disablement and tombstones.
 	//
 	// example:
 	//
 	// true
 	PublishedResultAvailable *bool `json:"publishedResultAvailable,omitempty" xml:"publishedResultAvailable,omitempty"`
-	// UpdateChunk 或 UpdateChunks 的受理或执行结果；同步 Chunk 启停响应的 COMPLETED 仅表示本次写入结束，不改变资产原处理状态。异步内容编辑的受理和幂等重放结果不代表文档当前状态，文档状态通过 GetAsset 查询。
+	// The acceptance or execution result of UpdateChunk or UpdateChunks. The COMPLETED status in the synchronous chunk enablement or disablement response only indicates that the current write operation is complete, which does not change the original processing status of the asset. The acceptance and idempotent replay results of asynchronous content editing do not represent the current status of the document. You can query the document status by calling GetAsset.
 	//
 	// example:
 	//
-	// PENDING
+	// COMPLETED
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// ISO 8601 UTC 时间。
+	// The update time in ISO 8601 UTC format.
 	//
 	// example:
 	//
 	// 2026-10-27T02:05:00Z
 	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// 目标工作空间。
+	// The target workspace.
 	//
 	// example:
 	//
@@ -243,27 +267,27 @@ func (s *UpdateChunksResponseBodyData) Validate() error {
 }
 
 type UpdateChunksResponseBodyDataChunkUpdate struct {
-	// 仅异步内容编辑返回原 UpdateChunk 的 clientToken，用于幂等重试；GetAsset 不接收或返回 clientToken。纯启停不创建异步回执。同一资产内不同参数复用同 token 返回 IdempotencyConflict。
+	// The client token of the original UpdateChunk. This is returned only for asynchronous content editing and is used for idempotent retries. GetAsset does not receive or return clientToken. Pure enablement or disablement does not create asynchronous receipts. If the same token is reused for different parameters within the same asset, IdempotencyConflict is returned.
 	//
 	// example:
 	//
 	// chunk-update-001
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-	// 预留的幂等结果保留截止时间，当前未输出；不作为文档状态查询或自动重试的依据。
+	// The reserved expiration time for idempotent result retention. This field is not currently output and cannot be used as the basis for document status queries or automatic retries.
 	//
 	// example:
 	//
 	// 2026-11-03T02:05:00Z
 	ExpiresAt *string `json:"expiresAt,omitempty" xml:"expiresAt,omitempty"`
-	// 本次 FAILED 项数量；异步内容编辑仍为 ACCEPTED 时，不能将 0 视为修改成功。
+	// The number of FAILED items in this request. When the asynchronous content editing is still ACCEPTED, 0 cannot be regarded as a successful modification.
 	//
 	// example:
 	//
 	// 0
 	FailedCount *int32 `json:"failedCount,omitempty" xml:"failedCount,omitempty"`
-	// 本次 UpdateChunk 或 UpdateChunks 的逐项结果。纯启停同步返回 SUCCEEDED/FAILED，批量允许部分成功；内容编辑先返回 ACCEPTED，幂等重放可返回已记录的处理结果。当前文档是否完成通过 GetAsset 的 status 判断。逐项结果与顶层 success 独立。
+	// The item-by-item results of the current UpdateChunk or UpdateChunks. Pure enablement or disablement synchronously returns SUCCEEDED or FAILED, and partial success is allowed for batch operations. Content editing first returns ACCEPTED, and idempotent replay may return the recorded processing results. You can determine whether the current document is completed based on the status returned by GetAsset. The item-by-item results are independent of the top-level success.
 	Results []*UpdateChunksResponseBodyDataChunkUpdateResults `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
-	// 本次提交的 Chunk 数量；UpdateChunk 为 1，UpdateChunks 为 1 至 100。
+	// The number of chunks submitted in this request. The value is 1 for UpdateChunk, and 1 to 100 for UpdateChunks.
 	//
 	// example:
 	//
@@ -338,25 +362,37 @@ func (s *UpdateChunksResponseBodyDataChunkUpdate) Validate() error {
 }
 
 type UpdateChunksResponseBodyDataChunkUpdateResults struct {
-	// 本次修改的目标序号。
+	// The target sequence number for this update.
 	//
 	// example:
 	//
 	// 1
 	ChunkSeq *int32 `json:"chunkSeq,omitempty" xml:"chunkSeq,omitempty"`
-	// 失败时的脱敏原因；不包含内部任务、执行或物理存储标识。
+	// The desensitized reason for the failure. It does not contain internal task, execution, or physical storage identifiers.
 	//
 	// example:
 	//
-	// 目标 Chunk 不存在。
+	// The target chunk does not exist
 	FailureReason *string `json:"failureReason,omitempty" xml:"failureReason,omitempty"`
-	// ACCEPTED 表示内容编辑已受理但未完成；SUCCEEDED 表示纯启停已写入请求开始确定的目标或内容编辑已发布；不承诺并发发布的新结果继承启停。FAILED 表示该项未完成。
+	// The status of the item. Valid values:
+	//
+	// - ACCEPTED: The content editing has been accepted but not completed.
+	//
+	// - SUCCEEDED: The pure enablement or disablement has been written to the target determined at the start of the request, or the content editing has been published. It is not guaranteed that concurrently published new results inherit the enablement or disablement.
+	//
+	// - FAILED: The item is not completed.
 	//
 	// example:
 	//
-	// ACCEPTED
+	// SUCCEEDED
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// 仅终态返回：SUCCEEDED 为 true，FAILED 为 false；ACCEPTED 时不返回，不能将已受理当成写入成功。与表示请求受理或查询成功的接口顶层 success 独立。
+	// Indicates whether the item is executed successfully. This is returned only in the final state. Valid values:
+	//
+	// - true: The status is SUCCEEDED.
+	//
+	// - false: The status is FAILED.
+	//
+	// This field is not returned when the status is ACCEPTED. An accepted status cannot be regarded as a successful write. This field is independent of the top-level success that indicates request acceptance or query success.
 	//
 	// example:
 	//
@@ -413,17 +449,17 @@ func (s *UpdateChunksResponseBodyDataChunkUpdateResults) Validate() error {
 }
 
 type UpdateChunksResponseBodyDataLastError struct {
-	// 稳定的产品错误码；不返回内部任务标识、堆栈或存储地址。
+	// The stable product error code. It does not return internal task identifiers, stacks, or storage addresses.
 	//
 	// example:
 	//
 	// ProcessingFailed
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// 可向用户展示的脱敏错误摘要。
+	// The desensitized error summary that can be displayed to users.
 	//
 	// example:
 	//
-	// 文件解析失败。
+	// File parsing failed
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 }
 

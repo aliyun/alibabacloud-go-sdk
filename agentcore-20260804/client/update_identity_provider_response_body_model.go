@@ -128,17 +128,17 @@ func (s *UpdateIdentityProviderResponseBody) Validate() error {
 type UpdateIdentityProviderResponseBodyData struct {
 	// The actual upstream configuration. The actual SAML configuration is read back on demand only in GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
 	Configuration *UpdateIdentityProviderResponseBodyDataConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty" type:"Struct"`
-	// General CRUD operations support DingTalk, Feishu, and CustomSSO. SP queries support only CustomSSO. The SCIM path uses the CustomSSO shared pool.
+	// The type of the external identity provider. DingTalk indicates DingTalk, Feishu indicates Lark, WeCom indicates WeCom, and CustomSSO indicates custom single sign-on.
 	//
 	// example:
 	//
 	// CustomSSO
 	IdentityProviderType *string `json:"identityProviderType,omitempty" xml:"identityProviderType,omitempty"`
-	// Do not pass true during CustomSSO initialization. A valid SAML configuration must be saved before enabling. Disabling it does not delete the configuration. In the event of an asynchronous failure, this expected value does not indicate that it has taken effect upstream.
+	// Specifies the expected value of the saved logon switch. Disabling logon retains the existing SAML or OIDC configurations and does not disable SCIM. If an asynchronous update fails, this value alone cannot prove that the upstream configuration has taken effect.
 	LoginEnabled *bool `json:"loginEnabled,omitempty" xml:"loginEnabled,omitempty"`
-	// The security summary of the expected configuration, which does not include credentials. The original SAML fields and their meanings are retained.
+	// The OIDC public configuration summary.
 	Oidc *UpdateIdentityProviderResponseBodyDataOidc `json:"oidc,omitempty" xml:"oidc,omitempty" type:"Struct"`
-	// The logon protocol for CustomSSO. Currently, only SAML is supported. You can pass SAML when saving the SAML configuration. You can omit this parameter if you only modify loginEnabled. DingTalk and Feishu do not accept this field.
+	// The logon protocol currently used by CustomSSO. Valid values: SAML and OIDC.
 	//
 	// example:
 	//
@@ -152,9 +152,9 @@ type UpdateIdentityProviderResponseBodyData struct {
 	//
 	// READY
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// Specifies whether synchronization is enabled. Do not pass true during CustomSSO initialization. You can only update this value later by calling UpdateIdentityProviderSCIM. Evaluate the result in combination with operationStatus.
+	// Specifies the expected value of the address book synchronization switch. WeCom requires an address book callback to receive incremental events. Do not set this parameter to true during CustomSSO initialization. You can only update this value later by calling UpdateIdentityProviderSCIM, and you must determine the result based on operationStatus.
 	SyncEnabled *bool `json:"syncEnabled,omitempty" xml:"syncEnabled,omitempty"`
-	// Follows the definition of the department-based synchronization scope. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically execute full synchronization.
+	// The saved synchronization scope for DingTalk or Lark. WeCom does not support synchronization for specified departments.
 	SyncScope *UpdateIdentityProviderResponseBodyDataSyncScope `json:"syncScope,omitempty" xml:"syncScope,omitempty" type:"Struct"`
 	// Required. The ID of the destination workspace. The region of the request must be the same as the region of the destination workspace.
 	//
@@ -362,67 +362,67 @@ func (s *UpdateIdentityProviderResponseBodyDataConfiguration) Validate() error {
 }
 
 type UpdateIdentityProviderResponseBodyDataOidc struct {
-	// The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+	// The authorization endpoint.
 	//
 	// example:
 	//
 	// https://idp.example.com/authorize
 	AuthorizationEndpoint *string `json:"authorizationEndpoint,omitempty" xml:"authorizationEndpoint,omitempty"`
-	// The default value is client_secret_post. If the value is none, PKCE must be enabled.
+	// The client authentication method.
 	//
 	// example:
 	//
 	// client_secret_post
 	ClientAuthMethod *string `json:"clientAuthMethod,omitempty" xml:"clientAuthMethod,omitempty"`
-	// The client identifier registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.
+	// The client ID of the external IdP.
 	//
 	// example:
 	//
 	// example-client
 	ClientId *string `json:"clientId,omitempty" xml:"clientId,omitempty"`
-	// The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually entered endpoints.
+	// The OIDC Discovery URL.
 	//
 	// example:
 	//
 	// https://idp.example.com/.well-known/openid-configuration
 	DiscoveryEndpoint *string `json:"discoveryEndpoint,omitempty" xml:"discoveryEndpoint,omitempty"`
-	// The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.
+	// OIDC Issuer
 	//
 	// example:
 	//
 	// https://idp.example.com
 	Issuer *string `json:"issuer,omitempty" xml:"issuer,omitempty"`
-	// The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+	// The JWKS URL.
 	//
 	// example:
 	//
 	// https://idp.example.com/jwks
 	JwksUri *string `json:"jwksUri,omitempty" xml:"jwksUri,omitempty"`
-	// Specifies whether PKCE is enabled. The default value is true. This parameter must be set to true when no client authentication is used.
+	// Specifies whether to enable PKCE.
 	//
 	// example:
 	//
 	// true
 	PkceRequired *bool `json:"pkceRequired,omitempty" xml:"pkceRequired,omitempty"`
-	// The array of strings. It must include openid. The default values are openid, profile, and email.
+	// OIDC Scopes
 	//
 	// example:
 	//
 	// ["openid","profile","email"]
 	Scopes []*string `json:"scopes,omitempty" xml:"scopes,omitempty" type:"Repeated"`
-	// The claim name in the ID token used to match the SCIM externalId. If omitted during the initial configuration, the default value is sub. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, while oidcConfiguration returns the actual upstream value, which may be empty.
+	// The claim associated with the logon user.
 	//
 	// example:
 	//
 	// oid
 	SsoMappingClaim *string `json:"ssoMappingClaim,omitempty" xml:"ssoMappingClaim,omitempty"`
-	// The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+	// The token endpoint.
 	//
 	// example:
 	//
 	// https://idp.example.com/token
 	TokenEndpoint *string `json:"tokenEndpoint,omitempty" xml:"tokenEndpoint,omitempty"`
-	// The optional absolute HTTPS URL in manual mode. Do not specify this parameter in discovery mode.
+	// The UserInfo endpoint.
 	//
 	// example:
 	//

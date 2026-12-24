@@ -188,6 +188,15 @@ type ListSkillsResponseBodyDataPageItems struct {
 	//
 	// A sample description used to explain the purpose of the resource
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The display name of the skill. The value is null if not configured.
+	//
+	// if can be null:
+	// true
+	//
+	// example:
+	//
+	// Code Review Assistant
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// The total number of downloads.
 	//
 	// example:
@@ -280,6 +289,10 @@ func (s *ListSkillsResponseBodyDataPageItems) GetDescription() *string {
 	return s.Description
 }
 
+func (s *ListSkillsResponseBodyDataPageItems) GetDisplayName() *string {
+	return s.DisplayName
+}
+
 func (s *ListSkillsResponseBodyDataPageItems) GetDownloadCount() *int64 {
 	return s.DownloadCount
 }
@@ -347,6 +360,11 @@ func (s *ListSkillsResponseBodyDataPageItems) SetBizTags(v string) *ListSkillsRe
 
 func (s *ListSkillsResponseBodyDataPageItems) SetDescription(v string) *ListSkillsResponseBodyDataPageItems {
 	s.Description = &v
+	return s
+}
+
+func (s *ListSkillsResponseBodyDataPageItems) SetDisplayName(v string) *ListSkillsResponseBodyDataPageItems {
+	s.DisplayName = &v
 	return s
 }
 
