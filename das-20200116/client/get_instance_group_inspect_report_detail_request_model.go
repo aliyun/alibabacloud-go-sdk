@@ -18,13 +18,13 @@ type iGetInstanceGroupInspectReportDetailRequest interface {
 }
 
 type GetInstanceGroupInspectReportDetailRequest struct {
-	// The ID of the agent that the user purchased.
+	// The ID of the purchased agent.
 	//
 	// example:
 	//
 	// ag-472T0DxtmjIxxxxx
 	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
-	// The ID of the operations report.
+	// The O&M report ID.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type GetInstanceGroupInspectReportDetailRequest struct {
 	//
 	// 13f52040-5a6e-42c3-bb84-051f5d6d****
 	ReportId *string `json:"ReportId,omitempty" xml:"ReportId,omitempty"`
-	// The type of the report.
+	// The report type.
 	//
 	// example:
 	//

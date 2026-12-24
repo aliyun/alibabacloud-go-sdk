@@ -135,6 +135,12 @@ type GetInstanceGroupInspectReportListResponseBodyData struct {
 	//
 	// 2026-10-30
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
+	// The aggregated region to which the report belongs. For security daily reports, this value is fixed to cn-shanghai. This parameter is returned only for security daily reports.
+	//
+	// example:
+	//
+	// cn-shanghai
+	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
 	// The diagnosis date. The format is YYYY-MM-DD.
 	//
 	// example:
@@ -147,12 +153,20 @@ type GetInstanceGroupInspectReportListResponseBodyData struct {
 	//
 	// 13f52040-5a6e-42c3-bb84-051f5d6d****
 	ReportId *string `json:"ReportId,omitempty" xml:"ReportId,omitempty"`
-	// The report type. Valid values: daily, weekly, and monthly. Historical data may return null, which is treated as a daily report.
+	// The language of the report, such as zh-CN or en-US. This parameter is returned only for security daily reports.
+	//
+	// example:
+	//
+	// zh-CN
+	ReportLanguage *string `json:"ReportLanguage,omitempty" xml:"ReportLanguage,omitempty"`
+	// The type of the report. Valid values: daily (daily report), weekly (weekly report), and monthly (monthly report). If null is returned for historical data, it is processed as a daily report.
 	//
 	// example:
 	//
 	// monthly
 	ReportType *string `json:"ReportType,omitempty" xml:"ReportType,omitempty"`
+	// The sections enabled for the security daily report. This parameter is returned only for security daily reports.
+	Sections []*string `json:"Sections,omitempty" xml:"Sections,omitempty" type:"Repeated"`
 	// The start date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.
 	//
 	// example:
@@ -183,6 +197,10 @@ func (s *GetInstanceGroupInspectReportListResponseBodyData) GetEndDate() *string
 	return s.EndDate
 }
 
+func (s *GetInstanceGroupInspectReportListResponseBodyData) GetRegion() *string {
+	return s.Region
+}
+
 func (s *GetInstanceGroupInspectReportListResponseBodyData) GetReportDate() *string {
 	return s.ReportDate
 }
@@ -191,8 +209,16 @@ func (s *GetInstanceGroupInspectReportListResponseBodyData) GetReportId() *strin
 	return s.ReportId
 }
 
+func (s *GetInstanceGroupInspectReportListResponseBodyData) GetReportLanguage() *string {
+	return s.ReportLanguage
+}
+
 func (s *GetInstanceGroupInspectReportListResponseBodyData) GetReportType() *string {
 	return s.ReportType
+}
+
+func (s *GetInstanceGroupInspectReportListResponseBodyData) GetSections() []*string {
+	return s.Sections
 }
 
 func (s *GetInstanceGroupInspectReportListResponseBodyData) GetStartDate() *string {
@@ -213,6 +239,11 @@ func (s *GetInstanceGroupInspectReportListResponseBodyData) SetEndDate(v string)
 	return s
 }
 
+func (s *GetInstanceGroupInspectReportListResponseBodyData) SetRegion(v string) *GetInstanceGroupInspectReportListResponseBodyData {
+	s.Region = &v
+	return s
+}
+
 func (s *GetInstanceGroupInspectReportListResponseBodyData) SetReportDate(v string) *GetInstanceGroupInspectReportListResponseBodyData {
 	s.ReportDate = &v
 	return s
@@ -223,8 +254,18 @@ func (s *GetInstanceGroupInspectReportListResponseBodyData) SetReportId(v string
 	return s
 }
 
+func (s *GetInstanceGroupInspectReportListResponseBodyData) SetReportLanguage(v string) *GetInstanceGroupInspectReportListResponseBodyData {
+	s.ReportLanguage = &v
+	return s
+}
+
 func (s *GetInstanceGroupInspectReportListResponseBodyData) SetReportType(v string) *GetInstanceGroupInspectReportListResponseBodyData {
 	s.ReportType = &v
+	return s
+}
+
+func (s *GetInstanceGroupInspectReportListResponseBodyData) SetSections(v []*string) *GetInstanceGroupInspectReportListResponseBodyData {
+	s.Sections = v
 	return s
 }
 

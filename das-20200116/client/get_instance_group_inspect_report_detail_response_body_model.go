@@ -119,7 +119,7 @@ func (s *GetInstanceGroupInspectReportDetailResponseBody) Validate() error {
 }
 
 type GetInstanceGroupInspectReportDetailResponseBodyData struct {
-	// The content of the operations report, which mainly includes the report date and diagnostic details of managed instances.
+	// The content of the O&M report, which mainly includes the report date and the diagnostic details of the managed instances.
 	//
 	// example:
 	//
