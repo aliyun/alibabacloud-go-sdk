@@ -6395,7 +6395,7 @@ func (client *Client) GetStandAloneReports(request *GetStandAloneReportsRequest)
 
 // Summary:
 //
-// Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.
+// Queries the settled credit usage aggregated by session through paging. Inspection and alert analysis records are aggregated by each node execution.
 //
 // @param request - ListAgentUsageConversationsRequest
 //
@@ -6430,6 +6430,10 @@ func (client *Client) ListAgentUsageConversationsWithOptions(request *ListAgentU
 		query["Month"] = request.Month
 	}
 
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
 	if !dara.IsNil(request.Sources) {
 		query["Sources"] = request.Sources
 	}
@@ -6459,7 +6463,7 @@ func (client *Client) ListAgentUsageConversationsWithOptions(request *ListAgentU
 
 // Summary:
 //
-// Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.
+// Queries the settled credit usage aggregated by session through paging. Inspection and alert analysis records are aggregated by each node execution.
 //
 // @param request - ListAgentUsageConversationsRequest
 //
@@ -8768,7 +8772,7 @@ func (client *Client) ModifyInstanceRAGConfig(request *ModifyInstanceRAGConfigRe
 //
 // Description:
 //
-// ### Supported engine
+// ### Supported engines
 //
 // # RDS PostgreSQL
 //
@@ -8846,7 +8850,7 @@ func (client *Client) ModifyInstanceSSLWithOptions(request *ModifyInstanceSSLReq
 //
 // Description:
 //
-// ### Supported engine
+// ### Supported engines
 //
 // # RDS PostgreSQL
 //
@@ -8978,13 +8982,13 @@ func (client *Client) ModifyInstanceStorageConfig(request *ModifyInstanceStorage
 
 // Summary:
 //
-// Modifies the SSL configurations of multiple ApsaraDB RDS AI application instances in batches.
+// Modifies the SSL configurations of multiple RDS AI application instances.
 //
 // Description:
 //
 // ### Supported engines
 //
-// # ApsaraDB RDS for PostgreSQL
+// # RDS PostgreSQL
 //
 // ### Related documentation
 //
@@ -9058,13 +9062,13 @@ func (client *Client) ModifyInstancesSSLWithOptions(tmpReq *ModifyInstancesSSLRe
 
 // Summary:
 //
-// Modifies the SSL configurations of multiple ApsaraDB RDS AI application instances in batches.
+// Modifies the SSL configurations of multiple RDS AI application instances.
 //
 // Description:
 //
 // ### Supported engines
 //
-// # ApsaraDB RDS for PostgreSQL
+// # RDS PostgreSQL
 //
 // ### Related documentation
 //

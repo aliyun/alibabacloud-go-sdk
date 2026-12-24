@@ -19,18 +19,20 @@ type iListAgentUsageConversationsRequest interface {
 	GetModelIds() *string
 	SetMonth(v string) *ListAgentUsageConversationsRequest
 	GetMonth() *string
+	SetPageNumber(v int32) *ListAgentUsageConversationsRequest
+	GetPageNumber() *int32
 	SetSources(v string) *ListAgentUsageConversationsRequest
 	GetSources() *string
 }
 
 type ListAgentUsageConversationsRequest struct {
-	// The UUIDs of the IM channels. Separate multiple values with commas. This parameter takes effect only when the IM source is selected.
+	// The UUIDs of the IM channels. Separate multiple UUIDs with commas (,). This parameter takes effect only when the IM source is selected.
 	//
 	// example:
 	//
 	// c72ca8e4-70f7-4a2a-9a09-c3c35c4738ec
 	ChannelIds *string `json:"ChannelIds,omitempty" xml:"ChannelIds,omitempty"`
-	// The cursor returned by the previous query.
+	// The NextCursor returned by the previous query.
 	//
 	// example:
 	//
@@ -42,7 +44,7 @@ type ListAgentUsageConversationsRequest struct {
 	//
 	// 50
 	Limit *int32 `json:"Limit,omitempty" xml:"Limit,omitempty"`
-	// The model IDs. Separate multiple values with commas. If a match is found, the total consumption of the session or message is displayed.
+	// The model IDs. Separate multiple IDs with commas (,). If a match is found, the total consumption of the session or message is displayed.
 	//
 	// example:
 	//
@@ -54,7 +56,13 @@ type ListAgentUsageConversationsRequest struct {
 	//
 	// 2026-12
 	Month *string `json:"Month,omitempty" xml:"Month,omitempty"`
-	// The sources. Separate multiple values with commas. Valid values: chat, im, scheduled_task, and ai_post.
+	// The page number. Pages start from 1. Maximum value: 2147483647. If you specify this parameter, the corresponding page is directly queried. This parameter cannot be used together with a non-empty Cursor. If this parameter is omitted, cursor-based pagination is used.
+	//
+	// example:
+	//
+	// 2
+	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas (,).
 	//
 	// example:
 	//
@@ -90,6 +98,10 @@ func (s *ListAgentUsageConversationsRequest) GetMonth() *string {
 	return s.Month
 }
 
+func (s *ListAgentUsageConversationsRequest) GetPageNumber() *int32 {
+	return s.PageNumber
+}
+
 func (s *ListAgentUsageConversationsRequest) GetSources() *string {
 	return s.Sources
 }
@@ -116,6 +128,11 @@ func (s *ListAgentUsageConversationsRequest) SetModelIds(v string) *ListAgentUsa
 
 func (s *ListAgentUsageConversationsRequest) SetMonth(v string) *ListAgentUsageConversationsRequest {
 	s.Month = &v
+	return s
+}
+
+func (s *ListAgentUsageConversationsRequest) SetPageNumber(v int32) *ListAgentUsageConversationsRequest {
+	s.PageNumber = &v
 	return s
 }
 

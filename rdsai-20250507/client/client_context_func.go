@@ -4655,7 +4655,7 @@ func (client *Client) GetStandAloneReportsWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.
+// Queries the settled credit usage aggregated by session through paging. Inspection and alert analysis records are aggregated by each node execution.
 //
 // @param request - ListAgentUsageConversationsRequest
 //
@@ -4688,6 +4688,10 @@ func (client *Client) ListAgentUsageConversationsWithContext(ctx context.Context
 
 	if !dara.IsNil(request.Month) {
 		query["Month"] = request.Month
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
 	}
 
 	if !dara.IsNil(request.Sources) {
@@ -6381,7 +6385,7 @@ func (client *Client) ModifyInstanceRAGConfigWithContext(ctx context.Context, tm
 //
 // Description:
 //
-// ### Supported engine
+// ### Supported engines
 //
 // # RDS PostgreSQL
 //
@@ -6533,13 +6537,13 @@ func (client *Client) ModifyInstanceStorageConfigWithContext(ctx context.Context
 
 // Summary:
 //
-// Modifies the SSL configurations of multiple ApsaraDB RDS AI application instances in batches.
+// Modifies the SSL configurations of multiple RDS AI application instances.
 //
 // Description:
 //
 // ### Supported engines
 //
-// # ApsaraDB RDS for PostgreSQL
+// # RDS PostgreSQL
 //
 // ### Related documentation
 //

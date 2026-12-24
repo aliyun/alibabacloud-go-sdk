@@ -18,7 +18,7 @@ type iModifyInstancesSSLResponseBody interface {
 }
 
 type ModifyInstancesSSLResponseBody struct {
-	// The list of instance IDs of the AI applications that were successfully modified.
+	// The instance ID list of the AI applications that were successfully modified.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type ModifyInstancesSSLResponseBody struct {
 	//
 	// 32DEFB4A-xxxx-ADD5-918E4FD7AB8C
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The expiration time of the custom SSL certificate. The time is in the yyyy-MM-dd HH:mm:ss format and in the UTC+8 time zone.
+	// The expiration time of the custom SSL certificate. The time is in the yyyy-MM-dd HH:mm:ss format and displayed in the UTC+8 time zone.
 	//
 	// example:
 	//

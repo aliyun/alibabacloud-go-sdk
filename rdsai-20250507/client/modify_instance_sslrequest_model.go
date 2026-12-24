@@ -32,7 +32,7 @@ type ModifyInstanceSSLRequest struct {
 	//
 	// ra-branch-123456789012abcd
 	BranchName *string `json:"BranchName,omitempty" xml:"BranchName,omitempty"`
-	// The certificate type. Only **custom*	- is supported, which indicates that a custom certificate is used.
+	// The certificate type. Currently, only **custom*	- is supported, which indicates that a custom certificate is used.
 	//
 	// > This parameter is required when **SSLEnabled*	- is set to **1**.
 	//
@@ -54,11 +54,15 @@ type ModifyInstanceSSLRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Specifies whether to enable SSL. Valid values:
+	// Specifies whether to start or shutdown SSL. Valid values:
 	//
-	// 	- **1**: Enabled.
+	// - **1**: Start.
 	//
-	// 	- **0**: Disabled.
+	// - **0**: Shutdown.
+	//
+	// >
+	//
+	// > - If the instance has a system domain name, SSL cannot be shutdown to ensure HTTPS services for the system domain name. If a custom certificate is currently in use, setting SSLEnabled to 0 triggers an automatic switchover to the system certificate (CAType changes to system, and the certificate content is no longer returned). If the system certificate is already in use, it remains unchanged. SSL is shutdown only when SSLEnabled is set to 0 for instances without a system domain name.
 	//
 	// This parameter is required.
 	//

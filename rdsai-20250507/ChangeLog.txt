@@ -1,3 +1,7 @@
+2026-12-24 Version: v3.12.4
+- Update API ListAgentUsageConversations: add request parameters PageNumber.
+
+
 2026-12-15 Version: v3.12.3
 - Update API DescribeAppInstanceAttribute: add response parameters Body.Archived.
 - Update API ListAgentUsageConversations: add response parameters Body.Data.TotalCount.
