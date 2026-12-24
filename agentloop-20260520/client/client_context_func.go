@@ -870,6 +870,10 @@ func (client *Client) CreateExperimentPlanWithContext(ctx context.Context, agent
 		body["datasetId"] = request.DatasetId
 	}
 
+	if !dara.IsNil(request.DatasetVersion) {
+		body["datasetVersion"] = request.DatasetVersion
+	}
+
 	if !dara.IsNil(request.Description) {
 		body["description"] = request.Description
 	}
@@ -6198,6 +6202,10 @@ func (client *Client) UpdateExperimentPlanWithContext(ctx context.Context, agent
 
 	if !dara.IsNil(request.DatasetProject) {
 		body["datasetProject"] = request.DatasetProject
+	}
+
+	if !dara.IsNil(request.DatasetVersion) {
+		body["datasetVersion"] = request.DatasetVersion
 	}
 
 	if !dara.IsNil(request.Description) {

@@ -15,6 +15,8 @@ type iUpdateExperimentPlanRequest interface {
 	GetDatasetId() *string
 	SetDatasetProject(v string) *UpdateExperimentPlanRequest
 	GetDatasetProject() *string
+	SetDatasetVersion(v string) *UpdateExperimentPlanRequest
+	GetDatasetVersion() *string
 	SetDescription(v string) *UpdateExperimentPlanRequest
 	GetDescription() *string
 	SetEvaluators(v []*Evaluator) *UpdateExperimentPlanRequest
@@ -54,6 +56,12 @@ type UpdateExperimentPlanRequest struct {
 	//
 	// agentspace-project
 	DatasetProject *string `json:"datasetProject,omitempty" xml:"datasetProject,omitempty"`
+	// Optional. If omitted, the original value is retained. If an empty string or an explicit null is specified, the system reverts to the current real-time data.
+	//
+	// example:
+	//
+	// v1
+	DatasetVersion *string `json:"datasetVersion,omitempty" xml:"datasetVersion,omitempty"`
 	// The description.
 	//
 	// example:
@@ -130,6 +138,10 @@ func (s *UpdateExperimentPlanRequest) GetDatasetProject() *string {
 	return s.DatasetProject
 }
 
+func (s *UpdateExperimentPlanRequest) GetDatasetVersion() *string {
+	return s.DatasetVersion
+}
+
 func (s *UpdateExperimentPlanRequest) GetDescription() *string {
 	return s.Description
 }
@@ -178,6 +190,11 @@ func (s *UpdateExperimentPlanRequest) SetDatasetId(v string) *UpdateExperimentPl
 
 func (s *UpdateExperimentPlanRequest) SetDatasetProject(v string) *UpdateExperimentPlanRequest {
 	s.DatasetProject = &v
+	return s
+}
+
+func (s *UpdateExperimentPlanRequest) SetDatasetVersion(v string) *UpdateExperimentPlanRequest {
+	s.DatasetVersion = &v
 	return s
 }
 

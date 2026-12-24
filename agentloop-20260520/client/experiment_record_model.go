@@ -21,6 +21,8 @@ type iExperimentRecord interface {
   GetDatasetId() *string 
   SetDatasetProject(v string) *ExperimentRecord
   GetDatasetProject() *string 
+  SetDatasetVersion(v string) *ExperimentRecord
+  GetDatasetVersion() *string 
   SetErrorMessage(v string) *ExperimentRecord
   GetErrorMessage() *string 
   SetEvaluationTaskId(v string) *ExperimentRecord
@@ -94,6 +96,12 @@ type ExperimentRecord struct {
   // 
   // agentspace-project
   DatasetProject *string `json:"datasetProject,omitempty" xml:"datasetProject,omitempty"`
+  // The dataset historical version number.
+  // 
+  // example:
+  // 
+  // v1
+  DatasetVersion *string `json:"datasetVersion,omitempty" xml:"datasetVersion,omitempty"`
   // The error message.
   // 
   // example:
@@ -230,6 +238,10 @@ func (s *ExperimentRecord) GetDatasetProject() *string  {
   return s.DatasetProject
 }
 
+func (s *ExperimentRecord) GetDatasetVersion() *string  {
+  return s.DatasetVersion
+}
+
 func (s *ExperimentRecord) GetErrorMessage() *string  {
   return s.ErrorMessage
 }
@@ -325,6 +337,11 @@ func (s *ExperimentRecord) SetDatasetId(v string) *ExperimentRecord {
 
 func (s *ExperimentRecord) SetDatasetProject(v string) *ExperimentRecord {
   s.DatasetProject = &v
+  return s
+}
+
+func (s *ExperimentRecord) SetDatasetVersion(v string) *ExperimentRecord {
+  s.DatasetVersion = &v
   return s
 }
 

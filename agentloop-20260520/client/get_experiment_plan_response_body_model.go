@@ -15,6 +15,8 @@ type iGetExperimentPlanResponseBody interface {
 	GetCreatedAt() *int64
 	SetDatasetId(v string) *GetExperimentPlanResponseBody
 	GetDatasetId() *string
+	SetDatasetVersion(v string) *GetExperimentPlanResponseBody
+	GetDatasetVersion() *string
 	SetDescription(v string) *GetExperimentPlanResponseBody
 	GetDescription() *string
 	SetEvaluators(v []*Evaluator) *GetExperimentPlanResponseBody
@@ -62,6 +64,12 @@ type GetExperimentPlanResponseBody struct {
 	//
 	// arms_customer_agent_level1
 	DatasetId *string `json:"datasetId,omitempty" xml:"datasetId,omitempty"`
+	// The historical version number of the dataset.
+	//
+	// example:
+	//
+	// v1
+	DatasetVersion *string `json:"datasetVersion,omitempty" xml:"datasetVersion,omitempty"`
 	// The description.
 	//
 	// example:
@@ -162,6 +170,10 @@ func (s *GetExperimentPlanResponseBody) GetDatasetId() *string {
 	return s.DatasetId
 }
 
+func (s *GetExperimentPlanResponseBody) GetDatasetVersion() *string {
+	return s.DatasetVersion
+}
+
 func (s *GetExperimentPlanResponseBody) GetDescription() *string {
 	return s.Description
 }
@@ -226,6 +238,11 @@ func (s *GetExperimentPlanResponseBody) SetCreatedAt(v int64) *GetExperimentPlan
 
 func (s *GetExperimentPlanResponseBody) SetDatasetId(v string) *GetExperimentPlanResponseBody {
 	s.DatasetId = &v
+	return s
+}
+
+func (s *GetExperimentPlanResponseBody) SetDatasetVersion(v string) *GetExperimentPlanResponseBody {
+	s.DatasetVersion = &v
 	return s
 }
 

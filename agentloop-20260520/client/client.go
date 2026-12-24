@@ -1184,6 +1184,10 @@ func (client *Client) CreateExperimentPlanWithOptions(agentSpace *string, reques
 		body["datasetId"] = request.DatasetId
 	}
 
+	if !dara.IsNil(request.DatasetVersion) {
+		body["datasetVersion"] = request.DatasetVersion
+	}
+
 	if !dara.IsNil(request.Description) {
 		body["description"] = request.Description
 	}
@@ -8480,6 +8484,10 @@ func (client *Client) UpdateExperimentPlanWithOptions(agentSpace *string, planId
 
 	if !dara.IsNil(request.DatasetProject) {
 		body["datasetProject"] = request.DatasetProject
+	}
+
+	if !dara.IsNil(request.DatasetVersion) {
+		body["datasetVersion"] = request.DatasetVersion
 	}
 
 	if !dara.IsNil(request.Description) {

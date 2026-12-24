@@ -13,6 +13,8 @@ type iCreateExperimentPlanRequest interface {
 	GetConfig() map[string]interface{}
 	SetDatasetId(v string) *CreateExperimentPlanRequest
 	GetDatasetId() *string
+	SetDatasetVersion(v string) *CreateExperimentPlanRequest
+	GetDatasetVersion() *string
 	SetDescription(v string) *CreateExperimentPlanRequest
 	GetDescription() *string
 	SetEvaluators(v []*Evaluator) *CreateExperimentPlanRequest
@@ -46,6 +48,12 @@ type CreateExperimentPlanRequest struct {
 	//
 	// rca_benckmark_eval
 	DatasetId *string `json:"datasetId,omitempty" xml:"datasetId,omitempty"`
+	// Optional. If missing or blank, the current real-time data is used.
+	//
+	// example:
+	//
+	// v1
+	DatasetVersion *string `json:"datasetVersion,omitempty" xml:"datasetVersion,omitempty"`
 	// The description of the experiment plan.
 	//
 	// example:
@@ -124,6 +132,10 @@ func (s *CreateExperimentPlanRequest) GetDatasetId() *string {
 	return s.DatasetId
 }
 
+func (s *CreateExperimentPlanRequest) GetDatasetVersion() *string {
+	return s.DatasetVersion
+}
+
 func (s *CreateExperimentPlanRequest) GetDescription() *string {
 	return s.Description
 }
@@ -167,6 +179,11 @@ func (s *CreateExperimentPlanRequest) SetConfig(v map[string]interface{}) *Creat
 
 func (s *CreateExperimentPlanRequest) SetDatasetId(v string) *CreateExperimentPlanRequest {
 	s.DatasetId = &v
+	return s
+}
+
+func (s *CreateExperimentPlanRequest) SetDatasetVersion(v string) *CreateExperimentPlanRequest {
+	s.DatasetVersion = &v
 	return s
 }
 

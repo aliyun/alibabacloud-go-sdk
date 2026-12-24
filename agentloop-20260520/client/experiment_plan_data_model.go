@@ -15,6 +15,8 @@ type iExperimentPlanData interface {
   GetCreatedAt() *int64 
   SetDatasetId(v string) *ExperimentPlanData
   GetDatasetId() *string 
+  SetDatasetVersion(v string) *ExperimentPlanData
+  GetDatasetVersion() *string 
   SetDescription(v string) *ExperimentPlanData
   GetDescription() *string 
   SetExperimentCount(v int32) *ExperimentPlanData
@@ -54,6 +56,12 @@ type ExperimentPlanData struct {
   // 
   // dataset-123456
   DatasetId *string `json:"datasetId,omitempty" xml:"datasetId,omitempty"`
+  // The dataset historical version number.
+  // 
+  // example:
+  // 
+  // v1
+  DatasetVersion *string `json:"datasetVersion,omitempty" xml:"datasetVersion,omitempty"`
   // The description.
   // 
   // example:
@@ -130,6 +138,10 @@ func (s *ExperimentPlanData) GetDatasetId() *string  {
   return s.DatasetId
 }
 
+func (s *ExperimentPlanData) GetDatasetVersion() *string  {
+  return s.DatasetVersion
+}
+
 func (s *ExperimentPlanData) GetDescription() *string  {
   return s.Description
 }
@@ -178,6 +190,11 @@ func (s *ExperimentPlanData) SetCreatedAt(v int64) *ExperimentPlanData {
 
 func (s *ExperimentPlanData) SetDatasetId(v string) *ExperimentPlanData {
   s.DatasetId = &v
+  return s
+}
+
+func (s *ExperimentPlanData) SetDatasetVersion(v string) *ExperimentPlanData {
+  s.DatasetVersion = &v
   return s
 }
 

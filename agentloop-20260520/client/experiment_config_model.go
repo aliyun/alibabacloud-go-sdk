@@ -32,15 +32,19 @@ type iExperimentConfig interface {
 }
 
 type ExperimentConfig struct {
-  // The endpoint connector ID, which is required in user or agent mode.
+  // The ID of the endpoint connector. This parameter is required when the mode is set to user or agent.
+  // 
+  // example:
+  // 
+  // otv-odezh-1x1h75w7330v19783f2n4ootvro96751
   EndpointConnectorId *string `json:"endpointConnectorId,omitempty" xml:"endpointConnectorId,omitempty"`
-  // The experiment label (A, B, C, D, or E).
+  // The experiment label (A/B/C/D/E).
   // 
   // example:
   // 
   // A
   Label *string `json:"label,omitempty" xml:"label,omitempty"`
-  // The model name, which can be set to agent for agent scenarios.
+  // The model name. Set this parameter to agent for agent scenarios.
   // 
   // example:
   // 
@@ -60,25 +64,25 @@ type ExperimentConfig struct {
   // 
   // baseline
   Name *string `json:"name,omitempty" xml:"name,omitempty"`
-  // The prompt message template, which supports {{variable name}} placeholders.
+  // The prompt message template. This template supports the {{variable name}} placeholder.
   // 
   // example:
   // 
   // [{"role":"user","content":"Please answer: {{question}}"}]
   PromptTemplate []*PromptTemplateItem `json:"promptTemplate,omitempty" xml:"promptTemplate,omitempty" type:"Repeated"`
-  // The agent request body template, which is required in agent mode and supports {{variable name}} placeholders.
+  // The request body template for the agent. This parameter is required in agent mode and supports the {{variable name}} placeholder.
   // 
   // example:
   // 
   // {"input":"{{question}}"}
   RequestBodyTemplate *string `json:"requestBodyTemplate,omitempty" xml:"requestBodyTemplate,omitempty"`
-  // The agent request header template, which is optional in agent mode and supports {{variable name}} placeholders.
+  // The request header template for the agent. This parameter is optional in agent mode and supports the {{variable name}} placeholder.
   // 
   // example:
   // 
   // {"Content-Type: application/json" }
   RequestHeaderTemplate *string `json:"requestHeaderTemplate,omitempty" xml:"requestHeaderTemplate,omitempty"`
-  // The agent request method. Valid values: POST (default) and GET.
+  // The request method for the agent. Valid values: POST (default) and GET.
   // 
   // example:
   // 
