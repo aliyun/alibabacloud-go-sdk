@@ -16,17 +16,7 @@ type iInstanceActiveOpsTask interface {
 }
 
 type InstanceActiveOpsTask struct {
-	// instance active ops task id
-	//
-	// example:
-	//
-	// FF53E96D-3F1A-42F0-8373-1C2B39D72D44
-	InstanceActiveOpsTaskId *string `json:"InstanceActiveOpsTaskId,omitempty" xml:"InstanceActiveOpsTaskId,omitempty"`
-	// the status of instance active ops task
-	//
-	// example:
-	//
-	// RUNNING
+	InstanceActiveOpsTaskId     *string `json:"InstanceActiveOpsTaskId,omitempty" xml:"InstanceActiveOpsTaskId,omitempty"`
 	InstanceActiveOpsTaskStatus *string `json:"InstanceActiveOpsTaskStatus,omitempty" xml:"InstanceActiveOpsTaskStatus,omitempty"`
 }
 

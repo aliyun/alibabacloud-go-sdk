@@ -13,6 +13,8 @@ type iRunInstancesShrinkRequest interface {
 	GetAmount() *int64
 	SetAutoInstallCloudAssistant(v bool) *RunInstancesShrinkRequest
 	GetAutoInstallCloudAssistant() *bool
+	SetAutoInstallSAS(v bool) *RunInstancesShrinkRequest
+	GetAutoInstallSAS() *bool
 	SetAutoReleaseTime(v string) *RunInstancesShrinkRequest
 	GetAutoReleaseTime() *string
 	SetAutoRenew(v bool) *RunInstancesShrinkRequest
@@ -114,6 +116,8 @@ type RunInstancesShrinkRequest struct {
 	Amount *int64 `json:"Amount,omitempty" xml:"Amount,omitempty"`
 	// Specifies whether to automatically install the Cloud Assistant client on the instance.
 	AutoInstallCloudAssistant *bool `json:"AutoInstallCloudAssistant,omitempty" xml:"AutoInstallCloudAssistant,omitempty"`
+	// Specifies whether to install the cloud security component.
+	AutoInstallSAS *bool `json:"AutoInstallSAS,omitempty" xml:"AutoInstallSAS,omitempty"`
 	// The automatic release time of the pay-as-you-go instance. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
 	//
 	// - If the value of seconds (`ss`) is not `00`, the time is automatically set to the start of the current minute (`mm`).
@@ -500,6 +504,10 @@ func (s *RunInstancesShrinkRequest) GetAutoInstallCloudAssistant() *bool {
 	return s.AutoInstallCloudAssistant
 }
 
+func (s *RunInstancesShrinkRequest) GetAutoInstallSAS() *bool {
+	return s.AutoInstallSAS
+}
+
 func (s *RunInstancesShrinkRequest) GetAutoReleaseTime() *string {
 	return s.AutoReleaseTime
 }
@@ -687,6 +695,11 @@ func (s *RunInstancesShrinkRequest) SetAmount(v int64) *RunInstancesShrinkReques
 
 func (s *RunInstancesShrinkRequest) SetAutoInstallCloudAssistant(v bool) *RunInstancesShrinkRequest {
 	s.AutoInstallCloudAssistant = &v
+	return s
+}
+
+func (s *RunInstancesShrinkRequest) SetAutoInstallSAS(v bool) *RunInstancesShrinkRequest {
+	s.AutoInstallSAS = &v
 	return s
 }
 

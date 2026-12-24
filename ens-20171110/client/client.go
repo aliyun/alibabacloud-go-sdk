@@ -23472,6 +23472,10 @@ func (client *Client) RunInstancesWithOptions(tmpReq *RunInstancesRequest, runti
 		query["AutoInstallCloudAssistant"] = request.AutoInstallCloudAssistant
 	}
 
+	if !dara.IsNil(request.AutoInstallSAS) {
+		query["AutoInstallSAS"] = request.AutoInstallSAS
+	}
+
 	if !dara.IsNil(request.AutoReleaseTime) {
 		query["AutoReleaseTime"] = request.AutoReleaseTime
 	}

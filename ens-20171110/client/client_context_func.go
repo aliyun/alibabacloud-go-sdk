@@ -17026,6 +17026,10 @@ func (client *Client) RunInstancesWithContext(ctx context.Context, tmpReq *RunIn
 		query["AutoInstallCloudAssistant"] = request.AutoInstallCloudAssistant
 	}
 
+	if !dara.IsNil(request.AutoInstallSAS) {
+		query["AutoInstallSAS"] = request.AutoInstallSAS
+	}
+
 	if !dara.IsNil(request.AutoReleaseTime) {
 		query["AutoReleaseTime"] = request.AutoReleaseTime
 	}
