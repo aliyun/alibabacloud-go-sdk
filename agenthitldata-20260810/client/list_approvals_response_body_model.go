@@ -117,6 +117,16 @@ func (s *ListApprovalsResponseBody) Validate() error {
 }
 
 type ListApprovalsResponseBodyApprovals struct {
+	// The execution scenario of the agent.
+	//
+	// - Chat
+	//
+	// - ScheduledTask
+	//
+	// example:
+	//
+	// Chat
+	AgentScene *string `json:"AgentScene,omitempty" xml:"AgentScene,omitempty"`
 	// The approval ID. Use this ID to query approval details or process the approval.
 	//
 	// example:
@@ -209,6 +219,10 @@ func (s ListApprovalsResponseBodyApprovals) GoString() string {
 	return s.String()
 }
 
+func (s *ListApprovalsResponseBodyApprovals) GetAgentScene() *string {
+	return s.AgentScene
+}
+
 func (s *ListApprovalsResponseBodyApprovals) GetApprovalReqId() *string {
 	return s.ApprovalReqId
 }
@@ -251,6 +265,11 @@ func (s *ListApprovalsResponseBodyApprovals) GetStatus() *string {
 
 func (s *ListApprovalsResponseBodyApprovals) GetTitle() *string {
 	return s.Title
+}
+
+func (s *ListApprovalsResponseBodyApprovals) SetAgentScene(v string) *ListApprovalsResponseBodyApprovals {
+	s.AgentScene = &v
+	return s
 }
 
 func (s *ListApprovalsResponseBodyApprovals) SetApprovalReqId(v string) *ListApprovalsResponseBodyApprovals {

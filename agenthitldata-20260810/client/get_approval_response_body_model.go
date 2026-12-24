@@ -11,6 +11,8 @@ type iGetApprovalResponseBody interface {
 	GoString() string
 	SetActionPlan(v string) *GetApprovalResponseBody
 	GetActionPlan() *string
+	SetAgentScene(v string) *GetApprovalResponseBody
+	GetAgentScene() *string
 	SetApprovalReqId(v string) *GetApprovalResponseBody
 	GetApprovalReqId() *string
 	SetApprovedAt(v string) *GetApprovalResponseBody
@@ -62,6 +64,16 @@ type GetApprovalResponseBody struct {
 	//
 	// - Call DeleteInstance 1 time (version: 2014-05-26)
 	ActionPlan *string `json:"ActionPlan,omitempty" xml:"ActionPlan,omitempty"`
+	// The execution scenario of the agent.
+	//
+	// - Chat
+	//
+	// - ScheduledTask
+	//
+	// example:
+	//
+	// Chat
+	AgentScene *string `json:"AgentScene,omitempty" xml:"AgentScene,omitempty"`
 	// The ID of the approval ticket. You can use this ID to query the details of the approval ticket or process the approval ticket.
 	//
 	// example:
@@ -202,6 +214,10 @@ func (s *GetApprovalResponseBody) GetActionPlan() *string {
 	return s.ActionPlan
 }
 
+func (s *GetApprovalResponseBody) GetAgentScene() *string {
+	return s.AgentScene
+}
+
 func (s *GetApprovalResponseBody) GetApprovalReqId() *string {
 	return s.ApprovalReqId
 }
@@ -280,6 +296,11 @@ func (s *GetApprovalResponseBody) GetTitle() *string {
 
 func (s *GetApprovalResponseBody) SetActionPlan(v string) *GetApprovalResponseBody {
 	s.ActionPlan = &v
+	return s
+}
+
+func (s *GetApprovalResponseBody) SetAgentScene(v string) *GetApprovalResponseBody {
+	s.AgentScene = &v
 	return s
 }
 
