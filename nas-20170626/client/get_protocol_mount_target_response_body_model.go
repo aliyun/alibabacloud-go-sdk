@@ -18,7 +18,7 @@ type iGetProtocolMountTargetResponseBody interface {
 }
 
 type GetProtocolMountTargetResponseBody struct {
-	// The next token. If the response is truncated, you can use NextToken to send another request to retrieve the remaining results.
+	// The token that is used to retrieve the next page of results when the returned results are truncated.
 	//
 	// example:
 	//
@@ -99,7 +99,7 @@ type GetProtocolMountTargetResponseBodyProtocolMountTarget struct {
 	//
 	// example:
 	//
-	// The description of this protocol service export directory
+	// The description of the protocol service export directory
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The ID of the export directory.
 	//
@@ -107,12 +107,18 @@ type GetProtocolMountTargetResponseBodyProtocolMountTarget struct {
 	//
 	// exp-19abf5beab8d****
 	ExportId *string `json:"ExportId,omitempty" xml:"ExportId,omitempty"`
-	// The fileset ID.
+	// The Fileset ID.
 	//
 	// example:
 	//
 	// fset-299b4ca04de8****
 	FsetId *string `json:"FsetId,omitempty" xml:"FsetId,omitempty"`
+	// The mount target type. Valid values: CPFS-NFS and NFS.
+	//
+	// example:
+	//
+	// CPFS-NFS
+	MountTargetType *string `json:"MountTargetType,omitempty" xml:"MountTargetType,omitempty"`
 	// The path of the queried CPFS directory.
 	//
 	// Format:
@@ -137,9 +143,9 @@ type GetProtocolMountTargetResponseBodyProtocolMountTarget struct {
 	//
 	// Valid values:
 	//
-	// - NFS: NFS file protocol.
+	// - NFS: NFS protocol.
 	//
-	// - SMB: SMB file protocol.
+	// - SMB: SMB protocol.
 	//
 	// - cpfs: The protocol type supported by CPFS file systems.
 	//
@@ -207,6 +213,10 @@ func (s *GetProtocolMountTargetResponseBodyProtocolMountTarget) GetFsetId() *str
 	return s.FsetId
 }
 
+func (s *GetProtocolMountTargetResponseBodyProtocolMountTarget) GetMountTargetType() *string {
+	return s.MountTargetType
+}
+
 func (s *GetProtocolMountTargetResponseBodyProtocolMountTarget) GetPath() *string {
 	return s.Path
 }
@@ -257,6 +267,11 @@ func (s *GetProtocolMountTargetResponseBodyProtocolMountTarget) SetExportId(v st
 
 func (s *GetProtocolMountTargetResponseBodyProtocolMountTarget) SetFsetId(v string) *GetProtocolMountTargetResponseBodyProtocolMountTarget {
 	s.FsetId = &v
+	return s
+}
+
+func (s *GetProtocolMountTargetResponseBodyProtocolMountTarget) SetMountTargetType(v string) *GetProtocolMountTargetResponseBodyProtocolMountTarget {
+	s.MountTargetType = &v
 	return s
 }
 

@@ -99,7 +99,7 @@ type DescribeProtocolMountTargetResponseBodyProtocolMountTargets struct {
 	//
 	// example:
 	//
-	// The description of the protocol service export directory.
+	// 此协议服务导出目录的描述。
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The ID of the protocol service export directory.
 	//
@@ -113,6 +113,12 @@ type DescribeProtocolMountTargetResponseBodyProtocolMountTargets struct {
 	//
 	// fset-1902718ea0ae****
 	FsetId *string `json:"FsetId,omitempty" xml:"FsetId,omitempty"`
+	// The mount target type. Valid values: CPFS-NFS and NFS.
+	//
+	// example:
+	//
+	// CPFS-NFS
+	MountTargetType *string `json:"MountTargetType,omitempty" xml:"MountTargetType,omitempty"`
 	// The exported directory of the protocol service.
 	//
 	// example:
@@ -187,6 +193,10 @@ func (s *DescribeProtocolMountTargetResponseBodyProtocolMountTargets) GetFsetId(
 	return s.FsetId
 }
 
+func (s *DescribeProtocolMountTargetResponseBodyProtocolMountTargets) GetMountTargetType() *string {
+	return s.MountTargetType
+}
+
 func (s *DescribeProtocolMountTargetResponseBodyProtocolMountTargets) GetPath() *string {
 	return s.Path
 }
@@ -241,6 +251,11 @@ func (s *DescribeProtocolMountTargetResponseBodyProtocolMountTargets) SetExportI
 
 func (s *DescribeProtocolMountTargetResponseBodyProtocolMountTargets) SetFsetId(v string) *DescribeProtocolMountTargetResponseBodyProtocolMountTargets {
 	s.FsetId = &v
+	return s
+}
+
+func (s *DescribeProtocolMountTargetResponseBodyProtocolMountTargets) SetMountTargetType(v string) *DescribeProtocolMountTargetResponseBodyProtocolMountTargets {
+	s.MountTargetType = &v
 	return s
 }
 

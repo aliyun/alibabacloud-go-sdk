@@ -21,6 +21,8 @@ type iCreateProtocolMountTargetRequest interface {
 	GetFileSystemId() *string
 	SetFsetId(v string) *CreateProtocolMountTargetRequest
 	GetFsetId() *string
+	SetMountTargetType(v string) *CreateProtocolMountTargetRequest
+	GetMountTargetType() *string
 	SetPath(v string) *CreateProtocolMountTargetRequest
 	GetPath() *string
 	SetProtocolServiceId(v string) *CreateProtocolMountTargetRequest
@@ -104,6 +106,12 @@ type CreateProtocolMountTargetRequest struct {
 	//
 	// fset-1902718ea0ae****
 	FsetId *string `json:"FsetId,omitempty" xml:"FsetId,omitempty"`
+	// The mount target type. Valid values: CPFS-NFS and NFS.
+	//
+	// example:
+	//
+	// CPFS-NFS
+	MountTargetType *string `json:"MountTargetType,omitempty" xml:"MountTargetType,omitempty"`
 	// The path of the CPFS directory to be exported.
 	//
 	// Limits:
@@ -197,6 +205,10 @@ func (s *CreateProtocolMountTargetRequest) GetFsetId() *string {
 	return s.FsetId
 }
 
+func (s *CreateProtocolMountTargetRequest) GetMountTargetType() *string {
+	return s.MountTargetType
+}
+
 func (s *CreateProtocolMountTargetRequest) GetPath() *string {
 	return s.Path
 }
@@ -244,6 +256,11 @@ func (s *CreateProtocolMountTargetRequest) SetFileSystemId(v string) *CreateProt
 
 func (s *CreateProtocolMountTargetRequest) SetFsetId(v string) *CreateProtocolMountTargetRequest {
 	s.FsetId = &v
+	return s
+}
+
+func (s *CreateProtocolMountTargetRequest) SetMountTargetType(v string) *CreateProtocolMountTargetRequest {
+	s.MountTargetType = &v
 	return s
 }
 
