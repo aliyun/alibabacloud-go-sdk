@@ -24,17 +24,17 @@ type iAttachInstancesToNodePoolRequest interface {
 type AttachInstancesToNodePoolRequest struct {
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use `format_disk_option` instead. Valid values:
+	// **[Deprecated]*	- Use format_disk_option instead. Valid values:
 	//
-	// - `true`: equivalent to setting `format_disk_option` to `DataDisk`.
+	// - `true`: equivalent to setting format_disk_option to `DataDisk`.
 	//
-	// - `false`: equivalent to setting `format_disk_option` to `SystemDisk`.
+	// - `false`: equivalent to setting format_disk_option to `SystemDisk`.
 	//
 	// example:
 	//
 	// false
 	FormatDisk *bool `json:"format_disk,omitempty" xml:"format_disk,omitempty"`
-	// The disk formatting method. This parameter is mutually exclusive with `format_disk` set to `true`. Valid values:
+	// The disk formatting method. This parameter is mutually exclusive with format_disk when format_disk is set to `true`. Valid values:
 	//
 	// - `SystemDisk`: No additional initialization is performed. Container runtime data is stored on the system cloud disk or any disk that is already mounted to the relevant directory during import.
 	//
@@ -47,7 +47,7 @@ type AttachInstancesToNodePoolRequest struct {
 	// This option uses the last disk in lexicographical order of device names under `/dev` (NVMe is preferred). Note that nvme9 takes precedence over nvme10. Operating systems with newer kernels such as Alinux 4 cannot guarantee a stable device order.
 	//
 	//
-	// Disks with recognizable file systems during import skip the formatting step and are mounted directly.
+	// Disks with recognizable file systems during import skip the formatting step and are directly mounted.
 	//
 	// example:
 	//
@@ -71,7 +71,7 @@ type AttachInstancesToNodePoolRequest struct {
 	//
 	// example:
 	//
-	// ******
+	// ExampleOnly123!
 	Password *string `json:"password,omitempty" xml:"password,omitempty"`
 }
 

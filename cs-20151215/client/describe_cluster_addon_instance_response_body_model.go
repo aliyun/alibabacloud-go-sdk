@@ -34,19 +34,19 @@ type DescribeClusterAddonInstanceResponseBody struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The state of the add-on. Valid values:
 	//
-	// - initial: The add-on is being installed.
+	// - initial: Installing.
 	//
-	// - active: The add-on is installed.
+	// - active: Installed.
 	//
-	// - unhealthy: The add-on is in an abnormal state.
+	// - unhealthy: Abnormal state.
 	//
-	// - upgrading: The add-on is being upgraded.
+	// - upgrading: Upgrading.
 	//
-	// - updating: The add-on is being updated.
+	// - updating: Updating.
 	//
-	// - deleting: The add-on is being uninstalled.
+	// - deleting: Uninstalling.
 	//
-	// - deleted: The add-on is deleted.
+	// - deleted: Deleted.
 	//
 	// example:
 	//

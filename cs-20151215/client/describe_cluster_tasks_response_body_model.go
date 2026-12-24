@@ -21,6 +21,10 @@ type iDescribeClusterTasksResponseBody interface {
 
 type DescribeClusterTasksResponseBody struct {
 	// The pagination token.
+	//
+	// example:
+	//
+	// 0123456789ab4cde8f0123456789abcd
 	NextToken *string `json:"next_token,omitempty" xml:"next_token,omitempty"`
 	// The pagination information.
 	PageInfo *DescribeClusterTasksResponseBodyPageInfo `json:"page_info,omitempty" xml:"page_info,omitempty" type:"Struct"`
@@ -30,7 +34,7 @@ type DescribeClusterTasksResponseBody struct {
 	//
 	// 0527ac9a-c899-4341-a21a-xxxxxxxxx
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The array of tasks.
+	// The task array.
 	Tasks []*DescribeClusterTasksResponseBodyTasks `json:"tasks,omitempty" xml:"tasks,omitempty" type:"Repeated"`
 }
 
@@ -103,7 +107,7 @@ type DescribeClusterTasksResponseBodyPageInfo struct {
 	//
 	// 1
 	PageNumber *int64 `json:"page_number,omitempty" xml:"page_number,omitempty"`
-	// The number of items per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -163,9 +167,9 @@ type DescribeClusterTasksResponseBodyTasks struct {
 	//
 	// 2022-08-03T10:11:33+08:00
 	Created *string `json:"created,omitempty" xml:"created,omitempty"`
-	// The node fault message.
+	// The task fault message.
 	Error *DescribeClusterTasksResponseBodyTasksError `json:"error,omitempty" xml:"error,omitempty" type:"Struct"`
-	// The task status.
+	// The task state.
 	//
 	// example:
 	//

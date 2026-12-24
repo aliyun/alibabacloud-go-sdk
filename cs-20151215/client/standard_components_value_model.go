@@ -38,23 +38,23 @@ type StandardComponentsValue struct {
 	//
 	// example:
 	//
-	// ***
+	// Sample component feature description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// Specifies whether the component is required for the cluster. Valid values:
 	//
-	// - true: The component is required and must be installed when the cluster is created.
+	// - `true`: The component is required and must be installed when the cluster is created.
 	//
-	// - false: The component is not required. You can install it in the Components module after the cluster is created.
+	// - `false`: The component is optional. After the cluster is created, you can install it by using the component management feature.
 	//
 	// example:
 	//
 	// false
 	Required *string `json:"required,omitempty" xml:"required,omitempty"`
-	// Specifies whether to disable the default installation of the component. When a cluster is created, components required for the cluster are installed. In addition, some components related to logs or routing, such as Ingress, are installed by default. If you do not want to install these components by default, you can set this parameter to disable the default installation. Valid values:
+	// Specifies whether to disable default installation. When a cluster is created, in addition to the required components, some log- or routing-related components such as Ingress are installed by default. If you do not want to install them by default, you can set this parameter to disable default installation. Valid values:
 	//
-	// - true: disables the default installation.
+	// - `true`: Default installation is disabled.
 	//
-	// - false: enables the default installation.
+	// - `false`: Default installation is enabled.
 	//
 	// example:
 	//

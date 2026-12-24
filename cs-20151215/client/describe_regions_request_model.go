@@ -18,7 +18,7 @@ type iDescribeRegionsRequest interface {
 }
 
 type DescribeRegionsRequest struct {
-	// Filters the returned results by language, such as Chinese or English.
+	// Filters the returned results by Chinese or English.
 	//
 	// example:
 	//

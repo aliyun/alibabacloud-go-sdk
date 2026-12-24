@@ -34,13 +34,13 @@ type DescribeClusterAttachScriptsRequest struct {
 	//
 	// Default value: `amd64`.
 	//
-	// > Required when the cluster type is ACK Edge.
+	// > This parameter is required when the cluster type is ACK Edge.
 	//
 	// example:
 	//
 	// amd64
 	Arch *string `json:"arch,omitempty" xml:"arch,omitempty"`
-	// The expiration time of the generated token. The time is in the UNIX timestamp format. For example, 1739980800 indicates 2025-02-20 00:00:00.
+	// The expiration time of the generated token. The value is a UNIX timestamp. For example, 1739980800 indicates 2025-02-20 00:00:00.
 	//
 	// example:
 	//
@@ -48,36 +48,36 @@ type DescribeClusterAttachScriptsRequest struct {
 	Expired *int64 `json:"expired,omitempty" xml:"expired,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use `format_disk_option` instead.
+	// **[Deprecated]*	- Use format_disk_option instead.
 	//
-	// - `true`: Equivalent to setting `format_disk_option` to `DataDisk`.
+	// - `true`: Equivalent to setting format_disk_option to `DataDisk`.
 	//
-	// - `false`: Equivalent to setting `format_disk_option` to `SystemDisk`.
+	// - `false`: Equivalent to setting format_disk_option to `SystemDisk`.
 	//
 	// example:
 	//
 	// false
 	FormatDisk *bool `json:"format_disk,omitempty" xml:"format_disk,omitempty"`
-	// The disk formatting method. This parameter is mutually exclusive with `format_disk` when `format_disk` is set to `true`. Valid values:
+	// The disk formatting method. You cannot specify this parameter when format_disk is set to `true`. Valid values:
 	//
 	// - `SystemDisk`: No additional initialization is performed. Container runtime data is stored on the system cloud disk or any disk that is already mounted to the relevant directory during import.
 	//
 	// - `DataDisk`: If a data cloud disk or local disk is mounted, the last disk is formatted and mounted to store container runtime data.
 	//
-	// - `NodePoolDiskConfig`: Initializes data cloud disks based on the configurations of the imported node pool. Cloud disks and elastic ephemeral disks are matched based on the `disk_name` field of the node pool and the `DiskName` field of the block storage. Local disks are matched sequentially based on the PCI address order. Node pool configurations that do not match any disk are ignored.
+	// - `NodePoolDiskConfig`: Initializes data cloud disks based on the configuration of the imported node pool. Cloud disks and elastic ephemeral disks are matched based on the disk_name field of the node pool and the DiskName field of the block storage. Local disks are matched sequentially by PCI address. Node pool configurations that do not match any disk are ignored.
 	//
 	// 	Warning: The `DataDisk` option is retained only for historical compatibility and is strongly discouraged.
 	//
 	// This option uses the last disk in lexicographical order of device names under `/dev` (NVMe is preferred). Note that nvme9 takes precedence over nvme10. Operating systems with newer kernels such as Alinux 4 cannot guarantee a stable device order.
 	//
 	//
-	// Disks with a recognizable file system during import skip the formatting step and are directly mounted.
+	// Disks with a recognizable file system during import skip the formatting step and are mounted directly.
 	//
 	// example:
 	//
 	// NodePoolDiskConfig
 	FormatDiskOption *string `json:"format_disk_option,omitempty" xml:"format_disk_option,omitempty"`
-	// Specifies whether to retain the instance name when adding an existing instance to the cluster. If you do not retain the instance name, the instance name format is `worker-k8s-for-cs-<clusterid>`. Valid values:
+	// Specifies whether to retain the instance name when you add an existing instance to the cluster. If you do not retain the instance name, the instance name format is `worker-k8s-for-cs-<clusterid>`. Valid values:
 	//
 	// - `true`: Retains the instance name.
 	//
@@ -89,18 +89,23 @@ type DescribeClusterAttachScriptsRequest struct {
 	//
 	// true
 	KeepInstanceName *bool `json:"keep_instance_name,omitempty" xml:"keep_instance_name,omitempty"`
-	// The ID of the node pool. Specifies the node pool to which the node is added.
+	// The node pool ID. When you add a node, you can add the node to a specified node pool.
 	//
 	// > If you do not specify a node pool ID, the node is added to the default node pool by default.
 	//
 	// example:
 	//
 	// np1c9229d9be2d432c93f77a88fca0****
-	NodepoolId   *string `json:"nodepool_id,omitempty" xml:"nodepool_id,omitempty"`
-	OneTimeToken *bool   `json:"one_time_token,omitempty" xml:"one_time_token,omitempty"`
+	NodepoolId *string `json:"nodepool_id,omitempty" xml:"nodepool_id,omitempty"`
+	// Specifies whether to use a one-time cluster access token. Valid values:
+	//
+	// - `true`: The token is revoked after the Kubernetes node addition callback is triggered.
+	//
+	// - `false`: The token is not revoked upon the callback.
+	OneTimeToken *bool `json:"one_time_token,omitempty" xml:"one_time_token,omitempty"`
 	// The access configuration parameters for the node.
 	//
-	// > Required when the cluster type is ACK Edge.
+	// > This parameter is required when the cluster type is ACK Edge.
 	//
 	// example:
 	//

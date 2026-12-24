@@ -22,7 +22,7 @@ type iCreateKubernetesTriggerResponseBody interface {
 }
 
 type CreateKubernetesTriggerResponseBody struct {
-	// The action of the trigger. For example, `redeploy`: Redeploys the resources.
+	// The action of the trigger. For example, `redeploy` indicates redeployment.
 	//
 	// example:
 	//
@@ -40,17 +40,19 @@ type CreateKubernetesTriggerResponseBody struct {
 	//
 	// 111
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The project name of the trigger.
+	// The name of the trigger project.
 	//
 	// example:
 	//
 	// default/test-app
 	ProjectId *string `json:"project_id,omitempty" xml:"project_id,omitempty"`
-	// The type of the trigger. Valid values:
+	// The type of the trigger.
 	//
-	// - `deployment`: The trigger for stateless applications.
+	// Valid values:
 	//
-	// - `application`: The trigger for applications in Hybrid Cloud Application Center.
+	// - `deployment`: the trigger for stateless applications.
+	//
+	// - `application`: the trigger for Hybrid Cloud Application Center applications.
 	//
 	// example:
 	//

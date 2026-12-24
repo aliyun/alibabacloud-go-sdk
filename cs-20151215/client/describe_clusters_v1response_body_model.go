@@ -16,7 +16,7 @@ type iDescribeClustersV1ResponseBody interface {
 }
 
 type DescribeClustersV1ResponseBody struct {
-	// The list of cluster information.
+	// The list of cluster details.
 	Clusters []*DescribeClustersV1ResponseBodyClusters `json:"clusters,omitempty" xml:"clusters,omitempty" type:"Repeated"`
 	// The pagination information.
 	PageInfo *DescribeClustersV1ResponseBodyPageInfo `json:"page_info,omitempty" xml:"page_info,omitempty" type:"Struct"`
@@ -73,13 +73,13 @@ type DescribeClustersV1ResponseBodyClusters struct {
 	//
 	// cluster.local
 	ClusterDomain *string `json:"cluster_domain,omitempty" xml:"cluster_domain,omitempty"`
-	// The ID of the cluster.
+	// The cluster ID.
 	//
 	// example:
 	//
 	// c3fb96524f9274b4495df0f12a6b5****
 	ClusterId *string `json:"cluster_id,omitempty" xml:"cluster_id,omitempty"`
-	// The cluster specifications.
+	// The specification of the cluster.
 	//
 	// example:
 	//
@@ -91,13 +91,13 @@ type DescribeClustersV1ResponseBodyClusters struct {
 	//
 	// Kubernetes
 	ClusterType *string `json:"cluster_type,omitempty" xml:"cluster_type,omitempty"`
-	// The Pod network CIDR block for Flannel network configuration.
+	// The CIDR block for pods in the Flannel network configuration.
 	//
 	// example:
 	//
 	// 172.20.xx.xx/16
 	ContainerCidr *string `json:"container_cidr,omitempty" xml:"container_cidr,omitempty"`
-	// The cluster creation time.
+	// The time when the cluster was created.
 	//
 	// example:
 	//
@@ -109,11 +109,11 @@ type DescribeClustersV1ResponseBodyClusters struct {
 	//
 	// 1.32.1-aliyun.1
 	CurrentVersion *string `json:"current_version,omitempty" xml:"current_version,omitempty"`
-	// Indicates whether deletion protection is enabled for the cluster to prevent accidental deletion through the console or API operations. Valid values:
+	// Indicates whether deletion protection is enabled for the cluster to prevent accidental deletion through the console or API. Valid values:
 	//
-	// - `true`: Deletion protection is enabled. The cluster cannot be deleted through the console or API operations.
+	// - `true`: Deletion protection is enabled. The cluster cannot be deleted through the console or API.
 	//
-	// - `false`: Deletion protection is disabled. The cluster can be deleted through the console or API operations.
+	// - `false`: Deletion protection is disabled. The cluster can be deleted through the console or API.
 	//
 	// example:
 	//
@@ -121,7 +121,7 @@ type DescribeClustersV1ResponseBodyClusters struct {
 	DeletionProtection *bool `json:"deletion_protection,omitempty" xml:"deletion_protection,omitempty"`
 	// Deprecated
 	//
-	// The Docker version of the cluster.
+	// The Docker version used by the cluster.
 	//
 	// example:
 	//
@@ -129,43 +129,45 @@ type DescribeClustersV1ResponseBodyClusters struct {
 	DockerVersion *string `json:"docker_version,omitempty" xml:"docker_version,omitempty"`
 	// Deprecated
 	//
-	// The Ingress Server Load Balancer (SLB) instance in the cluster. Default instance type: guaranteed-performance (slb.s1.small).
+	// The ID of the Server Load Balancer (SLB) instance used for the Ingress in the cluster.
+	//
+	// Default instance type: guaranteed-performance (slb.s1.small).
 	//
 	// example:
 	//
 	// lb-2vcrbmlevo6kjpgch****
 	ExternalLoadbalancerId *string `json:"external_loadbalancer_id,omitempty" xml:"external_loadbalancer_id,omitempty"`
-	// The cluster version. For the Kubernetes versions supported by ACK, see [Kubernetes version overview](https://help.aliyun.com/document_detail/185269.html).
+	// The cluster version. For the Kubernetes versions supported by ACK, see [Overview of Kubernetes versions](https://help.aliyun.com/document_detail/185269.html).
 	//
 	// example:
 	//
 	// 1.32.1-aliyun.1
 	InitVersion *string `json:"init_version,omitempty" xml:"init_version,omitempty"`
-	// The IP protocol stack of the cluster. Valid values:
+	// The IP stack of the cluster. Valid values:
 	//
-	// - `ipv4`: Creates a cluster that supports only the IPv4 protocol stack.
+	// - ipv4: Creates a cluster that supports only the IPv4 stack.
 	//
-	// - `dual`: Creates a cluster that supports the dual-stack IPv4/IPv6 protocol stack.
+	// - dual: Creates a cluster that supports both IPv4 and IPv6 stacks.
 	//
 	// example:
 	//
 	// ipv4
 	IpStack *string `json:"ip_stack,omitempty" xml:"ip_stack,omitempty"`
-	// The cluster maintenance window. This feature takes effect only in ACK managed clusters and ACK Serverless clusters.
+	// The maintenance window of the cluster. This feature takes effect only in ACK managed clusters and ACK Serverless clusters.
 	MaintenanceWindow *MaintenanceWindow `json:"maintenance_window,omitempty" xml:"maintenance_window,omitempty"`
-	// The access addresses of the cluster API server, including the internal network access address and the public network access address.
+	// The access endpoints of the cluster API server, including the internal network access address and the public network access address.
 	//
 	// example:
 	//
 	// {\"api_server_endpoint\":\"\",\"intranet_api_server_endpoint\":\"https://192.168.xx.xx:6443\"}
 	MasterUrl *string `json:"master_url,omitempty" xml:"master_url,omitempty"`
-	// The metadata information of the cluster.
+	// The metadata of the cluster.
 	//
 	// example:
 	//
 	// {\"Addons\":[{\"config\":***}}
 	MetaData *string `json:"meta_data,omitempty" xml:"meta_data,omitempty"`
-	// The cluster name. Fuzzy match is supported.
+	// The cluster name. You can use this parameter to perform a fuzzy search.
 	//
 	// example:
 	//
@@ -193,11 +195,11 @@ type DescribeClustersV1ResponseBodyClusters struct {
 	//
 	// 1.xx.x-aliyun.1
 	NextVersion *string `json:"next_version,omitempty" xml:"next_version,omitempty"`
-	// The automated O&M policy of the cluster.
+	// The cluster auto O&M policy.
 	OperationPolicy *DescribeClustersV1ResponseBodyClustersOperationPolicy `json:"operation_policy,omitempty" xml:"operation_policy,omitempty" type:"Struct"`
 	// Deprecated
 	//
-	// The Private Zone configuration of the cluster. Valid values:
+	// Indicates whether Private Zone is enabled for the cluster. Valid values:
 	//
 	// - `true`: Private Zone is enabled.
 	//
@@ -207,7 +209,7 @@ type DescribeClustersV1ResponseBodyClusters struct {
 	//
 	// false
 	PrivateZone *bool `json:"private_zone,omitempty" xml:"private_zone,omitempty"`
-	// The cluster subtype.
+	// The subtype of the cluster.
 	//
 	// example:
 	//
@@ -215,7 +217,7 @@ type DescribeClustersV1ResponseBodyClusters struct {
 	Profile *string `json:"profile,omitempty" xml:"profile,omitempty"`
 	// The kube-proxy mode. Valid values:
 	//
-	// - `iptables`: The mature and stable kube-proxy mode. Service discovery and load balancing for Kubernetes services are configured by using iptables rules. However, the performance is average and heavily affected by the scale. This mode is suitable for clusters with a small number of services.
+	// - `iptables`: The mature and stable kube-proxy mode. Service discovery and load balancing for Kubernetes services are configured by using iptables rules. This mode provides average performance and is significantly affected by the scale of services. It is suitable for clusters with a small number of services.
 	//
 	// - `ipvs`: The high-performance kube-proxy mode. Service discovery and load balancing for Kubernetes services are configured by using the Linux IPVS module. This mode is suitable for clusters with a large number of services and scenarios that require high-performance load balancing.
 	//
@@ -241,7 +243,7 @@ type DescribeClustersV1ResponseBodyClusters struct {
 	//
 	// sg-2vcgwsrwgt5mp0yi****
 	SecurityGroupId *string `json:"security_group_id,omitempty" xml:"security_group_id,omitempty"`
-	// The service network CIDR block.
+	// The CIDR block for services.
 	//
 	// This parameter is required.
 	//
@@ -249,13 +251,13 @@ type DescribeClustersV1ResponseBodyClusters struct {
 	//
 	// 172.21.xx.xx/20
 	ServiceCidr *string `json:"service_cidr,omitempty" xml:"service_cidr,omitempty"`
-	// The current number of nodes in the cluster, including master nodes and worker nodes.
+	// The current number of nodes in the cluster, including the master node and worker nodes.
 	//
 	// example:
 	//
 	// 5
 	Size *int64 `json:"size,omitempty" xml:"size,omitempty"`
-	// The running status of the cluster. Valid values:
+	// The running state of the cluster. Valid values:
 	//
 	// - `initial`: The cluster is being created.
 	//
@@ -283,7 +285,7 @@ type DescribeClustersV1ResponseBodyClusters struct {
 	//
 	// - `delete_failed`: The cluster failed to be deleted.
 	//
-	// - `waiting`: The cluster is waiting to be connected.
+	// - `waiting`: Waiting for the accessed state.
 	//
 	// - `disconnected`: The cluster is disconnected.
 	//
@@ -293,7 +295,7 @@ type DescribeClustersV1ResponseBodyClusters struct {
 	State *string `json:"state,omitempty" xml:"state,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use container_cidr to obtain the Pod network CIDR block.
+	// **[Deprecated]*	- Use container_cidr to obtain the pod CIDR block.
 	//
 	// example:
 	//
@@ -331,7 +333,7 @@ type DescribeClustersV1ResponseBodyClusters struct {
 	VswitchIds []*string `json:"vswitch_ids,omitempty" xml:"vswitch_ids,omitempty" type:"Repeated"`
 	// Deprecated
 	//
-	// The name of the worker RAM role, which is used to authorize ECS instances as worker nodes of the cluster.
+	// The name of the Resource Access Management (RAM) role for worker nodes, which is used for the authorization of an ECS instance to serve as a worker node in the cluster.
 	//
 	// example:
 	//
@@ -712,7 +714,7 @@ func (s *DescribeClustersV1ResponseBodyClusters) Validate() error {
 }
 
 type DescribeClustersV1ResponseBodyClustersOperationPolicy struct {
-	// The cluster auto-upgrade.
+	// The cluster auto upgrade.
 	ClusterAutoUpgrade *DescribeClustersV1ResponseBodyClustersOperationPolicyClusterAutoUpgrade `json:"cluster_auto_upgrade,omitempty" xml:"cluster_auto_upgrade,omitempty" type:"Struct"`
 }
 
@@ -743,7 +745,7 @@ func (s *DescribeClustersV1ResponseBodyClustersOperationPolicy) Validate() error
 }
 
 type DescribeClustersV1ResponseBodyClustersOperationPolicyClusterAutoUpgrade struct {
-	// The cluster auto-upgrade channel. For more information, see [Upgrade channels](https://help.aliyun.com/document_detail/2712866.html).
+	// The cluster auto upgrade channel. For more information, see [Upgrade channels](https://help.aliyun.com/document_detail/2712866.html).
 	//
 	// Valid values:
 	//
@@ -757,7 +759,7 @@ type DescribeClustersV1ResponseBodyClustersOperationPolicyClusterAutoUpgrade str
 	//
 	// patch
 	Channel *string `json:"channel,omitempty" xml:"channel,omitempty"`
-	// Indicates whether cluster auto-upgrade is enabled.
+	// Indicates whether cluster auto upgrade is enabled.
 	//
 	// example:
 	//
@@ -802,13 +804,13 @@ type DescribeClustersV1ResponseBodyPageInfo struct {
 	//
 	// 3
 	PageNumber *int32 `json:"page_number,omitempty" xml:"page_number,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"page_size,omitempty" xml:"page_size,omitempty"`
-	// The total number of entries.
+	// The total count.
 	//
 	// example:
 	//

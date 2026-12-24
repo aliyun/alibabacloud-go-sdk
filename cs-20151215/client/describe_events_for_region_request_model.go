@@ -34,7 +34,11 @@ type DescribeEventsForRegionRequest struct {
 	//
 	// 50
 	MaxResults *int32 `json:"max_results,omitempty" xml:"max_results,omitempty"`
-	// The pagination token. Set the value to the next_token value returned by the previous API call.
+	// The pagination token. Set the value to the next_token value returned from the previous API call.
+	//
+	// example:
+	//
+	// 0123456789ab4cde8f0123456789abcd
 	NextToken *string `json:"next_token,omitempty" xml:"next_token,omitempty"`
 	// The page number.
 	//
@@ -42,7 +46,7 @@ type DescribeEventsForRegionRequest struct {
 	//
 	// 1
 	PageNumber *int64 `json:"page_number,omitempty" xml:"page_number,omitempty"`
-	// The maximum number of results to display per page.
+	// The maximum number of results to display on each page.
 	//
 	// Valid values: 1 to 100.
 	//

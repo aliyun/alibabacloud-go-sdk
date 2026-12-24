@@ -72,7 +72,7 @@ func (s *DescribePolicyInstancesResponse) Validate() error {
 }
 
 type DescribePolicyInstancesResponseBody struct {
-	// The UID of the policy instance enforcer.
+	// The UID of the policy instance implementer.
 	//
 	// example:
 	//
@@ -120,11 +120,15 @@ type DescribePolicyInstancesResponseBody struct {
 	//
 	// low
 	PolicySeverity *string `json:"policy_severity,omitempty" xml:"policy_severity,omitempty"`
-	// The enforcement scope of the policy instance. A value of "*" indicates all namespaces in the cluster. Otherwise, the names of the target namespaces are returned, separated by commas (,).
+	// The enforcement scope of the policy instance.
+	//
+	// A value of 	- indicates all namespaces in the cluster.
+	//
+	// Otherwise, the names of the affected namespaces are returned. Multiple namespaces are separated by commas (,).
 	//
 	// example:
 	//
-	// *
+	// nwnyxfi
 	PolicyScope *string `json:"policy_scope,omitempty" xml:"policy_scope,omitempty"`
 	// The governance action of the rule. Valid values:
 	//
@@ -138,7 +142,7 @@ type DescribePolicyInstancesResponseBody struct {
 	PolicyAction *string `json:"policy_action,omitempty" xml:"policy_action,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- The creation time. Do not use this parameter.
+	// **[Deprecated]*	- The creation time. Do not use this field.
 	//
 	// example:
 	//
@@ -146,7 +150,7 @@ type DescribePolicyInstancesResponseBody struct {
 	Created *string `json:"Created,omitempty" xml:"Created,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- The update time. Do not use this parameter.
+	// **[Deprecated]*	- The update time. Do not use this field.
 	//
 	// example:
 	//
@@ -154,7 +158,7 @@ type DescribePolicyInstancesResponseBody struct {
 	Updated *string `json:"Updated,omitempty" xml:"Updated,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- The resource ID. Do not use this parameter.
+	// **[Deprecated]*	- The resource ID. Do not use this field.
 	//
 	// example:
 	//
@@ -162,7 +166,7 @@ type DescribePolicyInstancesResponseBody struct {
 	ResourceId *string `json:"resource_id,omitempty" xml:"resource_id,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- The count of processed violations in the cluster. Do not use this parameter.
+	// **[Deprecated]*	- The count of processed violations in the cluster. Do not use this field.
 	//
 	// example:
 	//
@@ -170,7 +174,7 @@ type DescribePolicyInstancesResponseBody struct {
 	TotalViolations *int64 `json:"total_violations,omitempty" xml:"total_violations,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- The deletion status. Do not use this parameter.
+	// **[Deprecated]*	- The deletion status. Do not use this field.
 	//
 	// example:
 	//

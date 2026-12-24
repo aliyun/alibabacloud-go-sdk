@@ -22,7 +22,7 @@ type iUpdateNodePoolComponentInstanceRequest interface {
 }
 
 type UpdateNodePoolComponentInstanceRequest struct {
-	// The node component configuration.
+	// The configuration of the node component.
 	Config *UpdateNodePoolComponentInstanceRequestConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
 	// Specifies whether to disable the rolling update. Default value: false. Updating the baseline configuration synchronously triggers a rolling update of the nodes.
 	//
@@ -34,7 +34,7 @@ type UpdateNodePoolComponentInstanceRequest struct {
 	NodeNames []*string `json:"node_names,omitempty" xml:"node_names,omitempty" type:"Repeated"`
 	// The rolling update configuration.
 	RollingPolicy *UpdateNodePoolComponentInstanceRequestRollingPolicy `json:"rolling_policy,omitempty" xml:"rolling_policy,omitempty" type:"Struct"`
-	// The node component version.
+	// The version of the node component.
 	//
 	// example:
 	//
@@ -223,7 +223,7 @@ type UpdateNodePoolComponentInstanceRequestRollingPolicy struct {
 	//
 	// 1
 	MaxParallelism *int64 `json:"max_parallelism,omitempty" xml:"max_parallelism,omitempty"`
-	// The automatic pause policy during the node upgrade process. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.
+	// The automatic pause policy during the node upgrade. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.
 	//
 	// example:
 	//

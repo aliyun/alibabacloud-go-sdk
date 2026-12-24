@@ -50,13 +50,13 @@ type InvokeAgentResponseBody struct {
 	//
 	// InternalError
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The tool output text for the TOOL_CALL_RESULT event, which may be truncated.
+	// The output text of the tool for the TOOL_CALL_RESULT event. The text may be truncated.
 	//
 	// example:
 	//
 	// done
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The incremental fragment of text, reasoning, or tool parameters. Fragments with the same ID are concatenated in order.
+	// The incremental fragment of text, reasoning, or tool parameters. Fragments with the same ID are concatenated in sequence.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type InvokeAgentResponseBody struct {
 	//
 	// m-1
 	ParentMessageId *string `json:"parentMessageId,omitempty" xml:"parentMessageId,omitempty"`
-	// The role of the message. The role is assistant for text messages and tool for tool results.
+	// The role of the message. The role is assistant for current text messages and tool for tool results.
 	//
 	// example:
 	//
@@ -104,19 +104,19 @@ type InvokeAgentResponseBody struct {
 	//
 	// r-1
 	RunId *string `json:"runId,omitempty" xml:"runId,omitempty"`
-	// The session snapshot for the STATE_SNAPSHOT event, which includes sessionId and requestId.
+	// The thread snapshot for the STATE_SNAPSHOT event, which includes sessionId and requestId.
 	//
 	// example:
 	//
 	// {"sessionId":"abcdef0123456789abcdef0123456789","requestId":"req-1"}
 	Snapshot interface{} `json:"snapshot,omitempty" xml:"snapshot,omitempty"`
-	// The thread ID for RUN_STARTED and RUN_FINISHED events. It is consistent with the request and the session snapshot.
+	// The thread ID for RUN_STARTED and RUN_FINISHED events. This ID is consistent with the request and the thread snapshot.
 	//
 	// example:
 	//
 	// abcdef0123456789abcdef0123456789
 	ThreadId *string `json:"threadId,omitempty" xml:"threadId,omitempty"`
-	// The tool invoke ID. It associates TOOL_CALL_START/ARGS/END/RESULT events with approval interrupts.
+	// The tool invoke ID. This ID associates TOOL_CALL_START, ARGS, END, and RESULT events with approval breaks.
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ type InvokeAgentResponseBody struct {
 	//
 	// example_tool
 	ToolCallName *string `json:"toolCallName,omitempty" xml:"toolCallName,omitempty"`
-	// The event type of the SSE data object. For the required fields of each event type, see the response description.
+	// The event type of the Server-Sent Events (SSE) data object. For the required fields of each event type, see the response description.
 	//
 	// This parameter is required.
 	//
@@ -136,7 +136,7 @@ type InvokeAgentResponseBody struct {
 	//
 	// RUN_STARTED
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The extension value of the CUSTOM event, which can be any JSON object or null.
+	// The extension value of the CUSTOM event. The value can be any JSON object or null.
 	//
 	// example:
 	//
@@ -312,7 +312,7 @@ type InvokeAgentResponseBodyOutcome struct {
 	//
 	// [{"id":"i-1","reason":"tool_call_approve","toolCallId":"call-1"}]
 	Interrupts []*InvokeAgentResponseBodyOutcomeInterrupts `json:"interrupts,omitempty" xml:"interrupts,omitempty" type:"Repeated"`
-	// The outcome type. A value of success indicates normal completion, and interrupt indicates waiting for a response. When the value is interrupt, the interrupts array contains at least one item.
+	// The outcome type. A value of success indicates normal completion. A value of interrupt indicates waiting for a response, and the interrupts array contains at least one item.
 	//
 	// This parameter is required.
 	//
@@ -368,7 +368,7 @@ type InvokeAgentResponseBodyOutcomeInterrupts struct {
 	//
 	// 2026-11-04T00:00:00Z
 	ExpiresAt *string `json:"expiresAt,omitempty" xml:"expiresAt,omitempty"`
-	// The interrupt ID, which is used as resume[].interruptId when resuming the run.
+	// The ID of the interrupt. This ID is used as resume[].interruptId when resuming the run.
 	//
 	// This parameter is required.
 	//
@@ -380,9 +380,9 @@ type InvokeAgentResponseBodyOutcomeInterrupts struct {
 	//
 	// example:
 	//
-	// Do you want to proceed?
+	// Execute?
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The optional extension information of the interrupt, which cannot replace tool events.
+	// The optional extension information of the interrupt. This information cannot replace tool events.
 	//
 	// example:
 	//
@@ -396,13 +396,13 @@ type InvokeAgentResponseBodyOutcomeInterrupts struct {
 	//
 	// tool_call_approve
 	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
-	// The JSON Schema for the response. Tool approval requires decision=yes/no, and follow-up questions use strings.
+	// The JSON schema of the response. Tool approval requires decision=yes/no, and follow-up questions use strings.
 	//
 	// example:
 	//
 	// {"type":"object","properties":{"decision":{"type":"string","enum":["yes","no"]}},"required":["decision"]}
 	ResponseSchema map[string]interface{} `json:"responseSchema,omitempty" xml:"responseSchema,omitempty"`
-	// The optional associated tool invoke ID, which is the same as the toolCallId of the preceding TOOL_CALL_START event.
+	// The optional associated tool invoke ID. This ID is the same as the toolCallId of the preceding TOOL_CALL_START event.
 	//
 	// example:
 	//

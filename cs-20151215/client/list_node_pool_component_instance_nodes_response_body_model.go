@@ -20,7 +20,7 @@ type iListNodePoolComponentInstanceNodesResponseBody interface {
 }
 
 type ListNodePoolComponentInstanceNodesResponseBody struct {
-	// The maximum number of records returned in a single response for pagination.
+	// The maximum number of records to return in a single response for pagination.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type ListNodePoolComponentInstanceNodesResponseBody struct {
 	//
 	// 5c0a1c0f91c14c6****
 	NextToken *string `json:"next_token,omitempty" xml:"next_token,omitempty"`
-	// The list of nodes.
+	// The node list.
 	NodeList []*ListNodePoolComponentInstanceNodesResponseBodyNodeList `json:"node_list,omitempty" xml:"node_list,omitempty" type:"Repeated"`
 	// The total number of nodes.
 	//
@@ -100,7 +100,7 @@ func (s *ListNodePoolComponentInstanceNodesResponseBody) Validate() error {
 }
 
 type ListNodePoolComponentInstanceNodesResponseBodyNodeList struct {
-	// The detailed information about the component on the node.
+	// The details object of the component on the node.
 	Component *ListNodePoolComponentInstanceNodesResponseBodyNodeListComponent `json:"component,omitempty" xml:"component,omitempty" type:"Struct"`
 	// The instance ID.
 	//
@@ -163,7 +163,7 @@ func (s *ListNodePoolComponentInstanceNodesResponseBodyNodeList) Validate() erro
 type ListNodePoolComponentInstanceNodesResponseBodyNodeListComponent struct {
 	// The configuration of the node component.
 	Config *ListNodePoolComponentInstanceNodesResponseBodyNodeListComponentConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// The custom configuration revision of the component on the node.
+	// The custom configuration version number of the component on the node.
 	//
 	// example:
 	//

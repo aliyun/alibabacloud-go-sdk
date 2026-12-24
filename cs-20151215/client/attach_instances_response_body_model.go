@@ -16,7 +16,7 @@ type iAttachInstancesResponseBody interface {
 }
 
 type AttachInstancesResponseBody struct {
-	// The list of node addition information.
+	// The list of node addition results.
 	List []*AttachInstancesResponseBodyList `json:"list,omitempty" xml:"list,omitempty" type:"Repeated"`
 	// The task ID.
 	//

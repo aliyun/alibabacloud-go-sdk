@@ -22,11 +22,11 @@ type iListTagResourcesShrinkRequest interface {
 }
 
 type ListTagResourcesShrinkRequest struct {
-	// The token for the next query.
+	// The token used to start the next query.
 	//
 	// example:
 	//
-	// ***
+	// 000
 	NextToken *string `json:"next_token,omitempty" xml:"next_token,omitempty"`
 	// The region ID.
 	//
@@ -36,7 +36,7 @@ type ListTagResourcesShrinkRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"region_id,omitempty" xml:"region_id,omitempty"`
-	// The list of resource IDs to query.
+	// The IDs of the resources to query.
 	//
 	// This parameter is required.
 	//
@@ -44,9 +44,7 @@ type ListTagResourcesShrinkRequest struct {
 	//
 	// ["xxxxx","xxxxxx"]
 	ResourceIdsShrink *string `json:"resource_ids,omitempty" xml:"resource_ids,omitempty"`
-	// The resource type.
-	//
-	// Valid values:
+	// The resource type. Valid values:
 	//
 	// - CLUSTER: cluster.
 	//
@@ -56,11 +54,11 @@ type ListTagResourcesShrinkRequest struct {
 	//
 	// CLUSTER
 	ResourceType *string `json:"resource_type,omitempty" xml:"resource_type,omitempty"`
-	// The list of tags to query. You can specify a maximum of 20 tags.
+	// The tags to query. You can specify up to 20 tags.
 	//
 	// example:
 	//
-	// [{\"key\":\"env\",\"value\",\"dev\"},{\"key\":\"dev\", \"value\":\"IT\"}]
+	// [{"key": "env", "value": "dev"}, {"key": "dev", "value": "IT"}]
 	TagsShrink *string `json:"tags,omitempty" xml:"tags,omitempty"`
 }
 

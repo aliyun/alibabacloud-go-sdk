@@ -20,13 +20,17 @@ type iDescribeClusterTasksRequest interface {
 }
 
 type DescribeClusterTasksRequest struct {
-	// The maximum number of results to return per request.
+	// The maximum number of results to return for a single request.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"max_results,omitempty" xml:"max_results,omitempty"`
-	// The pagination token. Set the value to the next_token parameter value returned from the previous API call.
+	// The query token. Set the value to the next_token value returned from the previous API call.
+	//
+	// example:
+	//
+	// 0123456789ab4cde8f0123456789abcd
 	NextToken *string `json:"next_token,omitempty" xml:"next_token,omitempty"`
 	// The page number.
 	//
@@ -34,7 +38,7 @@ type DescribeClusterTasksRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"page_number,omitempty" xml:"page_number,omitempty"`
-	// The number of items per page.
+	// The number of entries to return on each page.
 	//
 	// example:
 	//

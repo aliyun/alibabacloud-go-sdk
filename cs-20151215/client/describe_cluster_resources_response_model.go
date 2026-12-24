@@ -78,7 +78,7 @@ type DescribeClusterResourcesResponseBody struct {
 	//
 	// cb95aa626a47740afbf6aa099b65****
 	ClusterId *string `json:"cluster_id,omitempty" xml:"cluster_id,omitempty"`
-	// The time when the resource was created.
+	// The resource creation time.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type DescribeClusterResourcesResponseBody struct {
 	//
 	// ngw-wz9sphwk42sdtjixo****
 	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
-	// The resource metadata. For more information about the source information of resources, see [ListStackResources](https://help.aliyun.com/document_detail/133836.html).
+	// The resource information. For more information about the source information of resources, see [ListStackResources](https://help.aliyun.com/document_detail/133836.html).
 	//
 	// example:
 	//
@@ -106,15 +106,15 @@ type DescribeClusterResourcesResponseBody struct {
 	//
 	// - `CREATE_COMPLETE`: The resource is created.
 	//
-	// - `CREATE_FAILED`: The resource failed to be created.
+	// - `CREATE_FAILED`: Resource creation failed.
 	//
 	// - `CREATE_IN_PROGRESS`: The resource is being created.
 	//
-	// - `DELETE_FAILED`: The resource failed to be deleted.
+	// - `DELETE_FAILED`: Resource deletion failed.
 	//
 	// - `DELETE_IN_PROGRESS`: The resource is being deleted.
 	//
-	// - `ROLLBACK_COMPLETE`: The rollback is successful.
+	// - `ROLLBACK_COMPLETE`: The rollback succeeded.
 	//
 	// - `ROLLBACK_FAILED`: The rollback failed.
 	//
@@ -124,7 +124,7 @@ type DescribeClusterResourcesResponseBody struct {
 	//
 	// CREATE_COMPLETE
 	State *string `json:"state,omitempty" xml:"state,omitempty"`
-	// Specifies whether the resource is created by ACK:
+	// Specifies whether the resource is created by ACK. Valid values:
 	//
 	// - 1: The resource is created by ACK.
 	//
@@ -306,13 +306,13 @@ type DescribeClusterResourcesResponseBodyDependencies struct {
 	//
 	// cc5ee03f63e43425cb6f71f1a1756****
 	ClusterId *string `json:"cluster_id,omitempty" xml:"cluster_id,omitempty"`
-	// The type of the dependent resource.
+	// The dependent resource type.
 	//
 	// example:
 	//
 	// ALIYUN::VPC::NatGateway
 	ResourceType *string `json:"resource_type,omitempty" xml:"resource_type,omitempty"`
-	// The instance ID of the dependent resource.
+	// The dependent resource instance ID.
 	//
 	// example:
 	//
@@ -420,7 +420,7 @@ func (s *DescribeClusterResourcesResponseBodyAssociatedObject) Validate() error 
 }
 
 type DescribeClusterResourcesResponseBodyDeleteBehavior struct {
-	// Specifies whether the resource is deleted by default when the cluster is deleted.
+	// Specifies whether the resource is deleted by default when the cluster is deleted. Valid values:
 	//
 	// - true: The resource is deleted by default.
 	//
@@ -430,11 +430,11 @@ type DescribeClusterResourcesResponseBodyDeleteBehavior struct {
 	//
 	// false
 	DeleteByDefault *bool `json:"delete_by_default,omitempty" xml:"delete_by_default,omitempty"`
-	// Specifies whether the default behavior returned in `delete_by_default` can be changed.
+	// Specifies whether the default behavior returned in `delete_by_default` can be changed. Valid values:
 	//
-	// - true: The default behavior can be changed.
+	// - true: The behavior can be changed.
 	//
-	// - false: The default behavior cannot be changed.
+	// - false: The behavior cannot be changed.
 	//
 	// example:
 	//

@@ -40,13 +40,13 @@ type DeleteNodePoolComponentInstanceShrinkRequest struct {
 	//
 	// 1
 	MaxParallelism *int64 `json:"max_parallelism,omitempty" xml:"max_parallelism,omitempty"`
-	// The list of nodes to be rotated. Default value: all nodes.
+	// The list of nodes to rotate. Default value: all nodes.
 	//
 	// example:
 	//
 	// ["cn-hangzhou.10.91.xx.xx"]
 	NodeNamesShrink *string `json:"node_names,omitempty" xml:"node_names,omitempty"`
-	// The automatic pause policy during node upgrades. Valid values:
+	// The auto-pause policy during a node upgrade. Valid values:
 	//
 	// - NotPause
 	//

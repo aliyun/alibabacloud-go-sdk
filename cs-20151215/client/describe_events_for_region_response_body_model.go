@@ -110,7 +110,7 @@ type DescribeEventsForRegionResponseBodyEvents struct {
 	//
 	// npdd89dc2b76c04f14b06774883b******
 	Subject *string `json:"subject,omitempty" xml:"subject,omitempty"`
-	// The time when the event was generated. The time follows the ISO 8601 standard and includes time zone information.
+	// The time when the event was generated. The time is in ISO 8601 format and includes time zone information.
 	//
 	// example:
 	//
@@ -271,7 +271,7 @@ type DescribeEventsForRegionResponseBodyPageInfo struct {
 	//
 	// 1
 	PageNumber *int64 `json:"page_number,omitempty" xml:"page_number,omitempty"`
-	// The maximum number of results to display per page.
+	// The maximum number of results to display on each page.
 	//
 	// example:
 	//

@@ -1,3 +1,7 @@
+2026-12-24 Version: v8.4.0
+- Support API ListSessions.
+
+
 2026-12-02 Version: v8.3.3
 - Update API CreateClusterNodePool: add request parameters body.auto_scaling.priority_policy.
 - Update API CreateClusterNodePool: add request parameters body.auto_scaling.scaling_config.

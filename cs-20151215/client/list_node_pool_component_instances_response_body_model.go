@@ -85,7 +85,7 @@ func (s *ListNodePoolComponentInstancesResponseBody) Validate() error {
 type ListNodePoolComponentInstancesResponseBodyComponentInstances struct {
 	// The configuration of the component.
 	Config *ListNodePoolComponentInstancesResponseBodyComponentInstancesConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// The version number of the component configuration.
+	// The configuration revision of the component.
 	//
 	// example:
 	//

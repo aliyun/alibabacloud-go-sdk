@@ -21,6 +21,10 @@ type DescribeClusterEventsResponseBody struct {
 	// The list of events.
 	Events []*DescribeClusterEventsResponseBodyEvents `json:"events,omitempty" xml:"events,omitempty" type:"Repeated"`
 	// The pagination token.
+	//
+	// example:
+	//
+	// 0123456789ab4cde8f0123456789abcd
 	NextToken *string `json:"next_token,omitempty" xml:"next_token,omitempty"`
 	// The pagination information.
 	PageInfo *DescribeClusterEventsResponseBodyPageInfo `json:"page_info,omitempty" xml:"page_info,omitempty" type:"Struct"`

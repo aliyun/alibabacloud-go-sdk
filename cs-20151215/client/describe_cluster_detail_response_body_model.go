@@ -102,7 +102,7 @@ type iDescribeClusterDetailResponseBody interface {
 }
 
 type DescribeClusterDetailResponseBody struct {
-	// The auto mode configuration.
+	// The intelligent managed mode configuration.
 	AutoMode *DescribeClusterDetailResponseBodyAutoMode `json:"auto_mode,omitempty" xml:"auto_mode,omitempty" type:"Struct"`
 	// The local domain name of the cluster.
 	//
@@ -116,19 +116,19 @@ type DescribeClusterDetailResponseBody struct {
 	//
 	// c82e6987e2961451182edacd74faf****
 	ClusterId *string `json:"cluster_id,omitempty" xml:"cluster_id,omitempty"`
-	// The specifications of the cluster when cluster_type is set to ManagedKubernetes and profile is configured. Valid values:
+	// The specification of the cluster when `cluster_type` is set to `ManagedKubernetes` and `profile` is configured. Valid values:
 	//
-	// - ack.standard: Basic Edition. This is the default value if this parameter is left empty.
+	// - `ack.standard`: Basic Edition. This is the default value if this parameter is left empty.
 	//
-	// - ack.pro.small: Pro Edition.
+	// - `ack.pro.small`: Pro Edition.
 	//
-	// - ack.pro.xlarge: Pro XL.
+	// - `ack.pro.xlarge`: Pro XL.
 	//
-	// - ack.pro.2xlarge: Pro 2XL.
+	// - `ack.pro.2xlarge`: Pro 2XL.
 	//
-	// - ack.pro.4xlarge: Pro 4XL. You must contact customer service to apply for whitelist access.
+	// - `ack.pro.4xlarge`: Pro 4XL. To use this specification, contact customer service to apply for whitelist access.
 	//
-	// Pro XL, Pro 2XL, and Pro 4XL are the three tiers provided by the <props="china">[ACK Pro provisioned control plane](https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane)<props="intl">[ACK Pro provisioned control plane](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane). By pre-allocating and dedicating control plane resources, these tiers ensure consistently high levels of API concurrency and pod scheduling capabilities. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.
+	// Pro XL, Pro 2XL, and Pro 4XL are three tiers provided by the <props="china">[ACK Pro provisioned control plane](https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane)<props="intl">[ACK Pro provisioned control plane](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane). By pre-allocating and dedicating control plane resources, these tiers ensure consistently high levels of API concurrency and pod scheduling capabilities. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.
 	//
 	// For more information about the cluster management fees for Pro Edition and provisioned control plane editions, see <props="china">[Cluster management fees](https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee)<props="intl">[Cluster management fees](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee).
 	//
@@ -138,23 +138,27 @@ type DescribeClusterDetailResponseBody struct {
 	ClusterSpec *string `json:"cluster_spec,omitempty" xml:"cluster_spec,omitempty"`
 	// The cluster type. Valid values:
 	//
-	// - Kubernetes: ACK dedicated cluster.
+	// - `Kubernetes`: ACK dedicated cluster.
 	//
-	// - ManagedKubernetes: ACK ACK cluster, including ACK ACK clusters (Pro Edition and Basic Edition), ACK Serverless clusters (Pro Edition and Basic Edition), ACK Edge clusters (Pro Edition and Basic Edition), and ACK Lingjun clusters (Pro Edition).
 	//
-	// - ExternalKubernetes: registered cluster.
+	//
+	// - `ManagedKubernetes`: ACK ACK clusters, including ACK ACK clusters (Pro Edition and Basic Edition), ACK Serverless clusters (Pro Edition and Basic Edition), ACK Edge clusters (Pro Edition and Basic Edition), and ACK Lingjun clusters (Pro Edition).
+	//
+	//
+	//
+	// - `ExternalKubernetes`: registered cluster.
 	//
 	// example:
 	//
 	// Kubernetes
 	ClusterType *string `json:"cluster_type,omitempty" xml:"cluster_type,omitempty"`
-	// The Pod CIDR block for Flannel network configuration.
+	// The pod CIDR block for Flannel network configuration.
 	//
 	// example:
 	//
 	// 172.20.xx.xx/16
 	ContainerCidr *string `json:"container_cidr,omitempty" xml:"container_cidr,omitempty"`
-	// The control plane configuration for an ACK dedicated cluster.
+	// The control plane configuration for dedicated clusters.
 	ControlPlaneConfig *DescribeClusterDetailResponseBodyControlPlaneConfig `json:"control_plane_config,omitempty" xml:"control_plane_config,omitempty" type:"Struct"`
 	// The connection configuration of the cluster.
 	ControlPlaneEndpointsConfig *DescribeClusterDetailResponseBodyControlPlaneEndpointsConfig `json:"control_plane_endpoints_config,omitempty" xml:"control_plane_endpoints_config,omitempty" type:"Struct"`
@@ -190,13 +194,13 @@ type DescribeClusterDetailResponseBody struct {
 	DockerVersion *string `json:"docker_version,omitempty" xml:"docker_version,omitempty"`
 	// Deprecated
 	//
-	// The instance ID of the Ingress LB for the cluster.
+	// The instance ID of the Server Load Balancer (SLB) used for the cluster Ingress.
 	//
 	// example:
 	//
 	// lb-2zehc05z3b8dwiifh****
 	ExternalLoadbalancerId *string `json:"external_loadbalancer_id,omitempty" xml:"external_loadbalancer_id,omitempty"`
-	// The custom Subject Alternative Names (SANs) for the API server certificate.
+	// The custom Subject Alternative Names (SANs) of the API server certificate.
 	ExtraSans []*string `json:"extra_sans,omitempty" xml:"extra_sans,omitempty" type:"Repeated"`
 	// The initial version of the cluster.
 	//
@@ -204,19 +208,19 @@ type DescribeClusterDetailResponseBody struct {
 	//
 	// 1.32.1-aliyun.1
 	InitVersion *string `json:"init_version,omitempty" xml:"init_version,omitempty"`
-	// The IP protocol stack of the cluster. Valid values:
+	// The IP stack of the cluster. Valid values:
 	//
-	// - ipv4: The cluster supports only the IPv4 protocol stack.
+	// - ipv4: Creates a cluster that supports only the IPv4 stack.
 	//
-	// - dual: The cluster supports both IPv4 and IPv6 protocol stacks.
+	// - dual: Creates a cluster that supports both IPv4 and IPv6 stacks.
 	//
 	// example:
 	//
 	// ipv4
 	IpStack *string `json:"ip_stack,omitempty" xml:"ip_stack,omitempty"`
-	// The maintenance window configuration of the cluster. This parameter takes effect only for managed clusters, namely ACK Pro clusters.
+	// The maintenance window configuration of the cluster. This configuration takes effect only for managed clusters, namely ACK Pro clusters.
 	MaintenanceWindow *MaintenanceWindow `json:"maintenance_window,omitempty" xml:"maintenance_window,omitempty"`
-	// The access endpoint of the cluster, including the internal network access endpoint and the public network access endpoint.
+	// The access endpoints of the cluster, including the internal network access endpoint and the public network access endpoint.
 	//
 	// example:
 	//
@@ -236,7 +240,7 @@ type DescribeClusterDetailResponseBody struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// Deprecated
 	//
-	// The network type of the cluster, such as VPC.
+	// The network type used by the cluster, such as VPC.
 	//
 	// example:
 	//
@@ -248,7 +252,9 @@ type DescribeClusterDetailResponseBody struct {
 	//
 	// 1.xx.x-aliyun.1
 	NextVersion *string `json:"next_version,omitempty" xml:"next_version,omitempty"`
-	// The size of the subnet mask allocated to nodes, which determines the number of IP addresses that can be allocated to each node. This parameter applies only to the Flannel network plugin.
+	// Applicable only to the Flannel network plugin.
+	//
+	// The size of the subnet mask allocated to nodes, which determines the number of IP addresses that can be allocated to each node.
 	//
 	// example:
 	//
@@ -262,43 +268,43 @@ type DescribeClusterDetailResponseBody struct {
 	Parameters map[string]*string `json:"parameters,omitempty" xml:"parameters,omitempty"`
 	// Deprecated
 	//
-	// Specifies whether to enable PrivateZone for the cluster. Valid values:
+	// Specifies whether PrivateZone is enabled for the cluster.
 	//
-	// - `true`: enabled.
+	// Valid values:
 	//
-	// - `false`: disabled.
+	// - `true`: Enabled.
 	//
-	// Default value: false.
+	// - `false`: Disabled.
+	//
+	// Default value: `false`.
 	//
 	// example:
 	//
 	// false
 	PrivateZone *bool `json:"private_zone,omitempty" xml:"private_zone,omitempty"`
-	// The subtype of the cluster. Valid values:
+	// The child class of the cluster.
 	//
-	// - `Default`: ACK managed cluster, including ACK cluster Pro and ACK cluster Basic.
+	// Valid values:
 	//
+	// - `Default`: ACK managed clusters, including ACK cluster Pro Edition and ACK cluster Basic Edition.
 	//
+	// - `Edge`: ACK Edge clusters, including ACK Edge cluster Pro Edition and ACK Edge cluster Basic Edition.
 	//
-	// - `Edge`: ACK Edge cluster, including ACK Edge cluster Pro and ACK Edge cluster Basic.
+	// - `Serverless`: ACK Serverless clusters, including ACK Serverless cluster Pro Edition and ACK Serverless cluster Basic Edition.
 	//
-	//
-	//
-	// - `Serverless`: ACK Serverless cluster, including ACK Serverless cluster Pro and ACK Serverless cluster Basic.
-	//
-	//
-	//
-	// - `Lingjun`: ACK Lingjun cluster, which provides only the Pro edition.
+	// - `Lingjun`: ACK Lingjun clusters, providing only the Pro edition.
 	//
 	// example:
 	//
 	// Default
 	Profile *string `json:"profile,omitempty" xml:"profile,omitempty"`
-	// The kube-proxy mode. Valid values:
+	// The kube-proxy mode.
 	//
-	// - `iptables`: the mature and stable kube-proxy mode. Service discovery and load balancing for Kubernetes Services are configured by using iptables rules. This mode provides average performance and is significantly affected by the cluster scale. It is suitable for clusters with a small number of Services.
+	// Valid values:
 	//
-	// - `ipvs`: the high-performance kube-proxy mode. Service discovery and load balancing for Kubernetes Services are configured by using the Linux IPVS module. This mode is suitable for clusters with a large number of Services and scenarios that require high-performance load balancing.
+	// - `iptables`: Uses the mature and stable kube-proxy mode, where service discovery and load balancing for Kubernetes Services are configured by using iptables rules. This mode provides average performance and is significantly affected by the cluster scale. It is suitable for clusters with a small number of Services.
+	//
+	// - `ipvs`: Uses the high-performance kube-proxy mode, where service discovery and load balancing for Kubernetes Services are configured by using the Linux IPVS module. This mode is suitable for clusters with a large number of Services and scenarios that require high-performance load balancing.
 	//
 	// example:
 	//
@@ -324,7 +330,7 @@ type DescribeClusterDetailResponseBody struct {
 	//
 	// sg-25yq****
 	SecurityGroupId *string `json:"security_group_id,omitempty" xml:"security_group_id,omitempty"`
-	// The CIDR block of the Service network.
+	// The CIDR block of the service network.
 	//
 	// This parameter is required.
 	//
@@ -338,7 +344,7 @@ type DescribeClusterDetailResponseBody struct {
 	//
 	// 5
 	Size *int64 `json:"size,omitempty" xml:"size,omitempty"`
-	// The cluster status. Valid values:
+	// The running status of the cluster. Valid values:
 	//
 	// - `initial`: The cluster is being created.
 	//
@@ -376,13 +382,13 @@ type DescribeClusterDetailResponseBody struct {
 	State *string `json:"state,omitempty" xml:"state,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use container_cidr to obtain the Pod CIDR block. The Pod CIDR block. It must be a valid private CIDR block, specifically one of the following CIDR blocks or their subnets: 10.0.0.0/8, 172.16.0.0/12 to 172.31.0.0/16, and 192.168.0.0/16. It cannot overlap with the CIDR block of the VPC or the CIDR blocks used by existing Kubernetes clusters in the VPC. It cannot be modified after the cluster is created. For more information about cluster network planning, see [Plan CIDR blocks for Kubernetes clusters in a VPC](https://help.aliyun.com/document_detail/~~86500~~).
+	// The Pod CIDR block.
 	//
 	// example:
 	//
 	// 172.20.xx.xx/16
 	SubnetCidr *string `json:"subnet_cidr,omitempty" xml:"subnet_cidr,omitempty"`
-	// The cluster version support policy. The value is case-sensitive. Valid values:
+	// The cluster version support policy. Valid values (case-sensitive):
 	//
 	// - Standard: Standard support.
 	//
@@ -394,7 +400,7 @@ type DescribeClusterDetailResponseBody struct {
 	//
 	// Extended
 	SupportPolicy *string `json:"support_policy,omitempty" xml:"support_policy,omitempty"`
-	// The cluster resource tags.
+	// The resource tags of the cluster.
 	Tags []*Tag `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
 	// The time zone.
 	//
@@ -416,7 +422,7 @@ type DescribeClusterDetailResponseBody struct {
 	VpcId *string `json:"vpc_id,omitempty" xml:"vpc_id,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- To query the vSwitches for the control plane, use vswitch_ids. To query the vSwitches for the data plane, use the vswitch_ids of the node pool. The vSwitch ID.
+	// The vSwitch ID. **[Deprecated]*	- To query the vSwitches for the control plane, use vswitch_ids. To query the vSwitches for the data plane, query the vswitch_ids of the node pool.
 	//
 	// example:
 	//
@@ -424,7 +430,7 @@ type DescribeClusterDetailResponseBody struct {
 	VswitchId *string `json:"vswitch_id,omitempty" xml:"vswitch_id,omitempty"`
 	// The vSwitches for the cluster control plane.
 	VswitchIds []*string `json:"vswitch_ids,omitempty" xml:"vswitch_ids,omitempty" type:"Repeated"`
-	// The name of the RAM role for worker nodes. It is used to authorize ECS instances as worker nodes in the cluster.
+	// The name of the Resource Access Management (RAM) role for worker nodes, which provides authorization for an ECS instance to serve as a worker node in the cluster.
 	//
 	// example:
 	//
@@ -897,7 +903,7 @@ func (s *DescribeClusterDetailResponseBody) Validate() error {
 }
 
 type DescribeClusterDetailResponseBodyAutoMode struct {
-	// Specifies whether auto mode is enabled.
+	// Specifies whether to enable the intelligent managed mode.
 	//
 	// example:
 	//
@@ -927,31 +933,31 @@ func (s *DescribeClusterDetailResponseBodyAutoMode) Validate() error {
 }
 
 type DescribeClusterDetailResponseBodyControlPlaneConfig struct {
-	// Specifies whether auto-renewal is enabled for the node.
+	// Specifies whether to enable auto-renewal for the nodes.
 	//
 	// example:
 	//
 	// true
 	AutoRenew *bool `json:"auto_renew,omitempty" xml:"auto_renew,omitempty"`
-	// The auto-renewal period for the node.
+	// The auto-renewal period for the nodes.
 	//
 	// example:
 	//
 	// 1
 	AutoRenewPeriod *int64 `json:"auto_renew_period,omitempty" xml:"auto_renew_period,omitempty"`
-	// The billing method for the control plane node.
+	// The billing method for the control plane nodes.
 	//
 	// example:
 	//
 	// PrePaid
 	ChargeType *string `json:"charge_type,omitempty" xml:"charge_type,omitempty"`
-	// Specifies whether CloudMonitor is installed on the node.
+	// Specifies whether to install the CloudMonitor agent on the nodes.
 	//
 	// example:
 	//
 	// true
 	CloudMonitorFlags *bool `json:"cloud_monitor_flags,omitempty" xml:"cloud_monitor_flags,omitempty"`
-	// The CPU management policy for the node.
+	// The CPU management policy for the nodes.
 	//
 	// example:
 	//
@@ -975,9 +981,9 @@ type DescribeClusterDetailResponseBodyControlPlaneConfig struct {
 	//
 	// AliyunLinux3
 	ImageType *string `json:"image_type,omitempty" xml:"image_type,omitempty"`
-	// The metadata access configuration for the ECS instance.
+	// The metadata access configuration for the ECS instances.
 	InstanceMetadataOptions *InstanceMetadataOptions `json:"instance_metadata_options,omitempty" xml:"instance_metadata_options,omitempty"`
-	// The instance types of the node.
+	// The instance types of the nodes.
 	InstanceTypes []*string `json:"instance_types,omitempty" xml:"instance_types,omitempty" type:"Repeated"`
 	// The name of the key pair. You must specify either this parameter or login_password.
 	//
@@ -985,19 +991,19 @@ type DescribeClusterDetailResponseBodyControlPlaneConfig struct {
 	//
 	// ack
 	KeyPair *string `json:"key_pair,omitempty" xml:"key_pair,omitempty"`
-	// The service port range for nodes.
+	// The service port range for the nodes.
 	//
 	// example:
 	//
 	// 30000-32767
 	NodePortRange *string `json:"node_port_range,omitempty" xml:"node_port_range,omitempty"`
-	// The subscription period for the node.
+	// The subscription period for the nodes.
 	//
 	// example:
 	//
 	// 1
 	Period *int64 `json:"period,omitempty" xml:"period,omitempty"`
-	// The unit of the subscription period for the node.
+	// The unit of the subscription period for the nodes.
 	//
 	// example:
 	//
@@ -1009,7 +1015,7 @@ type DescribeClusterDetailResponseBodyControlPlaneConfig struct {
 	//
 	// containerd
 	Runtime *string `json:"runtime,omitempty" xml:"runtime,omitempty"`
-	// Specifies whether Alibaba Cloud OS security hardening is enabled.
+	// Specifies whether to enable security hardening for Alibaba Cloud OS.
 	//
 	// example:
 	//
@@ -1021,43 +1027,43 @@ type DescribeClusterDetailResponseBodyControlPlaneConfig struct {
 	//
 	// 3
 	Size *int64 `json:"size,omitempty" xml:"size,omitempty"`
-	// Specifies whether MLPS 2.0 security hardening is enabled.
+	// Specifies whether to enable MLPS 2.0 security hardening.
 	//
 	// example:
 	//
 	// false
 	SocEnabled *bool `json:"soc_enabled,omitempty" xml:"soc_enabled,omitempty"`
-	// Specifies whether performance bursting is enabled for the system cloud disk of the node.
+	// Specifies whether to enable bursting for the system cloud disks of the nodes.
 	//
 	// example:
 	//
 	// true
 	SystemDiskBurstingEnabled *bool `json:"system_disk_bursting_enabled,omitempty" xml:"system_disk_bursting_enabled,omitempty"`
-	// The category of the system cloud disk for the node.
+	// The category of the system cloud disks for the nodes.
 	//
 	// example:
 	//
 	// cloud_essd
 	SystemDiskCategory *string `json:"system_disk_category,omitempty" xml:"system_disk_category,omitempty"`
-	// The performance level of the system cloud disk for the node. This parameter takes effect only for ESSDs.
+	// The performance level of the system cloud disks for the nodes. This parameter takes effect only for ESSDs.
 	//
 	// example:
 	//
 	// PL1
 	SystemDiskPerformanceLevel *string `json:"system_disk_performance_level,omitempty" xml:"system_disk_performance_level,omitempty"`
-	// The provisioned read and write IOPS for the system cloud disk of the node.
+	// The provisioned read and write IOPS for the system cloud disks of the nodes.
 	//
 	// example:
 	//
 	// 1000
 	SystemDiskProvisionedIops *int64 `json:"system_disk_provisioned_iops,omitempty" xml:"system_disk_provisioned_iops,omitempty"`
-	// The size of the system cloud disk for the node. The minimum value is 40.
+	// The size of the system cloud disks for the nodes. Minimum value: 40.
 	//
 	// example:
 	//
 	// 120
 	SystemDiskSize *int64 `json:"system_disk_size,omitempty" xml:"system_disk_size,omitempty"`
-	// The ID of the automatic snapshot policy for the node.
+	// The ID of the automatic snapshot policy for the system cloud disks of the nodes.
 	//
 	// example:
 	//
@@ -1299,7 +1305,7 @@ func (s *DescribeClusterDetailResponseBodyControlPlaneConfig) Validate() error {
 }
 
 type DescribeClusterDetailResponseBodyControlPlaneEndpointsConfig struct {
-	// The internal DNS configuration of the cluster, which applies to ACK managed clusters. The internal domain name is used by node-side system components such as kubelet and kube-proxy to access the API server. If internal domain name access is not enabled, node-side system components access the API server by using the CLB IP address.
+	// The internal DNS configuration of the cluster, which applies to ACK managed clusters. The internal domain name of the cluster is used by node-side system components such as kubelet and kube-proxy to access the API server. If internal domain name access is not enabled, node-side system components access the API server by using the IP address of the CLB instance.
 	InternalDnsConfig *DescribeClusterDetailResponseBodyControlPlaneEndpointsConfigInternalDnsConfig `json:"internal_dns_config,omitempty" xml:"internal_dns_config,omitempty" type:"Struct"`
 	// The load balancing configuration for cluster access.
 	LoadBalancersConfig []*DescribeClusterDetailResponseBodyControlPlaneEndpointsConfigLoadBalancersConfig `json:"load_balancers_config,omitempty" xml:"load_balancers_config,omitempty" type:"Repeated"`
@@ -1350,11 +1356,11 @@ func (s *DescribeClusterDetailResponseBodyControlPlaneEndpointsConfig) Validate(
 }
 
 type DescribeClusterDetailResponseBodyControlPlaneEndpointsConfigInternalDnsConfig struct {
-	// The VPCs where the resolution of the internal domain name records takes effect. By default, this includes the VPC where the cluster is deployed.
+	// The VPC scope where the resolution of internal DNS records takes effect. By default, this includes the VPC where the cluster is deployed.
 	BindVpcs []*string `json:"bind_vpcs,omitempty" xml:"bind_vpcs,omitempty" type:"Repeated"`
-	// Specifies whether internal domain name access is enabled for the cluster. Valid values:
+	// Specifies whether to enable internal DNS access for the cluster. Valid values:
 	//
-	// - true: Internal domain name access is enabled. Node-side components such as kubelet and kube-proxy access the API server by using the internal domain name.
+	// - true: Internal DNS access is enabled. Node-side components such as kubelet and kube-proxy access the API server by using the internal domain name of the cluster.
 	//
 	// example:
 	//
@@ -1405,7 +1411,7 @@ type DescribeClusterDetailResponseBodyControlPlaneEndpointsConfigLoadBalancersCo
 	//
 	// private
 	EndpointType *string `json:"endpoint_type,omitempty" xml:"endpoint_type,omitempty"`
-	// The Server Load Balancer (SLB) instance associated with the endpoint.
+	// The SLB instance associated with the endpoint.
 	//
 	// example:
 	//
@@ -1453,7 +1459,7 @@ func (s *DescribeClusterDetailResponseBodyControlPlaneEndpointsConfigLoadBalance
 }
 
 type DescribeClusterDetailResponseBodyOperationPolicy struct {
-	// The automatic upgrade configuration of the cluster.
+	// The automatic upgrade configuration for the cluster.
 	ClusterAutoUpgrade *DescribeClusterDetailResponseBodyOperationPolicyClusterAutoUpgrade `json:"cluster_auto_upgrade,omitempty" xml:"cluster_auto_upgrade,omitempty" type:"Struct"`
 }
 
@@ -1484,19 +1490,21 @@ func (s *DescribeClusterDetailResponseBodyOperationPolicy) Validate() error {
 }
 
 type DescribeClusterDetailResponseBodyOperationPolicyClusterAutoUpgrade struct {
-	// The automatic upgrade channel of the cluster. For more information, see [Upgrade channels](https://help.aliyun.com/document_detail/2712866.html). Valid values:
+	// The automatic upgrade channel for the cluster. For more information, see [Upgrade channels](https://help.aliyun.com/document_detail/2712866.html).
 	//
-	// - patch: the latest patch version.
+	// Valid values:
 	//
-	// - stable: the second latest minor version.
+	// - patch: the latest patch version
 	//
-	// - rapid: the latest minor version.
+	// - stable: the second latest minor version
+	//
+	// - rapid: the latest minor version
 	//
 	// example:
 	//
 	// patch
 	Channel *string `json:"channel,omitempty" xml:"channel,omitempty"`
-	// Specifies whether to enable automatic cluster upgrade.
+	// Specifies whether automatic upgrade is enabled for the cluster.
 	//
 	// example:
 	//
@@ -1535,27 +1543,27 @@ func (s *DescribeClusterDetailResponseBodyOperationPolicyClusterAutoUpgrade) Val
 }
 
 type DescribeClusterDetailResponseBodyRrsaConfig struct {
-	// The default audience of the OpenID Connect (OIDC) token. If multiple values are specified, they are separated by commas (,). The values are used as an array for the `aud` field in the OIDC token.
+	// The default audience of the OpenID Connect (OIDC) token. If multiple values are included, they are separated by commas (,). This value is used as an array for the `aud` field in the OIDC token.
 	//
 	// example:
 	//
 	// https://kubernetes.default.svc,https://example.***.com
 	Audience *string `json:"audience,omitempty" xml:"audience,omitempty"`
-	// Specifies whether to enable RRSA.
+	// Specifies whether RRSA is enabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The issuer of the OIDC token. If multiple values are specified, they are separated by commas (,). The first value is used as the `iss` field in the OIDC token and the issuer URL of the OIDC identity provider (IdP).
+	// The issuer of the OIDC token. If multiple values are included, they are separated by commas (,). The first value is used as the `iss` field in the OIDC token and the issuer URL of the OIDC identity provider (IdP).
 	//
 	// example:
 	//
 	// https://oidc-ack-***,https://kubernetes.default.svc
 	Issuer *string `json:"issuer,omitempty" xml:"issuer,omitempty"`
-	// The URL of the OIDC public key.
+	// The URL of the JSON Web Key Set (JWKS) for the OIDC IdP.
 	JwksUrl *string `json:"jwks_url,omitempty" xml:"jwks_url,omitempty"`
-	// The maximum validity period that can be configured for the OIDC token.
+	// The maximum configurable expiration time of the OIDC token.
 	//
 	// example:
 	//

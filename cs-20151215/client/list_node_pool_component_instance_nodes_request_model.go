@@ -22,7 +22,7 @@ type iListNodePoolComponentInstanceNodesRequest interface {
 }
 
 type ListNodePoolComponentInstanceNodesRequest struct {
-	// Filters nodes by the specified configuration revision of the node component.
+	// Filters nodes by the specified configuration version number of the node component.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListNodePoolComponentInstanceNodesRequest struct {
 	//
 	// 5c0a1c0f91c14c6****
 	NextToken *string `json:"next_token,omitempty" xml:"next_token,omitempty"`
-	// Specifies the list of node names to query.
+	// The list of node names to query.
 	//
 	// example:
 	//

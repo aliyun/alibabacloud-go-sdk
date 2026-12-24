@@ -22,7 +22,7 @@ type iModifyNodePoolNodeConfigRequest interface {
 }
 
 type ModifyNodePoolNodeConfigRequest struct {
-	// The containerd runtime configurations.
+	// The containerd runtime configuration.
 	ContainerdConfig *ContainerdConfig `json:"containerd_config,omitempty" xml:"containerd_config,omitempty"`
 	// The kubelet parameter settings.
 	KubeletConfig *KubeletConfig `json:"kubelet_config,omitempty" xml:"kubelet_config,omitempty"`
@@ -112,7 +112,7 @@ func (s *ModifyNodePoolNodeConfigRequest) Validate() error {
 }
 
 type ModifyNodePoolNodeConfigRequestOsConfig struct {
-	// The hugepage configurations.
+	// The hugepage configuration.
 	Hugepage *Hugepage `json:"hugepage,omitempty" xml:"hugepage,omitempty"`
 	// The custom sysctl parameter settings.
 	Sysctl map[string]interface{} `json:"sysctl,omitempty" xml:"sysctl,omitempty"`
@@ -160,7 +160,7 @@ type ModifyNodePoolNodeConfigRequestRollingPolicy struct {
 	//
 	// 0
 	MaxFailedNodes *int64 `json:"max_failed_nodes,omitempty" xml:"max_failed_nodes,omitempty"`
-	// Nodes in the node pool are updated in batches. This parameter specifies the maximum number of nodes that can be updated in parallel in each batch.
+	// Node updates in the node pool are performed in batches. This parameter specifies the maximum number of nodes that can be updated in parallel in each batch.
 	//
 	// Valid values: 1 to 10.
 	//

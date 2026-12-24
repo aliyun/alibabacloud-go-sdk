@@ -58,23 +58,21 @@ type iModifyClusterRequest interface {
 type ModifyClusterRequest struct {
 	// Deprecated
 	//
-	// The access control list of the SLB instance for the API server of the registered cluster.
+	// The access control list (ACL) for the Server Load Balancer (SLB) instance of the API server in a registered cluster.
 	AccessControlList []*string `json:"access_control_list,omitempty" xml:"access_control_list,omitempty" type:"Repeated"`
-	// The custom Subject Alternative Names (SANs) for the API server certificate. You can add custom IP addresses or domain names to the SAN field of the API server certificate to implement access control for clients.
-	//
-	// Only managed clusters support this parameter.
+	// The custom Subject Alternative Names (SANs) for the API server certificate. You can add custom IP addresses or domain names to the SAN field of the API server certificate to implement access control for clients. Only managed clusters support this parameter.
 	ApiServerCustomCertSans *ModifyClusterRequestApiServerCustomCertSans `json:"api_server_custom_cert_sans,omitempty" xml:"api_server_custom_cert_sans,omitempty" type:"Struct"`
-	// Specifies whether an EIP is attached to the cluster for public network access to the API server. Valid values:
+	// Specifies whether an elastic IP address (EIP) is attached to the cluster for public network access to the API server. Valid values:
 	//
-	// - `true`: attaches an EIP to the cluster.
+	// - true: An EIP is attached to the cluster.
 	//
-	// - `false`: does not attach an EIP to the cluster.
+	// - false: An EIP is not attached to the cluster.
 	//
 	// example:
 	//
 	// true
 	ApiServerEip *bool `json:"api_server_eip,omitempty" xml:"api_server_eip,omitempty"`
-	// The EIP instance ID attached to the API server of the cluster. This parameter takes effect only when `api_server_eip` is set to `true`.
+	// The EIP instance ID attached to the API server of the cluster. This parameter takes effect only when api_server_eip is set to true.
 	//
 	// example:
 	//
@@ -86,23 +84,23 @@ type ModifyClusterRequest struct {
 	//
 	// af31042c-6355-495b-b6e3-exxb9669
 	ClientToken *string `json:"client_token,omitempty" xml:"client_token,omitempty"`
-	// The custom cluster name. The name must be 1 to 63 characters in length and can contain digits, Chinese characters, letters, and hyphens (-). It cannot start with a hyphen (-).
+	// The custom cluster name. The name must be 1 to 63 characters in length and can contain digits, Chinese characters, English letters, and hyphens (-). It cannot start with a hyphen (-).
 	//
 	// example:
 	//
 	// cluster-new-name
 	ClusterName *string `json:"cluster_name,omitempty" xml:"cluster_name,omitempty"`
-	// The specification of the cluster when `cluster_type` is set to `ManagedKubernetes` and `profile` is configured. Valid values:
+	// The specifications of the cluster when cluster_type is set to ManagedKubernetes and profile is configured. Valid values:
 	//
-	// - `ack.pro.small`: Pro Edition
+	// - ack.pro.small: Pro Edition
 	//
-	// - `ack.pro.xlarge`: Pro XL
+	// - ack.pro.xlarge: Pro XL
 	//
-	// - `ack.pro.2xlarge`: Pro 2XL
+	// - ack.pro.2xlarge: Pro 2XL
 	//
-	// - `ack.pro.4xlarge`: Pro 4XL (contact customer service to apply for whitelist access)
+	// - ack.pro.4xlarge: Pro 4XL (requires whitelist application by contacting customer service)
 	//
-	// Pro XL, Pro 2XL, and Pro 4XL are the three tiers provided by the <props="china">[ACK Pro provisioned control plane](https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane)<props="intl">[ACK Pro provisioned control plane](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane). By pre-allocating and reserving control plane resources, these tiers ensure that API concurrency and pod scheduling capabilities are always maintained at a consistently high level. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.
+	// Pro XL, Pro 2XL, and Pro 4XL are three tiers provided by <props="china">[ACK Pro provisioned control plane](https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane)<props="intl">[ACK Pro provisioned control plane](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane). By pre-allocating and fixing control plane resources, these tiers ensure that API concurrency and pod scheduling capabilities are always at a consistently high level. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.
 	//
 	// For more information about the cluster management fees for the Pro Edition and provisioned control plane editions, see <props="china">[Cluster management fees](https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee)<props="intl">[Cluster management fees](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee).
 	//
@@ -110,15 +108,15 @@ type ModifyClusterRequest struct {
 	//
 	// ack.pro.small
 	ClusterSpec *string `json:"cluster_spec,omitempty" xml:"cluster_spec,omitempty"`
-	// The control plane configuration for dedicated clusters.
+	// The control plane configurations for dedicated clusters.
 	ControlPlaneConfig *ModifyClusterRequestControlPlaneConfig `json:"control_plane_config,omitempty" xml:"control_plane_config,omitempty" type:"Struct"`
-	// The cluster connection configuration.
+	// The control plane endpoint configuration.
 	ControlPlaneEndpointsConfig *ModifyClusterRequestControlPlaneEndpointsConfig `json:"control_plane_endpoints_config,omitempty" xml:"control_plane_endpoints_config,omitempty" type:"Struct"`
-	// Specifies whether to enable deletion protection for the cluster to prevent accidental deletion through the console or API calls. Valid values:
+	// Specifies whether to enable deletion protection for the cluster to prevent accidental deletion through the console or API. Valid values:
 	//
-	// - `true`: Enables deletion protection. The cluster cannot be deleted through the console or API calls.
+	// - `true`: Enables deletion protection. The cluster cannot be deleted through the console or API.
 	//
-	// - `false`: Disables deletion protection. The cluster can be deleted through the console or API calls.
+	// - `false`: Disables deletion protection. The cluster can be deleted through the console or API.
 	//
 	// Default value: `false`.
 	//
@@ -126,7 +124,7 @@ type ModifyClusterRequest struct {
 	//
 	// false
 	DeletionProtection *bool `json:"deletion_protection,omitempty" xml:"deletion_protection,omitempty"`
-	// Specifies whether to enable the RAM Roles for Service Accounts (RRSA) feature. Only managed clusters support this parameter. Valid values:
+	// Specifies whether to enable the RRSA feature. This parameter is supported only by managed clusters. Valid values:
 	//
 	// - `true`: Enables the feature.
 	//
@@ -138,7 +136,7 @@ type ModifyClusterRequest struct {
 	EnableRrsa *bool `json:"enable_rrsa,omitempty" xml:"enable_rrsa,omitempty"`
 	// Deprecated
 	//
-	// Specifies whether to rebind the test domain name of the cluster to the SLB address of the Ingress. Valid values:
+	// Specifies whether to rebind the test domain name of the cluster. Valid values:
 	//
 	// - `true`: Rebinds the test domain name of the cluster.
 	//
@@ -152,7 +150,7 @@ type ModifyClusterRequest struct {
 	IngressDomainRebinding *bool `json:"ingress_domain_rebinding,omitempty" xml:"ingress_domain_rebinding,omitempty"`
 	// Deprecated
 	//
-	// The instance ID of the SLB for the Ingress of the cluster to be modified.
+	// The instance ID of the SLB for the Ingress of the modified cluster.
 	//
 	// example:
 	//
@@ -160,11 +158,11 @@ type ModifyClusterRequest struct {
 	IngressLoadbalancerId *string `json:"ingress_loadbalancer_id,omitempty" xml:"ingress_loadbalancer_id,omitempty"`
 	// Deprecated
 	//
-	// Specifies whether to enable deletion protection for instances to prevent accidental deletion or release of nodes through the console or API calls. Valid values:
+	// Specifies whether to enable deletion protection for instances to prevent accidental deletion or release of nodes through the console or API. Valid values:
 	//
-	// - `true`: Enables deletion protection. Nodes cannot be accidentally deleted or released through the console or API calls.
+	// - `true`: Nodes cannot be accidentally deleted or released through the console or API.
 	//
-	// - `false`: Disables deletion protection. Nodes can be accidentally deleted or released through the console or API calls.
+	// - `false`: Nodes can be accidentally deleted or released through the console or API.
 	//
 	// Default value: `false`.
 	//
@@ -172,9 +170,9 @@ type ModifyClusterRequest struct {
 	//
 	// false
 	InstanceDeletionProtection *bool `json:"instance_deletion_protection,omitempty" xml:"instance_deletion_protection,omitempty"`
-	// The maintenance window of the cluster. This feature takes effect only in ACK managed clusters of the Pro edition.
+	// The maintenance window of the cluster. This feature takes effect only in ACK Pro managed clusters.
 	MaintenanceWindow *MaintenanceWindow `json:"maintenance_window,omitempty" xml:"maintenance_window,omitempty"`
-	// The automatic O&M policy for the cluster.
+	// The automatic O&M policy of the cluster.
 	OperationPolicy *ModifyClusterRequestOperationPolicy `json:"operation_policy,omitempty" xml:"operation_policy,omitempty" type:"Struct"`
 	// The ID of the resource group to which the cluster belongs.
 	//
@@ -184,47 +182,47 @@ type ModifyClusterRequest struct {
 	ResourceGroupId *string `json:"resource_group_id,omitempty" xml:"resource_group_id,omitempty"`
 	// The ID of the control plane security group.
 	//
-	// - If you have configured blocking rules in the security group, make sure that the security group rules allow the protocols and ports on which the cluster depends. For more information about the recommended security group rules for cluster management, see [Configure and manage cluster security groups](https://help.aliyun.com/document_detail/353191.html).
+	// - If you have configured blocking rules in the security group, make sure that the security group rules allow the protocols and ports required by the cluster. For more information about the recommended security group rules, see [Configure security groups for cluster management](https://help.aliyun.com/document_detail/353191.html).
 	//
-	// - For ACK clusters other than dedicated clusters, the cluster control plane and installed managed components such as terway-controlplane will be briefly restarted during the procedure. We recommend that you perform this operation during off-peak hours. After the control plane security group is changed, the elastic network interfaces (ENIs) used by the cluster control plane and installed managed components are automatically added to the new security group.
+	// - For non-ACK dedicated clusters, the cluster control plane and installed managed components such as terway-controlplane will be briefly restarted during the procedure. We recommend that you perform this operation during off-peak hours. After the control plane security group is modified, the elastic network interfaces (ENIs) used by the cluster control plane and installed managed components are automatically added to the new security group.
 	//
-	// - For ACK dedicated clusters, after the control plane security group is changed, newly scaled-out master nodes automatically apply the new control plane security group. Existing control plane nodes are not affected.
+	// - For ACK dedicated clusters, after the control plane security group is modified, the new security group is automatically applied to newly scaled-out master nodes. Existing control plane nodes are not affected.
 	//
 	// example:
 	//
 	// sg-bp1h6rk3pgct2a08***
 	SecurityGroupId *string `json:"security_group_id,omitempty" xml:"security_group_id,omitempty"`
-	// The version support policy for the cluster. The value is case-sensitive. Valid values:
+	// The version support policy of the cluster. The value is case-sensitive. Valid values:
 	//
 	// - Standard: Standard support.
 	//
 	// - Extended: Extended support. After the standard support period ends, the cluster enters the extended support period and continues to receive CVE patch versions.
 	//
-	// Only ACK managed clusters of the Pro edition (where cluster_spec is set to ack.pro.	- and profile is set to Default) support the Extended value. If you specify Extended for ACK standard clusters, ACS clusters, ACK managed clusters of the edge edition, or ACK dedicated clusters, the request will be rejected.
+	// Only ACK Pro managed clusters (where cluster_spec is set to ack.pro.	- and profile is set to Default) support the Extended value. Specifying Extended for ACK Standard, ACS, ACK Edge Pro, and ACK dedicated clusters will be rejected.
 	//
-	// If you do not specify this parameter, the current value of the cluster remains unchanged. After a cluster is upgraded to an extended support patch version, it cannot be changed back to Standard.
+	// If this parameter is not specified, the current value of the cluster remains unchanged. After a cluster is upgraded to an extended support patch version, it cannot be reverted to Standard.
 	//
 	// example:
 	//
 	// Extended
 	SupportPolicy *string `json:"support_policy,omitempty" xml:"support_policy,omitempty"`
-	// The system event logging configuration.
+	// The storage configuration for system events.
 	SystemEventsLogging *ModifyClusterRequestSystemEventsLogging `json:"system_events_logging,omitempty" xml:"system_events_logging,omitempty" type:"Struct"`
 	// The time zone of the cluster. For more information, see [Supported time zones](https://help.aliyun.com/document_detail/354879.html).
 	//
-	// - After the time zone is changed, the cluster inspection configuration adopts the new time zone settings.
+	// - After the time zone is modified, the cluster inspection configuration adopts the new time zone setting.
 	//
-	// - For managed clusters, the cluster control plane and installed managed components such as terway-controlplane will be briefly restarted during the modification. We recommend that you perform this operation during off-peak hours. After the time zone is changed, newly scaled-out nodes automatically apply the new time zone settings. Existing nodes are not affected. You can use the node reset feature in the node pool to apply the new settings to existing nodes.
+	// - For managed clusters, the cluster control plane and installed managed components such as terway-controlplane will be briefly restarted during the modification. We recommend that you perform this operation during off-peak hours. After the time zone is modified, the new time zone setting is automatically applied to newly scaled-out nodes. Existing nodes are not affected. You can use the node reset feature in the node pool to apply the new setting to existing nodes.
 	//
-	// - For dedicated clusters, after the time zone is changed, newly scaled-out nodes, including control plane nodes, automatically apply the new time zone settings. Existing nodes, including control plane nodes, are not affected. You can use the node reset feature in the node pool to apply the new settings to existing nodes. For control plane nodes, you must scale out and then scale in the nodes to apply the new settings to all control plane nodes.
+	// - For dedicated clusters, after the time zone is modified, the new time zone setting is automatically applied to newly scaled-out nodes, including control plane nodes. Existing nodes, including control plane nodes, are not affected. You can use the node reset feature in the node pool to apply the new setting to existing nodes. For control plane nodes, you must scale out and then scale in the nodes to apply the new setting to all control plane nodes.
 	//
 	// example:
 	//
 	// Asia/Shanghai
 	Timezone *string `json:"timezone,omitempty" xml:"timezone,omitempty"`
-	// The vSwitches for the cluster control plane. For dedicated clusters, the change takes effect on newly scaled-out control plane nodes. For managed clusters, note the following when changing the control plane vSwitches:
+	// The vSwitches for the cluster control plane. For dedicated clusters, the modification takes effect on newly scaled-out control plane nodes. When you modify the control plane vSwitches for managed clusters, note the following items:
 	//
-	// - This parameter overwrites the existing configuration. You must specify the complete list of target vSwitches.
+	// - This parameter is updated in overwrite mode. You must specify the complete list of target vSwitches.
 	//
 	// - Control plane components will be briefly restarted during the modification. Proceed with caution.
 	//
@@ -475,11 +473,11 @@ func (s *ModifyClusterRequest) Validate() error {
 }
 
 type ModifyClusterRequestApiServerCustomCertSans struct {
-	// Specifies whether to overwrite or append the SAN configuration. Valid values:
+	// Specifies whether to overwrite or append SAN configurations. Valid values:
 	//
-	// - overwrite: overwrites the existing configuration.
+	// - overwrite: overwrites the existing SAN configurations.
 	//
-	// - append: appends to the existing configuration.
+	// - append: appends the SAN configurations.
 	//
 	// example:
 	//
@@ -520,19 +518,19 @@ func (s *ModifyClusterRequestApiServerCustomCertSans) Validate() error {
 }
 
 type ModifyClusterRequestControlPlaneConfig struct {
-	// Specifies whether to enable auto-renewal for the control plane node instances. This parameter takes effect only when `charge_type` is set to `PrePaid`. Valid values:
+	// Specifies whether to enable auto-renewal for control plane node instances. This parameter takes effect only when charge_type is set to PrePaid. Valid values:
 	//
-	// - `true`: enables auto-renewal.
+	// - true: enables auto-renewal.
 	//
-	// - `false`: disables auto-renewal.
+	// - false: disables auto-renewal.
 	//
-	// Default value: `false`.
+	// Default value: false.
 	//
 	// example:
 	//
 	// false
 	AutoRenew *bool `json:"auto_renew,omitempty" xml:"auto_renew,omitempty"`
-	// The auto-renewal period for the control plane node instances.
+	// The auto-renewal period for control plane node instances per renewal cycle.
 	//
 	// Valid values: 1, 2, 3, 6, and 12. Unit: months.
 	//
@@ -542,23 +540,23 @@ type ModifyClusterRequestControlPlaneConfig struct {
 	//
 	// 1
 	AutoRenewPeriod *int64 `json:"auto_renew_period,omitempty" xml:"auto_renew_period,omitempty"`
-	// The billing method of the control plane node instances. Valid values:
+	// The billing method for control plane node instances. Valid values:
 	//
-	// - `PrePaid`: subscription
+	// - PrePaid: subscription
 	//
-	// - `PostPaid`: pay-as-you-go
+	// - PostPaid: pay-as-you-go
 	//
-	// Default value: `PostPaid`.
+	// Default value: PostPaid.
 	//
 	// example:
 	//
 	// PostPaid
 	ChargeType *string `json:"charge_type,omitempty" xml:"charge_type,omitempty"`
-	// Specifies whether to install the CloudMonitor agent on the control plane nodes. Valid values:
+	// Specifies whether to install the CloudMonitor agent on control plane nodes. Valid values:
 	//
-	// - `true`: installs the CloudMonitor agent.
+	// - true: installs the CloudMonitor agent.
 	//
-	// - `false`: does not install the CloudMonitor agent.
+	// - false: does not install the CloudMonitor agent.
 	//
 	// example:
 	//
@@ -566,11 +564,11 @@ type ModifyClusterRequestControlPlaneConfig struct {
 	CloudMonitorFlags *bool `json:"cloud_monitor_flags,omitempty" xml:"cloud_monitor_flags,omitempty"`
 	// The CPU management policy for nodes. The following two policies are supported when the cluster version is 1.12.6 or later:
 	//
-	// - `static`: allows pods with specific resource characteristics on the node to be granted enhanced CPU affinity and exclusivity.
+	// - static: allows you to enhance CPU affinity and exclusivity for pods with specific resource characteristics on the node.
 	//
-	// - `none`: indicates that the default CPU affinity scheme is used.
+	// - none: uses the default CPU affinity policy.
 	//
-	// Default value: `none`.
+	// Default value: none.
 	//
 	// example:
 	//
@@ -588,33 +586,33 @@ type ModifyClusterRequestControlPlaneConfig struct {
 	//
 	// aliyun_3_x64_20G_alibase_20240819.vhd
 	ImageId *string `json:"image_id,omitempty" xml:"image_id,omitempty"`
-	// The type of the operating system image. Valid values:
+	// The operating system image type. Valid values:
 	//
-	// - `AliyunLinux3`: Alibaba Cloud Linux 3 image.
+	// - AliyunLinux3: Alinux3 image
 	//
-	// - `Custom`: custom image.
+	// - Custom: custom image
 	//
 	// example:
 	//
 	// AliyunLinux3
 	ImageType *string `json:"image_type,omitempty" xml:"image_type,omitempty"`
-	// The instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
+	// The instance types. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
 	InstanceTypes []*string `json:"instance_types,omitempty" xml:"instance_types,omitempty" type:"Repeated"`
-	// The name of the key pair. You must specify this parameter or `login_password`.
+	// The key pair name. This parameter is mutually exclusive with login_password.
 	//
 	// example:
 	//
 	// ack
 	KeyPair *string `json:"key_pair,omitempty" xml:"key_pair,omitempty"`
-	// The SSH logon password. You must specify this parameter or `key_pair`. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. If you want to use a password for logon, you must specify this parameter during scale-out.
+	// The SSH logon password. This parameter is mutually exclusive with key_pair. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. If you want to use a password for logon, you must specify this parameter during scale-out.
 	//
 	// example:
 	//
 	// Ack@2000.
 	LoginPassword *string `json:"login_password,omitempty" xml:"login_password,omitempty"`
-	// The service port range of the node.
+	// The node service port range.
 	//
-	// Valid values: 30000 to 65535.
+	// Valid port range: 30000 to 65535.
 	//
 	// Default value: 30000-32767.
 	//
@@ -622,25 +620,25 @@ type ModifyClusterRequestControlPlaneConfig struct {
 	//
 	// 30000-32767
 	NodePortRange *string `json:"node_port_range,omitempty" xml:"node_port_range,omitempty"`
-	// The subscription duration of the control plane node instances. This parameter is required and takes effect only when `charge_type` is set to `PrePaid`.
+	// The subscription period for control plane node instances. This parameter is required and takes effect only when charge_type is set to PrePaid.
 	//
-	// When `period_unit` is set to `Month`, valid values are 1, 2, 3, 6, 12, 24, 36, 48, and 60.
+	// When period_unit is set to Month, valid values are 1, 2, 3, 6, 12, 24, 36, 48, and 60.
 	//
 	// example:
 	//
 	// 1
 	Period *int64 `json:"period,omitempty" xml:"period,omitempty"`
-	// The billing cycle of the control plane node instances. This parameter takes effect only when `charge_type` is set to `PrePaid`.
+	// The billing cycle for control plane node instances. This parameter takes effect only when charge_type is set to PrePaid.
 	//
-	// `Month`: months. Currently, only months are supported.
+	// Month: billed by month. Currently, only Month is supported.
 	//
 	// example:
 	//
 	// Month
 	PeriodUnit *string `json:"period_unit,omitempty" xml:"period_unit,omitempty"`
-	// The name of the container runtime. Valid values:
+	// The container runtime name. Valid values:
 	//
-	// - `containerd`: recommended. Supported by all cluster versions.
+	// - containerd: recommended. Supported by all cluster versions.
 	//
 	// Default value: containerd.
 	//
@@ -650,17 +648,17 @@ type ModifyClusterRequestControlPlaneConfig struct {
 	Runtime *string `json:"runtime,omitempty" xml:"runtime,omitempty"`
 	// Specifies whether to enable Alibaba Cloud OS security hardening. Valid values:
 	//
-	// - `true`: enables Alibaba Cloud OS security hardening.
+	// - true: enables Alibaba Cloud OS security hardening.
 	//
-	// - `false`: disables Alibaba Cloud OS security hardening.
+	// - false: disables Alibaba Cloud OS security hardening.
 	//
-	// Default value: `false`.
+	// Default value: false.
 	//
 	// example:
 	//
 	// false
 	SecurityHardeningOs *bool `json:"security_hardening_os,omitempty" xml:"security_hardening_os,omitempty"`
-	// The number of control plane nodes. If you want to scale out the control plane of a dedicated cluster, set this parameter to the target number of control plane nodes, which must be greater than the current number of control plane nodes.
+	// The number of control plane nodes. To scale out the control plane of a dedicated cluster, set this parameter to the target number of control plane nodes, which must be greater than the current number.
 	//
 	// example:
 	//
@@ -670,59 +668,59 @@ type ModifyClusterRequestControlPlaneConfig struct {
 	//
 	// Valid values:
 	//
-	// - `true`: enables MLPS 2.0 security hardening.
+	// - true: enables MLPS 2.0 security hardening.
 	//
-	// - `false`: disables MLPS 2.0 security hardening.
+	// - false: disables MLPS 2.0 security hardening.
 	//
-	// Default value: `false`.
+	// Default value: false.
 	//
 	// example:
 	//
 	// false
 	SocEnabled *bool `json:"soc_enabled,omitempty" xml:"soc_enabled,omitempty"`
-	// Specifies whether to enable the burst mode for the system cloud disk of the node. Valid values:
+	// Specifies whether to enable performance burst for the system cloud disk of the node. Valid values:
 	//
-	// - `true`: yes
+	// - true: yes
 	//
-	// - `false`: no
+	// - false: no
 	//
-	// This parameter is supported only when `system_disk_category` is set to `cloud_auto`. For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
+	// This parameter is supported only when system_disk_category is set to cloud_auto. For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
 	//
 	// example:
 	//
 	// true
 	SystemDiskBurstingEnabled *bool `json:"system_disk_bursting_enabled,omitempty" xml:"system_disk_bursting_enabled,omitempty"`
-	// The type of the system cloud disk. Valid values:
+	// The system cloud disk type for the node. Valid values:
 	//
-	// - `cloud_efficiency`: ultra disk
+	// - cloud_efficiency: ultra disk
 	//
-	// - `cloud_ssd`: standard SSD
+	// - cloud_ssd: standard SSD
 	//
-	// - `cloud_essd`: ESSD
+	// - cloud_essd: ESSD
 	//
-	// - `cloud_auto`: ESSD AutoPL cloud disk
+	// - cloud_auto: ESSD AutoPL cloud disk
 	//
-	// - `cloud_essd_entry`: ESSD Entry cloud disk
+	// - cloud_essd_entry: ESSD Entry disk
 	//
 	// example:
 	//
 	// cloud_essd
 	SystemDiskCategory *string `json:"system_disk_category,omitempty" xml:"system_disk_category,omitempty"`
-	// The performance level of the system cloud disk. This parameter takes effect only for ESSDs. The performance level is related to the disk size. For more information, see [ESSD](https://help.aliyun.com/document_detail/122389.html).
+	// The performance level of the system cloud disk for the node. This parameter takes effect only for ESSDs. The performance level is related to the disk size. For more information, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
 	//
 	// example:
 	//
 	// PL1
 	SystemDiskPerformanceLevel *string `json:"system_disk_performance_level,omitempty" xml:"system_disk_performance_level,omitempty"`
-	// The provisioned read and write IOPS of the system cloud disk. Valid values: 0 to min{50,000, 1000 × capacity - baseline performance}. Baseline performance = min{1,800 + 50 × capacity, 50000}.
+	// The provisioned read and write IOPS for the system cloud disk of the node. Valid values: 0 to min(50,000, 1000 × capacity - baseline performance). Baseline performance = min(1,800 + 50 × capacity, 50,000).
 	//
-	// This parameter is supported only when `system_disk_category` is set to `cloud_auto`. For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
+	// This parameter is supported only when system_disk_category is set to cloud_auto. For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
 	//
 	// example:
 	//
 	// 1000
 	SystemDiskProvisionedIops *int64 `json:"system_disk_provisioned_iops,omitempty" xml:"system_disk_provisioned_iops,omitempty"`
-	// The size of the system cloud disk. Valid values: 40 to 500. Unit: GiB.
+	// The size of the system cloud disk for the node. Valid values: 40 to 500. Unit: GiB.
 	//
 	// example:
 	//
@@ -965,7 +963,7 @@ func (s *ModifyClusterRequestControlPlaneConfig) Validate() error {
 }
 
 type ModifyClusterRequestControlPlaneEndpointsConfig struct {
-	// The internal DNS configuration for ACK managed clusters. Internal domain names are used by node-side system components such as kubelet and kube-proxy to access the API server. If internal DNS access is not enabled, node-side system components access the API server by using the CLB IP address.
+	// The internal DNS configuration of the cluster, applicable to ACK managed clusters. The internal domain name is used by node-side system components such as kubelet and kube-proxy to access the API server. If internal DNS access is not enabled, node-side system components access the API server through the CLB IP address.
 	InternalDnsConfig *ModifyClusterRequestControlPlaneEndpointsConfigInternalDnsConfig `json:"internal_dns_config,omitempty" xml:"internal_dns_config,omitempty" type:"Struct"`
 	// The load balancing configuration for cluster access.
 	LoadBalancersConfig []*ModifyClusterRequestControlPlaneEndpointsConfigLoadBalancersConfig `json:"load_balancers_config,omitempty" xml:"load_balancers_config,omitempty" type:"Repeated"`
@@ -1016,11 +1014,11 @@ func (s *ModifyClusterRequestControlPlaneEndpointsConfig) Validate() error {
 }
 
 type ModifyClusterRequestControlPlaneEndpointsConfigInternalDnsConfig struct {
-	// The VPCs where internal DNS resolution takes effect.
+	// The VPCs where the internal DNS records take effect.
 	BindVpcs []*string `json:"bind_vpcs,omitempty" xml:"bind_vpcs,omitempty" type:"Repeated"`
 	// Specifies whether to enable internal DNS access for the cluster. Valid values:
 	//
-	// - true: Enables internal DNS access. Node-side components such as kubelet and kube-proxy access the API server by using the internal domain name.
+	// - true: Enables internal DNS access. Node-side components such as kubelet and kube-proxy access the API server through the internal domain name.
 	//
 	// example:
 	//
@@ -1104,7 +1102,7 @@ func (s *ModifyClusterRequestControlPlaneEndpointsConfigLoadBalancersConfig) Val
 }
 
 type ModifyClusterRequestOperationPolicy struct {
-	// The automatic cluster upgrade configuration.
+	// The automatic upgrade configuration of the cluster.
 	ClusterAutoUpgrade *ModifyClusterRequestOperationPolicyClusterAutoUpgrade `json:"cluster_auto_upgrade,omitempty" xml:"cluster_auto_upgrade,omitempty" type:"Struct"`
 }
 
@@ -1135,7 +1133,7 @@ func (s *ModifyClusterRequestOperationPolicy) Validate() error {
 }
 
 type ModifyClusterRequestOperationPolicyClusterAutoUpgrade struct {
-	// The channel for automatic cluster upgrades. For more information, see [Upgrade channels](https://help.aliyun.com/document_detail/2712866.html).
+	// The upgrade channel for automatic cluster upgrades. For more information, see [Upgrade channels](https://help.aliyun.com/document_detail/2712866.html).
 	//
 	// Valid values:
 	//
@@ -1192,17 +1190,17 @@ func (s *ModifyClusterRequestOperationPolicyClusterAutoUpgrade) Validate() error
 }
 
 type ModifyClusterRequestSystemEventsLogging struct {
-	// Specifies whether to enable system event logging. Valid values:
+	// Specifies whether to enable storage for system events. Valid values:
 	//
-	// - true: Enables system event logging.
+	// - true: Enables storage for system events.
 	//
-	// - false: Disables system event logging.
+	// - false: Disables storage for system events.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The name of the LogProject for system event logging.
+	// The name of the LogProject used to store system events.
 	//
 	// example:
 	//

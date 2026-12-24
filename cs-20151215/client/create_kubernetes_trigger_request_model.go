@@ -22,7 +22,7 @@ type iCreateKubernetesTriggerRequest interface {
 type CreateKubernetesTriggerRequest struct {
 	// The action of the trigger. Valid values:
 	//
-	// - `redeploy`: Redeploys the resources defined in `project_id`.
+	// `redeploy`: Redeploys the resources defined in `project_id`.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type CreateKubernetesTriggerRequest struct {
 	//
 	// c5cdf7e3938bc4f8eb0e44b21a80f****
 	ClusterId *string `json:"cluster_id,omitempty" xml:"cluster_id,omitempty"`
-	// The project name of the trigger. It consists of the namespace and the name of the application, in the format of `${namespace}/${name}`. Example: `default/test-app`.
+	// The name of the trigger project. It consists of the namespace and the name of the application in the `${namespace}/${name}` format. Example: `default/test-app`.
 	//
 	// This parameter is required.
 	//
@@ -48,9 +48,9 @@ type CreateKubernetesTriggerRequest struct {
 	ProjectId *string `json:"project_id,omitempty" xml:"project_id,omitempty"`
 	// The type of the trigger. Valid values:
 	//
-	// - `deployment`: The trigger for stateless applications.
+	// - `deployment`: the trigger for stateless applications.
 	//
-	// - `application`: The trigger for applications in Hybrid Cloud Application Center.
+	// - `application`: the trigger for Hybrid Cloud Application Center applications.
 	//
 	// Default value: `deployment`.
 	//

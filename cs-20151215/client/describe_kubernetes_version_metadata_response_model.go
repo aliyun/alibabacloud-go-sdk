@@ -84,7 +84,7 @@ type DescribeKubernetesVersionMetadataResponseBody struct {
 	//
 	// }
 	Capabilities map[string]interface{} `json:"capabilities,omitempty" xml:"capabilities,omitempty"`
-	// Specifies whether the Kubernetes version is available for cluster creation.
+	// Indicates whether the Kubernetes version can be used to create clusters.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type DescribeKubernetesVersionMetadataResponseBody struct {
 	//
 	// 2026-01-30T00:00:00Z
 	ExpirationDate *string `json:"expiration_date,omitempty" xml:"expiration_date,omitempty"`
-	// The expiration time of the extended support for the Kubernetes version. An empty value indicates that extended support is not provided for this version.
+	// The expiration time of the extended support for the Kubernetes version, in ISO 8601 UTC format, such as 2026-04-30T00:00:00Z. An empty value indicates that extended support is not provided for this version.
 	//
 	// example:
 	//
@@ -126,11 +126,11 @@ type DescribeKubernetesVersionMetadataResponseBody struct {
 	ReleaseDate *string `json:"release_date,omitempty" xml:"release_date,omitempty"`
 	// The container runtime configurations.
 	Runtimes []*Runtime `json:"runtimes,omitempty" xml:"runtimes,omitempty" type:"Repeated"`
-	// The support policy required to obtain the patch version. The values are case-sensitive. Valid values:
+	// The support policy required to obtain this patch version. The value is case-sensitive. Valid values:
 	//
-	// - Standard: regular patch version
+	// - Standard: Standard patch version.
 	//
-	// - Extended: patch version exclusive to the extended support period, which includes backported CVE and critical bug fixes, and is only available for clusters with extended support enabled
+	// - Extended: Patch version exclusive to the extended support period, which includes backported CVE and critical bug fixes. Only clusters with extended support enabled can be upgraded to this version.
 	//
 	// This field always has a value. It shares the same name and value range as the support_policy of the cluster. You can directly compare the policy enabled for the cluster with the policy required for this version.
 	//
@@ -278,39 +278,39 @@ func (s *DescribeKubernetesVersionMetadataResponseBody) Validate() error {
 }
 
 type DescribeKubernetesVersionMetadataResponseBodyImages struct {
-	// The architecture of the image.
+	// The image architecture.
 	//
 	// example:
 	//
 	// x86_64
 	Architecture *string `json:"architecture,omitempty" xml:"architecture,omitempty"`
-	// The category of the image. Valid values:
+	// The image category. Valid values:
 	//
-	// - `system`: public image
+	// - `system`: Public images.
 	//
-	// - `self`: custom image
+	// - `self`: Custom images.
 	//
-	// - `others`: shared image
+	// - `others`: Shared images.
 	//
-	// - `marketplace`: Alibaba Cloud Marketplace image
+	// - `marketplace`: Alibaba Cloud Marketplace images.
 	//
 	// example:
 	//
 	// system
 	ImageCategory *string `json:"image_category,omitempty" xml:"image_category,omitempty"`
-	// The ID of the image.
+	// The image ID.
 	//
 	// example:
 	//
 	// aliyun_3_x64_20G_alibase_20241218.vhd
 	ImageId *string `json:"image_id,omitempty" xml:"image_id,omitempty"`
-	// The name of the image.
+	// The image name.
 	//
 	// example:
 	//
 	// Alibaba Cloud Linux 3.2104
 	ImageName *string `json:"image_name,omitempty" xml:"image_name,omitempty"`
-	// The type of the operating system distribution. Use this field to specify the operating system for nodes. Valid values:
+	// The operating system distribution type. We recommend that you use this field to specify the node operating system. Valid values:
 	//
 	// - `CentOS`
 	//
@@ -334,7 +334,7 @@ type DescribeKubernetesVersionMetadataResponseBodyImages struct {
 	//
 	// AliyunLinux3
 	ImageType *string `json:"image_type,omitempty" xml:"image_type,omitempty"`
-	// The type of the operating system. Examples:
+	// The operating system type. Valid values:
 	//
 	// - `Windows`
 	//

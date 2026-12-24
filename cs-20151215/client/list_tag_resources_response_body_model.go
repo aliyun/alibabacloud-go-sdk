@@ -18,7 +18,7 @@ type iListTagResourcesResponseBody interface {
 }
 
 type ListTagResourcesResponseBody struct {
-	// The token for the next query.
+	// The token used to start the next query.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type ListTagResourcesResponseBody struct {
 	//
 	// E368C761-F8F6-4A36-9B58-BD53D5******
 	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty"`
-	// The collection of tagged resources.
+	// The tag resources.
 	TagResources *ListTagResourcesResponseBodyTagResources `json:"tag_resources,omitempty" xml:"tag_resources,omitempty" type:"Struct"`
 }
 
@@ -79,7 +79,7 @@ func (s *ListTagResourcesResponseBody) Validate() error {
 }
 
 type ListTagResourcesResponseBodyTagResources struct {
-	// The tagged resource.
+	// The tag resource.
 	TagResource []*ListTagResourcesResponseBodyTagResourcesTagResource `json:"tag_resource,omitempty" xml:"tag_resource,omitempty" type:"Repeated"`
 }
 
@@ -126,13 +126,13 @@ type ListTagResourcesResponseBodyTagResourcesTagResource struct {
 	//
 	// ALIYUN::CS::CLUSTER
 	ResourceType *string `json:"resource_type,omitempty" xml:"resource_type,omitempty"`
-	// The tag key.
+	// The key of the tag.
 	//
 	// example:
 	//
 	// ack.aliyun.com
 	TagKey *string `json:"tag_key,omitempty" xml:"tag_key,omitempty"`
-	// The tag value.
+	// The value of the tag.
 	//
 	// example:
 	//

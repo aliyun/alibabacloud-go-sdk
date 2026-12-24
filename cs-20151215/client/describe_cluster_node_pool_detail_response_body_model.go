@@ -44,69 +44,69 @@ type iDescribeClusterNodePoolDetailResponseBody interface {
 }
 
 type DescribeClusterNodePoolDetailResponseBody struct {
-	// インテリジェント管理構成。
+	// The auto mode configuration.
 	AutoMode *DescribeClusterNodePoolDetailResponseBodyAutoMode `json:"auto_mode,omitempty" xml:"auto_mode,omitempty" type:"Struct"`
-	// ノードプールの auto scaling 構成。
+	// The auto scaling configurations of the node pool.
 	AutoScaling *DescribeClusterNodePoolDetailResponseBodyAutoScaling `json:"auto_scaling,omitempty" xml:"auto_scaling,omitempty" type:"Struct"`
-	// Lingjun ノードグループ情報 (フォーマット)。
+	// The Lingjun node group information.
 	EfloNodeGroup *DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup `json:"eflo_node_group,omitempty" xml:"eflo_node_group,omitempty" type:"Struct"`
-	// Pod ネットワークモードでホストネットワークモードを使用するかどうかを指定します。
+	// Specifies whether the pod network mode uses the host network mode.
 	//
-	// - true: ホストネットワーク。Pod はホストのネットワークスタックを直接使用し、ホストと IP アドレスおよびポートを共有します。
+	// - `true`: Host network. Pods directly use the network stack of the host and share the IP address and ports with the host.
 	//
-	// - false: コンテナネットワーク。Pod は独立したネットワークスタックを持ち、ホストのネットワークポートを占有しません。
+	// - `false`: Container network. Pods have independent network stacks and do not occupy host network ports.
 	//
 	// example:
 	//
 	// true
 	HostNetwork *bool `json:"host_network,omitempty" xml:"host_network,omitempty"`
-	// **[非推奨]**
+	// **[Deprecated]**
 	//
-	// エッジノードプールのネットワーク関連の構成。この値は、タイプが edge のノードプールに対してのみ意味を持ちます。
+	// The network configuration related to the edge node pool. This value is only meaningful for node pools of the edge type.
 	InterconnectConfig *DescribeClusterNodePoolDetailResponseBodyInterconnectConfig `json:"interconnect_config,omitempty" xml:"interconnect_config,omitempty" type:"Struct"`
-	// エッジノードプールのネットワークタイプ。このパラメーターは、タイプが edge のノードプールに対してのみ有効です。有効な値:
+	// The network type of the edge node pool. This parameter takes effect only for node pools whose `type` is `edge`. Valid values:
 	//
-	// - basic: パブリックネットワーク。クラウドノードプール内のノードは、パブリックネットワーク経由でクラウドノードと対話します。クラウドノードプール内のアプリケーションは、クラウド VPC の内部ネットワークに直接アクセスできません。
+	// - `basic`: Internet. Nodes in cloud node pool interact with cloud nodes over the Internet. Applications in cloud node pool cannot directly access the internal network of the cloud VPC.
 	//
-	// - private: 非公開ネットワーク。クラウドノードプール内のノードは、Express Connect 回線、VPN、または CEN を介してクラウドとオンプレミスネットワークを接続します。これにより、クラウドエッジ間の通信品質が向上し、より効果的なセキュリティ保証が提供されます。
+	// - `private`: Private network. Nodes in cloud node pool connect the cloud and on-premises networks through Express Connect circuits, VPNs, or CEN, providing higher cloud-edge communication quality and more effective security guarantees.
 	//
 	// example:
 	//
 	// basic
 	InterconnectMode *string `json:"interconnect_mode,omitempty" xml:"interconnect_mode,omitempty"`
-	// エッジノードプール内のノードがレイヤー 3 ネットワーク経由で相互に通信する作業ができるかどうかを示します。
+	// Specifies whether nodes in the edge node pool can communicate with each other over a Layer 3 network.
 	//
-	// - true: 接続済み。ノードプール内のすべてのノードがレイヤー 3 ネットワーク経由で相互に通信できます。
+	// - `true`: Connected. All nodes in the node pool can communicate with each other over a Layer 3 network.
 	//
-	// - false: 切断済み。ノードプール内のすべてのノードはレイヤー 3 ネットワーク経由で相互に通信できません。
+	// - `false`: Disconnected. All hosts in the node pool cannot communicate with each other over a Layer 3 network.
 	//
 	// example:
 	//
 	// true
 	Intranet *bool `json:"intranet,omitempty" xml:"intranet,omitempty"`
-	// クラスター関連の構成。
+	// The cluster-related configuration.
 	KubernetesConfig *DescribeClusterNodePoolDetailResponseBodyKubernetesConfig `json:"kubernetes_config,omitempty" xml:"kubernetes_config,omitempty" type:"Struct"`
-	// マネージドノードプールの構成。
+	// The managed node pool configuration.
 	Management *DescribeClusterNodePoolDetailResponseBodyManagement `json:"management,omitempty" xml:"management,omitempty" type:"Struct"`
-	// **[非推奨]**
+	// **[Deprecated]**
 	//
-	// エッジノードプールで許可されるノードの最大値。
+	// The maximum number of nodes allowed in the edge node pool.
 	//
 	// example:
 	//
 	// 10
 	MaxNodes *int64 `json:"max_nodes,omitempty" xml:"max_nodes,omitempty"`
-	// ノードコンポーネントのリスト。
+	// The list of node components.
 	NodeComponents []*DescribeClusterNodePoolDetailResponseBodyNodeComponents `json:"node_components,omitempty" xml:"node_components,omitempty" type:"Repeated"`
-	// ノード構成。
+	// The node configuration.
 	NodeConfig *DescribeClusterNodePoolDetailResponseBodyNodeConfig `json:"node_config,omitempty" xml:"node_config,omitempty" type:"Struct"`
-	// ノードプールの構成。
+	// The node pool configurations.
 	NodepoolInfo *DescribeClusterNodePoolDetailResponseBodyNodepoolInfo `json:"nodepool_info,omitempty" xml:"nodepool_info,omitempty" type:"Struct"`
-	// ノードプールのスケーリンググループ構成。
+	// The scaling group configuration of the node pool.
 	ScalingGroup *DescribeClusterNodePoolDetailResponseBodyScalingGroup `json:"scaling_group,omitempty" xml:"scaling_group,omitempty" type:"Struct"`
-	// ノードプールのステータス。
+	// The status of the node pool.
 	Status *DescribeClusterNodePoolDetailResponseBodyStatus `json:"status,omitempty" xml:"status,omitempty" type:"Struct"`
-	// 機密コンピューティングクラスターの構成。
+	// The confidential computing cluster configuration.
 	TeeConfig *DescribeClusterNodePoolDetailResponseBodyTeeConfig `json:"tee_config,omitempty" xml:"tee_config,omitempty" type:"Struct"`
 }
 
@@ -331,7 +331,7 @@ func (s *DescribeClusterNodePoolDetailResponseBody) Validate() error {
 }
 
 type DescribeClusterNodePoolDetailResponseBodyAutoMode struct {
-	// インテリジェント管理が有効かどうかを示します。
+	// Specifies whether auto mode is enabled.
 	//
 	// example:
 	//
@@ -361,79 +361,79 @@ func (s *DescribeClusterNodePoolDetailResponseBodyAutoMode) Validate() error {
 }
 
 type DescribeClusterNodePoolDetailResponseBodyAutoScaling struct {
-	// Elastic IP (EIP) のピーク帯域幅。有効な値: 1～100。単位: Mbit/s。
+	// The peak bandwidth of the elastic IP address (EIP). Valid values: 1 to 100. Unit: Mbit/s.
 	//
 	// example:
 	//
 	// 5
 	EipBandwidth *int64 `json:"eip_bandwidth,omitempty" xml:"eip_bandwidth,omitempty"`
-	// EIP の課金方法。有効な値:
+	// The billing method of the elastic IP address (EIP). Valid values:
 	//
-	// - `PayByBandwidth`: 帯域幅課金。
+	// - `PayByBandwidth`: pay-by-bandwidth.
 	//
-	// - `PayByTraffic`: データ転送量課金。
+	// - `PayByTraffic`: pay-by-data-transfer.
 	//
 	// example:
 	//
 	// PayByBandwidth
 	EipInternetChargeType *string `json:"eip_internet_charge_type,omitempty" xml:"eip_internet_charge_type,omitempty"`
-	// auto scaling を有効にするかどうかを指定します。有効な値:
+	// Specifies whether to enable auto scaling. Valid values:
 	//
-	// - `true`: ノードプールの auto scaling を有効にします。クラスターの容量計画がアプリケーション Pod のスケジューリング要件を満たせない場合、ACK は設定されたインスタンスの最小値と最大値に基づいてノードリソースを自動的にスケーリングします。Kubernetes 1.24 以降のクラスターでは、ジャストインタイム弾力性がデフォルトで有効になります。Kubernetes 1.24 より前のクラスターでは、auto scaling がデフォルトで有効になります。詳細については、「[ノードの auto scaling](https://help.aliyun.com/document_detail/2746785.html)」を参照してください。
+	// - `true`: enables auto scaling for the node pool. When the capacity planning of the cluster cannot meet the scheduling requirements of application pods, ACK automatically scales the node resources based on the configured minimum and maximum number of instances. For clusters of version 1.24 and later, just-in-time elasticity is enabled by default. For clusters earlier than version 1.24, auto scaling is enabled by default. For more information, see [Auto scaling of nodes](https://help.aliyun.com/document_detail/2746785.html).
 	//
-	// - `false`: auto scaling を無効にします。ACK は、設定された期待ノード数に基づいてノードプール内のノード数を調整し、常にノード数を期待値に維持します。
+	// - `false`: disables auto scaling. ACK adjusts the number of nodes in the node pool based on the configured expected number of nodes to keep the number of nodes at the expected value.
 	//
-	// このパラメーターが false にセットされている場合、`auto_scaling` 内の他の構成パラメーターは効果を発揮しません。
+	// If this parameter is set to false, other configuration parameters in auto_scaling do not take effect.
 	//
 	// example:
 	//
 	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// EIP をバインドするかどうかを指定します。有効な値:
+	// Specifies whether to bind an EIP. Valid values:
 	//
-	// - `true`: EIP をバインドします。
+	// - `true`: binds an EIP.
 	//
-	// - `false`: EIP をバインドしません。
+	// - `false`: does not bind an EIP.
 	//
 	// example:
 	//
 	// true
 	IsBondEip *bool `json:"is_bond_eip,omitempty" xml:"is_bond_eip,omitempty"`
-	// 既存のインスタンスを除く、ノードプール内のスケーラブルなインスタンスの最大値。
+	// The maximum number of scalable instances in the node pool, excluding existing instances.
 	//
 	// example:
 	//
 	// 10
 	MaxInstances *int64 `json:"max_instances,omitempty" xml:"max_instances,omitempty"`
-	// 既存のインスタンスを除く、ノードプール内のスケーラブルなインスタンスの最小値。
+	// The minimum number of scalable instances in the node pool, excluding existing instances.
 	//
 	// example:
 	//
 	// 1
 	MinInstances *int64 `json:"min_instances,omitempty" xml:"min_instances,omitempty"`
-	// ノードプール内でのスケールアウトの優先ポリシー。有効な値: byInstanceType (ノードプールに渡されたインスタンスタイプの注文に基づいてスケールアウトします。ランクが高いほど優先度が高くなります)、byInstanceTypeFamily (ノードプールに渡されたインスタンスファミリーの注文に基づいてスケールアウトします。ランクが高いほど優先度が高くなります)、および none (優先ソートは実行されず、auto scaling コンポーネントがオンデマンドでインスタンスを選択します)。空の値または none は、優先ソートが実行されず、auto scaling コンポーネントがオンデマンドでインスタンスを選択することを示します。
+	// The priority policy for scale-out within the node pool. Valid values: byInstanceType (scales out based on the order of instance types passed to the node pool, where a higher order indicates a higher priority), byInstanceTypeFamily (scales out based on the order of instance families passed to the node pool, where a higher order indicates a higher priority), and none (does not prioritize, and the auto scaling component selects instances on demand). An empty value or none indicates no priority sorting, and the auto scaling component selects instances on demand.
 	//
 	// example:
 	//
 	// byInstanceType
 	PriorityPolicy *string `json:"priority_policy,omitempty" xml:"priority_policy,omitempty"`
-	// ノードプールレベルのスケールダウン構成。この構成は scaling_config_enabled が true にセットされている場合にのみ効果を発揮します。指定されていないサブフィールドは、auto scaling コンポーネントのグローバル構成を継承します。
+	// The node pool-level scale-down configurations. These configurations take effect only when scaling_config_enabled is set to true. Unspecified sub-fields inherit the global configurations of the auto scaling component.
 	ScalingConfig *DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig `json:"scaling_config,omitempty" xml:"scaling_config,omitempty" type:"Struct"`
-	// ノードプールレベルのスケーリング構成を有効にするかどうかを指定します。このパラメーターは scaling_config にのみ適用されます。
+	// Specifies whether to enable node pool-level scaling configurations. This parameter only applies to scaling_config.
 	//
 	// example:
 	//
 	// true
 	ScalingConfigEnabled *bool `json:"scaling_config_enabled,omitempty" xml:"scaling_config_enabled,omitempty"`
-	// auto scaling タイプ。auto scaling インスタンスタイプによって分類されます。有効な値:
+	// The auto scaling type, which is classified by the type of auto scaling instances. Valid values:
 	//
-	// - `cpu`: スタンダードインスタンス。
+	// - `cpu`: standard instance.
 	//
-	// - `gpu`: GPU アクセラレーションインスタンス。
+	// - `gpu`: GPU-accelerated instance.
 	//
-	// - `gpushare`: 共有 GPU インスタンス。
+	// - `gpushare`: shared GPU instance.
 	//
-	// - `spot`: スポットインスタンス。
+	// - `spot`: spot instance.
 	//
 	// example:
 	//
@@ -549,25 +549,25 @@ func (s *DescribeClusterNodePoolDetailResponseBodyAutoScaling) Validate() error 
 }
 
 type DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig struct {
-	// GPU ノードの低使用率しきい値。有効な値: [0,1]。指定されていない場合、グローバルの --scale-down-gpu-utilization-threshold 値が継承されます。
+	// The low utilization threshold for GPU nodes. Valid values: [0,1]. If not specified, the global --scale-down-gpu-utilization-threshold value is inherited.
 	//
 	// example:
 	//
 	// 0.3
 	GpuUtilizationThreshold *string `json:"gpu_utilization_threshold,omitempty" xml:"gpu_utilization_threshold,omitempty"`
-	// このノードプールのスケールダウンを有効にするかどうかを指定します。指定されていない場合、グローバルの --scale-down-enabled 値が継承されます。
+	// Specifies whether to allow scale-down for the node pool. If not specified, the global --scale-down-enabled value is inherited.
 	//
 	// example:
 	//
 	// true
 	ScaleDownEnabled *bool `json:"scale_down_enabled,omitempty" xml:"scale_down_enabled,omitempty"`
-	// ノードがスケールダウンされるまでに継続的に低使用率である持続時間。10m や 1h などの Go の duration 構文を使用します。指定されていない場合、グローバルの --scale-down-unneeded-time 値が継承されます。
+	// The duration of low utilization after which a node can be scaled down. Use the Go duration syntax, such as 10m or 1h. If not specified, the global --scale-down-unneeded-time value is inherited.
 	//
 	// example:
 	//
 	// 10m
 	UnneededDuration *string `json:"unneeded_duration,omitempty" xml:"unneeded_duration,omitempty"`
-	// 標準ノードの低使用率しきい値。有効な値: [0,1]。指定されていない場合、グローバルの --scale-down-utilization-threshold 値が継承されます。
+	// The low utilization threshold for standard nodes. Valid values: [0,1]. If not specified, the global --scale-down-utilization-threshold value is inherited.
 	//
 	// example:
 	//
@@ -624,21 +624,25 @@ func (s *DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig) Vali
 }
 
 type DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup struct {
-	// Lingjun ノードプールで自動追加が有効かどうかを示します。
+	// Specifies whether auto-addition is enabled for the Lingjun node pool.
 	AutoAttachEnabled *bool `json:"auto_attach_enabled,omitempty" xml:"auto_attach_enabled,omitempty"`
-	// Lingjun クラスターの ID。
+	// The ID of the Lingjun cluster.
 	//
 	// example:
 	//
 	// i113790071760688002461
 	ClusterId *string `json:"cluster_id,omitempty" xml:"cluster_id,omitempty"`
-	// Lingjun グループの ID。
+	// The ID of the Lingjun group.
 	//
 	// example:
 	//
 	// i128147721760688002463
 	GroupId *string `json:"group_id,omitempty" xml:"group_id,omitempty"`
-	// Lingjun ノードプールで使用される作業 RAM ロール。
+	// The worker RAM role used by the Lingjun node pool.
+	//
+	// example:
+	//
+	// KubernetesWorkerRole-c000a00a00aa000a00a00a00a000a0000-Role
 	WorkerRamRoleName *string `json:"worker_ram_role_name,omitempty" xml:"worker_ram_role_name,omitempty"`
 }
 
@@ -691,41 +695,41 @@ func (s *DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup) Validate() erro
 }
 
 type DescribeClusterNodePoolDetailResponseBodyInterconnectConfig struct {
-	// **[非推奨]**
+	// **[Deprecated]**
 	//
-	// エッジ最適化ノードプールのネットワーク帯域幅 (Mbit/s)。
+	// The network bandwidth of the edge-optimized node pool, in Mbit/s.
 	//
 	// example:
 	//
 	// 10
 	Bandwidth *int64 `json:"bandwidth,omitempty" xml:"bandwidth,omitempty"`
-	// **[非推奨]**
+	// **[Deprecated]**
 	//
-	// エッジ最適化ノードプールにアタッチされた Cloud Connect Network (CCN) のインスタンス ID。
+	// The Cloud Connect Network (CCN) instance ID to attach to the edge-optimized node pool.
 	//
 	// example:
 	//
 	// ccn-qm5i0i0q9yi*******
 	CcnId *string `json:"ccn_id,omitempty" xml:"ccn_id,omitempty"`
-	// **[非推奨]**
+	// **[Deprecated]**
 	//
-	// エッジ最適化ノードプールにバインドされた CCN インスタンスのリージョン。
+	// The region to which the CCN instance bound to the edge-optimized node pool belongs.
 	//
 	// example:
 	//
 	// cn-shanghai
 	CcnRegionId *string `json:"ccn_region_id,omitempty" xml:"ccn_region_id,omitempty"`
-	// **[非推奨]**
+	// **[Deprecated]**
 	//
-	// エッジ最適化ノードプールにアタッチされた Cloud Enterprise Network (CEN) のインスタンス ID。
+	// The Cloud Enterprise Network (CEN) instance ID to attach to the edge-optimized node pool.
 	//
 	// example:
 	//
 	// cen-ey9k9nfhz0f*******
 	CenId *string `json:"cen_id,omitempty" xml:"cen_id,omitempty"`
-	// **[非推奨]**
+	// **[Deprecated]**
 	//
-	// エッジ最適化ノードプールのサブスクリプション期間 (月)。
+	// The subscription duration of the edge-optimized node pool, in months.
 	//
 	// example:
 	//
@@ -791,83 +795,83 @@ func (s *DescribeClusterNodePoolDetailResponseBodyInterconnectConfig) Validate()
 }
 
 type DescribeClusterNodePoolDetailResponseBodyKubernetesConfig struct {
-	// ECS ノードに CloudMonitor をインストールするかどうかを指定します。インストール後、CloudMonitor コンソールで作成された ECS インスタンスのモニタリング情報のビューを確認できます。推奨。有効な値:
+	// Specifies whether to install CloudMonitor on ECS nodes. After installation, you can view the monitoring information of the created ECS instances in the CloudMonitor console. Recommended. Valid values:
 	//
-	// - true: ECS ノードに CloudMonitor をインストールします。
+	// - `true`: Install CloudMonitor on ECS nodes.
 	//
-	// - false: ECS ノードに CloudMonitor をインストールしません。
+	// - `false`: Do not install CloudMonitor on ECS nodes.
 	//
 	// example:
 	//
 	// true
 	CmsEnabled *bool `json:"cms_enabled,omitempty" xml:"cms_enabled,omitempty"`
-	// ノードの CPU 管理ポリシー。クラスターバージョンが 1.12.6 以降の場合、次の 2 つのポリシーがサポートされています。
+	// The CPU management policy for nodes. The following two policies are supported when the cluster version is 1.12.6 or later:
 	//
-	// - static: 静的ポリシー。ノード上の特定のリソース特性を持つ Pod の CPU アフィニティと排他性を強化できます。
+	// - `static`: Allows pods with certain resource characteristics on the node to have enhanced CPU affinity and exclusivity.
 	//
-	// - none: 既存のデフォルト CPU アフィニティスキームが有効であることを示します。
+	// - `none`: Indicates that the existing default CPU affinity scheme is enabled.
 	//
 	// example:
 	//
 	// none
 	CpuPolicy *string `json:"cpu_policy,omitempty" xml:"cpu_policy,omitempty"`
-	// ノードのタグ。
+	// The tag of a node.
 	Labels []*Tag `json:"labels,omitempty" xml:"labels,omitempty" type:"Repeated"`
-	// カスタムノード名。
+	// The custom node name.
 	//
-	// ノード名は、プレフィックス + ノード IP アドレスの部分文字列 + サフィックスの 3 つの部分で構成されます。
-	//
-	//
-	//
-	// - プレフィックスとサフィックスは、ドット (.) で区切られた 1 つ以上の部分で構成できます。各部分には、小文字、数字、ハイフン (-) を含めることができます。ノード名は、小文字または数字で始まり、小文字または数字で終わる必要があります。
-	//
-	// - IP アドレスの部分文字列の長さは、ノード IP アドレスの末尾から切り捨てられる桁数を指します。有効な値: 5 ～ 12。
+	// A node name consists of three parts: prefix + node IP address substring + suffix:
 	//
 	//
 	//
-	// たとえば、ノード IP アドレスが 192.168.0.55 で、指定されたプレフィックスが aliyun.com、IP アドレスの部分文字列の長さが 5、サフィックスが test の場合、ノード名は aliyun.com00055test になります。
+	// - The prefix and suffix can each consist of one or more parts separated by a period (.). Each part can contain lowercase letters, digits, and hyphens (-). The node name must start and end with a lowercase letter or digit.
+	//
+	// - The IP address substring length refers to the number of digits truncated from the end of the node IP address. Valid values: 5 to 12.
+	//
+	//
+	//
+	// For example, if the node IP address is 192.168.0.55, the specified prefix is aliyun.com, the IP address substring length is 5, and the suffix is test, the node name is aliyun.com00055test.
 	//
 	// example:
 	//
 	// aliyun.com192.XX.YY.55test
 	NodeNameMode *string `json:"node_name_mode,omitempty" xml:"node_name_mode,omitempty"`
-	// ノードプールの事前カスタムデータ。ノードの初期化前に実行されるスクリプトを指します。詳細については、「[インスタンスユーザーデータの生成](https://help.aliyun.com/document_detail/49121.html)」を参照してください。
+	// The pre-custom data of the node pool, which is the script that runs before node initialization. For more information, see [Generate instance user data](https://help.aliyun.com/document_detail/49121.html).
 	//
 	// example:
 	//
 	// dGhpcyBpcyBhIGV4YW1wbGU
 	PreUserData *string `json:"pre_user_data,omitempty" xml:"pre_user_data,omitempty"`
-	// コンテナランタイムの名前。ACK は次の 3 つのコンテナランタイムをサポートしています。
+	// The name of the container runtime. ACK supports the following three container runtimes:
 	//
-	// - containerd: 推奨。すべてのクラスターバージョンでサポートされています。
+	// - containerd: Recommended. Supported by all cluster versions.
 	//
-	// - Sandboxed-Container.runv: より高い隔離を提供するサンドボックスコンテナ。バージョン 1.31 以前のクラスターでサポートされています。
+	// - Sandboxed-Container.runv: Sandboxed containers that provide higher isolation. Supported by clusters of version 1.31 and earlier.
 	//
-	// - docker: 保守終了。バージョン 1.22 以前のクラスターでサポートされています。
+	// - docker: No longer maintained. Supported by clusters of version 1.22 and earlier.
 	//
 	// example:
 	//
 	// containerd
 	Runtime *string `json:"runtime,omitempty" xml:"runtime,omitempty"`
-	// コンテナランタイムのバージョン。
+	// The container runtime version.
 	//
 	// example:
 	//
 	// 1.6.38
 	RuntimeVersion *string `json:"runtime_version,omitempty" xml:"runtime_version,omitempty"`
-	// ノードの Taint 情報。Taint と Toleration は連携して機能し、Pod が不適切なノードにスケジューリングされたりエビクションされたりするのを防ぎます。詳細については、「[Taint と Toleration](https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/)」を参照してください。
+	// The taint information of nodes. Taints and tolerations work together to prevent pods from being scheduled onto inappropriate nodes. For more information, see [Taints and Tolerations](https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/).
 	Taints []*Taint `json:"taints,omitempty" xml:"taints,omitempty" type:"Repeated"`
-	// スケールアウト後にノードがスケジュール不可になるかどうかを指定します。
+	// Specifies whether nodes are unschedulable after scale-out.
 	//
-	// - true: スケジュール不可。
+	// - true: Unschedulable.
 	//
-	// - false: スケジュール可能。
+	// - false: Schedulable.
 	//
 	// example:
 	//
 	// true
 	Unschedulable *bool `json:"unschedulable,omitempty" xml:"unschedulable,omitempty"`
-	// ノードプールのカスタムデータ。ノードの初期化後に実行されるスクリプトを指します。詳細については、「[インスタンスユーザーデータの生成](https://help.aliyun.com/document_detail/49121.html)」を参照してください。
+	// The custom data of the node pool, which is the script that runs after node initialization. For more information, see [Generate instance user data](https://help.aliyun.com/document_detail/49121.html).
 	//
 	// example:
 	//
@@ -996,57 +1000,57 @@ func (s *DescribeClusterNodePoolDetailResponseBodyKubernetesConfig) Validate() e
 }
 
 type DescribeClusterNodePoolDetailResponseBodyManagement struct {
-	// ノードの自動修復のために Elastic Compute Service (ECS) の障害検出を有効にするかどうかを指定します。
+	// Specifies whether to enable Elastic Compute Service (ECS) fault detection for node self-healing.
 	AutoFaultDiagnosis *bool `json:"auto_fault_diagnosis,omitempty" xml:"auto_fault_diagnosis,omitempty"`
-	// 自動修復を有効にするかどうかを指定します。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。有効な値:
+	// Specifies whether to enable auto-repair. This parameter takes effect only when enable is set to true. Valid values:
 	//
-	// - true: 自動修復を有効にします。
+	// - true: Auto-repair is enabled.
 	//
-	// - false: 自動修復を無効にします。
+	// - false: Auto-repair is disabled.
 	//
 	// example:
 	//
 	// true
 	AutoRepair *bool `json:"auto_repair,omitempty" xml:"auto_repair,omitempty"`
-	// ノードの自動修復ポリシー。
+	// The auto-repair node policy.
 	AutoRepairPolicy *DescribeClusterNodePoolDetailResponseBodyManagementAutoRepairPolicy `json:"auto_repair_policy,omitempty" xml:"auto_repair_policy,omitempty" type:"Struct"`
-	// ノードを自動的にスペックアップするかどうかを指定します。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。有効な値:
+	// Specifies whether to automatically upgrade nodes. This parameter takes effect only when enable is set to true. Valid values:
 	//
-	// - true: 自動スペックアップを有効にします。
+	// - true: Automatic upgrade is enabled.
 	//
-	// - false: 自動スペックアップを無効にします。
+	// - false: Automatic upgrade is disabled.
 	//
 	// example:
 	//
 	// true
 	AutoUpgrade *bool `json:"auto_upgrade,omitempty" xml:"auto_upgrade,omitempty"`
-	// 自動スペックアップポリシー。
+	// The automatic upgrade policy.
 	AutoUpgradePolicy *DescribeClusterNodePoolDetailResponseBodyManagementAutoUpgradePolicy `json:"auto_upgrade_policy,omitempty" xml:"auto_upgrade_policy,omitempty" type:"Struct"`
-	// Common Vulnerabilities and Exposures (CVE) を自動的に修復するかどうかを指定します。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。有効な値:
+	// Specifies whether to automatically repair Common Vulnerabilities and Exposures (CVEs). This parameter takes effect only when enable is set to true. Valid values:
 	//
-	// - true: CVE を自動的に修復します。
+	// - true: Automatic CVE repair is allowed.
 	//
-	// - false: CVE を自動的に修復しません。
+	// - false: Automatic CVE repair is not allowed.
 	//
 	// example:
 	//
 	// true
 	AutoVulFix *bool `json:"auto_vul_fix,omitempty" xml:"auto_vul_fix,omitempty"`
-	// CVE を自動的に修復するためのポリシー。
+	// The automatic CVE repair policy.
 	AutoVulFixPolicy *DescribeClusterNodePoolDetailResponseBodyManagementAutoVulFixPolicy `json:"auto_vul_fix_policy,omitempty" xml:"auto_vul_fix_policy,omitempty" type:"Struct"`
-	// ノードローテーションを有効にするかどうかを指定します。この特徴はインテリジェントマネージドノードプールでのみサポートされており、デフォルトで有効になっています。通常のノードプールではサポートされていません。
+	// Specifies whether to enable node rotation. This feature is supported only by intelligent managed node pools and is enabled by default. It is not supported by regular node pools.
 	DriftEnabled *bool `json:"drift_enabled,omitempty" xml:"drift_enabled,omitempty"`
-	// マネージドノードプールを有効にするかどうかを指定します。有効な値:
+	// Specifies whether to enable the managed node pool. Valid values:
 	//
-	// - true: マネージドノードプールを有効にします。
+	// - true: The managed node pool is enabled.
 	//
-	// - false: マネージドノードプールを有効にしません。その他の関連構成は、enable が true に設定されている場合にのみ効果を発揮します。
+	// - false: The managed node pool is disabled. Other related configurations take effect only when enable is set to true.
 	//
 	// example:
 	//
 	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// 自動スペックアップの構成。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。
+	// The automatic upgrade configuration. This parameter takes effect only when enable is set to true.
 	UpgradeConfig *DescribeClusterNodePoolDetailResponseBodyManagementUpgradeConfig `json:"upgrade_config,omitempty" xml:"upgrade_config,omitempty" type:"Struct"`
 }
 
@@ -1173,35 +1177,35 @@ func (s *DescribeClusterNodePoolDetailResponseBodyManagement) Validate() error {
 }
 
 type DescribeClusterNodePoolDetailResponseBodyManagementAutoRepairPolicy struct {
-	// ノードの修復に手動での承認が必要かどうかを指定します。
+	// Specifies whether manual approval is required for node repair.
 	//
 	// example:
 	//
 	// false
 	ApprovalRequired *bool `json:"approval_required,omitempty" xml:"approval_required,omitempty"`
-	// 自動修復ポリシーの ID。
+	// The ID of the auto-repair policy.
 	//
 	// example:
 	//
 	// r-xxxxxxxxxx
 	AutoRepairPolicyId *string `json:"auto_repair_policy_id,omitempty" xml:"auto_repair_policy_id,omitempty"`
-	// ノードプール内に多数の異常なノードが存在する場合に同時に修復できるノードの最大数または割合。
+	// The maximum number or percentage of nodes that can be repaired simultaneously when a large number of abnormal nodes exist in the node pool.
 	//
 	// example:
 	//
 	// 1
 	MaxParallelRepairingNodes *string `json:"max_parallel_repairing_nodes,omitempty" xml:"max_parallel_repairing_nodes,omitempty"`
-	// 自動修復のサーキットブレーカーしきい値。失敗したノードの数または割合がこのしきい値を超えると、自動修復プロセスはサーキットブレーカー状態に入り、新しい自動修復アクションの開始を停止します。
+	// The self-healing circuit breaker condition. When the number or percentage of failed nodes exceeds this threshold, self-healing enters the circuit breaker state and stops initiating new self-healing repair actions.
 	//
 	// example:
 	//
 	// 10%
 	MaxUnhealthyNodesThreshold *string `json:"max_unhealthy_nodes_threshold,omitempty" xml:"max_unhealthy_nodes_threshold,omitempty"`
-	// ノードの再起動を許可するかどうかを指定します。このパラメーターは、auto_repair が true に設定されている場合にのみ効果を発揮します。有効な値:
+	// Specifies whether to allow node restarts. This parameter takes effect only when auto_repair is set to true. Valid values:
 	//
-	// - true: ノードの再起動を許可します。
+	// - true: Node restarts are allowed.
 	//
-	// - false: ノードの再起動を許可しません。
+	// - false: Node restarts are not allowed.
 	//
 	// example:
 	//
@@ -1267,11 +1271,11 @@ func (s *DescribeClusterNodePoolDetailResponseBodyManagementAutoRepairPolicy) Va
 }
 
 type DescribeClusterNodePoolDetailResponseBodyManagementAutoUpgradePolicy struct {
-	// kubelet の自動スペックアップを許可するかどうかを指定します。このパラメーターは、auto_upgrade が true に設定されている場合にのみ効果を発揮します。有効な値:
+	// Specifies whether to allow automatic kubelet upgrades. This parameter takes effect only when auto_upgrade is set to true. Valid values:
 	//
-	// - true: kubelet の自動スペックアップを許可します。
+	// - true: Automatic kubelet upgrades are allowed.
 	//
-	// - false: kubelet の自動スペックアップを許可しません。
+	// - false: Automatic kubelet upgrades are not allowed.
 	//
 	// example:
 	//
@@ -1301,29 +1305,29 @@ func (s *DescribeClusterNodePoolDetailResponseBodyManagementAutoUpgradePolicy) V
 }
 
 type DescribeClusterNodePoolDetailResponseBodyManagementAutoVulFixPolicy struct {
-	// 脆弱性修復中に除外するパッケージ。
+	// The packages to be excluded during vulnerability repair.
 	//
 	// example:
 	//
 	// kernel
 	ExcludePackages *string `json:"exclude_packages,omitempty" xml:"exclude_packages,omitempty"`
-	// ノードの再起動を許可するかどうかを指定します。このパラメーターは、auto_vul_fix が true に設定されている場合にのみ効果を発揮します。有効な値:
+	// Specifies whether to allow node restarts. This parameter takes effect only when auto_vul_fix is set to true. Valid values:
 	//
-	// - true: ノードの再起動を許可します。
+	// - true: Node restarts are allowed.
 	//
-	// - false: ノードの再起動を許可しません。
+	// - false: Node restarts are not allowed.
 	//
 	// example:
 	//
 	// true
 	RestartNode *bool `json:"restart_node,omitempty" xml:"restart_node,omitempty"`
-	// 自動修復が許可される脆弱性レベル。カンマで区切ります。有効な値:
+	// The vulnerability levels that are allowed for automatic repair, separated by commas. Valid values:
 	//
-	// - asap: 高
+	// - asap: High.
 	//
-	// - later: 中間
+	// - later: Medium.
 	//
-	// - nntf: 低
+	// - nntf: Low.
 	//
 	// example:
 	//
@@ -1371,31 +1375,33 @@ func (s *DescribeClusterNodePoolDetailResponseBodyManagementAutoVulFixPolicy) Va
 }
 
 type DescribeClusterNodePoolDetailResponseBodyManagementUpgradeConfig struct {
-	// 自動スペックアップを有効にするかどうかを指定します。有効な値:
+	// Specifies whether to enable automatic upgrades. Valid values:
 	//
-	// - true: 自動スペックアップを有効にします。
+	// - true: Automatic upgrades are enabled.
 	//
-	// - false: 自動スペックアップを無効にします。
+	// - false: Automatic upgrades are disabled.
 	//
 	// example:
 	//
 	// true
 	AutoUpgrade *bool `json:"auto_upgrade,omitempty" xml:"auto_upgrade,omitempty"`
-	// 使用不可ノードの最大数。有効な値: 1～1000。
+	// The maximum number of unavailable nodes. Valid values: 1 to 1000.
 	//
-	// デフォルト値: 1。
+	// Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	MaxUnavailable *int64 `json:"max_unavailable,omitempty" xml:"max_unavailable,omitempty"`
-	// 追加ノードの数。このパラメーターまたは surge_percentage のいずれかを指定する必要があります。
+	// The number of extra nodes. This parameter and surge_percentage are mutually exclusive.
 	//
 	// example:
 	//
 	// 5
 	Surge *int64 `json:"surge,omitempty" xml:"surge,omitempty"`
-	// 追加ノードの割合。このパラメーターまたは surge のいずれかを指定する必要があります。追加ノードの数は、追加ノードの割合にノードの総数を乗じて計算されます。たとえば、追加ノードの割合が 50% に設定され、ノードの総数が 6 の場合、生成される追加ノードの数は 3 (50% × 6) になります。
+	// The percentage of extra nodes. This parameter and surge are mutually exclusive.
+	//
+	// Number of extra nodes = Percentage of extra nodes × Total number of nodes. For example, if the percentage of extra nodes is set to 50% and the total number of nodes is 6, the number of extra nodes generated is 50% × 6 = 3.
 	//
 	// example:
 	//
@@ -1452,21 +1458,21 @@ func (s *DescribeClusterNodePoolDetailResponseBodyManagementUpgradeConfig) Valid
 }
 
 type DescribeClusterNodePoolDetailResponseBodyNodeComponents struct {
-	// ノードコンポーネントの構成。
+	// The configuration of the node component.
 	Config *DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// ノードコンポーネントのカスタム構成のバージョン番号。
+	// The version number of the custom configuration for the node component.
 	//
 	// example:
 	//
 	// 1
 	ConfigRevision *string `json:"config_revision,omitempty" xml:"config_revision,omitempty"`
-	// ノードコンポーネントの名前。
+	// The name of the node component.
 	//
 	// example:
 	//
 	// kubelet
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// ノードコンポーネントのバージョン。
+	// The version of the node component.
 	//
 	// example:
 	//
@@ -1528,13 +1534,13 @@ func (s *DescribeClusterNodePoolDetailResponseBodyNodeComponents) Validate() err
 }
 
 type DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfig struct {
-	// ノードコンポーネントのカスタム構成。
+	// The custom configuration of the node component.
 	//
 	// example:
 	//
 	// {"cpuManagerPolicy":"static"}
 	CustomConfig map[string]interface{} `json:"custom_config,omitempty" xml:"custom_config,omitempty"`
-	// ノードコンポーネントの環境変数。
+	// The environment variables of the node component.
 	Envs []*DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfigEnvs `json:"envs,omitempty" xml:"envs,omitempty" type:"Repeated"`
 }
 
@@ -1578,13 +1584,13 @@ func (s *DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfig) Validate
 }
 
 type DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfigEnvs struct {
-	// 環境変数の名前。
+	// The name of the environment variable.
 	//
 	// example:
 	//
 	// LOG_LEVEL
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// 環境変数の値。
+	// The value of the environment variable.
 	//
 	// example:
 	//
@@ -1623,9 +1629,9 @@ func (s *DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfigEnvs) Vali
 }
 
 type DescribeClusterNodePoolDetailResponseBodyNodeConfig struct {
-	// Kubelet のパラメータ設定。
+	// The Kubelet parameter settings.
 	KubeletConfiguration *KubeletConfig `json:"kubelet_configuration,omitempty" xml:"kubelet_configuration,omitempty"`
-	// ノードのオペレーティングシステム構成。
+	// The node operating system configuration.
 	NodeOsConfig *DescribeClusterNodePoolDetailResponseBodyNodeConfigNodeOsConfig `json:"node_os_config,omitempty" xml:"node_os_config,omitempty" type:"Struct"`
 }
 
@@ -1670,9 +1676,13 @@ func (s *DescribeClusterNodePoolDetailResponseBodyNodeConfig) Validate() error {
 }
 
 type DescribeClusterNodePoolDetailResponseBodyNodeConfigNodeOsConfig struct {
-	// Hugepage 構成。
+	// The Hugepage configuration.
 	Hugepage *Hugepage `json:"hugepage,omitempty" xml:"hugepage,omitempty"`
-	// sysctl カーネルパラメーター設定。
+	// The sysctl kernel parameter settings.
+	//
+	// example:
+	//
+	// {"kernel.threads-max":"504581"}
 	Sysctl map[string]interface{} `json:"sysctl,omitempty" xml:"sysctl,omitempty"`
 }
 
@@ -1712,59 +1722,59 @@ func (s *DescribeClusterNodePoolDetailResponseBodyNodeConfigNodeOsConfig) Valida
 }
 
 type DescribeClusterNodePoolDetailResponseBodyNodepoolInfo struct {
-	// ノードプールが作成された時間。
+	// The time when the node pool was created.
 	//
 	// example:
 	//
 	// 2025-04-10T14:25:37.285530433+08:00
 	Created *string `json:"created,omitempty" xml:"created,omitempty"`
-	// ノードプールがデフォルトノードプールであるかどうかを示します。通常、クラスターにはデフォルトノードプールが 1 つだけ存在します。有効な値:
+	// Indicates whether the node pool is the default node pool. Typically, a cluster has only one default node pool. Valid values:
 	//
-	// - `true`: ノードプールはデフォルトノードプールです。
+	// - `true`: The node pool is the default node pool.
 	//
-	// - `false`: ノードプールはデフォルトノードプールではありません。
+	// - `false`: The node pool is not the default node pool.
 	//
 	// example:
 	//
 	// true
 	IsDefault *bool `json:"is_default,omitempty" xml:"is_default,omitempty"`
-	// ノードプールの名前。
+	// The name of the node pool.
 	//
 	// example:
 	//
 	// default-nodepool
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// ノードプールの ID。
+	// The node pool ID.
 	//
 	// example:
 	//
 	// np615c0e0966124216a0412e10afe0****
 	NodepoolId *string `json:"nodepool_id,omitempty" xml:"nodepool_id,omitempty"`
-	// リージョン ID。
+	// The region ID.
 	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"region_id,omitempty" xml:"region_id,omitempty"`
-	// リソースグループの ID。
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-acfmyvw3wjmb****
 	ResourceGroupId *string `json:"resource_group_id,omitempty" xml:"resource_group_id,omitempty"`
-	// ノードプールのタイプ。有効な値:
+	// The type of the node pool. Valid values:
 	//
-	// - `ess`: 標準ノードプール。マネージドおよび弾力的スケーリングの特徴が含まれます。
+	// - `ess`: standard node pool, which includes managed features and automatic elastic scaling features.
 	//
-	// - `edge`: エッジノードプール。
+	// - `edge`: edge node pool.
 	//
-	// - `lingjun`: Lingjun ノードプール。
+	// - `lingjun`: Lingjun node pool.
 	//
 	// example:
 	//
 	// ess
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// ノードプールが更新された時間。
+	// The time when the node pool was updated.
 	//
 	// example:
 	//
@@ -1857,21 +1867,21 @@ func (s *DescribeClusterNodePoolDetailResponseBodyNodepoolInfo) Validate() error
 }
 
 type DescribeClusterNodePoolDetailResponseBodyScalingGroup struct {
-	// ノードの自動更新を有効にするかどうかを指定します。このパラメーターは、instance_charge_type が PrePaid に設定されている場合にのみ効果を発揮します。有効な値:
+	// Specifies whether to enable auto-renewal for the nodes. This parameter takes effect only when instance_charge_type is set to PrePaid. Valid values:
 	//
-	// - true: 自動更新を有効にします。
+	// - true: Auto-renewal is enabled.
 	//
-	// - false: 自動更新を無効にします。
+	// - false: Auto-renewal is disabled.
 	//
 	// example:
 	//
 	// false
 	AutoRenew *bool `json:"auto_renew,omitempty" xml:"auto_renew,omitempty"`
-	// 自動更新期間。有効な値:
+	// The auto-renewal duration for a single auto-renewal. Valid values:
 	//
-	// - PeriodUnit が Week に設定されている場合、有効な値は 1、2、3 です。
+	// - When PeriodUnit is set to Week: 1, 2, and 3.
 	//
-	// - PeriodUnit が Month に設定されている場合、有効な値は 1、2、3、6、12、24、36、48、60 です。
+	// - When PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
 	//
 	// example:
 	//
@@ -1879,373 +1889,373 @@ type DescribeClusterNodePoolDetailResponseBodyScalingGroup struct {
 	AutoRenewPeriod *int64 `json:"auto_renew_period,omitempty" xml:"auto_renew_period,omitempty"`
 	// Deprecated
 	//
-	// **[非推奨]*	- 代わりに security_hardening_os パラメーターを使用してください。
+	// **[Deprecated]*	- Use the security_hardening_os parameter instead.
 	//
 	// example:
 	//
 	// false
 	CisEnabled *bool `json:"cis_enabled,omitempty" xml:"cis_enabled,omitempty"`
-	// multi_az_policy が COST_OPTIMIZED にセットされている場合に、価格または在庫の制約により十分なスポットインスタンスを作成できない場合、必須の ECS インスタンス数を満たすために従量課金インスタンスを自動的に作成するかどうかを指定します。有効な値:
+	// Specifies whether to automatically create pay-as-you-spot instances to meet the required number of ECS instances if sufficient preemptible instances cannot be created due to price or inventory constraints when multi_az_policy is set to COST_OPTIMIZED. Valid values:
 	//
-	// - true: 必須の ECS インスタンス数を満たすために、システムが従量課金インスタンスを自動的に作成することを許可します。
+	// - `true`: automatically creates pay-as-you-spot instances to meet the required number of ECS instances.
 	//
-	// - false: 必須の ECS インスタンス数を満たすために、システムが従量課金インスタンスを自動的に作成することを許可しません。
+	// - `false`: does not automatically create pay-as-you-spot instances to meet the required number of ECS instances.
 	//
 	// example:
 	//
 	// true
 	CompensateWithOnDemand *bool `json:"compensate_with_on_demand,omitempty" xml:"compensate_with_on_demand,omitempty"`
-	// CPU 関連の構成オプション。
+	// The CPU-related configuration options.
 	CpuOptions *DescribeClusterNodePoolDetailResponseBodyScalingGroupCpuOptions `json:"cpu_options,omitempty" xml:"cpu_options,omitempty" type:"Struct"`
-	// ノードのデータディスクのカテゴリやサイズなどの構成の組み合わせ。
+	// The configurations of the data cloud disks, such as the category and size.
 	DataDisks []*DataDisk `json:"data_disks,omitempty" xml:"data_disks,omitempty" type:"Repeated"`
-	// デプロイメントセットの ID。
+	// The ID of the deployment set.
 	//
 	// example:
 	//
 	// ds-bp1d19mmbsv3jf6xxxxx
 	DeploymentsetId *string `json:"deploymentset_id,omitempty" xml:"deploymentset_id,omitempty"`
-	// ノードプール内の予想ノード数。
+	// The expected number of nodes in the node pool.
 	//
 	// example:
 	//
 	// 2
 	DesiredSize *int64 `json:"desired_size,omitempty" xml:"desired_size,omitempty"`
-	// ブロックデバイスの初期化構成。
+	// The block device initialization configuration.
 	DiskInit []*DiskInit `json:"disk_init,omitempty" xml:"disk_init,omitempty" type:"Repeated"`
-	// 高密度クラウドディスクモードを有効にするかどうかを指定します。このモードは、ノードプールが特定のインスタンスタイプを使用している場合にのみサポートされます。このモードを有効にすると、システムディスクとデータディスクの合計数は、インスタンスタイプでサポートされる高密度クラウドディスクの最大値を超えません。
+	// Specifies whether to enable the high-density cloud disk mode. This feature is supported only when the node pool uses instance types. After this feature is enabled, the total number of system cloud disks and data cloud disks does not exceed the maximum number of high-density cloud disks supported by the instance type.
 	//
 	// example:
 	//
 	// false
 	EnableHighDensityMode *bool `json:"enable_high_density_mode,omitempty" xml:"enable_high_density_mode,omitempty"`
-	// カスタムイメージの ID。
+	// The ID of the custom image.
 	//
 	// example:
 	//
 	// aliyun_3_x64_20G_alibase_20241218.vhd
 	ImageId *string `json:"image_id,omitempty" xml:"image_id,omitempty"`
-	// オペレーティングシステムイメージのタイプ。このフィールドを使用してノードのオペレーティングシステムを指定することを推奨します。有効な値:
+	// The type of the operating system image. Valid values:
 	//
-	// - AliyunLinux: Alinux2 イメージ
+	// - AliyunLinux: Alinux2 image.
 	//
-	// - AliyunLinuxSecurity: Alinux2 UEFI イメージ
+	// - AliyunLinuxSecurity: Alinux2 UEFI image.
 	//
-	// - AliyunLinux3: Alinux3 イメージ
+	// - AliyunLinux3: Alinux3 image.
 	//
-	// - AliyunLinux3Arm64: Alinux3 ARM イメージ
+	// - AliyunLinux3Arm64: Alinux3 ARM image.
 	//
-	// - AliyunLinux3Security: Alinux3 UEFI イメージ
+	// - AliyunLinux3Security: Alinux3 UEFI image.
 	//
-	// - CentOS: CentOS イメージ
+	// - CentOS: CentOS image.
 	//
-	// - Windows: Windows イメージ
+	// - Windows: Windows image.
 	//
-	// - WindowsCore: Windows Core イメージ
+	// - WindowsCore: Windows Core image.
 	//
-	// - ContainerOS: コンテナ最適化イメージ
+	// - ContainerOS: Container-optimized image.
 	//
-	// - AliyunLinux3ContainerOptimized: Alinux3 コンテナ最適化イメージ
+	// - AliyunLinux3ContainerOptimized: Alinux3 container-optimized image.
 	//
 	// example:
 	//
 	// AliyunLinux3
 	ImageType *string `json:"image_type,omitempty" xml:"image_type,omitempty"`
-	// ノードプール内のノードの課金方法。有効な値:
+	// The billing method of the nodes in the node pool. Valid values:
 	//
-	// - PrePaid: サブスクリプション
+	// - PrePaid: Subscription.
 	//
-	// - PostPaid: 従量課金
+	// - PostPaid: Pay-as-you-go.
 	//
 	// example:
 	//
 	// PostPaid
 	InstanceChargeType *string `json:"instance_charge_type,omitempty" xml:"instance_charge_type,omitempty"`
-	// Elastic Compute Service (ECS) インスタンスのメタデータアクセス構成。
+	// The metadata access configuration for ECS instances.
 	InstanceMetadataOptions *InstanceMetadataOptions `json:"instance_metadata_options,omitempty" xml:"instance_metadata_options,omitempty"`
-	// インスタンスプロパティの構成。
+	// The instance property configuration.
 	InstancePatterns []*InstancePatterns `json:"instance_patterns,omitempty" xml:"instance_patterns,omitempty" type:"Repeated"`
-	// ノードのインスタンスタイプのリスト。
+	// The list of instance types for the nodes.
 	InstanceTypes []*string `json:"instance_types,omitempty" xml:"instance_types,omitempty" type:"Repeated"`
-	// ノードのパブリック IP アドレスの課金方法。有効な値:
+	// The billing method for the public IP address of the node. Valid values:
 	//
-	// - PayByBandwidth: 帯域幅課金。
+	// - PayByBandwidth: pay-by-bandwidth.
 	//
-	// - PayByTraffic: データ転送量課金。
+	// - PayByTraffic: pay-by-data-transfer.
 	//
 	// example:
 	//
 	// PayByBandwidth
 	InternetChargeType *string `json:"internet_charge_type,omitempty" xml:"internet_charge_type,omitempty"`
-	// パブリック IP アドレスのアウトバウンド帯域幅の最大値。単位: Mbit/s。有効な値: 1 ~ 100。
+	// The maximum outbound bandwidth for the public IP address of the node. Unit: Mbit/s. Valid values: 1 to 100.
 	//
 	// example:
 	//
 	// 10
 	InternetMaxBandwidthOut *int64 `json:"internet_max_bandwidth_out,omitempty" xml:"internet_max_bandwidth_out,omitempty"`
-	// キーペアの名前。このパラメーターまたは login_password のいずれかを指定する必要があります。ノードプールがマネージドノードプールである場合、key_pair のみがサポートされます。
+	// The name of the key pair. You must specify this parameter or login_password. If the node pool is a managed node pool, only key_pair is supported.
 	//
 	// example:
 	//
 	// pro-nodepool
 	KeyPair *string `json:"key_pair,omitempty" xml:"key_pair,omitempty"`
-	// 作成された ECS インスタンスに非ルートユーザーとしてログインするかどうかを指定します。有効な値:
+	// Specifies whether to log on to the created ECS instances as a non-root user. Valid values:
 	//
-	// - true: 非ルートユーザー (ecs-user) としてログインします。
+	// - true: logs on as a non-root user (ecs-user).
 	//
-	// - false: ルートユーザーとしてログインします。
+	// - false: logs on as the root user.
 	//
 	// example:
 	//
 	// true
 	LoginAsNonRoot *bool `json:"login_as_non_root,omitempty" xml:"login_as_non_root,omitempty"`
-	// SSH ログインパスワード。このパラメーターまたは key_pair のいずれかを指定する必要があります。パスワードは 8 ~ 30 文字の長さで、大文字、小文字、数字、特殊文字のうち少なくとも 3 種類を含む必要があります。セキュリティ上の理由から、クエリ結果ではパスワードを暗号化します。
+	// The SSH logon password. You must specify this parameter or key_pair. The password must be 8 to 30 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. For security reasons, the password is encrypted in the query result.
 	//
 	// example:
 	//
-	// ********
+	// 6Hs69!y!v1s******
 	LoginPassword *string `json:"login_password,omitempty" xml:"login_password,omitempty"`
-	// マルチゾーンスケーリンググループ内の ECS インスタンスのスケーリングポリシー。有効な値:
+	// The scaling policy for ECS instances in a multi-zone scaling group. Valid values:
 	//
-	// - PRIORITY: 指定した vSwitch (VSwitchIds.N) に基づいて ECS インスタンスをスケーリングします。最も優先度の高い vSwitch が存在するアクティブなゾーンで ECS インスタンスを作成できない場合、システムは自動的に次に優先度の高い vSwitch を使用して ECS インスタンスを作成します。
+	// - `PRIORITY`: scales ECS instances based on the priorities of the vSwitches that you specify in VSwitchIds.N. If ECS instances cannot be created in the active zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
 	//
-	// - COST_OPTIMIZED: vCPU の単位価格の昇順で ECS インスタンスを作成します。スケーリング設定で複数のインスタンスタイプが指定されており、課金方法にスポットインスタンスが含まれている場合、システムは優先的にスポットインスタンスを作成します。CompensateWithOnDemand パラメーターを使用して、在庫不足によりスポットインスタンスを作成できない場合に、従量課金インスタンスを自動的に作成するかどうかを指定できます。
+	// - `COST_OPTIMIZED`: creates ECS instances based on the unit prices of vCPUs in ascending order. If the scaling configuration specifies multiple instance types and the billing method is set to preemptible, the system preferentially creates spot instances. You can use the CompensateWithOnDemand parameter to specify whether to automatically create pay-as-you-go instances if spot instances cannot be created due to insufficient inventory.
 	//
-	//   > COST_OPTIMIZED は、スケーリング設定で複数のインスタンスタイプが指定されているか、スポットインスタンスが使用されている場合にのみ効果を発揮します。
+	//   > `COST_OPTIMIZED` takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
 	//
-	// - BALANCE: システムは、スケーリンググループで指定されたゾーン全体に ECS インスタンスを均等に割り当てるよう構成されます。在庫不足によりインスタンスがゾーン間に不均等に分散されている場合は、RebalanceInstances 操作を呼び出してリソースのバランスを調整できます。詳細については、「[RebalanceInstances](https://help.aliyun.com/document_detail/71516.html)」を参照してください。
+	// - `BALANCE`: evenly allocates ECS instances across the active zones specified in the scaling group. If the instances are unevenly distributed across active zones due to insufficient inventory, you can call the RebalanceInstances operation to balance the resources. For more information, see [RebalanceInstances](https://help.aliyun.com/document_detail/71516.html).
 	//
-	// デフォルト値: PRIORITY。
+	// Default value: `PRIORITY`.
 	//
 	// example:
 	//
 	// BALANCE
 	MultiAzPolicy *string `json:"multi_az_policy,omitempty" xml:"multi_az_policy,omitempty"`
-	// スケーリンググループで必須の従量課金インスタンスの最小値。有効な値: 0 ~ 1000。従量課金インスタンスの数がこの値未満の場合、システムは優先的に従量課金インスタンスを作成します。
+	// The minimum number of pay-as-you-go instances required in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than this value, the system preferentially creates pay-as-you-go instances.
 	//
 	// example:
 	//
 	// 0
 	OnDemandBaseCapacity *int64 `json:"on_demand_base_capacity,omitempty" xml:"on_demand_base_capacity,omitempty"`
-	// スケーリンググループが従量課金インスタンスの最小値 (on_demand_base_capacity) を満たした後の超過インスタンスにおける従量課金インスタンスの割合。有効な値: 0 ~ 100。
+	// The percentage of pay-as-you-go instances among the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by on_demand_base_capacity. Valid values: 0 to 100.
 	//
 	// example:
 	//
 	// 20
 	OnDemandPercentageAboveBaseCapacity *int64 `json:"on_demand_percentage_above_base_capacity,omitempty" xml:"on_demand_percentage_above_base_capacity,omitempty"`
-	// ノードのサブスクリプション期間。このパラメーターは必須であり、instance_charge_type が PrePaid に設定されている場合にのみ効果を発揮します。有効な値:
+	// The subscription duration of the nodes. This parameter takes effect and is required only when instance_charge_type is set to PrePaid.
 	//
-	// - period_unit が Week に設定されている場合、有効な値は 1、2、3、4 です。
+	// - When period_unit is set to Week, valid values are 1, 2, 3, and 4.
 	//
-	// - period_unit が Month に設定されている場合、有効な値は 1、2、3、4、5、6、7、8、9、12、24、36、48、60 です。
+	// - When period_unit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
 	//
 	// example:
 	//
 	// 0
 	Period *int64 `json:"period,omitempty" xml:"period,omitempty"`
-	// ノードの課金エポック。instance_charge_type が PrePaid に設定されている場合は、エポックを指定する必要があります。有効な値:
+	// The subscription epoch unit of the nodes. This parameter is required when instance_charge_type is set to PrePaid. Valid values:
 	//
-	// - Month: 月。
+	// - Month: Uses the month as the time unit.
 	//
-	// - Week: 計算ユニット (CU) としての週。
+	// - Week: Uses the week as the compute unit (CU).
 	//
 	// example:
 	//
 	// Month
 	PeriodUnit *string `json:"period_unit,omitempty" xml:"period_unit,omitempty"`
-	// オペレーティングシステムのディストリビューション。有効な値:
+	// The operating system distribution. Valid values:
 	//
-	// - CentOS
+	// - `CentOS`
 	//
-	// - AliyunLinux
+	// - `AliyunLinux`
 	//
-	// - Windows
+	// - `Windows`
 	//
-	// - WindowsCore
+	// - `WindowsCore`
 	//
 	// example:
 	//
 	// AliyunLinux
 	Platform *string `json:"platform,omitempty" xml:"platform,omitempty"`
-	// ノードプールの非公開プール構成。
+	// The configurations of the private node pool.
 	PrivatePoolOptions *DescribeClusterNodePoolDetailResponseBodyScalingGroupPrivatePoolOptions `json:"private_pool_options,omitempty" xml:"private_pool_options,omitempty" type:"Struct"`
-	// **[非推奨]*	- 代わりに RAM ロール名 (ram_role_name) を使用します。
+	// **[Deprecated]*	- Use ram_role_name instead.
 	//
 	// example:
 	//
 	// KubernetesWorkerRole-021dc54f-929b-437a-8ae0-34c24d3e****
 	RamPolicy *string `json:"ram_policy,omitempty" xml:"ram_policy,omitempty"`
-	// ワーカー RAM ロールの名前。
+	// The name of the RAM role for worker nodes.
 	//
 	// example:
 	//
 	// KubernetesWorkerRole-4a4fa089-80c1-48a5-b3c6-9349311f****
 	RamRoleName *string `json:"ram_role_name,omitempty" xml:"ram_role_name,omitempty"`
-	// ApsaraDB RDS インスタンスを指定すると、クラスター内の ECS インスタンスが自動的に ApsaraDB RDS インスタンスのホワイトリストに追加されます。
+	// If you specify ApsaraDB RDS instances, the ECS instances in the cluster are automatically added to the whitelists of the ApsaraDB RDS instances.
 	RdsInstances []*string `json:"rds_instances,omitempty" xml:"rds_instances,omitempty" type:"Repeated"`
-	// インスタンス作成時に使用されるリソースプールおよびリソースプールポリシー。
+	// The resource pools and resource pool policies used when creating instances.
 	ResourcePoolOptions *DescribeClusterNodePoolDetailResponseBodyScalingGroupResourcePoolOptions `json:"resource_pool_options,omitempty" xml:"resource_pool_options,omitempty" type:"Struct"`
-	// スケーリンググループの ID。
+	// The ID of the scaling group.
 	//
 	// example:
 	//
 	// asg-2zeieod8giqmov7z****
 	ScalingGroupId *string `json:"scaling_group_id,omitempty" xml:"scaling_group_id,omitempty"`
-	// スケーリンググループのスケーリングモード。有効な値:
+	// The mode of the scaling group. Valid values:
 	//
-	// - release: 標準モード。スケーリンググループは、リクエストされたリソースに基づいて ECS インスタンスを作成およびリリースすることでインスタンスをスケーリングします。
+	// - `release`: standard mode. The scaling group scales instances by creating and releasing ECS instances based on the requested resources.
 	//
-	// - recycle: 高速モード。スケーリンググループは、ECS インスタンスの作成、停止、起動を行うことでインスタンスをスケーリングし、後続のスケーリング操作を高速化します。インスタンスが停止されている場合、コンピューティングリソースに対しては課金されませんが、ローカルディスクを持つインスタンスを除き、ストレージリソースに対しては引き続き課金されます。
+	// - `recycle`: swift mode. The scaling group scales instances by creating, stopping, and starting ECS instances to accelerate subsequent scaling operations. When an instance is stopped, you are not charged for compute resources, but you are still charged for storage resources, except for instances with local disks.
 	//
 	// example:
 	//
 	// release
 	ScalingPolicy *string `json:"scaling_policy,omitempty" xml:"scaling_policy,omitempty"`
-	// ノードプールのセキュリティグループ ID。ノードプールが複数のセキュリティグループに関連付けられている場合、この値は security_group_ids の最初の ID です。
+	// The ID of the security group to which the node pool belongs. If the node pool is associated with multiple security groups, this parameter returns the first value in security_group_ids.
 	//
 	// example:
 	//
 	// sg-2ze60ockeekspl3d****
 	SecurityGroupId *string `json:"security_group_id,omitempty" xml:"security_group_id,omitempty"`
-	// ノードプールのセキュリティグループ ID のリスト。
+	// The IDs of the security groups to which the node pool belongs.
 	SecurityGroupIds []*string `json:"security_group_ids,omitempty" xml:"security_group_ids,omitempty" type:"Repeated"`
-	// Alibaba Cloud OS セキュリティ強化を有効にするかどうかを指定します。有効な値:
+	// Specifies whether to enable Alibaba Cloud OS security hardening. Valid values:
 	//
-	// - true: Alibaba Cloud OS セキュリティ強化を有効にします。
+	// - `true`: enables Alibaba Cloud OS security hardening.
 	//
-	// - false: Alibaba Cloud OS セキュリティ強化を無効にします。
+	// - `false`: disables Alibaba Cloud OS security hardening.
 	//
-	// デフォルト値: false。
+	// Default value: `false`.
 	//
 	// example:
 	//
 	// false
 	SecurityHardeningOs *bool `json:"security_hardening_os,omitempty" xml:"security_hardening_os,omitempty"`
-	// MLPS 2.0 セキュリティ強化を有効にするかどうかを指定します。この特徴は、システムイメージが Alibaba Cloud Linux 2 または Alibaba Cloud Linux 3 の場合にのみノードに対して有効にできます。Alibaba Cloud は、MLPS 2.0 Level 3 エディションの Alibaba Cloud Linux 2 および Alibaba Cloud Linux 3 イメージに対して、等級保護コンプライアンスベースラインチェック標準およびスキャンプログラムを提供しています。
+	// Specifies whether to enable mlps 2.0 security hardening. You can enable this feature only when the system image is Alibaba Cloud Linux 2 or Alibaba Cloud Linux 3. Alibaba Cloud provides classified protection compliance baseline check standards and scanning programs for Alibaba Cloud Linux 2 and Alibaba Cloud Linux 3 MLPS 2.0 Level 3 images.
 	//
 	// example:
 	//
 	// false
 	SocEnabled *bool `json:"soc_enabled,omitempty" xml:"soc_enabled,omitempty"`
-	// 使用可能なインスタンスタイプの数。スケーリンググループは、最も費用対効果の高いインスタンスタイプに基づいてスポットインスタンスを均等に作成します。有効な値: 1 ~ 10。
+	// The number of active instance types. The scaling group evenly creates spot instances based on the most cost-effective instance types. Valid values: 1 to 10.
 	//
 	// example:
 	//
 	// 5
 	SpotInstancePools *int64 `json:"spot_instance_pools,omitempty" xml:"spot_instance_pools,omitempty"`
-	// スポットインスタンスの補充を有効にするかどうかを指定します。この特徴を有効にすると、スポットインスタンスが回収されるというシステムメッセージをスケーリンググループが受信した際に、回収されるスポットインスタンスを置き換える新しいインスタンスの作成を試みます。有効な値:
+	// Specifies whether to enable spot instance replenishment. After this feature is enabled, if the scaling group receives a system message indicating that a preemptible instance will be reclaimed, the scaling group attempts to create a new instance to replace the preemptible instance to be reclaimed. Valid values:
 	//
-	// - true: スポットインスタンスの補充を有効にします。
+	// - `true`: enables spot instance replenishment.
 	//
-	// - false: スポットインスタンスの補充を無効にします。
+	// - `false`: disables spot instance replenishment.
 	//
 	// example:
 	//
 	// false
 	SpotInstanceRemedy *bool `json:"spot_instance_remedy,omitempty" xml:"spot_instance_remedy,omitempty"`
-	// スポットインスタンスの市場価格範囲の構成。
+	// The market price range configuration for spot instances.
 	SpotPriceLimit []*DescribeClusterNodePoolDetailResponseBodyScalingGroupSpotPriceLimit `json:"spot_price_limit,omitempty" xml:"spot_price_limit,omitempty" type:"Repeated"`
-	// スポットインスタンスの入札戦略。有効な値:
+	// The spot instance type. Valid values:
 	//
-	// - NoSpot: 非スポットインスタンス
+	// - NoSpot: Non-spot instance.
 	//
-	// - SpotWithPriceLimit: スポットインスタンスの最大値価格を設定します
+	// - SpotWithPriceLimit: Sets the maximum price for the spot instance.
 	//
-	// - SpotAsPriceGo: 実際の市場価格に従うシステムの自動入札戦略を使用します
+	// - SpotAsPriceGo: The system automatically places bids based on the current market price.
 	//
-	// 詳細については、「[スポットインスタンス](https://help.aliyun.com/document_detail/157759.html)」を参照してください。
+	// For more information, see [Spot instances](https://help.aliyun.com/document_detail/157759.html).
 	//
 	// example:
 	//
 	// NoSpot
 	SpotStrategy *string `json:"spot_strategy,omitempty" xml:"spot_strategy,omitempty"`
-	// システムディスクのバースト機能を有効にするかどうかを指定します。有効な値:
+	// Specifies whether to enable bursting for the system cloud disk. Valid values:
 	//
-	// - true: バースト機能を有効にします。この特徴を有効にすると、ワークロードでデータの読み取りおよび書き込みリクエストが急増した場合、クラウドディスクはワークロードが安定するまで、実際のワークロード条件に基づいて一時的にパフォーマンスを向上させます。
+	// - true: enables bursting. After this feature is enabled, if your workloads experience sudden spikes in data read and write requests, the cloud disk temporarily increases its performance based on your workload requirements until the workloads stabilize.
 	//
-	// - false: バースト機能を無効にします。
+	// - false: disables bursting.
 	//
-	// このパラメーターは、system_disk_category が cloud_auto にセットされている場合にのみサポートされます。詳細については、「[ESSD AutoPL ディスク](https://help.aliyun.com/document_detail/368372.html)」を参照してください。
+	// This parameter is supported only when system_disk_category is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
 	//
 	// example:
 	//
 	// true
 	SystemDiskBurstingEnabled *bool `json:"system_disk_bursting_enabled,omitempty" xml:"system_disk_bursting_enabled,omitempty"`
-	// システムディスクのカテゴリ。優先度の高いディスクカテゴリが利用できない場合、システムは自動的に優先度リスト内の次のディスクカテゴリを使用してシステムディスクを作成します。
+	// The system cloud disk categories. If a disk category with a higher priority is unavailable, the system automatically tries the next disk category in the priority list to create the system cloud disk.
 	SystemDiskCategories []*string `json:"system_disk_categories,omitempty" xml:"system_disk_categories,omitempty" type:"Repeated"`
-	// ノードのシステムディスクカテゴリ。有効な値:
+	// The system cloud disk category of the node. Valid values:
 	//
-	// - cloud_efficiency: Ultra ディスク。
+	// - `cloud_efficiency`: ultra disk.
 	//
-	// - cloud_ssd: 標準 SSD。
+	// - `cloud_ssd`: standard SSD.
 	//
-	// - cloud_essd: ESSD。
+	// - `cloud_essd`: ESSD.
 	//
-	// - cloud_auto: ESSD AutoPL。
+	// - `cloud_auto`: ESSD AutoPL disk.
 	//
-	// - cloud_essd_entry: ESSD Entry。
+	// - `cloud_essd_entry`: ESSD Entry disk.
 	//
 	// example:
 	//
 	// cloud_efficiency
 	SystemDiskCategory *string `json:"system_disk_category,omitempty" xml:"system_disk_category,omitempty"`
-	// システムディスクに使用される暗号化アルゴリズム。有効な値: aes-256。
+	// The encryption algorithm used for the system cloud disk. Valid value: aes-256.
 	//
 	// example:
 	//
 	// aes-256
 	SystemDiskEncryptAlgorithm *string `json:"system_disk_encrypt_algorithm,omitempty" xml:"system_disk_encrypt_algorithm,omitempty"`
-	// システムディスクを暗号化するかどうかを指定します。有効な値:
+	// Specifies whether to encrypt the system cloud disk. Valid values:
 	//
-	// - true: システムディスクを暗号化します。
+	// - `true`: encrypts the system cloud disk.
 	//
-	// - false: システムディスクを暗号化しません。
+	// - `false`: does not encrypt the system cloud disk.
 	//
 	// example:
 	//
 	// false
 	SystemDiskEncrypted *bool `json:"system_disk_encrypted,omitempty" xml:"system_disk_encrypted,omitempty"`
-	// システムディスクに使用されるキー管理サービス (KMS) キーの ID。
+	// The ID of the Key Management Service (KMS) key used to encrypt the system cloud disk.
 	//
 	// example:
 	//
 	// 0e478b7a-4262-4802-b8cb-00d3fb40****
 	SystemDiskKmsKeyId *string `json:"system_disk_kms_key_id,omitempty" xml:"system_disk_kms_key_id,omitempty"`
-	// システムディスクのパフォーマンスレベル。このパラメーターは ESSD に対してのみ効果を発揮します。パフォーマンスレベルはディスクサイズに関連しています。詳細については、「[ESSD](https://help.aliyun.com/document_detail/122389.html)」を参照してください。有効な値:
+	// The performance level of the system cloud disk. This parameter takes effect only for ESSDs. The performance level varies based on the disk size. For more information, see [ESSD](https://help.aliyun.com/document_detail/122389.html). Valid values:
 	//
-	// - PL0: 中間の同時 I/O パフォーマンスと、比較的安定した読み取り/書き込み待機時間。
+	// - PL0: medium maximum concurrent I/O performance and relatively stable read/write latency.
 	//
-	// - PL1: 中間の同時 I/O パフォーマンスと、比較的安定した読み取り/書き込み待機時間。
+	// - PL1: medium maximum concurrent I/O performance and relatively stable read/write latency.
 	//
-	// - PL2: 高い同時 I/O パフォーマンスと、安定した読み取り/書き込み待機時間。
+	// - PL2: high maximum concurrent I/O performance and stable read/write latency.
 	//
-	// - PL3: 非常に高い同時 I/O パフォーマンスと、非常に安定した読み取り/書き込み待機時間。
+	// - PL3: extremely high maximum concurrent I/O performance and extremely stable read/write latency.
 	//
 	// example:
 	//
 	// PL1
 	SystemDiskPerformanceLevel *string `json:"system_disk_performance_level,omitempty" xml:"system_disk_performance_level,omitempty"`
-	// システムディスクのプロビジョニング済み読み取りおよび書き込み IOPS。有効な値: 0 ~ min(50,000, 1000 × Capacity - Baseline performance)。Baseline performance = min(1,800 + 50 × Capacity, 50,000)。このパラメーターは、system_disk_category が cloud_auto にセットされている場合にのみサポートされます。詳細については、「[ESSD AutoPL ディスク](https://help.aliyun.com/document_detail/368372.html)」を参照してください。
+	// The provisioned read/write IOPS of the system cloud disk. Valid values: 0 to min(50,000, 1000 × Capacity - Baseline performance). Baseline performance = min(1,800 + 50 × Capacity, 50,000). This parameter is supported only when system_disk_category is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
 	//
 	// example:
 	//
 	// 1000
 	SystemDiskProvisionedIops *int64 `json:"system_disk_provisioned_iops,omitempty" xml:"system_disk_provisioned_iops,omitempty"`
-	// システムディスクのサイズ。単位: GiB。有効な値: 20 ~ 2048。
+	// The size of the system cloud disk. Unit: GiB. Valid values: 20 to 2048.
 	//
 	// example:
 	//
 	// 120
 	SystemDiskSize *int64 `json:"system_disk_size,omitempty" xml:"system_disk_size,omitempty"`
-	// システムクラウドディスクのスナップショットポリシー。
+	// The snapshot policy for the system cloud disk.
 	//
 	// example:
 	//
 	// sp-bp11g8z59rawcud9****
 	SystemDiskSnapshotPolicyId *string `json:"system_disk_snapshot_policy_id,omitempty" xml:"system_disk_snapshot_policy_id,omitempty"`
-	// ECS インスタンスのタグ。
+	// The ECS instance labels.
 	Tags []*Tag `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
-	// vSwitch ID のリスト。
+	// The list of vSwitch IDs.
 	VswitchIds []*string `json:"vswitch_ids,omitempty" xml:"vswitch_ids,omitempty" type:"Repeated"`
 }
 
@@ -2813,11 +2823,11 @@ func (s *DescribeClusterNodePoolDetailResponseBodyScalingGroup) Validate() error
 }
 
 type DescribeClusterNodePoolDetailResponseBodyScalingGroupCpuOptions struct {
-	// 入れ子になった仮想化を有効にするかどうかを指定します。有効な値:
+	// Specifies whether to enable nested virtualization. Valid values:
 	//
-	// - disabled: 入れ子になった仮想化を無効にします。
+	// - disabled: Disable nested virtualization.
 	//
-	// - enabled: 入れ子になった仮想化を有効にします。
+	// - enabled: Enable nested virtualization.
 	//
 	// example:
 	//
@@ -2847,19 +2857,19 @@ func (s *DescribeClusterNodePoolDetailResponseBodyScalingGroupCpuOptions) Valida
 }
 
 type DescribeClusterNodePoolDetailResponseBodyScalingGroupPrivatePoolOptions struct {
-	// ノードプールの非公開プールの ID。
+	// The ID of the private node pool.
 	//
 	// example:
 	//
 	// eap-bp67acfmxazb4****
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// ノードプールの非公開プールのタイプ。このパラメーターは、インスタンス起動時の非公開プール容量の一致条件を指定します。エラスティシティ保証または容量予約が効果を発揮すると、インスタンスを起動するための非公開プールが生成されます。有効な値:
+	// The type of the private node pool and the private pool capacity option for instance startup. After an elasticity assurance or capacity reservation takes effect, it generates private pool capacity for you to select when you start instances. Valid values:
 	//
-	// - Open: オープンモード。システムは自動的にオープンの非公開プールの容量に一致させます。条件を満たす非公開プール容量がない場合、システムはパブリックプールリソースを使用してインスタンスを起動します。このモードでは、PrivatePoolOptions.Id パラメーターを指定する必要はありません。
+	// - `Open`: open mode. The system automatically matches the open private pool capacity. If no eligible private pool capacity is available, the system uses public pool resources to start the instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.
 	//
-	// - Target: 指定モード。システムは指定された非公開プールの容量を使用してインスタンスを起動します。指定された非公開プール容量が利用できない場合、インスタンスの起動は失敗します。このモードでは、非公開プール ID を指定する必要があるため、PrivatePoolOptions.Id パラメーターが必須です。
+	// - `Target`: specified mode. The system uses the specified private pool capacity to start the instance. If the specified private pool capacity is unavailable, the instance fails to start. In this mode, you must specify the private pool ID by setting the PrivatePoolOptions.Id parameter.
 	//
-	// - None: 非公開プールなし。システムは非公開プール容量を使用してインスタンスを起動しません。
+	// - `None`: no private pool. The system does not use private pool capacity to start the instance.
 	//
 	// example:
 	//
@@ -2898,15 +2908,15 @@ func (s *DescribeClusterNodePoolDetailResponseBodyScalingGroupPrivatePoolOptions
 }
 
 type DescribeClusterNodePoolDetailResponseBodyScalingGroupResourcePoolOptions struct {
-	// 非公開プール ID のリスト。
+	// The list of private pool IDs.
 	PrivatePoolIds []*string `json:"private_pool_ids,omitempty" xml:"private_pool_ids,omitempty" type:"Repeated"`
-	// インスタンス作成時に使用されるリソースプール戦略。有効な値:
+	// The resource pool strategy used when creating instances. Valid values:
 	//
-	// - PrivatePoolFirst: 非公開プールが優先されます。
+	// - PrivatePoolFirst: Private pools take precedence.
 	//
-	// - PrivatePoolOnly: 非公開プールのみが使用されます。
+	// - PrivatePoolOnly: Only private pools are used.
 	//
-	// - None: リソースプール戦略は使用されません。
+	// - None: No resource pool strategy is used.
 	//
 	// example:
 	//
@@ -2945,20 +2955,20 @@ func (s *DescribeClusterNodePoolDetailResponseBodyScalingGroupResourcePoolOption
 }
 
 type DescribeClusterNodePoolDetailResponseBodyScalingGroupSpotPriceLimit struct {
-	// スポットインスタンスのインスタンスタイプ。
+	// The instance type of the spot instance.
 	//
 	// example:
 	//
 	// ecs.c6.large
 	InstanceType *string `json:"instance_type,omitempty" xml:"instance_type,omitempty"`
-	// インスタンスあたりの市場価格。
+	// The market price of a single instance.
 	//
-	// <props="china">単位: CNY/時間。
-	//
-	//
+	// <props="china">Unit: CNY/hour.
 	//
 	//
-	// <props="intl">単位: USD/時間。
+	//
+	//
+	// <props="intl">Unit: USD/hour.
 	//
 	// example:
 	//
@@ -2997,61 +3007,61 @@ func (s *DescribeClusterNodePoolDetailResponseBodyScalingGroupSpotPriceLimit) Va
 }
 
 type DescribeClusterNodePoolDetailResponseBodyStatus struct {
-	// ノードプールの現在の条件。ノードプールのさまざまな次元におけるステータス情報を表します。
+	// The conditions of the node pool, which indicate the status information of the node pool in different dimensions.
 	Conditions []*DescribeClusterNodePoolDetailResponseBodyStatusConditions `json:"conditions,omitempty" xml:"conditions,omitempty" type:"Repeated"`
-	// 失敗したノードの数。
+	// The number of failed nodes.
 	//
 	// example:
 	//
 	// 0
 	FailedNodes *int64 `json:"failed_nodes,omitempty" xml:"failed_nodes,omitempty"`
-	// 正常なノードの数。
+	// The number of healthy nodes.
 	//
 	// example:
 	//
 	// 3
 	HealthyNodes *int64 `json:"healthy_nodes,omitempty" xml:"healthy_nodes,omitempty"`
-	// 作成中のノードの数。
+	// The number of nodes that are being created.
 	//
 	// example:
 	//
 	// 0
 	InitialNodes *int64 `json:"initial_nodes,omitempty" xml:"initial_nodes,omitempty"`
-	// オフラインノードの数。
+	// The number of offline nodes.
 	//
 	// example:
 	//
 	// 0
 	OfflineNodes *int64 `json:"offline_nodes,omitempty" xml:"offline_nodes,omitempty"`
-	// 削除中のノードの数。
+	// The number of nodes that are being removed.
 	//
 	// example:
 	//
 	// 0
 	RemovingNodes *int64 `json:"removing_nodes,omitempty" xml:"removing_nodes,omitempty"`
-	// 作業中のノードの数。
+	// The number of working nodes.
 	//
 	// example:
 	//
 	// 3
 	ServingNodes *int64 `json:"serving_nodes,omitempty" xml:"serving_nodes,omitempty"`
-	// ノードプールの状態。有効な値:
+	// The state of the node pool. Valid values:
 	//
-	// - `active`: ノードプールはアクティブな状態です。
+	// - `active`: The node pool is active.
 	//
-	// - `scaling`: ノードプールはスケーリング中です。
+	// - `scaling`: The node pool is scaling.
 	//
-	// - `removing`: ノードプールからノードが削除されています。
+	// - `removing`: Nodes are being removed from the node pool.
 	//
-	// - `deleting`: ノードプールは削除中です。
+	// - `deleting`: The node pool is being deleted.
 	//
-	// - `updating`: ノードプールは更新中です。
+	// - `updating`: The node pool is being updated.
 	//
 	// example:
 	//
 	// active
 	State *string `json:"state,omitempty" xml:"state,omitempty"`
-	// ノードプール内のノードの総数。
+	// The total number of nodes in the node pool.
 	//
 	// example:
 	//
@@ -3162,31 +3172,31 @@ func (s *DescribeClusterNodePoolDetailResponseBodyStatus) Validate() error {
 }
 
 type DescribeClusterNodePoolDetailResponseBodyStatusConditions struct {
-	// 最後のステータストランジションの時間。ISO 8601 フォーマットで、タイムゾーン情報を含みます。
+	// The time of the last status transition, in ISO 8601 format with time zone information.
 	//
 	// example:
 	//
 	// 20**-**-30T10:39:00+08:00
 	LastTransitionTime *string `json:"last_transition_time,omitempty" xml:"last_transition_time,omitempty"`
-	// 条件の詳細情報。
+	// The detailed information about the condition.
 	//
 	// example:
 	//
 	// AutoUpgradeDisabled
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// 条件の理由。
+	// The reason for the condition.
 	//
 	// example:
 	//
 	// UpgradeDisabled
 	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
-	// 条件のステータス。
+	// The status of the condition.
 	//
 	// example:
 	//
 	// True
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// 条件のタイプ。
+	// The type of the condition.
 	//
 	// example:
 	//
@@ -3252,11 +3262,11 @@ func (s *DescribeClusterNodePoolDetailResponseBodyStatusConditions) Validate() e
 }
 
 type DescribeClusterNodePoolDetailResponseBodyTeeConfig struct {
-	// 機密コンピューティングクラスターを有効にするかどうかを指定します。有効な値:
+	// Specifies whether to enable the confidential computing cluster. Valid values:
 	//
-	// - true: 有効。
+	// - `true`: Enabled.
 	//
-	// - false: 無効。
+	// - `false`: Disabled.
 	//
 	// example:
 	//

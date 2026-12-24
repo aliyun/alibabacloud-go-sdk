@@ -20,7 +20,7 @@ type iQuotasValue interface {
 }
 
 type QuotasValue struct {
-	// The quota value. If the quota is exceeded, [submit an application in Quota Center](https://quotas.console.aliyun.com/products/csk/quotas) to increase the quota.
+	// The quota value. To increase the quota, [submit an application in Quota Center](https://quotas.console.aliyun.com/products/csk/quotas).
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type QuotasValue struct {
 	//
 	// q_Kubernetes_Cluster
 	OperationCode *string `json:"operation_code,omitempty" xml:"operation_code,omitempty"`
-	// Specifies whether the quota can be adjusted.
+	// Specifies whether the quota is adjustable.
 	//
 	// example:
 	//

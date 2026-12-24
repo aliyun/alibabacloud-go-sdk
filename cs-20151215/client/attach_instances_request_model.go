@@ -42,13 +42,13 @@ type iAttachInstancesRequest interface {
 type AttachInstancesRequest struct {
 	// The CPU management policy for the node. The following two policies are supported when the cluster version is 1.12.6 or later:
 	//
-	// - `static`: Allows you to enhance CPU affinity and exclusivity for pods with specific resource characteristics on the node.
+	// - `static`: Allows enhanced CPU affinity and exclusivity for pods with specific resource characteristics on the node.
 	//
 	// - `none`: Enables the existing default CPU affinity scheme.
 	//
 	// Default value: `none`.
 	//
-	// > This parameter is not supported if `nodepool_id` is specified.
+	// > This parameter is not supported if nodepool_id is specified.
 	//
 	// example:
 	//
@@ -56,27 +56,27 @@ type AttachInstancesRequest struct {
 	CpuPolicy *string `json:"cpu_policy,omitempty" xml:"cpu_policy,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use `format_disk_option` instead.
+	// **[Deprecated]*	- Use format_disk_option instead.
 	//
-	// - `true`: Equivalent to setting `format_disk_option` to `DataDisk`.
+	// - `true`: Equivalent to setting format_disk_option to `DataDisk`.
 	//
-	// - `false`: Equivalent to setting `format_disk_option` to `SystemDisk`.
+	// - `false`: Equivalent to setting format_disk_option to `SystemDisk`.
 	//
 	// example:
 	//
 	// false
 	FormatDisk *bool `json:"format_disk,omitempty" xml:"format_disk,omitempty"`
-	// The disk formatting method. This parameter is mutually exclusive with `format_disk` set to `true`. Valid values:
+	// The disk formatting method. This parameter is mutually exclusive with format_disk set to `true`. Valid values:
 	//
 	// - `SystemDisk`: No additional initialization is performed. Container runtime data is stored on the system cloud disk or any disk that is already mounted to the relevant directory during import.
 	//
 	// - `DataDisk`: If a data cloud disk or local disk is mounted, the last disk is formatted and mounted to store container runtime data.
 	//
-	// - `NodePoolDiskConfig`: Initializes data cloud disks based on the configuration of the imported node pool. Cloud disks and elastic ephemeral disks are matched based on the `disk_name` field of the node pool and the `DiskName` field of the block storage. Local disks are matched sequentially based on the PCI address order. Node pool configurations that do not match any disk are ignored. You must specify `nodepool_id` when you use this option.
+	// - `NodePoolDiskConfig`: Initializes data cloud disks based on the configuration of the imported node pool. Cloud disks and elastic ephemeral disks are matched based on the disk_name field of the node pool and the DiskName field of the block storage. Local disks are matched sequentially by PCI address. Node pool configurations that do not match any disk are ignored. You must specify nodepool_id when using this option.
 	//
-	// 	Warning: The `DataDisk` option is retained only for historical compatibility and is strongly discouraged.
+	// 	Warning: The `DataDisk` option is retained only for backward compatibility and is strongly discouraged.
 	//
-	// This option uses the last disk in lexicographical order of device names under `/dev` (NVMe is preferred). Note that nvme9 takes precedence over nvme10. Operating systems with newer kernels such as Alinux 4 cannot guarantee a stable device order.
+	// This option uses the last disk in lexicographical order of device names under /dev (NVMe is preferred). Note that nvme9 takes precedence over nvme10. Operating systems with newer kernels such as Alinux 4 cannot guarantee a stable device order.
 	//
 	//
 	// Disks with recognizable file systems during import skip the formatting step and are directly mounted.
@@ -91,7 +91,7 @@ type AttachInstancesRequest struct {
 	//
 	// - If you do not specify this parameter, the default system image is used.
 	//
-	// > This parameter is not supported if `nodepool_id` is specified.
+	// > This parameter is not supported if nodepool_id is specified.
 	//
 	// example:
 	//
@@ -127,9 +127,9 @@ type AttachInstancesRequest struct {
 	//
 	// false
 	KeepInstanceName *bool `json:"keep_instance_name,omitempty" xml:"keep_instance_name,omitempty"`
-	// The name of the key pair for the instances to be added. You can specify either the key_pair or password parameter, or leave both empty.
+	// The name of the key pair used to log on to the instances to be added. You can specify either key_pair or password, or leave both empty.
 	//
-	// > This parameter is not supported if `nodepool_id` is specified.
+	// > This parameter is not supported if nodepool_id is specified.
 	//
 	// example:
 	//
@@ -141,7 +141,7 @@ type AttachInstancesRequest struct {
 	//
 	// np615c0e0966124216a0412e10afe0****
 	NodepoolId *string `json:"nodepool_id,omitempty" xml:"nodepool_id,omitempty"`
-	// The SSH logon password for the instances to be added. You can specify either the key_pair or password parameter, or leave both empty.
+	// The SSH logon password for the instances to be added. You can specify either key_pair or password, or leave both empty.
 	//
 	// The password must meet the following requirements:
 	//
@@ -161,9 +161,9 @@ type AttachInstancesRequest struct {
 	RdsInstances []*string `json:"rds_instances,omitempty" xml:"rds_instances,omitempty" type:"Repeated"`
 	// The container runtime.
 	//
-	// > This parameter is not supported if `nodepool_id` is specified.
+	// > This parameter is not supported if nodepool_id is specified.
 	//
-	// name: The name of the container runtime. ACK supports the following three container runtimes:
+	// name: the name of the container runtime. ACK supports the following three container runtimes:
 	//
 	// - containerd: Recommended. Supported by all cluster versions.
 	//
@@ -173,11 +173,11 @@ type AttachInstancesRequest struct {
 	//
 	// Default value: containerd.
 	//
-	// version: The version of the container runtime. The default value is the latest version.
+	// version: the version of the container runtime. The default value is the latest version.
 	//
 	// For more information about the changes to the sandboxed container runtime, see [Sandboxed container runtime release notes](https://help.aliyun.com/document_detail/160312.html).
 	Runtime *Runtime `json:"runtime,omitempty" xml:"runtime,omitempty"`
-	// The node labels. Label definition rules:
+	// The node labels. Rules for defining labels:
 	//
 	// - A label is a case-sensitive key-value pair. You can configure up to 20 labels.
 	//
@@ -185,15 +185,15 @@ type AttachInstancesRequest struct {
 	//
 	// - Label values can be empty and can be up to 128 characters in length.
 	//
-	// - Label keys and values cannot start with `aliyun`, `acs:`, `https://`, or `http://`.
+	// - Label keys and values cannot start with aliyun, acs:, https://, or http://.
 	//
 	// For more information, see [Labels and Selectors](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#syntax-and-character-set).
 	//
-	// > This parameter is not supported if `nodepool_id` is specified.
+	// > This parameter is not supported if nodepool_id is specified.
 	Tags []*Tag `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
 	// The custom data for the node. For more information, see [Generate instance user data](https://help.aliyun.com/document_detail/49121.html).
 	//
-	// > This parameter is not supported if `nodepool_id` is specified.
+	// > This parameter is not supported if nodepool_id is specified.
 	//
 	// example:
 	//
