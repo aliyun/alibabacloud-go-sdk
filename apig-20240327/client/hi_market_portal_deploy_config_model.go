@@ -20,26 +20,10 @@ type iHiMarketPortalDeployConfig interface {
 }
 
 type HiMarketPortalDeployConfig struct {
-	// The deployment status message.
-	//
-	// example:
-	//
-	// message
-	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The deployment platform type.
-	//
-	// example:
-	//
-	// SAE
-	Platform *string `json:"platform,omitempty" xml:"platform,omitempty"`
-	// The Serverless App Engine (SAE) deployment configuration.
+	Message   *string                              `json:"message,omitempty" xml:"message,omitempty"`
+	Platform  *string                              `json:"platform,omitempty" xml:"platform,omitempty"`
 	SaeConfig *HiMarketPortalDeployConfigSaeConfig `json:"saeConfig,omitempty" xml:"saeConfig,omitempty" type:"Struct"`
-	// The deployment status.
-	//
-	// example:
-	//
-	// Running
-	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	Status    *string                              `json:"status,omitempty" xml:"status,omitempty"`
 }
 
 func (s HiMarketPortalDeployConfig) String() string {
@@ -96,54 +80,14 @@ func (s *HiMarketPortalDeployConfig) Validate() error {
 }
 
 type HiMarketPortalDeployConfigSaeConfig struct {
-	// The SAE application ID.
-	//
-	// example:
-	//
-	// app-xxx
-	AppId *string `json:"appId,omitempty" xml:"appId,omitempty"`
-	// The SAE namespace ID.
-	//
-	// example:
-	//
-	// cn-hangzhou:default
-	NamespaceId *string `json:"namespaceId,omitempty" xml:"namespaceId,omitempty"`
-	// The OIDC role name used for SAE to access other cloud resources.
-	//
-	// example:
-	//
-	// apig-portal-oidc-role
-	OidcRoleName *string `json:"oidcRoleName,omitempty" xml:"oidcRoleName,omitempty"`
-	// The region ID where SAE is deployed.
-	//
-	// example:
-	//
-	// cn-hangzhou
-	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The number of instance replicas.
-	//
-	// example:
-	//
-	// 2
-	Replicas *string `json:"replicas,omitempty" xml:"replicas,omitempty"`
-	// The security group ID.
-	//
-	// example:
-	//
-	// sg-xxx
+	AppId           *string `json:"appId,omitempty" xml:"appId,omitempty"`
+	NamespaceId     *string `json:"namespaceId,omitempty" xml:"namespaceId,omitempty"`
+	OidcRoleName    *string `json:"oidcRoleName,omitempty" xml:"oidcRoleName,omitempty"`
+	RegionId        *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	Replicas        *string `json:"replicas,omitempty" xml:"replicas,omitempty"`
 	SecurityGroupId *string `json:"securityGroupId,omitempty" xml:"securityGroupId,omitempty"`
-	// The vSwitch ID.
-	//
-	// example:
-	//
-	// vsw-xxx
-	VSwitchId *string `json:"vSwitchId,omitempty" xml:"vSwitchId,omitempty"`
-	// VPC ID
-	//
-	// example:
-	//
-	// vpc-xxx
-	VpcId *string `json:"vpcId,omitempty" xml:"vpcId,omitempty"`
+	VSwitchId       *string `json:"vSwitchId,omitempty" xml:"vSwitchId,omitempty"`
+	VpcId           *string `json:"vpcId,omitempty" xml:"vpcId,omitempty"`
 }
 
 func (s HiMarketPortalDeployConfigSaeConfig) String() string {

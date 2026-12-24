@@ -36,72 +36,22 @@ type iAgentInfo interface {
 }
 
 type AgentInfo struct {
-	// The associated resource information for the agent access capability. If the agent access capability is not configured, null is always returned.
-	//
 	// if can be null:
 	// true
-	AgentAccess *AgentInfoAgentAccess `json:"agentAccess,omitempty" xml:"agentAccess,omitempty" type:"Struct"`
-	// The agent ID.
-	//
-	// example:
-	//
-	// agent-1
-	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
-	// The type of the agent. DashScope (Model Studio) allows only agent access, Dify allows agent access and model access, ClaudeCode allows only model access, and Custom allows agent access and model access.
-	//
-	// example:
-	//
-	// Custom
-	AgentType *string `json:"agentType,omitempty" xml:"agentType,omitempty"`
-	// The list of capabilities that the current agent type is allowed to configure. This field does not indicate that the capabilities are configured. To determine whether they are configured, check whether agentAccess or modelAccess is null.
-	AllowedCapabilities []*string `json:"allowedCapabilities,omitempty" xml:"allowedCapabilities,omitempty" type:"Repeated"`
-	// The creation time of the agent, as a UNIX timestamp in milliseconds.
-	//
-	// example:
-	//
-	// 1755129600000
-	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
-	// The description of the agent.
-	//
-	// example:
-	//
-	// custom agent
-	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The ID of the gateway to which the agent belongs. When reading the associated API deployment configuration, select the configuration whose gatewayId matches this value.
-	//
-	// example:
-	//
-	// gateway-1
-	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The associated resource information for the model access capability. If the model access capability is not configured, null is always returned.
-	//
+	AgentAccess         *AgentInfoAgentAccess `json:"agentAccess,omitempty" xml:"agentAccess,omitempty" type:"Struct"`
+	AgentId             *string               `json:"agentId,omitempty" xml:"agentId,omitempty"`
+	AgentType           *string               `json:"agentType,omitempty" xml:"agentType,omitempty"`
+	AllowedCapabilities []*string             `json:"allowedCapabilities,omitempty" xml:"allowedCapabilities,omitempty" type:"Repeated"`
+	CreateTimestamp     *int64                `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
+	Description         *string               `json:"description,omitempty" xml:"description,omitempty"`
+	GatewayId           *string               `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
 	// if can be null:
 	// true
-	ModelAccess *AgentInfoModelAccess `json:"modelAccess,omitempty" xml:"modelAccess,omitempty" type:"Struct"`
-	// The name of the agent.
-	//
-	// example:
-	//
-	// my-agent
-	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The ID of the resource group where the agent is saved.
-	//
-	// example:
-	//
-	// rg-1
-	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The status of the agent. In the current phase, agents that are successfully created and can be queried always return Ready. Internal creation or compensation statuses are not returned externally.
-	//
-	// example:
-	//
-	// Ready
-	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The last update time of the agent, as a UNIX timestamp in milliseconds.
-	//
-	// example:
-	//
-	// 1755129600000
-	UpdateTimestamp *int64 `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
+	ModelAccess     *AgentInfoModelAccess `json:"modelAccess,omitempty" xml:"modelAccess,omitempty" type:"Struct"`
+	Name            *string               `json:"name,omitempty" xml:"name,omitempty"`
+	ResourceGroupId *string               `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
+	Status          *string               `json:"status,omitempty" xml:"status,omitempty"`
+	UpdateTimestamp *int64                `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
 }
 
 func (s AgentInfo) String() string {
@@ -235,11 +185,6 @@ func (s *AgentInfo) Validate() error {
 }
 
 type AgentInfoAgentAccess struct {
-	// The ID of the HTTP API associated with the agent access capability. The frontend uses this ID to call existing HTTP API, route, consumer authorization, policy, and plug-in query operations.
-	//
-	// example:
-	//
-	// { "httpApiId": "api-abc123" }
 	HttpApiId *string `json:"httpApiId,omitempty" xml:"httpApiId,omitempty"`
 }
 
@@ -265,14 +210,8 @@ func (s *AgentInfoAgentAccess) Validate() error {
 }
 
 type AgentInfoModelAccess struct {
-	// The list of consumer identity bindings maintained by the agent domain. The Model API ID and the consumer IDs in the list jointly locate the agent identity and take effect for all routes of the Model API. Consumer details and their Model API authorization details are obtained through existing Consumer API and consumer authorization query operations.
 	ConsumerIds []*string `json:"consumerIds,omitempty" xml:"consumerIds,omitempty" type:"Repeated"`
-	// The ID of the Model API associated with the model access capability. Model access does not distinguish between routes. The frontend uses this ID to query the basic information and all routes of the Model API.
-	//
-	// example:
-	//
-	// { "modelApiId": "model-api-1" }
-	ModelApiId *string `json:"modelApiId,omitempty" xml:"modelApiId,omitempty"`
+	ModelApiId  *string   `json:"modelApiId,omitempty" xml:"modelApiId,omitempty"`
 }
 
 func (s AgentInfoModelAccess) String() string {

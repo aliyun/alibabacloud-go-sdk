@@ -34,64 +34,17 @@ type iTransportCertificateInfo interface {
 }
 
 type TransportCertificateInfo struct {
-	// The signature or key algorithm.
-	//
-	// example:
-	//
-	// RSA_2048
-	Algorithm *string `json:"algorithm,omitempty" xml:"algorithm,omitempty"`
-	// The certificate identifier, which is the certificate ID under the APIG cloud account.
-	//
-	// example:
-	//
-	// cert-1 (in the 1716***@cn-hangzhou format)
-	CertIdentifier *string `json:"certIdentifier,omitempty" xml:"certIdentifier,omitempty"`
-	// The certificate name.
-	//
-	// example:
-	//
-	// cert-name
-	CertName *string `json:"certName,omitempty" xml:"certName,omitempty"`
-	// The matching status between the certificate and the instance domain names.
-	//
-	// example:
-	//
-	// Matched
-	CertificateMatchStatus *string `json:"certificateMatchStatus,omitempty" xml:"certificateMatchStatus,omitempty"`
-	// The common name (CN) of the certificate.
-	//
-	// example:
-	//
-	// api.example.com
-	CommonName *string `json:"commonName,omitempty" xml:"commonName,omitempty"`
-	// The set of covered domain names parsed from the CN and SAN. The domain names are in lowercase, deduplicated, and may include wildcards such as *.
-	CoveredDomains []*string `json:"coveredDomains,omitempty" xml:"coveredDomains,omitempty" type:"Repeated"`
-	// The certificate issuer.
-	//
-	// example:
-	//
-	// DigiCert Secure Site CN CA G3
-	Issuer *string `json:"issuer,omitempty" xml:"issuer,omitempty"`
-	// The gateway instance domain names matched by the covered domain names. The order follows the instance domain names, and the results are deduplicated.
-	MatchedDomains []*string `json:"matchedDomains,omitempty" xml:"matchedDomains,omitempty" type:"Repeated"`
-	// The expiration timestamp in UNIX milliseconds, which is obtained from the afterDate of the certificate.
-	//
-	// example:
-	//
-	// 1747958400000
-	NotAfterTimestamp *int64 `json:"notAfterTimestamp,omitempty" xml:"notAfterTimestamp,omitempty"`
-	// The UNIX timestamp for the effective period in milliseconds, which is obtained from the beforeDate of the certificate.
-	//
-	// example:
-	//
-	// 1716336000000
-	NotBeforeTimestamp *int64 `json:"notBeforeTimestamp,omitempty" xml:"notBeforeTimestamp,omitempty"`
-	// The raw Subject Alternative Name (SAN) string separated by commas, semicolons, or spaces. Elements may include the DNS: prefix.
-	//
-	// example:
-	//
-	// DNS:*.example.org, DNS:foo.example.net
-	Sans *string `json:"sans,omitempty" xml:"sans,omitempty"`
+	Algorithm              *string   `json:"algorithm,omitempty" xml:"algorithm,omitempty"`
+	CertIdentifier         *string   `json:"certIdentifier,omitempty" xml:"certIdentifier,omitempty"`
+	CertName               *string   `json:"certName,omitempty" xml:"certName,omitempty"`
+	CertificateMatchStatus *string   `json:"certificateMatchStatus,omitempty" xml:"certificateMatchStatus,omitempty"`
+	CommonName             *string   `json:"commonName,omitempty" xml:"commonName,omitempty"`
+	CoveredDomains         []*string `json:"coveredDomains,omitempty" xml:"coveredDomains,omitempty" type:"Repeated"`
+	Issuer                 *string   `json:"issuer,omitempty" xml:"issuer,omitempty"`
+	MatchedDomains         []*string `json:"matchedDomains,omitempty" xml:"matchedDomains,omitempty" type:"Repeated"`
+	NotAfterTimestamp      *int64    `json:"notAfterTimestamp,omitempty" xml:"notAfterTimestamp,omitempty"`
+	NotBeforeTimestamp     *int64    `json:"notBeforeTimestamp,omitempty" xml:"notBeforeTimestamp,omitempty"`
+	Sans                   *string   `json:"sans,omitempty" xml:"sans,omitempty"`
 }
 
 func (s TransportCertificateInfo) String() string {

@@ -38,59 +38,39 @@ type iHttpApiPublishRevisionInfo interface {
 }
 
 type HttpApiPublishRevisionInfo struct {
-	// The API release scenario.
-	//
 	// example:
 	//
 	// SingleService
 	BackendScene *string `json:"backendScene,omitempty" xml:"backendScene,omitempty"`
-	// The backend type.
-	//
 	// example:
 	//
 	// Service
-	BackendType *string `json:"backendType,omitempty" xml:"backendType,omitempty"`
-	// The cloud service configuration.
+	BackendType        *string                                       `json:"backendType,omitempty" xml:"backendType,omitempty"`
 	CloudProductConfig *HttpApiPublishRevisionInfoCloudProductConfig `json:"cloudProductConfig,omitempty" xml:"cloudProductConfig,omitempty" type:"Struct"`
-	// The release timestamp.
-	//
 	// example:
 	//
 	// 1718807057927
-	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
-	// The list of custom domain names.
-	CustomDomains []*HttpApiDomainInfo `json:"customDomains,omitempty" xml:"customDomains,omitempty" type:"Repeated"`
-	// The DNS domain name configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
-	DnsConfigs []*HttpApiPublishRevisionInfoDnsConfigs `json:"dnsConfigs,omitempty" xml:"dnsConfigs,omitempty" type:"Repeated"`
-	// The environment context.
-	//
+	CreateTimestamp *int64                                  `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
+	CustomDomains   []*HttpApiDomainInfo                    `json:"customDomains,omitempty" xml:"customDomains,omitempty" type:"Repeated"`
+	DnsConfigs      []*HttpApiPublishRevisionInfoDnsConfigs `json:"dnsConfigs,omitempty" xml:"dnsConfigs,omitempty" type:"Repeated"`
 	// example:
 	//
-	// {"environmentId":"env-xxx","name":"test","alias":"Test","gatewayInfo":{"gatewayId":"gw-xxx","name":"Instance 1"}}
+	// env-xxx
 	EnvironmentInfo *HttpApiPublishRevisionInfoEnvironmentInfo `json:"environmentInfo,omitempty" xml:"environmentInfo,omitempty" type:"Struct"`
-	// Indicates whether this is the current version.
-	//
 	// example:
 	//
 	// true
-	IsCurrentVersion *bool `json:"isCurrentVersion,omitempty" xml:"isCurrentVersion,omitempty"`
-	// The API operations.
-	Operations []*HttpApiOperationInfo `json:"operations,omitempty" xml:"operations,omitempty" type:"Repeated"`
-	// The version number of the API release.
-	//
+	IsCurrentVersion *bool                   `json:"isCurrentVersion,omitempty" xml:"isCurrentVersion,omitempty"`
+	Operations       []*HttpApiOperationInfo `json:"operations,omitempty" xml:"operations,omitempty" type:"Repeated"`
 	// example:
 	//
 	// apr-xxx
-	RevisionId *string `json:"revisionId,omitempty" xml:"revisionId,omitempty"`
-	// The existing service configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based, content-based, and tag-based scenarios.
+	RevisionId     *string                                     `json:"revisionId,omitempty" xml:"revisionId,omitempty"`
 	ServiceConfigs []*HttpApiPublishRevisionInfoServiceConfigs `json:"serviceConfigs,omitempty" xml:"serviceConfigs,omitempty" type:"Repeated"`
-	// The list of default domain names for the environment.
-	//
 	// example:
 	//
-	// [{"domainId":"d-xxx","name":"www.example.com","protocol":"HTTP"}]
-	SubDomains []*HttpApiDomainInfo `json:"subDomains,omitempty" xml:"subDomains,omitempty" type:"Repeated"`
-	// The fixed address configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
+	// env-xxx.com
+	SubDomains []*HttpApiDomainInfo                    `json:"subDomains,omitempty" xml:"subDomains,omitempty" type:"Repeated"`
 	VipConfigs []*HttpApiPublishRevisionInfoVipConfigs `json:"vipConfigs,omitempty" xml:"vipConfigs,omitempty" type:"Repeated"`
 }
 
@@ -288,18 +268,13 @@ func (s *HttpApiPublishRevisionInfo) Validate() error {
 }
 
 type HttpApiPublishRevisionInfoCloudProductConfig struct {
-	// The cloud service type.
-	//
 	// example:
 	//
 	// FC
-	CloudProductType *string `json:"cloudProductType,omitempty" xml:"cloudProductType,omitempty"`
-	// The container service configurations.
+	CloudProductType        *string                                                                `json:"cloudProductType,omitempty" xml:"cloudProductType,omitempty"`
 	ContainerServiceConfigs []*HttpApiPublishRevisionInfoCloudProductConfigContainerServiceConfigs `json:"containerServiceConfigs,omitempty" xml:"containerServiceConfigs,omitempty" type:"Repeated"`
-	// The Function Compute configurations.
-	FunctionConfigs []*HttpApiPublishRevisionInfoCloudProductConfigFunctionConfigs `json:"functionConfigs,omitempty" xml:"functionConfigs,omitempty" type:"Repeated"`
-	// The MSE Nacos configurations.
-	MseNacosConfigs []*HttpApiPublishRevisionInfoCloudProductConfigMseNacosConfigs `json:"mseNacosConfigs,omitempty" xml:"mseNacosConfigs,omitempty" type:"Repeated"`
+	FunctionConfigs         []*HttpApiPublishRevisionInfoCloudProductConfigFunctionConfigs         `json:"functionConfigs,omitempty" xml:"functionConfigs,omitempty" type:"Repeated"`
+	MseNacosConfigs         []*HttpApiPublishRevisionInfoCloudProductConfigMseNacosConfigs         `json:"mseNacosConfigs,omitempty" xml:"mseNacosConfigs,omitempty" type:"Repeated"`
 }
 
 func (s HttpApiPublishRevisionInfoCloudProductConfig) String() string {
@@ -378,40 +353,27 @@ func (s *HttpApiPublishRevisionInfoCloudProductConfig) Validate() error {
 }
 
 type HttpApiPublishRevisionInfoCloudProductConfigContainerServiceConfigs struct {
-	// The associated service ID.
-	//
 	// example:
 	//
 	// gs-xxx
-	GatewayServiceId *string `json:"gatewayServiceId,omitempty" xml:"gatewayServiceId,omitempty"`
-	// The match condition.
-	Match *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
-	// The Kubernetes service name.
-	//
+	GatewayServiceId *string                        `json:"gatewayServiceId,omitempty" xml:"gatewayServiceId,omitempty"`
+	Match            *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
 	// example:
 	//
 	// demo-service
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The Kubernetes service namespace.
-	//
 	// example:
 	//
 	// default
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	// The service port.
-	//
 	// example:
 	//
 	// 8080
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The protocol.
-	//
 	// example:
 	//
 	// HTTP
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// The service weight.
-	//
 	// example:
 	//
 	// 100
@@ -499,28 +461,19 @@ func (s *HttpApiPublishRevisionInfoCloudProductConfigContainerServiceConfigs) Va
 }
 
 type HttpApiPublishRevisionInfoCloudProductConfigFunctionConfigs struct {
-	// The associated service ID.
-	//
 	// example:
 	//
 	// gs-xxx
-	GatewayServiceId *string `json:"gatewayServiceId,omitempty" xml:"gatewayServiceId,omitempty"`
-	// The match condition.
-	Match *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
-	// The function name.
-	//
+	GatewayServiceId *string                        `json:"gatewayServiceId,omitempty" xml:"gatewayServiceId,omitempty"`
+	Match            *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
 	// example:
 	//
 	// demo-function
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The function version or alias.
-	//
 	// example:
 	//
 	// LATEST
 	Qualifier *string `json:"qualifier,omitempty" xml:"qualifier,omitempty"`
-	// The service weight.
-	//
 	// example:
 	//
 	// 100
@@ -590,34 +543,23 @@ func (s *HttpApiPublishRevisionInfoCloudProductConfigFunctionConfigs) Validate()
 }
 
 type HttpApiPublishRevisionInfoCloudProductConfigMseNacosConfigs struct {
-	// The associated service ID.
-	//
 	// example:
 	//
 	// gs-xxx
 	GatewayServiceId *string `json:"gatewayServiceId,omitempty" xml:"gatewayServiceId,omitempty"`
-	// The service group.
-	//
 	// example:
 	//
 	// DEFAULT_GROUP
-	GroupName *string `json:"groupName,omitempty" xml:"groupName,omitempty"`
-	// The match condition.
-	Match *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
-	// The Nacos service name.
-	//
+	GroupName *string                        `json:"groupName,omitempty" xml:"groupName,omitempty"`
+	Match     *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
 	// example:
 	//
 	// spring-demo
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The Nacos namespace.
-	//
 	// example:
 	//
 	// public
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	// The service weight.
-	//
 	// example:
 	//
 	// 100
@@ -696,12 +638,8 @@ func (s *HttpApiPublishRevisionInfoCloudProductConfigMseNacosConfigs) Validate()
 }
 
 type HttpApiPublishRevisionInfoDnsConfigs struct {
-	// The list of DNS domain names.
-	DnsList []*string `json:"dnsList,omitempty" xml:"dnsList,omitempty" type:"Repeated"`
-	// The match condition. This parameter takes effect only in the content-based scenario.
-	Match *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
-	// The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
-	//
+	DnsList []*string                      `json:"dnsList,omitempty" xml:"dnsList,omitempty" type:"Repeated"`
+	Match   *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
 	// example:
 	//
 	// 100
@@ -753,22 +691,15 @@ func (s *HttpApiPublishRevisionInfoDnsConfigs) Validate() error {
 }
 
 type HttpApiPublishRevisionInfoEnvironmentInfo struct {
-	// The environment alias.
-	//
 	// example:
 	//
-	// Test
+	// 测试
 	Alias *string `json:"alias,omitempty" xml:"alias,omitempty"`
-	// The environment ID.
-	//
 	// example:
 	//
 	// env-xxx
-	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
-	// The gateway instance information.
-	GatewayInfo *HttpApiPublishRevisionInfoEnvironmentInfoGatewayInfo `json:"gatewayInfo,omitempty" xml:"gatewayInfo,omitempty" type:"Struct"`
-	// The environment name.
-	//
+	EnvironmentId *string                                               `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
+	GatewayInfo   *HttpApiPublishRevisionInfoEnvironmentInfoGatewayInfo `json:"gatewayInfo,omitempty" xml:"gatewayInfo,omitempty" type:"Struct"`
 	// example:
 	//
 	// test
@@ -829,17 +760,13 @@ func (s *HttpApiPublishRevisionInfoEnvironmentInfo) Validate() error {
 }
 
 type HttpApiPublishRevisionInfoEnvironmentInfoGatewayInfo struct {
-	// The gateway ID.
-	//
 	// example:
 	//
 	// gw-xxx
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The gateway name.
-	//
 	// example:
 	//
-	// Instance 1
+	// 实例1
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 }
 
@@ -874,34 +801,23 @@ func (s *HttpApiPublishRevisionInfoEnvironmentInfoGatewayInfo) Validate() error 
 }
 
 type HttpApiPublishRevisionInfoServiceConfigs struct {
-	// The service ID.
-	//
 	// example:
 	//
 	// gs-xxx
-	GatewayServiceId *string `json:"gatewayServiceId,omitempty" xml:"gatewayServiceId,omitempty"`
-	// The match condition.
-	Match *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
-	// The service port.
-	//
+	GatewayServiceId *string                        `json:"gatewayServiceId,omitempty" xml:"gatewayServiceId,omitempty"`
+	Match            *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
 	// example:
 	//
 	// 8080
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The service protocol.
-	//
 	// example:
 	//
 	// HTTP
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// The service version.
-	//
 	// example:
 	//
 	// v1
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The weight.
-	//
 	// example:
 	//
 	// 100
@@ -980,12 +896,8 @@ func (s *HttpApiPublishRevisionInfoServiceConfigs) Validate() error {
 }
 
 type HttpApiPublishRevisionInfoVipConfigs struct {
-	// The list of fixed addresses.
-	Endpoints []*string `json:"endpoints,omitempty" xml:"endpoints,omitempty" type:"Repeated"`
-	// The match condition. This parameter takes effect only in the content-based scenario.
-	Match *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
-	// The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
-	//
+	Endpoints []*string                      `json:"endpoints,omitempty" xml:"endpoints,omitempty" type:"Repeated"`
+	Match     *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
 	// example:
 	//
 	// 100

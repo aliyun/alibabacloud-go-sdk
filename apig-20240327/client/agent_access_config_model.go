@@ -22,32 +22,13 @@ type iAgentAccessConfig interface {
 }
 
 type AgentAccessConfig struct {
-	// Specifies whether to enable AI request logging. If this parameter is not specified, the server uses true by default.
-	//
-	// example:
-	//
-	// false
-	AiRequestLogEnabled *bool `json:"aiRequestLogEnabled,omitempty" xml:"aiRequestLogEnabled,omitempty"`
-	// The consumer authorization configuration for Agent access. If this parameter is not specified, consumer authorization is not enabled.
-	Authorization *AgentAccessConfigAuthorization `json:"authorization,omitempty" xml:"authorization,omitempty" type:"Struct"`
-	// The base path of the Agent access entry. The path must start with a forward slash (/).
-	//
+	AiRequestLogEnabled *bool                           `json:"aiRequestLogEnabled,omitempty" xml:"aiRequestLogEnabled,omitempty"`
+	Authorization       *AgentAccessConfigAuthorization `json:"authorization,omitempty" xml:"authorization,omitempty" type:"Struct"`
 	// This parameter is required.
-	//
-	// example:
-	//
-	// /agent
 	BasePath *string `json:"basePath,omitempty" xml:"basePath,omitempty"`
-	// The list of domain name IDs bound to the Agent access entry. At least one domain name must be specified.
-	//
 	// This parameter is required.
-	DomainIds []*string `json:"domainIds,omitempty" xml:"domainIds,omitempty" type:"Repeated"`
-	// Specifies whether to remove the base path when forwarding requests to the backend. If this parameter is not specified, the server uses false by default.
-	//
-	// example:
-	//
-	// true
-	RemoveBasePathOnForward *bool `json:"removeBasePathOnForward,omitempty" xml:"removeBasePathOnForward,omitempty"`
+	DomainIds               []*string `json:"domainIds,omitempty" xml:"domainIds,omitempty" type:"Repeated"`
+	RemoveBasePathOnForward *bool     `json:"removeBasePathOnForward,omitempty" xml:"removeBasePathOnForward,omitempty"`
 }
 
 func (s AgentAccessConfig) String() string {
@@ -113,21 +94,9 @@ func (s *AgentAccessConfig) Validate() error {
 }
 
 type AgentAccessConfigAuthorization struct {
-	// The authentication type of the Agent access entry. Specify this parameter only when enabled is set to true.
-	//
-	// example:
-	//
-	// Apikey
 	AuthType *string `json:"authType,omitempty" xml:"authType,omitempty"`
-	// Specifies whether to enable consumer authorization. If this parameter is set to true, you must specify authType and at least one authorization principal. If this parameter is set to false, you cannot specify authorization principals.
-	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// true
-	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The list of consumers or consumer groups that are granted Agent access permissions. At least one authorization principal must be specified when enabled is set to true.
+	Enabled    *bool                          `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	Principals []*AgentAuthorizationPrincipal `json:"principals,omitempty" xml:"principals,omitempty" type:"Repeated"`
 }
 

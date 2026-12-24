@@ -14,11 +14,6 @@ type iHiMarketProductPublicationConifg interface {
 }
 
 type HiMarketProductPublicationConifg struct {
-	// The publication ID.
-	//
-	// example:
-	//
-	// pub-xxx
 	PublicationId *string `json:"publicationId,omitempty" xml:"publicationId,omitempty"`
 }
 

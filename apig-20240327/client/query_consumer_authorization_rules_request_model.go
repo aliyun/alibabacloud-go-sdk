@@ -80,13 +80,13 @@ type QueryConsumerAuthorizationRulesRequest struct {
 	//
 	// env-cpqnr6tlhtgubc***
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
-	// The ID of the gateway. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
+	// Gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway; when provided together with environmentId, both must belong to the same gateway.
 	//
 	// example:
 	//
 	// gw-xxxxxxxx
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// Specifies whether to group the results by API.
+	// Specifies whether to group by API.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type QueryConsumerAuthorizationRulesRequest struct {
 	//
 	// ha-cn-li942gy8p01
 	ParentResourceId *string `json:"parentResourceId,omitempty" xml:"parentResourceId,omitempty"`
-	// The type of the authorized principal. Valid values: Consumer and ConsumerGroup.
+	// The type of the authorized principal. Valid values: Consumer, ConsumerGroup.
 	//
 	// example:
 	//

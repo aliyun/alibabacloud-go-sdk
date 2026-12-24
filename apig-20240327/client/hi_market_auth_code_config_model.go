@@ -30,60 +30,15 @@ type iHiMarketAuthCodeConfig interface {
 }
 
 type HiMarketAuthCodeConfig struct {
-	// The OAuth2 authorization endpoint URL.
-	//
-	// example:
-	//
-	// https://idp.example.com/oauth2/authorize
 	AuthorizationEndpoint *string `json:"authorizationEndpoint,omitempty" xml:"authorizationEndpoint,omitempty"`
-	// The OAuth2 client ID.
-	//
-	// example:
-	//
-	// my-client-id
-	ClientId *string `json:"clientId,omitempty" xml:"clientId,omitempty"`
-	// The OAuth2 client secret, which is AES-encrypted when stored.
-	//
-	// example:
-	//
-	// my-client-secret
-	ClientSecret *string `json:"clientSecret,omitempty" xml:"clientSecret,omitempty"`
-	// The OIDC issuer URL.
-	//
-	// example:
-	//
-	// https://idp.example.com
-	Issuer *string `json:"issuer,omitempty" xml:"issuer,omitempty"`
-	// The JWKS public key set URI, which is used for token signature verification.
-	//
-	// example:
-	//
-	// https://idp.example.com/.well-known/jwks.json
-	JwkSetUri *string `json:"jwkSetUri,omitempty" xml:"jwkSetUri,omitempty"`
-	// The OAuth2 callback URL.
-	//
-	// example:
-	//
-	// https://gateway.example.com/callback
-	RedirectUri *string `json:"redirectUri,omitempty" xml:"redirectUri,omitempty"`
-	// The OAuth2 authorization scopes, separated by spaces.
-	//
-	// example:
-	//
-	// openid profile email
-	Scopes *string `json:"scopes,omitempty" xml:"scopes,omitempty"`
-	// The OAuth2 token endpoint URL.
-	//
-	// example:
-	//
-	// https://idp.example.com/oauth2/token
-	TokenEndpoint *string `json:"tokenEndpoint,omitempty" xml:"tokenEndpoint,omitempty"`
-	// The OIDC UserInfo endpoint URL.
-	//
-	// example:
-	//
-	// https://idp.example.com/userinfo
-	UserInfoEndpoint *string `json:"userInfoEndpoint,omitempty" xml:"userInfoEndpoint,omitempty"`
+	ClientId              *string `json:"clientId,omitempty" xml:"clientId,omitempty"`
+	ClientSecret          *string `json:"clientSecret,omitempty" xml:"clientSecret,omitempty"`
+	Issuer                *string `json:"issuer,omitempty" xml:"issuer,omitempty"`
+	JwkSetUri             *string `json:"jwkSetUri,omitempty" xml:"jwkSetUri,omitempty"`
+	RedirectUri           *string `json:"redirectUri,omitempty" xml:"redirectUri,omitempty"`
+	Scopes                *string `json:"scopes,omitempty" xml:"scopes,omitempty"`
+	TokenEndpoint         *string `json:"tokenEndpoint,omitempty" xml:"tokenEndpoint,omitempty"`
+	UserInfoEndpoint      *string `json:"userInfoEndpoint,omitempty" xml:"userInfoEndpoint,omitempty"`
 }
 
 func (s HiMarketAuthCodeConfig) String() string {

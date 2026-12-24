@@ -214,7 +214,7 @@ type QueryConsumerAuthorizationRulesResponseBodyDataItems struct {
 	DeployStatus *string `json:"deployStatus,omitempty" xml:"deployStatus,omitempty"`
 	// The environment context.
 	EnvironmentInfo *EnvironmentInfo `json:"environmentInfo,omitempty" xml:"environmentInfo,omitempty"`
-	// The expiration mode. Valid values: LongTerm and ShortTerm.
+	// The expiration mode. Valid values: LongTerm, ShortTerm.
 	//
 	// example:
 	//
@@ -234,7 +234,7 @@ type QueryConsumerAuthorizationRulesResponseBodyDataItems struct {
 	ExpireTimestamp *int64 `json:"expireTimestamp,omitempty" xml:"expireTimestamp,omitempty"`
 	// The gateway information.
 	GatewayInfo *GatewayInfo `json:"gatewayInfo,omitempty" xml:"gatewayInfo,omitempty"`
-	// The type of the authorized principal. Valid values: Consumer and ConsumerGroup.
+	// The type of the authorized principal. Valid values: Consumer, ConsumerGroup.
 	//
 	// example:
 	//

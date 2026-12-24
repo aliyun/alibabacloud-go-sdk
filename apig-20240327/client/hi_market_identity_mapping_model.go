@@ -18,23 +18,8 @@ type iHiMarketIdentityMapping interface {
 }
 
 type HiMarketIdentityMapping struct {
-	// The name of the identity field that corresponds to the email address.
-	//
-	// example:
-	//
-	// email
-	EmailField *string `json:"emailField,omitempty" xml:"emailField,omitempty"`
-	// The name of the identity field that corresponds to the user ID.
-	//
-	// example:
-	//
-	// sub
-	UserIdField *string `json:"userIdField,omitempty" xml:"userIdField,omitempty"`
-	// The name of the identity field that corresponds to the username.
-	//
-	// example:
-	//
-	// name
+	EmailField    *string `json:"emailField,omitempty" xml:"emailField,omitempty"`
+	UserIdField   *string `json:"userIdField,omitempty" xml:"userIdField,omitempty"`
 	UserNameField *string `json:"userNameField,omitempty" xml:"userNameField,omitempty"`
 }
 

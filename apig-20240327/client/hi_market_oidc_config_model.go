@@ -26,40 +26,13 @@ type iHiMarketOidcConfig interface {
 }
 
 type HiMarketOidcConfig struct {
-	// The OAuth2 authorization code configuration.
-	AuthCodeConfig *HiMarketOidcConfigAuthCodeConfig `json:"authCodeConfig,omitempty" xml:"authCodeConfig,omitempty" type:"Struct"`
-	// Specifies whether the OIDC configuration is enabled.
-	//
-	// example:
-	//
-	// true
-	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The grant type.
-	//
-	// example:
-	//
-	// authorization_code
-	GrantType *string `json:"grantType,omitempty" xml:"grantType,omitempty"`
-	// The identity field mapping configuration.
+	AuthCodeConfig  *HiMarketOidcConfigAuthCodeConfig  `json:"authCodeConfig,omitempty" xml:"authCodeConfig,omitempty" type:"Struct"`
+	Enabled         *bool                              `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	GrantType       *string                            `json:"grantType,omitempty" xml:"grantType,omitempty"`
 	IdentityMapping *HiMarketOidcConfigIdentityMapping `json:"identityMapping,omitempty" xml:"identityMapping,omitempty" type:"Struct"`
-	// The URL of the provider logo.
-	//
-	// example:
-	//
-	// https://example.com/logo.png
-	LogoUrl *string `json:"logoUrl,omitempty" xml:"logoUrl,omitempty"`
-	// The name of the OIDC configuration.
-	//
-	// example:
-	//
-	// my-oidc-config
-	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The name of the OIDC provider.
-	//
-	// example:
-	//
-	// Alibaba Cloud IDaaS
-	Provider *string `json:"provider,omitempty" xml:"provider,omitempty"`
+	LogoUrl         *string                            `json:"logoUrl,omitempty" xml:"logoUrl,omitempty"`
+	Name            *string                            `json:"name,omitempty" xml:"name,omitempty"`
+	Provider        *string                            `json:"provider,omitempty" xml:"provider,omitempty"`
 }
 
 func (s HiMarketOidcConfig) String() string {
@@ -148,60 +121,15 @@ func (s *HiMarketOidcConfig) Validate() error {
 }
 
 type HiMarketOidcConfigAuthCodeConfig struct {
-	// The authorization endpoint URL.
-	//
-	// example:
-	//
-	// https://idaas.example.com/oauth2/authorize
 	AuthorizationEndpoint *string `json:"authorizationEndpoint,omitempty" xml:"authorizationEndpoint,omitempty"`
-	// The OAuth2 client ID.
-	//
-	// example:
-	//
-	// my-client-id
-	ClientId *string `json:"clientId,omitempty" xml:"clientId,omitempty"`
-	// The OAuth2 client secret.
-	//
-	// example:
-	//
-	// my-client-secret
-	ClientSecret *string `json:"clientSecret,omitempty" xml:"clientSecret,omitempty"`
-	// The OIDC issuer URL.
-	//
-	// example:
-	//
-	// https://idaas.example.com
-	Issuer *string `json:"issuer,omitempty" xml:"issuer,omitempty"`
-	// The JWKS public key set URI.
-	//
-	// example:
-	//
-	// https://idaas.example.com/.well-known/jwks.json
-	JwkSetUri *string `json:"jwkSetUri,omitempty" xml:"jwkSetUri,omitempty"`
-	// The OAuth2 redirect URI.
-	//
-	// example:
-	//
-	// https://gateway.example.com/callback
-	RedirectUri *string `json:"redirectUri,omitempty" xml:"redirectUri,omitempty"`
-	// The OAuth2 scopes.
-	//
-	// example:
-	//
-	// openid profile email
-	Scopes *string `json:"scopes,omitempty" xml:"scopes,omitempty"`
-	// The token endpoint URL.
-	//
-	// example:
-	//
-	// https://idaas.example.com/oauth2/token
-	TokenEndpoint *string `json:"tokenEndpoint,omitempty" xml:"tokenEndpoint,omitempty"`
-	// The UserInfo endpoint URL.
-	//
-	// example:
-	//
-	// https://idaas.example.com/userinfo
-	UserInfoEndpoint *string `json:"userInfoEndpoint,omitempty" xml:"userInfoEndpoint,omitempty"`
+	ClientId              *string `json:"clientId,omitempty" xml:"clientId,omitempty"`
+	ClientSecret          *string `json:"clientSecret,omitempty" xml:"clientSecret,omitempty"`
+	Issuer                *string `json:"issuer,omitempty" xml:"issuer,omitempty"`
+	JwkSetUri             *string `json:"jwkSetUri,omitempty" xml:"jwkSetUri,omitempty"`
+	RedirectUri           *string `json:"redirectUri,omitempty" xml:"redirectUri,omitempty"`
+	Scopes                *string `json:"scopes,omitempty" xml:"scopes,omitempty"`
+	TokenEndpoint         *string `json:"tokenEndpoint,omitempty" xml:"tokenEndpoint,omitempty"`
+	UserInfoEndpoint      *string `json:"userInfoEndpoint,omitempty" xml:"userInfoEndpoint,omitempty"`
 }
 
 func (s HiMarketOidcConfigAuthCodeConfig) String() string {
@@ -298,30 +226,10 @@ func (s *HiMarketOidcConfigAuthCodeConfig) Validate() error {
 }
 
 type HiMarketOidcConfigIdentityMapping struct {
-	// The custom field mappings.
-	//
-	// example:
-	//
-	// {"department":"dept","role":"role"}
-	CustomFields map[string]*string `json:"customFields,omitempty" xml:"customFields,omitempty"`
-	// The name of the identity field that corresponds to the email address.
-	//
-	// example:
-	//
-	// email
-	EmailField *string `json:"emailField,omitempty" xml:"emailField,omitempty"`
-	// The name of the identity field that corresponds to the user ID.
-	//
-	// example:
-	//
-	// sub
-	UserIdField *string `json:"userIdField,omitempty" xml:"userIdField,omitempty"`
-	// The name of the identity field that corresponds to the username.
-	//
-	// example:
-	//
-	// name
-	UserNameField *string `json:"userNameField,omitempty" xml:"userNameField,omitempty"`
+	CustomFields  map[string]*string `json:"customFields,omitempty" xml:"customFields,omitempty"`
+	EmailField    *string            `json:"emailField,omitempty" xml:"emailField,omitempty"`
+	UserIdField   *string            `json:"userIdField,omitempty" xml:"userIdField,omitempty"`
+	UserNameField *string            `json:"userNameField,omitempty" xml:"userNameField,omitempty"`
 }
 
 func (s HiMarketOidcConfigIdentityMapping) String() string {

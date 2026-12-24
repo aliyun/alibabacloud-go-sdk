@@ -106,7 +106,7 @@ type GetPluginAttachmentResponseBodyData struct {
 	EnvironmentInfo *EnvironmentInfo `json:"environmentInfo,omitempty" xml:"environmentInfo,omitempty"`
 	// The gateway information.
 	GatewayInfo *GatewayInfo `json:"gatewayInfo,omitempty" xml:"gatewayInfo,omitempty"`
-	// The parent attached resource information.
+	// The parent mounted resource information.
 	ParentResourceInfo *ParentResourceInfo `json:"parentResourceInfo,omitempty" xml:"parentResourceInfo,omitempty"`
 	// The ID of the plugin attachment.
 	//
@@ -114,7 +114,7 @@ type GetPluginAttachmentResponseBodyData struct {
 	//
 	// pa-d05f1tmm1hku195dd8j0
 	PluginAttachmentId *string `json:"pluginAttachmentId,omitempty" xml:"pluginAttachmentId,omitempty"`
-	// The plugin type information.
+	// The plugin class information.
 	PluginClassInfo *PluginClassInfo `json:"pluginClassInfo,omitempty" xml:"pluginClassInfo,omitempty"`
 	// The Base64-encoded content of the original plugin configuration.
 	//
@@ -128,7 +128,7 @@ type GetPluginAttachmentResponseBodyData struct {
 	//
 	// pl-cvo8ub6m1hkvgv03r3k0
 	PluginId *string `json:"pluginId,omitempty" xml:"pluginId,omitempty"`
-	// The list of attached resource information.
+	// The list of mounted resource information.
 	ResourceInfos []*ResourceInfo `json:"resourceInfos,omitempty" xml:"resourceInfos,omitempty" type:"Repeated"`
 }
 
