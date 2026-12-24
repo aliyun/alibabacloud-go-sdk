@@ -113,6 +113,7 @@ func (s *ListTranslationTasksResponseBody) Validate() error {
 }
 
 type ListTranslationTasksResponseBodyData struct {
+	Concurrency *ListTranslationTasksResponseBodyDataConcurrency `json:"Concurrency,omitempty" xml:"Concurrency,omitempty" type:"Struct"`
 	// The data list.
 	List []*ListTranslationTasksResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
 	// The maximum number of results returned per request when using the NextToken-based pagination.
@@ -147,6 +148,10 @@ func (s ListTranslationTasksResponseBodyData) GoString() string {
 	return s.String()
 }
 
+func (s *ListTranslationTasksResponseBodyData) GetConcurrency() *ListTranslationTasksResponseBodyDataConcurrency {
+	return s.Concurrency
+}
+
 func (s *ListTranslationTasksResponseBodyData) GetList() []*ListTranslationTasksResponseBodyDataList {
 	return s.List
 }
@@ -161,6 +166,11 @@ func (s *ListTranslationTasksResponseBodyData) GetNextToken() *string {
 
 func (s *ListTranslationTasksResponseBodyData) GetTotal() *int64 {
 	return s.Total
+}
+
+func (s *ListTranslationTasksResponseBodyData) SetConcurrency(v *ListTranslationTasksResponseBodyDataConcurrency) *ListTranslationTasksResponseBodyData {
+	s.Concurrency = v
+	return s
 }
 
 func (s *ListTranslationTasksResponseBodyData) SetList(v []*ListTranslationTasksResponseBodyDataList) *ListTranslationTasksResponseBodyData {
@@ -184,6 +194,11 @@ func (s *ListTranslationTasksResponseBodyData) SetTotal(v int64) *ListTranslatio
 }
 
 func (s *ListTranslationTasksResponseBodyData) Validate() error {
+	if s.Concurrency != nil {
+		if err := s.Concurrency.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.List != nil {
 		for _, item := range s.List {
 			if item != nil {
@@ -194,6 +209,107 @@ func (s *ListTranslationTasksResponseBodyData) Validate() error {
 		}
 	}
 	return nil
+}
+
+type ListTranslationTasksResponseBodyDataConcurrency struct {
+	Categories []*ListTranslationTasksResponseBodyDataConcurrencyCategories `json:"Categories,omitempty" xml:"Categories,omitempty" type:"Repeated"`
+	// example:
+	//
+	// FREE
+	SeatTier *string `json:"SeatTier,omitempty" xml:"SeatTier,omitempty"`
+}
+
+func (s ListTranslationTasksResponseBodyDataConcurrency) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListTranslationTasksResponseBodyDataConcurrency) GoString() string {
+	return s.String()
+}
+
+func (s *ListTranslationTasksResponseBodyDataConcurrency) GetCategories() []*ListTranslationTasksResponseBodyDataConcurrencyCategories {
+	return s.Categories
+}
+
+func (s *ListTranslationTasksResponseBodyDataConcurrency) GetSeatTier() *string {
+	return s.SeatTier
+}
+
+func (s *ListTranslationTasksResponseBodyDataConcurrency) SetCategories(v []*ListTranslationTasksResponseBodyDataConcurrencyCategories) *ListTranslationTasksResponseBodyDataConcurrency {
+	s.Categories = v
+	return s
+}
+
+func (s *ListTranslationTasksResponseBodyDataConcurrency) SetSeatTier(v string) *ListTranslationTasksResponseBodyDataConcurrency {
+	s.SeatTier = &v
+	return s
+}
+
+func (s *ListTranslationTasksResponseBodyDataConcurrency) Validate() error {
+	if s.Categories != nil {
+		for _, item := range s.Categories {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ListTranslationTasksResponseBodyDataConcurrencyCategories struct {
+	// example:
+	//
+	// 1
+	Limit *int32 `json:"Limit,omitempty" xml:"Limit,omitempty"`
+	// example:
+	//
+	// 1
+	ProcessingTaskCount *int64 `json:"ProcessingTaskCount,omitempty" xml:"ProcessingTaskCount,omitempty"`
+	// example:
+	//
+	// OFFICE
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
+}
+
+func (s ListTranslationTasksResponseBodyDataConcurrencyCategories) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListTranslationTasksResponseBodyDataConcurrencyCategories) GoString() string {
+	return s.String()
+}
+
+func (s *ListTranslationTasksResponseBodyDataConcurrencyCategories) GetLimit() *int32 {
+	return s.Limit
+}
+
+func (s *ListTranslationTasksResponseBodyDataConcurrencyCategories) GetProcessingTaskCount() *int64 {
+	return s.ProcessingTaskCount
+}
+
+func (s *ListTranslationTasksResponseBodyDataConcurrencyCategories) GetType() *string {
+	return s.Type
+}
+
+func (s *ListTranslationTasksResponseBodyDataConcurrencyCategories) SetLimit(v int32) *ListTranslationTasksResponseBodyDataConcurrencyCategories {
+	s.Limit = &v
+	return s
+}
+
+func (s *ListTranslationTasksResponseBodyDataConcurrencyCategories) SetProcessingTaskCount(v int64) *ListTranslationTasksResponseBodyDataConcurrencyCategories {
+	s.ProcessingTaskCount = &v
+	return s
+}
+
+func (s *ListTranslationTasksResponseBodyDataConcurrencyCategories) SetType(v string) *ListTranslationTasksResponseBodyDataConcurrencyCategories {
+	s.Type = &v
+	return s
+}
+
+func (s *ListTranslationTasksResponseBodyDataConcurrencyCategories) Validate() error {
+	return dara.Validate(s)
 }
 
 type ListTranslationTasksResponseBodyDataList struct {

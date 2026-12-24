@@ -19,6 +19,8 @@ type iSubmitTranslationTaskRequest interface {
 	GetCustomTerms() []*SubmitTranslationTaskRequestCustomTerms
 	SetTaskId(v string) *SubmitTranslationTaskRequest
 	GetTaskId() *string
+	SetUseNewCommercialFlow(v bool) *SubmitTranslationTaskRequest
+	GetUseNewCommercialFlow() *bool
 }
 
 type SubmitTranslationTaskRequest struct {
@@ -71,7 +73,8 @@ type SubmitTranslationTaskRequest struct {
 	// example:
 	//
 	// f9c35b0453b
-	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	TaskId               *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	UseNewCommercialFlow *bool   `json:"UseNewCommercialFlow,omitempty" xml:"UseNewCommercialFlow,omitempty"`
 }
 
 func (s SubmitTranslationTaskRequest) String() string {
@@ -102,6 +105,10 @@ func (s *SubmitTranslationTaskRequest) GetTaskId() *string {
 	return s.TaskId
 }
 
+func (s *SubmitTranslationTaskRequest) GetUseNewCommercialFlow() *bool {
+	return s.UseNewCommercialFlow
+}
+
 func (s *SubmitTranslationTaskRequest) SetAPIKey(v string) *SubmitTranslationTaskRequest {
 	s.APIKey = &v
 	return s
@@ -124,6 +131,11 @@ func (s *SubmitTranslationTaskRequest) SetCustomTerms(v []*SubmitTranslationTask
 
 func (s *SubmitTranslationTaskRequest) SetTaskId(v string) *SubmitTranslationTaskRequest {
 	s.TaskId = &v
+	return s
+}
+
+func (s *SubmitTranslationTaskRequest) SetUseNewCommercialFlow(v bool) *SubmitTranslationTaskRequest {
+	s.UseNewCommercialFlow = &v
 	return s
 }
 

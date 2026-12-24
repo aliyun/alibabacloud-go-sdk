@@ -497,6 +497,10 @@ func (client *Client) ListTranslationTasksWithOptions(request *ListTranslationTa
 		query["TaskId"] = request.TaskId
 	}
 
+	if !dara.IsNil(request.UseNewCommercialFlow) {
+		query["UseNewCommercialFlow"] = request.UseNewCommercialFlow
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -604,6 +608,10 @@ func (client *Client) SubmitTranslationTaskWithOptions(tmpReq *SubmitTranslation
 
 	if !dara.IsNil(request.TaskId) {
 		body["TaskId"] = request.TaskId
+	}
+
+	if !dara.IsNil(request.UseNewCommercialFlow) {
+		body["UseNewCommercialFlow"] = request.UseNewCommercialFlow
 	}
 
 	req := &openapiutil.OpenApiRequest{

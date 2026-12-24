@@ -19,6 +19,8 @@ type iSubmitTranslationTaskShrinkRequest interface {
 	GetCustomTermsShrink() *string
 	SetTaskId(v string) *SubmitTranslationTaskShrinkRequest
 	GetTaskId() *string
+	SetUseNewCommercialFlow(v bool) *SubmitTranslationTaskShrinkRequest
+	GetUseNewCommercialFlow() *bool
 }
 
 type SubmitTranslationTaskShrinkRequest struct {
@@ -71,7 +73,8 @@ type SubmitTranslationTaskShrinkRequest struct {
 	// example:
 	//
 	// f9c35b0453b
-	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	TaskId               *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	UseNewCommercialFlow *bool   `json:"UseNewCommercialFlow,omitempty" xml:"UseNewCommercialFlow,omitempty"`
 }
 
 func (s SubmitTranslationTaskShrinkRequest) String() string {
@@ -102,6 +105,10 @@ func (s *SubmitTranslationTaskShrinkRequest) GetTaskId() *string {
 	return s.TaskId
 }
 
+func (s *SubmitTranslationTaskShrinkRequest) GetUseNewCommercialFlow() *bool {
+	return s.UseNewCommercialFlow
+}
+
 func (s *SubmitTranslationTaskShrinkRequest) SetAPIKey(v string) *SubmitTranslationTaskShrinkRequest {
 	s.APIKey = &v
 	return s
@@ -124,6 +131,11 @@ func (s *SubmitTranslationTaskShrinkRequest) SetCustomTermsShrink(v string) *Sub
 
 func (s *SubmitTranslationTaskShrinkRequest) SetTaskId(v string) *SubmitTranslationTaskShrinkRequest {
 	s.TaskId = &v
+	return s
+}
+
+func (s *SubmitTranslationTaskShrinkRequest) SetUseNewCommercialFlow(v bool) *SubmitTranslationTaskShrinkRequest {
+	s.UseNewCommercialFlow = &v
 	return s
 }
 

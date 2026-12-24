@@ -150,7 +150,8 @@ type GetTranslationTaskResponseBodyData struct {
 	// example:
 	//
 	// 43
-	CostTime *int64 `json:"CostTime,omitempty" xml:"CostTime,omitempty"`
+	CostTime        *int64 `json:"CostTime,omitempty" xml:"CostTime,omitempty"`
+	CreditsDeducted *bool  `json:"CreditsDeducted,omitempty" xml:"CreditsDeducted,omitempty"`
 	// The error message returned when the task fails.
 	//
 	// example:
@@ -246,7 +247,8 @@ type GetTranslationTaskResponseBodyData struct {
 	//     ]
 	//
 	// }
-	Fonts map[string][]*string `json:"Fonts,omitempty" xml:"Fonts,omitempty"`
+	Fonts              map[string][]*string `json:"Fonts,omitempty" xml:"Fonts,omitempty"`
+	FullPreviewAllowed *bool                `json:"FullPreviewAllowed,omitempty" xml:"FullPreviewAllowed,omitempty"`
 	// The ID of the organization to which the task belongs.
 	//
 	// example:
@@ -341,6 +343,10 @@ func (s *GetTranslationTaskResponseBodyData) GetCostTime() *int64 {
 	return s.CostTime
 }
 
+func (s *GetTranslationTaskResponseBodyData) GetCreditsDeducted() *bool {
+	return s.CreditsDeducted
+}
+
 func (s *GetTranslationTaskResponseBodyData) GetErrorMessage() *string {
 	return s.ErrorMessage
 }
@@ -371,6 +377,10 @@ func (s *GetTranslationTaskResponseBodyData) GetFinishedAt() *string {
 
 func (s *GetTranslationTaskResponseBodyData) GetFonts() map[string][]*string {
 	return s.Fonts
+}
+
+func (s *GetTranslationTaskResponseBodyData) GetFullPreviewAllowed() *bool {
+	return s.FullPreviewAllowed
 }
 
 func (s *GetTranslationTaskResponseBodyData) GetOrgId() *string {
@@ -444,6 +454,11 @@ func (s *GetTranslationTaskResponseBodyData) SetCostTime(v int64) *GetTranslatio
 	return s
 }
 
+func (s *GetTranslationTaskResponseBodyData) SetCreditsDeducted(v bool) *GetTranslationTaskResponseBodyData {
+	s.CreditsDeducted = &v
+	return s
+}
+
 func (s *GetTranslationTaskResponseBodyData) SetErrorMessage(v string) *GetTranslationTaskResponseBodyData {
 	s.ErrorMessage = &v
 	return s
@@ -481,6 +496,11 @@ func (s *GetTranslationTaskResponseBodyData) SetFinishedAt(v string) *GetTransla
 
 func (s *GetTranslationTaskResponseBodyData) SetFonts(v map[string][]*string) *GetTranslationTaskResponseBodyData {
 	s.Fonts = v
+	return s
+}
+
+func (s *GetTranslationTaskResponseBodyData) SetFullPreviewAllowed(v bool) *GetTranslationTaskResponseBodyData {
+	s.FullPreviewAllowed = &v
 	return s
 }
 

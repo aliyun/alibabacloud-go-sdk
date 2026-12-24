@@ -130,7 +130,8 @@ type GetTranslatedFileUrlResponseBodyData struct {
 	// example:
 	//
 	// translated_a_file.pptx
-	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
+	FileName      *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
+	TopUpRequired *bool   `json:"TopUpRequired,omitempty" xml:"TopUpRequired,omitempty"`
 }
 
 func (s GetTranslatedFileUrlResponseBodyData) String() string {
@@ -153,6 +154,10 @@ func (s *GetTranslatedFileUrlResponseBodyData) GetFileName() *string {
 	return s.FileName
 }
 
+func (s *GetTranslatedFileUrlResponseBodyData) GetTopUpRequired() *bool {
+	return s.TopUpRequired
+}
+
 func (s *GetTranslatedFileUrlResponseBodyData) SetDownloadUrl(v string) *GetTranslatedFileUrlResponseBodyData {
 	s.DownloadUrl = &v
 	return s
@@ -165,6 +170,11 @@ func (s *GetTranslatedFileUrlResponseBodyData) SetExpireTime(v int64) *GetTransl
 
 func (s *GetTranslatedFileUrlResponseBodyData) SetFileName(v string) *GetTranslatedFileUrlResponseBodyData {
 	s.FileName = &v
+	return s
+}
+
+func (s *GetTranslatedFileUrlResponseBodyData) SetTopUpRequired(v bool) *GetTranslatedFileUrlResponseBodyData {
+	s.TopUpRequired = &v
 	return s
 }
 

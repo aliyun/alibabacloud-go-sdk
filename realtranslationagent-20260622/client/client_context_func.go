@@ -274,6 +274,10 @@ func (client *Client) ListTranslationTasksWithContext(ctx context.Context, reque
 		query["TaskId"] = request.TaskId
 	}
 
+	if !dara.IsNil(request.UseNewCommercialFlow) {
+		query["UseNewCommercialFlow"] = request.UseNewCommercialFlow
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -363,6 +367,10 @@ func (client *Client) SubmitTranslationTaskWithContext(ctx context.Context, tmpR
 
 	if !dara.IsNil(request.TaskId) {
 		body["TaskId"] = request.TaskId
+	}
+
+	if !dara.IsNil(request.UseNewCommercialFlow) {
+		body["UseNewCommercialFlow"] = request.UseNewCommercialFlow
 	}
 
 	req := &openapiutil.OpenApiRequest{

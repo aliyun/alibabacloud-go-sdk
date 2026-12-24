@@ -29,6 +29,8 @@ type iListTranslationTasksRequest interface {
 	GetTargetLanguage() *string
 	SetTaskId(v string) *ListTranslationTasksRequest
 	GetTaskId() *string
+	SetUseNewCommercialFlow(v bool) *ListTranslationTasksRequest
+	GetUseNewCommercialFlow() *bool
 }
 
 type ListTranslationTasksRequest struct {
@@ -111,7 +113,8 @@ type ListTranslationTasksRequest struct {
 	// example:
 	//
 	// f9c35b0453b
-	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	TaskId               *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	UseNewCommercialFlow *bool   `json:"UseNewCommercialFlow,omitempty" xml:"UseNewCommercialFlow,omitempty"`
 }
 
 func (s ListTranslationTasksRequest) String() string {
@@ -162,6 +165,10 @@ func (s *ListTranslationTasksRequest) GetTaskId() *string {
 	return s.TaskId
 }
 
+func (s *ListTranslationTasksRequest) GetUseNewCommercialFlow() *bool {
+	return s.UseNewCommercialFlow
+}
+
 func (s *ListTranslationTasksRequest) SetAPIKey(v string) *ListTranslationTasksRequest {
 	s.APIKey = &v
 	return s
@@ -209,6 +216,11 @@ func (s *ListTranslationTasksRequest) SetTargetLanguage(v string) *ListTranslati
 
 func (s *ListTranslationTasksRequest) SetTaskId(v string) *ListTranslationTasksRequest {
 	s.TaskId = &v
+	return s
+}
+
+func (s *ListTranslationTasksRequest) SetUseNewCommercialFlow(v bool) *ListTranslationTasksRequest {
+	s.UseNewCommercialFlow = &v
 	return s
 }
 
