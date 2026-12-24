@@ -16,6 +16,8 @@ type iFaceCompareV2AdvanceRequest interface {
 	GetFaceQualityCheck() *string
 	SetMerchantBizId(v string) *FaceCompareV2AdvanceRequest
 	GetMerchantBizId() *string
+	SetSceneId(v string) *FaceCompareV2AdvanceRequest
+	GetSceneId() *string
 	SetSourceFacePicture(v string) *FaceCompareV2AdvanceRequest
 	GetSourceFacePicture() *string
 	SetSourceFacePictureFileObject(v io.Reader) *FaceCompareV2AdvanceRequest
@@ -51,6 +53,7 @@ type FaceCompareV2AdvanceRequest struct {
 	//
 	// e0c34a77f5ac40a5aa5e6ed20c353888
 	MerchantBizId *string `json:"MerchantBizId,omitempty" xml:"MerchantBizId,omitempty"`
+	SceneId       *string `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
 	// The Base64-encoded portrait photo.
 	//
 	// Note
@@ -121,6 +124,10 @@ func (s *FaceCompareV2AdvanceRequest) GetMerchantBizId() *string {
 	return s.MerchantBizId
 }
 
+func (s *FaceCompareV2AdvanceRequest) GetSceneId() *string {
+	return s.SceneId
+}
+
 func (s *FaceCompareV2AdvanceRequest) GetSourceFacePicture() *string {
 	return s.SourceFacePicture
 }
@@ -157,6 +164,11 @@ func (s *FaceCompareV2AdvanceRequest) SetFaceQualityCheck(v string) *FaceCompare
 
 func (s *FaceCompareV2AdvanceRequest) SetMerchantBizId(v string) *FaceCompareV2AdvanceRequest {
 	s.MerchantBizId = &v
+	return s
+}
+
+func (s *FaceCompareV2AdvanceRequest) SetSceneId(v string) *FaceCompareV2AdvanceRequest {
+	s.SceneId = &v
 	return s
 }
 

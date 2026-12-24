@@ -37,6 +37,8 @@ type iDocOcrMaxV2Request interface {
 	GetProductCode() *string
 	SetSceneCode(v string) *DocOcrMaxV2Request
 	GetSceneCode() *string
+	SetSceneId(v string) *DocOcrMaxV2Request
+	GetSceneId() *string
 }
 
 type DocOcrMaxV2Request struct {
@@ -170,6 +172,7 @@ type DocOcrMaxV2Request struct {
 	//
 	// 1234567890
 	SceneCode *string `json:"SceneCode,omitempty" xml:"SceneCode,omitempty"`
+	SceneId   *string `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
 }
 
 func (s DocOcrMaxV2Request) String() string {
@@ -234,6 +237,10 @@ func (s *DocOcrMaxV2Request) GetProductCode() *string {
 
 func (s *DocOcrMaxV2Request) GetSceneCode() *string {
 	return s.SceneCode
+}
+
+func (s *DocOcrMaxV2Request) GetSceneId() *string {
+	return s.SceneId
 }
 
 func (s *DocOcrMaxV2Request) SetAuthorize(v string) *DocOcrMaxV2Request {
@@ -303,6 +310,11 @@ func (s *DocOcrMaxV2Request) SetProductCode(v string) *DocOcrMaxV2Request {
 
 func (s *DocOcrMaxV2Request) SetSceneCode(v string) *DocOcrMaxV2Request {
 	s.SceneCode = &v
+	return s
+}
+
+func (s *DocOcrMaxV2Request) SetSceneId(v string) *DocOcrMaxV2Request {
+	s.SceneId = &v
 	return s
 }
 

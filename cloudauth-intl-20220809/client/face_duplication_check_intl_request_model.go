@@ -35,6 +35,8 @@ type iFaceDuplicationCheckIntlRequest interface {
 	GetSaveFacePicture() *string
 	SetSceneCode(v string) *FaceDuplicationCheckIntlRequest
 	GetSceneCode() *string
+	SetSceneId(v string) *FaceDuplicationCheckIntlRequest
+	GetSceneId() *string
 	SetSourceFacePicture(v string) *FaceDuplicationCheckIntlRequest
 	GetSourceFacePicture() *string
 	SetSourceFacePictureUrl(v string) *FaceDuplicationCheckIntlRequest
@@ -152,6 +154,7 @@ type FaceDuplicationCheckIntlRequest struct {
 	//
 	// 1234567890
 	SceneCode *string `json:"SceneCode,omitempty" xml:"SceneCode,omitempty"`
+	SceneId   *string `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
 	// The Base64-encoded portrait photo.
 	//
 	// example:
@@ -274,6 +277,10 @@ func (s *FaceDuplicationCheckIntlRequest) GetSceneCode() *string {
 	return s.SceneCode
 }
 
+func (s *FaceDuplicationCheckIntlRequest) GetSceneId() *string {
+	return s.SceneId
+}
+
 func (s *FaceDuplicationCheckIntlRequest) GetSourceFacePicture() *string {
 	return s.SourceFacePicture
 }
@@ -360,6 +367,11 @@ func (s *FaceDuplicationCheckIntlRequest) SetSaveFacePicture(v string) *FaceDupl
 
 func (s *FaceDuplicationCheckIntlRequest) SetSceneCode(v string) *FaceDuplicationCheckIntlRequest {
 	s.SceneCode = &v
+	return s
+}
+
+func (s *FaceDuplicationCheckIntlRequest) SetSceneId(v string) *FaceDuplicationCheckIntlRequest {
+	s.SceneId = &v
 	return s
 }
 

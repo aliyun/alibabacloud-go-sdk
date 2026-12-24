@@ -108,6 +108,8 @@ type iInitializeV2AdvanceRequest interface {
 	GetSaveFacePicture() *string
 	SetSceneCode(v string) *InitializeV2AdvanceRequest
 	GetSceneCode() *string
+	SetSceneId(v string) *InitializeV2AdvanceRequest
+	GetSceneId() *string
 	SetSecurityLevel(v string) *InitializeV2AdvanceRequest
 	GetSecurityLevel() *string
 	SetShowAlbumIcon(v string) *InitializeV2AdvanceRequest
@@ -540,6 +542,7 @@ type InitializeV2AdvanceRequest struct {
 	//
 	// 1234567890
 	SceneCode *string `json:"SceneCode,omitempty" xml:"SceneCode,omitempty"`
+	SceneId   *string `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
 	// The pattern that represents different security levels of the authentication flow. Valid values:
 	//
 	// 01: Normal pattern. This is the default value.
@@ -884,6 +887,10 @@ func (s *InitializeV2AdvanceRequest) GetSceneCode() *string {
 	return s.SceneCode
 }
 
+func (s *InitializeV2AdvanceRequest) GetSceneId() *string {
+	return s.SceneId
+}
+
 func (s *InitializeV2AdvanceRequest) GetSecurityLevel() *string {
 	return s.SecurityLevel
 }
@@ -1182,6 +1189,11 @@ func (s *InitializeV2AdvanceRequest) SetSaveFacePicture(v string) *InitializeV2A
 
 func (s *InitializeV2AdvanceRequest) SetSceneCode(v string) *InitializeV2AdvanceRequest {
 	s.SceneCode = &v
+	return s
+}
+
+func (s *InitializeV2AdvanceRequest) SetSceneId(v string) *InitializeV2AdvanceRequest {
+	s.SceneId = &v
 	return s
 }
 

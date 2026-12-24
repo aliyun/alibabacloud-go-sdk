@@ -28,6 +28,8 @@ type iFaceVerifyIntlAdvanceRequest interface {
 	GetProductCode() *string
 	SetReturnFaces(v string) *FaceVerifyIntlAdvanceRequest
 	GetReturnFaces() *string
+	SetSceneId(v string) *FaceVerifyIntlAdvanceRequest
+	GetSceneId() *string
 	SetSourceFacePicture(v string) *FaceVerifyIntlAdvanceRequest
 	GetSourceFacePicture() *string
 	SetSourceFacePictureFileObject(v io.Reader) *FaceVerifyIntlAdvanceRequest
@@ -123,6 +125,7 @@ type FaceVerifyIntlAdvanceRequest struct {
 	//
 	// 1
 	ReturnFaces *string `json:"ReturnFaces,omitempty" xml:"ReturnFaces,omitempty"`
+	SceneId     *string `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
 	// The Base64-encoded portrait photo.
 	//
 	// Note
@@ -253,6 +256,10 @@ func (s *FaceVerifyIntlAdvanceRequest) GetReturnFaces() *string {
 	return s.ReturnFaces
 }
 
+func (s *FaceVerifyIntlAdvanceRequest) GetSceneId() *string {
+	return s.SceneId
+}
+
 func (s *FaceVerifyIntlAdvanceRequest) GetSourceFacePicture() *string {
 	return s.SourceFacePicture
 }
@@ -327,6 +334,11 @@ func (s *FaceVerifyIntlAdvanceRequest) SetProductCode(v string) *FaceVerifyIntlA
 
 func (s *FaceVerifyIntlAdvanceRequest) SetReturnFaces(v string) *FaceVerifyIntlAdvanceRequest {
 	s.ReturnFaces = &v
+	return s
+}
+
+func (s *FaceVerifyIntlAdvanceRequest) SetSceneId(v string) *FaceVerifyIntlAdvanceRequest {
+	s.SceneId = &v
 	return s
 }
 

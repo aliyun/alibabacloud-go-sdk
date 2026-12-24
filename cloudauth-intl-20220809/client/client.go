@@ -2844,6 +2844,10 @@ func (client *Client) DocOcrMaxV2WithOptions(request *DocOcrMaxV2Request, runtim
 		body["SceneCode"] = request.SceneCode
 	}
 
+	if !dara.IsNil(request.SceneId) {
+		body["SceneId"] = request.SceneId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 		Body:  openapiutil.ParseToMap(body),
@@ -4248,6 +4252,10 @@ func (client *Client) FaceCompareV2WithOptions(request *FaceCompareV2Request, ru
 		query["MerchantBizId"] = request.MerchantBizId
 	}
 
+	if !dara.IsNil(request.SceneId) {
+		query["SceneId"] = request.SceneId
+	}
+
 	if !dara.IsNil(request.SourceFacePictureUrl) {
 		query["SourceFacePictureUrl"] = request.SourceFacePictureUrl
 	}
@@ -4626,6 +4634,10 @@ func (client *Client) FaceDuplicationCheckIntlWithOptions(request *FaceDuplicati
 		body["SceneCode"] = request.SceneCode
 	}
 
+	if !dara.IsNil(request.SceneId) {
+		body["SceneId"] = request.SceneId
+	}
+
 	if !dara.IsNil(request.SourceFacePicture) {
 		body["SourceFacePicture"] = request.SourceFacePicture
 	}
@@ -4917,6 +4929,10 @@ func (client *Client) FaceLivenessV2WithOptions(request *FaceLivenessV2Request, 
 
 	if !dara.IsNil(request.ProductCode) {
 		query["ProductCode"] = request.ProductCode
+	}
+
+	if !dara.IsNil(request.SceneId) {
+		query["SceneId"] = request.SceneId
 	}
 
 	body := map[string]interface{}{}
@@ -5522,6 +5538,10 @@ func (client *Client) FaceVerifyIntlWithOptions(request *FaceVerifyIntlRequest, 
 
 	if !dara.IsNil(request.ReturnFaces) {
 		query["ReturnFaces"] = request.ReturnFaces
+	}
+
+	if !dara.IsNil(request.SceneId) {
+		query["SceneId"] = request.SceneId
 	}
 
 	if !dara.IsNil(request.SourceFacePictureFile) {
@@ -6729,6 +6749,10 @@ func (client *Client) InitializeV2WithOptions(tmpReq *InitializeV2Request, runti
 
 	if !dara.IsNil(request.SceneCode) {
 		query["SceneCode"] = request.SceneCode
+	}
+
+	if !dara.IsNil(request.SceneId) {
+		query["SceneId"] = request.SceneId
 	}
 
 	if !dara.IsNil(request.SecurityLevel) {

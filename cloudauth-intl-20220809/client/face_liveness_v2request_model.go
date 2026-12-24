@@ -25,6 +25,8 @@ type iFaceLivenessV2Request interface {
 	GetMerchantUserId() *string
 	SetProductCode(v string) *FaceLivenessV2Request
 	GetProductCode() *string
+	SetSceneId(v string) *FaceLivenessV2Request
+	GetSceneId() *string
 }
 
 type FaceLivenessV2Request struct {
@@ -88,6 +90,7 @@ type FaceLivenessV2Request struct {
 	//
 	// FACE_LIVENESS_MIN_PRO
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
+	SceneId     *string `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
 }
 
 func (s FaceLivenessV2Request) String() string {
@@ -130,6 +133,10 @@ func (s *FaceLivenessV2Request) GetProductCode() *string {
 	return s.ProductCode
 }
 
+func (s *FaceLivenessV2Request) GetSceneId() *string {
+	return s.SceneId
+}
+
 func (s *FaceLivenessV2Request) SetFaceAttributeCheck(v string) *FaceLivenessV2Request {
 	s.FaceAttributeCheck = &v
 	return s
@@ -167,6 +174,11 @@ func (s *FaceLivenessV2Request) SetMerchantUserId(v string) *FaceLivenessV2Reque
 
 func (s *FaceLivenessV2Request) SetProductCode(v string) *FaceLivenessV2Request {
 	s.ProductCode = &v
+	return s
+}
+
+func (s *FaceLivenessV2Request) SetSceneId(v string) *FaceLivenessV2Request {
+	s.SceneId = &v
 	return s
 }
 
