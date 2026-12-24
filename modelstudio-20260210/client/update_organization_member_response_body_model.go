@@ -22,7 +22,7 @@ type iUpdateOrganizationMemberResponseBody interface {
 }
 
 type UpdateOrganizationMemberResponseBody struct {
-	// The error code. This parameter is empty if the request is successful.
+	// The response status code.
 	//
 	// example:
 	//
@@ -32,9 +32,9 @@ type UpdateOrganizationMemberResponseBody struct {
 	//
 	// example:
 	//
-	// None
+	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The error message. This parameter is empty if the request is successful.
+	// The response message.
 	//
 	// example:
 	//

@@ -13,6 +13,8 @@ type iCreateTokenPlanKeyRequest interface {
 	GetAccountId() *string
 	SetDescription(v string) *CreateTokenPlanKeyRequest
 	GetDescription() *string
+	SetName(v string) *CreateTokenPlanKeyRequest
+	GetName() *string
 }
 
 type CreateTokenPlanKeyRequest struct {
@@ -30,6 +32,12 @@ type CreateTokenPlanKeyRequest struct {
 	//
 	// API key description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The name of the API key. If this parameter is omitted or left blank, the default API key is used.
+	//
+	// example:
+	//
+	// Default API key
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 }
 
 func (s CreateTokenPlanKeyRequest) String() string {
@@ -48,6 +56,10 @@ func (s *CreateTokenPlanKeyRequest) GetDescription() *string {
 	return s.Description
 }
 
+func (s *CreateTokenPlanKeyRequest) GetName() *string {
+	return s.Name
+}
+
 func (s *CreateTokenPlanKeyRequest) SetAccountId(v string) *CreateTokenPlanKeyRequest {
 	s.AccountId = &v
 	return s
@@ -55,6 +67,11 @@ func (s *CreateTokenPlanKeyRequest) SetAccountId(v string) *CreateTokenPlanKeyRe
 
 func (s *CreateTokenPlanKeyRequest) SetDescription(v string) *CreateTokenPlanKeyRequest {
 	s.Description = &v
+	return s
+}
+
+func (s *CreateTokenPlanKeyRequest) SetName(v string) *CreateTokenPlanKeyRequest {
+	s.Name = &v
 	return s
 }
 

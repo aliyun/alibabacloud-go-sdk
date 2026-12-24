@@ -36,7 +36,7 @@ type UpdateOrganizationResponseBody struct {
 	//
 	// example:
 	//
-	// None
+	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
 	// The response message.
 	//
@@ -44,7 +44,7 @@ type UpdateOrganizationResponseBody struct {
 	//
 	// Successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -134,37 +134,37 @@ func (s *UpdateOrganizationResponseBody) Validate() error {
 }
 
 type UpdateOrganizationResponseBodyData struct {
-	// The description of the organization.
+	// The organization description.
 	//
 	// example:
 	//
 	// Organization description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The time when the organization was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2025-12-11T02:19:27Z
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The time when the organization was updated.
+	// The update time.
 	//
 	// example:
 	//
 	// 2025-07-08 13:59:11
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The name of the organization.
+	// The organization name.
 	//
 	// example:
 	//
 	// Organization name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the product namespace.
+	// The product namespace ID.
 	//
 	// example:
 	//
 	// namespace-1
 	NamespaceId *string `json:"NamespaceId,omitempty" xml:"NamespaceId,omitempty"`
-	// The ID of the organization.
+	// The organization ID.
 	//
 	// example:
 	//

@@ -16,13 +16,13 @@ type iUpdateOrganizationRequest interface {
 }
 
 type UpdateOrganizationRequest struct {
-	// The description of the organization.
+	// The organization description.
 	//
 	// example:
 	//
 	// New organization description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the organization.
+	// The organization name.
 	//
 	// example:
 	//

@@ -114,12 +114,30 @@ type CreateTokenPlanKeyResponseBodyData struct {
 	//
 	// API key description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The key type. Valid values: MAIN: primary key. DERIVED: derived key.
+	//
+	// example:
+	//
+	// MAIN
+	KeyType *string `json:"KeyType,omitempty" xml:"KeyType,omitempty"`
 	// The masked API key returned by Model Studio, such as sk_***cdef.
 	//
 	// example:
 	//
 	// sk_***6
 	MaskedApiKey *string `json:"MaskedApiKey,omitempty" xml:"MaskedApiKey,omitempty"`
+	// The name of the API key.
+	//
+	// example:
+	//
+	// Default API key
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The ID of the primary seat key corresponding to the derived key. This field is empty for primary keys.
+	//
+	// example:
+	//
+	// 12345
+	ParentApiKeyId *string `json:"ParentApiKeyId,omitempty" xml:"ParentApiKeyId,omitempty"`
 	// The plaintext API key returned by Model Studio. This key is returned only once upon creation.
 	//
 	// example:
@@ -154,8 +172,20 @@ func (s *CreateTokenPlanKeyResponseBodyData) GetDescription() *string {
 	return s.Description
 }
 
+func (s *CreateTokenPlanKeyResponseBodyData) GetKeyType() *string {
+	return s.KeyType
+}
+
 func (s *CreateTokenPlanKeyResponseBodyData) GetMaskedApiKey() *string {
 	return s.MaskedApiKey
+}
+
+func (s *CreateTokenPlanKeyResponseBodyData) GetName() *string {
+	return s.Name
+}
+
+func (s *CreateTokenPlanKeyResponseBodyData) GetParentApiKeyId() *string {
+	return s.ParentApiKeyId
 }
 
 func (s *CreateTokenPlanKeyResponseBodyData) GetPlainApiKey() *string {
@@ -181,8 +211,23 @@ func (s *CreateTokenPlanKeyResponseBodyData) SetDescription(v string) *CreateTok
 	return s
 }
 
+func (s *CreateTokenPlanKeyResponseBodyData) SetKeyType(v string) *CreateTokenPlanKeyResponseBodyData {
+	s.KeyType = &v
+	return s
+}
+
 func (s *CreateTokenPlanKeyResponseBodyData) SetMaskedApiKey(v string) *CreateTokenPlanKeyResponseBodyData {
 	s.MaskedApiKey = &v
+	return s
+}
+
+func (s *CreateTokenPlanKeyResponseBodyData) SetName(v string) *CreateTokenPlanKeyResponseBodyData {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateTokenPlanKeyResponseBodyData) SetParentApiKeyId(v string) *CreateTokenPlanKeyResponseBodyData {
+	s.ParentApiKeyId = &v
 	return s
 }
 

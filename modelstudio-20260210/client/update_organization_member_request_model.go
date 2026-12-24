@@ -18,7 +18,7 @@ type iUpdateOrganizationMemberRequest interface {
 type UpdateOrganizationMemberRequest struct {
 	// The list of account IDs for batch operations.
 	AccountIds []*string `json:"AccountIds,omitempty" xml:"AccountIds,omitempty" type:"Repeated"`
-	// The code of the new role. In batch operations, this role is applied to all specified accounts.
+	// The code of the new role. In batch operations, all accounts are updated to this role.
 	//
 	// This parameter is required.
 	//

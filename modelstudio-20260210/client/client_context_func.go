@@ -323,6 +323,10 @@ func (client *Client) CreateTokenPlanKeyWithContext(ctx context.Context, request
 		query["Description"] = request.Description
 	}
 
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Headers: headers,
 		Query:   openapiutil.Query(query),
@@ -531,6 +535,89 @@ func (client *Client) DisableApiKeyWithContext(ctx context.Context, apiKeyId *st
 
 // Summary:
 //
+// Performs a shutdown of log delivery of audit logs or inference logs for all models in a specified workspace.
+//
+// Description:
+//
+// This operation performs a shutdown of log delivery of audit logs or inference logs for all models in a specified workspace.
+//
+// ### Before you begin
+//
+// The identity used to invoke the operation must have access permissions to the target workspace. Before the shutdown of audit logs, you must first perform a shutdown of inference logs for the same workspace.
+//
+// ### Usage notes
+//
+// - Currently, only `resourceType=model` and `resourceId=all` are supported.
+//
+// - If both audit logs and inference logs are enabled, invoke this operation with `telemetryType=InferenceLog` first, and then invoke it with `telemetryType=AuditLog`.
+//
+// - Repeated invocations with the same configuration after shutdown do not update the configuration again. However, concurrent changes may still return a fault indicating that status changes are too frequent.
+//
+// - This operation performs a shutdown of the log delivery configuration. The retention of historical logs is managed by the data retention policy in Simple Log Service.
+//
+// - After a successful invocation, you can query the configuration by using `GetTelemetrySettings`. To re-enable the configuration, invoke `EnableTelemetry`.
+//
+// @param request - DisableTelemetryRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DisableTelemetryResponse
+func (client *Client) DisableTelemetryWithContext(ctx context.Context, request *DisableTelemetryRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DisableTelemetryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Locale) {
+		query["locale"] = request.Locale
+	}
+
+	if !dara.IsNil(request.ResourceId) {
+		query["resourceId"] = request.ResourceId
+	}
+
+	if !dara.IsNil(request.ResourceType) {
+		query["resourceType"] = request.ResourceType
+	}
+
+	if !dara.IsNil(request.TelemetryType) {
+		query["telemetryType"] = request.TelemetryType
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		query["workspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DisableTelemetry"),
+		Version:     dara.String("2026-02-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/modelstudio/telemetry-settings/disable"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DisableTelemetryResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Enables an API key.
 //
 // Description:
@@ -566,6 +653,111 @@ func (client *Client) EnableApiKeyWithContext(ctx context.Context, apiKeyId *str
 		BodyType:    dara.String("json"),
 	}
 	_result = &EnableApiKeyResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Enables audit or inference log delivery for all models in a specified workspace.
+//
+// Description:
+//
+// *Make sure that you fully understand the [Billable methods and pricing](https://www.alibabacloud.com/help/en/sls/billing-overview/) of Simple Log Service before you invoke this operation.**
+//
+// This operation enables model log telemetry for a specified workspace and configures log delivery to a log storage instance after initialization.
+//
+// The following telemetry types are supported:
+//
+// - **Model audit logs**: Records information such as the request identity, model name, duration, invocation status, and usage of model invocations.
+//
+// - **Model inference logs**: Records the input and output information of model invocations.
+//
+// ### Before you begin
+//
+// 1. Simple Log Service is activated, and the service-linked role for Simple Log Service is authorized.
+//
+// 2. The caller has access permissions to the target workspace.
+//
+// 3. You have called `InitTelemetryStoreInstance` to initialize the storage instance for the corresponding log type, and confirmed that `instanceStatus` is `Ready` by calling `GetTelemetryStoreInstance`.
+//
+// 4. Before enabling inference logs, you must first enable audit logs for the same workspace.
+//
+// The mapping between the log types of this operation and the storage instance operations is as follows:
+//
+// | `telemetryType` of this operation | `serviceType` of the storage instance operation |
+//
+// |---|---|
+//
+// | `AuditLog` | `ModelAuditLog` |
+//
+// | `InferenceLog` | `ModelInferenceLog` |
+//
+// ### Usage notes
+//
+// - Currently, log delivery can only be enabled for all models in the target workspace. `resourceType` must be set to `model`, and `resourceId` must be set to `all`.
+//
+// - You must call this operation separately to enable audit logs and inference logs.
+//
+// - Repeated calls with the same configuration that is already enabled do not update the configuration again. Concurrent changes may still return an error indicating that the status changes too frequently.
+//
+// - After a successful call, you can query the telemetry settings by calling `GetTelemetrySettings` and disable log delivery by calling `DisableTelemetry`.
+//
+// @param request - EnableTelemetryRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return EnableTelemetryResponse
+func (client *Client) EnableTelemetryWithContext(ctx context.Context, request *EnableTelemetryRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *EnableTelemetryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Locale) {
+		query["locale"] = request.Locale
+	}
+
+	if !dara.IsNil(request.ResourceId) {
+		query["resourceId"] = request.ResourceId
+	}
+
+	if !dara.IsNil(request.ResourceType) {
+		query["resourceType"] = request.ResourceType
+	}
+
+	if !dara.IsNil(request.TelemetryType) {
+		query["telemetryType"] = request.TelemetryType
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		query["workspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("EnableTelemetry"),
+		Version:     dara.String("2026-02-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/modelstudio/telemetry-settings/enable"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &EnableTelemetryResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -993,6 +1185,180 @@ func (client *Client) GetSubscriptionStatsWithContext(ctx context.Context, reque
 
 // Summary:
 //
+// Queries the observability settings for model audit logs or inference logs of the current account.
+//
+// Description:
+//
+// This operation queries the observability configurations for model audit logs or inference logs of the current account.
+//
+// ### Query scope
+//
+// - resourceType currently supports only `model`. resourceIds currently supports only `["all"]`.
+//
+// - If a sub-workspace ID is used, only the configurations of that workspace are returned.
+//
+// - If a main workspace ID is used, configurations of multiple workspaces under the account may be returned. Refer to the workspaceId in each record.
+//
+// - Use telemetryType=AuditLog to query audit logs and telemetryType=InferenceLog to query inference logs.
+//
+// ### Result description
+//
+// This operation returns the saved observability settings. It does not perform storage initialization or toggle operations, nor does it check the actual delivery status of Simple Log Service (SLS) or CloudMonitor (CMS) in real time. If no matching configuration is found, data: [] is returned. An empty array is not equivalent to returning a `disable` record.
+//
+// telemetryStatus=`enable` indicates that the configuration is enabled, and `disable` indicates that the configuration is disabled. To verify the storage readiness, call GetTelemetryStoreInstance.
+//
+// @param tmpReq - GetTelemetrySettingsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetTelemetrySettingsResponse
+func (client *Client) GetTelemetrySettingsWithContext(ctx context.Context, tmpReq *GetTelemetrySettingsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetTelemetrySettingsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &GetTelemetrySettingsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ResourceIds) {
+		request.ResourceIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ResourceIds, dara.String("resourceIds"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Locale) {
+		query["locale"] = request.Locale
+	}
+
+	if !dara.IsNil(request.ResourceIdsShrink) {
+		query["resourceIds"] = request.ResourceIdsShrink
+	}
+
+	if !dara.IsNil(request.ResourceType) {
+		query["resourceType"] = request.ResourceType
+	}
+
+	if !dara.IsNil(request.TelemetryType) {
+		query["telemetryType"] = request.TelemetryType
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		query["workspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetTelemetrySettings"),
+		Version:     dara.String("2026-02-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/modelstudio/telemetry-settings"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetTelemetrySettingsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the service activation status and observability storage instance status for the log type associated with the current account.
+//
+// Description:
+//
+// Queries the activation status of Simple Log Service and the observability storage instance status for the log type associated with the current account. This operation does not create a new observability storage instance or enable log delivery for the workspace.
+//
+// ### Prerequisites and sharing scope
+//
+// - The caller has workspace access permissions and has completed the authorization of the service-linked role for Simple Log Service.
+//
+// - Model log storage instances are shared by account, current service region, and log type. The `workspaceId` is used for authentication and call context, and does not mean that each workspace has an independent storage instance.
+//
+// - `serviceType=ModelAuditLog` corresponds to model audit logs. `ModelInferenceLog` corresponds to model inference logs.
+//
+// ### Response status
+//
+// If Simple Log Service is not activated, the operation can still return `success=true` and `serviceOpenStatus=false`. In this case, the instance status and instance information may be empty. Activate Simple Log Service first.
+//
+// If Simple Log Service is activated, determine the instance status based on `instanceStatus`:
+//
+// | instanceStatus | Meaning | Recommended action |
+//
+// |---|---|---|
+//
+// | `NotExist` | No storage instance is found. | Call `InitTelemetryStoreInstance` to initialize the instance. |
+//
+// | `NotReady` | The instance is being initialized or is temporarily unavailable for queries. | Retry the query later. |
+//
+// | `Ready` | The storage instance is ready. | Call `EnableTelemetry` to enable log delivery. |
+//
+// `success=true` only indicates that the current query is successful. It does not mean that the instance is ready or that log delivery is enabled. To check the log delivery switch, call `GetTelemetrySettings`.
+//
+// @param request - GetTelemetryStoreInstanceRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetTelemetryStoreInstanceResponse
+func (client *Client) GetTelemetryStoreInstanceWithContext(ctx context.Context, request *GetTelemetryStoreInstanceRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetTelemetryStoreInstanceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Locale) {
+		query["locale"] = request.Locale
+	}
+
+	if !dara.IsNil(request.ServiceType) {
+		query["serviceType"] = request.ServiceType
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		query["workspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetTelemetryStoreInstance"),
+		Version:     dara.String("2026-02-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/modelstudio/telemetry-store-instances"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetTelemetryStoreInstanceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the details and organization information of a TokenPlan account.
 //
 // Description:
@@ -1118,6 +1484,95 @@ func (client *Client) GetTokenPlanOrgInviteConfigWithContext(ctx context.Context
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetTokenPlanOrgInviteConfigResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Initializes the observability storage instance for the specified log type of the current account and returns the service activation status and instance status.
+//
+// Description:
+//
+// *Before you invoke this operation, make sure that you fully understand the [Billable methods and pricing](https://www.alibabacloud.com/help/en/sls/billing-overview/) of Simple Log Service (SLS).**
+//
+// Initializes the observability storage instance for the specified log type of the current account. If the instance is ready, the current instance status is returned. If initialization is required, the corresponding storage resources are created or prepared. After initialization, you must invoke `EnableTelemetry` to enable log delivery for the workspace.
+//
+// ### Prerequisites and sharing scope
+//
+// - The caller has workspace access permissions and has completed the authorization of the service-linked role for Simple Log Service.
+//
+// - Activate Simple Log Service first. This operation does not activate Simple Log Service on your behalf.
+//
+// - Model log storage instances are shared by account, current service region, and log type. The `workspaceId` is used for authentication and call context, and does not mean that each workspace has an independent storage instance.
+//
+// - `serviceType=ModelAuditLog` corresponds to model audit logs. `ModelInferenceLog` corresponds to model inference logs. The two log types must be initialized separately.
+//
+// ### Status and What to do next
+//
+// If Simple Log Service is not activated, the operation can return a Normal response with `success=true` and `serviceOpenStatus=false`. The instance status and instance information may be empty. Activate Simple Log Service first.
+//
+// | instanceStatus | Meaning | Recommended operation |
+//
+// |---|---|---|
+//
+// | `NotExist` | No storage instance is found. | Invoke `InitTelemetryStoreInstance` to initialize the instance. |
+//
+// | `NotReady` | The instance is in initialization or is temporarily unqueryable. | Query again later. |
+//
+// | `Ready` | The storage instance is ready. | Invoke `EnableTelemetry` to enable delivery. |
+//
+// Initialization may not be completed within a single invoke. If `NotReady` is returned, invoke `GetTelemetryStoreInstance` later to query the status, and then invoke `EnableTelemetry` after the status becomes `Ready`. If a ready instance already exists, repeated invokes return the existing instance status.
+//
+// `success=true` indicates that the current request is processed successfully. It does not indicate that the instance is ready or that log delivery for the workspace is enabled.
+//
+// @param request - InitTelemetryStoreInstanceRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return InitTelemetryStoreInstanceResponse
+func (client *Client) InitTelemetryStoreInstanceWithContext(ctx context.Context, request *InitTelemetryStoreInstanceRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *InitTelemetryStoreInstanceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Locale) {
+		query["locale"] = request.Locale
+	}
+
+	if !dara.IsNil(request.ServiceType) {
+		query["serviceType"] = request.ServiceType
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		query["workspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("InitTelemetryStoreInstance"),
+		Version:     dara.String("2026-02-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/modelstudio/telemetry-store-instances"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &InitTelemetryStoreInstanceResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -2019,7 +2474,7 @@ func (client *Client) UpdateModelPermissionsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Modifies the organization information.
+// Updates the organization information.
 //
 // @param request - UpdateOrganizationRequest
 //
@@ -2070,7 +2525,7 @@ func (client *Client) UpdateOrganizationWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Modifies the roles of organization members.
+// Updates the roles of organization members.
 //
 // @param request - UpdateOrganizationMemberRequest
 //

@@ -169,6 +169,12 @@ type ListOrganizationMembersResponseBodyData struct {
 	//
 	// test_001
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
+	// The total number of undeleted enabled primary and derived keys by member accounts in the current environment without an increase in workspace filtering.
+	//
+	// example:
+	//
+	// 1
+	ApiKeyCount *int32 `json:"ApiKeyCount,omitempty" xml:"ApiKeyCount,omitempty"`
 	// API Key ID
 	//
 	// example:
@@ -251,6 +257,10 @@ func (s *ListOrganizationMembersResponseBodyData) GetAccountName() *string {
 	return s.AccountName
 }
 
+func (s *ListOrganizationMembersResponseBodyData) GetApiKeyCount() *int32 {
+	return s.ApiKeyCount
+}
+
 func (s *ListOrganizationMembersResponseBodyData) GetApiKeyId() *string {
 	return s.ApiKeyId
 }
@@ -307,6 +317,11 @@ func (s *ListOrganizationMembersResponseBodyData) SetAccountId(v string) *ListOr
 
 func (s *ListOrganizationMembersResponseBodyData) SetAccountName(v string) *ListOrganizationMembersResponseBodyData {
 	s.AccountName = &v
+	return s
+}
+
+func (s *ListOrganizationMembersResponseBodyData) SetApiKeyCount(v int32) *ListOrganizationMembersResponseBodyData {
+	s.ApiKeyCount = &v
 	return s
 }
 
@@ -406,15 +421,19 @@ type ListOrganizationMembersResponseBodyDataPackLimitInfo struct {
 	FrozenCredits *float64 `json:"FrozenCredits,omitempty" xml:"FrozenCredits,omitempty"`
 	// Indicates whether a quota limit exists for the shared usage package.
 	//
+	// Example values: true/false.
+	//
 	// example:
 	//
-	// true/false
+	// true
 	HasShareLimit *bool `json:"HasShareLimit,omitempty" xml:"HasShareLimit,omitempty"`
 	// Indicates whether the quota is currently available.
 	//
+	// Example values: true/false.
+	//
 	// example:
 	//
-	// true/false
+	// true
 	IsAvailable *bool `json:"IsAvailable,omitempty" xml:"IsAvailable,omitempty"`
 	// The time when the quota limit configuration was last modified.
 	//

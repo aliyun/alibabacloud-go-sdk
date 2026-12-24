@@ -106,12 +106,24 @@ type RotateTokenPlanKeyResponseBodyData struct {
 	//
 	// ak_123456
 	ApiKeyId *string `json:"ApiKeyId,omitempty" xml:"ApiKeyId,omitempty"`
+	// The key type. Valid values: MAIN (primary key) and DERIVED (derived key).
+	//
+	// example:
+	//
+	// MAIN
+	KeyType *string `json:"KeyType,omitempty" xml:"KeyType,omitempty"`
 	// The new masked API key returned by Model Studio, such as sk_***cdef.
 	//
 	// example:
 	//
 	// sk_***6
 	MaskedApiKey *string `json:"MaskedApiKey,omitempty" xml:"MaskedApiKey,omitempty"`
+	// The ID of the primary seat API key corresponding to the derived key. This parameter is empty for a primary key.
+	//
+	// example:
+	//
+	// 123456
+	ParentApiKeyId *string `json:"ParentApiKeyId,omitempty" xml:"ParentApiKeyId,omitempty"`
 	// The new plaintext API key returned by Model Studio. This key is returned only once during the reset operation.
 	//
 	// example:
@@ -144,8 +156,16 @@ func (s *RotateTokenPlanKeyResponseBodyData) GetApiKeyId() *string {
 	return s.ApiKeyId
 }
 
+func (s *RotateTokenPlanKeyResponseBodyData) GetKeyType() *string {
+	return s.KeyType
+}
+
 func (s *RotateTokenPlanKeyResponseBodyData) GetMaskedApiKey() *string {
 	return s.MaskedApiKey
+}
+
+func (s *RotateTokenPlanKeyResponseBodyData) GetParentApiKeyId() *string {
+	return s.ParentApiKeyId
 }
 
 func (s *RotateTokenPlanKeyResponseBodyData) GetPlainApiKey() *string {
@@ -165,8 +185,18 @@ func (s *RotateTokenPlanKeyResponseBodyData) SetApiKeyId(v string) *RotateTokenP
 	return s
 }
 
+func (s *RotateTokenPlanKeyResponseBodyData) SetKeyType(v string) *RotateTokenPlanKeyResponseBodyData {
+	s.KeyType = &v
+	return s
+}
+
 func (s *RotateTokenPlanKeyResponseBodyData) SetMaskedApiKey(v string) *RotateTokenPlanKeyResponseBodyData {
 	s.MaskedApiKey = &v
+	return s
+}
+
+func (s *RotateTokenPlanKeyResponseBodyData) SetParentApiKeyId(v string) *RotateTokenPlanKeyResponseBodyData {
+	s.ParentApiKeyId = &v
 	return s
 }
 
