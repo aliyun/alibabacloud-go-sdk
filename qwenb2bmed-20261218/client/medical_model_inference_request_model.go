@@ -18,15 +18,15 @@ type iMedicalModelInferenceRequest interface {
 }
 
 type MedicalModelInferenceRequest struct {
-	// Required. Specify requestId, sessionId, and historyOwner. If the credential is not bound to a fixed application, you must also specify appId.
+	// The correlation ID, session, and application identity information for this request.
 	//
 	// This parameter is required.
 	Communication *MedicalModelInferenceRequestCommunication `json:"communication,omitempty" xml:"communication,omitempty" type:"Struct"`
-	// Required. Specify an object that contains messages.
+	// The business data that carries the messages for this request.
 	//
 	// This parameter is required.
 	Data *MedicalModelInferenceRequestData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// Required. Specify modelName. We recommend that you explicitly specify the Boolean value for responseStreaming.
+	// The model inference parameters. Optional generation parameters are at the same level as `modelName`, use lower camel case, and take effect only for the current request. Example: `{"modelName":"med_qwen4-vl-125","temperature":0.1,"topP":0.9}`.
 	//
 	// This parameter is required.
 	Params *MedicalModelInferenceRequestParams `json:"params,omitempty" xml:"params,omitempty" type:"Struct"`
@@ -87,19 +87,19 @@ func (s *MedicalModelInferenceRequest) Validate() error {
 }
 
 type MedicalModelInferenceRequestCommunication struct {
-	// Conditionally required. If the credential is bound to a fixed application, you can omit this parameter. If you specify this parameter, the value must be the same as the bound value. This parameter is required if the credential is not bound to an application. If the credential restricts available applications, specify an authorized application ID. Otherwise, you can specify a custom name. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.
+	// The business application ID, such as my-app, which is required for standard OpenAPI calls. You can omit this parameter only when the service provider has configured a fixed application binding and allows omission. The passed value must comply with the binding and authorization. This value is not issued by the activation API.
 	//
 	// example:
 	//
 	// my-app
 	AppId *string `json:"appId,omitempty" xml:"appId,omitempty"`
-	// Optional string. If omitted, no default value is added and the parameter is passed as is. This parameter is not used for authentication.
+	// The optional business scenario tag.
 	//
 	// example:
 	//
 	// medical-qa
 	AppScene *string `json:"appScene,omitempty" xml:"appScene,omitempty"`
-	// Required. GATEWAY indicates that the service manages the history. CLIENT indicates that you provide the history. To ensure session persistence, keep the value consistent within the same session.
+	// The conversation history owner. It must remain unchanged when continuing a conversation; switching it returns 409. If set to GATEWAY, except for the optional system message, only the current user message is passed, and the server manages and selects the most recent history based on the configuration. If set to CLIENT, the client submits the most recent complete Q&A pairs up to the current application configuration limit.
 	//
 	// This parameter is required.
 	//
@@ -107,7 +107,7 @@ type MedicalModelInferenceRequestCommunication struct {
 	//
 	// GATEWAY
 	HistoryOwner *string `json:"historyOwner,omitempty" xml:"historyOwner,omitempty"`
-	// Required. Use the same value as the X-Request-Id request header. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed. The value cannot start with gw-ingress-.
+	// The business request ID. Specify a new ID for each request. The value must match the regular expression [A-Za-z0-9._-]{1,128} and must not start with gw-ingress-. If the X-Request-Id header is also provided, it must match the value in the request body. For troubleshooting purposes, the x-acs-request-id response header is also returned.
 	//
 	// This parameter is required.
 	//
@@ -115,7 +115,7 @@ type MedicalModelInferenceRequestCommunication struct {
 	//
 	// med-model-text-001
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Required. Generate the value for the first call and reuse it for subsequent calls in the same session. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed.
+	// The session ID. It must match [A-Za-z0-9._-]{1,128}. To continue a conversation, keep the account, application, user ID (communication.userInfo.userId), and session ID consistent. For anonymous calls, assign different session IDs to different end users.
 	//
 	// This parameter is required.
 	//
@@ -123,7 +123,7 @@ type MedicalModelInferenceRequestCommunication struct {
 	//
 	// med-model-text-001-session
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// Optional object. If omitted, the user identity remains anonymous. If explicitly provided, the value is verified based on the credential rules.
+	// The business user and device information provided by the customer.
 	UserInfo *MedicalModelInferenceRequestCommunicationUserInfo `json:"userInfo,omitempty" xml:"userInfo,omitempty" type:"Struct"`
 }
 
@@ -199,29 +199,29 @@ func (s *MedicalModelInferenceRequestCommunication) Validate() error {
 }
 
 type MedicalModelInferenceRequestCommunicationUserInfo struct {
-	// Optional string. The value can be up to 256 UTF-16 code units in length. For media requests, the value must be non-empty and cannot contain control characters.
+	// The customer-side device ID.
 	//
 	// example:
 	//
 	// device-001
 	DeviceId *string `json:"deviceId,omitempty" xml:"deviceId,omitempty"`
-	// Optional. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.
+	// The business user ID in the customer application.
 	//
 	// example:
 	//
 	// user-001
 	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
-	// Optional string. If omitted, no default value is added.
+	// The user IP address declared by the customer.
 	//
 	// example:
 	//
 	// 192.0.2.10
 	UserIp *string `json:"userIp,omitempty" xml:"userIp,omitempty"`
-	// Optional string. If omitted, no default value is added.
+	// The customer-side username.
 	//
 	// example:
 	//
-	// SampleUser
+	// Sample user
 	UserName *string `json:"userName,omitempty" xml:"userName,omitempty"`
 }
 
@@ -274,7 +274,7 @@ func (s *MedicalModelInferenceRequestCommunicationUserInfo) Validate() error {
 }
 
 type MedicalModelInferenceRequestData struct {
-	// Required. Provide a non-empty array of messages in conversation order. Each item must contain role and content. The last message must be the user message for the current turn.
+	// The list of messages arranged in conversation order.
 	//
 	// This parameter is required.
 	Messages []*MedicalModelInferenceRequestDataMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
@@ -311,7 +311,7 @@ func (s *MedicalModelInferenceRequestData) Validate() error {
 }
 
 type MedicalModelInferenceRequestDataMessages struct {
-	// Required. For initial debugging, you can pass non-empty text. Other content types must meet the authorization and format requirements of the selected service.
+	// The text or image-text content block.
 	//
 	// This parameter is required.
 	//
@@ -319,7 +319,7 @@ type MedicalModelInferenceRequestDataMessages struct {
 	//
 	// What does the hemoglobin item in the physical examination report mean?
 	Content interface{} `json:"content,omitempty" xml:"content,omitempty"`
-	// Required. Set this parameter to user for the current message. For historical messages, set this parameter to user or assistant in conversation order.
+	// The message sender. system indicates the system prompt, which is optional. You can pass at most one system message, which must be placed at the beginning and only supports non-empty plain text.
 	//
 	// This parameter is required.
 	//
@@ -360,7 +360,7 @@ func (s *MedicalModelInferenceRequestDataMessages) Validate() error {
 }
 
 type MedicalModelInferenceRequestParams struct {
-	// Required. Set this parameter to med_qwen4-vl-125 for Plus or qwen3-vl-32-fec7xzpvec for Flash. Select one activated model for each request. The value is case-sensitive and cannot contain leading or trailing whitespace characters.
+	// Required. Select one activated model for each request. For Plus, specify `med_qwen4-vl-125`. For Flash, specify `qwen3-vl-32-fec7xzpvec`. The model name is case-sensitive and cannot contain leading or trailing whitespace. Do not specify `params.directAgent` at the same time.
 	//
 	// This parameter is required.
 	//
@@ -368,14 +368,44 @@ type MedicalModelInferenceRequestParams struct {
 	//
 	// med_qwen4-vl-125
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// Optional. After you enable voice output, set this parameter to the Boolean value true to read the response aloud. If you set this parameter to false or omit it, audio is not requested.
+	// Specifies whether to enable HTTP audio output.
 	OutputAudio *bool `json:"outputAudio,omitempty" xml:"outputAudio,omitempty"`
-	// We recommend that you explicitly specify a JSON Boolean value. A value of false returns a complete JSON object, and a value of true returns an SSE stream. If omitted, the service returns an SSE stream if the received Accept header contains text/event-stream or X-DashScope-SSE is set to enable. Otherwise, the service returns a complete JSON object.
+	// 可选，仅对本轮请求生效。对已出现的词元施加固定分值调整，不随出现次数累加；正值鼓励新内容，负值鼓励复用，0 为中性。服务端有效范围为 [-2, 2]，推荐值 0.0，越界值将被服务端忽略。
+	//
+	// example:
+	//
+	// 0.0
+	PresencePenalty *float64 `json:"presencePenalty,omitempty" xml:"presencePenalty,omitempty"`
+	// 可选，仅对本轮请求生效。控制思考强度，可能影响耗时和生成长度；仅在 Flash 开启思考时生效，单独传入不会开启思考。有效值为 low、medium、xhigh，推荐值 medium；high 等无效值将被服务端忽略。
+	//
+	// example:
+	//
+	// medium
+	ReasoningEffort *string `json:"reasoningEffort,omitempty" xml:"reasoningEffort,omitempty"`
+	// 可选，仅对本轮请求生效。按比例调整已出现词元的分数，1 无惩罚，大于 1 抑制重复，过高可能影响医学术语的必要复用。服务端有效范围为 (0, 2]，推荐值 1.02，越界值将被服务端忽略。
+	//
+	// example:
+	//
+	// 1.02
+	RepetitionPenalty *float64 `json:"repetitionPenalty,omitempty" xml:"repetitionPenalty,omitempty"`
+	// Specifies whether to return an SSE stream. A value of true selects SSE, and false selects a complete JSON object. Explicit values take precedence. If omitted, you can select SSE by using Accept: text/event-stream. We recommend that you explicitly specify this parameter.
 	//
 	// example:
 	//
 	// false
 	ResponseStreaming *bool `json:"responseStreaming,omitempty" xml:"responseStreaming,omitempty"`
+	// 可选，仅对本轮请求生效。控制采样随机性，越低越偏向高概率候选，仍可能产生不同回答。服务端有效范围为有限数且 >= 0，推荐值 0.1，越界值将被服务端忽略。
+	//
+	// example:
+	//
+	// 0.1
+	Temperature *float64 `json:"temperature,omitempty" xml:"temperature,omitempty"`
+	// 可选，仅对本轮请求生效。按概率从高到低保留累计概率达到阈值的候选词元，降低阈值会缩小候选范围。服务端有效范围为 (0, 1]，推荐值 0.9，越界值将被服务端忽略。
+	//
+	// example:
+	//
+	// 0.9
+	TopP *float64 `json:"topP,omitempty" xml:"topP,omitempty"`
 }
 
 func (s MedicalModelInferenceRequestParams) String() string {
@@ -394,8 +424,28 @@ func (s *MedicalModelInferenceRequestParams) GetOutputAudio() *bool {
 	return s.OutputAudio
 }
 
+func (s *MedicalModelInferenceRequestParams) GetPresencePenalty() *float64 {
+	return s.PresencePenalty
+}
+
+func (s *MedicalModelInferenceRequestParams) GetReasoningEffort() *string {
+	return s.ReasoningEffort
+}
+
+func (s *MedicalModelInferenceRequestParams) GetRepetitionPenalty() *float64 {
+	return s.RepetitionPenalty
+}
+
 func (s *MedicalModelInferenceRequestParams) GetResponseStreaming() *bool {
 	return s.ResponseStreaming
+}
+
+func (s *MedicalModelInferenceRequestParams) GetTemperature() *float64 {
+	return s.Temperature
+}
+
+func (s *MedicalModelInferenceRequestParams) GetTopP() *float64 {
+	return s.TopP
 }
 
 func (s *MedicalModelInferenceRequestParams) SetModelName(v string) *MedicalModelInferenceRequestParams {
@@ -408,8 +458,33 @@ func (s *MedicalModelInferenceRequestParams) SetOutputAudio(v bool) *MedicalMode
 	return s
 }
 
+func (s *MedicalModelInferenceRequestParams) SetPresencePenalty(v float64) *MedicalModelInferenceRequestParams {
+	s.PresencePenalty = &v
+	return s
+}
+
+func (s *MedicalModelInferenceRequestParams) SetReasoningEffort(v string) *MedicalModelInferenceRequestParams {
+	s.ReasoningEffort = &v
+	return s
+}
+
+func (s *MedicalModelInferenceRequestParams) SetRepetitionPenalty(v float64) *MedicalModelInferenceRequestParams {
+	s.RepetitionPenalty = &v
+	return s
+}
+
 func (s *MedicalModelInferenceRequestParams) SetResponseStreaming(v bool) *MedicalModelInferenceRequestParams {
 	s.ResponseStreaming = &v
+	return s
+}
+
+func (s *MedicalModelInferenceRequestParams) SetTemperature(v float64) *MedicalModelInferenceRequestParams {
+	s.Temperature = &v
+	return s
+}
+
+func (s *MedicalModelInferenceRequestParams) SetTopP(v float64) *MedicalModelInferenceRequestParams {
+	s.TopP = &v
 	return s
 }
 

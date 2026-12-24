@@ -22,15 +22,15 @@ type iMedicalModelInferenceResponseBody interface {
 }
 
 type MedicalModelInferenceResponseBody struct {
-	// The optional list of audio frames in the response. It can be empty or omitted when no audio is present.
+	// The optional list of audio frames in the response. This list can be empty or omitted when no audio is present.
 	AudioFrames []*MedicalModelInferenceResponseBodyAudioFrames `json:"audioFrames,omitempty" xml:"audioFrames,omitempty" type:"Repeated"`
-	// The information used to associate response frames with the original business request and session.
+	// The information used to associate the response frame with the original business request and session.
 	Communication *MedicalModelInferenceResponseBodyCommunication `json:"communication,omitempty" xml:"communication,omitempty" type:"Struct"`
-	// The business data returned in this response, including messages and optional extension information.
+	// The business data returned in this response, including messages and optional extended information.
 	Data *MedicalModelInferenceResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error details returned when a business call fails.
 	Error *MedicalModelInferenceResponseBodyError `json:"error,omitempty" xml:"error,omitempty" type:"Struct"`
-	// The optional business request correlation ID. For the POP request ID, see x-acs-request-id.
+	// The optional business request correlation ID. For the POP request ID, refer to x-acs-request-id.
 	//
 	// example:
 	//
@@ -132,7 +132,7 @@ type MedicalModelInferenceResponseBodyAudioFrames struct {
 	//
 	// AAEC
 	Data *string `json:"data,omitempty" xml:"data,omitempty"`
-	// Indicates whether it is the last audio frame.
+	// Indicates whether this is the last audio frame.
 	Last *bool `json:"last,omitempty" xml:"last,omitempty"`
 	// The error description.
 	//
@@ -146,7 +146,7 @@ type MedicalModelInferenceResponseBodyAudioFrames struct {
 	//
 	// med-model-text-001
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The audio or error frame type.
+	// The type of the audio or error frame.
 	//
 	// example:
 	//
@@ -221,13 +221,13 @@ func (s *MedicalModelInferenceResponseBodyAudioFrames) Validate() error {
 }
 
 type MedicalModelInferenceResponseBodyCommunication struct {
-	// The same as the business request ID when present.
+	// The business request ID, which is the same as the original request ID when present.
 	//
 	// example:
 	//
 	// med-model-text-001
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The business response frame identifier.
+	// The business response frame ID.
 	//
 	// example:
 	//
@@ -287,7 +287,7 @@ type MedicalModelInferenceResponseBodyData struct {
 	//
 	// null
 	Debug interface{} `json:"debug,omitempty" xml:"debug,omitempty"`
-	// The business extension information, which may include inputResources.
+	// The business extended information, which may include inputResources.
 	ExtraInfo *MedicalModelInferenceResponseBodyDataExtraInfo `json:"extraInfo,omitempty" xml:"extraInfo,omitempty" type:"Struct"`
 	// The list of messages returned in this business response or the current streaming response frame.
 	Messages []*MedicalModelInferenceResponseBodyDataMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
@@ -347,7 +347,7 @@ func (s *MedicalModelInferenceResponseBodyData) Validate() error {
 }
 
 type MedicalModelInferenceResponseBodyDataExtraInfo struct {
-	// The transfer results of the input resources for the current round.
+	// The transfer results of the input resources for this round.
 	InputResources []*MedicalModelInferenceResponseBodyDataExtraInfoInputResources `json:"inputResources,omitempty" xml:"inputResources,omitempty" type:"Repeated"`
 }
 
@@ -382,19 +382,19 @@ func (s *MedicalModelInferenceResponseBodyDataExtraInfo) Validate() error {
 }
 
 type MedicalModelInferenceResponseBodyDataExtraInfoInputResources struct {
-	// The original content block index.
+	// The index of the original content block.
 	//
 	// example:
 	//
 	// 1
 	ContentIndex *int32 `json:"contentIndex,omitempty" xml:"contentIndex,omitempty"`
-	// The resource file name.
+	// The name of the resource file.
 	//
 	// example:
 	//
 	// report.png
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// The resource ID after transfer.
+	// The ID of the transferred resource.
 	//
 	// example:
 	//
@@ -406,7 +406,7 @@ type MedicalModelInferenceResponseBodyDataExtraInfoInputResources struct {
 	//
 	// image
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The resource URL after transfer.
+	// The URL of the transferred resource.
 	//
 	// example:
 	//
@@ -478,7 +478,7 @@ type MedicalModelInferenceResponseBodyDataMessages struct {
 	//
 	// Hemoglobin is used to carry oxygen. Refer to the reference ranges on the report when interpreting the report
 	Content interface{} `json:"content,omitempty" xml:"content,omitempty"`
-	// The extension metadata associated with this message.
+	// The extended metadata associated with this message.
 	MetaData *MedicalModelInferenceResponseBodyDataMessagesMetaData `json:"metaData,omitempty" xml:"metaData,omitempty" type:"Struct"`
 	// The message type.
 	//
@@ -560,9 +560,9 @@ type MedicalModelInferenceResponseBodyDataMessagesMetaData struct {
 	//
 	// {"body":"Analyzing the user\"s issue.","status":"processing"}
 	Content interface{} `json:"content,omitempty" xml:"content,omitempty"`
-	// The optional additional list in compatible responses.
+	// The optional additional list in the compatibility response.
 	MultiLoad []*MedicalModelInferenceResponseBodyDataMessagesMetaDataMultiLoad `json:"multiLoad,omitempty" xml:"multiLoad,omitempty" type:"Repeated"`
-	// The optional message correlation identifier.
+	// The optional message correlation ID.
 	//
 	// example:
 	//
@@ -643,19 +643,19 @@ func (s *MedicalModelInferenceResponseBodyDataMessagesMetaData) Validate() error
 }
 
 type MedicalModelInferenceResponseBodyDataMessagesMetaDataMultiLoad struct {
-	// The optional additional item content.
+	// The content of the optional additional item.
 	//
 	// example:
 	//
 	// {"list":[{"image_url":"https://example.com/image.jpg","image_width":"800","image_height":"600"}]}
 	Content interface{} `json:"content,omitempty" xml:"content,omitempty"`
-	// The optional additional item correlation identifier.
+	// The correlation ID of the optional additional item.
 	//
 	// example:
 	//
 	// image_waterfall_1
 	SourceSeq *string `json:"sourceSeq,omitempty" xml:"sourceSeq,omitempty"`
-	// The optional additional item type.
+	// The type of the optional additional item.
 	//
 	// example:
 	//
@@ -703,7 +703,7 @@ func (s *MedicalModelInferenceResponseBodyDataMessagesMetaDataMultiLoad) Validat
 }
 
 type MedicalModelInferenceResponseBodyError struct {
-	// The business error code for the client to identify the failure type.
+	// The business error code used by the client to identify the failure type.
 	//
 	// example:
 	//
@@ -715,7 +715,7 @@ type MedicalModelInferenceResponseBodyError struct {
 	//
 	// Invalid request parameters
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The business request correlation ID of the failed call, used for troubleshooting.
+	// The business request correlation ID of the failed call, used to troubleshoot the issue.
 	//
 	// example:
 	//
