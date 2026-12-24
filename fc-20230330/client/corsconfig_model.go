@@ -54,7 +54,7 @@ type CORSConfig struct {
 	//
 	// ["X-Custom-Header"]
 	ExposeHeaders []*string `json:"exposeHeaders" xml:"exposeHeaders" type:"Repeated"`
-	// The cache time for preflight requests, in seconds.
+	// The cache duration for preflight requests, in seconds.
 	//
 	// example:
 	//

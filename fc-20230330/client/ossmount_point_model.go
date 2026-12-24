@@ -17,18 +17,20 @@ type iOSSMountPoint interface {
 	GetEndpoint() *string
 	SetMountDir(v string) *OSSMountPoint
 	GetMountDir() *string
+	SetNonempty(v bool) *OSSMountPoint
+	GetNonempty() *bool
 	SetReadOnly(v bool) *OSSMountPoint
 	GetReadOnly() *bool
 }
 
 type OSSMountPoint struct {
-	// The OSS bucket that you want to mount.
+	// The mounted OSS bucket.
 	//
 	// example:
 	//
 	// my-bucket
 	BucketName *string `json:"bucketName,omitempty" xml:"bucketName,omitempty"`
-	// The path of the mounted OSS bucket.
+	// The mounted OSS bucket path.
 	//
 	// example:
 	//
@@ -46,7 +48,9 @@ type OSSMountPoint struct {
 	//
 	// /mnt/dir
 	MountDir *string `json:"mountDir,omitempty" xml:"mountDir,omitempty"`
-	// Specifies whether it is read-only.
+	// Specifies whether to allow mounting OSS to a local directory that contains existing files or subdirectories.
+	Nonempty *bool `json:"nonempty,omitempty" xml:"nonempty,omitempty"`
+	// Specifies whether the mount is read-only.
 	//
 	// example:
 	//
@@ -78,6 +82,10 @@ func (s *OSSMountPoint) GetMountDir() *string {
 	return s.MountDir
 }
 
+func (s *OSSMountPoint) GetNonempty() *bool {
+	return s.Nonempty
+}
+
 func (s *OSSMountPoint) GetReadOnly() *bool {
 	return s.ReadOnly
 }
@@ -99,6 +107,11 @@ func (s *OSSMountPoint) SetEndpoint(v string) *OSSMountPoint {
 
 func (s *OSSMountPoint) SetMountDir(v string) *OSSMountPoint {
 	s.MountDir = &v
+	return s
+}
+
+func (s *OSSMountPoint) SetNonempty(v bool) *OSSMountPoint {
+	s.Nonempty = &v
 	return s
 }
 

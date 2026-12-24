@@ -16,9 +16,9 @@ type iListAliasesOutput interface {
 }
 
 type ListAliasesOutput struct {
-	// The information about aliases.
+	// The alias list.
 	Aliases []*Alias `json:"aliases" xml:"aliases" type:"Repeated"`
-	// The next version.
+	// The next version name.
 	//
 	// example:
 	//

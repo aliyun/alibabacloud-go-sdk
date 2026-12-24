@@ -14,7 +14,7 @@ type iPublishVersionInput interface {
 }
 
 type PublishVersionInput struct {
-	// The description of the layer version.
+	// The version description.
 	//
 	// example:
 	//

@@ -13,7 +13,7 @@ import (
 //
 // Description:
 //
-// Updates the resource group of a Function Compute resource. You must grant the user the ChangeResourceGroup permission on both the current and target resource groups.
+// Updates the resource group of a Function Compute resource. You must grant the user the ChangeResourceGroup permission on both the source and destination resource groups.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -101,7 +101,7 @@ func (client *Client) CreateAliasWithContext(ctx context.Context, functionName *
 //
 // Description:
 //
-// To access applications or functions created in Function Compute through a fixed domain name in a production environment, or to resolve the forced download behavior when accessing HTTP triggers, you can bind a custom domain name to the application or function.
+// To access applications or functions created in Function Compute through a fixed domain name in a production environment, or to resolve the forced download behavior when accessing HTTP triggers, bind a custom domain name to the application or function.
 //
 // @param request - CreateCustomDomainRequest
 //
@@ -147,7 +147,7 @@ func (client *Client) CreateCustomDomainWithContext(ctx context.Context, request
 //
 // Description:
 //
-// When you create a function by using an OSS code package, if the error "unable to access object xxx in bucket xxx" is returned, grant the current user access permissions to the OSS bucket. For example, you can attach the system access policy AliyunOSSReadOnlyAccess or a custom authorization with finer granularity such as oss:GetObject. For details about the policy content, see [Grant a Resource Access Management (RAM) user the permissions to read all resources in a bucket](https://help.aliyun.com/document_detail/199058.html).
+// When you create a function by using an OSS code package, if the error "unable to access object xxx in bucket xxx" is returned, you must grant the current user access permissions to the OSS bucket. For example, you can attach the system access policy AliyunOSSReadOnlyAccess or a custom authorization with finer granularity such as oss:GetObject. For details about the policy content, refer to [Grant a RAM user the access permissions to read all resources in a specific bucket](https://help.aliyun.com/document_detail/199058.html).
 //
 // @param request - CreateFunctionRequest
 //
@@ -231,7 +231,7 @@ func (client *Client) CreateLayerVersionWithContext(ctx context.Context, layerNa
 
 // Summary:
 //
-// Creates an explicit session resource. The system automatically generates a unique session ID, pre-allocates a function instance, and binds the instance to the session. You can specify the TTL and idle timeout. This operation applies to the HEADER_FIELD or GENERATED_COOKIE affinity types to implement session warm-up and configuration initialization. After the session is created, you can include the session ID in InvokeFunction requests to route requests.
+// Creates an explicit session resource. The system automatically generates a unique session ID, pre-allocates function instances, and binds them to the session. You can specify the TTL and idle timeout. This operation applies to the HEADER_FIELD or GENERATED_COOKIE affinity types to implement session warm-up and configuration initialization. After the API is called, the session ID can be included in InvokeFunction requests to route requests.
 //
 // @param request - CreateSessionRequest
 //
@@ -975,11 +975,11 @@ func (client *Client) DescribeRegionsWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// Disables function invocations. You can also stop all ongoing requests. When a function is disabled, new instances cannot be created and provisioned instances are destroyed. This OpenAPI is in beta.
+// Disables a function and optionally terminates all ongoing requests. After the function is disabled, no new instances can be created, and provisioned instances are destroyed. This API operation is in closed beta.
 //
 // Description:
 //
-// Use caution when calling this API for functions in a production environment because disabling function invocations can disrupt your services.
+// Exercise caution when invoking this API operation for functions in the production environment to avoid service disruptions caused by disabled function invocation.
 //
 // @param request - DisableFunctionInvocationRequest
 //
@@ -1510,7 +1510,7 @@ func (client *Client) GetScalingConfigWithContext(ctx context.Context, functionN
 
 // Summary:
 //
-// Retrieves the details of a specified session, including the session ID, associated function, affinity type, lifecycle configuration, status, and instance information. This operation queries the current metadata of a single session and supports precise lookup by functionName and qualifier to facilitate monitoring and debugging by external systems. Only sessions in the Active state can be queried.
+// Retrieves the details of a specified session, including the session ID, associated function, affinity type, lifecycle configuration, status, and instance information. This operation queries the current metadata of a single session and supports precise lookup by function name and qualifier to facilitate monitoring and debugging by external systems. Only sessions in the Active state can be queried.
 //
 // @param request - GetSessionRequest
 //
@@ -2080,7 +2080,7 @@ func (client *Client) ListFunctionVersionsWithContext(ctx context.Context, funct
 //
 // Description:
 //
-// Calling ListFunctions returns only a subset of function property fields. To retrieve more properties of a specific function, including state, stateReasonCode, stateReason, lastUpdateStatus, lastUpdateStatusReasonCode, and lastUpdateStatusReason, use [GetFunction](https://help.aliyun.com/document_detail/2618610.html).
+// Calling ListFunctions returns only a subset of fields for function properties. To retrieve more property fields for a specific function, including state, stateReasonCode, stateReason, lastUpdateStatus, lastUpdateStatusReasonCode, and lastUpdateStatusReason, use [GetFunction](https://help.aliyun.com/document_detail/2618610.html).
 //
 // @param tmpReq - ListFunctionsRequest
 //
@@ -2169,7 +2169,7 @@ func (client *Client) ListFunctionsWithContext(ctx context.Context, tmpReq *List
 
 // Summary:
 //
-// Lists function instances.
+// Queries the list of function instances.
 //
 // @param tmpReq - ListInstancesRequest
 //
@@ -2478,7 +2478,7 @@ func (client *Client) ListScalingConfigsWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Lists the active or expired sessions of a specified function. This operation supports filtering by qualifier, status, and session ID, and supports paging. It returns the basic property of sessions to help you view session distribution and status in batches, facilitate Service Monitoring and external system integration, and improve session visibility and management.
+// Lists the active or expired sessions of a specified function. Supports paging and filtering by qualifier, status, and session ID. Returns the basic property of sessions to facilitate batch viewing of session distribution and status, Service Monitoring, and external system integration, improving session visibility and management capabilities.
 //
 // @param request - ListSessionsRequest
 //
@@ -2545,15 +2545,15 @@ func (client *Client) ListSessionsWithContext(ctx context.Context, functionName 
 //
 // Description:
 //
-// - This API operation lists MicroSandbox snapshots visible to the current account.
+// - This operation lists the user MicroSandbox snapshots visible to the current account.
 //
-// - Only unexpired snapshots in the Available state are returned.
+// - Returns only unexpired user snapshots in the Available state.
 //
-// - Four filtering methods are supported: account-level listing, filtering by function, filtering by function and source session ID, and filtering by function, source session ID, and qualifier at creation time.
+// - Supports four filtering methods: account-level listing, filtering by function, filtering by function and source session ID, and filtering by function, source session ID, and qualifier at creation.
 //
-// - Results are paginated in stable descending order by creation time and snapshot ID.
+// - Results are paginated in a stable descending order by creation time and snapshot ID.
 //
-// - ListSnapshots uses a search index for queries, so eventual consistency delays may occur within a short period. GetSnapshot and creating a session from a snapshot use strongly consistent reads from the primary table.
+// - ListSnapshots uses search index queries and may experience eventual consistency delays within a short period. GetSnapshot and creating a session by using a snapshot are subject to strong reads from the primary table.
 //
 // @param request - ListSnapshotsRequest
 //
@@ -2781,7 +2781,7 @@ func (client *Client) ListVpcBindingsWithContext(ctx context.Context, functionNa
 //
 // Description:
 //
-// Pauses an Active session, persists the state of the environment used to execute functions, and then releases compute resources. After you invoke this operation, the session state changes to Paused, and the session no longer accepts function invocation requests. This operation retains the session configurations, such as SessionTTL, and the SessionID. It can be used to interrupt long-running tasks or save snapshots of development environments for cost optimization and state management. This operation applies to custom image functions that are configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.
+// Pauses an active session, persists the state of its associated execute environment, and then releases compute resources. After the invoke, the session state changes to Paused, and the session no longer accepts function calling requests. This operation retains the session configurations, such as SessionTTL, and the SessionID. You can use it to break long-running nodes or save snapshots of development environments for cost optimization and state management. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.
 //
 // @param request - PauseSessionRequest
 //
@@ -3115,7 +3115,7 @@ func (client *Client) PutScalingConfigWithContext(ctx context.Context, functionN
 //
 // Description:
 //
-// Resumes a session in the Paused state. The system quickly resumes the session in a new environment to execute based on the previously persisted state, restoring it to the state before it was paused. After the session is successfully resumed, its state changes back to Active, and it can continue to receive requests to invoke functions and route them to the resumed instance. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.
+// Recovers a session in the Paused state. The system quickly recovers the session in a new environment in which to execute based on the previously persisted state, returning it to the state before it was paused. After the session is successfully recovered, its state changes back to Active, and it can continue to receive function calling requests, routing them to the recovered instance to invoke. This operation applies to custom image functions configured with the HEADER_FIELD or GENERATED_COOKIE affinity type and session isolation.
 //
 // @param request - ResumeSessionRequest
 //
@@ -3450,7 +3450,7 @@ func (client *Client) UpdateFunctionWithContext(ctx context.Context, functionNam
 
 // Summary:
 //
-// Updates the session configuration for active sessions, such as lifecycle configurations including SessionTTLInSeconds and SessionIdleTimeoutInSeconds. The updates take effect immediately, and LastModifiedTime is automatically refreshed. This operation extends or shortens the session validity period to implement dynamic management without changing the execution environment bound to the session.
+// Updates the session configuration for active sessions, such as lifecycle configurations including SessionTTLInSeconds and SessionIdleTimeoutInSeconds. The updates take effect immediately, and LastModifiedTime is automatically refreshed. This operation extends or shortens the session validity period for dynamic management without changing the execution environment bound to the session.
 //
 // @param request - UpdateSessionRequest
 //

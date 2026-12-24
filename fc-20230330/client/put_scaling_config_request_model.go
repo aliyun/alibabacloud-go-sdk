@@ -16,9 +16,9 @@ type iPutScalingConfigRequest interface {
 }
 
 type PutScalingConfigRequest struct {
-	// The elastic configuration for the function.
+	// The elastic configuration of the function.
 	Body *PutScalingConfigInput `json:"body,omitempty" xml:"body,omitempty"`
-	// The function alias.
+	// The alias of the function.
 	//
 	// example:
 	//

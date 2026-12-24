@@ -22,13 +22,13 @@ type iPolarFsMountConfig interface {
 }
 
 type PolarFsMountConfig struct {
-	// The additional mount parameter settings.
+	// The other mount parameter settings.
 	//
 	// example:
 	//
 	// --skip-delete-rows-check=false  --skip-dir-nlink=0
 	ExtraOptions *string `json:"extraOptions,omitempty" xml:"extraOptions,omitempty"`
-	// The PolarFS instance ID.
+	// The PolarFs instance ID.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type PolarFsMountConfig struct {
 	//
 	// false
 	ReadOnly *bool `json:"readOnly,omitempty" xml:"readOnly,omitempty"`
-	// The PolarFS directory.
+	// The PolarFs directory.
 	//
 	// example:
 	//

@@ -24,38 +24,14 @@ type iEventBridgeTriggerConfig interface {
 }
 
 type EventBridgeTriggerConfig struct {
-  // The method used by the trigger to invoke the function. Valid values:
-  // 
-  // - **true**: synchronous call.
-  // 
-  // - **false**: asynchronous invocation.
-  // 
-  // > Default value: **false**
-  // 
-  // example:
-  // 
-  // true
   AsyncInvocationType *bool `json:"asyncInvocationType,omitempty" xml:"asyncInvocationType,omitempty"`
-  // Event pattern. Use JSON format. For detailed rules, see [event pattern](https://help.aliyun.com/document_detail/181432.html).
-  // 
   // example:
   // 
   // {}
   EventRuleFilterPattern *string `json:"eventRuleFilterPattern,omitempty" xml:"eventRuleFilterPattern,omitempty"`
-  // Event target configuration
   EventSinkConfig *EventSinkConfig `json:"eventSinkConfig,omitempty" xml:"eventSinkConfig,omitempty"`
-  // Event source configuration.
   EventSourceConfig *EventSourceConfig `json:"eventSourceConfig,omitempty" xml:"eventSourceConfig,omitempty"`
-  // Environment parameter configuration
   RunOptions *RunOptions `json:"runOptions,omitempty" xml:"runOptions,omitempty"`
-  // Whether to enable the trigger. Valid values:
-  // 
-  // - **true**: enable the trigger.
-  // 
-  // - **false**: disable the trigger.
-  // 
-  // > Default value: **true**
-  // 
   // example:
   // 
   // true

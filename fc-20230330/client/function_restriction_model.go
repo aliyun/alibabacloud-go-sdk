@@ -18,9 +18,20 @@ type iFunctionRestriction interface {
 }
 
 type FunctionRestriction struct {
-	Disable          *bool   `json:"disable,omitempty" xml:"disable,omitempty"`
+	// Specifies whether invocations are disabled.
+	Disable *bool `json:"disable,omitempty" xml:"disable,omitempty"`
+	// The last modification time of the function invocation limit configuration.
+	//
+	// example:
+	//
+	// 2026-10-01T10:00:00Z
 	LastModifiedTime *string `json:"lastModifiedTime,omitempty" xml:"lastModifiedTime,omitempty"`
-	Reason           *string `json:"reason,omitempty" xml:"reason,omitempty"`
+	// The reason for disabling function invocations.
+	//
+	// example:
+	//
+	// Function invocation is disabled.
+	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
 }
 
 func (s FunctionRestriction) String() string {

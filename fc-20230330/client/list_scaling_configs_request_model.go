@@ -18,7 +18,7 @@ type iListScalingConfigsRequest interface {
 }
 
 type ListScalingConfigsRequest struct {
-	// The name of the function.
+	// The function name.
 	//
 	// example:
 	//

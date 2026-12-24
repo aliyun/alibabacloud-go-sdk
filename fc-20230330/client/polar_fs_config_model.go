@@ -24,7 +24,7 @@ type PolarFsConfig struct {
 	//
 	// 0
 	GroupId *int32 `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The mount points.
+	// The list of mount points.
 	MountPoints []*PolarFsMountConfig `json:"mountPoints" xml:"mountPoints" type:"Repeated"`
 	// The account ID.
 	//

@@ -16,6 +16,11 @@ type iPauseSessionRequest interface {
 }
 
 type PauseSessionRequest struct {
+	// Specifies whether to save only the file system.
+	//
+	// example:
+	//
+	// true
 	FileSystemOnly *string `json:"fileSystemOnly,omitempty" xml:"fileSystemOnly,omitempty"`
 	// The alias or version of the function associated with the session ID to be saved.
 	//

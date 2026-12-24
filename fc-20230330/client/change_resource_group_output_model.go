@@ -18,9 +18,24 @@ type iChangeResourceGroupOutput interface {
 }
 
 type ChangeResourceGroupOutput struct {
+	// The ID of the new resource group.
+	//
+	// example:
+	//
+	// rg-aek0example0abc0d
 	NewResourceGroupId *string `json:"NewResourceGroupId,omitempty" xml:"NewResourceGroupId,omitempty"`
+	// The ID of the original resource group.
+	//
+	// example:
+	//
+	// rg-aek0example0abc0d
 	OldResourceGroupId *string `json:"OldResourceGroupId,omitempty" xml:"OldResourceGroupId,omitempty"`
-	ResourceId         *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
+	// The ID of the resource whose resource group is changed.
+	//
+	// example:
+	//
+	// example-function-one
+	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
 }
 
 func (s ChangeResourceGroupOutput) String() string {

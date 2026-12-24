@@ -18,15 +18,15 @@ type iUpdateAliasInput interface {
 }
 
 type UpdateAliasInput struct {
-	// Weight of the canary release version
+	// The weight of the canary release version.
 	AdditionalVersionWeight map[string]*float32 `json:"additionalVersionWeight" xml:"additionalVersionWeight"`
-	// Description of the alias
+	// The description of the alias.
 	//
 	// example:
 	//
 	// my alias
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Version that the alias points to
+	// The version pointed to by the alias.
 	//
 	// example:
 	//

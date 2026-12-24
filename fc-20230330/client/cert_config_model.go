@@ -18,7 +18,7 @@ type iCertConfig interface {
 }
 
 type CertConfig struct {
-	// The name of the certificate.
+	// The certificate name.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type CertConfig struct {
 	//
 	// my-cert
 	CertName *string `json:"certName,omitempty" xml:"certName,omitempty"`
-	// The certificate in the .pem format.
+	// The PEM format certificate.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type CertConfig struct {
 	//
 	// PEM format
 	Certificate *string `json:"certificate,omitempty" xml:"certificate,omitempty"`
-	// The private key in the .pem format.
+	// The PEM format private key.
 	//
 	// This parameter is required.
 	//

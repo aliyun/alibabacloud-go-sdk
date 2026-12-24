@@ -24,7 +24,7 @@ type NASConfig struct {
 	//
 	// 100
 	GroupId *int32 `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The mount targets.
+	// The list of mount points.
 	MountPoints []*NASMountConfig `json:"mountPoints" xml:"mountPoints" type:"Repeated"`
 	// The account ID.
 	//

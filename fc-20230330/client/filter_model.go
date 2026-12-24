@@ -14,7 +14,6 @@ type iFilter interface {
 }
 
 type Filter struct {
-	// Description of event filter rules.
 	Key *Key `json:"key,omitempty" xml:"key,omitempty"`
 }
 

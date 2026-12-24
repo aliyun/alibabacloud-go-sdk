@@ -16,7 +16,13 @@ type iPutLayerACLRequest interface {
 }
 
 type PutLayerACLRequest struct {
-	// The access permissions of the layer. Valid values: 1 (public) and 0 (private). The default value is 0.
+	// Sets the access permissions for the layer. Valid values:
+	//
+	// - 1: Public.
+	//
+	// - 0: Private.
+	//
+	// Default value: 0.
 	//
 	// example:
 	//
@@ -24,7 +30,7 @@ type PutLayerACLRequest struct {
 	Acl *string `json:"acl,omitempty" xml:"acl,omitempty"`
 	// Deprecated
 	//
-	// Specifies whether to make the layer public. Valid values: true and false.
+	// Specifies whether the layer is public. Valid values: true and false.
 	//
 	// example:
 	//

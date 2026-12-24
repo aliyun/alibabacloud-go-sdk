@@ -27,6 +27,8 @@ type iCreateSessionInput interface {
 	GetNetwork() *CreateSessionNetworkConfig
 	SetOssMountConfig(v *OSSMountConfig) *CreateSessionInput
 	GetOssMountConfig() *OSSMountConfig
+	SetPausedExpirationSeconds(v int64) *CreateSessionInput
+	GetPausedExpirationSeconds() *int64
 	SetPolarFsConfig(v *PolarFsConfig) *CreateSessionInput
 	GetPolarFsConfig() *PolarFsConfig
 	SetSessionId(v string) *CreateSessionInput
@@ -35,31 +37,44 @@ type iCreateSessionInput interface {
 	GetSessionIdleTimeoutInSeconds() *int64
 	SetSessionTTLInSeconds(v int64) *CreateSessionInput
 	GetSessionTTLInSeconds() *int64
+	SetSnapshotExpirationSeconds(v int64) *CreateSessionInput
+	GetSnapshotExpirationSeconds() *int64
 	SetSnapshotId(v string) *CreateSessionInput
 	GetSnapshotId() *string
 }
 
 type CreateSessionInput struct {
-	AllowInternetAccess     *bool `json:"allowInternetAccess,omitempty" xml:"allowInternetAccess,omitempty"`
+	// Specifies whether to allow the session to access the Internet.
+	AllowInternetAccess *bool `json:"allowInternetAccess,omitempty" xml:"allowInternetAccess,omitempty"`
+	// Specifies whether to save only the file system during auto-pause.
 	AutoPauseFileSystemOnly *bool `json:"autoPauseFileSystemOnly,omitempty" xml:"autoPauseFileSystemOnly,omitempty"`
-	// Specifies whether to disable session ID reuse. Default value: False, which indicates that after a session expires, you can use the same SessionID to initiate requests. The system treats this as a new session and binds it to a new instance. If set to True, the SessionID cannot be reused after the session expires.
+	// Specifies whether to disable session ID reuse. Default value: false. A value of false indicates that after a session expires, you can continue to send requests with the same session ID. The system treats the request as a new session and binds it to a new instance. A value of true indicates that the session ID cannot be reused after the session expires.
 	//
 	// example:
 	//
 	// false
 	DisableSessionIdReuse *bool `json:"disableSessionIdReuse,omitempty" xml:"disableSessionIdReuse,omitempty"`
-	EnableAutoPause       *bool `json:"enableAutoPause,omitempty" xml:"enableAutoPause,omitempty"`
-	EnableAutoResume      *bool `json:"enableAutoResume,omitempty" xml:"enableAutoResume,omitempty"`
-	// The JuiceFs mount configuration.
+	// Specifies whether to enable automatic session pause.
+	EnableAutoPause *bool `json:"enableAutoPause,omitempty" xml:"enableAutoPause,omitempty"`
+	// Specifies whether to enable automatic session resume.
+	EnableAutoResume *bool `json:"enableAutoResume,omitempty" xml:"enableAutoResume,omitempty"`
+	// The JuiceFS mount configuration.
 	JuiceFsConfig *JuiceFsConfig `json:"juiceFsConfig,omitempty" xml:"juiceFsConfig,omitempty"`
-	// The NAS configuration. After this parameter is configured, instances associated with the session can access the specified NAS resources.
-	NasConfig *NASConfig                  `json:"nasConfig,omitempty" xml:"nasConfig,omitempty"`
-	Network   *CreateSessionNetworkConfig `json:"network,omitempty" xml:"network,omitempty"`
-	// The OSS configuration. After this parameter is configured, instances associated with the session can access the specified OSS resources.
+	// The NAS configuration. If configured, the instance associated with the session can access the specified NAS resources.
+	NasConfig *NASConfig `json:"nasConfig,omitempty" xml:"nasConfig,omitempty"`
+	// The network configuration used when creating the session.
+	Network *CreateSessionNetworkConfig `json:"network,omitempty" xml:"network,omitempty"`
+	// The OSS configuration. If configured, the instance associated with the session can access the specified OSS resources.
 	OssMountConfig *OSSMountConfig `json:"ossMountConfig,omitempty" xml:"ossMountConfig,omitempty"`
-	// The PolarFs configuration. After this parameter is configured, instances associated with the session can access the specified PolarFs resources.
+	// The deep hibernation retention period, in seconds.
+	//
+	// example:
+	//
+	// 86400
+	PausedExpirationSeconds *int64 `json:"pausedExpirationSeconds,omitempty" xml:"pausedExpirationSeconds,omitempty"`
+	// The PolarFS configuration. If configured, the instance associated with the session can access the specified PolarFS resources.
 	PolarFsConfig *PolarFsConfig `json:"polarFsConfig,omitempty" xml:"polarFsConfig,omitempty"`
-	// The custom session ID. If not configured, the server generates one. If configured, this value is used as the session ID. This parameter is applicable only to the HEADER_FIELD affinity mode. Format: The length is limited to [0,64]. The first character must be from **a-zA-Z0-9_**. Subsequent characters can be from **a-zA-Z0-9_-**.
+	// The custom session ID. If you do not specify this parameter, the server generates a session ID. If you specify this parameter, the specified value is used as the session ID. This parameter applies only to the HEADER_FIELD affinity mode. Format requirements: The length is limited to 0 to 64 characters. The first character must be **a-zA-Z0-9_**, and subsequent characters can be **a-zA-Z0-9_-**.
 	//
 	// example:
 	//
@@ -71,13 +86,24 @@ type CreateSessionInput struct {
 	//
 	// 1800
 	SessionIdleTimeoutInSeconds *int64 `json:"sessionIdleTimeoutInSeconds,omitempty" xml:"sessionIdleTimeoutInSeconds,omitempty"`
-	// The session lifetime.
+	// The session TTL.
 	//
 	// example:
 	//
 	// 21600
-	SessionTTLInSeconds *int64  `json:"sessionTTLInSeconds,omitempty" xml:"sessionTTLInSeconds,omitempty"`
-	SnapshotId          *string `json:"snapshotId,omitempty" xml:"snapshotId,omitempty"`
+	SessionTTLInSeconds *int64 `json:"sessionTTLInSeconds,omitempty" xml:"sessionTTLInSeconds,omitempty"`
+	// The user snapshot retention period, in seconds.
+	//
+	// example:
+	//
+	// 604800
+	SnapshotExpirationSeconds *int64 `json:"snapshotExpirationSeconds,omitempty" xml:"snapshotExpirationSeconds,omitempty"`
+	// The snapshot ID, which is generated by the server as a standard UUID string.
+	//
+	// example:
+	//
+	// 550e8400-e29b-41d4-a716-446655440000
+	SnapshotId *string `json:"snapshotId,omitempty" xml:"snapshotId,omitempty"`
 }
 
 func (s CreateSessionInput) String() string {
@@ -124,6 +150,10 @@ func (s *CreateSessionInput) GetOssMountConfig() *OSSMountConfig {
 	return s.OssMountConfig
 }
 
+func (s *CreateSessionInput) GetPausedExpirationSeconds() *int64 {
+	return s.PausedExpirationSeconds
+}
+
 func (s *CreateSessionInput) GetPolarFsConfig() *PolarFsConfig {
 	return s.PolarFsConfig
 }
@@ -138,6 +168,10 @@ func (s *CreateSessionInput) GetSessionIdleTimeoutInSeconds() *int64 {
 
 func (s *CreateSessionInput) GetSessionTTLInSeconds() *int64 {
 	return s.SessionTTLInSeconds
+}
+
+func (s *CreateSessionInput) GetSnapshotExpirationSeconds() *int64 {
+	return s.SnapshotExpirationSeconds
 }
 
 func (s *CreateSessionInput) GetSnapshotId() *string {
@@ -189,6 +223,11 @@ func (s *CreateSessionInput) SetOssMountConfig(v *OSSMountConfig) *CreateSession
 	return s
 }
 
+func (s *CreateSessionInput) SetPausedExpirationSeconds(v int64) *CreateSessionInput {
+	s.PausedExpirationSeconds = &v
+	return s
+}
+
 func (s *CreateSessionInput) SetPolarFsConfig(v *PolarFsConfig) *CreateSessionInput {
 	s.PolarFsConfig = v
 	return s
@@ -206,6 +245,11 @@ func (s *CreateSessionInput) SetSessionIdleTimeoutInSeconds(v int64) *CreateSess
 
 func (s *CreateSessionInput) SetSessionTTLInSeconds(v int64) *CreateSessionInput {
 	s.SessionTTLInSeconds = &v
+	return s
+}
+
+func (s *CreateSessionInput) SetSnapshotExpirationSeconds(v int64) *CreateSessionInput {
+	s.SnapshotExpirationSeconds = &v
 	return s
 }
 

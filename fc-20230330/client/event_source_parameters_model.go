@@ -24,17 +24,11 @@ type iEventSourceParameters interface {
 }
 
 type EventSourceParameters struct {
-  // Custom parameter settings when the event source is Data Transmission Service DTS.
   SourceDTSParameters *SourceDTSParameters `json:"sourceDTSParameters,omitempty" xml:"sourceDTSParameters,omitempty"`
-  // Custom parameter settings when the event source is Kafka.
   SourceKafkaParameters *SourceKafkaParameters `json:"sourceKafkaParameters,omitempty" xml:"sourceKafkaParameters,omitempty"`
-  // Custom parameter settings when the event source is Simple Message Queue (formerly MNS).
   SourceMNSParameters *SourceMNSParameters `json:"sourceMNSParameters,omitempty" xml:"sourceMNSParameters,omitempty"`
-  // Custom parameter settings when the event source is ApsaraMQ for MQTT.
   SourceMQTTParameters *SourceMQTTParameters `json:"sourceMQTTParameters,omitempty" xml:"sourceMQTTParameters,omitempty"`
-  // Custom parameter settings when the event source is Message Queue for RabbitMQ.
   SourceRabbitMQParameters *SourceRabbitMQParameters `json:"sourceRabbitMQParameters,omitempty" xml:"sourceRabbitMQParameters,omitempty"`
-  // Custom parameter settings when the event source is Message Queue for RocketMQ.
   SourceRocketMQParameters *SourceRocketMQParameters `json:"sourceRocketMQParameters,omitempty" xml:"sourceRocketMQParameters,omitempty"`
 }
 

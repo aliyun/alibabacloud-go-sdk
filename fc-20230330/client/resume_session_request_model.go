@@ -16,6 +16,7 @@ type iResumeSessionRequest interface {
 }
 
 type ResumeSessionRequest struct {
+	// Specifies whether to save only the file system.
 	FileSystemOnly *bool `json:"fileSystemOnly,omitempty" xml:"fileSystemOnly,omitempty"`
 	// The alias or version of the function associated with the session ID to be resumed.
 	//

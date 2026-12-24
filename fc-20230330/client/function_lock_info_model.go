@@ -24,7 +24,7 @@ type FunctionLockInfo struct {
 	//
 	// 2025-04-05T10:00:00Z
 	LockedAt *string `json:"lockedAt,omitempty" xml:"lockedAt,omitempty"`
-	// The name of the locking entity.
+	// The name of the lock owner.
 	//
 	// example:
 	//

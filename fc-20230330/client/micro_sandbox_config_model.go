@@ -26,17 +26,37 @@ type iMicroSandboxConfig interface {
 }
 
 type MicroSandboxConfig struct {
-	// The ID of the ACR Enterprise Edition image repository instance. It is used in combination with MicroSandbox images. This parameter is optional. If it is not provided, the server resolves it on demand.
+	// The ID of the ACR Enterprise Edition image repository instance. It is used in pair with the MicroSandbox image. This parameter is optional. If it is not provided, the server resolves it on demand.
+	//
+	// example:
+	//
+	// cri-xxxxxxxxxx
 	AcrInstanceId *string `json:"acrInstanceId,omitempty" xml:"acrInstanceId,omitempty"`
 	// The image address.
+	//
+	// example:
+	//
+	// fc-e2b-registry.cn-hangzhou.cr.aliyuncs.com/runtime/base:v0.0.53
 	Image *string `json:"image,omitempty" xml:"image,omitempty"`
 	// The operating system type.
+	//
+	// example:
+	//
+	// linux-amd64
 	OsType *string `json:"osType,omitempty" xml:"osType,omitempty"`
 	// The ready command.
+	//
+	// example:
+	//
+	// curl -fs http://127.0.0.1:8080/health
 	ReadyCommand *string `json:"readyCommand,omitempty" xml:"readyCommand,omitempty"`
 	// The image repository configuration.
 	RegistryConfig *RegistryConfig `json:"registryConfig,omitempty" xml:"registryConfig,omitempty"`
-	// The startup command.
+	// The start command.
+	//
+	// example:
+	//
+	// /usr/local/bin/start-service
 	StartCommand *string `json:"startCommand,omitempty" xml:"startCommand,omitempty"`
 	// The build steps.
 	Steps []*Step `json:"steps" xml:"steps" type:"Repeated"`

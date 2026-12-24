@@ -26,19 +26,19 @@ type UpdateTriggerInput struct {
 	//
 	// trigger for test
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The role that is used by the event source such as object Storage Service (OSS) to invoke the function.
+	// The role required for an event source such as OSS to invoke the function.
 	//
 	// example:
 	//
 	// acs:ram::1234567890:role/fc-test
 	InvocationRole *string `json:"invocationRole,omitempty" xml:"invocationRole,omitempty"`
-	// The version or alias of the service to which the function belongs.
+	// The version or alias of the function.
 	//
 	// example:
 	//
 	// LATEST
 	Qualifier *string `json:"qualifier,omitempty" xml:"qualifier,omitempty"`
-	// The configuration of the trigger. The configuration vary based on the trigger type.
+	// The trigger configuration, which varies based on the trigger type.
 	//
 	// example:
 	//

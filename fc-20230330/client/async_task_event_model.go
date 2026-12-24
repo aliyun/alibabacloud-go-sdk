@@ -20,7 +20,7 @@ type iAsyncTaskEvent interface {
 }
 
 type AsyncTaskEvent struct {
-	// The details of the event payload.
+	// The event payload content.
 	//
 	// example:
 	//
@@ -32,31 +32,31 @@ type AsyncTaskEvent struct {
 	//
 	// 1
 	EventId *int64 `json:"eventId,omitempty" xml:"eventId,omitempty"`
-	// The state of the event.
+	// The event execution status. Valid values:
 	//
-	// 	- Enqueued: The asynchronous invocation is enqueued and is waiting to be executed.
+	// - Enqueued: The asynchronous message is enqueued and waiting to be processed.
 	//
-	// 	- Succeeded: The invocation is successful.
+	// - Succeeded: The call succeeded.
 	//
-	// 	- Failed: The invocation fails.
+	// - Failed: The call failed.
 	//
-	// 	- Running: The invocation is being executed.
+	// - Running: The call is running.
 	//
-	// 	- Stopped: The invocation is terminated.
+	// - Stopped: The call is stopped.
 	//
-	// 	- Stopping: The invocation is being terminated.
+	// - Stopping: The execution is stopping.
 	//
-	// 	- Invalid: The invocation is invalid and not executed due to specific reasons. For example, the function is deleted.
+	// - Invalid: The execution is in an invalid state because the function was deleted or for other reasons. The task was not executed.
 	//
-	// 	- Expired: The maximum validity period of messages is specified for asynchronous invocation. The invocation is discarded and not executed because the specified maximum validity period of has elapsed.
+	// - Expired: A maximum queue waiting period was configured for the task. The task was discarded because it expired. The task was not executed.
 	//
-	// 	- Retrying: The asynchronous invocation is being retried due to an execution error.
+	// - Retrying: The asynchronous call is being retried due to an execution error.
 	//
 	// example:
 	//
 	// Succeeded
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The timestamp when the event occurred. Unit: milliseconds.
+	// The time when the event occurred, in milliseconds.
 	//
 	// example:
 	//

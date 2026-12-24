@@ -28,13 +28,13 @@ type ListSnapshotsRequest struct {
 	//
 	// my-func
 	FunctionName *string `json:"functionName,omitempty" xml:"functionName,omitempty"`
-	// The maximum number of snapshots to return. Valid values: 1 to 100. Default value: 20.
+	// The maximum number of snapshots to return in this request. Valid values: 1 to 100. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	Limit *int32 `json:"limit,omitempty" xml:"limit,omitempty"`
-	// The pagination token used to retrieve more results.
+	// The starting token used to return more results.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListSnapshotsRequest struct {
 	//
 	// alias
 	Qualifier *string `json:"qualifier,omitempty" xml:"qualifier,omitempty"`
-	// The source session ID from which the snapshot was created. When specified, functionName must also be specified.
+	// The source session ID used to create the snapshot. If specified, functionName must also be specified.
 	//
 	// example:
 	//

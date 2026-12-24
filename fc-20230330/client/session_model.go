@@ -35,6 +35,8 @@ type iSession interface {
 	GetNetwork() *CreateSessionNetworkConfig
 	SetOssMountConfig(v *OSSMountConfig) *Session
 	GetOssMountConfig() *OSSMountConfig
+	SetPausedExpirationSeconds(v int64) *Session
+	GetPausedExpirationSeconds() *int64
 	SetPolarFsConfig(v *PolarFsConfig) *Session
 	GetPolarFsConfig() *PolarFsConfig
 	SetQualifier(v string) *Session
@@ -49,12 +51,16 @@ type iSession interface {
 	GetSessionStatus() *string
 	SetSessionTTLInSeconds(v int64) *Session
 	GetSessionTTLInSeconds() *int64
+	SetSnapshotExpirationSeconds(v int64) *Session
+	GetSnapshotExpirationSeconds() *int64
 	SetTrafficAccessToken(v string) *Session
 	GetTrafficAccessToken() *string
 }
 
 type Session struct {
-	AllowInternetAccess     *bool `json:"allowInternetAccess,omitempty" xml:"allowInternetAccess,omitempty"`
+	// Specifies whether to allow the session to access the Internet.
+	AllowInternetAccess *bool `json:"allowInternetAccess,omitempty" xml:"allowInternetAccess,omitempty"`
+	// Specifies whether to save only the file system during auto-pause.
 	AutoPauseFileSystemOnly *bool `json:"autoPauseFileSystemOnly,omitempty" xml:"autoPauseFileSystemOnly,omitempty"`
 	// The instance ID of the function associated with the session.
 	//
@@ -68,26 +74,23 @@ type Session struct {
 	//
 	// 2025-04-01T08:15:27Z
 	CreatedTime *string `json:"createdTime,omitempty" xml:"createdTime,omitempty"`
-	// Specifies whether to disable session ID reuse after the session expires. Valid values:
-	//
-	// - False: After the session expires, you can use the same session ID to initiate requests. The system treats it as a new session and binds it to a new instance.
-	//
-	// - True: After the session expires, the session ID cannot be reused.
-	//
-	// Default value: False.
+	// Specifies whether to disable session ID reuse. Default value: false. A value of false indicates that after a session expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. A value of true indicates that the session ID cannot be reused after the session expires.
 	//
 	// example:
 	//
 	// false
 	DisableSessionIdReuse *bool `json:"disableSessionIdReuse,omitempty" xml:"disableSessionIdReuse,omitempty"`
-	EnableAutoPause       *bool `json:"enableAutoPause,omitempty" xml:"enableAutoPause,omitempty"`
-	EnableAutoResume      *bool `json:"enableAutoResume,omitempty" xml:"enableAutoResume,omitempty"`
+	// Specifies whether to enable auto-pause for the session.
+	EnableAutoPause *bool `json:"enableAutoPause,omitempty" xml:"enableAutoPause,omitempty"`
+	// Specifies whether to enable auto-resume for the session.
+	EnableAutoResume *bool `json:"enableAutoResume,omitempty" xml:"enableAutoResume,omitempty"`
 	// The name of the function to which the session belongs.
 	//
 	// example:
 	//
 	// functionName1
-	FunctionName  *string        `json:"functionName,omitempty" xml:"functionName,omitempty"`
+	FunctionName *string `json:"functionName,omitempty" xml:"functionName,omitempty"`
+	// The JuiceFS mount configuration.
 	JuiceFsConfig *JuiceFsConfig `json:"juiceFsConfig,omitempty" xml:"juiceFsConfig,omitempty"`
 	// The time when the session was last updated.
 	//
@@ -95,12 +98,21 @@ type Session struct {
 	//
 	// 2025-04-01T18:15:27Z
 	LastModifiedTime *string `json:"lastModifiedTime,omitempty" xml:"lastModifiedTime,omitempty"`
-	// The NAS configuration. After configuration, the instance associated with the session can access the specified NAS resource.
-	NasConfig      *NASConfig                  `json:"nasConfig,omitempty" xml:"nasConfig,omitempty"`
-	Network        *CreateSessionNetworkConfig `json:"network,omitempty" xml:"network,omitempty"`
-	OssMountConfig *OSSMountConfig             `json:"ossMountConfig,omitempty" xml:"ossMountConfig,omitempty"`
-	PolarFsConfig  *PolarFsConfig              `json:"polarFsConfig,omitempty" xml:"polarFsConfig,omitempty"`
-	// The qualifier passed when the customer created the session. If not specified, the default value is LATEST.
+	// The NAS configuration. After this configuration is applied, the instance associated with the session can access specified NAS resources.
+	NasConfig *NASConfig `json:"nasConfig,omitempty" xml:"nasConfig,omitempty"`
+	// The network configuration of the session.
+	Network *CreateSessionNetworkConfig `json:"network,omitempty" xml:"network,omitempty"`
+	// The OSS mount configuration, which allows the associated function instance to access specified OSS resources.
+	OssMountConfig *OSSMountConfig `json:"ossMountConfig,omitempty" xml:"ossMountConfig,omitempty"`
+	// The retention duration for the session in deep hibernation, in seconds. The minimum value is 600. The timing starts each time the session successfully enters deep hibernation. If not configured, this field may not be returned.
+	//
+	// example:
+	//
+	// 600
+	PausedExpirationSeconds *int64 `json:"pausedExpirationSeconds,omitempty" xml:"pausedExpirationSeconds,omitempty"`
+	// The PolarFS mount configuration, which allows the associated function instance to access specified PolarFS resources.
+	PolarFsConfig *PolarFsConfig `json:"polarFsConfig,omitempty" xml:"polarFsConfig,omitempty"`
+	// The qualifier passed when the session is created. If not specified, the default value LATEST is used.
 	//
 	// example:
 	//
@@ -118,29 +130,36 @@ type Session struct {
 	//
 	// 81f70ae156904eb9b7d43e12f511fe58
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The session idle timeout.
+	// The idle timeout of the session.
 	//
 	// example:
 	//
 	// 1800
 	SessionIdleTimeoutInSeconds *int64 `json:"sessionIdleTimeoutInSeconds,omitempty" xml:"sessionIdleTimeoutInSeconds,omitempty"`
-	// The session status. Valid values:
-	//
-	// - Active: The session is valid.
-	//
-	// - Expired: The session has expired.
+	// The status of the session. Valid values: Active: The session is valid. Expired: The session has expired.
 	//
 	// example:
 	//
 	// Active
 	SessionStatus *string `json:"sessionStatus,omitempty" xml:"sessionStatus,omitempty"`
-	// The maximum session lifetime.
+	// The maximum time-to-live (TTL) of the session.
 	//
 	// example:
 	//
 	// 21600
-	SessionTTLInSeconds *int64  `json:"sessionTTLInSeconds,omitempty" xml:"sessionTTLInSeconds,omitempty"`
-	TrafficAccessToken  *string `json:"trafficAccessToken,omitempty" xml:"trafficAccessToken,omitempty"`
+	SessionTTLInSeconds *int64 `json:"sessionTTLInSeconds,omitempty" xml:"sessionTTLInSeconds,omitempty"`
+	// The retention duration for subsequent user snapshots saved by the session, in seconds. The minimum value is 600. Updating this policy only affects newly created user snapshots and does not modify the expiration time of existing snapshots.
+	//
+	// example:
+	//
+	// 600
+	SnapshotExpirationSeconds *int64 `json:"snapshotExpirationSeconds,omitempty" xml:"snapshotExpirationSeconds,omitempty"`
+	// The traffic access token of the session.
+	//
+	// example:
+	//
+	// example-traffic-access-token
+	TrafficAccessToken *string `json:"trafficAccessToken,omitempty" xml:"trafficAccessToken,omitempty"`
 }
 
 func (s Session) String() string {
@@ -203,6 +222,10 @@ func (s *Session) GetOssMountConfig() *OSSMountConfig {
 	return s.OssMountConfig
 }
 
+func (s *Session) GetPausedExpirationSeconds() *int64 {
+	return s.PausedExpirationSeconds
+}
+
 func (s *Session) GetPolarFsConfig() *PolarFsConfig {
 	return s.PolarFsConfig
 }
@@ -229,6 +252,10 @@ func (s *Session) GetSessionStatus() *string {
 
 func (s *Session) GetSessionTTLInSeconds() *int64 {
 	return s.SessionTTLInSeconds
+}
+
+func (s *Session) GetSnapshotExpirationSeconds() *int64 {
+	return s.SnapshotExpirationSeconds
 }
 
 func (s *Session) GetTrafficAccessToken() *string {
@@ -300,6 +327,11 @@ func (s *Session) SetOssMountConfig(v *OSSMountConfig) *Session {
 	return s
 }
 
+func (s *Session) SetPausedExpirationSeconds(v int64) *Session {
+	s.PausedExpirationSeconds = &v
+	return s
+}
+
 func (s *Session) SetPolarFsConfig(v *PolarFsConfig) *Session {
 	s.PolarFsConfig = v
 	return s
@@ -332,6 +364,11 @@ func (s *Session) SetSessionStatus(v string) *Session {
 
 func (s *Session) SetSessionTTLInSeconds(v int64) *Session {
 	s.SessionTTLInSeconds = &v
+	return s
+}
+
+func (s *Session) SetSnapshotExpirationSeconds(v int64) *Session {
+	s.SnapshotExpirationSeconds = &v
 	return s
 }
 

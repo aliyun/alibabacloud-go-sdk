@@ -32,33 +32,37 @@ type iListFunctionsRequest interface {
 }
 
 type ListFunctionsRequest struct {
-	// The description used to filter functions.
+	// The function descriptions used for filtering.
 	//
 	// example:
 	//
 	// test_description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The version of the function. Valid values:
+	// The version to which the function belongs. Valid values:
 	//
 	// - v3: Lists only Function Compute 3.0 functions.
 	//
 	// - v2: Lists only Function Compute 2.0 functions.
 	//
-	// Default value: empty. An empty value indicates that both Function Compute 3.0 and Function Compute 2.0 functions are listed.
+	// If you leave this parameter empty, both Function Compute 3.0 and Function Compute 2.0 functions are listed.
 	//
 	// example:
 	//
 	// v3
 	FcVersion *string `json:"fcVersion,omitempty" xml:"fcVersion,omitempty"`
 	// The name of the function.
+	//
+	// example:
+	//
+	// example-function
 	FunctionName *string `json:"functionName,omitempty" xml:"functionName,omitempty"`
-	// The GPU type used to filter functions.
+	// The GPU types of the functions used for filtering.
 	//
 	// example:
 	//
 	// fc.gpu.tesla.1
 	GpuType *string `json:"gpuType,omitempty" xml:"gpuType,omitempty"`
-	// The number of functions to return. Valid values: 1 to 100.
+	// The number of functions to return. Minimum value: 1. Maximum value: 100.
 	//
 	// example:
 	//
@@ -77,14 +81,18 @@ type ListFunctionsRequest struct {
 	// my-func
 	Prefix *string `json:"prefix,omitempty" xml:"prefix,omitempty"`
 	// The ID of the resource group.
+	//
+	// example:
+	//
+	// rg-a1b2c3d4e5f6g7h
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The runtime used to filter functions.
+	// The function runtimes used for filtering.
 	//
 	// example:
 	//
 	// python3.10
 	Runtime *string `json:"runtime,omitempty" xml:"runtime,omitempty"`
-	// The tags used to filter functions.
+	// The function tags used for filtering.
 	Tags []*Tag `json:"tags" xml:"tags" type:"Repeated"`
 }
 

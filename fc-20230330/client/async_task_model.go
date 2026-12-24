@@ -48,7 +48,7 @@ type AsyncTask struct {
 	//
 	// 3
 	AlreadyRetriedTimes *int64 `json:"alreadyRetriedTimes,omitempty" xml:"alreadyRetriedTimes,omitempty"`
-	// The final state of the asynchronous task.
+	// The final status of the asynchronous task.
 	//
 	// example:
 	//
@@ -60,21 +60,21 @@ type AsyncTask struct {
 	//
 	// 1000
 	DurationMs *int64 `json:"durationMs,omitempty" xml:"durationMs,omitempty"`
-	// The end time of the asynchronous task. Unit: milliseconds.
+	// The end time of the asynchronous task, in milliseconds.
 	//
 	// example:
 	//
 	// 1633449590000
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The events of the asynchronous task.
+	// The list of asynchronous task events.
 	Events []*AsyncTaskEvent `json:"events" xml:"events" type:"Repeated"`
-	// The Alibaba Cloud Resource Name (ARN) of the function.
+	// The function resource identifier.
 	//
 	// example:
 	//
 	// acs:fc:cn-shanghai:1234/functions/my-func
 	FunctionArn *string `json:"functionArn,omitempty" xml:"functionArn,omitempty"`
-	// The ID of the instance that corresponds to the asynchronous task.
+	// The ID of the instance corresponding to the asynchronous task.
 	//
 	// example:
 	//
@@ -86,49 +86,49 @@ type AsyncTask struct {
 	//
 	// prod
 	Qualifier *string `json:"qualifier,omitempty" xml:"qualifier,omitempty"`
-	// The ID of the request corresponding to this asynchronous task.
+	// The request ID corresponding to the asynchronous task.
 	//
 	// example:
 	//
 	// e026ae92-61e5-472f-b32d-1c9e3c4e****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The content of the response after the asynchronous task is executed. The maximum size is 1 MB. This parameter is in public preview. If you want to use this parameter, [contact us](https://help.aliyun.com/document_detail/2513733.html).
+	// The response content after the asynchronous task execution is complete. The size limit is 1 MB. This field is currently in closed beta. To use it, [contact us](https://help.aliyun.com/document_detail/2513733.html) to request access.
 	//
 	// example:
 	//
 	// result
 	ReturnPayload *string `json:"returnPayload,omitempty" xml:"returnPayload,omitempty"`
-	// The start time of the asynchronous task. Unit: milliseconds.
+	// The start time of the asynchronous task, in milliseconds.
 	//
 	// example:
 	//
 	// 1633449590000
 	StartedTime *int64 `json:"startedTime,omitempty" xml:"startedTime,omitempty"`
-	// The state of the asynchronous task.
+	// The execution status of the asynchronous task. Valid values:
 	//
-	// 	- Enqueued: The asynchronous invocation is enqueued and waiting to be executed.
+	// - Enqueued: The asynchronous message is enqueued and waiting to be processed.
 	//
-	// 	- Succeeded: The invocation is successful.
+	// - Succeeded: The invocation succeeded.
 	//
-	// 	- Failed: The invocation fails.
+	// - Failed: The invocation failed.
 	//
-	// 	- Running: The invocation is being executed.
+	// - Running: The invocation is running.
 	//
-	// 	- Stopped: The invocation is terminated.
+	// - Stopped: The invocation was stopped.
 	//
-	// 	- Stopping: The invocation is being terminated.
+	// - Stopping: The invocation is being stopped.
 	//
-	// 	- Invalid: The invocation is invalid and not executed due to specific reasons. For example, the function is deleted.
+	// - Invalid: The invocation is in an invalid state because the function was deleted or for other reasons. The task was not executed.
 	//
-	// 	- Expired: The maximum validity period of messages is specified for asynchronous invocation. The invocation is discarded and not executed because the specified maximum validity period of messages expires.
+	// - Expired: A maximum queue waiting period was configured for the task, and the task was discarded due to expiration. The task was not executed.
 	//
-	// 	- Retrying: The asynchronous invocation is being retried due to an execution error.
+	// - Retrying: The asynchronous invocation is being retried due to an execution error.
 	//
 	// example:
 	//
 	// Running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The error message for an asynchronous task failure.
+	// The error message for the asynchronous task failure.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type AsyncTask struct {
 	//
 	// e026ae92-61e5-472f-b32d-1c9e3c4e****
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// The content of the input parameter during asynchronous task execution.
+	// The input payload during the execution of the asynchronous task.
 	//
 	// example:
 	//

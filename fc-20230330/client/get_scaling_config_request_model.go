@@ -14,7 +14,7 @@ type iGetScalingConfigRequest interface {
 }
 
 type GetScalingConfigRequest struct {
-	// The function alias.
+	// The alias of the function.
 	//
 	// example:
 	//

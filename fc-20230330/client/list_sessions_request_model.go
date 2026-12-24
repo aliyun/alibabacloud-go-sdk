@@ -22,7 +22,7 @@ type iListSessionsRequest interface {
 }
 
 type ListSessionsRequest struct {
-	// The maximum number of sessions to return. Default value: 20.
+	// The number of sessions to return. Default value: 20.
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type ListSessionsRequest struct {
 	//
 	// aliasName1
 	Qualifier *string `json:"qualifier,omitempty" xml:"qualifier,omitempty"`
-	// The ID of the session used for filtering. If you specify this parameter, all active or expired status information associated with the session is returned.
+	// The session ID used for filtering. If specified, all active and expired status information associated with this session is returned.
 	//
 	// example:
 	//
 	// test-session-id-1
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The session status to filter. By default, all session information in the Active or Expired state is returned. You can specify Active to retrieve only active session information, or specify Expired to retrieve only expired session information.
+	// The session status to filter. By default, session information for all active and expired sessions is returned. You can specify Active to retrieve only active session information, or specify Expired to retrieve only expired session information.
 	//
 	// example:
 	//

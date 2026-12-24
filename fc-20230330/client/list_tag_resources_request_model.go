@@ -22,13 +22,13 @@ type iListTagResourcesRequest interface {
 }
 
 type ListTagResourcesRequest struct {
-	// The number of resources to return.
+	// The resource count.
 	//
 	// example:
 	//
 	// 10
 	Limit *int32 `json:"Limit,omitempty" xml:"Limit,omitempty"`
-	// The token that is used to retrieve the next page of results.
+	// The token used to start the next query.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListTagResourcesRequest struct {
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 	// The list of tags.
 	//
-	// You can specify up to 20 tags.
+	// You can specify up to 20 tags in a single query.
 	Tag []*ListTagResourcesRequestTag `json:"Tag" xml:"Tag" type:"Repeated"`
 }
 
@@ -119,7 +119,7 @@ func (s *ListTagResourcesRequest) Validate() error {
 type ListTagResourcesRequestTag struct {
 	// The tag key.
 	//
-	// The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+	// The key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
@@ -127,7 +127,7 @@ type ListTagResourcesRequestTag struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag value.
 	//
-	// The tag value can be up to 128 characters in length. It can be an empty string.
+	// The value can be up to 128 characters in length and can be an empty string.
 	//
 	// example:
 	//

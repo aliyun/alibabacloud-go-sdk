@@ -16,9 +16,14 @@ type iListInstancesOutput interface {
 }
 
 type ListInstancesOutput struct {
-	// List of instance information.
+	// The instance list information.
 	Instances []*InstanceInfo `json:"instances" xml:"instances" type:"Repeated"`
-	RequestId *string         `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// The request ID.
+	//
+	// example:
+	//
+	// 4E0B2B4F-895E-4AD8-9278-9B55A21C3B70
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 }
 
 func (s ListInstancesOutput) String() string {

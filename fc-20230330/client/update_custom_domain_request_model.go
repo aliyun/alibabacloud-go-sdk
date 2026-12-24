@@ -14,7 +14,7 @@ type iUpdateCustomDomainRequest interface {
 }
 
 type UpdateCustomDomainRequest struct {
-	// The information about the custom domain name.
+	// The custom domain name information.
 	//
 	// This parameter is required.
 	Body *UpdateCustomDomainInput `json:"body,omitempty" xml:"body,omitempty"`

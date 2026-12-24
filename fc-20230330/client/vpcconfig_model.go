@@ -20,7 +20,7 @@ type iVPCConfig interface {
 }
 
 type VPCConfig struct {
-	// The RAM role that is assumed by Function Compute to access VPC.
+	// The RAM role that grants Function Compute the required permissions to access the user VPC.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type VPCConfig struct {
 	//
 	// sg-bp18hj1wtxgy3b0***
 	SecurityGroupId *string `json:"securityGroupId,omitempty" xml:"securityGroupId,omitempty"`
-	// The list of vSwitches.
+	// The vSwitch list.
 	VSwitchIds []*string `json:"vSwitchIds" xml:"vSwitchIds" type:"Repeated"`
 	// The VPC ID.
 	//

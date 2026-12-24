@@ -36,7 +36,7 @@ type CreateCustomDomainInput struct {
 	CertConfig *CertConfig `json:"certConfig,omitempty" xml:"certConfig,omitempty"`
 	// The CORS configuration.
 	CorsConfig *CORSConfig `json:"corsConfig,omitempty" xml:"corsConfig,omitempty"`
-	// The domain name. Specify a custom domain name that has an ICP filing obtained through Alibaba Cloud or has been added to Alibaba Cloud for ICP filing.
+	// The domain name. Enter a custom domain name that has an ICP filing or has been transferred for ICP filing on Alibaba Cloud.
 	//
 	// This parameter is required.
 	//
@@ -44,14 +44,15 @@ type CreateCustomDomainInput struct {
 	//
 	// example.com
 	DomainName *string `json:"domainName,omitempty" xml:"domainName,omitempty"`
-	IsE2B      *bool   `json:"isE2B,omitempty" xml:"isE2B,omitempty"`
+	// Specifies whether the custom domain name is used for the E2B micro-sandbox.
+	IsE2B *bool `json:"isE2B,omitempty" xml:"isE2B,omitempty"`
 	// The protocol types supported by the domain name. Valid values:
 	//
-	// - HTTP: Only the HTTP protocol is supported.
+	// - HTTP: Supports only the HTTP protocol.
 	//
-	// - HTTPS: Only the HTTPS protocol is supported.
+	// - HTTPS: Supports only the HTTPS protocol.
 	//
-	// - HTTP,HTTPS: Both the HTTP and HTTPS protocols are supported.
+	// - HTTP,HTTPS: Supports both the HTTP and HTTPS protocols.
 	//
 	// example:
 	//
@@ -61,7 +62,7 @@ type CreateCustomDomainInput struct {
 	RouteConfig *RouteConfig `json:"routeConfig,omitempty" xml:"routeConfig,omitempty"`
 	// The TLS configuration information.
 	TlsConfig *TLSConfig `json:"tlsConfig,omitempty" xml:"tlsConfig,omitempty"`
-	// The WAF configuration information.
+	// The Web Application Firewall (WAF) configuration information.
 	WafConfig *WAFConfig `json:"wafConfig,omitempty" xml:"wafConfig,omitempty"`
 }
 

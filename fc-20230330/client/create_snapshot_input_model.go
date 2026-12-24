@@ -16,7 +16,14 @@ type iCreateSnapshotInput interface {
 }
 
 type CreateSnapshotInput struct {
+	// The description of the snapshot. It cannot contain control characters and is limited to 256 UTF-8 bytes in length.
+	//
+	// example:
+	//
+	// Snapshot for production environment
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The unique identifier of the function session.
+	//
 	// example:
 	//
 	// custom-test-session-id

@@ -69,6 +69,8 @@ type iCreateFunctionInput interface {
 	GetRole() *string
 	SetRuntime(v string) *CreateFunctionInput
 	GetRuntime() *string
+	SetSecurityGuardConfig(v *SecurityGuardConfig) *CreateFunctionInput
+	GetSecurityGuardConfig() *SecurityGuardConfig
 	SetSessionAffinity(v string) *CreateFunctionInput
 	GetSessionAffinity() *string
 	SetSessionAffinityConfig(v string) *CreateFunctionInput
@@ -84,15 +86,15 @@ type iCreateFunctionInput interface {
 }
 
 type CreateFunctionInput struct {
-	// The ZIP package of the function code. Specify either code or customContainerConfig.
+	// The function code ZIP package. Specify either code or customContainerConfig.
 	Code *InputCodeLocation `json:"code,omitempty" xml:"code,omitempty"`
-	// The CPU specification of the function in vCPU. The value must be a multiple of 0.05 vCPU. The minimum value is 0.05 and the maximum value is 16. The ratio of cpu to memorySize (in GB) must be between 1:1 and 1:4.
+	// The CPU specification of the function, in vCPUs. The value must be a multiple of 0.05 vCPU. Minimum value: 0.05. Maximum value: 16. The ratio of CPU to memorySize (in GB) must be between 1:1 and 1:4.
 	//
 	// example:
 	//
 	// 1
 	Cpu *float32 `json:"cpu,omitempty" xml:"cpu,omitempty"`
-	// The configuration of the custom container runtime. After successful configuration, the function can use a custom container image to execute the function. Specify either code or customContainerConfig.
+	// The configuration for the custom container runtime. After successful configuration, the function can use a custom container image for execution. Specify either code or customContainerConfig.
 	CustomContainerConfig *CustomContainerConfig `json:"customContainerConfig,omitempty" xml:"customContainerConfig,omitempty"`
 	// The custom DNS configuration.
 	CustomDNS *CustomDNS `json:"customDNS,omitempty" xml:"customDNS,omitempty"`
@@ -106,13 +108,13 @@ type CreateFunctionInput struct {
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// Specifies whether to disable STS token injection. Valid values:
 	//
-	// - None: Injects STS tokens in all methods.
+	// - None: Injects tokens into both environment variables and requests.
 	//
-	// - Env: Does not inject STS tokens into environment variables.
+	// - Env: Does not inject tokens into environment variables.
 	//
-	// - Request: Does not inject STS tokens into requests, including context and headers.
+	// - Request: Does not inject tokens into requests, including context and headers.
 	//
-	// - All: Does not inject STS tokens in any method.
+	// - All: Does not inject tokens into either environment variables or requests.
 	//
 	// example:
 	//
@@ -120,9 +122,9 @@ type CreateFunctionInput struct {
 	DisableInjectCredentials *string `json:"disableInjectCredentials,omitempty" xml:"disableInjectCredentials,omitempty"`
 	// Deprecated
 	//
-	// Specifies whether to disable the creation of on-demand instances. After this feature is enabled, on-demand instances are not created and only provisioned instances can be used.
+	// Specifies whether to disable the creation of on-demand instances. After this feature is enabled, on-demand instances are not created, and only provisioned instances can be used.
 	DisableOndemand *bool `json:"disableOndemand,omitempty" xml:"disableOndemand,omitempty"`
-	// The disk specification of the function in MB. Valid values: 512 and 10240.
+	// The disk specification of the function, in MB. Valid values: 512 and 10240.
 	//
 	// example:
 	//
@@ -130,11 +132,11 @@ type CreateFunctionInput struct {
 	DiskSize *int32 `json:"diskSize,omitempty" xml:"diskSize,omitempty"`
 	// Deprecated
 	//
-	// Specifies whether to allow provisioned instances of GPU functions to be long-running. When this feature is enabled, function instances that are created are not injected with STS tokens.
+	// Specifies whether to allow provisioned instances of GPU functions to remain long-running. When this feature is enabled, STS tokens are not injected into the created function instances.
 	EnableLongLiving *bool `json:"enableLongLiving,omitempty" xml:"enableLongLiving,omitempty"`
 	// The environment variables of the function. You can access the configured environment variables in the runtime environment.
 	EnvironmentVariables map[string]*string `json:"environmentVariables" xml:"environmentVariables"`
-	// The name of the function. The name can contain only letters, digits, underscores (_), and hyphens (-). It cannot start with a digit or hyphen (-). The name must be 1 to 64 characters in length.
+	// The name of the function. The name can contain only letters, digits, underscores (_), and hyphens (-). It cannot start with a digit or a hyphen (-). The name must be 1 to 64 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -144,7 +146,7 @@ type CreateFunctionInput struct {
 	FunctionName *string `json:"functionName,omitempty" xml:"functionName,omitempty"`
 	// The GPU configuration of the function.
 	GpuConfig *GPUConfig `json:"gpuConfig,omitempty" xml:"gpuConfig,omitempty"`
-	// The function entry point. The specific format is related to the runtime.
+	// The function entry point. The specific format depends on the runtime.
 	//
 	// This parameter is required.
 	//
@@ -152,55 +154,65 @@ type CreateFunctionInput struct {
 	//
 	// index.handler
 	Handler *string `json:"handler,omitempty" xml:"handler,omitempty"`
-	// The instance deferred release time.
+	// The idle timeout before an instance is released.
 	//
 	// example:
 	//
 	// 100
 	IdleTimeout *int32 `json:"idleTimeout,omitempty" xml:"idleTimeout,omitempty"`
-	// The maximum concurrency of an instance.
+	// The maximum concurrency of the instance.
 	//
 	// example:
 	//
 	// 1
 	InstanceConcurrency *int32 `json:"instanceConcurrency,omitempty" xml:"instanceConcurrency,omitempty"`
 	// The instance isolation mode.
+	//
+	// example:
+	//
+	// SHARE
 	InstanceIsolationMode *string `json:"instanceIsolationMode,omitempty" xml:"instanceIsolationMode,omitempty"`
-	// The instance lifecycle hook method configuration.
+	// The instance lifecycle hook configuration.
 	InstanceLifecycleConfig *InstanceLifecycleConfig `json:"instanceLifecycleConfig,omitempty" xml:"instanceLifecycleConfig,omitempty"`
-	// Specifies whether the function can access the Internet. Default value: true.
+	// Specifies whether to allow the function to access the Internet. Default value: true.
 	//
 	// example:
 	//
 	// true
 	InternetAccess *bool `json:"internetAccess,omitempty" xml:"internetAccess,omitempty"`
-	// The JuiceFs mount configuration.
+	// The JuiceFS mount configuration.
 	JuiceFsConfig *JuiceFsConfig `json:"juiceFsConfig,omitempty" xml:"juiceFsConfig,omitempty"`
-	// The list of layers. Multiple layers are merged in descending order of array index. Content from a layer with a smaller index overwrites files with the same name from a layer with a larger index.
+	// The list of layers. Multiple layers are merged in descending order of array index. The content of a layer with a smaller index overwrites files with the same name in layers with larger indexes.
 	Layers []*string `json:"layers" xml:"layers" type:"Repeated"`
 	// The log configuration. Logs generated by the function are written to the configured Logstore.
 	LogConfig *LogConfig `json:"logConfig,omitempty" xml:"logConfig,omitempty"`
-	// The memory specification of the function in MB. The value must be a multiple of 64 MB. The minimum value is 128 MB and the maximum value is 32 GB. The ratio of cpu to memorySize (in GB) must be between 1:1 and 1:4.
+	// The memory specification of the function, in MB. The value must be a multiple of 64 MB. Minimum value: 128 MB. Maximum value: 32 GB. The ratio of CPU to memorySize (in GB) must be between 1:1 and 1:4. Memory specifications vary based on the function instance type.
 	//
 	// example:
 	//
 	// 512
-	MemorySize         *int32              `json:"memorySize,omitempty" xml:"memorySize,omitempty"`
+	MemorySize *int32 `json:"memorySize,omitempty" xml:"memorySize,omitempty"`
+	// The MicroSandbox configuration.
 	MicroSandboxConfig *MicroSandboxConfig `json:"microSandboxConfig,omitempty" xml:"microSandboxConfig,omitempty"`
-	// The NAS configuration. After you configure this parameter, the function can access the specified NAS resources.
+	// The NAS configuration. After this parameter is configured, the function can access the specified NAS resources.
 	NasConfig *NASConfig `json:"nasConfig,omitempty" xml:"nasConfig,omitempty"`
 	// The OSS mount configuration.
 	OssMountConfig *OSSMountConfig `json:"ossMountConfig,omitempty" xml:"ossMountConfig,omitempty"`
-	// The PolarFs configuration. After you configure this parameter, the function can access the specified PolarFs resources.
-	PolarFsConfig   *PolarFsConfig `json:"polarFsConfig,omitempty" xml:"polarFsConfig,omitempty"`
-	ResourceGroupId *string        `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The RAM role that you grant to Function Compute. After the role is configured, Function Compute assumes this role to generate temporary access credentials. You can use the temporary access credentials of this role in the function to access specified Alibaba Cloud services such as OSS and OTS.
+	// The PolarFS configuration. After this parameter is configured, the function can access the specified PolarFS resources.
+	PolarFsConfig *PolarFsConfig `json:"polarFsConfig,omitempty" xml:"polarFsConfig,omitempty"`
+	// The ID of the resource group to which the function belongs.
+	//
+	// example:
+	//
+	// rg-a1b2c3d4e5f6g7h
+	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
+	// The RAM role authorized by the user for Function Compute. After this role is configured, Function Compute assumes the role to generate temporary access credentials. The function can use the temporary access credentials of this role to access specified Alibaba Cloud services, such as OSS and Tablestore.
 	//
 	// example:
 	//
 	// acs:ram::188077086902****:role/fc-test
 	Role *string `json:"role,omitempty" xml:"role,omitempty"`
-	// The runtime environment of the function. Currently supported runtime environments include: nodejs12, nodejs14, nodejs16, nodejs18, nodejs20, go1, python3, python3.9, python3.10, python3.12, java8, java11, php7.2, dotnetcore3.1, custom, custom.debian10, custom.debian11, custom.debian12, and custom-container.
+	// The runtime environment of the function. Supported runtime environments include nodejs12, nodejs14, nodejs16, nodejs18, nodejs20, go1, python3, python3.9, python3.10, python3.12, java8, java11, php7.2, dotnetcore3.1, custom, custom.debian10, custom.debian11, custom.debian12, and custom-container.
 	//
 	// This parameter is required.
 	//
@@ -208,29 +220,31 @@ type CreateFunctionInput struct {
 	//
 	// python3.10
 	Runtime *string `json:"runtime,omitempty" xml:"runtime,omitempty"`
-	// The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this parameter to MCP_SSE. To use cookie-based affinity, set this parameter to GENERATED_COOKIE. To use header-based affinity, set this parameter to HEADER_FIELD. If this parameter is not set or is set to NONE, no affinity is applied and requests are routed based on the default scheduling policy of Function Compute.
+	// The function Server Guard configuration.
+	SecurityGuardConfig *SecurityGuardConfig `json:"securityGuardConfig,omitempty" xml:"securityGuardConfig,omitempty"`
+	// The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this parameter to MCP_SSE. To use cookie affinity, set this parameter to GENERATED_COOKIE. To use header affinity, set this parameter to HEADER_FIELD. If this parameter is not set or is set to NONE, no affinity is applied, and requests are routed based on the default scheduling policy of Function Compute.
 	//
 	// example:
 	//
 	// MCP_SSE
 	SessionAffinity *string `json:"sessionAffinity,omitempty" xml:"sessionAffinity,omitempty"`
-	// The session affinity configuration that corresponds to the sessionAffinity type. For MCP_SSE affinity, configure MCPSSESessionAffinityConfig. For cookie-based affinity, configure CookieSessionAffinityConfig. For header field affinity, configure HeaderFieldSessionAffinityConfig.
+	// The session affinity configuration. When a sessionAffinity type is set, you must configure the corresponding affinity settings. For MCP_SSE affinity, specify the MCPSSESessionAffinityConfig configuration. For cookie affinity, specify the CookieSessionAffinityConfig configuration. For header field affinity, specify the HeaderFieldSessionAffinityConfig configuration.
 	//
 	// example:
 	//
-	// {\\"sseEndpointPath\\":\\"/sse\\", \\"sessionConcurrencyPerInstance\\":20}
+	// {\"sseEndpointPath\":\"/sse\", \"sessionConcurrencyPerInstance\":20}
 	SessionAffinityConfig *string `json:"sessionAffinityConfig,omitempty" xml:"sessionAffinityConfig,omitempty"`
 	// The list of tags.
 	Tags []*Tag `json:"tags" xml:"tags" type:"Repeated"`
-	// The timeout period for function execution in seconds. The minimum value is 1, the maximum value is 86400, and the default value is 3. The function is terminated if it exceeds this time limit.
+	// The timeout period for function execution, in seconds. Minimum value: 1. Maximum value: 86400. Default value: 3. If the execution exceeds this period, the function is terminated.
 	//
 	// example:
 	//
 	// 60
 	Timeout *int32 `json:"timeout,omitempty" xml:"timeout,omitempty"`
-	// The tracing configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed by internal operations of functions.
+	// The Tracing Analysis configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed within functions.
 	TracingConfig *TracingConfig `json:"tracingConfig,omitempty" xml:"tracingConfig,omitempty"`
-	// The VPC configuration. After you configure this parameter, the function can access the specified VPC resources.
+	// The VPC configuration. After this parameter is configured, the function can access the specified VPC resources.
 	VpcConfig *VPCConfig `json:"vpcConfig,omitempty" xml:"vpcConfig,omitempty"`
 }
 
@@ -360,6 +374,10 @@ func (s *CreateFunctionInput) GetRole() *string {
 
 func (s *CreateFunctionInput) GetRuntime() *string {
 	return s.Runtime
+}
+
+func (s *CreateFunctionInput) GetSecurityGuardConfig() *SecurityGuardConfig {
+	return s.SecurityGuardConfig
 }
 
 func (s *CreateFunctionInput) GetSessionAffinity() *string {
@@ -536,6 +554,11 @@ func (s *CreateFunctionInput) SetRuntime(v string) *CreateFunctionInput {
 	return s
 }
 
+func (s *CreateFunctionInput) SetSecurityGuardConfig(v *SecurityGuardConfig) *CreateFunctionInput {
+	s.SecurityGuardConfig = v
+	return s
+}
+
 func (s *CreateFunctionInput) SetSessionAffinity(v string) *CreateFunctionInput {
 	s.SessionAffinity = &v
 	return s
@@ -624,6 +647,11 @@ func (s *CreateFunctionInput) Validate() error {
 	}
 	if s.PolarFsConfig != nil {
 		if err := s.PolarFsConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.SecurityGuardConfig != nil {
+		if err := s.SecurityGuardConfig.Validate(); err != nil {
 			return err
 		}
 	}

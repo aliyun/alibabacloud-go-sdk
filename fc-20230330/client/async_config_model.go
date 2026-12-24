@@ -26,13 +26,13 @@ type iAsyncConfig interface {
 }
 
 type AsyncConfig struct {
-	// Specifies whether to enable the asynchronous task feature.
+	// Specifies whether the asynchronous task is enabled.
 	//
 	// example:
 	//
 	// true
 	AsyncTask *bool `json:"asyncTask,omitempty" xml:"asyncTask,omitempty"`
-	// The time when the asynchronous invocation configuration was created.
+	// The creation time.
 	//
 	// example:
 	//
@@ -40,25 +40,25 @@ type AsyncConfig struct {
 	CreatedTime *string `json:"createdTime,omitempty" xml:"createdTime,omitempty"`
 	// The destination configuration.
 	DestinationConfig *DestinationConfig `json:"destinationConfig,omitempty" xml:"destinationConfig,omitempty"`
-	// The Alibaba Cloud Resource Name (ARN) of the function.
+	// The function ARN.
 	//
 	// example:
 	//
 	// acs:fc:cn-shanghai:1234/functions/my-func
 	FunctionArn *string `json:"functionArn,omitempty" xml:"functionArn,omitempty"`
-	// The time when the asynchronous invocation was last modified.
+	// The last modified time.
 	//
 	// example:
 	//
 	// 2006-01-02T15:04:05Z07:00
 	LastModifiedTime *string `json:"lastModifiedTime,omitempty" xml:"lastModifiedTime,omitempty"`
-	// The maximum time to live (TTL) value of an event.
+	// The maximum event age in seconds.
 	//
 	// example:
 	//
 	// 3600
 	MaxAsyncEventAgeInSeconds *int64 `json:"maxAsyncEventAgeInSeconds,omitempty" xml:"maxAsyncEventAgeInSeconds,omitempty"`
-	// The number of times when an asynchronous invocation is retried.
+	// The maximum number of retries for asynchronous invocations.
 	//
 	// example:
 	//

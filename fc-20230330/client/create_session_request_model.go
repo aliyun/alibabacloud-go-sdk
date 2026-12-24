@@ -16,7 +16,7 @@ type iCreateSessionRequest interface {
 }
 
 type CreateSessionRequest struct {
-	// The session configuration.
+	// The configuration for creating a session.
 	Body *CreateSessionInput `json:"body,omitempty" xml:"body,omitempty"`
 	// The version or alias of the function.
 	//

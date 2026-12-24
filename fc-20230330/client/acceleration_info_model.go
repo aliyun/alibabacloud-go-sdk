@@ -14,7 +14,7 @@ type iAccelerationInfo interface {
 }
 
 type AccelerationInfo struct {
-	// The status of image acceleration.
+	// The image acceleration status.
 	//
 	// example:
 	//

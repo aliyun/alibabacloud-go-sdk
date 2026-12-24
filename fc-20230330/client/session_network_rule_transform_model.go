@@ -16,9 +16,9 @@ type iSessionNetworkRuleTransform interface {
 }
 
 type SessionNetworkRuleTransform struct {
-	// The list of rules for replacing placeholders in HTTP header values before the request is forwarded to the matched host.
+	// The list of rules for replacing placeholders in HTTP header values before forwarding requests to the matched host.
 	HeaderValueReplacements []*SessionNetworkHeaderValueReplacement `json:"headerValueReplacements" xml:"headerValueReplacements" type:"Repeated"`
-	// The HTTP headers injected or overwritten before the request is forwarded to the matched host. Header values are returned in plaintext in GetSession and ListSessions.
+	// The HTTP headers injected or overwritten before forwarding requests to the matched host. Header values are returned in plaintext in GetSession and ListSessions.
 	Headers map[string]*string `json:"headers" xml:"headers"`
 }
 

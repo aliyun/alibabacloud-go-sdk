@@ -25,28 +25,12 @@ type iScheduledPolicy interface {
 
 type ScheduledPolicy struct {
 	// The end time.
-	//
-	// example:
-	//
-	// 1633449590000
 	EndTime *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
 	// The policy name.
-	//
-	// example:
-	//
-	// student_app_shop_analyzer
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The schedule configuration.
-	//
-	// example:
-	//
-	// 。
 	ScheduleExpression *string `json:"scheduleExpression,omitempty" xml:"scheduleExpression,omitempty"`
 	// The start time.
-	//
-	// example:
-	//
-	// 1764432000000
 	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
 	// The current number of target resources. If a metric-based auto scaling policy or a scheduled policy is in effect, this parameter specifies the number of resources calculated by the policy. Otherwise, this parameter specifies the default number of provisioned instances.
 	//
@@ -61,16 +45,8 @@ type ScheduledPolicy struct {
 	// >
 	//
 	// > - When the scheduled policy is inactive, both target and defaultTarget are 1.
-	//
-	// example:
-	//
-	// 5
 	Target *int64 `json:"target,omitempty" xml:"target,omitempty"`
 	// The time zone. If this parameter is left empty, the times for startTime, endTime, and scheduleExpression must be in UTC format.
-	//
-	// example:
-	//
-	// 。
 	TimeZone *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
 }
 

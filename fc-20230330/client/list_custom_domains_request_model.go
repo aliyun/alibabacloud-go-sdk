@@ -18,7 +18,7 @@ type iListCustomDomainsRequest interface {
 }
 
 type ListCustomDomainsRequest struct {
-	// The number of custom domain names to return.
+	// The number of custom domain names returned.
 	//
 	// example:
 	//

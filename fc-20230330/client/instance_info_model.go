@@ -26,18 +26,43 @@ type iInstanceInfo interface {
 }
 
 type InstanceInfo struct {
-	CreatedTimeMs   *int64 `json:"createdTimeMs,omitempty" xml:"createdTimeMs,omitempty"`
+	// The time when the instance was created, represented as a UNIX timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 0
+	CreatedTimeMs *int64 `json:"createdTimeMs,omitempty" xml:"createdTimeMs,omitempty"`
+	// The time when the instance was destroyed, represented as a UNIX timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 0
 	DestroyedTimeMs *int64 `json:"destroyedTimeMs,omitempty" xml:"destroyedTimeMs,omitempty"`
-	// Instance ID.
+	// The instance ID.
 	//
 	// example:
 	//
 	// 1ef6b6ff-7f7b-485e-ab49-501ac681****
-	InstanceId   *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	Qualifier    *string `json:"qualifier,omitempty" xml:"qualifier,omitempty"`
+	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
+	// The version or alias of the function to which the instance belongs.
+	//
+	// example:
+	//
+	// 3
+	Qualifier *string `json:"qualifier,omitempty" xml:"qualifier,omitempty"`
+	// The resource type of the instance.
+	//
+	// example:
+	//
+	// Normal
 	ResourceType *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
-	Status       *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The version of the function to which the instance belongs. If the instance is under the LATEST alias of the function, the returned version number is 0.
+	// The instance status.
+	//
+	// example:
+	//
+	// Destroyed
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The version of the function to which the instance belongs. If the function instance belongs to the LATEST alias, 0 is returned as the version ID.
 	//
 	// example:
 	//

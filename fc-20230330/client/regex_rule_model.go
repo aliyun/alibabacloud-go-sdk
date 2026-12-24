@@ -16,7 +16,7 @@ type iRegexRule interface {
 }
 
 type RegexRule struct {
-	// The matching rule.
+	// The match rule.
 	//
 	// This parameter is required.
 	//

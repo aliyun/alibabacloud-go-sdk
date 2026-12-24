@@ -18,7 +18,7 @@ type iTLSConfig interface {
 }
 
 type TLSConfig struct {
-	// The TLS cipher suites.
+	// The list of TLS cipher suites.
 	//
 	// This parameter is required.
 	CipherSuites []*string `json:"cipherSuites" xml:"cipherSuites" type:"Repeated"`
@@ -34,7 +34,7 @@ type TLSConfig struct {
 	//
 	// example:
 	//
-	// TLSv1.0
+	// TLSv1.2
 	MinVersion *string `json:"minVersion,omitempty" xml:"minVersion,omitempty"`
 }
 

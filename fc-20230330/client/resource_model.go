@@ -18,20 +18,15 @@ type iResource interface {
 }
 
 type Resource struct {
-	// The name of the resource type. For a function in Function Compute 3.0, use ALIYUN::FC::FUNCTION. For a service in an earlier version of Function Compute, use ALIYUN::FC::SERVICE.
-	//
 	// example:
 	//
 	// ALIYUN::FC::FUNCTION
 	ResouceType *string `json:"resouceType,omitempty" xml:"resouceType,omitempty"`
-	// The Alibaba Cloud resource descriptor.
-	//
 	// example:
 	//
 	// acs:fc:cn-shanghai:****:functions/demo
-	ResourceArn *string `json:"resourceArn,omitempty" xml:"resourceArn,omitempty"`
-	// The tag dictionary.
-	Tags map[string]*string `json:"tags" xml:"tags"`
+	ResourceArn *string            `json:"resourceArn,omitempty" xml:"resourceArn,omitempty"`
+	Tags        map[string]*string `json:"tags" xml:"tags"`
 }
 
 func (s Resource) String() string {

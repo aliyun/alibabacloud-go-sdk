@@ -18,9 +18,24 @@ type iChangeResourceGroupInput interface {
 }
 
 type ChangeResourceGroupInput struct {
+	// The ID of the new resource group.
+	//
+	// example:
+	//
+	// rg-fxs0eyvcvb9s8ne
 	NewResourceGroupId *string `json:"NewResourceGroupId,omitempty" xml:"NewResourceGroupId,omitempty"`
-	ResourceId         *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	ResourceType       *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
+	// The ID of the resource to be transferred.
+	//
+	// example:
+	//
+	// mpsttet-pkuwg0-gj-up-3634676511
+	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
+	// The name of the resource type. For functions in Function Compute 3.0, the resource type is ALIYUN::FC::FUNCTION, which can be abbreviated as function.
+	//
+	// example:
+	//
+	// function
+	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 }
 
 func (s ChangeResourceGroupInput) String() string {

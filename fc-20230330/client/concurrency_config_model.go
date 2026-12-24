@@ -16,13 +16,13 @@ type iConcurrencyConfig interface {
 }
 
 type ConcurrencyConfig struct {
-	// The Alibaba Cloud Resource Name (ARN).
+	// The identifier of the Alibaba Cloud resource.
 	//
 	// example:
 	//
 	// acs:fc:cn-shanghai:123:functions/demo
 	FunctionArn *string `json:"functionArn,omitempty" xml:"functionArn,omitempty"`
-	// The reserved concurrency of the function. Other functions cannot use the concurrency. The reserved concurrency includes the total concurrency of provisioned instances and on-demand instances.
+	// The reserved concurrency, which is a portion of the account concurrency reserved for the function and cannot be used by other functions. The reserved concurrency includes the total concurrency of provisioned instances and on-demand instances.
 	//
 	// example:
 	//

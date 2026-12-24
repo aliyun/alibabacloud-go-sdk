@@ -16,9 +16,9 @@ type iJuiceFsConfig interface {
 }
 
 type JuiceFsConfig struct {
-	// A map of environment variables (key-value pairs) to set for the JuiceFS client.
+	// The custom environment variables.
 	Envs map[string]*string `json:"envs" xml:"envs"`
-	// An array of JuiceFsMountConfig objects, each specifying the configuration for a mount point.
+	// The list of JuiceFS mount point configurations, where each item represents the configuration of a mount point.
 	MountPoints []*JuiceFsMountConfig `json:"mountPoints" xml:"mountPoints" type:"Repeated"`
 }
 

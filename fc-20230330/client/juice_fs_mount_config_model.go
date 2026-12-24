@@ -22,14 +22,31 @@ type iJuiceFsMountConfig interface {
 }
 
 type JuiceFsMountConfig struct {
+	// The additional JuiceFS mount parameters.
 	Args []*string `json:"args" xml:"args" type:"Repeated"`
 	// The directory mounted to the function.
+	//
+	// example:
+	//
+	// /mnt/dir
 	MountDir *string `json:"mountDir,omitempty" xml:"mountDir,omitempty"`
 	// The JuiceFS remote directory.
+	//
+	// example:
+	//
+	// /share
 	RemoteDir *string `json:"remoteDir,omitempty" xml:"remoteDir,omitempty"`
 	// The token information.
+	//
+	// example:
+	//
+	// example-juicefs-token
 	Token *string `json:"token,omitempty" xml:"token,omitempty"`
 	// The JuiceFS name.
+	//
+	// example:
+	//
+	// my-juicefs
 	VolumeName *string `json:"volumeName,omitempty" xml:"volumeName,omitempty"`
 }
 
