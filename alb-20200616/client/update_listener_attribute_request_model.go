@@ -17,6 +17,8 @@ type iUpdateListenerAttributeRequest interface {
 	GetCertificates() []*UpdateListenerAttributeRequestCertificates
 	SetClientToken(v string) *UpdateListenerAttributeRequest
 	GetClientToken() *string
+	SetConnectTimeout(v int32) *UpdateListenerAttributeRequest
+	GetConnectTimeout() *int32
 	SetDefaultActions(v []*UpdateListenerAttributeRequestDefaultActions) *UpdateListenerAttributeRequest
 	GetDefaultActions() []*UpdateListenerAttributeRequestDefaultActions
 	SetDryRun(v bool) *UpdateListenerAttributeRequest
@@ -66,6 +68,10 @@ type UpdateListenerAttributeRequest struct {
 	//
 	// 5A2CFF0E-5718-45B5-9D4D-70B******
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// example:
+	//
+	// 5
+	ConnectTimeout *int32 `json:"ConnectTimeout,omitempty" xml:"ConnectTimeout,omitempty"`
 	// The list of default rule actions.
 	DefaultActions []*UpdateListenerAttributeRequestDefaultActions `json:"DefaultActions,omitempty" xml:"DefaultActions,omitempty" type:"Repeated"`
 	// Specifies whether to perform a dry run. Valid values:
@@ -170,6 +176,10 @@ func (s *UpdateListenerAttributeRequest) GetClientToken() *string {
 	return s.ClientToken
 }
 
+func (s *UpdateListenerAttributeRequest) GetConnectTimeout() *int32 {
+	return s.ConnectTimeout
+}
+
 func (s *UpdateListenerAttributeRequest) GetDefaultActions() []*UpdateListenerAttributeRequestDefaultActions {
 	return s.DefaultActions
 }
@@ -231,6 +241,11 @@ func (s *UpdateListenerAttributeRequest) SetCertificates(v []*UpdateListenerAttr
 
 func (s *UpdateListenerAttributeRequest) SetClientToken(v string) *UpdateListenerAttributeRequest {
 	s.ClientToken = &v
+	return s
+}
+
+func (s *UpdateListenerAttributeRequest) SetConnectTimeout(v int32) *UpdateListenerAttributeRequest {
+	s.ConnectTimeout = &v
 	return s
 }
 

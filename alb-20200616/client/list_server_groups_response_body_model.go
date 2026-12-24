@@ -141,6 +141,7 @@ type ListServerGroupsResponseBodyServerGroups struct {
 	//
 	// > - Graceful connection break is supported by server groups of the server type and IP type, but not by server groups of the Function Compute type.
 	ConnectionDrainConfig *ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig `json:"ConnectionDrainConfig,omitempty" xml:"ConnectionDrainConfig,omitempty" type:"Struct"`
+	ConnectionSettings    []*ListServerGroupsResponseBodyServerGroupsConnectionSettings  `json:"ConnectionSettings,omitempty" xml:"ConnectionSettings,omitempty" type:"Repeated"`
 	// The time when the resource was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
@@ -313,6 +314,10 @@ func (s *ListServerGroupsResponseBodyServerGroups) GetConnectionDrainConfig() *L
 	return s.ConnectionDrainConfig
 }
 
+func (s *ListServerGroupsResponseBodyServerGroups) GetConnectionSettings() []*ListServerGroupsResponseBodyServerGroupsConnectionSettings {
+	return s.ConnectionSettings
+}
+
 func (s *ListServerGroupsResponseBodyServerGroups) GetCreateTime() *string {
 	return s.CreateTime
 }
@@ -404,6 +409,11 @@ func (s *ListServerGroupsResponseBodyServerGroups) SetConfigManagedEnabled(v boo
 
 func (s *ListServerGroupsResponseBodyServerGroups) SetConnectionDrainConfig(v *ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig) *ListServerGroupsResponseBodyServerGroups {
 	s.ConnectionDrainConfig = v
+	return s
+}
+
+func (s *ListServerGroupsResponseBodyServerGroups) SetConnectionSettings(v []*ListServerGroupsResponseBodyServerGroupsConnectionSettings) *ListServerGroupsResponseBodyServerGroups {
+	s.ConnectionSettings = v
 	return s
 }
 
@@ -518,6 +528,15 @@ func (s *ListServerGroupsResponseBodyServerGroups) Validate() error {
 			return err
 		}
 	}
+	if s.ConnectionSettings != nil {
+		for _, item := range s.ConnectionSettings {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.HealthCheckConfig != nil {
 		if err := s.HealthCheckConfig.Validate(); err != nil {
 			return err
@@ -596,6 +615,47 @@ func (s *ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig) SetConne
 }
 
 func (s *ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListServerGroupsResponseBodyServerGroupsConnectionSettings struct {
+	// example:
+	//
+	// RequestTimeout
+	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// example:
+	//
+	// 600
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+}
+
+func (s ListServerGroupsResponseBodyServerGroupsConnectionSettings) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListServerGroupsResponseBodyServerGroupsConnectionSettings) GoString() string {
+	return s.String()
+}
+
+func (s *ListServerGroupsResponseBodyServerGroupsConnectionSettings) GetKey() *string {
+	return s.Key
+}
+
+func (s *ListServerGroupsResponseBodyServerGroupsConnectionSettings) GetValue() *string {
+	return s.Value
+}
+
+func (s *ListServerGroupsResponseBodyServerGroupsConnectionSettings) SetKey(v string) *ListServerGroupsResponseBodyServerGroupsConnectionSettings {
+	s.Key = &v
+	return s
+}
+
+func (s *ListServerGroupsResponseBodyServerGroupsConnectionSettings) SetValue(v string) *ListServerGroupsResponseBodyServerGroupsConnectionSettings {
+	s.Value = &v
+	return s
+}
+
+func (s *ListServerGroupsResponseBodyServerGroupsConnectionSettings) Validate() error {
 	return dara.Validate(s)
 }
 

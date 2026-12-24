@@ -13,6 +13,8 @@ type iCreateServerGroupRequest interface {
 	GetClientToken() *string
 	SetConnectionDrainConfig(v *CreateServerGroupRequestConnectionDrainConfig) *CreateServerGroupRequest
 	GetConnectionDrainConfig() *CreateServerGroupRequestConnectionDrainConfig
+	SetConnectionSettings(v []*CreateServerGroupRequestConnectionSettings) *CreateServerGroupRequest
+	GetConnectionSettings() []*CreateServerGroupRequestConnectionSettings
 	SetCrossZoneEnabled(v bool) *CreateServerGroupRequest
 	GetCrossZoneEnabled() *bool
 	SetDryRun(v bool) *CreateServerGroupRequest
@@ -70,6 +72,7 @@ type CreateServerGroupRequest struct {
 	//
 	// > - Server type and IP type server groups support graceful connection break. Function Compute type server groups do not support this feature.
 	ConnectionDrainConfig *CreateServerGroupRequestConnectionDrainConfig `json:"ConnectionDrainConfig,omitempty" xml:"ConnectionDrainConfig,omitempty" type:"Struct"`
+	ConnectionSettings    []*CreateServerGroupRequestConnectionSettings  `json:"ConnectionSettings,omitempty" xml:"ConnectionSettings,omitempty" type:"Repeated"`
 	// Specifies whether to enable cross-zone load balancing for the server group. Valid values:
 	//
 	// - **true**: enables cross-zone load balancing (default).
@@ -245,6 +248,10 @@ func (s *CreateServerGroupRequest) GetConnectionDrainConfig() *CreateServerGroup
 	return s.ConnectionDrainConfig
 }
 
+func (s *CreateServerGroupRequest) GetConnectionSettings() []*CreateServerGroupRequestConnectionSettings {
+	return s.ConnectionSettings
+}
+
 func (s *CreateServerGroupRequest) GetCrossZoneEnabled() *bool {
 	return s.CrossZoneEnabled
 }
@@ -320,6 +327,11 @@ func (s *CreateServerGroupRequest) SetClientToken(v string) *CreateServerGroupRe
 
 func (s *CreateServerGroupRequest) SetConnectionDrainConfig(v *CreateServerGroupRequestConnectionDrainConfig) *CreateServerGroupRequest {
 	s.ConnectionDrainConfig = v
+	return s
+}
+
+func (s *CreateServerGroupRequest) SetConnectionSettings(v []*CreateServerGroupRequestConnectionSettings) *CreateServerGroupRequest {
+	s.ConnectionSettings = v
 	return s
 }
 
@@ -414,6 +426,15 @@ func (s *CreateServerGroupRequest) Validate() error {
 			return err
 		}
 	}
+	if s.ConnectionSettings != nil {
+		for _, item := range s.ConnectionSettings {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.HealthCheckConfig != nil {
 		if err := s.HealthCheckConfig.Validate(); err != nil {
 			return err
@@ -496,6 +517,47 @@ func (s *CreateServerGroupRequestConnectionDrainConfig) SetConnectionDrainTimeou
 }
 
 func (s *CreateServerGroupRequestConnectionDrainConfig) Validate() error {
+	return dara.Validate(s)
+}
+
+type CreateServerGroupRequestConnectionSettings struct {
+	// example:
+	//
+	// RequestTimeout
+	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// example:
+	//
+	// 600
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+}
+
+func (s CreateServerGroupRequestConnectionSettings) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateServerGroupRequestConnectionSettings) GoString() string {
+	return s.String()
+}
+
+func (s *CreateServerGroupRequestConnectionSettings) GetKey() *string {
+	return s.Key
+}
+
+func (s *CreateServerGroupRequestConnectionSettings) GetValue() *string {
+	return s.Value
+}
+
+func (s *CreateServerGroupRequestConnectionSettings) SetKey(v string) *CreateServerGroupRequestConnectionSettings {
+	s.Key = &v
+	return s
+}
+
+func (s *CreateServerGroupRequestConnectionSettings) SetValue(v string) *CreateServerGroupRequestConnectionSettings {
+	s.Value = &v
+	return s
+}
+
+func (s *CreateServerGroupRequestConnectionSettings) Validate() error {
 	return dara.Validate(s)
 }
 

@@ -718,7 +718,7 @@ func (client *Client) CreateHealthCheckTemplateWithContext(ctx context.Context, 
 //
 // Description:
 //
-// The **CreateListener*	- operation is asynchronous. The system returns a request ID, but the HTTP, HTTPS, or QUIC listener is not yet created. The creation task is still running in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the creation status of the HTTP, HTTPS, or QUIC listener:
+// The **CreateListener*	- operation is asynchronous. The system returns a request ID, but the HTTP, HTTPS, or QUIC listener is not yet created. The creation task is still running in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the creation status of the HTTP, HTTPS, or QUIC listener:
 //
 // - If the HTTP, HTTPS, or QUIC listener is in the **Provisioning*	- state, the listener is being created.
 //
@@ -751,6 +751,10 @@ func (client *Client) CreateListenerWithContext(ctx context.Context, request *Cr
 
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.ConnectTimeout) {
+		query["ConnectTimeout"] = request.ConnectTimeout
 	}
 
 	if !dara.IsNil(request.DefaultActions) {
@@ -1216,6 +1220,10 @@ func (client *Client) CreateServerGroupWithContext(ctx context.Context, request 
 
 	if !dara.IsNil(request.ConnectionDrainConfig) {
 		query["ConnectionDrainConfig"] = request.ConnectionDrainConfig
+	}
+
+	if !dara.IsNil(request.ConnectionSettings) {
+		query["ConnectionSettings"] = request.ConnectionSettings
 	}
 
 	if !dara.IsNil(request.CrossZoneEnabled) {
@@ -2281,15 +2289,15 @@ func (client *Client) DissociateAclsFromListenerWithContext(ctx context.Context,
 
 // Summary:
 //
-// Dissociates one or more additional certificates from a listener.
+// Dissociates additional certificates from a listener.
 //
 // Description:
 //
-// *DissociateAdditionalCertificatesFromListener*	- is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call [](t2324486.xdita#)to query the status of the dissociation task:
+// *DissociateAdditionalCertificatesFromListener*	- is an asynchronous operation. After you call this operation, the system returns a request ID, but the additional certificates are not immediately dissociated. The dissociation task is still running in the background. You can call [ListListenerCertificates](https://help.aliyun.com/document_detail/214354.html) to query the dissociation status of the additional certificates:
 //
-// - If an additional certificate is in the **Dissociating*	- state, the dissociation is in progress.
+// - If the status of an additional certificate is **Dissociating**, the certificate is being dissociated.
 //
-// - If an additional certificate is in the **Dissociated*	- state, the dissociation is complete.
+// - If the status of an additional certificate is **Dissociated**, the certificate is dissociated.
 //
 // @param request - DissociateAdditionalCertificatesFromListenerRequest
 //
@@ -4676,13 +4684,13 @@ func (client *Client) UpdateAclAttributeWithContext(ctx context.Context, request
 //
 // Description:
 //
-// - Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the `Active` state and have a normal business status (`Normal`).
+// - Only Standard Edition and WAF-enhanced Edition instances that use the new architecture (ALB on NLB) are supported. The instance must be in the `Active` state and have a normal business status (`Normal`).
 //
-// - When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.
+// - When you change the IP address version to dual-stack, the vSwitches attached to the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.
 //
-// - When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.
+// - When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 public network bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.
 //
-// - When the IP address version is actually changed, the system executes the change asynchronously and returns a `JobId`. Call the [ListAsynJobs](https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs) operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.
+// - When the IP address version is actually changed, the system executes the change asynchronously and returns a `JobId`. You can call the [ListAsynJobs](https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs) operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.
 //
 // @param request - UpdateAddressIpVersionRequest
 //
@@ -4875,6 +4883,10 @@ func (client *Client) UpdateListenerAttributeWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.ConnectTimeout) {
+		query["ConnectTimeout"] = request.ConnectTimeout
 	}
 
 	if !dara.IsNil(request.DefaultActions) {
@@ -5556,6 +5568,10 @@ func (client *Client) UpdateServerGroupAttributeWithContext(ctx context.Context,
 
 	if !dara.IsNil(request.ConnectionDrainConfig) {
 		query["ConnectionDrainConfig"] = request.ConnectionDrainConfig
+	}
+
+	if !dara.IsNil(request.ConnectionSettings) {
+		query["ConnectionSettings"] = request.ConnectionSettings
 	}
 
 	if !dara.IsNil(request.CrossZoneEnabled) {

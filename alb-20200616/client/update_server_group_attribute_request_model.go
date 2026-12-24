@@ -13,6 +13,8 @@ type iUpdateServerGroupAttributeRequest interface {
 	GetClientToken() *string
 	SetConnectionDrainConfig(v *UpdateServerGroupAttributeRequestConnectionDrainConfig) *UpdateServerGroupAttributeRequest
 	GetConnectionDrainConfig() *UpdateServerGroupAttributeRequestConnectionDrainConfig
+	SetConnectionSettings(v []*UpdateServerGroupAttributeRequestConnectionSettings) *UpdateServerGroupAttributeRequest
+	GetConnectionSettings() []*UpdateServerGroupAttributeRequestConnectionSettings
 	SetCrossZoneEnabled(v bool) *UpdateServerGroupAttributeRequest
 	GetCrossZoneEnabled() *bool
 	SetDryRun(v bool) *UpdateServerGroupAttributeRequest
@@ -62,6 +64,8 @@ type UpdateServerGroupAttributeRequest struct {
 	//
 	// > - Server groups of the server type and IP type support connection draining. Function Compute types do not support it.
 	ConnectionDrainConfig *UpdateServerGroupAttributeRequestConnectionDrainConfig `json:"ConnectionDrainConfig,omitempty" xml:"ConnectionDrainConfig,omitempty" type:"Struct"`
+	// The server group connection settings.
+	ConnectionSettings []*UpdateServerGroupAttributeRequestConnectionSettings `json:"ConnectionSettings,omitempty" xml:"ConnectionSettings,omitempty" type:"Repeated"`
 	// Specifies whether to enable cross-AZ load balancing for the server group. Valid values:
 	//
 	// - **true**: enables cross-AZ load balancing (default).
@@ -182,6 +186,10 @@ func (s *UpdateServerGroupAttributeRequest) GetConnectionDrainConfig() *UpdateSe
 	return s.ConnectionDrainConfig
 }
 
+func (s *UpdateServerGroupAttributeRequest) GetConnectionSettings() []*UpdateServerGroupAttributeRequestConnectionSettings {
+	return s.ConnectionSettings
+}
+
 func (s *UpdateServerGroupAttributeRequest) GetCrossZoneEnabled() *bool {
 	return s.CrossZoneEnabled
 }
@@ -241,6 +249,11 @@ func (s *UpdateServerGroupAttributeRequest) SetClientToken(v string) *UpdateServ
 
 func (s *UpdateServerGroupAttributeRequest) SetConnectionDrainConfig(v *UpdateServerGroupAttributeRequestConnectionDrainConfig) *UpdateServerGroupAttributeRequest {
 	s.ConnectionDrainConfig = v
+	return s
+}
+
+func (s *UpdateServerGroupAttributeRequest) SetConnectionSettings(v []*UpdateServerGroupAttributeRequestConnectionSettings) *UpdateServerGroupAttributeRequest {
+	s.ConnectionSettings = v
 	return s
 }
 
@@ -315,6 +328,15 @@ func (s *UpdateServerGroupAttributeRequest) Validate() error {
 			return err
 		}
 	}
+	if s.ConnectionSettings != nil {
+		for _, item := range s.ConnectionSettings {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.HealthCheckConfig != nil {
 		if err := s.HealthCheckConfig.Validate(); err != nil {
 			return err
@@ -386,6 +408,57 @@ func (s *UpdateServerGroupAttributeRequestConnectionDrainConfig) SetConnectionDr
 }
 
 func (s *UpdateServerGroupAttributeRequestConnectionDrainConfig) Validate() error {
+	return dara.Validate(s)
+}
+
+type UpdateServerGroupAttributeRequestConnectionSettings struct {
+	// The name of the supported setting. Maximum length: 256 characters. Valid values:
+	//
+	// - **RequestTimeout**: The request timeout period. This specifies the timeout period for Application Load Balancer (ALB) to read a response from the backend server. This timeout period applies only between two consecutive read operations, not the entire response transmission procedure. If the backend server does not respond within the timeout period, the load balancer stops waiting and returns an HTTP 504 error code to the client.
+	//
+	// > You can apply for a quota increase to extend the request timeout period to a maximum of 3,600 seconds.
+	//
+	// example:
+	//
+	// RequestTimeout
+	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The value of the setting. Maximum length: 1,024 characters. Valid values:
+	//
+	// - **RequestTimeout**: 1 to 600. Unit: seconds. Default value: the request timeout period at the listener level.
+	//
+	// example:
+	//
+	// 600
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+}
+
+func (s UpdateServerGroupAttributeRequestConnectionSettings) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdateServerGroupAttributeRequestConnectionSettings) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateServerGroupAttributeRequestConnectionSettings) GetKey() *string {
+	return s.Key
+}
+
+func (s *UpdateServerGroupAttributeRequestConnectionSettings) GetValue() *string {
+	return s.Value
+}
+
+func (s *UpdateServerGroupAttributeRequestConnectionSettings) SetKey(v string) *UpdateServerGroupAttributeRequestConnectionSettings {
+	s.Key = &v
+	return s
+}
+
+func (s *UpdateServerGroupAttributeRequestConnectionSettings) SetValue(v string) *UpdateServerGroupAttributeRequestConnectionSettings {
+	s.Value = &v
+	return s
+}
+
+func (s *UpdateServerGroupAttributeRequestConnectionSettings) Validate() error {
 	return dara.Validate(s)
 }
 

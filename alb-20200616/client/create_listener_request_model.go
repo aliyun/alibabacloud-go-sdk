@@ -17,6 +17,8 @@ type iCreateListenerRequest interface {
 	GetCertificates() []*CreateListenerRequestCertificates
 	SetClientToken(v string) *CreateListenerRequest
 	GetClientToken() *string
+	SetConnectTimeout(v int32) *CreateListenerRequest
+	GetConnectTimeout() *int32
 	SetDefaultActions(v []*CreateListenerRequestDefaultActions) *CreateListenerRequest
 	GetDefaultActions() []*CreateListenerRequestDefaultActions
 	SetDryRun(v bool) *CreateListenerRequest
@@ -52,35 +54,41 @@ type CreateListenerRequest struct {
 	CaCertificates []*CreateListenerRequestCaCertificates `json:"CaCertificates,omitempty" xml:"CaCertificates,omitempty" type:"Repeated"`
 	// Specifies whether to enable mutual authentication. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: enables mutual authentication.
 	//
-	// - **false*	- (default): no.
+	// - **false*	- (default): disables mutual authentication.
 	//
 	// example:
 	//
 	// false
 	CaEnabled *bool `json:"CaEnabled,omitempty" xml:"CaEnabled,omitempty"`
-	// The certificate list.
+	// The certificate list information.
 	Certificates []*CreateListenerRequestCertificates `json:"Certificates,omitempty" xml:"Certificates,omitempty" type:"Repeated"`
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can generate the parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.
+	// You can generate a value for this parameter from your client to ensure that the value is unique among different requests. The client token only supports ASCII characters.
 	//
-	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is unique.
+	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is different.
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-426655440000
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// The connection timeout period between ALB and the backend server. Unit: seconds. Valid values: 5 to 120. Default value: 5. If the timeout period is exceeded, an HTTP 502 error code is recorded and the system retries the next backend server. Set this value greater than the health check timeout period.
+	//
+	// example:
+	//
+	// 5
+	ConnectTimeout *int32 `json:"ConnectTimeout,omitempty" xml:"ConnectTimeout,omitempty"`
 	// The list of rule actions.
 	//
 	// This parameter is required.
 	DefaultActions []*CreateListenerRequestDefaultActions `json:"DefaultActions,omitempty" xml:"DefaultActions,omitempty" type:"Repeated"`
 	// Specifies whether to perform a dry run. Valid values:
 	//
-	// - **true**: performs a dry run and does not create the listener. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the `DryRunOperation` error code.
+	// - **true**: performs a dry run and does not create the listener. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the dry run, an error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
 	//
-	// - **false*	- (default): performs a dry run and sends the request. If the request passes the dry run, the system returns an HTTP 2xx status code and creates the listener.
+	// - **false*	- (default): sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.
 	//
 	// example:
 	//
@@ -96,7 +104,7 @@ type CreateListenerRequest struct {
 	//
 	// true
 	GzipEnabled *bool `json:"GzipEnabled,omitempty" xml:"GzipEnabled,omitempty"`
-	// Specifies whether to enable `HTTP/2`. Valid values:
+	// Specifies whether to enable the `HTTP/2` feature. Valid values:
 	//
 	// - **true*	- (default): yes.
 	//
@@ -114,7 +122,7 @@ type CreateListenerRequest struct {
 	//
 	// Default value: **15**.
 	//
-	// If there is no access request within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request arrives.
+	// If no access request is received within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request arrives.
 	//
 	// > You can apply to increase the quota to extend the maximum idle connection timeout period to 3,600 seconds.
 	//
@@ -124,7 +132,7 @@ type CreateListenerRequest struct {
 	IdleTimeout *int32 `json:"IdleTimeout,omitempty" xml:"IdleTimeout,omitempty"`
 	// The custom name of the listener.
 	//
-	// The name must be 2 to 256 characters in length, and can contain letters, digits, Chinese characters, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+	// The name must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
 	//
 	// example:
 	//
@@ -150,7 +158,7 @@ type CreateListenerRequest struct {
 	//
 	// HTTP
 	ListenerProtocol *string `json:"ListenerProtocol,omitempty" xml:"ListenerProtocol,omitempty"`
-	// The instance ID of the application load balancing instance.
+	// The instance ID of the Application Load Balancing (ALB).
 	//
 	// This parameter is required.
 	//
@@ -166,7 +174,7 @@ type CreateListenerRequest struct {
 	//
 	// Default value: **60**.
 	//
-	// If there is no response from the backend server within the timeout period, load balancing stops waiting and returns an `HTTP 504` error code to the client.
+	// If the backend server does not return a response within the timeout period, load balancing stops waiting and returns an `HTTP 504` error code to the client.
 	//
 	// > You can apply to increase the quota to extend the maximum request timeout period to 3,600 seconds.
 	//
@@ -186,7 +194,7 @@ type CreateListenerRequest struct {
 	SecurityPolicyId *string `json:"SecurityPolicyId,omitempty" xml:"SecurityPolicyId,omitempty"`
 	// The tags.
 	Tag []*CreateListenerRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The X-Forwarded-For configuration.
+	// The configuration of the X-Forwarded-For header fields.
 	XForwardedForConfig *CreateListenerRequestXForwardedForConfig `json:"XForwardedForConfig,omitempty" xml:"XForwardedForConfig,omitempty" type:"Struct"`
 }
 
@@ -212,6 +220,10 @@ func (s *CreateListenerRequest) GetCertificates() []*CreateListenerRequestCertif
 
 func (s *CreateListenerRequest) GetClientToken() *string {
 	return s.ClientToken
+}
+
+func (s *CreateListenerRequest) GetConnectTimeout() *int32 {
+	return s.ConnectTimeout
 }
 
 func (s *CreateListenerRequest) GetDefaultActions() []*CreateListenerRequestDefaultActions {
@@ -287,6 +299,11 @@ func (s *CreateListenerRequest) SetCertificates(v []*CreateListenerRequestCertif
 
 func (s *CreateListenerRequest) SetClientToken(v string) *CreateListenerRequest {
 	s.ClientToken = &v
+	return s
+}
+
+func (s *CreateListenerRequest) SetConnectTimeout(v int32) *CreateListenerRequest {
+	s.ConnectTimeout = &v
 	return s
 }
 
@@ -413,7 +430,7 @@ func (s *CreateListenerRequest) Validate() error {
 type CreateListenerRequestCaCertificates struct {
 	// The ID of the CA certificate.
 	//
-	// > This parameter is required when the **CaEnabled*	- parameter is set to **true**.
+	// > This parameter is required when **CaEnabled*	- is set to **true**.
 	//
 	// example:
 	//
@@ -445,9 +462,9 @@ func (s *CreateListenerRequestCaCertificates) Validate() error {
 type CreateListenerRequestCertificates struct {
 	// The ID of the default certificate. You can add only one default server certificate.
 	//
-	// > - This parameter is required when the **ListenerProtocol*	- parameter is set to **HTTPS*	- or **QUIC**.
+	// > - This parameter is required when **ListenerProtocol*	- is set to **HTTPS*	- or **QUIC**.
 	//
-	// > - To add more server certificates, call the [AssociateAdditionalCertificatesWithListener](https://help.aliyun.com/document_detail/2254830.html) operation to configure additional certificates after the listener is created.
+	// > - To add more server certificates, call [AssociateAdditionalCertificatesWithListener](https://help.aliyun.com/document_detail/2254830.html) to configure additional certificates after the listener is created.
 	//
 	// example:
 	//
@@ -477,11 +494,13 @@ func (s *CreateListenerRequestCertificates) Validate() error {
 }
 
 type CreateListenerRequestDefaultActions struct {
-	// The configuration for the forward action. You can add up to 20 forward action configurations.
+	// The configuration for the forward action. You can add up to 20 configurations for forward actions.
 	//
 	// This parameter is required.
 	ForwardGroupConfig *CreateListenerRequestDefaultActionsForwardGroupConfig `json:"ForwardGroupConfig,omitempty" xml:"ForwardGroupConfig,omitempty" type:"Struct"`
-	// The action type. You can add only one action type. Valid values: **ForwardGroup**: forwards requests to multiple server groups.
+	// The action type. You can specify only one action type.
+	//
+	// Valid values: **ForwardGroup**, which indicates that requests are forwarded to multiple server groups.
 	//
 	// This parameter is required.
 	//
@@ -527,7 +546,7 @@ func (s *CreateListenerRequestDefaultActions) Validate() error {
 }
 
 type CreateListenerRequestDefaultActionsForwardGroupConfig struct {
-	// The destination server group tuples for forwarding.
+	// The destination server tuples for forwarding.
 	//
 	// This parameter is required.
 	ServerGroupTuples []*CreateListenerRequestDefaultActionsForwardGroupConfigServerGroupTuples `json:"ServerGroupTuples,omitempty" xml:"ServerGroupTuples,omitempty" type:"Repeated"`
@@ -649,13 +668,13 @@ func (s *CreateListenerRequestQuicConfig) Validate() error {
 }
 
 type CreateListenerRequestTag struct {
-	// The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+	// The tag key. The key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
 	//
 	// example:
 	//
 	// env
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+	// The tag value. The value can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
 	//
 	// example:
 	//
@@ -694,9 +713,7 @@ func (s *CreateListenerRequestTag) Validate() error {
 }
 
 type CreateListenerRequestXForwardedForConfig struct {
-	// The custom header name. This parameter takes effect only when **XForwardedForClientCertClientVerifyEnabled*	- is set to **true**.
-	//
-	// The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
+	// The custom header name. This parameter takes effect only when **XForwardedForClientCertClientVerifyEnabled*	- is set to **true**. The value must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
 	//
 	// > This parameter is supported only by HTTPS listeners.
 	//
@@ -704,7 +721,7 @@ type CreateListenerRequestXForwardedForConfig struct {
 	//
 	// test_client-verify-alias_123456
 	XForwardedForClientCertClientVerifyAlias *string `json:"XForwardedForClientCertClientVerifyAlias,omitempty" xml:"XForwardedForClientCertClientVerifyAlias,omitempty"`
-	// Specifies whether to use the `X-Forwarded-Clientcert-clientverify` header to obtain the verification result of the client certificate that is used to access the load balancing instance. Valid values:
+	// Specifies whether to use the `X-Forwarded-Clientcert-clientverify` header field to obtain the verification result of the client certificate that accesses the load balancing instance. Valid values:
 	//
 	// - **true**: yes.
 	//
@@ -716,9 +733,7 @@ type CreateListenerRequestXForwardedForConfig struct {
 	//
 	// true
 	XForwardedForClientCertClientVerifyEnabled *bool `json:"XForwardedForClientCertClientVerifyEnabled,omitempty" xml:"XForwardedForClientCertClientVerifyEnabled,omitempty"`
-	// The custom header name. This parameter takes effect only when **XForwardedForClientCertFingerprintEnabled*	- is set to **true**.
-	//
-	// The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
+	// The custom header name. This parameter takes effect only when **XForwardedForClientCertFingerprintEnabled*	- is set to **true**. The value must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
 	//
 	// > This parameter is supported only by HTTPS listeners.
 	//
@@ -726,7 +741,7 @@ type CreateListenerRequestXForwardedForConfig struct {
 	//
 	// test_finger-print-alias_123456
 	XForwardedForClientCertFingerprintAlias *string `json:"XForwardedForClientCertFingerprintAlias,omitempty" xml:"XForwardedForClientCertFingerprintAlias,omitempty"`
-	// Specifies whether to use the `X-Forwarded-Clientcert-fingerprint` header to obtain the fingerprint of the client certificate that is used to access the load balancing instance. Valid values:
+	// Specifies whether to use the `X-Forwarded-Clientcert-fingerprint` header field to obtain the fingerprint of the client certificate that accesses the load balancing instance. Valid values:
 	//
 	// - **true**: yes.
 	//
@@ -738,9 +753,7 @@ type CreateListenerRequestXForwardedForConfig struct {
 	//
 	// true
 	XForwardedForClientCertFingerprintEnabled *bool `json:"XForwardedForClientCertFingerprintEnabled,omitempty" xml:"XForwardedForClientCertFingerprintEnabled,omitempty"`
-	// The custom header name. This parameter takes effect only when **XForwardedForClientCertIssuerDNEnabled*	- is set to **true**.
-	//
-	// The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
+	// The custom header name. This parameter takes effect only when **XForwardedForClientCertIssuerDNEnabled*	- is set to **true**. The value must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
 	//
 	// > This parameter is supported only by HTTPS listeners.
 	//
@@ -748,7 +761,7 @@ type CreateListenerRequestXForwardedForConfig struct {
 	//
 	// test_issue-dn-alias_123456
 	XForwardedForClientCertIssuerDNAlias *string `json:"XForwardedForClientCertIssuerDNAlias,omitempty" xml:"XForwardedForClientCertIssuerDNAlias,omitempty"`
-	// Specifies whether to use the `X-Forwarded-Clientcert-issuerdn` header to obtain the issuer information of the client certificate that is used to access the load balancing instance. Valid values:
+	// Specifies whether to use the `X-Forwarded-Clientcert-issuerdn` header field to obtain the issuer information of the client certificate that accesses the load balancing instance. Valid values:
 	//
 	// - **true**: yes.
 	//
@@ -760,9 +773,7 @@ type CreateListenerRequestXForwardedForConfig struct {
 	//
 	// true
 	XForwardedForClientCertIssuerDNEnabled *bool `json:"XForwardedForClientCertIssuerDNEnabled,omitempty" xml:"XForwardedForClientCertIssuerDNEnabled,omitempty"`
-	// The custom header name. This parameter takes effect only when **XForwardedForClientCertSubjectDNEnabled*	- is set to **true**.
-	//
-	// The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
+	// The custom header name. This parameter takes effect only when **XForwardedForClientCertSubjectDNEnabled*	- is set to **true**. The value must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
 	//
 	// > This parameter is supported only by HTTPS listeners.
 	//
@@ -770,7 +781,7 @@ type CreateListenerRequestXForwardedForConfig struct {
 	//
 	// test_subject-dn-alias_123456
 	XForwardedForClientCertSubjectDNAlias *string `json:"XForwardedForClientCertSubjectDNAlias,omitempty" xml:"XForwardedForClientCertSubjectDNAlias,omitempty"`
-	// Specifies whether to use the `X-Forwarded-Clientcert-subjectdn` header to obtain the subject information of the client certificate that is used to access the load balancing instance. Valid values:
+	// Specifies whether to use the `X-Forwarded-Clientcert-subjectdn` header field to obtain the subject information of the client certificate that accesses the load balancing instance. Valid values:
 	//
 	// - **true**: yes.
 	//
@@ -782,7 +793,7 @@ type CreateListenerRequestXForwardedForConfig struct {
 	//
 	// true
 	XForwardedForClientCertSubjectDNEnabled *bool `json:"XForwardedForClientCertSubjectDNEnabled,omitempty" xml:"XForwardedForClientCertSubjectDNEnabled,omitempty"`
-	// Specifies whether to allow ALB to obtain the real IP address of the client from the X-Forwarded-For header. Valid values:
+	// Specifies whether to allow ALB to retrieve the real client IP address from the `X-Forwarded-For` header field. Valid values:
 	//
 	// - **true**: yes.
 	//
@@ -796,13 +807,13 @@ type CreateListenerRequestXForwardedForConfig struct {
 	XForwardedForClientSourceIpsEnabled *bool `json:"XForwardedForClientSourceIpsEnabled,omitempty" xml:"XForwardedForClientSourceIpsEnabled,omitempty"`
 	// The trusted proxy IP addresses.
 	//
-	// Application Load Balancing (ALB) traverses the `X-Forwarded-For` header from back to front and selects the first IP address that is not in the trusted IP address list as the real IP address of the client. This IP address is used for source IP address-based throttling.
+	// Application Load Balancing (ALB) traverses the `X-Forwarded-For` header field from back to front and selects the first IP address that is not in the trusted IP address list as the real client IP address. This IP address is used for source IP address-based rate limiting.
 	//
 	// example:
 	//
 	// 10.1.1.0/24
 	XForwardedForClientSourceIpsTrusted *string `json:"XForwardedForClientSourceIpsTrusted,omitempty" xml:"XForwardedForClientSourceIpsTrusted,omitempty"`
-	// Specifies whether to use the `X-Forwarded-Client-srcport` header to obtain the port of the client that accesses the load balancing instance. Valid values:
+	// Specifies whether to use the `X-Forwarded-Client-srcport` header field to obtain the port of the client that accesses the load balancing instance. Valid values:
 	//
 	// - **true**: yes.
 	//
@@ -814,15 +825,15 @@ type CreateListenerRequestXForwardedForConfig struct {
 	//
 	// true
 	XForwardedForClientSrcPortEnabled *bool `json:"XForwardedForClientSrcPortEnabled,omitempty" xml:"XForwardedForClientSrcPortEnabled,omitempty"`
-	// Specifies whether to use the `X-Forwarded-For` header to obtain the real IP address of the client. Valid values:
+	// Specifies whether to use the `X-Forwarded-For` header field to obtain the real IP address of the client. Valid values:
 	//
 	// - **true*	- (default): yes.
 	//
 	// - **false**: no.
 	//
-	// > 1. If you set this parameter to **true**, the default value of **XForwardedForProcessingMode*	- is **append**. You can change the value to **remove**.
+	// > 1. If you set this parameter to **true**, the default value of **XForwardedForProcessingMode*	- is **append**, and you can change it to **remove**.
 	//
-	// > 2. If you set this parameter to **false**, ALB retains the `X-Forwarded-For` header before forwarding the request to the backend server and does not perform additional processing.
+	// > 2. If you set this parameter to **false**, ALB retains the `X-Forwarded-For` header field before sending the request to the backend server and does not perform additional processing.
 	//
 	// > 3. This parameter is supported by HTTP and HTTPS listeners.
 	//
@@ -830,7 +841,7 @@ type CreateListenerRequestXForwardedForConfig struct {
 	//
 	// true
 	XForwardedForEnabled *bool `json:"XForwardedForEnabled,omitempty" xml:"XForwardedForEnabled,omitempty"`
-	// Specifies whether to use the `X-Forwarded-Host` header to obtain the domain name of the client that accesses the load balancing instance. Valid values:
+	// Specifies whether to use the `X-Forwarded-Host` header field to obtain the domain name of the client that accesses the load balancing instance. Valid values:
 	//
 	// - **true**: yes.
 	//
@@ -842,15 +853,15 @@ type CreateListenerRequestXForwardedForConfig struct {
 	//
 	// false
 	XForwardedForHostEnabled *bool `json:"XForwardedForHostEnabled,omitempty" xml:"XForwardedForHostEnabled,omitempty"`
-	// The processing mode of the `X-Forwarded-For` header. This parameter takes effect only when **XForwardedForEnabled*	- is set to **true**. Valid values:
+	// The processing mode of the `X-Forwarded-For` header field. This parameter takes effect only when **XForwardedForEnabled*	- is set to **true**. Valid values:
 	//
 	// - **append*	- (default): appends the IP address.
 	//
-	// - **remove**: removes the header.
+	// - **remove**: removes the header field.
 	//
-	// > 1. If you set this parameter to **append**, ALB adds the IP address of the last hop to the `X-Forwarded-For` header before forwarding the request to the backend server.
+	// > 1. If you set this parameter to **append**, the IP address of the last hop is added to the `X-Forwarded-For` header field before the request is sent to the backend server.
 	//
-	// > 2. If you set this parameter to **remove**, ALB removes the `X-Forwarded-For` header before forwarding the request to the backend server, regardless of whether the request contains the `X-Forwarded-For` header.
+	// > 2. If you set this parameter to **remove**, the `X-Forwarded-For` header field is removed before the request is sent to the backend server, regardless of whether the request carries the `X-Forwarded-For` header field.
 	//
 	// > 3. This parameter is supported by HTTP and HTTPS listeners.
 	//
@@ -858,7 +869,7 @@ type CreateListenerRequestXForwardedForConfig struct {
 	//
 	// append
 	XForwardedForProcessingMode *string `json:"XForwardedForProcessingMode,omitempty" xml:"XForwardedForProcessingMode,omitempty"`
-	// Specifies whether to use the `X-Forwarded-Proto` header to obtain the listener protocol of the load balancing instance. Valid values:
+	// Specifies whether to use the `X-Forwarded-Proto` header field to obtain the listener protocol of the load balancing instance. Valid values:
 	//
 	// - **true**: yes.
 	//
@@ -870,7 +881,7 @@ type CreateListenerRequestXForwardedForConfig struct {
 	//
 	// false
 	XForwardedForProtoEnabled *bool `json:"XForwardedForProtoEnabled,omitempty" xml:"XForwardedForProtoEnabled,omitempty"`
-	// Specifies whether to use the `SLB-ID` header to obtain the instance ID of the load balancing instance. Valid values:
+	// Specifies whether to use the `SLB-ID` header field to obtain the instance ID of the load balancing. Valid values:
 	//
 	// - **true**: yes.
 	//
@@ -882,7 +893,7 @@ type CreateListenerRequestXForwardedForConfig struct {
 	//
 	// false
 	XForwardedForSLBIdEnabled *bool `json:"XForwardedForSLBIdEnabled,omitempty" xml:"XForwardedForSLBIdEnabled,omitempty"`
-	// Specifies whether to use the `X-Forwarded-Port` header to obtain the listener port of the load balancing instance. Valid values:
+	// Specifies whether to use the `X-Forwarded-Port` header field to obtain the listener port of the load balancing instance. Valid values:
 	//
 	// - **true**: yes.
 	//

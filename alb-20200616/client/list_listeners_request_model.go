@@ -28,11 +28,11 @@ type ListListenersRequest struct {
 	ListenerIds []*string `json:"ListenerIds,omitempty" xml:"ListenerIds,omitempty" type:"Repeated"`
 	// The listener protocol used for filtering. Valid values:
 	//
-	// - **HTTP**: The protocol type is HTTP.
+	// - **HTTP**: The Protocol Type is HTTP.
 	//
-	// - **HTTPS**: The protocol type is HTTPS.
+	// - **HTTPS**: The Protocol Type is HTTPS.
 	//
-	// - **QUIC**: The protocol type is QUIC.
+	// - **QUIC**: The Protocol Type is QUIC.
 	//
 	// example:
 	//
@@ -40,17 +40,17 @@ type ListListenersRequest struct {
 	ListenerProtocol *string `json:"ListenerProtocol,omitempty" xml:"ListenerProtocol,omitempty"`
 	// The Application Load Balancing instance IDs. You can specify up to 20 instance IDs.
 	LoadBalancerIds []*string `json:"LoadBalancerIds,omitempty" xml:"LoadBalancerIds,omitempty" type:"Repeated"`
-	// The maximum number of entries to return in a single call. This parameter is optional. Valid values: **1*	- to **100**. Default value: **20**.
+	// The maximum number of entries to return for a single request. This parameter is optional. Valid values: **1*	- to **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that indicates whether a subsequent query is available. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - Leave this parameter empty for the first query or when no subsequent query is required.
+	// - For the first query and when there is no next query, you do not need to specify this parameter.
 	//
-	// - For a subsequent query, set this parameter to the **NextToken*	- value returned by the previous API call.
+	// - If there is a next query, set the value to the **NextToken*	- value returned by the previous API call.
 	//
 	// example:
 	//
@@ -136,13 +136,13 @@ func (s *ListListenersRequest) Validate() error {
 }
 
 type ListListenersRequestTag struct {
-	// The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+	// The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// example:
 	//
 	// env
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+	// The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// example:
 	//
