@@ -74,7 +74,7 @@ type QueryFigureClustersRequest struct {
 	//
 	// test-project
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The field used for sorting. By default, this parameter is left empty, which indicates that the results are sorted by cluster ID.
+	// The field by which to sort. By default, this parameter is empty, which indicates that the results are sorted by cluster ID.
 	//
 	// example:
 	//

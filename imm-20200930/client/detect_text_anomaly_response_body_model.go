@@ -16,17 +16,17 @@ type iDetectTextAnomalyResponseBody interface {
 }
 
 type DetectTextAnomalyResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 91AC8C98-0F36-49D2-8290-742E24DF*****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the text contains anomalies. Valid values:
+	// Indicates whether the text content is compliant. Valid values:
 	//
-	// 	- pass: the text does not contain anomalies.
+	// - pass: Compliant.
 	//
-	// 	- block: the text contains anomalies.
+	// - block: Non-compliant.
 	//
 	// example:
 	//

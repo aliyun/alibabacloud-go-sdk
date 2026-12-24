@@ -28,50 +28,14 @@ type iGetDocumentAnalysisOption interface {
 }
 
 type GetDocumentAnalysisOption struct {
-	// Specifies whether to retrieve chapter-by-chapter summaries of the document.
-	//
-	// example:
-	//
-	// false
-	ChapterSummary *bool `json:"ChapterSummary,omitempty" xml:"ChapterSummary,omitempty"`
-	// The options for retrieving chapter-by-chapter summaries of the document.
+	ChapterSummary       *bool                           `json:"ChapterSummary,omitempty" xml:"ChapterSummary,omitempty"`
 	ChapterSummaryOption *DocumentChapterSummarizeOption `json:"ChapterSummaryOption,omitempty" xml:"ChapterSummaryOption,omitempty"`
-	// Specifies whether to retrieve images extracted from the document, such as pictures, tables, and formulas.
-	//
-	// example:
-	//
-	// false
-	Images *bool `json:"Images,omitempty" xml:"Images,omitempty"`
-	// Specifies whether to retrieve keywords.
-	//
-	// example:
-	//
-	// false
-	Keyword *bool `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// Specifies whether to retrieve the layout.jsonl file.
-	//
-	// example:
-	//
-	// false
-	Layouts *bool `json:"Layouts,omitempty" xml:"Layouts,omitempty"`
-	// Specifies whether to retrieve the document reading guide results.
-	//
-	// example:
-	//
-	// false
-	Narrator *bool `json:"Narrator,omitempty" xml:"Narrator,omitempty"`
-	// Specifies whether to retrieve the generated questions and corresponding answers.
-	//
-	// example:
-	//
-	// false
-	Question *bool `json:"Question,omitempty" xml:"Question,omitempty"`
-	// Specifies whether to retrieve the full-text summary.
-	//
-	// example:
-	//
-	// true
-	Summary *bool `json:"Summary,omitempty" xml:"Summary,omitempty"`
+	Images               *bool                           `json:"Images,omitempty" xml:"Images,omitempty"`
+	Keyword              *bool                           `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
+	Layouts              *bool                           `json:"Layouts,omitempty" xml:"Layouts,omitempty"`
+	Narrator             *bool                           `json:"Narrator,omitempty" xml:"Narrator,omitempty"`
+	Question             *bool                           `json:"Question,omitempty" xml:"Question,omitempty"`
+	Summary              *bool                           `json:"Summary,omitempty" xml:"Summary,omitempty"`
 }
 
 func (s GetDocumentAnalysisOption) String() string {

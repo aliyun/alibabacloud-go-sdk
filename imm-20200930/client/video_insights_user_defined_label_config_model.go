@@ -18,20 +18,9 @@ type iVideoInsightsUserDefinedLabelConfig interface {
 }
 
 type VideoInsightsUserDefinedLabelConfig struct {
-	// Specifies whether to enable custom labels.
-	//
-	// example:
-	//
-	// false
-	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The list of custom labels.
+	Enable *bool            `json:"Enable,omitempty" xml:"Enable,omitempty"`
 	Labels []*InsightsLabel `json:"Labels,omitempty" xml:"Labels,omitempty" type:"Repeated"`
-	// The custom label matching mode. The SDK passes this as an optional string.
-	//
-	// example:
-	//
-	// Enhanced
-	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	Mode   *string          `json:"Mode,omitempty" xml:"Mode,omitempty"`
 }
 
 func (s VideoInsightsUserDefinedLabelConfig) String() string {

@@ -138,7 +138,7 @@ type CreateImageSplicingTaskRequest struct {
 	Tags map[string]interface{} `json:"Tags,omitempty" xml:"Tags,omitempty"`
 	// The OSS URI where the output image is stored.
 	//
-	// The URI must be in the oss\\://${bucketname}/${objectname} format. ${bucketname} is the name of the OSS bucket that is in the same region as the project. ${objectname} is the path of the file, including the file name.
+	// The URI must be in the oss\://${bucketname}/${objectname} format. ${bucketname} is the name of the OSS bucket that is in the same region as the project. ${objectname} is the path of the file, including the file name.
 	//
 	// This parameter is required.
 	//
@@ -337,7 +337,7 @@ type CreateImageSplicingTaskRequestSources struct {
 	Rotate *int64 `json:"Rotate,omitempty" xml:"Rotate,omitempty"`
 	// The OSS URI of the source image.
 	//
-	// The URI must be in the oss\\://${Bucket}/${Object} format. `${Bucket}` is the name of the OSS bucket that is in the same region as the project. `${Object}` is the full path of the file, including the file name extension.
+	// The URI must be in the oss\://${Bucket}/${Object} format. `${Bucket}` is the name of the OSS bucket that is in the same region as the project. `${Object}` is the full path of the file, including the file name extension.
 	//
 	// Supported image formats: JPG and PNG.
 	//

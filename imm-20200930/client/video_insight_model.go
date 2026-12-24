@@ -18,11 +18,23 @@ type iVideoInsight interface {
 }
 
 type VideoInsight struct {
+	// The video synopsis.
+	//
 	// if can be null:
 	// true
+	//
+	// example:
+	//
+	// The video shows two different scenes: one features a stationary white plate, a black bottle, and a transparent glass, and the other shows a hand holding a shampoo bottle labeled "YEZOLU" moving slowly upward in a bathroom
 	Caption *string `json:"Caption,omitempty" xml:"Caption,omitempty"`
+	// The detailed description of the video content.
+	//
 	// if can be null:
 	// true
+	//
+	// example:
+	//
+	// The scene shows a slightly chubby orange cat lying on a light gray fabric sofa with its body slightly curled up
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The multilingual video information content.
 	MultilingualContent map[string]*MultilingualContentEntry `json:"MultilingualContent,omitempty" xml:"MultilingualContent,omitempty"`

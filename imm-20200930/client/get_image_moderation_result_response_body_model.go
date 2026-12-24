@@ -42,13 +42,13 @@ type GetImageModerationResultResponseBody struct {
 	//
 	// ResourceNotFound
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The end time of the task. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+	// The end time of the task. The time is in the ISO 8601 UTC format with millisecond precision.
 	//
 	// example:
 	//
 	// 2023-04-03T09:44:32Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The event ID.
+	// The ID of the event.
 	//
 	// example:
 	//
@@ -60,21 +60,21 @@ type GetImageModerationResultResponseBody struct {
 	//
 	// The specified resource TaskId is not found.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The content moderation result.
+	// The moderation result.
 	ModerationResult *GetImageModerationResultResponseBodyModerationResult `json:"ModerationResult,omitempty" xml:"ModerationResult,omitempty" type:"Struct"`
-	// The project name.
+	// The name of the project.
 	//
 	// example:
 	//
 	// test-project
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// E6A120B1-BEB3-0F63-A7C2-0783B6******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The start time of the task. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+	// The start time of the task. The time is in the ISO 8601 UTC format with millisecond precision.
 	//
 	// example:
 	//
@@ -84,21 +84,21 @@ type GetImageModerationResultResponseBody struct {
 	//
 	// - Running: The task is running.
 	//
-	// - Succeeded: The task is completed successfully.
+	// - Succeeded: The task is completed and successful.
 	//
-	// - Failed: The task failed.
+	// - Failed: The task is completed and failed.
 	//
 	// example:
 	//
 	// Succeeded
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//
 	// ImageModeration-ff207203-3f93-4645-a041-7b8f0f******
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The task type.
+	// The type of the task.
 	//
 	// example:
 	//
@@ -244,21 +244,21 @@ func (s *GetImageModerationResultResponseBody) Validate() error {
 type GetImageModerationResultResponseBodyModerationResult struct {
 	// The list of categories.
 	Categories []*string `json:"Categories,omitempty" xml:"Categories,omitempty" type:"Repeated"`
-	// The frame information for video or animated image moderation.
+	// The information about the frames detected in videos and animated images.
 	Frames *GetImageModerationResultResponseBodyModerationResultFrames `json:"Frames,omitempty" xml:"Frames,omitempty" type:"Struct"`
 	// The recommended action. Valid values:
 	//
-	// - pass: The image is normal. No further action is required.
+	// - pass: The image is normal and no further action is required.
 	//
-	// - review: The moderation result is uncertain. Manual review is required.
+	// - review: The moderation result is uncertain and manual review is required.
 	//
-	// - block: The image violates content policies. Further action is recommended, such as deleting or restricting the image.
+	// - block: The image contains violations and further actions such as deletion or restriction are recommended.
 	//
 	// example:
 	//
 	// block
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The storage location of the OSS file. The address follows the format oss://${bucketname}/${objectname}, where bucketname is the name of an OSS bucket in the same region as the current project, and objectname is the file path.
+	// The storage location of the OSS file. The address format of the storage location is oss://${bucketname}/${objectname}, where bucketname is the name of the OSS bucket that resides in the same region as the current project, and objectname is the file path.
 	//
 	// example:
 	//
@@ -320,9 +320,9 @@ func (s *GetImageModerationResultResponseBodyModerationResult) Validate() error 
 }
 
 type GetImageModerationResultResponseBodyModerationResultFrames struct {
-	// The frames that violate content policies.
+	// The frames that contain violations.
 	BlockFrames []*GetImageModerationResultResponseBodyModerationResultFramesBlockFrames `json:"BlockFrames,omitempty" xml:"BlockFrames,omitempty" type:"Repeated"`
-	// The total number of frames that were moderated.
+	// The total number of detected frames.
 	//
 	// example:
 	//

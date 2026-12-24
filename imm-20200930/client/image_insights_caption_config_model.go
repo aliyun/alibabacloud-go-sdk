@@ -16,13 +16,7 @@ type iImageInsightsCaptionConfig interface {
 }
 
 type ImageInsightsCaptionConfig struct {
-	// Specifies whether to enable this feature.
-	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The prompt.
-	//
-	// example:
-	//
-	// Provide a concise title for this monitoring section, capturing the core subject and key event. Keep the title within 10 characters.
+	Enable *bool   `json:"Enable,omitempty" xml:"Enable,omitempty"`
 	Prompt *string `json:"Prompt,omitempty" xml:"Prompt,omitempty"`
 }
 

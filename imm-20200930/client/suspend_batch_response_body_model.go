@@ -14,7 +14,7 @@ type iSuspendBatchResponseBody interface {
 }
 
 type SuspendBatchResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

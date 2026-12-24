@@ -20,18 +20,9 @@ type iSmartClusterRule interface {
 }
 
 type SmartClusterRule struct {
-	// The array of URIs for the reference files.
 	BaseURIs []*string `json:"BaseURIs,omitempty" xml:"BaseURIs,omitempty" type:"Repeated"`
-	// The keywords.
 	Keywords []*string `json:"Keywords,omitempty" xml:"Keywords,omitempty" type:"Repeated"`
-	// The rule type.
-	//
-	// example:
-	//
-	// figure
-	RuleType *string `json:"RuleType,omitempty" xml:"RuleType,omitempty"`
-	// The sensitivity.
-	//
+	RuleType *string   `json:"RuleType,omitempty" xml:"RuleType,omitempty"`
 	// example:
 	//
 	// 0.5

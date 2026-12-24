@@ -18,13 +18,13 @@ type iListBindingsResponseBody interface {
 }
 
 type ListBindingsResponseBody struct {
-	// The list of binding information between datasets and OSS buckets.
+	// The list of bindings between datasets and OSS buckets.
 	Bindings []*Binding `json:"Bindings,omitempty" xml:"Bindings,omitempty" type:"Repeated"`
-	// - The pagination token that is used when the total number of bindings exceeds the MaxResults value.
+	// - The token used to return the next page when the total number of bindings exceeds the value of MaxResults.
 	//
-	// - Use this value as the NextToken in the next request to return the remaining results.
+	// - Use this value as NextToken to obtain the remaining bindings in the next request.
 	//
-	// - This parameter has a value only when not all bindings are returned.
+	// - This parameter is returned only when not all bindings are returned.
 	//
 	// example:
 	//

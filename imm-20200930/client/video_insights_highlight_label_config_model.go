@@ -16,13 +16,7 @@ type iVideoInsightsHighlightLabelConfig interface {
 }
 
 type VideoInsightsHighlightLabelConfig struct {
-	// Specifies whether highlight labels are supported.
-	//
-	// example:
-	//
-	// false
-	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The list of labels.
+	Enable *bool            `json:"Enable,omitempty" xml:"Enable,omitempty"`
 	Labels []*InsightsLabel `json:"Labels,omitempty" xml:"Labels,omitempty" type:"Repeated"`
 }
 

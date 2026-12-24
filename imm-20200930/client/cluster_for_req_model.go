@@ -22,7 +22,7 @@ type iClusterForReq interface {
 }
 
 type ClusterForReq struct {
-	// The cover.
+	// The cover information object.
 	Cover *ClusterForReqCover `json:"Cover,omitempty" xml:"Cover,omitempty" type:"Struct"`
 	// The custom ID.
 	//
@@ -36,13 +36,13 @@ type ClusterForReq struct {
 	//
 	// {"Bucket": "examplebucket"}
 	CustomLabels map[string]interface{} `json:"CustomLabels,omitempty" xml:"CustomLabels,omitempty"`
-	// The name of the cluster.
+	// The group name.
 	//
 	// example:
 	//
 	// abc
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the cluster.
+	// The group object ID.
 	//
 	// example:
 	//
@@ -113,7 +113,7 @@ func (s *ClusterForReq) Validate() error {
 }
 
 type ClusterForReqCover struct {
-	// The persons.
+	// The list of figures.
 	Figures []*ClusterForReqCoverFigures `json:"Figures,omitempty" xml:"Figures,omitempty" type:"Repeated"`
 }
 
@@ -148,7 +148,7 @@ func (s *ClusterForReqCover) Validate() error {
 }
 
 type ClusterForReqCoverFigures struct {
-	// The person ID.
+	// The figure object ID.
 	//
 	// example:
 	//

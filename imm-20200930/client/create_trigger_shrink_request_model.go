@@ -24,19 +24,19 @@ type iCreateTriggerShrinkRequest interface {
 }
 
 type CreateTriggerShrinkRequest struct {
-	// A list of data processing templates.
+	// The list of processing templates.
 	//
 	// This parameter is required.
 	ActionsShrink *string `json:"Actions,omitempty" xml:"Actions,omitempty"`
-	// The data source configuration.
+	// The input datasource config.
 	//
 	// This parameter is required.
 	InputShrink *string `json:"Input,omitempty" xml:"Input,omitempty"`
-	// The notification recipient. Various message intermediaries are supported. For details about the message format, see Asynchronous notification message. Choose one of the following methods to receive messages:
+	// The Notification Recipient. Multiple message middleware services are supported. For details about the message format, see Asynchronous notification message format. Select one of the following methods to accept messages:
 	//
-	// Activate and connect to EventBridge in the same region as Intelligent Media Management (IMM) to receive task notifications. For more information, see IMM events. Activate Message Service (MNS) in the same region as IMM and configure a subscription.
+	// Activate and integrate the EventBridge event bus service in the same region as Intelligent Media Management (IMM) to promptly obtain node information notifications. For more information, see IMM events. Activate Message Service (MNS) in the same region as IMM and subscribe.
 	NotificationShrink *string `json:"Notification,omitempty" xml:"Notification,omitempty"`
-	// The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+	// The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
 	//
 	// This parameter is required.
 	//
@@ -44,9 +44,9 @@ type CreateTriggerShrinkRequest struct {
 	//
 	// test-project
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The service role that grants Intelligent Media Management (IMM) permissions to access other cloud resources, such as Object Storage Service (OSS). The default value is AliyunIMMBatchTriggerRole.
+	// The service role that grants IMM the permissions to access other cloud resources such as OSS. Default value: AliyunIMMBatchTriggerRole.
 	//
-	// To use a custom service role, create a service role and grant permissions to the role in the Resource Access Management (RAM) console. For more information, see [Create a service role](https://help.aliyun.com/document_detail/116800.html) and [Grant permissions to a RAM role](https://help.aliyun.com/document_detail/116147.html).
+	// To use a custom service role, you can create a standard service role in the Resource Access Management (RAM) console and grant permissions to the role. For more information, see [Create a standard service role](https://help.aliyun.com/document_detail/116800.html) and [Grant permissions to a RAM role](https://help.aliyun.com/document_detail/116147.html).
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type CreateTriggerShrinkRequest struct {
 	//
 	// AliyunIMMBatchTriggerRole
 	ServiceRole *string `json:"ServiceRole,omitempty" xml:"ServiceRole,omitempty"`
-	// Custom tags used to search and filter asynchronous tasks.
+	// The custom tags used to search and filter asynchronous tasks.
 	//
 	// example:
 	//

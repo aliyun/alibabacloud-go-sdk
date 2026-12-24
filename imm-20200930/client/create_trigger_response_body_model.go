@@ -16,13 +16,13 @@ type iCreateTriggerResponseBody interface {
 }
 
 type CreateTriggerResponseBody struct {
-	// The data ingestion ID.
+	// The data access ID.
 	//
 	// example:
 	//
 	// trigger-9f72636a-0f0c-4baf-ae78-38b27b******
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

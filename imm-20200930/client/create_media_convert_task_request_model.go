@@ -30,17 +30,17 @@ type iCreateMediaConvertTaskRequest interface {
 }
 
 type CreateMediaConvertTaskRequest struct {
-	// When concatenating media files, this specifies the index of the primary file in the Sources list. The default transcoding parameters (such as resolution and frame rate from the `Video` and `Audio` objects) are taken from this primary file. The default index is 0.
+	// The index of the primary media file in the concatenation list during media concatenation. The primary media file provides the default transcoding parameters such as resolution and frame rate in Video and Audio. Default value: 0, which aligns with the first media file in the concatenation list.
 	//
 	// example:
 	//
 	// 0
 	AlignmentIndex *int32 `json:"AlignmentIndex,omitempty" xml:"AlignmentIndex,omitempty"`
-	// **You can leave this parameter empty if you do not have special requirements.**
+	// **Leave this parameter empty unless otherwise required.**
 	//
-	// The chained authorization configuration. For more information, see [Use chained authorization to access resources of other entities](https://help.aliyun.com/document_detail/465340.html).
+	// The chained authorization configurations. For more information, see [Use chained authorization to access resources of other entities](https://help.aliyun.com/document_detail/465340.html).
 	CredentialConfig *CredentialConfig `json:"CredentialConfig,omitempty" xml:"CredentialConfig,omitempty"`
-	// The message notification settings. For more information, click Notification. For information about the format of asynchronous notifications, see [Asynchronous notification format](https://help.aliyun.com/document_detail/2743997.html).
+	// The message notification configurations. For more information, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
 	Notification *Notification `json:"Notification,omitempty" xml:"Notification,omitempty"`
 	// The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
 	//
@@ -50,21 +50,21 @@ type CreateMediaConvertTaskRequest struct {
 	//
 	// test-project
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// A list of media files. If you provide more than one file, they are concatenated in the order of their URIs.
+	// The list of media files. If the list contains more than one element, the concatenation feature is enabled. The concatenation order is the same as the order of the input video file URIs.
 	//
 	// This parameter is required.
 	Sources []*CreateMediaConvertTaskRequestSources `json:"Sources,omitempty" xml:"Sources,omitempty" type:"Repeated"`
-	// Custom tags for searching and filtering asynchronous tasks.
+	// The custom tags used to search and filter asynchronous tasks.
 	//
 	// example:
 	//
 	// {"test":"val1"}
 	Tags map[string]interface{} `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// A list of media packaging tasks to convert and package the input media into HLS outputs. Each TargetGroup corresponds to one HLS master playlist.
+	// The list of media packaging tasks. Input media files are converted and packaged into HLS outputs. Each TargetGroup corresponds to an HLS Master Playlist. Multiple tasks can be configured.
 	TargetGroups []*CreateMediaConvertTaskRequestTargetGroups `json:"TargetGroups,omitempty" xml:"TargetGroups,omitempty" type:"Repeated"`
-	// A list of media processing tasks.
+	// The list of media processing tasks. Multiple tasks can be configured.
 	Targets []*CreateMediaConvertTaskRequestTargets `json:"Targets,omitempty" xml:"Targets,omitempty" type:"Repeated"`
-	// The custom user data. This data is returned in the asynchronous notification, allowing you to associate the notification with your internal system. The maximum length is 2,048 bytes.
+	// The custom user information. This information is returned in asynchronous message notifications to help you associate and process message notifications in your system. Maximum length: 2048 bytes.
 	//
 	// example:
 	//
@@ -203,67 +203,67 @@ func (s *CreateMediaConvertTaskRequest) Validate() error {
 }
 
 type CreateMediaConvertTaskRequestSources struct {
-	// The alignment mode for the added audio and video streams. Valid values include:
+	// The alignment policy for adding audio and video streams. Valid values:
 	//
-	// - false (default): No alignment is performed.
+	// - false (default): No alignment.
 	//
-	// - loop: Aligns content by looping the audio or video.
+	// - loop: Loops audio and video content for alignment.
 	//
-	// - pad: Aligns content by padding with silent frames or black frames.
+	// - pad: Aligns video by padding silent frames and black frames.
 	//
-	// > 	- This parameter only takes effect if Attached is set to true.
+	// > - This parameter is valid only when the Attached parameter is set to true.
 	//
 	// example:
 	//
 	// false
 	AlignMode *string `json:"AlignMode,omitempty" xml:"AlignMode,omitempty"`
-	// If true, adds the current source media file to the output as a synchronized audio stream or video stream. The default is false.
+	// Specifies whether to add the current source media file as a synchronously played audio or video stream to the output media file. Default value: false.
 	//
-	// > - You cannot set Attached to true for the source media file referenced by AlignmentIndex.
+	// > - The Attached parameter of the source pointed to by the AlignmentIndex parameter cannot be set to true.
 	//
 	// example:
 	//
 	// false
 	Attached *bool `json:"Attached,omitempty" xml:"Attached,omitempty"`
-	// Specifies whether to disable the audio from the source media file. Valid values include:
+	// Specifies whether to disable the audio in the source media file. Valid values:
 	//
-	// - true: Disables the audio.
+	// - true: Disabled.
 	//
-	// - false (default): Includes the audio.
+	// - false (default): Not disabled.
 	//
 	// example:
 	//
 	// false
 	DisableAudio *bool `json:"DisableAudio,omitempty" xml:"DisableAudio,omitempty"`
-	// Specifies whether to disable the video from the source media file. Valid values include:
+	// Specifies whether to disable the video in the source media file. Valid values:
 	//
-	// - true: Disables the video.
+	// - true: Disabled.
 	//
-	// - false (default): Includes the video.
+	// - false (default): Not disabled.
 	//
 	// example:
 	//
 	// false
 	DisableVideo *bool `json:"DisableVideo,omitempty" xml:"DisableVideo,omitempty"`
-	// The duration of media transcoding in seconds. The default value, 0, transcodes the media until its end.
+	// The duration of media transcoding, in seconds. Default value: 0, which indicates transcoding until the end of the video.
 	//
 	// example:
 	//
 	// 0
 	Duration *float64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The start time of media transcoding, in seconds. Valid values include:
+	// The start time of media transcoding, in seconds. Valid values:
 	//
-	// - 0 (default): Transcoding starts from the beginning of the media file.
+	// - 0 (default): Transcoding starts from the beginning of the media.
 	//
-	// - n (a value greater than 0): Transcoding starts n seconds into the media file.
+	// - n (greater than 0): Transcoding starts n seconds after the beginning of the media.
 	//
 	// example:
 	//
 	// 0
 	StartTime *float64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// A list of subtitles to add.
+	// The list of subtitles to add. Default value: empty.
 	Subtitles []*CreateMediaConvertTaskRequestSourcesSubtitles `json:"Subtitles,omitempty" xml:"Subtitles,omitempty" type:"Repeated"`
-	// The OSS URI of the object. The URI must use the `oss://${Bucket}/${Object}` format, where `${Bucket}` is the name of an OSS bucket in the same region as the project, and `${Object}` is the full path to the object, including its file extension.
+	// The OSS URL format is `oss://${Bucket}/${Object}`, where `${Bucket}` is the name of the OSS bucket in the same area as the current project, and `${Object}` is the full path of the file including the file name extension.
 	//
 	// example:
 	//
@@ -365,21 +365,21 @@ func (s *CreateMediaConvertTaskRequestSources) Validate() error {
 }
 
 type CreateMediaConvertTaskRequestSourcesSubtitles struct {
-	// The language of the subtitle. The value must comply with the ISO 639-2 standard.
+	// The subtitle language. The reference standard is ISO 639-2. Default value: empty.
 	//
 	// example:
 	//
 	// eng
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The subtitle delay, in seconds. The default value is 0.
+	// The subtitle delay time, in seconds. Default value: 0.
 	//
 	// example:
 	//
 	// 10.5
 	TimeOffset *float64 `json:"TimeOffset,omitempty" xml:"TimeOffset,omitempty"`
-	// The OSS URI of the object. The URI must use the `oss://${Bucket}/${Object}` format, where `${Bucket}` is the name of an OSS bucket in the same region as the project, and `${Object}` is the full path to the object, including its file extension.
+	// The OSS URL format is `oss://${Bucket}/${Object}`, where `${Bucket}` is the name of the OSS bucket in the same area as the current project, and `${Object}` is the full path of the file including the file name extension.
 	//
-	// Supported subtitle formats include: srt, vtt, mov_text, ass, dvd_sub, and pgs.
+	// Supported subtitle formats: srt, vtt, mov_text, ass, dvd_sub, and pgs.
 	//
 	// example:
 	//
@@ -427,9 +427,9 @@ func (s *CreateMediaConvertTaskRequestSourcesSubtitles) Validate() error {
 }
 
 type CreateMediaConvertTaskRequestTargetGroups struct {
-	// A list of media packaging subtasks. Each `Target` corresponds to a variant stream (`#EXT-X-STREAM-INF`) in the HLS master playlist and generates a corresponding HLS media playlist.
+	// The list of media packaging subtasks. Each Target corresponds to a variant stream (#EXT-X-STREAM-INF) in the HLS Master Playlist and generates the corresponding HLS Media Playlist.
 	Targets []*CreateMediaConvertTaskRequestTargetGroupsTargets `json:"Targets,omitempty" xml:"Targets,omitempty" type:"Repeated"`
-	// The OSS URI of the output HLS master playlist file for the packaging task.
+	// The OSS address of the HLS Master Playlist file output by the packaging task.
 	//
 	// example:
 	//
@@ -477,43 +477,47 @@ func (s *CreateMediaConvertTaskRequestTargetGroups) Validate() error {
 }
 
 type CreateMediaConvertTaskRequestTargetGroupsTargets struct {
-	// The audio processing parameters.
+	// The audio processing parameter settings.
 	//
-	// 	Notice: If this parameter is left empty, the first audio stream, if it exists, is copied directly to the output file.
+	// 	Notice: If Audio is empty, the first audio stream (if any) is directly copied to the output file.
+	//
+	// </notice>
 	Audio *TargetAudio `json:"Audio,omitempty" xml:"Audio,omitempty"`
-	// The packaging container type. Only `mp4` and `ts` are supported.
+	// The packaging container type. Only mp4 and ts are supported.
 	//
 	// example:
 	//
 	// mp4
 	Container *string `json:"Container,omitempty" xml:"Container,omitempty"`
-	// The media packaging settings.
+	// The media packaging configurations.
 	Segment *CreateMediaConvertTaskRequestTargetGroupsTargetsSegment `json:"Segment,omitempty" xml:"Segment,omitempty" type:"Struct"`
-	// The playback speed of the output media. The value must be between 0.5 and 1.0, inclusive. The default value is 1.0.
+	// The media playback speed setting. Valid values: [0.5, 1.0]. Default value: 1.0.
 	//
-	// > This parameter specifies the default playback speed of the output file as a ratio of the source file\\"s speed. It does not perform speed-up transcoding.
+	// > The ratio of the default playback speed of the transcoded media file to that of the source media file. This is not speed-adjusted transcoding.
 	//
 	// example:
 	//
 	// 1.0
 	Speed *float32 `json:"Speed,omitempty" xml:"Speed,omitempty"`
-	// If true, removes metadata from the output file. The default is false.
+	// Specifies whether to remove metadata. Default value: false.
 	StripMetadata *bool `json:"StripMetadata,omitempty" xml:"StripMetadata,omitempty"`
-	// The subtitle processing parameters.
+	// The subtitle processing parameter settings.
 	//
-	// 	Notice: You must use the `Subtitle.ExtractSubtitle` parameter to package subtitle streams. The `URI` in `Subtitle.ExtractSubtitle` must be in the same directory as or a subdirectory of `TargetGroups.URI`. The `Format` in `Subtitle.ExtractSubtitle` must be `vtt`. You only need to configure this parameter in one `Target` to package all subtitle streams.
+	// 	Notice: You must use the Subtitle.ExtractSubtitle parameter to package subtitle streams. The Subtitle.ExtractSubtitle.URI must be in the same directory as TargetGroups.URI or in its subdirectory. Subtitle.ExtractSubtitle.Format must be set to vtt. You only need to configure this in one Target to package all subtitle streams.
 	Subtitle *TargetSubtitle `json:"Subtitle,omitempty" xml:"Subtitle,omitempty"`
-	// The OSS URI of the output HLS media playlist file for the subtask.
+	// The OSS address of the HLS Media Playlist file output by the packaging subtask.
 	//
-	// 	Notice: This URI must be in the same directory as or a subdirectory of `TargetGroups.URI`.
+	// 	Notice: This URI must be in the same directory as or a subdirectory of TargetGroups.URI.
 	//
 	// example:
 	//
 	// oss://test-bucket/test-target-object.mp4
 	URI *string `json:"URI,omitempty" xml:"URI,omitempty"`
-	// The video processing parameters.
+	// The video processing parameter settings.
 	//
-	// 	Notice: If this parameter is left empty, the first video stream, if it exists, is copied directly to the output file.
+	// 	Notice: If Video is empty, the first video stream (if any) is directly copied to the output file.
+	//
+	// </notice>
 	Video *TargetVideo `json:"Video,omitempty" xml:"Video,omitempty"`
 }
 
@@ -622,19 +626,19 @@ func (s *CreateMediaConvertTaskRequestTargetGroupsTargets) Validate() error {
 }
 
 type CreateMediaConvertTaskRequestTargetGroupsTargetsSegment struct {
-	// The duration of each segment, in seconds.
+	// The segment duration, in seconds.
 	//
 	// example:
 	//
 	// 30
 	Duration *float64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The media packaging format. Only `hls` is supported.
+	// The media packaging format. Only hls is supported.
 	//
 	// example:
 	//
 	// hls
 	Format *string `json:"Format,omitempty" xml:"Format,omitempty"`
-	// The starting sequence number for segments. The default is 0.
+	// The start number of segments. Default value: 0.
 	//
 	// example:
 	//
@@ -682,70 +686,75 @@ func (s *CreateMediaConvertTaskRequestTargetGroupsTargetsSegment) Validate() err
 }
 
 type CreateMediaConvertTaskRequestTargets struct {
-	// Settings for retaining attached pictures.
+	// The cover image retention configurations. By default, cover images are not retained.
 	//
-	// 	Notice: Retaining attached pictures is supported only when the `Container` parameter is set to `mp4` or `mkv`.
+	// 	Notice: Cover images can be retained only when Container is set to mp4 or mkv.
 	AttachedPicture *CreateMediaConvertTaskRequestTargetsAttachedPicture `json:"AttachedPicture,omitempty" xml:"AttachedPicture,omitempty" type:"Struct"`
-	// The audio processing parameters.
+	// The audio processing parameter settings.
 	//
-	// 	Notice: If this parameter is left empty, the first audio stream, if it exists, is copied directly to the output file.
+	// 	Notice: If Audio is empty, the first audio stream (if any) is directly copied to the output file.
+	//
+	// </notice>
 	Audio *TargetAudio `json:"Audio,omitempty" xml:"Audio,omitempty"`
-	// The media container type. Valid container types include:
+	// The media container type. Valid values:
 	//
-	// - Audio/video containers: mp4, mkv, mov, asf, avi, mxf, ts, flv
+	// - Audio and video containers: mp4, mkv, mov, asf, avi, mxf, ts, and flv.
 	//
-	// - Audio-only containers: mp3, aac, flac, oga, ac3, opus
+	// - Audio containers: mp3, aac, flac, oga, ac3, and opus.
 	//
+	// 	Notice: The Container and URI parameters must be set at the same time. If you only extract subtitles, extract frames, generate sprite images, or convert media to animated images, you must set both Container and URI to null. In this case, parameters such as Segment, Video, Audio, and Speed are invalid.
 	//
-	//   	Notice:
-	//
-	//   The `Container` and `URI` parameters must be set together. To perform only subtitle extraction, frame capture, sprite generation, or animated image generation, leave both `Container` and `URI` empty. In this case, parameters such as `Segment`, `Video`, `Audio`, and `Speed` are ignored.
+	// </notice>
 	//
 	// example:
 	//
 	// mp4
 	Container *string `json:"Container,omitempty" xml:"Container,omitempty"`
-	// Settings for retaining data streams.
+	// The data stream retention configurations. By default, data streams are not retained.
 	//
-	// 	Notice: Retaining data streams is supported only when the `Container` parameter is set to `mp4`.
+	// 	Notice: Data streams can be retained only when Container is set to mp4.
 	Data *CreateMediaConvertTaskRequestTargetsData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The parameters for frame capture, sprite generation, and animated image generation.
+	// The parameter settings for frame capture, sprite snapshot capture, and animated image generation.
 	Image *TargetImage `json:"Image,omitempty" xml:"Image,omitempty"`
-	// Settings for media segmentation.
+	// The media segmentation settings. By default, segmentation is not performed.
 	Segment *CreateMediaConvertTaskRequestTargetsSegment `json:"Segment,omitempty" xml:"Segment,omitempty" type:"Struct"`
-	// The playback speed of the output media. The value must be between 0.5 and 1.0, inclusive. The default value is 1.0.
+	// The media playback speed setting. Valid values: [0.5, 1.0]. Default value: 1.0.
 	//
-	// > This parameter specifies the default playback speed of the output file as a ratio of the source file\\"s speed. It does not perform speed-up transcoding.
+	// > The ratio of the default playback speed of the transcoded media file to that of the source media file. This is not speed-adjusted transcoding.
 	//
 	// example:
 	//
 	// 1.0
 	Speed *float32 `json:"Speed,omitempty" xml:"Speed,omitempty"`
-	// If true, removes metadata such as `title` and `album` from the media file. The default is false.
+	// Specifies whether to remove metadata such as `title` and `album` from the media file. Default value: false.
 	StripMetadata *bool `json:"StripMetadata,omitempty" xml:"StripMetadata,omitempty"`
-	// The subtitle processing parameters.
+	// The subtitle processing parameter settings.
 	//
-	// 	Notice: If this parameter is left empty, the first subtitle stream, if it exists, is copied directly to the output file.
+	// 	Notice: If Subtitle is empty, the first subtitle stream (if any) is directly copied to the output file.
+	//
+	// </notice>
 	Subtitle *TargetSubtitle `json:"Subtitle,omitempty" xml:"Subtitle,omitempty"`
-	// The OSS URI of the output file for media transcoding.
+	// The OSS URL of the media transcoding output file.
 	//
-	// The URI must be in the `oss://${Bucket}/${Object}` format. In this format, `${Bucket}` is the name of the OSS bucket, which must be in the same region as the project, and `${Object}` is the full path to the object, including the file extension.
+	// The OSS URL format is `oss://${Bucket}/${Object}`, where `${Bucket}` is the name of the OSS bucket in the same region as the current project, and `${Object}` is the full path of the file including the file extension.
 	//
-	// - If the **URI*	- has a file extension, all output media files are saved to this **URI**. If multiple files are generated, they will overwrite each other.
+	// - If **URI*	- has file name extension, the OSS URL of the transcoded media file is the same as **URI**. If multiple output files are generated, they may overwrite each other.
 	//
-	// - If the **URI*	- does not have a file extension, the final output URI is generated based on the **URI**, **Container**, and **Segment*	- parameters. For example, if the **URI*	- is `oss://examplebucket/outputVideo`:
+	// - If **URI*	- does not have file name extension, the OSS URL of the transcoded media file is determined by the **URI**, **Container**, and **Segment*	- parameters. For example, if **URI*	- is `oss://examplebucket/outputVideo`:
 	//
-	//   - If **Container*	- is `mp4` and **Segment*	- is empty, the OSS URI of the generated media file is `oss://examplebucket/outputVideo.mp4`.
+	//    - If **Container*	- is `mp4` and **Segment*	- is empty, the OSS URL of the generated media file is `oss://examplebucket/outputVideo.mp4`.
 	//
-	//   - If **Container*	- is `ts` and **Format*	- in **Segment*	- is `hls`, the process generates an m3u8 file with the OSS URI `oss://examplebucket/outputVideo.m3u8` and multiple TS files prefixed with `oss://examplebucket/outputVideo`.
+	//    - If **Container*	- is `ts` and **Format*	- in **Segment*	- is `hls`, an m3u8 file with the OSS URL `oss://examplebucket/outputVideo.m3u8` and multiple ts files with the `oss://examplebucket/outputVideo` prefix are generated.
 	//
 	// example:
 	//
 	// oss://test-bucket/test-target-object.mp4
 	URI *string `json:"URI,omitempty" xml:"URI,omitempty"`
-	// The video processing parameters.
+	// The video processing parameter settings.
 	//
-	// 	Notice: If this parameter is left empty, the first video stream, if it exists, is copied directly to the output file.
+	// 	Notice: If Video is empty, the first video stream (if any) is directly copied to the output file.
+	//
+	// </notice>
 	Video *TargetVideo `json:"Video,omitempty" xml:"Video,omitempty"`
 }
 
@@ -896,11 +905,11 @@ func (s *CreateMediaConvertTaskRequestTargets) Validate() error {
 }
 
 type CreateMediaConvertTaskRequestTargetsAttachedPicture struct {
-	// A list of indexes of the attached pictures in the source file to process. An empty list (default) indicates that no attached pictures are retained. An index of -1 indicates that all attached pictures are retained.
+	// The list of index numbers of the source file cover images to be processed. A null value (default) indicates that no cover images are retained. An index number of -1 indicates that all cover images are retained.
 	//
-	// - Example: `[0,1]` processes the attached pictures with index 0 and 1; `[1]` processes the attached picture with index 1; `[-1]` processes all attached pictures.
+	// - Example: [0,1] processes the cover images with index numbers 0 and 1; [1] processes the cover image with index number 1; [-1] processes all cover images.
 	//
-	// > If a specified index does not correspond to an existing attached picture, it is ignored.
+	// > Only cover images with existing index numbers are processed. If the cover image corresponding to an index number does not exist, the index number is ignored.
 	Stream []*int32 `json:"Stream,omitempty" xml:"Stream,omitempty" type:"Repeated"`
 }
 
@@ -926,11 +935,11 @@ func (s *CreateMediaConvertTaskRequestTargetsAttachedPicture) Validate() error {
 }
 
 type CreateMediaConvertTaskRequestTargetsData struct {
-	// A list of indexes of the data streams in the source file to process. An empty list (default) indicates that no data streams are retained. An index of -1 indicates that all data streams are retained.
+	// The list of index numbers of the source file data streams to be processed. A null value (default) indicates that no data streams are retained. An index number of -1 indicates that all data streams are retained.
 	//
-	// - Example: `[0,1]` processes the data streams with index 0 and 1; `[1]` processes the data stream with index 1; `[-1]` processes all data streams.
+	// - Example: [0,1] processes the data streams with index numbers 0 and 1; [1] processes the data stream with index number 1; [-1] processes all data streams.
 	//
-	// > If a specified index does not correspond to an existing data stream, it is ignored.
+	// > Only data streams with existing index numbers are processed. If the data stream corresponding to an index number does not exist, the index number is ignored.
 	Stream []*int32 `json:"Stream,omitempty" xml:"Stream,omitempty" type:"Repeated"`
 }
 
@@ -956,13 +965,13 @@ func (s *CreateMediaConvertTaskRequestTargetsData) Validate() error {
 }
 
 type CreateMediaConvertTaskRequestTargetsSegment struct {
-	// The duration of each segment, in seconds.
+	// The segment length, in seconds.
 	//
 	// example:
 	//
 	// 30
 	Duration *float64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The segmentation method. Valid values include:
+	// The media segmentation format. Valid values:
 	//
 	// - hls
 	//
@@ -972,7 +981,7 @@ type CreateMediaConvertTaskRequestTargetsSegment struct {
 	//
 	// hls
 	Format *string `json:"Format,omitempty" xml:"Format,omitempty"`
-	// The starting sequence number. This parameter is supported only for HLS. The default value is 0.
+	// The start number. This parameter is supported only for hls. Default value: 0.
 	//
 	// example:
 	//

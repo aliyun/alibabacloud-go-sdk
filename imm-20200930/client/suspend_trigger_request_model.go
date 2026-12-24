@@ -16,7 +16,7 @@ type iSuspendTriggerRequest interface {
 }
 
 type SuspendTriggerRequest struct {
-	// The ID of the trigger.[](~~479912~~)
+	// The data integration ID. For more information, see [Create a trigger](https://help.aliyun.com/document_detail/479912.html).
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type SuspendTriggerRequest struct {
 	//
 	// trigger-9f72636a-0f0c-4baf-ae78-38b27b******
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the project.[](~~478153~~)
+	// The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
 	//
 	// This parameter is required.
 	//

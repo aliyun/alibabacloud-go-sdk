@@ -20,18 +20,10 @@ type iFigureClusterConfig interface {
 }
 
 type FigureClusterConfig struct {
-	// Specifies whether to allow IMM to perform classification tasks on files in the dataset. Default value: False.
-	AutoClustering *bool `json:"AutoClustering,omitempty" xml:"AutoClustering,omitempty"`
-	// Indicates whether IMM is allowed to perform automatic creation of new groups. Default value: False.
-	AutoGenerate *bool `json:"AutoGenerate,omitempty" xml:"AutoGenerate,omitempty"`
-	// The features supported by figure clustering.
+	AutoClustering  *bool     `json:"AutoClustering,omitempty" xml:"AutoClustering,omitempty"`
+	AutoGenerate    *bool     `json:"AutoGenerate,omitempty" xml:"AutoGenerate,omitempty"`
 	EnabledFeatures []*string `json:"EnabledFeatures,omitempty" xml:"EnabledFeatures,omitempty" type:"Repeated"`
-	// The minimum threshold for the number of entities when automatic generation of new groups is allowed. Default value: 3.
-	//
-	// example:
-	//
-	// 3
-	MinEntityCount *int64 `json:"MinEntityCount,omitempty" xml:"MinEntityCount,omitempty"`
+	MinEntityCount  *int64    `json:"MinEntityCount,omitempty" xml:"MinEntityCount,omitempty"`
 }
 
 func (s FigureClusterConfig) String() string {

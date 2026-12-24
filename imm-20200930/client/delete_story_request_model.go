@@ -24,7 +24,7 @@ type DeleteStoryRequest struct {
 	//
 	// example:
 	//
-	// test-dataset
+	// dataset001
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
 	// The ID of the story to delete.
 	//
@@ -40,7 +40,7 @@ type DeleteStoryRequest struct {
 	//
 	// example:
 	//
-	// test-project
+	// immtest
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
 }
 

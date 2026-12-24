@@ -14,11 +14,6 @@ type iDocumentReadNarratorOption interface {
 }
 
 type DocumentReadNarratorOption struct {
-	// Specifies whether to fetch.
-	//
-	// example:
-	//
-	// true
 	Narrate *bool `json:"Narrate,omitempty" xml:"Narrate,omitempty"`
 }
 

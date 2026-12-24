@@ -24,7 +24,7 @@ type iCreateFacesSearchingTaskRequest interface {
 }
 
 type CreateFacesSearchingTaskRequest struct {
-	// The name of the dataset. For more information, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
+	// The name of the dataset. For more information about how to obtain the dataset name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
 	//
 	// This parameter is required.
 	//
@@ -32,15 +32,15 @@ type CreateFacesSearchingTaskRequest struct {
 	//
 	// test-dataset
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
-	// The number of most similar faces to return. Valid values: 0 to 100. Default value: 5.
+	// The maximum number of most similar faces to return. Valid values: 0 to 100. Default value: 5.
 	//
 	// example:
 	//
 	// 100
 	MaxResult *int64 `json:"MaxResult,omitempty" xml:"MaxResult,omitempty"`
-	// The notification configuration. For more information about the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
+	// The message notification configuration. For more information, see Notification. For more information about the format of asynchronous notification messages, see [Format of asynchronous notification messages](https://help.aliyun.com/document_detail/2743997.html).
 	Notification *Notification `json:"Notification,omitempty" xml:"Notification,omitempty"`
-	// The name of the project. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+	// The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
 	//
 	// This parameter is required.
 	//
@@ -48,9 +48,9 @@ type CreateFacesSearchingTaskRequest struct {
 	//
 	// test-project
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// A list of images.
+	// The list of images.
 	Sources []*CreateFacesSearchingTaskRequestSources `json:"Sources,omitempty" xml:"Sources,omitempty" type:"Repeated"`
-	// Custom user information. This information is returned in the asynchronous notification message to help you associate the message with your system. The maximum length is 2048 bytes.
+	// The custom user information. This information is returned in asynchronous message notifications to help you associate and process the notifications in your system. The maximum length is 2,048 bytes.
 	//
 	// example:
 	//
@@ -139,9 +139,9 @@ func (s *CreateFacesSearchingTaskRequest) Validate() error {
 }
 
 type CreateFacesSearchingTaskRequestSources struct {
-	// The OSS URI of the image.
+	// The OSS URL of the image.
 	//
-	// The OSS URI must follow the format oss\\://${Bucket}/${Object}. `${Bucket}` is the name of the OSS bucket in the same region as the current project. `${Object}` is the full path of the file, including the file name extension.
+	// The OSS URL format is oss://${Bucket}/${Object}, where `${Bucket}` is the name of the OSS bucket that resides in the same region as the current project, and `${Object}` is the full path of the file, including the file name extension.
 	//
 	// example:
 	//

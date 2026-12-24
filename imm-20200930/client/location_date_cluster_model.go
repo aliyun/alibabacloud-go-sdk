@@ -32,9 +32,9 @@ type iLocationDateCluster interface {
 }
 
 type LocationDateCluster struct {
-	// The addresses.
+	// The list of addresses in the group.
 	Addresses []*Address `json:"Addresses,omitempty" xml:"Addresses,omitempty" type:"Repeated"`
-	// The time when the spatiotemporal cluster was created.
+	// The creation time of the group.
 	//
 	// example:
 	//
@@ -56,49 +56,37 @@ type LocationDateCluster struct {
 	//
 	// }
 	CustomLabels map[string]interface{} `json:"CustomLabels,omitempty" xml:"CustomLabels,omitempty"`
-	// The end time of the spatiotemporal cluster.
+	// The end time of the group.
 	//
 	// example:
 	//
 	// 2022-05-02T23:59:59.999999999+08:00
 	LocationDateClusterEndTime *string `json:"LocationDateClusterEndTime,omitempty" xml:"LocationDateClusterEndTime,omitempty"`
-	// The administrative level of the spatiotemporal cluster.
-	//
-	// Enumerated values:
-	//
-	// 	- country
-	//
-	// 	- province
-	//
-	// 	- city
-	//
-	// 	- district
-	//
-	// 	- township
+	// The administrative level of the group.
 	//
 	// example:
 	//
 	// province
 	LocationDateClusterLevel *string `json:"LocationDateClusterLevel,omitempty" xml:"LocationDateClusterLevel,omitempty"`
-	// The start time of the spatiotemporal cluster.
+	// The start time of the group.
 	//
 	// example:
 	//
 	// 2022-05-01T00:00:00+08:00
 	LocationDateClusterStartTime *string `json:"LocationDateClusterStartTime,omitempty" xml:"LocationDateClusterStartTime,omitempty"`
-	// The cluster ID.
+	// The ID of the group.
 	//
 	// example:
 	//
 	// location-date-cluster-14f48cb3-079d-4595-80c4-5735284b****
 	ObjectId *string `json:"ObjectId,omitempty" xml:"ObjectId,omitempty"`
-	// The custom title.
+	// The user-defined title.
 	//
 	// example:
 	//
-	// 杭州一日游
+	// One-day trip to Hangzhou
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The time when the spatiotemporal cluster was updated.
+	// The update time of the group.
 	//
 	// example:
 	//

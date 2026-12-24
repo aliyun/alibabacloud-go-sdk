@@ -20,7 +20,7 @@ type iAddStoryFilesShrinkRequest interface {
 }
 
 type AddStoryFilesShrinkRequest struct {
-	// The name of the dataset.
+	// The dataset name.
 	//
 	// This parameter is required.
 	//
@@ -28,11 +28,11 @@ type AddStoryFilesShrinkRequest struct {
 	//
 	// test-dataset
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
-	// The objects that you want to add.
+	// The list of files to add.
 	//
 	// This parameter is required.
 	FilesShrink *string `json:"Files,omitempty" xml:"Files,omitempty"`
-	// The ID of the story.
+	// The story ID.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type AddStoryFilesShrinkRequest struct {
 	//
 	// testid
 	ObjectId *string `json:"ObjectId,omitempty" xml:"ObjectId,omitempty"`
-	// The name of the project.
+	// The project name.
 	//
 	// This parameter is required.
 	//

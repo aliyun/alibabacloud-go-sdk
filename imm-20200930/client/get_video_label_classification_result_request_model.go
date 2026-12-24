@@ -18,7 +18,7 @@ type iGetVideoLabelClassificationResultRequest interface {
 }
 
 type GetVideoLabelClassificationResultRequest struct {
-	// The project name. For information about how to obtain the project name, see [CreateProject](https://help.aliyun.com/document_detail/478153.html).
+	// The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type GetVideoLabelClassificationResultRequest struct {
 	//
 	// immtest
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The task ID. For information about how to obtain the task ID, see the response parameters of [CreateVideoLabelClassificationTask](https://help.aliyun.com/document_detail/478223.html).
+	// The ID of the task. You can obtain the task ID from the response parameters of [Create a video tagging task](https://help.aliyun.com/document_detail/478223.html).
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type GetVideoLabelClassificationResultRequest struct {
 	//
 	// VideoLabelClassification-2f157087-91df-4fda-8c3e-232407ec****
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The task type.
+	// The type of the task.
 	//
 	// This parameter is required.
 	//

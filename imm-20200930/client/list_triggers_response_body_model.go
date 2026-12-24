@@ -18,9 +18,11 @@ type iListTriggersResponseBody interface {
 }
 
 type ListTriggersResponseBody struct {
-	// A pagination token. It can be used in the next request to retrieve a new page of results.
+	// The pagination token.
 	//
-	// If NextToken is empty, no next page exists.
+	// If the total number of files exceeds the value of MaxResults, this token is used for pagination. The list of file information is returned in lexicographical order starting from NextToken.
+	//
+	// Leave this parameter empty when you call this operation for the first time.
 	//
 	// example:
 	//
@@ -32,7 +34,7 @@ type ListTriggersResponseBody struct {
 	//
 	// F480BFAF-E778-5079-93AD-1E4631******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The triggers.
+	// The list of triggers.
 	Triggers []*DataIngestion `json:"Triggers,omitempty" xml:"Triggers,omitempty" type:"Repeated"`
 }
 

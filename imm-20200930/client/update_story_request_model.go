@@ -26,7 +26,7 @@ type iUpdateStoryRequest interface {
 }
 
 type UpdateStoryRequest struct {
-	// The cover image of the story.
+	// The cover image.
 	Cover *UpdateStoryRequestCover `json:"Cover,omitempty" xml:"Cover,omitempty" type:"Struct"`
 	// The custom ID.
 	//
@@ -34,7 +34,7 @@ type UpdateStoryRequest struct {
 	//
 	// test
 	CustomId *string `json:"CustomId,omitempty" xml:"CustomId,omitempty"`
-	// The custom tags. You can specify up to 100 custom tags.
+	// The custom labels. A maximum of 100 custom labels are supported.
 	//
 	// example:
 	//
@@ -153,9 +153,7 @@ func (s *UpdateStoryRequest) Validate() error {
 }
 
 type UpdateStoryRequestCover struct {
-	// The URI of the cover image.
-	//
-	// Specify the OSS URI in the oss://${Bucket}/${Object} format, where `${Bucket}` is the name of the bucket in the same region as the current project and `${Object}` is the path of the object with the extension included.
+	// The storage location of the image file. The OSS address must follow the `oss://${Bucket}/${Object}` format, where `${Bucket}` is the name of the OSS bucket that resides in the same area as the current project, and `${Object}` is the full path of the file, including the file name extension.
 	//
 	// example:
 	//

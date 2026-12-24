@@ -18,11 +18,13 @@ type iListBatchesResponseBody interface {
 }
 
 type ListBatchesResponseBody struct {
-	// The batch processing tasks.
+	// The list of batch tasks.
 	Batches []*DataIngestion `json:"Batches,omitempty" xml:"Batches,omitempty" type:"Repeated"`
 	// The pagination token.
 	//
-	// The pagination token is used in the next request to retrieve a new page of results if the total number of results exceeds the value of the MaxResults parameter. The next call to the operation returns results lexicographically after the NextToken parameter value.
+	// If the total number of files exceeds the value of MaxResults, this token is used for pagination. The list of file information is returned in lexicographical order starting from the NextToken value.
+	//
+	// Leave this parameter empty when you call this operation for the first time.
 	//
 	// example:
 	//

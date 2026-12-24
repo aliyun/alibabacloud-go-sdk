@@ -18,19 +18,19 @@ type iCroppingSuggestion interface {
 }
 
 type CroppingSuggestion struct {
-	// The aspect ratio.
+	// The aspect ratio for image cropping.
 	//
 	// example:
 	//
 	// 2:3
 	AspectRatio *string `json:"AspectRatio,omitempty" xml:"AspectRatio,omitempty"`
-	// The boundary of the cropping.
+	// The cropping boundary information.
 	Boundary *Boundary `json:"Boundary,omitempty" xml:"Boundary,omitempty"`
-	// The confidence score. Valid values: 0 to 1. A higher score indicates greater confidence in the result.
+	// The confidence level. Valid values: 0 to 1, where 0 indicates the lowest confidence and 1 indicates the highest confidence.
 	//
 	// example:
 	//
-	// 0.7079545259475708
+	// 0.742
 	Confidence *float32 `json:"Confidence,omitempty" xml:"Confidence,omitempty"`
 }
 

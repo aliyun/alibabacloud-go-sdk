@@ -30,55 +30,51 @@ type iContextualFile interface {
 }
 
 type ContextualFile struct {
-	// The Multipurpose Internet Mail Extensions (MIME) type of the file.
+	// ContentType
 	//
 	// example:
 	//
 	// text/x-imm-faq
 	ContentType *string `json:"ContentType,omitempty" xml:"ContentType,omitempty"`
-	// The dataset name.
+	// DatasetName
 	//
 	// example:
 	//
 	// test-dataset
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
-	// Elements.
+	// Elements
 	Elements []*Element `json:"Elements,omitempty" xml:"Elements,omitempty" type:"Repeated"`
-	// The media type of the file.
+	// MediaType
 	//
 	// example:
 	//
 	// document
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// The URI path of the OSS file. This parameter is used only when the URI is a PDS address.
+	// OSSURI
 	//
 	// example:
 	//
 	// oss://test-bucket/test-object.jpg
 	OSSURI *string `json:"OSSURI,omitempty" xml:"OSSURI,omitempty"`
-	// The identifier of the file in the dataset.
+	// ObjectId
 	//
 	// example:
 	//
 	// 0939d7ed-73fa-4009-bbe6-fbbe07b92b2e
 	ObjectId *string `json:"ObjectId,omitempty" xml:"ObjectId,omitempty"`
-	// The user ID.
+	// OwnerId
 	//
 	// example:
 	//
 	// 1482910009923706
 	OwnerId *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The project name.
+	// ProjectName
 	//
 	// example:
 	//
 	// test-project
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The URI of the file.
-	//
-	// The format of an OSS URI is oss\\://${bucketname}/${objectname}. ${bucketname} is the name of an OSS bucket in the same region as the current project. ${objectname} is the file path.
-	//
-	// The format of a PDS URI is pds\\://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}.
+	// URI
 	//
 	// example:
 	//

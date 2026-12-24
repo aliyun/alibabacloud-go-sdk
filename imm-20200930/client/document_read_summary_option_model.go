@@ -18,20 +18,9 @@ type iDocumentReadSummaryOption interface {
 }
 
 type DocumentReadSummaryOption struct {
-	// Specifies whether to extract the chapter-level summary of the article.
-	//
-	// example:
-	//
-	// true
-	ChapterSummarize *bool `json:"ChapterSummarize,omitempty" xml:"ChapterSummarize,omitempty"`
-	// The chapter-level summary options for the article.
+	ChapterSummarize       *bool                           `json:"ChapterSummarize,omitempty" xml:"ChapterSummarize,omitempty"`
 	ChapterSummarizeOption *DocumentChapterSummarizeOption `json:"ChapterSummarizeOption,omitempty" xml:"ChapterSummarizeOption,omitempty"`
-	// Specifies whether to extract the article summary.
-	//
-	// example:
-	//
-	// true
-	Summarize *bool `json:"Summarize,omitempty" xml:"Summarize,omitempty"`
+	Summarize              *bool                           `json:"Summarize,omitempty" xml:"Summarize,omitempty"`
 }
 
 func (s DocumentReadSummaryOption) String() string {

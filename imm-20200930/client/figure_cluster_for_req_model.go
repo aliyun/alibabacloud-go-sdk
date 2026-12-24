@@ -27,34 +27,14 @@ type FigureClusterForReq struct {
 	// The cover of the cluster.
 	Cover *FigureClusterForReqCover `json:"Cover,omitempty" xml:"Cover,omitempty" type:"Struct"`
 	// The custom ID.
-	//
-	// example:
-	//
-	// abc
 	CustomId *string `json:"CustomId,omitempty" xml:"CustomId,omitempty"`
 	// A key-value map of custom labels that can be used to search for the figure cluster.
-	//
-	// example:
-	//
-	// {"Bucket": "examplebucket"}
 	CustomLabels map[string]interface{} `json:"CustomLabels,omitempty" xml:"CustomLabels,omitempty"`
-	// The metadata lock version. This parameter enables optimistic locking to prevent conflicting updates during high concurrency. To ensure data consistency, pass the current MetaLockVersion value when updating a figure cluster. You can retrieve this value from a Get or List operation. The service proceeds with the update only if the provided version matches the system\\"s current version. The initial value is 0 and is incremented by 1 after each successful update.
-	//
-	// example:
-	//
-	// 1
+	// The metadata lock version. This parameter enables optimistic locking to prevent conflicting updates during high concurrency. To ensure data consistency, pass the current MetaLockVersion value when updating a figure cluster. You can retrieve this value from a Get or List operation. The service proceeds with the update only if the provided version matches the system\"s current version. The initial value is 0 and is incremented by 1 after each successful update.
 	MetaLockVersion *int64 `json:"MetaLockVersion,omitempty" xml:"MetaLockVersion,omitempty"`
 	// The cluster name.
-	//
-	// example:
-	//
-	// abc
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The object ID of the cluster.
-	//
-	// example:
-	//
-	// Cluster-99b1c333-86dc-45da-8c6****
 	ObjectId *string `json:"ObjectId,omitempty" xml:"ObjectId,omitempty"`
 }
 
@@ -166,10 +146,6 @@ func (s *FigureClusterForReqCover) Validate() error {
 
 type FigureClusterForReqCoverFigures struct {
 	// The figure ID.
-	//
-	// example:
-	//
-	// 2cb3c51e-b406-4b0c-af1b-897d88e1****
 	FigureId *string `json:"FigureId,omitempty" xml:"FigureId,omitempty"`
 }
 

@@ -95,10 +95,6 @@ type Project struct {
 	// 90000000000000000
 	DatasetMaxTotalFileSize *int64 `json:"DatasetMaxTotalFileSize,omitempty" xml:"DatasetMaxTotalFileSize,omitempty"`
 	// The description of the project.
-	//
-	// example:
-	//
-	// test project
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The maximum number of tasks that the project can process per second. This specifies the maximum number of operators across the project that can run in parallel at the same time. Default value: 100.
 	//

@@ -18,7 +18,7 @@ type iBatchGetFigureClusterRequest interface {
 }
 
 type BatchGetFigureClusterRequest struct {
-	// The name of the dataset.
+	// The dataset name.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type BatchGetFigureClusterRequest struct {
 	//
 	// This parameter is required.
 	ObjectIds []*string `json:"ObjectIds,omitempty" xml:"ObjectIds,omitempty" type:"Repeated"`
-	// The name of the project.
+	// The project name.
 	//
 	// This parameter is required.
 	//

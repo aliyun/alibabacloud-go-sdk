@@ -32,21 +32,21 @@ type iCreateImageModerationTaskRequest interface {
 type CreateImageModerationTaskRequest struct {
 	// The chained authorization configuration. This parameter is optional. For more information, see [Use chained authorization to access resources of other entities](https://help.aliyun.com/document_detail/465340.html).
 	CredentialConfig *CredentialConfig `json:"CredentialConfig,omitempty" xml:"CredentialConfig,omitempty"`
-	// The frame capture frequency. This parameter is used for GIF and long image detection. The default value is 1.
+	// The frame capture frequency. This parameter is dedicated to GIF and long image detection. Default value: 1.
 	//
 	// example:
 	//
 	// 2
 	Interval *int64 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// The maximum number of frames to capture. This parameter is used for GIF and long image detection. The default value is 1.
+	// The maximum number of captured frames. This parameter is dedicated to GIF and long image detection. Default value: 1.
 	//
 	// example:
 	//
 	// 10
 	MaxFrames *int64 `json:"MaxFrames,omitempty" xml:"MaxFrames,omitempty"`
-	// The notification configuration. For more information about the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
+	// The message notification configuration. For more information, click Notification. For more information about the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
 	Notification *Notification `json:"Notification,omitempty" xml:"Notification,omitempty"`
-	// The project name. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+	// The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
 	//
 	// This parameter is required.
 	//
@@ -56,9 +56,9 @@ type CreateImageModerationTaskRequest struct {
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
 	// The image detection scenarios.
 	Scenes []*string `json:"Scenes,omitempty" xml:"Scenes,omitempty" type:"Repeated"`
-	// The OSS URI of the image.
+	// The OSS URL of the image.
 	//
-	// The URI must follow the `oss://<Bucket>/<Object>` format. `<Bucket>` is the name of the OSS bucket that is in the same region as the project. `<Object>` is the full path of the file, including the file name extension.
+	// The OSS URL format is `oss://<Bucket>/<Object>`, where `<Bucket>` is the name of the OSS bucket that resides in the same region as the current project, and `<Object>` is the full path of the file including the file name extension.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type CreateImageModerationTaskRequest struct {
 	//
 	// oss://test-bucket/test-object
 	SourceURI *string `json:"SourceURI,omitempty" xml:"SourceURI,omitempty"`
-	// The custom tags. You can use tags to search for and filter asynchronous tasks.
+	// The custom tags used to search and filter asynchronous tasks.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type CreateImageModerationTaskRequest struct {
 	//
 	// }
 	Tags map[string]interface{} `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// The custom information. This information is returned in the asynchronous notification message to help you associate the message with your system. The value can be up to 2,048 bytes long.
+	// The custom user information. This information is returned in asynchronous message notifications to help you associate and process message notifications in your system. The maximum length is 2,048 bytes.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iResumeBatchRequest interface {
 }
 
 type ResumeBatchRequest struct {
-	// The ID of the batch processing task. You can obtain the ID of the batch processing task from the response of the [CreateBatch](https://help.aliyun.com/document_detail/606694.html) operation.
+	// The ID of the batch task. For more information about how to obtain the batch task ID, see [Create a batch task](https://help.aliyun.com/document_detail/606694.html).
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type ResumeBatchRequest struct {
 	//
 	// batch-4eb9223f-3e88-42d3-a578-3f2852******
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the project. You can obtain the name of the project from the response of the [CreateProject](https://help.aliyun.com/document_detail/478153.html) operation.
+	// The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
 	//
 	// This parameter is required.
 	//

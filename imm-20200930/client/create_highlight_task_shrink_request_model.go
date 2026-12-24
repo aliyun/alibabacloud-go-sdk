@@ -44,15 +44,13 @@ type CreateHighlightTaskShrinkRequest struct {
 	//
 	// - Scene: scene and frame recognition
 	//
-	// - Average: average clip recognition
-	//
-	// Default value: Average.
+	// - Average: average clip recognition. This is the default value.
 	//
 	// example:
 	//
 	// Average
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The message notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples).
+	// The message notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples).
 	NotificationShrink *string `json:"Notification,omitempty" xml:"Notification,omitempty"`
 	// The output configuration.
 	//
@@ -66,7 +64,7 @@ type CreateHighlightTaskShrinkRequest struct {
 	//
 	// immtest
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The list of media resources to be processed. You can specify up to 10 videos.
+	// The list of media resources to be processed. A maximum of 10 videos are supported.
 	//
 	// This parameter is required.
 	SourcesShrink *string `json:"Sources,omitempty" xml:"Sources,omitempty"`

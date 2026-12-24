@@ -16,13 +16,13 @@ type iBody interface {
 }
 
 type Body struct {
-	// The boundary of the human body.
+	// The human body boundary object.
 	Boundary *Boundary `json:"Boundary,omitempty" xml:"Boundary,omitempty"`
-	// The confidence level of the result. A higher value indicates greater confidence. Specifically, a value exceeding 0.8 signifies a high degree of confidence in the result.
+	// The confidence level of the human body. A higher confidence level indicates greater reliability. A value greater than 0.8 is considered reliable.
 	//
 	// example:
 	//
-	// 0.75
+	// 0.82
 	Confidence *float32 `json:"Confidence,omitempty" xml:"Confidence,omitempty"`
 }
 

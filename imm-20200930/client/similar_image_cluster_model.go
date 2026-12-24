@@ -28,17 +28,25 @@ type SimilarImageCluster struct {
 	//
 	// 2023-02-08T09:42:34.354969088+08:00
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The custom tag.
+	// The custom labels.
+	//
+	// example:
+	//
+	// {
+	//
+	//       "MyLabel": "test"
+	//
+	// }
 	CustomLabels map[string]interface{} `json:"CustomLabels,omitempty" xml:"CustomLabels,omitempty"`
-	// The similar images.
+	// The list of similar image files.
 	Files []*SimilarImage `json:"Files,omitempty" xml:"Files,omitempty" type:"Repeated"`
-	// The ID of the cluster.
+	// The similar image classification ID.
 	//
 	// example:
 	//
 	// SimilarImageCluster-748a041e-4ebc-4487-9e74-9c89b1****
 	ObjectId *string `json:"ObjectId,omitempty" xml:"ObjectId,omitempty"`
-	// The time when the cluster was updated.
+	// The update time.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iCreateBatchResponseBody interface {
 }
 
 type CreateBatchResponseBody struct {
-	// The batch processing task ID.
+	// The ID of the batch task.
 	//
 	// example:
 	//

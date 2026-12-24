@@ -28,49 +28,43 @@ type iLabel interface {
 }
 
 type Label struct {
-	// The centric score of the tag. This indicates whether the tag is the main subject in the image. The value ranges from 0 to 1. A higher value indicates higher confidence that the tag is the main subject of the image.
+	// The centric score of the label, which indicates whether the label represents the main subject in the image. Valid values: 0 to 1. A higher value indicates a higher confidence level that the label is the main subject of the image.
 	//
 	// example:
 	//
-	// 0.7319999933242798
+	// 0.877
 	CentricScore *float32 `json:"CentricScore,omitempty" xml:"CentricScore,omitempty"`
-	// Event clips.
-	Clips []*Clip `json:"Clips,omitempty" xml:"Clips,omitempty" type:"Repeated"`
-	// The tag alias.
+	Clips        []*Clip  `json:"Clips,omitempty" xml:"Clips,omitempty" type:"Repeated"`
+	LabelAlias   *string  `json:"LabelAlias,omitempty" xml:"LabelAlias,omitempty"`
+	// The confidence level of the label. Valid values: 0 (lowest confidence level) to 1 (highest confidence level).
 	//
 	// example:
 	//
-	// 座椅
-	LabelAlias *string `json:"LabelAlias,omitempty" xml:"LabelAlias,omitempty"`
-	// The tag confidence level. The value ranges from 0 (lowest confidence) to 1 (highest confidence).
-	//
-	// example:
-	//
-	// 0.9891784601980591
+	// 0.95
 	LabelConfidence *float32 `json:"LabelConfidence,omitempty" xml:"LabelConfidence,omitempty"`
-	// The tag level. Valid values are 1, 2, and 3, representing first-level, second-level, and third-level tags, respectively.
+	// The level of the label. Valid values: 1, 2, and 3, which indicate a first-level, second-level, and third-level label, respectively.
 	//
 	// example:
 	//
-	// 1
+	// 2
 	LabelLevel *int64 `json:"LabelLevel,omitempty" xml:"LabelLevel,omitempty"`
-	// The tag name.
+	// The name of the label.
 	//
 	// example:
 	//
-	// 椅子
+	// Chair
 	LabelName *string `json:"LabelName,omitempty" xml:"LabelName,omitempty"`
-	// The tag language, in BCP 47 format.
+	// The language of the label, in BCP 47 format.
 	//
 	// example:
 	//
 	// zh-Hans
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The parent tag name.
+	// The name of the parent label.
 	//
 	// example:
 	//
-	// 家具
+	// Furniture
 	ParentLabelName *string `json:"ParentLabelName,omitempty" xml:"ParentLabelName,omitempty"`
 }
 

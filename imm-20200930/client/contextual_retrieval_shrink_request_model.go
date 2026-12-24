@@ -30,11 +30,11 @@ type ContextualRetrievalShrinkRequest struct {
 	//
 	// test-dataset
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
-	// The conversation history and tool calling history. The latest message is at the end (index n-1), and the oldest message is at the beginning (index 0). The messages must be in user-assistant pairs, with a total count of 2*n+1, and the length of the latest question cannot exceed 1,000 characters. The conversation history is limited to 100 messages.
+	// The conversation history and tool calling (invoke) history. The latest message is at the end (index n-1), and the legacy message is at the beginning (index 0). The messages must be in user-assistant pairs, with a total of 2*n+1 messages, and the length of the latest question cannot exceed 1,000 characters. The maximum length of the conversation history is 100.
 	//
 	// This parameter is required.
 	MessagesShrink *string `json:"Messages,omitempty" xml:"Messages,omitempty"`
-	// The name of the project. For more information about how to obtain the project name, see [Create a project](https://www.alibabacloud.com/help/en/imm/getting-started/create-a-project-1).
+	// The name of the project. For information about how to obtain the project name, see [Create a project](https://www.alibabacloud.com/help/en/imm/getting-started/create-a-project-1).
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type ContextualRetrievalShrinkRequest struct {
 	//
 	// false
 	RecallOnly *bool `json:"RecallOnly,omitempty" xml:"RecallOnly,omitempty"`
-	// The list of smart cluster IDs, which are used to retrieve files within specific smart clusters.
+	// The list of smart cluster IDs used to retrieve files within specific smart clusters.
 	SmartClusterIdsShrink *string `json:"SmartClusterIds,omitempty" xml:"SmartClusterIds,omitempty"`
 }
 

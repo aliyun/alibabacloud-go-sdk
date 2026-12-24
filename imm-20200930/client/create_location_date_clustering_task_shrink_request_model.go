@@ -26,7 +26,7 @@ type iCreateLocationDateClusteringTaskShrinkRequest interface {
 }
 
 type CreateLocationDateClusteringTaskShrinkRequest struct {
-	// The dataset name. For more information, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
+	// The name of the dataset. For more information about how to obtain the dataset name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
 	//
 	// This parameter is required.
 	//
@@ -36,19 +36,19 @@ type CreateLocationDateClusteringTaskShrinkRequest struct {
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
 	// The date clustering settings.
 	//
-	// 	Notice: Modifying this setting also affects existing spatio-temporal clusters in your `Dataset`.
+	// 	Notice: Adjusting these settings also affects existing spatiotemporal clusters in your dataset.
 	//
 	// This parameter is required.
 	DateOptionsShrink *string `json:"DateOptions,omitempty" xml:"DateOptions,omitempty"`
 	// The location clustering settings.
 	//
-	// 	Notice: Modifying this setting also affects existing spatio-temporal clusters in your `Dataset`.
+	// 	Notice: Adjusting these settings also affects existing spatiotemporal clusters in your dataset.
 	//
 	// This parameter is required.
 	LocationOptionsShrink *string `json:"LocationOptions,omitempty" xml:"LocationOptions,omitempty"`
-	// The message notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
+	// The message notification configuration. For more information, see Notification. For more information about the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
 	NotificationShrink *string `json:"Notification,omitempty" xml:"Notification,omitempty"`
-	// The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+	// The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
 	//
 	// This parameter is required.
 	//
@@ -56,7 +56,7 @@ type CreateLocationDateClusteringTaskShrinkRequest struct {
 	//
 	// test-project
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// Custom tags used to search for and filter asynchronous tasks.
+	// The custom tags used to search for and filter asynchronous tasks.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type CreateLocationDateClusteringTaskShrinkRequest struct {
 	//
 	// }
 	TagsShrink *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// Custom information that is returned in the asynchronous notification message. This helps you associate the notification message with your system. The maximum length is 2,048 bytes.
+	// The custom user information. This information is returned in asynchronous message notifications to help you associate and process message notifications in your system. The maximum length is 2,048 bytes.
 	//
 	// example:
 	//

@@ -18,13 +18,25 @@ type iImageInsight interface {
 }
 
 type ImageInsight struct {
+	// The short description of the image content.
+	//
 	// if can be null:
 	// true
+	//
+	// example:
+	//
+	// An orange tabby cat lying on the living room sofa with sunlight streaming in through the window
 	Caption *string `json:"Caption,omitempty" xml:"Caption,omitempty"`
+	// The image description.
+	//
 	// if can be null:
 	// true
+	//
+	// example:
+	//
+	// The image shows a person wearing a dark suit jacket over a white shirt. The background features a gradient from light blue to gray
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The multilingual image content.
+	// The multilingual image information content.
 	MultilingualContent map[string]*MultilingualContentEntry `json:"MultilingualContent,omitempty" xml:"MultilingualContent,omitempty"`
 }
 

@@ -36,19 +36,19 @@ type iGetVideoLabelClassificationResultResponseBody interface {
 }
 
 type GetVideoLabelClassificationResultResponseBody struct {
-	// The task error code.
+	// The error code of the task.
 	//
 	// example:
 	//
 	// ResourceNotFound
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The time when the task ended. The time is in the ISO 8601 UTC timestamp format with millisecond-level precision.
+	// The end time of the task. The time is in the ISO 8601 UTC format with millisecond precision.
 	//
 	// example:
 	//
 	// 2021-12-24T03:00:42.134971294Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The event ID.
+	// The ID of the event.
 	//
 	// example:
 	//
@@ -56,43 +56,43 @@ type GetVideoLabelClassificationResultResponseBody struct {
 	EventId *string `json:"EventId,omitempty" xml:"EventId,omitempty"`
 	// The list of labels.
 	Labels []*Label `json:"Labels,omitempty" xml:"Labels,omitempty" type:"Repeated"`
-	// The task error message.
+	// The error message of the task.
 	//
 	// example:
 	//
 	// The specified resource project is not found.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The project name.
+	// The name of the project.
 	//
 	// example:
 	//
 	// immtest
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 7F84C6D9-5AC0-49F9-914D-F02678E3****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The time when the task started. The time is in the ISO 8601 UTC timestamp format with millisecond-level precision.
+	// The start time of the task. The time is in the ISO 8601 UTC format with millisecond precision.
 	//
 	// example:
 	//
 	// 2021-12-24T03:00:38.892462383Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The task status.
+	// The status of the task.
 	//
 	// example:
 	//
 	// Succeeded
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//
 	// VideoLabelClassification-2f157087-91df-4fda-8c3e-232407ec****
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The task type.
+	// The type of the task.
 	//
 	// example:
 	//

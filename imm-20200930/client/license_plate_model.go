@@ -30,7 +30,7 @@ type LicensePlate struct {
 	//
 	// example:
 	//
-	// 鲁A8***8
+	// 川A0123
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 }
 

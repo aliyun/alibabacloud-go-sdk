@@ -16,13 +16,31 @@ type iAssumeRoleChain interface {
 }
 
 type AssumeRoleChain struct {
-	// The authorization chains.
+	// The list of authorization links.
 	Chain []*AssumeRoleChainNode `json:"Chain,omitempty" xml:"Chain,omitempty" type:"Repeated"`
-	// The policy.
+	// The authorization policy.
 	//
 	// example:
 	//
-	// test
+	// {
+	//
+	//   "Statement": [
+	//
+	//     {
+	//
+	//       "Action": "oss:*",
+	//
+	//       "Effect": "Allow",
+	//
+	//       "Resource": "*"
+	//
+	//     }
+	//
+	//   ],
+	//
+	//   "Version": "1"
+	//
+	// }
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
 }
 

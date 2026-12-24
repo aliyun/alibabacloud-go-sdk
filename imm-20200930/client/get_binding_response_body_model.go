@@ -16,7 +16,7 @@ type iGetBindingResponseBody interface {
 }
 
 type GetBindingResponseBody struct {
-	// The details of the binding.
+	// The binding relationship information.
 	Binding *Binding `json:"Binding,omitempty" xml:"Binding,omitempty"`
 	// The request ID.
 	//

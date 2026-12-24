@@ -16,13 +16,10 @@ type iCustomParams interface {
 }
 
 type CustomParams struct {
-	// The name of the parameter.
-	//
 	// example:
 	//
 	// Normalize
-	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The properties.
+	Name       *string     `json:"Name,omitempty" xml:"Name,omitempty"`
 	Properties []*Property `json:"Properties,omitempty" xml:"Properties,omitempty" type:"Repeated"`
 }
 

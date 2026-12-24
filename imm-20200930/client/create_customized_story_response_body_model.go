@@ -16,7 +16,7 @@ type iCreateCustomizedStoryResponseBody interface {
 }
 
 type CreateCustomizedStoryResponseBody struct {
-	// The ID of the story.
+	// The object ID.
 	//
 	// example:
 	//

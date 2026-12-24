@@ -18,7 +18,7 @@ type iDeleteLocationDateClusterRequest interface {
 }
 
 type DeleteLocationDateClusterRequest struct {
-	// The name of the dataset. For information about how to create a dataset, see [CreateDataset](https://help.aliyun.com/document_detail/478160.html).
+	// The name of the dataset. For more information about how to obtain the name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type DeleteLocationDateClusterRequest struct {
 	//
 	// test-dataset
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
-	// The ID of the group to be deleted.
+	// The ID of the group to delete.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type DeleteLocationDateClusterRequest struct {
 	//
 	// location-date-cluster-71dd4f32-9597-4085-a2ab-3a7b0fd0aff9
 	ObjectId *string `json:"ObjectId,omitempty" xml:"ObjectId,omitempty"`
-	// The name of the project. For more information, see [CreateProject](https://help.aliyun.com/document_detail/478153.html).
+	// The name of the project. For more information about how to obtain the name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
 	//
 	// This parameter is required.
 	//

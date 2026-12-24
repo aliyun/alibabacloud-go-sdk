@@ -28,54 +28,14 @@ type iGetVideoAnalysisOption interface {
 }
 
 type GetVideoAnalysisOption struct {
-	// Specifies whether to retrieve the chapter-based summary of the video.
-	//
-	// example:
-	//
-	// false
-	ChapterSummary *bool `json:"ChapterSummary,omitempty" xml:"ChapterSummary,omitempty"`
-	// Specifies whether to retrieve keywords.
-	//
-	// example:
-	//
-	// false
-	Keyword *bool `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// Specifies whether to retrieve the PPT from the video. Default value: false.
-	//
-	// example:
-	//
-	// false
-	PPT *bool `json:"PPT,omitempty" xml:"PPT,omitempty"`
-	// Specifies whether to retrieve the generated questions and corresponding answers.
-	//
-	// example:
-	//
-	// false
-	Question *bool `json:"Question,omitempty" xml:"Question,omitempty"`
-	// Specifies whether to retrieve the full-text summary.
-	//
-	// example:
-	//
-	// false
-	Summary *bool `json:"Summary,omitempty" xml:"Summary,omitempty"`
-	// Specifies whether to retrieve the dialogue in the video. Default value: false.
-	//
-	// example:
-	//
-	// false
-	Transcript *bool `json:"Transcript,omitempty" xml:"Transcript,omitempty"`
-	// Specifies whether to retrieve the segmented summary generated from the dialogue in the video. Default value: false.
-	//
-	// example:
-	//
-	// false
+	ChapterSummary           *bool `json:"ChapterSummary,omitempty" xml:"ChapterSummary,omitempty"`
+	Keyword                  *bool `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
+	PPT                      *bool `json:"PPT,omitempty" xml:"PPT,omitempty"`
+	Question                 *bool `json:"Question,omitempty" xml:"Question,omitempty"`
+	Summary                  *bool `json:"Summary,omitempty" xml:"Summary,omitempty"`
+	Transcript               *bool `json:"Transcript,omitempty" xml:"Transcript,omitempty"`
 	TranscriptChapterSummary *bool `json:"TranscriptChapterSummary,omitempty" xml:"TranscriptChapterSummary,omitempty"`
-	// Specifies whether to retrieve the summary generated from the dialogue in the video. Default value: false.
-	//
-	// example:
-	//
-	// false
-	TranscriptSummary *bool `json:"TranscriptSummary,omitempty" xml:"TranscriptSummary,omitempty"`
+	TranscriptSummary        *bool `json:"TranscriptSummary,omitempty" xml:"TranscriptSummary,omitempty"`
 }
 
 func (s GetVideoAnalysisOption) String() string {

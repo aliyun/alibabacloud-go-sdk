@@ -16,14 +16,8 @@ type iToolCall interface {
 }
 
 type ToolCall struct {
-	// The definition of the function that can be called by the AI assistant.
 	Function *FunctionCall `json:"Function,omitempty" xml:"Function,omitempty"`
-	// The type of the tool.
-	//
-	// example:
-	//
-	// function
-	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
+	Type     *string       `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s ToolCall) String() string {

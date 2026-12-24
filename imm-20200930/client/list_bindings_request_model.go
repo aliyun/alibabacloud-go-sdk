@@ -19,10 +19,12 @@ type iListBindingsRequest interface {
 	GetNextToken() *string
 	SetProjectName(v string) *ListBindingsRequest
 	GetProjectName() *string
+	SetURI(v string) *ListBindingsRequest
+	GetURI() *string
 }
 
 type ListBindingsRequest struct {
-	// The dataset name. For information about how to obtain the dataset name, see [CreateDataset](https://help.aliyun.com/document_detail/478160.html).
+	// The name of the dataset. For more information about how to obtain the dataset name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
 	//
 	// example:
 	//
@@ -30,7 +32,7 @@ type ListBindingsRequest struct {
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
 	// - The maximum number of bindings to return. Valid values: 0 to 200.
 	//
-	// - If this parameter is not set or is set to 0, the default value 100 is used.
+	// - If you do not specify this parameter or set it to 0, the default value is 100.
 	//
 	// example:
 	//
@@ -42,17 +44,17 @@ type ListBindingsRequest struct {
 	//
 	// imm
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// - The pagination token that is used when the total number of bindings exceeds the MaxResults value.
+	// - The token used to return the next page when the total number of bindings exceeds the value of MaxResults.
 	//
-	// - Binding information is returned in alphabetical order starting from the NextToken value.
+	// - The list of bindings is returned in lexicographical order starting from the NextToken value.
 	//
-	// - Leave this parameter empty for the first request.
+	// - Leave this parameter empty when you call this operation for the first time.
 	//
 	// example:
 	//
 	// immtest:dataset001:examplebucket01
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The project name. For information about how to obtain the project name, see [CreateProject](https://help.aliyun.com/document_detail/478153.html).
+	// The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
 	//
 	// This parameter is required.
 	//
@@ -60,6 +62,12 @@ type ListBindingsRequest struct {
 	//
 	// test-project
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
+	// The URI of the source OSS bucket.
+	//
+	// example:
+	//
+	// oss://example-bucket
+	URI *string `json:"URI,omitempty" xml:"URI,omitempty"`
 }
 
 func (s ListBindingsRequest) String() string {
@@ -90,6 +98,10 @@ func (s *ListBindingsRequest) GetProjectName() *string {
 	return s.ProjectName
 }
 
+func (s *ListBindingsRequest) GetURI() *string {
+	return s.URI
+}
+
 func (s *ListBindingsRequest) SetDatasetName(v string) *ListBindingsRequest {
 	s.DatasetName = &v
 	return s
@@ -112,6 +124,11 @@ func (s *ListBindingsRequest) SetNextToken(v string) *ListBindingsRequest {
 
 func (s *ListBindingsRequest) SetProjectName(v string) *ListBindingsRequest {
 	s.ProjectName = &v
+	return s
+}
+
+func (s *ListBindingsRequest) SetURI(v string) *ListBindingsRequest {
+	s.URI = &v
 	return s
 }
 

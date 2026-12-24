@@ -28,7 +28,7 @@ type DetectImageFacesShrinkRequest struct {
 	//
 	// example:
 	//
-	// test-project
+	// immtest
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
 	// The OSS URI of the image object.
 	//

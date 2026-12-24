@@ -14,7 +14,7 @@ type iResumeBatchResponseBody interface {
 }
 
 type ResumeBatchResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

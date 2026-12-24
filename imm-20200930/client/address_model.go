@@ -30,43 +30,43 @@ type Address struct {
 	//
 	// example:
 	//
-	// 中国浙江省杭州市余杭区文一西路969号
+	// No. 969 West Wenyi Road, Yuhang District, Hangzhou, Zhejiang, China
 	AddressLine *string `json:"AddressLine,omitempty" xml:"AddressLine,omitempty"`
 	// The city.
 	//
 	// example:
 	//
-	// 杭州市
+	// Hangzhou
 	City *string `json:"City,omitempty" xml:"City,omitempty"`
 	// The country or region.
 	//
 	// example:
 	//
-	// 中国
+	// China
 	Country *string `json:"Country,omitempty" xml:"Country,omitempty"`
 	// The district.
 	//
 	// example:
 	//
-	// 余杭区
+	// Yuhang District
 	District *string `json:"District,omitempty" xml:"District,omitempty"`
-	// The BCP 47 language code.
+	// The language, in BCP 47 format.
 	//
 	// example:
 	//
-	// zh-hans
+	// zh-Hans
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
 	// The province.
 	//
 	// example:
 	//
-	// 浙江省
+	// Zhejiang Province
 	Province *string `json:"Province,omitempty" xml:"Province,omitempty"`
 	// The street.
 	//
 	// example:
 	//
-	// 文一西路
+	// West Wenyi Road
 	Township *string `json:"Township,omitempty" xml:"Township,omitempty"`
 }
 

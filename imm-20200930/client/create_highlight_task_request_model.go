@@ -44,15 +44,13 @@ type CreateHighlightTaskRequest struct {
 	//
 	// - Scene: scene and frame recognition
 	//
-	// - Average: average clip recognition
-	//
-	// Default value: Average.
+	// - Average: average clip recognition. This is the default value.
 	//
 	// example:
 	//
 	// Average
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The message notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples).
+	// The message notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples).
 	Notification *Notification `json:"Notification,omitempty" xml:"Notification,omitempty"`
 	// The output configuration.
 	//
@@ -66,7 +64,7 @@ type CreateHighlightTaskRequest struct {
 	//
 	// immtest
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The list of media resources to be processed. You can specify up to 10 videos.
+	// The list of media resources to be processed. A maximum of 10 videos are supported.
 	//
 	// This parameter is required.
 	Sources []*CreateHighlightTaskRequestSources `json:"Sources,omitempty" xml:"Sources,omitempty" type:"Repeated"`
@@ -244,21 +242,21 @@ func (s *CreateHighlightTaskRequest) Validate() error {
 }
 
 type CreateHighlightTaskRequestEdit struct {
-	// The background music mode. Valid values:
+	// The background music mode. Default value: Closed. Valid values:
 	//
-	// - Random: custom background music, randomly selected based on weights
+	// - Random: custom background music, randomly selected based on weight
 	//
 	// - Sequential: custom background music, applied in sequence
 	//
 	// - Closed: no background music
 	//
-	// Default value: Closed.
-	//
 	// example:
 	//
 	// Closed
 	BackgroundMusicMode *string `json:"BackgroundMusicMode,omitempty" xml:"BackgroundMusicMode,omitempty"`
-	// The background music. This parameter is valid only when BackgroundMusicMode is set to Random or Sequential. **The current maximum number of background music tracks is 1.**
+	// The background music. This parameter takes effect when BackgroundMusicMode is set to Random or Sequential.
+	//
+	// **The current maximum number is 1.**
 	BackgroundMusics []*CreateHighlightTaskRequestEditBackgroundMusics `json:"BackgroundMusics,omitempty" xml:"BackgroundMusics,omitempty" type:"Repeated"`
 	// The editing mode. Valid values:
 	//
@@ -270,41 +268,41 @@ type CreateHighlightTaskRequestEdit struct {
 	//
 	// Sequential
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The transition mode. Valid values:
+	// The transition mode. Default value: Closed. Valid values:
 	//
 	// - Auto: automatic transition
 	//
-	// - Random: custom transition, randomly selected based on weights
+	// - Random: custom transition, randomly selected based on weight
 	//
 	// - Sequential: custom transition, applied in sequence
 	//
 	// - Closed: no transition
 	//
-	// Default value: Closed.
-	//
 	// example:
 	//
 	// Closed
 	TransitionMode *string `json:"TransitionMode,omitempty" xml:"TransitionMode,omitempty"`
-	// The transition effects. This parameter is valid only when TransitionMode is set to Random or Sequential. You can specify up to 10 transition effects.
+	// The transition effects. This parameter takes effect when TransitionMode is set to Random or Sequential.
+	//
+	// Maximum number: 10.
 	Transitions []*CreateHighlightTaskRequestEditTransitions `json:"Transitions,omitempty" xml:"Transitions,omitempty" type:"Repeated"`
-	// The visual effect mode. Valid values:
+	// The visual effect mode. Default value: Closed. Valid values:
 	//
 	// - Auto: automatic visual effect
 	//
-	// - Random: custom visual effect, randomly selected based on weights
+	// - Random: custom visual effect, randomly selected based on weight
 	//
 	// - Sequential: custom visual effect, applied in sequence
 	//
 	// - Closed: no visual effect
 	//
-	// Default value: Closed.
-	//
 	// example:
 	//
 	// Closed
 	VfxEffectMode *string `json:"VfxEffectMode,omitempty" xml:"VfxEffectMode,omitempty"`
-	// The visual effects. This parameter is valid only when VfxEffectMode is set to Random or Sequential. You can specify up to 10 visual effects.
+	// The visual effects. This parameter takes effect when VfxEffectMode is set to Random or Sequential.
+	//
+	// Maximum number: 10.
 	VfxEffects []*CreateHighlightTaskRequestEditVfxEffects `json:"VfxEffects,omitempty" xml:"VfxEffects,omitempty" type:"Repeated"`
 }
 
@@ -411,7 +409,7 @@ func (s *CreateHighlightTaskRequestEdit) Validate() error {
 }
 
 type CreateHighlightTaskRequestEditBackgroundMusics struct {
-	// The URI of the background music, which is an OSS URI. Only audio files are supported.
+	// The URI of the background music, which is an OSS URI. Only audio is supported.
 	//
 	// This parameter is required.
 	//
@@ -458,13 +456,15 @@ func (s *CreateHighlightTaskRequestEditBackgroundMusics) Validate() error {
 }
 
 type CreateHighlightTaskRequestEditTransitions struct {
-	// The duration of the transition. Unit: seconds. If the transition duration is greater than the clip duration minus 1, the transition effect on the clip does not take effect. Valid values: [0, 5].
+	// The duration of the transition. Unit: seconds. If the transition duration is greater than the clip duration minus 1, the transition effect on the clip does not take effect.
+	//
+	// Valid values: [0, 5].
 	//
 	// example:
 	//
 	// 0
 	Duration *float64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The transition effect. For more information, see [Transition effects](https://www.alibabacloud.com/help/en/imm/developer-reference/transition-effect).
+	// The transition effect. For more information, see [Transition list](https://www.alibabacloud.com/help/en/imm/developer-reference/transition-effect).
 	//
 	// This parameter is required.
 	//
@@ -472,7 +472,9 @@ type CreateHighlightTaskRequestEditTransitions struct {
 	//
 	// fade
 	Transition *string `json:"Transition,omitempty" xml:"Transition,omitempty"`
-	// The weight of the transition. Valid values: [1, 100]. Default value: 50. This parameter is valid only when TransitionMode is set to Random.
+	// The weight of the transition. Valid values: [1, 100]. Default value: 50.
+	//
+	// This parameter takes effect when TransitionMode is set to Random.
 	//
 	// example:
 	//
@@ -520,7 +522,7 @@ func (s *CreateHighlightTaskRequestEditTransitions) Validate() error {
 }
 
 type CreateHighlightTaskRequestEditVfxEffects struct {
-	// The visual effect. For more information, see [Visual effects](https://www.alibabacloud.com/help/en/imm/developer-reference/effects).
+	// The visual effect. For more information, see [Visual effect list](https://www.alibabacloud.com/help/en/imm/developer-reference/effects).
 	//
 	// This parameter is required.
 	//
@@ -528,7 +530,9 @@ type CreateHighlightTaskRequestEditVfxEffects struct {
 	//
 	// letterboxed
 	VfxEffect *string `json:"VfxEffect,omitempty" xml:"VfxEffect,omitempty"`
-	// The weight of the visual effect. Valid values: [1, 100]. Default value: 50. This parameter is valid only when VfxEffectMode is set to Random.
+	// The weight of the visual effect. Valid values: [1, 100]. Default value: 50.
+	//
+	// This parameter takes effect when VfxEffectMode is set to Random.
 	//
 	// example:
 	//
@@ -609,13 +613,15 @@ func (s *CreateHighlightTaskRequestHighlight) Validate() error {
 }
 
 type CreateHighlightTaskRequestOutput struct {
-	// The audio processing parameter settings. 	Notice: If Audio is empty, the first audio stream (if any) is directly copied to the output file.</notice>
+	// The audio processing parameter settings.
+	//
+	// 	Notice: If Audio is empty, the first audio stream (if any) is directly copied to the output file.
 	Audio *TargetAudio `json:"Audio,omitempty" xml:"Audio,omitempty"`
 	// The media container type. This parameter is required when Type is set to Concat or Compose. Valid values:
 	//
 	// - Audio and video containers: mp4, mkv, mov, asf, avi, mxf, ts, and flv
 	//
-	// 	Notice: You must specify both Container and URI.</notice>
+	// 	Notice: The Container and URI parameters must be set at the same time.
 	//
 	// example:
 	//
@@ -629,7 +635,7 @@ type CreateHighlightTaskRequestOutput struct {
 	MaxDuration *float64 `json:"MaxDuration,omitempty" xml:"MaxDuration,omitempty"`
 	// The media segmentation settings. By default, segmentation is not performed.
 	Segment *CreateHighlightTaskRequestOutputSegment `json:"Segment,omitempty" xml:"Segment,omitempty" type:"Struct"`
-	// The playback speed multiplier for the media. Valid values: [0.5, 1.0]. Default value: 1.0.
+	// The playback speed of the media. Valid values: [0.5, 1.0]. Default value: 1.0.
 	//
 	// > The ratio of the default playback speed of the transcoded media file to that of the source media file. This is not speed-adjusted transcoding.
 	//
@@ -637,7 +643,7 @@ type CreateHighlightTaskRequestOutput struct {
 	//
 	// 1.0
 	Speed *float64 `json:"Speed,omitempty" xml:"Speed,omitempty"`
-	// The target duration of the video. Unit: seconds.
+	// The target video duration. Unit: seconds.
 	//
 	// example:
 	//
@@ -651,7 +657,9 @@ type CreateHighlightTaskRequestOutput struct {
 	//
 	// oss://test-bucket/test-target-object.mp4
 	URI *string `json:"URI,omitempty" xml:"URI,omitempty"`
-	// The video processing parameter settings. 	Notice: If Video is empty, the first video stream (if any) is directly copied to the output file.</notice>
+	// The video processing parameter settings.
+	//
+	// 	Notice: If Video is empty, the first video stream (if any) is directly copied to the output file.
 	Video *TargetVideo `json:"Video,omitempty" xml:"Video,omitempty"`
 }
 
@@ -755,7 +763,7 @@ func (s *CreateHighlightTaskRequestOutput) Validate() error {
 }
 
 type CreateHighlightTaskRequestOutputSegment struct {
-	// The length of each segment. Unit: seconds.
+	// The segment duration. Unit: seconds.
 	//
 	// example:
 	//
@@ -771,7 +779,7 @@ type CreateHighlightTaskRequestOutputSegment struct {
 	//
 	// hls
 	Format *string `json:"Format,omitempty" xml:"Format,omitempty"`
-	// The start number. This parameter is supported only for hls. Default value: 0.
+	// The start number. Only hls is supported. Default value: 0.
 	//
 	// example:
 	//
@@ -819,13 +827,13 @@ func (s *CreateHighlightTaskRequestOutputSegment) Validate() error {
 }
 
 type CreateHighlightTaskRequestSources struct {
-	// The duration of the media clip. Unit: seconds. Default value: 0, which indicates the end time of the video. This parameter is valid only when Type is set to Concat.
+	// The duration of the media clip. Unit: seconds. Default value: 0, which indicates the end time of the video. This parameter takes effect only when Type is set to Concat.
 	//
 	// example:
 	//
 	// 0
 	Duration *float64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The start time of the media resource. Valid values: [0, video duration]. This parameter is valid only when Type is set to Concat. Unit: seconds.
+	// The start time of the media resource. Valid values: [0, video duration]. This parameter takes effect only when Type is set to Concat. Unit: seconds.
 	//
 	// example:
 	//

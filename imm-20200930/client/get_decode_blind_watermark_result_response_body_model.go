@@ -46,9 +46,9 @@ type GetDecodeBlindWatermarkResultResponseBody struct {
 	//
 	// example:
 	//
-	// 阿里云版权所有
+	// Alibaba Cloud Copyright
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The time when the task ended. The time is in the ISO 8601 UTC timestamp format with millisecond precision.
+	// The end time of the task. Format: ISO 8601 UTC timestamp with millisecond precision.
 	//
 	// example:
 	//
@@ -66,25 +66,25 @@ type GetDecodeBlindWatermarkResultResponseBody struct {
 	//
 	// The specified resource project is not found.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The project name.
+	// The name of the project.
 	//
 	// example:
 	//
 	// test-project
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 93126E40-0296-4129-95E3-AFAC709372E5
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The time when the task started. The time is in the ISO 8601 UTC timestamp format with millisecond precision.
+	// The start time of the task. Format: ISO 8601 UTC timestamp with millisecond precision.
 	//
 	// example:
 	//
 	// 2024-03-03T09:44:31.029Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The task status.
+	// The running status of the task.
 	//
 	// example:
 	//
@@ -102,7 +102,7 @@ type GetDecodeBlindWatermarkResultResponseBody struct {
 	//
 	// DecodeBlindWatermark
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// The custom information.
+	// The user-defined data.
 	//
 	// example:
 	//

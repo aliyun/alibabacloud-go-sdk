@@ -47,7 +47,7 @@ type DetectImageBodiesRequest struct {
 	//
 	// example:
 	//
-	// oss://test-bucket/test-object.jpg
+	// oss://test-bucket/test-object
 	SourceURI *string `json:"SourceURI,omitempty" xml:"SourceURI,omitempty"`
 }
 

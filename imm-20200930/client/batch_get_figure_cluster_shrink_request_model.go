@@ -18,7 +18,7 @@ type iBatchGetFigureClusterShrinkRequest interface {
 }
 
 type BatchGetFigureClusterShrinkRequest struct {
-	// The name of the dataset.
+	// The dataset name.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type BatchGetFigureClusterShrinkRequest struct {
 	//
 	// This parameter is required.
 	ObjectIdsShrink *string `json:"ObjectIds,omitempty" xml:"ObjectIds,omitempty"`
-	// The name of the project.
+	// The project name.
 	//
 	// This parameter is required.
 	//

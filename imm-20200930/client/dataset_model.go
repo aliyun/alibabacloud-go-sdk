@@ -42,7 +42,7 @@ type iDataset interface {
 }
 
 type Dataset struct {
-	// The number of OSS buckets currently bound to the dataset.
+	// The current number of OSS buckets bound to the dataset.
 	//
 	// example:
 	//
@@ -54,37 +54,37 @@ type Dataset struct {
 	//
 	// 2021-06-29T14:50:13.011643661+08:00
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The maximum number of bindings allowed for each dataset.
+	// The maximum number of bindings for each dataset.
 	//
 	// example:
 	//
 	// 10
 	DatasetMaxBindCount *int64 `json:"DatasetMaxBindCount,omitempty" xml:"DatasetMaxBindCount,omitempty"`
-	// The maximum number of metadata entities allowed in the dataset.
+	// The maximum number of metadata entities in the dataset.
 	//
 	// example:
 	//
 	// 10000000000
 	DatasetMaxEntityCount *int64 `json:"DatasetMaxEntityCount,omitempty" xml:"DatasetMaxEntityCount,omitempty"`
-	// The maximum number of files allowed in the dataset.
+	// The maximum number of files in the dataset.
 	//
 	// example:
 	//
 	// 100000000
 	DatasetMaxFileCount *int64 `json:"DatasetMaxFileCount,omitempty" xml:"DatasetMaxFileCount,omitempty"`
-	// The maximum number of metadata relationships allowed in the dataset.
+	// The maximum number of metadata relations in the dataset.
 	//
 	// example:
 	//
 	// 100000000000
 	DatasetMaxRelationCount *int64 `json:"DatasetMaxRelationCount,omitempty" xml:"DatasetMaxRelationCount,omitempty"`
-	// The maximum total file size allowed in the dataset, in bytes.
+	// The maximum total size of files in the dataset, in bytes.
 	//
 	// example:
 	//
 	// 90000000000000000
 	DatasetMaxTotalFileSize *int64 `json:"DatasetMaxTotalFileSize,omitempty" xml:"DatasetMaxTotalFileSize,omitempty"`
-	// The dataset name.
+	// The name of the dataset.
 	//
 	// example:
 	//
@@ -94,7 +94,7 @@ type Dataset struct {
 	//
 	// example:
 	//
-	// 测试数据集
+	// Test dataset
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The current number of files in the dataset.
 	//
@@ -102,27 +102,27 @@ type Dataset struct {
 	//
 	// 10
 	FileCount *int64 `json:"FileCount,omitempty" xml:"FileCount,omitempty"`
-	// The project name.
+	// The name of the project.
 	//
 	// example:
 	//
 	// immtest
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The workflow template ID.
+	// The ID of the workflow template.
 	//
 	// example:
 	//
-	// DefaultId
+	// Official:ImageManagement
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The total file size in the dataset, in bytes.
+	// The total size of files in the dataset, in bytes.
 	//
 	// example:
 	//
 	// 100000
 	TotalFileSize *int64 `json:"TotalFileSize,omitempty" xml:"TotalFileSize,omitempty"`
-	// The timestamp when the dataset was last modified, in RFC3339Nano format.
+	// The timestamp when the dataset was last updated, in RFC3339Nano format.
 	//
-	// >If the dataset has not been updated since it was created, this timestamp is the same as the creation timestamp.
+	// >After a dataset is created, if the dataset has not been updated, the update timestamp is the same as the creation timestamp.
 	//
 	// example:
 	//

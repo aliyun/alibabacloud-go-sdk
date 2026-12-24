@@ -18,7 +18,7 @@ type iBatchGetFigureClusterResponseBody interface {
 type BatchGetFigureClusterResponseBody struct {
 	// The list of figure clusters.
 	FigureClusters []*FigureCluster `json:"FigureClusters,omitempty" xml:"FigureClusters,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

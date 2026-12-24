@@ -22,11 +22,11 @@ type ContextualMessage struct {
 	//
 	// example:
 	//
-	// 你好
+	// Hello
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The files involved in the dialogue.
+	// The list of files in the conversation.
 	Files []*ContextualFile `json:"Files,omitempty" xml:"Files,omitempty" type:"Repeated"`
-	// The role in the dialogue.
+	// The conversation role.
 	//
 	// example:
 	//

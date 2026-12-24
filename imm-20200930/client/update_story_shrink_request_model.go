@@ -26,7 +26,7 @@ type iUpdateStoryShrinkRequest interface {
 }
 
 type UpdateStoryShrinkRequest struct {
-	// The cover image of the story.
+	// The cover image.
 	CoverShrink *string `json:"Cover,omitempty" xml:"Cover,omitempty"`
 	// The custom ID.
 	//
@@ -34,7 +34,7 @@ type UpdateStoryShrinkRequest struct {
 	//
 	// test
 	CustomId *string `json:"CustomId,omitempty" xml:"CustomId,omitempty"`
-	// The custom tags. You can specify up to 100 custom tags.
+	// The custom labels. A maximum of 100 custom labels are supported.
 	//
 	// example:
 	//

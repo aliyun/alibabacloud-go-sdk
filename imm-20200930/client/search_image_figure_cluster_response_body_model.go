@@ -16,7 +16,7 @@ type iSearchImageFigureClusterResponseBody interface {
 }
 
 type SearchImageFigureClusterResponseBody struct {
-	// The face clusters.
+	// The array of face clusters.
 	Clusters []*SearchImageFigureClusterResponseBodyClusters `json:"Clusters,omitempty" xml:"Clusters,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -66,15 +66,15 @@ func (s *SearchImageFigureClusterResponseBody) Validate() error {
 }
 
 type SearchImageFigureClusterResponseBodyClusters struct {
-	// The bounding box of the face.
+	// The face bounding box information.
 	Boundary *Boundary `json:"Boundary,omitempty" xml:"Boundary,omitempty"`
-	// The ID of the face cluster that contains faces similar to the face within the bounding box.
+	// The ID of the face cluster that contains faces similar to the face in the bounding box.
 	//
 	// example:
 	//
 	// Cluster-ca730577-06b1-42c7-a25b-8f2c7******
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The similarity between the face within the bounding box and the face cluster. Valid value: 0 to 1.
+	// The similarity between the face and the selected face cluster. A larger value indicates a higher similarity. Valid values: 0 to 1.
 	//
 	// example:
 	//

@@ -22,9 +22,9 @@ type iUpdateTriggerShrinkRequest interface {
 }
 
 type UpdateTriggerShrinkRequest struct {
-	// The processing templates.
+	// The list of processing templates.
 	ActionsShrink *string `json:"Actions,omitempty" xml:"Actions,omitempty"`
-	// The ID of the trigger. You can obtain the ID of the trigger from the response of the [CreateTrigger](https://help.aliyun.com/document_detail/479912.html) operation.
+	// The data ingestion ID. For more information about how to obtain the ID, see [Create a trigger](https://help.aliyun.com/document_detail/479912.html).
 	//
 	// This parameter is required.
 	//
@@ -32,9 +32,9 @@ type UpdateTriggerShrinkRequest struct {
 	//
 	// trigger-9f72636a-0f0c-4baf-ae78-38b27b******
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The data source configurations.
+	// The input datasource config.
 	InputShrink *string `json:"Input,omitempty" xml:"Input,omitempty"`
-	// The name of the project. You can obtain the name of the project from the response of the [CreateProject](https://help.aliyun.com/document_detail/478153.html) operation.
+	// The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type UpdateTriggerShrinkRequest struct {
 	//
 	// test-project
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The custom tags. You can search for or filter asynchronous tasks by custom tag.
+	// The custom labels used to search and filter asynchronous tasks.
 	//
 	// example:
 	//

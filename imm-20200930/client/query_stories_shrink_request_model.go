@@ -46,7 +46,7 @@ type iQueryStoriesShrinkRequest interface {
 type QueryStoriesShrinkRequest struct {
 	// The creation time range of the story.
 	CreateTimeRangeShrink *string `json:"CreateTimeRange,omitempty" xml:"CreateTimeRange,omitempty"`
-	// The custom label key-value pairs. Only stories that match the specified label pairs are returned.
+	// The custom label key-value pairs. Only stories that match the specified label pairs are queried.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type QueryStoriesShrinkRequest struct {
 	//
 	// 10
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. If this parameter is left empty, the query starts from the beginning. To query the next page, set this parameter to the NextToken value returned in the previous call.
+	// The pagination token. If the query results are paginated, this parameter specifies the position from which the query starts. If this parameter is left empty, the query starts from the beginning. If you query the next page, you must set this parameter to the value of NextToken returned from the previous call.
 	//
 	// example:
 	//
@@ -136,9 +136,11 @@ type QueryStoriesShrinkRequest struct {
 	StoryType *string `json:"StoryType,omitempty" xml:"StoryType,omitempty"`
 	// Specifies whether to return empty stories. Valid values:
 	//
-	// - true: Returns empty stories. This is the default value.
+	// - true: Returns empty stories.
 	//
 	// - false: Does not return empty stories.
+	//
+	// Default value: true.
 	//
 	// example:
 	//

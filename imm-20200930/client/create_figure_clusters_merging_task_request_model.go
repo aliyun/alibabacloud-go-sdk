@@ -36,13 +36,13 @@ type CreateFigureClustersMergingTaskRequest struct {
 	//
 	// dataset001
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
-	// The ID of the source clustering group. You must specify a value for either \\`From\\` or \\`Froms\\`. You cannot specify values for both parameters.
+	// The ID of the source clustering group. You must specify a value for either \`From\` or \`Froms\`. You cannot specify values for both parameters.
 	//
 	// example:
 	//
 	// Cluster-2ab85905-23ba-4632-b2d8-1c21cfe****
 	From *string `json:"From,omitempty" xml:"From,omitempty"`
-	// A list of the IDs of the source clustering groups. You must specify a value for either \\`From\\` or \\`Froms\\`. You cannot specify values for both parameters. The list can contain up to 100 IDs.
+	// A list of the IDs of the source clustering groups. You must specify a value for either \`From\` or \`Froms\`. You cannot specify values for both parameters. The list can contain up to 100 IDs.
 	Froms []*string `json:"Froms,omitempty" xml:"Froms,omitempty" type:"Repeated"`
 	// The configuration of the notification message. For more information, click Notification. For more information about the format of an asynchronous notification message, see [Asynchronous notification messages](https://help.aliyun.com/document_detail/2743997.html).
 	Notification *Notification `json:"Notification,omitempty" xml:"Notification,omitempty"`

@@ -17,6 +17,8 @@ type iSmartCluster interface {
 	GetDatasetName() *string
 	SetDescription(v string) *SmartCluster
 	GetDescription() *string
+	SetMetaLockVersion(v int64) *SmartCluster
+	GetMetaLockVersion() *int64
 	SetName(v string) *SmartCluster
 	GetName() *string
 	SetObjectId(v string) *SmartCluster
@@ -40,82 +42,24 @@ type iSmartCluster interface {
 }
 
 type SmartCluster struct {
-	// The category of the grouping.
-	//
-	// example:
-	//
-	// figure
 	ClusterType *string `json:"ClusterType,omitempty" xml:"ClusterType,omitempty"`
-	// The time when the grouping was created.
-	//
-	// example:
-	//
-	// 2022-01-14T10:17:18.102700407+08:00
-	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The dataset name.
-	//
-	// example:
-	//
-	// MyDataset
+	CreateTime  *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
-	// The description of the grouping.
-	//
-	// example:
-	//
-	// 这是一个智能分组的描述示例，它用于展示记录的格式。
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The grouping name.
-	//
 	// example:
 	//
-	// MySmartCluster1
-	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The intelligent grouping ID.
-	//
-	// example:
-	//
-	// SmartCluster-12cd1645-deae-4b5e-9434-613747b75f6d
-	ObjectId *string `json:"ObjectId,omitempty" xml:"ObjectId,omitempty"`
-	// The status of the grouping.
-	//
-	// example:
-	//
-	// Succeeded
-	ObjectStatus *string `json:"ObjectStatus,omitempty" xml:"ObjectStatus,omitempty"`
-	// The grouping type.
-	//
-	// example:
-	//
-	// smart-cluster
-	ObjectType *string `json:"ObjectType,omitempty" xml:"ObjectType,omitempty"`
-	// The user ID.
-	//
-	// example:
-	//
-	// 1023210024677934
-	OwnerId *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The project name.
-	//
-	// example:
-	//
-	// MyProject
-	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The reason why the grouping failed.
-	//
-	// example:
-	//
-	// [InvalidArgument.BaseURIs] Each BaseURI must contain exactly one figure
-	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
-	// The grouping rule. This parameter is deprecated. Use the Rules parameter instead.
-	Rule *SmartClusterRule `json:"Rule,omitempty" xml:"Rule,omitempty"`
-	// The list of grouping rules.
-	Rules []*SmartClusterRule `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
-	// The time when the grouping was last updated.
-	//
-	// example:
-	//
-	// 2022-01-14T10:17:18.102700407+08:00
-	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
+	// 42
+	MetaLockVersion *int64              `json:"MetaLockVersion,omitempty" xml:"MetaLockVersion,omitempty"`
+	Name            *string             `json:"Name,omitempty" xml:"Name,omitempty"`
+	ObjectId        *string             `json:"ObjectId,omitempty" xml:"ObjectId,omitempty"`
+	ObjectStatus    *string             `json:"ObjectStatus,omitempty" xml:"ObjectStatus,omitempty"`
+	ObjectType      *string             `json:"ObjectType,omitempty" xml:"ObjectType,omitempty"`
+	OwnerId         *string             `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
+	ProjectName     *string             `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
+	Reason          *string             `json:"Reason,omitempty" xml:"Reason,omitempty"`
+	Rule            *SmartClusterRule   `json:"Rule,omitempty" xml:"Rule,omitempty"`
+	Rules           []*SmartClusterRule `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
+	UpdateTime      *string             `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
 }
 
 func (s SmartCluster) String() string {
@@ -140,6 +84,10 @@ func (s *SmartCluster) GetDatasetName() *string {
 
 func (s *SmartCluster) GetDescription() *string {
 	return s.Description
+}
+
+func (s *SmartCluster) GetMetaLockVersion() *int64 {
+	return s.MetaLockVersion
 }
 
 func (s *SmartCluster) GetName() *string {
@@ -199,6 +147,11 @@ func (s *SmartCluster) SetDatasetName(v string) *SmartCluster {
 
 func (s *SmartCluster) SetDescription(v string) *SmartCluster {
 	s.Description = &v
+	return s
+}
+
+func (s *SmartCluster) SetMetaLockVersion(v int64) *SmartCluster {
+	s.MetaLockVersion = &v
 	return s
 }
 

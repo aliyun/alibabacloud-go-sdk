@@ -38,9 +38,9 @@ type iDataIngestion interface {
 }
 
 type DataIngestion struct {
-	// A list of processing templates.
+	// The list of processing templates.
 	Actions []*DataIngestionActions `json:"Actions,omitempty" xml:"Actions,omitempty" type:"Repeated"`
-	// The time when the task was created.
+	// The task creation time.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type DataIngestion struct {
 	//
 	// api returns error: SDKError: StatusCode: 404 Code: ResourceNotFound
 	Error *string `json:"Error,omitempty" xml:"Error,omitempty"`
-	// The unique ID of the data ingestion.
+	// The unique identifier of the data import.
 	//
 	// example:
 	//
@@ -66,9 +66,9 @@ type DataIngestion struct {
 	//
 	// MTIzNDU2Nzg6aW1tdGVzdDpleGFtcGxlYnVja2V0OmRhdGFzZXQwMDE6b3NzOi8vZXhhbXBsZWJ1Y2tldC9zYW1wbGVvYmplY3QxLmpw****
 	Marker *string `json:"Marker,omitempty" xml:"Marker,omitempty"`
-	// The notification for task completion.
+	// The task completion notification.
 	Notification *DataIngestionNotification `json:"Notification,omitempty" xml:"Notification,omitempty" type:"Struct"`
-	// The scanning phase.
+	// The scan phase.
 	//
 	// example:
 	//
@@ -80,17 +80,17 @@ type DataIngestion struct {
 	//
 	// AliyunIMMBatchTriggerRole
 	ServiceRole *string `json:"ServiceRole,omitempty" xml:"ServiceRole,omitempty"`
-	// The state of the batch processing task:
+	// The batch task status. Valid values:
 	//
 	// - Ready: The task is ready. A newly created task is in the Ready state.
 	//
-	// - Running: The task is running. This is the state of a task that is executing normally.
+	// - Running: The task is running. This is the normal execution state.
 	//
-	// - Failed: The task failed. An error occurred during task execution, and the task cannot be automatically recovered.
+	// - Failed: The task failed. An error occurred during task execution and the task cannot be automatically recovered.
 	//
-	// - Suspended: The task is paused.
+	// - Suspended: The task is suspended.
 	//
-	// - Succeeded: The task is complete.
+	// - Succeeded: The task is completed.
 	//
 	// example:
 	//
@@ -99,8 +99,12 @@ type DataIngestion struct {
 	// The statistics information.
 	Statistic *DataIngestionStatistic `json:"Statistic,omitempty" xml:"Statistic,omitempty" type:"Struct"`
 	// The task tags.
+	//
+	// example:
+	//
+	// {"key1": "value1", "key2": "value2"}
 	Tags map[string]interface{} `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// The time when the task was last updated.
+	// The task update time.
 	//
 	// example:
 	//
@@ -262,7 +266,7 @@ func (s *DataIngestion) Validate() error {
 }
 
 type DataIngestionActions struct {
-	// The configuration of the fast-fail policy for data processing.
+	// The fast-fail policy configuration for data processing.
 	FastFailPolicy *FastFailPolicy `json:"FastFailPolicy,omitempty" xml:"FastFailPolicy,omitempty"`
 	// The template name.
 	//
@@ -319,7 +323,7 @@ func (s *DataIngestionActions) Validate() error {
 }
 
 type DataIngestionNotification struct {
-	// The MNS Endpoint.
+	// The MNS endpoint.
 	//
 	// example:
 	//

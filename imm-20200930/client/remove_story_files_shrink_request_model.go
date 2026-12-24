@@ -28,7 +28,7 @@ type RemoveStoryFilesShrinkRequest struct {
 	//
 	// testdataset
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
-	// The files that you want to delete.
+	// The list of files to delete.
 	//
 	// This parameter is required.
 	FilesShrink *string `json:"Files,omitempty" xml:"Files,omitempty"`

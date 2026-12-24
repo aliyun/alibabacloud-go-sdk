@@ -20,14 +20,10 @@ type iDocumentReadOption interface {
 }
 
 type DocumentReadOption struct {
-	// The document intensive reading keyword extraction options.
-	Keyword *DocumentReadKeywordOption `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The document intensive reading guide options.
+	Keyword  *DocumentReadKeywordOption  `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
 	Narrator *DocumentReadNarratorOption `json:"Narrator,omitempty" xml:"Narrator,omitempty"`
-	// The document intensive reading question guide options.
 	Question *DocumentReadQuestionOption `json:"Question,omitempty" xml:"Question,omitempty"`
-	// The document intensive reading summary options.
-	Summary *DocumentReadSummaryOption `json:"Summary,omitempty" xml:"Summary,omitempty"`
+	Summary  *DocumentReadSummaryOption  `json:"Summary,omitempty" xml:"Summary,omitempty"`
 }
 
 func (s DocumentReadOption) String() string {

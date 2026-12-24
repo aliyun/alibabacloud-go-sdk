@@ -16,9 +16,9 @@ type iDetectImageScoreResponseBody interface {
 }
 
 type DetectImageScoreResponseBody struct {
-	// The quality score of the image.
+	// The image score.
 	ImageScore *DetectImageScoreResponseBodyImageScore `json:"ImageScore,omitempty" xml:"ImageScore,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *DetectImageScoreResponseBody) Validate() error {
 }
 
 type DetectImageScoreResponseBodyImageScore struct {
-	// The overall quality score.
+	// The overall visual quality score of the image.
 	//
 	// example:
 	//

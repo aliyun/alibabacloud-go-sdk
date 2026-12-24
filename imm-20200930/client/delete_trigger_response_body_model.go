@@ -14,7 +14,7 @@ type iDeleteTriggerResponseBody interface {
 }
 
 type DeleteTriggerResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

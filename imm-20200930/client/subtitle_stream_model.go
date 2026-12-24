@@ -36,7 +36,7 @@ type iSubtitleStream interface {
 }
 
 type SubtitleStream struct {
-	// The bitrate. Unit: bit/s.
+	// The bitrate, in bits per second (bit/s).
 	//
 	// example:
 	//
@@ -48,13 +48,13 @@ type SubtitleStream struct {
 	//
 	// MOV text
 	CodecLongName *string `json:"CodecLongName,omitempty" xml:"CodecLongName,omitempty"`
-	// The abbreviated name of the codec.
+	// The codec name.
 	//
 	// example:
 	//
 	// mov_text
 	CodecName *string `json:"CodecName,omitempty" xml:"CodecName,omitempty"`
-	// The tag of the codec.
+	// The codec tag.
 	//
 	// example:
 	//
@@ -70,39 +70,39 @@ type SubtitleStream struct {
 	//
 	// example:
 	//
-	// 欢迎
+	// Welcome
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The duration of the subtitle stream in seconds.
+	// The duration of the subtitle stream, in seconds (s).
 	//
 	// example:
 	//
 	// 71.378
 	Duration *float64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The height of the subtitles. Unit: pixels.
+	// The height of the subtitle, in pixels (px).
 	//
 	// example:
 	//
 	// 30
 	Height *int64 `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The index number of the subtitle stream.
+	// The index of the subtitle stream.
 	//
 	// example:
 	//
 	// 2
 	Index *int64 `json:"Index,omitempty" xml:"Index,omitempty"`
-	// The subtitle language in the BCP 47 standard.
+	// The subtitle language, in BCP 47 format.
 	//
 	// example:
 	//
 	// en
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The start time of the subtitle stream in seconds.
+	// The start time of the subtitle stream, in seconds (s).
 	//
 	// example:
 	//
 	// 0.000000
 	StartTime *float64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The width of the subtitles. Unit: pixels.
+	// The width of the subtitle, in pixels (px).
 	//
 	// example:
 	//

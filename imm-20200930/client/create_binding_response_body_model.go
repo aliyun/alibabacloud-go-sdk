@@ -16,7 +16,7 @@ type iCreateBindingResponseBody interface {
 }
 
 type CreateBindingResponseBody struct {
-	// The information about the binding.
+	// The binding information.
 	Binding *Binding `json:"Binding,omitempty" xml:"Binding,omitempty"`
 	// The request ID.
 	//

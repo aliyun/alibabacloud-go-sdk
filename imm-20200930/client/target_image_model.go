@@ -18,11 +18,11 @@ type iTargetImage interface {
 }
 
 type TargetImage struct {
-	// Animations
+	// The list of animated image processing configurations.
 	Animations []*TargetImageAnimations `json:"Animations,omitempty" xml:"Animations,omitempty" type:"Repeated"`
-	// Snapshots
+	// The list of snapshot processing configurations.
 	Snapshots []*TargetImageSnapshots `json:"Snapshots,omitempty" xml:"Snapshots,omitempty" type:"Repeated"`
-	// Sprites
+	// The sprite processing list.
 	Sprites []*TargetImageSprites `json:"Sprites,omitempty" xml:"Sprites,omitempty" type:"Repeated"`
 }
 
@@ -93,7 +93,11 @@ func (s *TargetImage) Validate() error {
 }
 
 type TargetImageAnimations struct {
-	// Format
+	// The format of the output animated image. Valid values:
+	//
+	// - gif
+	//
+	// - webp
 	//
 	// This parameter is required.
 	//
@@ -101,43 +105,58 @@ type TargetImageAnimations struct {
 	//
 	// gif
 	Format *string `json:"Format,omitempty" xml:"Format,omitempty"`
-	// FrameRate
+	// The frame rate of the animated image. You can use this parameter together with the Interval parameter to speed up or slow down the animated image.
 	//
 	// example:
 	//
 	// 25
 	FrameRate *float64 `json:"FrameRate,omitempty" xml:"FrameRate,omitempty"`
-	// Height
+	// The height of the animated image. By default, the original height is retained. The meaning varies based on whether the value is an integer or a decimal:
+	//
+	//
+	// - Integer: the pixel value, in pixels (px). Valid values: [1,4096].
+	//
+	// - Decimal: the ratio relative to the height of the output image resolution. Valid values: (0,1).
 	//
 	// example:
 	//
 	// 960
 	Height *float64 `json:"Height,omitempty" xml:"Height,omitempty"`
-	// Interval
+	// The frame extraction interval, in seconds.
 	//
 	// example:
 	//
 	// 0.5
 	Interval *float64 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// Number
+	// The number of frames to extract. A value of 0 indicates that frames are extracted until the end of the video. Default value: 0.
 	//
 	// example:
 	//
 	// 100
 	Number *int32 `json:"Number,omitempty" xml:"Number,omitempty"`
-	// ScaleType
+	// The scaling mode. Valid values:
+	//
+	// - stretch (default): stretches the image to fill the area.
+	//
+	// - crop: scales and crops the image.
+	//
+	// - fill: scales the image and retains black borders.
+	//
+	// - fit: scales the image without retaining black borders.
 	//
 	// example:
 	//
 	// crop
 	ScaleType *string `json:"ScaleType,omitempty" xml:"ScaleType,omitempty"`
-	// StartTime
+	// The start time for extracting frames for the animated image, in seconds. Default value: 0.
 	//
 	// example:
 	//
 	// 0
 	StartTime *float64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// URI
+	// The OSS URL where the animated image is saved.
+	//
+	// The URL format is oss://bucket/object, where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the full path of the file including the file name extension.
 	//
 	// This parameter is required.
 	//
@@ -145,7 +164,11 @@ type TargetImageAnimations struct {
 	//
 	// oss://test-bucket/animations
 	URI *string `json:"URI,omitempty" xml:"URI,omitempty"`
-	// Width
+	// The width of the animated image. By default, the original width is retained. The meaning varies based on whether the value is an integer or a decimal:
+	//
+	// - Integer: the pixel value, in pixels (px). Valid values: [1,4096].
+	//
+	// - Decimal: the ratio relative to the width of the output image resolution. Valid values: (0,1).
 	//
 	// example:
 	//
@@ -247,7 +270,11 @@ func (s *TargetImageAnimations) Validate() error {
 }
 
 type TargetImageSnapshots struct {
-	// Format
+	// The format of the snapshots. Valid values:
+	//
+	// - jpg
+	//
+	// - png
 	//
 	// This parameter is required.
 	//
@@ -255,45 +282,77 @@ type TargetImageSnapshots struct {
 	//
 	// jpg
 	Format *string `json:"Format,omitempty" xml:"Format,omitempty"`
-	// Height
+	// The height of the image. By default, the height of the source video is retained. The meaning varies based on whether the value is an integer or a decimal:
+	//
+	// - Integer: the pixel value, in pixels (px). Valid values: [1,4096].
+	//
+	// - Decimal: the ratio relative to the height of the output image resolution. Valid values: (0,1).
 	//
 	// example:
 	//
 	// 960
 	Height *float64 `json:"Height,omitempty" xml:"Height,omitempty"`
-	// Interval
+	// The time interval for extracting video snapshots, in seconds.
 	//
 	// example:
 	//
 	// 0.5
 	Interval *float64 `json:"Interval,omitempty" xml:"Interval,omitempty"`
+	// The snapshot extraction mode for sprite sub-images. Valid values:
+	//
+	// - interval (default): the fixed time interval mode. The snapshot interval is determined by the Interval parameter.
+	//
+	// - keyframe: the keyframe mode. Only IDR frames in the source video are extracted. In this mode, the Interval parameter is invalid.
+	//
+	// - average: the average mode. Snapshots are extracted at uniform time intervals based on the Number parameter. In this mode, the Interval parameter is invalid.
+	//
+	// - dhash: the dhash mode. Based on the Number parameter, this mode extracts the top N frames whose content changes exceed the Threshold parameter on the basis of fixed time interval snapshot extraction.
+	//
+	//     > If the Number parameter is set to 0, all frames whose content changes exceed the Threshold parameter are extracted.
+	//
 	// example:
 	//
 	// interval
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// Number
+	// The number of snapshots to extract. Default value: 0, which indicates that snapshots are extracted until the end of the video.
 	//
 	// example:
 	//
 	// 10
 	Number *int32 `json:"Number,omitempty" xml:"Number,omitempty"`
-	// ScaleType
+	// The scaling mode. Valid values:
+	//
+	// - stretch (default): stretches the image to fill the area.
+	//
+	// - crop: scales and crops the image.
+	//
+	// - fill: scales the image and retains black borders.
+	//
+	// - fit: scales the image without retaining black borders.
 	//
 	// example:
 	//
 	// crop
 	ScaleType *string `json:"ScaleType,omitempty" xml:"ScaleType,omitempty"`
-	// StartTime
+	// The start time for extracting video snapshots, in seconds. Default value: 0, which indicates that the extraction starts from the beginning of the video.
 	//
 	// example:
 	//
 	// 0
 	StartTime *float64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+	// The snapshot extraction threshold. A larger value results in fewer extracted snapshots. Valid values: 0 to 100. Default value: 0.
+	//
+	// > - This parameter is valid only when the dhash snapshot extraction mode is used.
+	//
+	// > - The dhash mode is sensitive to the threshold. Set this parameter to 25 or less and adjust it based on the specific scenario.
+	//
 	// example:
 	//
 	// 0
 	Threshold *int32 `json:"Threshold,omitempty" xml:"Threshold,omitempty"`
-	// URI
+	// The OSS URL where the snapshots are saved.
+	//
+	// The URL format is oss://bucket/object, where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the full path of the file including the file name extension.
 	//
 	// This parameter is required.
 	//
@@ -301,7 +360,11 @@ type TargetImageSnapshots struct {
 	//
 	// oss://test-bucket/snapshots
 	URI *string `json:"URI,omitempty" xml:"URI,omitempty"`
-	// Width
+	// The width of the image. By default, the width of the source video is retained. The meaning varies based on whether the value is an integer or a decimal:
+	//
+	// - Integer: the pixel value, in pixels (px). Valid values: [1,4096].
+	//
+	// - Decimal: the ratio relative to the width of the output image resolution. Valid values: (0,1).
 	//
 	// example:
 	//
@@ -412,7 +475,11 @@ func (s *TargetImageSnapshots) Validate() error {
 }
 
 type TargetImageSprites struct {
-	// Format
+	// The format of the sprite. Valid values:
+	//
+	// - jpg
+	//
+	// - png
 	//
 	// This parameter is required.
 	//
@@ -420,75 +487,111 @@ type TargetImageSprites struct {
 	//
 	// jpg
 	Format *string `json:"Format,omitempty" xml:"Format,omitempty"`
-	// Interval
+	// The time interval for extracting video snapshots, in seconds.
 	//
 	// example:
 	//
 	// 1
 	Interval *float64 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// Margin
+	// The margin between the sub-images and the edge of the sprite. Default value: 2.
 	//
 	// example:
 	//
 	// 2
 	Margin *int32 `json:"Margin,omitempty" xml:"Margin,omitempty"`
+	// The snapshot extraction mode for sprite sub-images. Valid values:
+	//
+	// - interval (default): the fixed time interval mode. The snapshot interval is determined by the Interval parameter.
+	//
+	// - keyframe: the keyframe mode. Only IDR frames in the source video are extracted. In this mode, the Interval parameter is invalid.
+	//
+	// - average: the average mode. Snapshots are extracted at uniform time intervals based on the Number parameter. In this mode, the Interval parameter is invalid.
+	//
+	// - dhash: the dhash mode. Based on the Number parameter, this mode extracts the top N frames whose content changes exceed the Threshold parameter on the basis of fixed time interval snapshot extraction.
+	//
+	//    > If the Number parameter is set to 0, all frames whose content changes exceed the Threshold parameter are extracted.
+	//
 	// example:
 	//
 	// interval
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// Number
+	// The number of sub-images. Default value: 0, which indicates that snapshots are extracted until the end of the video.
 	//
 	// example:
 	//
 	// 0
 	Number *int32 `json:"Number,omitempty" xml:"Number,omitempty"`
-	// Pad
+	// The spacing between sub-images. Default value: 2.
 	//
 	// example:
 	//
 	// 2
 	Pad *int32 `json:"Pad,omitempty" xml:"Pad,omitempty"`
-	// ScaleHeight
+	// The height of a single image. Default value: 1. The meaning varies based on whether the value is an integer or a decimal:
+	//
+	// - Integer: the pixel value, in pixels (px). Valid values: (1,4096).
+	//
+	// - Decimal: the ratio relative to the height of the output video resolution. Valid values: (0,1].
 	//
 	// example:
 	//
 	// 960
 	ScaleHeight *float32 `json:"ScaleHeight,omitempty" xml:"ScaleHeight,omitempty"`
-	// ScaleType
+	// The scaling mode. Valid values:
+	//
+	// - stretch (default): stretches the image to fill the area.
+	//
+	// - crop: scales and crops the image.
+	//
+	// - fill: scales the image and retains black borders.
+	//
+	// - fit: scales the image without retaining black borders.
 	//
 	// example:
 	//
 	// crop
 	ScaleType *string `json:"ScaleType,omitempty" xml:"ScaleType,omitempty"`
-	// ScaleWidth
+	// The width of a single image. Default value: 1. The meaning varies based on whether the value is an integer or a decimal:
+	//
+	// - Integer: the pixel value, in pixels (px). Valid values: (1,4096).
+	//
+	// - Decimal: the ratio relative to the width of the output video resolution. Valid values: (0,1].
 	//
 	// example:
 	//
 	// 1280
 	ScaleWidth *float32 `json:"ScaleWidth,omitempty" xml:"ScaleWidth,omitempty"`
-	// StartTime
+	// The start time for extracting video snapshots, in seconds. Default value: 0, which indicates that the extraction starts from the beginning of the video.
 	//
 	// example:
 	//
 	// 0
 	StartTime *float64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+	// The snapshot extraction threshold. A larger value results in fewer extracted snapshots. Valid values: 0 to 100. Default value: 0.
+	//
+	// > - This parameter is valid only when the dhash snapshot extraction mode is used.
+	//
+	// > - The dhash mode is sensitive to the threshold. Set this parameter to 25 or less and adjust it based on the specific scenario.
+	//
 	// example:
 	//
 	// 0
 	Threshold *int32 `json:"Threshold,omitempty" xml:"Threshold,omitempty"`
-	// TileHeight
+	// The number of images contained in each column. Default value: 6.
 	//
 	// example:
 	//
 	// 6
 	TileHeight *int32 `json:"TileHeight,omitempty" xml:"TileHeight,omitempty"`
-	// TileWidth
+	// The number of images contained in each row. Default value: 6.
 	//
 	// example:
 	//
 	// 6
 	TileWidth *int32 `json:"TileWidth,omitempty" xml:"TileWidth,omitempty"`
-	// URI
+	// The OSS URL where the sprite is saved.
+	//
+	// The URL format is oss://bucket/object, where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the full path of the file including the file name extension.
 	//
 	// This parameter is required.
 	//

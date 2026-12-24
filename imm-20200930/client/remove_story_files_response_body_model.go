@@ -14,7 +14,7 @@ type iRemoveStoryFilesResponseBody interface {
 }
 
 type RemoveStoryFilesResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

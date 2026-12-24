@@ -18,7 +18,7 @@ type iQueryStoriesResponseBody interface {
 }
 
 type QueryStoriesResponseBody struct {
-	// The pagination token. An empty value indicates that all data has been read.
+	// The pagination token returned for the current call. An empty value indicates that all data has been read.
 	//
 	// example:
 	//

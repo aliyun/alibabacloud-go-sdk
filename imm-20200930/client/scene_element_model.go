@@ -27,10 +27,6 @@ type SceneElement struct {
 	// The time range of the video element. The array has a fixed length of 2. The two values represent the start time and end time in milliseconds.
 	TimeRange []*int64 `json:"TimeRange,omitempty" xml:"TimeRange,omitempty" type:"Repeated"`
 	// The index of the video stream to which the current video scene element belongs. This corresponds to the index in the [VideoStreams](https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-detectmediameta?spm=a2c4g.11186623.0.0.463e600fIDdM8r#api-detail-40) array.
-	//
-	// example:
-	//
-	// 0
 	VideoStreamIndex *int64 `json:"VideoStreamIndex,omitempty" xml:"VideoStreamIndex,omitempty"`
 }
 

@@ -18,7 +18,7 @@ type iAssumeRoleChainNode interface {
 }
 
 type AssumeRoleChainNode struct {
-	// The UID of the account.
+	// The account UID.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type AssumeRoleChainNode struct {
 	//
 	// 10232100********
 	OwnerId *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The role.
+	// The authorized role.
 	//
 	// This parameter is required.
 	//
@@ -34,11 +34,11 @@ type AssumeRoleChainNode struct {
 	//
 	// test-role
 	Role *string `json:"Role,omitempty" xml:"Role,omitempty"`
-	// The type of the account. Valid values:
+	// The account type. Valid values:
 	//
-	// 	- user: Alibaba Cloud account.
+	// - user: Alibaba Cloud account
 	//
-	// 	- service: Alibaba Cloud service.
+	// - service: Alibaba Cloud service
 	//
 	// This parameter is required.
 	//

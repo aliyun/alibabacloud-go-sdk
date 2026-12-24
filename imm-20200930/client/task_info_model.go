@@ -40,7 +40,7 @@ type TaskInfo struct {
 	//
 	// ResourceNotFound
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The end time of the task.
+	// The task end time.
 	//
 	// example:
 	//
@@ -52,39 +52,43 @@ type TaskInfo struct {
 	//
 	// The specified resource project is not found.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The progress of the task.
+	// The task progress.
 	//
 	// example:
 	//
 	// 0
 	Progress *int32 `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The start time of the task.
+	// The task start time.
 	//
 	// example:
 	//
 	// 2021-12-24T03:01:41.662060377Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The status of the task. Valid values:
+	// The task running status. Valid values:
 	//
-	// 	- Running: The task is running.
+	// - Running: The task is running.
 	//
-	// 	- Succeeded: The task is successful.
+	// - Succeeded: The task succeeded.
 	//
-	// 	- Failed: The task failed.
+	// - Failed: The task failed.
 	//
 	// example:
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tags of the task. You can search for tasks by tag.
+	// The tag information of the task, used to search for tasks by tag.
+	//
+	// example:
+	//
+	// {"key": "val"}
 	Tags map[string]interface{} `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// The ID of the task.
+	// The task ID.
 	//
 	// example:
 	//
 	// c2b277b9-0d30-4882-ad6d-ad661382****
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The parameter definition in the JSON string format. For more information, see the Request parameters section of the topic about an asynchronous processing task.
+	// The format is a JSON string. The content refers to the request parameter definitions for various data processing asynchronous nodes.
 	//
 	// example:
 	//
@@ -100,13 +104,13 @@ type TaskInfo struct {
 	//
 	// }
 	TaskRequestDefinition *string `json:"TaskRequestDefinition,omitempty" xml:"TaskRequestDefinition,omitempty"`
-	// The type of the task.
+	// The task type.
 	//
 	// example:
 	//
 	// VideoLabelClassification
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// The custom user data.
+	// The user-defined data.
 	//
 	// example:
 	//

@@ -27,10 +27,6 @@ type Element struct {
   // The relationships between the current element and other elements.
   ElementRelations []*ElementRelation `json:"ElementRelations,omitempty" xml:"ElementRelations,omitempty" type:"Repeated"`
   // The element type.
-  // 
-  // example:
-  // 
-  // title - 标题； image - 图片 ； table - 表格 ； narrative-text - 正文
   ElementType *string `json:"ElementType,omitempty" xml:"ElementType,omitempty"`
   // The unique ID of the element.
   // 

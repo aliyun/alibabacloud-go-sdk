@@ -18,7 +18,7 @@ type iCreateImageModerationTaskResponseBody interface {
 }
 
 type CreateImageModerationTaskResponseBody struct {
-	// The event ID.
+	// The ID of the event.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type CreateImageModerationTaskResponseBody struct {
 	//
 	// 1B3D5E0A-D8B8-4DA0-8127-ED32C851****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//

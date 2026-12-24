@@ -20,21 +20,21 @@ type iOCRContents interface {
 }
 
 type OCRContents struct {
-	// The boundary information.
+	// The boundary.
 	Boundary *Boundary `json:"Boundary,omitempty" xml:"Boundary,omitempty"`
-	// The confidence level of the content. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+	// The confidence level of the text. Valid values range from 0 (lowest confidence) to 1 (highest confidence).
 	//
 	// example:
 	//
 	// 0.8254936695098877
 	Confidence *float32 `json:"Confidence,omitempty" xml:"Confidence,omitempty"`
-	// The content.
+	// The text content.
 	//
 	// example:
 	//
-	// 欢迎使用智能媒体管理
+	// Welcome to Intelligent Media Management
 	Contents *string `json:"Contents,omitempty" xml:"Contents,omitempty"`
-	// The BCP 47 language code. This parameter is not supported in the current version.
+	// The language in BCP 47 format. This parameter is not supported in the current version.
 	//
 	// example:
 	//

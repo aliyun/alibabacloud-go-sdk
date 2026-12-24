@@ -16,13 +16,13 @@ type iRegionType interface {
 }
 
 type RegionType struct {
-	// The name of the region.
+	// The region name.
 	//
 	// example:
 	//
-	// 华北2（北京）
+	// China North 2 (Beijing)
 	LocalName *string `json:"LocalName,omitempty" xml:"LocalName,omitempty"`
-	// The ID of the region.
+	// The region ID.
 	//
 	// example:
 	//

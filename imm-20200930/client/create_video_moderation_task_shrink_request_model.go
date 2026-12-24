@@ -32,21 +32,21 @@ type iCreateVideoModerationTaskShrinkRequest interface {
 type CreateVideoModerationTaskShrinkRequest struct {
 	// The chained authorization configuration. This parameter is optional. For more information, see [Use chained authorization to access resources of other entities](https://help.aliyun.com/document_detail/465340.html).
 	CredentialConfigShrink *string `json:"CredentialConfig,omitempty" xml:"CredentialConfig,omitempty"`
-	// The interval for video snapshots, in seconds. The value can be an integer from 1 to 600. The default value is 1.
+	// The interval at which video frames are captured, in seconds. Valid values: 1 to 600. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	Interval *int64 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// The maximum number of frames that can be captured for this detection task. The value can be an integer from 5 to 3,600. The default value is 200.
+	// The maximum number of frames that the system captures for the video in the current detection task. Valid values: 5 to 3600. Default value: 200.
 	//
 	// example:
 	//
 	// 200
 	MaxFrames *int64 `json:"MaxFrames,omitempty" xml:"MaxFrames,omitempty"`
-	// The notification configuration. For the format of asynchronous notification messages, see the metadata index section in [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
+	// The message notification configuration. For more information, see the Notification parameter. For the format of asynchronous notification messages, see the Metadata index section in [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
 	NotificationShrink *string `json:"Notification,omitempty" xml:"Notification,omitempty"`
-	// The name of the project. For more information about how to get the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+	// The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
 	//
 	// This parameter is required.
 	//
@@ -56,9 +56,9 @@ type CreateVideoModerationTaskShrinkRequest struct {
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
 	// The video detection scenarios.
 	ScenesShrink *string `json:"Scenes,omitempty" xml:"Scenes,omitempty"`
-	// The OSS URI of the video.
+	// The OSS URL of the video.
 	//
-	// The OSS URI must follow the format oss\\://${Bucket}/${Object}. `${Bucket}` is the name of the OSS bucket in the same region as the project. `${Object}` is the full path of the file, including the file name extension.
+	// The OSS URL format is oss://${Bucket}/${Object}. ${Bucket} is the name of the OSS bucket that resides in the same region as the current project. ${Object} is the full path of the file, including the file name extension.
 	//
 	// This parameter is required.
 	//
@@ -66,13 +66,13 @@ type CreateVideoModerationTaskShrinkRequest struct {
 	//
 	// oss://test-bucket/test-object
 	SourceURI *string `json:"SourceURI,omitempty" xml:"SourceURI,omitempty"`
-	// Custom tags used to search for tasks.
+	// The custom tag information, which is used to search for tasks.
 	//
 	// example:
 	//
 	// {"test": "val1"}
 	TagsShrink *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// Custom information that is returned in the asynchronous notification message. Use this information to associate the notification message with your internal system. The maximum length is 2,048 bytes.
+	// The custom user information. This information is returned in the asynchronous message notification to help you associate and process the message notification in your system. The maximum length is 2,048 bytes.
 	//
 	// example:
 	//

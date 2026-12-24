@@ -28,7 +28,7 @@ type RemoveStoryFilesRequest struct {
 	//
 	// testdataset
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
-	// The files that you want to delete.
+	// The list of files to delete.
 	//
 	// This parameter is required.
 	Files []*RemoveStoryFilesRequestFiles `json:"Files,omitempty" xml:"Files,omitempty" type:"Repeated"`
@@ -108,9 +108,7 @@ func (s *RemoveStoryFilesRequest) Validate() error {
 }
 
 type RemoveStoryFilesRequestFiles struct {
-	// The URI of the Object Storage Service (OSS) bucket where you store the files that you want to delete.
-	//
-	// Specify the value in the oss://${Bucket}/${Object} format. `${Bucket}` specifies the name of the OSS bucket that resides in the same region as the current project. `${Object}` specifies the complete path to the files that have an extension.
+	// The storage location of the file. The OSS address format is oss://${Bucket}/${Object}, where `${Bucket}` is the name of the OSS bucket that resides in the same region as the current project, and `${Object}` is the full path of the file including the file name extension.
 	//
 	// example:
 	//

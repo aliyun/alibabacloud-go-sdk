@@ -26,33 +26,33 @@ type iCar interface {
 }
 
 type Car struct {
-	// The boundary information.
+	// The bounding box of the vehicle.
 	Boundary *Boundary `json:"Boundary,omitempty" xml:"Boundary,omitempty"`
-	// The vehicle color. Valid values
+	// The vehicle color. Valid values:
 	//
-	// 	- white
+	// - white: White.
 	//
-	// 	- grey
+	// - grey: Grey.
 	//
-	// 	- yellow
+	// - yellow: Yellow.
 	//
-	// 	- red
+	// - red: Red.
 	//
-	// 	- green
+	// - green: Green.
 	//
-	// 	- blue
+	// - blue: Blue.
 	//
-	// 	- black
+	// - black: Black.
 	//
-	// 	- purple
+	// - purple: Purple.
 	//
-	// 	- brown
+	// - brown: Brown.
 	//
 	// example:
 	//
 	// white
 	CarColor *string `json:"CarColor,omitempty" xml:"CarColor,omitempty"`
-	// The confidence level of the vehicle color. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+	// The confidence level of the vehicle color. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).
 	//
 	// example:
 	//
@@ -60,31 +60,31 @@ type Car struct {
 	CarColorConfidence *float64 `json:"CarColorConfidence,omitempty" xml:"CarColorConfidence,omitempty"`
 	// The vehicle type. Valid values:
 	//
-	// 	- car
+	// - car: Car.
 	//
-	// 	- bus
+	// - bus: Bus.
 	//
-	// 	- truck
+	// - truck: Truck.
 	//
-	// 	- van
+	// - van: Van.
 	//
 	// example:
 	//
 	// van
 	CarType *string `json:"CarType,omitempty" xml:"CarType,omitempty"`
-	// The confidence level of the vehicle type. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+	// The confidence level of the vehicle type. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).
 	//
 	// example:
 	//
 	// 0.516
 	CarTypeConfidence *float64 `json:"CarTypeConfidence,omitempty" xml:"CarTypeConfidence,omitempty"`
-	// The confidence level of the vehicle detection result. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+	// The confidence level of the vehicle. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).
 	//
 	// example:
 	//
 	// 0.999
 	Confidence *float64 `json:"Confidence,omitempty" xml:"Confidence,omitempty"`
-	// The license plates.
+	// The list of license plates.
 	LicensePlates []*LicensePlate `json:"LicensePlates,omitempty" xml:"LicensePlates,omitempty" type:"Repeated"`
 }
 

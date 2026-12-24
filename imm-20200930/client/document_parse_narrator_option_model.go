@@ -14,7 +14,6 @@ type iDocumentParseNarratorOption interface {
 }
 
 type DocumentParseNarratorOption struct {
-	// The article reading guide.
 	Narrate *bool `json:"Narrate,omitempty" xml:"Narrate,omitempty"`
 }
 

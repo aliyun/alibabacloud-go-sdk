@@ -16,13 +16,13 @@ type iAnswer interface {
 }
 
 type Answer struct {
-	// The answer.
+	// The answer content.
 	//
 	// example:
 	//
-	// 你好
+	// Hello
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The reference sources of the answer.
+	// The sources of the answer content, namely the reference files.
 	References []*ReferenceFile `json:"References,omitempty" xml:"References,omitempty" type:"Repeated"`
 }
 

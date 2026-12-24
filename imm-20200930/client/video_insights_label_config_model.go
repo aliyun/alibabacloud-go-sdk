@@ -18,11 +18,8 @@ type iVideoInsightsLabelConfig interface {
 }
 
 type VideoInsightsLabelConfig struct {
-	// The highlight label configuration.
-	Highlight *VideoInsightsHighlightLabelConfig `json:"Highlight,omitempty" xml:"Highlight,omitempty"`
-	// The system label configuration.
-	System *VideoInsightsSystemLabelConfig `json:"System,omitempty" xml:"System,omitempty"`
-	// The custom label configuration.
+	Highlight   *VideoInsightsHighlightLabelConfig   `json:"Highlight,omitempty" xml:"Highlight,omitempty"`
+	System      *VideoInsightsSystemLabelConfig      `json:"System,omitempty" xml:"System,omitempty"`
 	UserDefined *VideoInsightsUserDefinedLabelConfig `json:"UserDefined,omitempty" xml:"UserDefined,omitempty"`
 }
 

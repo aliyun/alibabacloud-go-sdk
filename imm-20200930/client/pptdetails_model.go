@@ -18,24 +18,9 @@ type iPPTDetails interface {
 }
 
 type PPTDetails struct {
-	// The image path of the PPT frame capture.
-	//
-	// example:
-	//
-	// "ppts/video_snapshots_0.jpg"
-	ImagePath *string `json:"ImagePath,omitempty" xml:"ImagePath,omitempty"`
-	// The index of the PPT frame capture.
-	//
-	// example:
-	//
-	// 0
-	PPTShotIndex *int64 `json:"PPTShotIndex,omitempty" xml:"PPTShotIndex,omitempty"`
-	// The time in the video.
-	//
-	// example:
-	//
-	// 5000
-	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+	ImagePath    *string `json:"ImagePath,omitempty" xml:"ImagePath,omitempty"`
+	PPTShotIndex *int64  `json:"PPTShotIndex,omitempty" xml:"PPTShotIndex,omitempty"`
+	StartTime    *int64  `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 }
 
 func (s PPTDetails) String() string {

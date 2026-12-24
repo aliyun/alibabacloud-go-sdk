@@ -16,13 +16,13 @@ type iRocketMQ interface {
 }
 
 type RocketMQ struct {
-	// The RocketMQ instance ID. Required for RocketMQ message notifications.
+	// InstanceId
 	//
 	// example:
 	//
 	// MQ_INST_11111111111_BYcNy2Nc
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the RocketMQ topic. Required for RocketMQ message notifications.
+	// TopicName
 	//
 	// example:
 	//

@@ -24,38 +24,12 @@ type iIllustration interface {
 }
 
 type Illustration struct {
-	// The index of the image.
-	//
-	// example:
-	//
-	// 0
-	ImageIndex *int32 `json:"ImageIndex,omitempty" xml:"ImageIndex,omitempty"`
-	// The relative path of the image.
-	//
-	// example:
-	//
-	// "imgs/page_0_img_image_box_770_540_1367_860.png"
-	ImagePath *string `json:"ImagePath,omitempty" xml:"ImagePath,omitempty"`
-	// The normalized coordinate of the image on the page.
+	ImageIndex    *int32     `json:"ImageIndex,omitempty" xml:"ImageIndex,omitempty"`
+	ImagePath     *string    `json:"ImagePath,omitempty" xml:"ImagePath,omitempty"`
 	NormalizedBox []*float32 `json:"NormalizedBox,omitempty" xml:"NormalizedBox,omitempty" type:"Repeated"`
-	// The page number where the image is located.
-	//
-	// example:
-	//
-	// 1
-	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The text result recognized by optical character recognition (OCR) from the image.
-	//
-	// example:
-	//
-	// "图片"
-	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
-	// The type of the image.
-	//
-	// example:
-	//
-	// image、table、code
-	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
+	PageNumber    *int32     `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	Text          *string    `json:"Text,omitempty" xml:"Text,omitempty"`
+	Type          *string    `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s Illustration) String() string {

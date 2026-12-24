@@ -82,7 +82,7 @@ type CreateOfficeConversionTaskShrinkRequest struct {
 	CredentialConfigShrink *string `json:"CredentialConfig,omitempty" xml:"CredentialConfig,omitempty"`
 	// The end page for the document conversion. The default value is -1, which indicates that all pages from the start page to the last page are converted.
 	//
-	// > - If the source file is a spreadsheet, you must specify the worksheet number (\\`SheetIndex\\`).
+	// > - If the source file is a spreadsheet, you must specify the worksheet number (\`SheetIndex\`).
 	//
 	// >
 	//
@@ -184,7 +184,7 @@ type CreateOfficeConversionTaskShrinkRequest struct {
 	MaxSheetRow *int64 `json:"MaxSheetRow,omitempty" xml:"MaxSheetRow,omitempty"`
 	// The message notification configuration. For more information, click Notification. For more information about the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
 	NotificationShrink *string `json:"Notification,omitempty" xml:"Notification,omitempty"`
-	// The page numbers to convert. This parameter has a higher priority than the \\`StartPage\\` and \\`EndPage\\` parameters. The format is as follows:
+	// The page numbers to convert. This parameter has a higher priority than the \`StartPage\` and \`EndPage\` parameters. The format is as follows:
 	//
 	// - Separate multiple page numbers with commas (,), for example, 1,2.
 	//
@@ -284,7 +284,7 @@ type CreateOfficeConversionTaskShrinkRequest struct {
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
 	// The storage address of the source data.
 	//
-	// The OSS address must be in the oss\\://${Bucket}/${Object} format. \\`${Bucket}\\` is the name of the OSS bucket that is in the same region as the current project. \\`${Object}\\` is the full path of the file, including the file name extension.
+	// The OSS address must be in the oss\://${Bucket}/${Object} format. \`${Bucket}\` is the name of the OSS bucket that is in the same region as the current project. \`${Object}\` is the full path of the file, including the file name extension.
 	//
 	// example:
 	//
@@ -338,7 +338,7 @@ type CreateOfficeConversionTaskShrinkRequest struct {
 	//
 	// The address must be in the `oss://{bucket}/{tags.custom}/{dirname}/{barename}.{autoext}` format. For more information, see [TargetURI templates](https://help.aliyun.com/document_detail/465762.html).
 	//
-	// > Specify either this parameter or \\`TargetURIPrefix\\`.
+	// > Specify either this parameter or \`TargetURIPrefix\`.
 	//
 	// example:
 	//
@@ -346,9 +346,9 @@ type CreateOfficeConversionTaskShrinkRequest struct {
 	TargetURI *string `json:"TargetURI,omitempty" xml:"TargetURI,omitempty"`
 	// The prefix of the storage address for the output file after document conversion.
 	//
-	// The prefix must be in the `oss://${Bucket}/${Prefix}/` format. \\`${Bucket}\\` is the name of the OSS bucket that is in the same region as the current project. \\`${Prefix}\\` is the prefix of the storage address for the output file.
+	// The prefix must be in the `oss://${Bucket}/${Prefix}/` format. \`${Bucket}\` is the name of the OSS bucket that is in the same region as the current project. \`${Prefix}\` is the prefix of the storage address for the output file.
 	//
-	// > Specify either this parameter or \\`TargetURI\\`.
+	// > Specify either this parameter or \`TargetURI\`.
 	//
 	// example:
 	//

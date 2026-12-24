@@ -42,7 +42,7 @@ type GetVideoModerationResultResponseBody struct {
 	//
 	// ResourceNotFound
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The time when the task ended. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+	// The task end time. Format: ISO 8601 UTC timestamp (millisecond precision).
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type GetVideoModerationResultResponseBody struct {
 	//
 	// The specified resource TaskId is not found.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The content moderation details.
+	// The moderation details.
 	ModerationResult *GetVideoModerationResultResponseBodyModerationResult `json:"ModerationResult,omitempty" xml:"ModerationResult,omitempty" type:"Struct"`
 	// The project name.
 	//
@@ -74,7 +74,7 @@ type GetVideoModerationResultResponseBody struct {
 	//
 	// VideoModeration-d0f0df1d-531d-4ab4-b353-e7f475******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The time when the task started. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+	// The task start time. Format: ISO 8601 UTC timestamp (millisecond precision).
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type GetVideoModerationResultResponseBody struct {
 	//
 	// VideoModeration
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// The custom user data.
+	// The user-defined data.
 	//
 	// example:
 	//
@@ -246,21 +246,21 @@ func (s *GetVideoModerationResultResponseBody) Validate() error {
 type GetVideoModerationResultResponseBodyModerationResult struct {
 	// The category list.
 	Categories []*string `json:"Categories,omitempty" xml:"Categories,omitempty" type:"Repeated"`
-	// The frame-related information for video and animated image moderation.
+	// The information about the frames detected in the video or animated image.
 	Frames *GetVideoModerationResultResponseBodyModerationResultFrames `json:"Frames,omitempty" xml:"Frames,omitempty" type:"Struct"`
-	// The moderation result suggestion. Valid values:
+	// The moderation suggestion. Valid values:
 	//
-	// - **block**: Violation detected.
+	// - **block**: Non-compliant.
 	//
-	// - **review**: Suspected violation.
+	// - **review**: Suspected.
 	//
-	// - **pass**: Passed.
+	// - **pass**: Compliant.
 	//
 	// example:
 	//
 	// block
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The file URI. The storage address of the OSS file. The address follows the format `oss://${bucketname}/${objectname}`, where `bucketname` is the name of an OSS bucket in the same region as the current project, and `objectname` is the file path.
+	// The file URI. The storage address of the OSS file. The address format is `oss://${bucketname}/${objectname}`, where `bucketname` is the name of the OSS bucket that resides in the same region as the current project, and `objectname` is the file path.
 	//
 	// example:
 	//
@@ -322,9 +322,9 @@ func (s *GetVideoModerationResultResponseBodyModerationResult) Validate() error 
 }
 
 type GetVideoModerationResultResponseBodyModerationResultFrames struct {
-	// The frames that contain violations.
+	// The non-compliant frames.
 	BlockFrames []*GetVideoModerationResultResponseBodyModerationResultFramesBlockFrames `json:"BlockFrames,omitempty" xml:"BlockFrames,omitempty" type:"Repeated"`
-	// The total number of frames inspected.
+	// The total number of detected frames.
 	//
 	// example:
 	//
@@ -378,13 +378,13 @@ type GetVideoModerationResultResponseBodyModerationResultFramesBlockFrames struc
 	//
 	// {"teat":"val"}
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The offset of the frame.
+	// The frame offset.
 	//
 	// example:
 	//
 	// 1
 	Offset *int32 `json:"Offset,omitempty" xml:"Offset,omitempty"`
-	// The confidence score of the violation.
+	// The confidence level of the violation.
 	//
 	// example:
 	//

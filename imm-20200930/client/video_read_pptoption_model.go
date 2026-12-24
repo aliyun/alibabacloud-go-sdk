@@ -14,11 +14,6 @@ type iVideoReadPPTOption interface {
 }
 
 type VideoReadPPTOption struct {
-	// Specifies whether to fetch.
-	//
-	// example:
-	//
-	// true
 	Extract *bool `json:"Extract,omitempty" xml:"Extract,omitempty"`
 }
 

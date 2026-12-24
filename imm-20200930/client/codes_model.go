@@ -20,27 +20,21 @@ type iCodes interface {
 }
 
 type Codes struct {
-	// The boundary of the code.
+	// The boundary information of the code.
 	Boundary *Boundary `json:"Boundary,omitempty" xml:"Boundary,omitempty"`
-	// The confidence level of the code. A greater value indicates a higher confidence level. A value exceeding 0.8 signifies a high degree of confidence in the result.
+	// The confidence level of the code. A higher confidence level indicates higher reliability. A value greater than 0.8 is considered reliable.
 	//
 	// example:
 	//
 	// 0.9
 	Confidence *float32 `json:"Confidence,omitempty" xml:"Confidence,omitempty"`
-	// The content of the code.
+	// The code content.
 	//
 	// example:
 	//
 	// https://www.example.com
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The type of the code.
-	//
-	// Enumerated values:
-	//
-	// 	- qrcode
-	//
-	// 	- barcode
+	// The code type.
 	//
 	// example:
 	//

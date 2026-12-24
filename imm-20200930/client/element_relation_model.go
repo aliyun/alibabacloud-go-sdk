@@ -16,7 +16,7 @@ type iElementRelation interface {
 }
 
 type ElementRelation struct {
-  // The ID of the element.
+  // The ID of the document snippet.
   // 
   // example:
   // 

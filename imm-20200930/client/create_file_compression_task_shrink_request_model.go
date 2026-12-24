@@ -52,9 +52,9 @@ type CreateFileCompressionTaskShrinkRequest struct {
 	//
 	// test-project
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The address where the file manifest is stored. The file manifest stores the \\`Sources\\` structure in JSON format on OSS. This is suitable for scenarios with many files to package.
+	// The address where the file manifest is stored. The file manifest stores the \`Sources\` structure in JSON format on OSS. This is suitable for scenarios with many files to package.
 	//
-	// > Specify either this parameter or `Sources`. In the manifest file, the `URI` parameter is required and the `Alias` parameter is optional. \\`SourceManifestURI\\` supports up to 80,000 packaging rules.
+	// > Specify either this parameter or `Sources`. In the manifest file, the `URI` parameter is required and the `Alias` parameter is optional. \`SourceManifestURI\` supports up to 80,000 packaging rules.
 	//
 	// > 	Warning: When you save the content to OSS, specify the OSS address of the file for this parameter.
 	//
@@ -72,13 +72,13 @@ type CreateFileCompressionTaskShrinkRequest struct {
 	SourceManifestURI *string `json:"SourceManifestURI,omitempty" xml:"SourceManifestURI,omitempty"`
 	// A list of files to package and their packaging rules.
 	//
-	// > Specify either this parameter or \\`SourceManifestURI\\`. \\`Sources\\` supports a maximum of 100 packaging rules.
+	// > Specify either this parameter or \`SourceManifestURI\`. \`Sources\` supports a maximum of 100 packaging rules.
 	//
-	// > 	Warning: If you have more than 100 packaging rules, use the \\`SourceManifestURI\\` parameter.
+	// > 	Warning: If you have more than 100 packaging rules, use the \`SourceManifestURI\` parameter.
 	SourcesShrink *string `json:"Sources,omitempty" xml:"Sources,omitempty"`
 	// The OSS address of the output file. The compressed file is named after the file name in this path, such as `name.zip`.
 	//
-	// The OSS address must be in the \\`oss\\://${Bucket}/${Object}\\` format. \\`${Bucket}\\` is the name of the OSS bucket that is in the same region as the current project. \\`${Object}\\` is the full path of the file, including the file name extension.
+	// The OSS address must be in the \`oss\://${Bucket}/${Object}\` format. \`${Bucket}\` is the name of the OSS bucket that is in the same region as the current project. \`${Object}\` is the full path of the file, including the file name extension.
 	//
 	// This parameter is required.
 	//

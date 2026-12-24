@@ -64,153 +64,148 @@ type iFigure interface {
 }
 
 type Figure struct {
-	// The age.
+	// Age
 	//
 	// example:
 	//
 	// 29
 	Age *int64 `json:"Age,omitempty" xml:"Age,omitempty"`
-	// The age standard deviation.
+	// AgeSD
 	//
 	// example:
 	//
 	// 5
 	AgeSD *float32 `json:"AgeSD,omitempty" xml:"AgeSD,omitempty"`
-	// The face attractiveness score. A higher score indicates greater attractiveness. Valid values: 0 to 1.
+	// Attractive
 	//
 	// example:
 	//
 	// 0.96
 	Attractive *float32 `json:"Attractive,omitempty" xml:"Attractive,omitempty"`
-	// Indicates whether the person has a beard.
+	// Beard
 	//
 	// example:
 	//
 	// none
 	Beard *string `json:"Beard,omitempty" xml:"Beard,omitempty"`
-	// The confidence score for whether the person has a beard. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+	// BeardConfidence
 	//
 	// example:
 	//
 	// 1
 	BeardConfidence *float32 `json:"BeardConfidence,omitempty" xml:"BeardConfidence,omitempty"`
-	// The face boundary information.
+	// Boundary
 	Boundary *Boundary `json:"Boundary,omitempty" xml:"Boundary,omitempty"`
-	// The emotion.
+	// Emotion
 	//
 	// example:
 	//
 	// happiness
 	Emotion *string `json:"Emotion,omitempty" xml:"Emotion,omitempty"`
-	// The emotion confidence score. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+	// EmotionConfidence
 	//
 	// example:
 	//
 	// 0.707845687866210
 	EmotionConfidence *float32 `json:"EmotionConfidence,omitempty" xml:"EmotionConfidence,omitempty"`
-	// The face quality score, which evaluates whether the image quality is suitable for face recognition. A higher score indicates better quality. Valid values: 0 to 1.
+	// FaceQuality
 	//
 	// example:
 	//
 	// 0.960875928401947
 	FaceQuality *float32 `json:"FaceQuality,omitempty" xml:"FaceQuality,omitempty"`
-	// The clustering confidence score. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+	// FigureClusterConfidence
 	//
 	// example:
 	//
 	// 1
 	FigureClusterConfidence *float32 `json:"FigureClusterConfidence,omitempty" xml:"FigureClusterConfidence,omitempty"`
-	// The figure cluster ID. The following reserved special cluster ID names are included:
-	//
-	// - figure-cluster-id-independent: The face does not currently belong to any suitable group. After new images are added to the dataset and face clustering is performed, the face may be assigned to a group.
-	//
-	// - figure-cluster-id-unavailable: The face has not been clustered yet. This means that after new images were added to the dataset, face clustering has not been performed.
+	// FigureClusterId
 	//
 	// example:
 	//
 	// Cluster-dbe72fec-b84c-4ab6-885b-3678e64****
 	FigureClusterId *string `json:"FigureClusterId,omitempty" xml:"FigureClusterId,omitempty"`
-	// The confidence score of the figure object. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+	// FigureConfidence
 	//
 	// example:
 	//
 	// 1
 	FigureConfidence *float32 `json:"FigureConfidence,omitempty" xml:"FigureConfidence,omitempty"`
-	// The ID of the figure object.
+	// FigureId
 	//
 	// example:
 	//
 	// 868a9e74-cde5-4c7a-9013-28bb984****
 	FigureId *string `json:"FigureId,omitempty" xml:"FigureId,omitempty"`
-	// The figure type.
+	// FigureType
 	//
 	// example:
 	//
 	// face
 	FigureType *string `json:"FigureType,omitempty" xml:"FigureType,omitempty"`
-	// The gender.
+	// Gender
 	//
 	// example:
 	//
 	// female
 	Gender *string `json:"Gender,omitempty" xml:"Gender,omitempty"`
-	// The gender confidence score. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+	// GenderConfidence
 	//
 	// example:
 	//
 	// 1
 	GenderConfidence *float32 `json:"GenderConfidence,omitempty" xml:"GenderConfidence,omitempty"`
-	// Indicates whether the person is wearing glasses.
+	// Glasses
 	//
 	// example:
 	//
 	// none
 	Glasses *string `json:"Glasses,omitempty" xml:"Glasses,omitempty"`
-	// The confidence score for whether the person is wearing glasses. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+	// GlassesConfidence
 	//
 	// example:
 	//
 	// 0.8
 	GlassesConfidence *float32 `json:"GlassesConfidence,omitempty" xml:"GlassesConfidence,omitempty"`
-	// Indicates whether the person is wearing a hat.
+	// Hat
 	//
 	// example:
 	//
 	// none
 	Hat *string `json:"Hat,omitempty" xml:"Hat,omitempty"`
-	// The confidence score for whether the person is wearing a hat. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+	// HatConfidence
 	//
 	// example:
 	//
 	// 1
-	HatConfidence *float32 `json:"HatConfidence,omitempty" xml:"HatConfidence,omitempty"`
-	// The head pose information.
-	HeadPose *HeadPose `json:"HeadPose,omitempty" xml:"HeadPose,omitempty"`
-	// Indicates whether the person is wearing a mask.
+	HatConfidence *float32  `json:"HatConfidence,omitempty" xml:"HatConfidence,omitempty"`
+	HeadPose      *HeadPose `json:"HeadPose,omitempty" xml:"HeadPose,omitempty"`
+	// Mask
 	//
 	// example:
 	//
 	// none
 	Mask *string `json:"Mask,omitempty" xml:"Mask,omitempty"`
-	// The confidence score for whether the person is wearing a mask. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+	// MaskConfidence
 	//
 	// example:
 	//
 	// 1
 	MaskConfidence *float32 `json:"MaskConfidence,omitempty" xml:"MaskConfidence,omitempty"`
-	// Indicates whether the mouth is open.
+	// Mouth
 	//
 	// example:
 	//
 	// close
 	Mouth *string `json:"Mouth,omitempty" xml:"Mouth,omitempty"`
-	// The confidence score for whether the mouth is open. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+	// MouthConfidence
 	//
 	// example:
 	//
 	// 1
 	MouthConfidence *float32 `json:"MouthConfidence,omitempty" xml:"MouthConfidence,omitempty"`
-	// The sharpness score. A higher score indicates a clearer face. Valid values: 0 to 1.
+	// Sharpness
 	//
 	// example:
 	//
