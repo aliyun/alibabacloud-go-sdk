@@ -29,6 +29,8 @@ type iContentPlanTopic interface {
 	GetOriginType() *string
 	SetPlanId(v string) *ContentPlanTopic
 	GetPlanId() *string
+	SetPlannedWebsiteId(v string) *ContentPlanTopic
+	GetPlannedWebsiteId() *string
 	SetProjectId(v string) *ContentPlanTopic
 	GetProjectId() *string
 	SetRationale(v string) *ContentPlanTopic
@@ -49,6 +51,8 @@ type iContentPlanTopic interface {
 	GetTopicId() *string
 	SetWebsiteDraftId(v string) *ContentPlanTopic
 	GetWebsiteDraftId() *string
+	SetWebsiteDraftVersion(v int64) *ContentPlanTopic
+	GetWebsiteDraftVersion() *int64
 	SetWebsiteId(v string) *ContentPlanTopic
 	GetWebsiteId() *string
 	SetWebsiteStatus(v string) *ContentPlanTopic
@@ -58,131 +62,54 @@ type iContentPlanTopic interface {
 }
 
 type ContentPlanTopic struct {
-	// The session ID for article generation.
-	//
-	// example:
-	//
-	// conv_8a2b3c
 	ArticleConversationId *string `json:"ArticleConversationId,omitempty" xml:"ArticleConversationId,omitempty"`
-	// The ID of the generated article.
-	//
-	// example:
-	//
-	// art_9f2k3d
-	ArticleId *string `json:"ArticleId,omitempty" xml:"ArticleId,omitempty"`
-	// The status of the associated article. Valid values: DRAFT, PUBLISHED, and PUBLISH_FAILED. This field is empty if no article is generated.
-	//
-	// example:
-	//
-	// PUBLISHED
-	ArticleStatus *string `json:"ArticleStatus,omitempty" xml:"ArticleStatus,omitempty"`
-	// The delivery mode inherited from the plan. Valid values: SOCIAL, WEBSITE, and BOTH. Historical and unplanned manual entries default to SOCIAL.
-	//
+	ArticleId             *string `json:"ArticleId,omitempty" xml:"ArticleId,omitempty"`
+	ArticleStatus         *string `json:"ArticleStatus,omitempty" xml:"ArticleStatus,omitempty"`
 	// example:
 	//
 	// BOTH
-	DeliveryMode *string `json:"DeliveryMode,omitempty" xml:"DeliveryMode,omitempty"`
-	// The GEO diagnostic references.
+	DeliveryMode        *string   `json:"DeliveryMode,omitempty" xml:"DeliveryMode,omitempty"`
 	DiagnosisReferences []*string `json:"DiagnosisReferences,omitempty" xml:"DiagnosisReferences,omitempty" type:"Repeated"`
-	// The content direction.
-	//
-	// example:
-	//
-	// Introduction to product capabilities
-	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	// The reason for execution failure.
-	//
-	// example:
-	//
-	// Article generation failed. Try again later
-	FailReason *string `json:"FailReason,omitempty" xml:"FailReason,omitempty"`
-	// Specifies whether user action is still required. Ignored or successful channels are not counted as pending tasks.
-	NeedsAttention *bool `json:"NeedsAttention,omitempty" xml:"NeedsAttention,omitempty"`
-	// The origin type. Valid values: PLAN for full-term plans and MANUAL for manual scheduling.
-	//
+	Direction           *string   `json:"Direction,omitempty" xml:"Direction,omitempty"`
+	FailReason          *string   `json:"FailReason,omitempty" xml:"FailReason,omitempty"`
+	NeedsAttention      *bool     `json:"NeedsAttention,omitempty" xml:"NeedsAttention,omitempty"`
 	// example:
 	//
 	// PLAN
 	OriginType *string `json:"OriginType,omitempty" xml:"OriginType,omitempty"`
-	// The content plan ID.
-	//
+	PlanId     *string `json:"PlanId,omitempty" xml:"PlanId,omitempty"`
 	// example:
 	//
-	// plan_3f7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e
-	PlanId *string `json:"PlanId,omitempty" xml:"PlanId,omitempty"`
-	// The workspace ID, which refers to the appWorkspaceId for GEO workspaces of the brand marketing type.
-	//
-	// example:
-	//
-	// d4e5f60718293a4b5c6d7e8f90a1b2c3
-	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The topic rationale.
-	//
-	// example:
-	//
-	// Users show high interest in the capabilities of AI website building products, making it a suitable entry point for brand awareness
-	Rationale *string `json:"Rationale,omitempty" xml:"Rationale,omitempty"`
-	// The recommended publishing channels.
+	// WS20261126000000000002
+	PlannedWebsiteId    *string   `json:"PlannedWebsiteId,omitempty" xml:"PlannedWebsiteId,omitempty"`
+	ProjectId           *string   `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+	Rationale           *string   `json:"Rationale,omitempty" xml:"Rationale,omitempty"`
 	RecommendedChannels []*string `json:"RecommendedChannels,omitempty" xml:"RecommendedChannels,omitempty" type:"Repeated"`
-	// The scheduled publish date in the yyyy-MM-dd format.
-	//
-	// example:
-	//
-	// 2026-10-12
-	ScheduledAt *string `json:"ScheduledAt,omitempty" xml:"ScheduledAt,omitempty"`
-	// The reason for skipping.
-	//
-	// example:
-	//
-	// This topic is a duplicate of a published article and has been skipped
-	SkipReason *string `json:"SkipReason,omitempty" xml:"SkipReason,omitempty"`
-	// The social media delivery status. Valid values: PENDING, RUNNING, FAILED, SUCCESS, and IGNORED. This field is empty if no record exists. Platform drafts are not considered successful.
-	//
+	ScheduledAt         *string   `json:"ScheduledAt,omitempty" xml:"ScheduledAt,omitempty"`
+	SkipReason          *string   `json:"SkipReason,omitempty" xml:"SkipReason,omitempty"`
 	// example:
 	//
 	// PENDING
 	SocialStatus *string `json:"SocialStatus,omitempty" xml:"SocialStatus,omitempty"`
-	// The topic status.
-	//
-	// example:
-	//
-	// PENDING
-	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The content title.
-	//
-	// example:
-	//
-	// Core capabilities of the Wanxiaozhi AI website builder
-	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The topic ID.
-	//
-	// example:
-	//
-	// topic_3f7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e
-	TopicId *string `json:"TopicId,omitempty" xml:"TopicId,omitempty"`
-	// The channel draft ID bound to the website delivery. This field is empty if no draft is created or no record exists.
-	//
+	Status       *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	Title        *string `json:"Title,omitempty" xml:"Title,omitempty"`
+	TopicId      *string `json:"TopicId,omitempty" xml:"TopicId,omitempty"`
 	// example:
 	//
 	// draft_example001
 	WebsiteDraftId *string `json:"WebsiteDraftId,omitempty" xml:"WebsiteDraftId,omitempty"`
-	// The website target ID for the entry. If delivery exists, the bound website is used. If no article is generated, the plan configuration is inherited.
+	// example:
 	//
+	// 1
+	WebsiteDraftVersion *int64 `json:"WebsiteDraftVersion,omitempty" xml:"WebsiteDraftVersion,omitempty"`
 	// example:
 	//
 	// WS20261126000000000001
 	WebsiteId *string `json:"WebsiteId,omitempty" xml:"WebsiteId,omitempty"`
-	// The website delivery status. Valid values: PENDING, RUNNING, UNKNOWN, FAILED, SUCCESS, and IGNORED. This field is empty if no record exists.
-	//
 	// example:
 	//
 	// SUCCESS
-	WebsiteStatus *string `json:"WebsiteStatus,omitempty" xml:"WebsiteStatus,omitempty"`
-	// The writing direction, which describes only the structure and perspective.
-	//
-	// example:
-	//
-	// Start with an overview of the product positioning, introduce the core capabilities in bullet points, and conclude with applicable scenarios
+	WebsiteStatus    *string `json:"WebsiteStatus,omitempty" xml:"WebsiteStatus,omitempty"`
 	WritingDirection *string `json:"WritingDirection,omitempty" xml:"WritingDirection,omitempty"`
 }
 
@@ -234,6 +161,10 @@ func (s *ContentPlanTopic) GetPlanId() *string {
 	return s.PlanId
 }
 
+func (s *ContentPlanTopic) GetPlannedWebsiteId() *string {
+	return s.PlannedWebsiteId
+}
+
 func (s *ContentPlanTopic) GetProjectId() *string {
 	return s.ProjectId
 }
@@ -272,6 +203,10 @@ func (s *ContentPlanTopic) GetTopicId() *string {
 
 func (s *ContentPlanTopic) GetWebsiteDraftId() *string {
 	return s.WebsiteDraftId
+}
+
+func (s *ContentPlanTopic) GetWebsiteDraftVersion() *int64 {
+	return s.WebsiteDraftVersion
 }
 
 func (s *ContentPlanTopic) GetWebsiteId() *string {
@@ -336,6 +271,11 @@ func (s *ContentPlanTopic) SetPlanId(v string) *ContentPlanTopic {
 	return s
 }
 
+func (s *ContentPlanTopic) SetPlannedWebsiteId(v string) *ContentPlanTopic {
+	s.PlannedWebsiteId = &v
+	return s
+}
+
 func (s *ContentPlanTopic) SetProjectId(v string) *ContentPlanTopic {
 	s.ProjectId = &v
 	return s
@@ -383,6 +323,11 @@ func (s *ContentPlanTopic) SetTopicId(v string) *ContentPlanTopic {
 
 func (s *ContentPlanTopic) SetWebsiteDraftId(v string) *ContentPlanTopic {
 	s.WebsiteDraftId = &v
+	return s
+}
+
+func (s *ContentPlanTopic) SetWebsiteDraftVersion(v int64) *ContentPlanTopic {
+	s.WebsiteDraftVersion = &v
 	return s
 }
 

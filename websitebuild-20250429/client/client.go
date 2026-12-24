@@ -1444,6 +1444,10 @@ func (client *Client) CreateAIStaffConversationWithOptions(request *CreateAIStaf
 		}
 	}
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.KnowledgeBaseId) {
+		body["KnowledgeBaseId"] = request.KnowledgeBaseId
+	}
+
 	if !dara.IsNil(request.Text) {
 		body["Text"] = request.Text
 	}
@@ -1695,6 +1699,10 @@ func (client *Client) CreateAppChatWithOptions(request *CreateAppChatRequest, ru
 
 	if !dara.IsNil(request.Messages) {
 		body["Messages"] = request.Messages
+	}
+
+	if !dara.IsNil(request.MetaData) {
+		body["MetaData"] = request.MetaData
 	}
 
 	if !dara.IsNil(request.SiteId) {
@@ -2515,6 +2523,18 @@ func (client *Client) CreateDistributionWithOptions(tmpReq *CreateDistributionRe
 
 	if !dara.IsNil(request.ChannelsShrink) {
 		query["Channels"] = request.ChannelsShrink
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.ExpectedWebsiteDraftVersion) {
+		query["ExpectedWebsiteDraftVersion"] = request.ExpectedWebsiteDraftVersion
+	}
+
+	if !dara.IsNil(request.TakeOverWebsite) {
+		query["TakeOverWebsite"] = request.TakeOverWebsite
 	}
 
 	if !dara.IsNil(request.WebsiteId) {
@@ -13963,6 +13983,14 @@ func (client *Client) RetryChannelPublishWithOptions(request *RetryChannelPublis
 		query["DraftId"] = request.DraftId
 	}
 
+	if !dara.IsNil(request.ExpectedWebsiteDraftVersion) {
+		query["ExpectedWebsiteDraftVersion"] = request.ExpectedWebsiteDraftVersion
+	}
+
+	if !dara.IsNil(request.WebsiteId) {
+		query["WebsiteId"] = request.WebsiteId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -14107,8 +14135,16 @@ func (client *Client) RewriteChannelTitleWithOptions(request *RewriteChannelTitl
 		query["DraftId"] = request.DraftId
 	}
 
+	if !dara.IsNil(request.ExpectedWebsiteDraftVersion) {
+		query["ExpectedWebsiteDraftVersion"] = request.ExpectedWebsiteDraftVersion
+	}
+
 	if !dara.IsNil(request.UserRequirement) {
 		query["UserRequirement"] = request.UserRequirement
+	}
+
+	if !dara.IsNil(request.WebsiteId) {
+		query["WebsiteId"] = request.WebsiteId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -14685,12 +14721,24 @@ func (client *Client) SaveChannelDraftWithOptions(tmpReq *SaveChannelDraftReques
 		query["ChannelAccountName"] = request.ChannelAccountName
 	}
 
+	if !dara.IsNil(request.ClearCoverImages) {
+		query["ClearCoverImages"] = request.ClearCoverImages
+	}
+
 	if !dara.IsNil(request.CoverImagesShrink) {
 		query["CoverImages"] = request.CoverImagesShrink
 	}
 
 	if !dara.IsNil(request.DraftId) {
 		query["DraftId"] = request.DraftId
+	}
+
+	if !dara.IsNil(request.ExpectedWebsiteDraftVersion) {
+		query["ExpectedWebsiteDraftVersion"] = request.ExpectedWebsiteDraftVersion
+	}
+
+	if !dara.IsNil(request.WebsiteId) {
+		query["WebsiteId"] = request.WebsiteId
 	}
 
 	if !dara.IsNil(request.WebsiteNavName) {
@@ -15557,6 +15605,14 @@ func (client *Client) TranslateChannelDraftWithOptions(request *TranslateChannel
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.DraftId) {
 		query["DraftId"] = request.DraftId
+	}
+
+	if !dara.IsNil(request.ExpectedWebsiteDraftVersion) {
+		query["ExpectedWebsiteDraftVersion"] = request.ExpectedWebsiteDraftVersion
+	}
+
+	if !dara.IsNil(request.WebsiteId) {
+		query["WebsiteId"] = request.WebsiteId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -16552,7 +16608,7 @@ func (client *Client) UpdateAppSupabaseSecret(request *UpdateAppSupabaseSecretRe
 //
 // Description:
 //
-// Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+// Updates the AutoTranslate configuration for a website. This includes the switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, sourceLanguage and targetLanguages are required. After saving, the platform automatically refreshes the website translation configuration. When disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account that owns the application instance corresponding to the BizId.
 //
 // @param tmpReq - UpdateAppTranslateConfigRequest
 //
@@ -16630,7 +16686,7 @@ func (client *Client) UpdateAppTranslateConfigWithOptions(tmpReq *UpdateAppTrans
 //
 // Description:
 //
-// Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+// Updates the AutoTranslate configuration for a website. This includes the switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, sourceLanguage and targetLanguages are required. After saving, the platform automatically refreshes the website translation configuration. When disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account that owns the application instance corresponding to the BizId.
 //
 // @param request - UpdateAppTranslateConfigRequest
 //
@@ -17383,6 +17439,10 @@ func (client *Client) createAppChatWithSSE_opYieldFunc(_yield chan *CreateAppCha
 
 	if !dara.IsNil(request.Messages) {
 		body["Messages"] = request.Messages
+	}
+
+	if !dara.IsNil(request.MetaData) {
+		body["MetaData"] = request.MetaData
 	}
 
 	if !dara.IsNil(request.SiteId) {

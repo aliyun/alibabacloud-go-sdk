@@ -20,26 +20,18 @@ type iBrandKnowledgeChunk interface {
 }
 
 type BrandKnowledgeChunk struct {
-	// The knowledge base chunk ID.
-	//
 	// example:
 	//
 	// chunk_example001
 	ChunkId *string `json:"ChunkId,omitempty" xml:"ChunkId,omitempty"`
-	// The extracted or parsed content.
-	//
 	// example:
 	//
-	// Sample Technology provides enterprise software services
+	// 示例科技提供企业软件服务。
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The hierarchical title of the chunk in the original document.
-	//
 	// example:
 	//
-	// Products and services
+	// 产品与服务
 	HierarchicalTitle *string `json:"HierarchicalTitle,omitempty" xml:"HierarchicalTitle,omitempty"`
-	// The page number of the chunk in the source document.
-	//
 	// example:
 	//
 	// 2

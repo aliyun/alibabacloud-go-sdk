@@ -20,29 +20,21 @@ type iBrandKnowledgeQuestion interface {
 }
 
 type BrandKnowledgeQuestion struct {
-	// The full question used for monitoring.
-	//
 	// example:
 	//
-	// How to select enterprise software?
+	// 企业软件如何选型？
 	Prompt *string `json:"Prompt,omitempty" xml:"Prompt,omitempty"`
-	// The purpose of the monitoring issue.
-	//
 	// example:
 	//
 	// NORMAL
 	Purpose *string `json:"Purpose,omitempty" xml:"Purpose,omitempty"`
-	// The optional GEO question type. This field is empty if it is not recorded in history.
-	//
 	// example:
 	//
 	// product_comparison
 	QuestionType *string `json:"QuestionType,omitempty" xml:"QuestionType,omitempty"`
-	// The topic of the monitoring issue.
-	//
 	// example:
 	//
-	// Product selection
+	// 产品选择
 	Topic *string `json:"Topic,omitempty" xml:"Topic,omitempty"`
 }
 

@@ -18,16 +18,11 @@ type iBrandKnowledgeCompetitor interface {
 }
 
 type BrandKnowledgeCompetitor struct {
-	// The competitor aliases.
 	IdentifierList []*string `json:"IdentifierList,omitempty" xml:"IdentifierList,omitempty" type:"Repeated"`
-	// The competitor name.
-	//
 	// example:
 	//
-	// Sample collaboration
+	// 示例协同
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The competitor official website.
-	//
 	// example:
 	//
 	// https://example.com

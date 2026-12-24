@@ -40,7 +40,7 @@ type UpdateAppTranslateConfigRequest struct {
 	//
 	// floating
 	DisplayMode *string `json:"DisplayMode,omitempty" xml:"DisplayMode,omitempty"`
-	// Specifies whether to enable the translation feature.
+	// Specifies whether the translation feature is enabled.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type UpdateAppTranslateConfigRequest struct {
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// Specifies whether to skip real-time translation when a crawler user agent is matched. Default value: false.
+	// Specifies whether to skip real-time translation when a crawler user agent is detected. Default value: false.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type UpdateAppTranslateConfigRequest struct {
 	SourceLanguage *string `json:"SourceLanguage,omitempty" xml:"SourceLanguage,omitempty"`
 	// The list of standard codes for enabled target languages. This parameter is required when translation is enabled and must contain at least one item.
 	TargetLanguages []*string `json:"TargetLanguages,omitempty" xml:"TargetLanguages,omitempty" type:"Repeated"`
-	// The target DOM CSS selector when DisplayMode is set to selector.
+	// The target DOM CSS selector when displayMode is set to selector.
 	//
 	// example:
 	//

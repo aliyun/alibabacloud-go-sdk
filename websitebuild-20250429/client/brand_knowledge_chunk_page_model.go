@@ -22,28 +22,19 @@ type iBrandKnowledgeChunkPage interface {
 }
 
 type BrandKnowledgeChunkPage struct {
-	// The current page number, starting from 1.
-	//
 	// example:
 	//
 	// 1
-	CurrentPageNum *int32 `json:"CurrentPageNum,omitempty" xml:"CurrentPageNum,omitempty"`
-	// The list of records on the current page.
-	Data []*BrandKnowledgeChunk `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The maximum number of records returned per page.
-	//
+	CurrentPageNum *int32                 `json:"CurrentPageNum,omitempty" xml:"CurrentPageNum,omitempty"`
+	Data           []*BrandKnowledgeChunk `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of matching records.
-	//
 	// example:
 	//
 	// 28
 	TotalItemNum *int32 `json:"TotalItemNum,omitempty" xml:"TotalItemNum,omitempty"`
-	// The total number of pages for matching records.
-	//
 	// example:
 	//
 	// 2

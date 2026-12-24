@@ -34,68 +34,46 @@ type iBrandKnowledgeWebsitePage interface {
 }
 
 type BrandKnowledgeWebsitePage struct {
-	// The time when the web page was captured.
-	//
 	// example:
 	//
 	// 2026-11-26T08:00:00Z
 	CapturedAt *string `json:"CapturedAt,omitempty" xml:"CapturedAt,omitempty"`
-	// The description displayed when a failure occurs.
-	//
 	// example:
 	//
-	// Failed to fetch the web page
+	// 网页读取失败
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the existing material with the same URL in the same knowledge base.
-	//
 	// example:
 	//
 	// bkm_example001
 	ExistingMaterialId *string `json:"ExistingMaterialId,omitempty" xml:"ExistingMaterialId,omitempty"`
-	// The final web page address obtained after following redirects.
-	//
 	// example:
 	//
 	// https://example.com/company/about
 	FinalUrl *string `json:"FinalUrl,omitempty" xml:"FinalUrl,omitempty"`
-	// The business error code when a single-page import fails.
-	//
 	// example:
 	//
 	// BrandKnowledge.ImportFailed
 	ImportErrorCode *string `json:"ImportErrorCode,omitempty" xml:"ImportErrorCode,omitempty"`
-	// The description displayed when a single-page import fails.
-	//
 	// example:
 	//
-	// Material quota exceeded
+	// 资料额度已满
 	ImportErrorMessage *string `json:"ImportErrorMessage,omitempty" xml:"ImportErrorMessage,omitempty"`
-	// The import status of the web page material.
-	//
 	// example:
 	//
 	// SUCCEEDED
 	ImportStatus *string `json:"ImportStatus,omitempty" xml:"ImportStatus,omitempty"`
-	// The ID of the web page in the collection batch.
-	//
 	// example:
 	//
 	// bwp_example001
 	PageId *string `json:"PageId,omitempty" xml:"PageId,omitempty"`
-	// The fetch result of the web page.
-	//
 	// example:
 	//
 	// READY
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The title of the web page or content.
-	//
 	// example:
 	//
-	// About Sample Technology
+	// 关于示例科技
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The original web page address.
-	//
 	// example:
 	//
 	// https://example.com/about

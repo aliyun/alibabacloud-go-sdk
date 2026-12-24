@@ -269,6 +269,12 @@ type TranslateChannelDraftResponseBodyModule struct {
 	//
 	// 85e219ef-c458-4a0d-a249-2776864143bb
 	DraftId *string `json:"DraftId,omitempty" xml:"DraftId,omitempty"`
+	// The version of the current website draft. This value is empty or 0 for legacy batches.
+	//
+	// example:
+	//
+	// 1
+	DraftVersion *int64 `json:"DraftVersion,omitempty" xml:"DraftVersion,omitempty"`
 	// The ID returned by the platform.
 	//
 	// example:
@@ -355,6 +361,10 @@ func (s *TranslateChannelDraftResponseBodyModule) GetDraftId() *string {
 	return s.DraftId
 }
 
+func (s *TranslateChannelDraftResponseBodyModule) GetDraftVersion() *int64 {
+	return s.DraftVersion
+}
+
 func (s *TranslateChannelDraftResponseBodyModule) GetExternalId() *string {
 	return s.ExternalId
 }
@@ -426,6 +436,11 @@ func (s *TranslateChannelDraftResponseBodyModule) SetCoverImages(v []*TranslateC
 
 func (s *TranslateChannelDraftResponseBodyModule) SetDraftId(v string) *TranslateChannelDraftResponseBodyModule {
 	s.DraftId = &v
+	return s
+}
+
+func (s *TranslateChannelDraftResponseBodyModule) SetDraftVersion(v int64) *TranslateChannelDraftResponseBodyModule {
+	s.DraftVersion = &v
 	return s
 }
 

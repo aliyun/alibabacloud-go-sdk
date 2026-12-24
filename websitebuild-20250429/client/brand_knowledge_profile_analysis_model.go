@@ -48,77 +48,50 @@ type iBrandKnowledgeProfileAnalysis interface {
 }
 
 type BrandKnowledgeProfileAnalysis struct {
-	// The differentiating advantages of the brand.
-	//
 	// example:
 	//
-	// Provides implementation support based on business processes
+	// 按业务流程提供实施支持
 	Advantages *string `json:"Advantages,omitempty" xml:"Advantages,omitempty"`
-	// The knowledge base version at the start of the analysis.
-	//
 	// example:
 	//
 	// 1
 	BaseVersion *int64 `json:"BaseVersion,omitempty" xml:"BaseVersion,omitempty"`
-	// The profile of the brand or collected object.
-	//
 	// example:
 	//
-	// Provides software services to enterprises
-	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The list of source evidence used to support the analysis results.
-	Evidence []*BrandKnowledgeProfileEvidence `json:"Evidence,omitempty" xml:"Evidence,omitempty" type:"Repeated"`
-	// The materials not read during this analysis and the corresponding reasons.
-	ExcludedMaterials []*string `json:"ExcludedMaterials,omitempty" xml:"ExcludedMaterials,omitempty" type:"Repeated"`
-	// The list of brand FAQs with answers.
-	Faqs []*BrandKnowledgeProfileFaq `json:"Faqs,omitempty" xml:"Faqs,omitempty" type:"Repeated"`
-	// The independent brand impression, saved after a successful analysis.
-	Impression *BrandKnowledgeProfile `json:"Impression,omitempty" xml:"Impression,omitempty"`
-	// The list of core brand keywords.
-	Keywords []*string `json:"Keywords,omitempty" xml:"Keywords,omitempty" type:"Repeated"`
-	// The brand name.
-	//
+	// 面向企业提供软件服务
+	Description       *string                          `json:"Description,omitempty" xml:"Description,omitempty"`
+	Evidence          []*BrandKnowledgeProfileEvidence `json:"Evidence,omitempty" xml:"Evidence,omitempty" type:"Repeated"`
+	ExcludedMaterials []*string                        `json:"ExcludedMaterials,omitempty" xml:"ExcludedMaterials,omitempty" type:"Repeated"`
+	Faqs              []*BrandKnowledgeProfileFaq      `json:"Faqs,omitempty" xml:"Faqs,omitempty" type:"Repeated"`
+	Impression        *BrandKnowledgeProfile           `json:"Impression,omitempty" xml:"Impression,omitempty"`
+	Keywords          []*string                        `json:"Keywords,omitempty" xml:"Keywords,omitempty" type:"Repeated"`
 	// example:
 	//
-	// Sample Technology
+	// 示例科技
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The one-sentence positioning statement of the brand.
-	//
 	// example:
 	//
-	// Software service provider for small and medium-sized enterprises
+	// 面向中小企业的软件服务商
 	Positioning *string `json:"Positioning,omitempty" xml:"Positioning,omitempty"`
-	// The main products and services of the brand.
-	//
 	// example:
 	//
-	// Enterprise collaboration software and implementation services
-	Products *string `json:"Products,omitempty" xml:"Products,omitempty"`
-	// The list of suggested questions for GEO monitoring.
-	Questions []*BrandKnowledgeQuestion `json:"Questions,omitempty" xml:"Questions,omitempty" type:"Repeated"`
-	// The list of web page IDs successfully read during the analysis.
-	ReadPageIds []*string `json:"ReadPageIds,omitempty" xml:"ReadPageIds,omitempty" type:"Repeated"`
-	// The list of source document IDs used for the analysis.
-	SourceDocumentIds []*string `json:"SourceDocumentIds,omitempty" xml:"SourceDocumentIds,omitempty" type:"Repeated"`
-	// The target audience of the brand.
-	//
+	// 企业协同软件及实施服务
+	Products          *string                   `json:"Products,omitempty" xml:"Products,omitempty"`
+	Questions         []*BrandKnowledgeQuestion `json:"Questions,omitempty" xml:"Questions,omitempty" type:"Repeated"`
+	ReadPageIds       []*string                 `json:"ReadPageIds,omitempty" xml:"ReadPageIds,omitempty" type:"Repeated"`
+	SourceDocumentIds []*string                 `json:"SourceDocumentIds,omitempty" xml:"SourceDocumentIds,omitempty" type:"Repeated"`
 	// example:
 	//
-	// Operations teams of small and medium-sized enterprises
+	// 中小企业运营团队
 	TargetAudience *string `json:"TargetAudience,omitempty" xml:"TargetAudience,omitempty"`
-	// The brand analysis batch ID.
-	//
 	// example:
 	//
 	// bwb_example001
-	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The list of web page IDs from which the main content was not read during the analysis.
+	TaskId        *string   `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 	UnreadPageIds []*string `json:"UnreadPageIds,omitempty" xml:"UnreadPageIds,omitempty" type:"Repeated"`
-	// The writing tone used for content creation.
-	//
 	// example:
 	//
-	// Pragmatic and clear
+	// 务实、清晰
 	WritingTone *string `json:"WritingTone,omitempty" xml:"WritingTone,omitempty"`
 }
 

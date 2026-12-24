@@ -38,76 +38,51 @@ type iBrandKnowledgeMaterial interface {
 }
 
 type BrandKnowledgeMaterial struct {
-	// The document ID of the current available version.
-	//
 	// example:
 	//
 	// bkd_example001
 	CurrentDocumentId *string `json:"CurrentDocumentId,omitempty" xml:"CurrentDocumentId,omitempty"`
-	// Specifies whether the material is enabled for retrieval.
-	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The error message displayed when a single page fails to be imported.
-	//
+	Enabled           *bool   `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
 	// example:
 	//
-	// Material quota exceeded
+	// 资料额度已满
 	ImportErrorMessage *string `json:"ImportErrorMessage,omitempty" xml:"ImportErrorMessage,omitempty"`
-	// The import status of the web material.
-	//
 	// example:
 	//
 	// SUCCEEDED
 	ImportStatus *string `json:"ImportStatus,omitempty" xml:"ImportStatus,omitempty"`
-	// The ID of the brand knowledge base.
-	//
 	// example:
 	//
 	// bkb_example001
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The ID of the brand material.
-	//
 	// example:
 	//
 	// bkm_example001
 	MaterialId *string `json:"MaterialId,omitempty" xml:"MaterialId,omitempty"`
-	// The name of the material.
-	//
 	// example:
 	//
-	// Official website product introduction
+	// 官网产品介绍
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The document ID of the new version being processed.
-	//
 	// example:
 	//
 	// bkd_example002
 	PendingDocumentId *string `json:"PendingDocumentId,omitempty" xml:"PendingDocumentId,omitempty"`
-	// The source type of the material.
-	//
 	// example:
 	//
 	// WEB
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The source web address of the material.
-	//
 	// example:
 	//
 	// https://example.com/about
 	SourceUrl *string `json:"SourceUrl,omitempty" xml:"SourceUrl,omitempty"`
-	// The business status of the material.
-	//
 	// example:
 	//
 	// ACTIVE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The version number of the record, which is used to detect concurrent modifications.
-	//
 	// example:
 	//
 	// 2
 	Version *int64 `json:"Version,omitempty" xml:"Version,omitempty"`
-	// The ID of the Wanxiaozhi site.
-	//
 	// example:
 	//
 	// WS20261126000000000001

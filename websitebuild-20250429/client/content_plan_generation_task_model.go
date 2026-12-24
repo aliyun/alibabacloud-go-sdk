@@ -44,98 +44,22 @@ type iContentPlanGenerationTask interface {
 }
 
 type ContentPlanGenerationTask struct {
-	// The analysis conclusions, returned only after the analysis task succeeds.
-	Analysis *ContentPlanGenerationTaskAnalysis `json:"Analysis,omitempty" xml:"Analysis,omitempty" type:"Struct"`
-	// The ID of the analysis task on which the scheduling task is based.
-	//
-	// example:
-	//
-	// cpt_1a2b3c4d5e6f708192a3b4c5d6e7f809
-	AnalysisTaskId *string `json:"AnalysisTaskId,omitempty" xml:"AnalysisTaskId,omitempty"`
-	// The current configuration version of the workspace when the analysis is initiated.
-	//
-	// example:
-	//
-	// 12
-	ConfigRevision *int64 `json:"ConfigRevision,omitempty" xml:"ConfigRevision,omitempty"`
-	// The ID of the GEO diagnostic task used by the analysis node.
-	//
-	// example:
-	//
-	// 1f2e3d4c-5b6a-4798-8a9b-c0d1e2f3a4b5
-	DiagnosisTaskId *string `json:"DiagnosisTaskId,omitempty" xml:"DiagnosisTaskId,omitempty"`
-	// The error code for the failure.
-	//
-	// example:
-	//
-	// CONTENT_PLAN_AGENT_TIMEOUT
-	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message for the failure.
-	//
-	// example:
-	//
-	// Content plan generation timed out. Please try again later
-	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the content plan generated after the scheduling task succeeds.
-	//
-	// example:
-	//
-	// plan_3f7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e
-	PlanId *string `json:"PlanId,omitempty" xml:"PlanId,omitempty"`
-	// The task progress, ranging from 0 to 10000.
-	//
-	// example:
-	//
-	// 10000
-	Progress *int32 `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The ID of the workspace, which refers to the GEO workspace for brand marketing, namely the appWorkspaceId.
-	//
-	// example:
-	//
-	// d4e5f60718293a4b5c6d7e8f90a1b2c3
-	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The workspace configuration version on which the diagnostic report is based. The analysis, scheduling, and article generation processes always read this version.
-	//
-	// example:
-	//
-	// 12
-	ReportConfigRevision *int64 `json:"ReportConfigRevision,omitempty" xml:"ReportConfigRevision,omitempty"`
-	// Indicates whether the diagnostic report is generated based on an outdated configuration. If the value is true, the frontend should prompt the user.
-	//
-	// example:
-	//
-	// false
-	StaleConfig *bool `json:"StaleConfig,omitempty" xml:"StaleConfig,omitempty"`
-	// The task status.
-	//
-	// example:
-	//
-	// SUCCEEDED
-	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The submission time, in milliseconds.
-	//
-	// example:
-	//
-	// 1735660800000
-	SubmittedAt *int64 `json:"SubmittedAt,omitempty" xml:"SubmittedAt,omitempty"`
-	// The ID of the generation task.
-	//
-	// example:
-	//
-	// cpt_9b7d4a5f8c0e1d2b3a4c5d6e3f7a1c2e
-	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The task type. Valid values: ANALYSIS and SCHEDULE.
-	//
-	// example:
-	//
-	// SCHEDULE
-	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// The last update time, in milliseconds.
-	//
-	// example:
-	//
-	// 1735660900000
-	UpdatedAt *int64 `json:"UpdatedAt,omitempty" xml:"UpdatedAt,omitempty"`
+	Analysis             *ContentPlanGenerationTaskAnalysis `json:"Analysis,omitempty" xml:"Analysis,omitempty" type:"Struct"`
+	AnalysisTaskId       *string                            `json:"AnalysisTaskId,omitempty" xml:"AnalysisTaskId,omitempty"`
+	ConfigRevision       *int64                             `json:"ConfigRevision,omitempty" xml:"ConfigRevision,omitempty"`
+	DiagnosisTaskId      *string                            `json:"DiagnosisTaskId,omitempty" xml:"DiagnosisTaskId,omitempty"`
+	ErrorCode            *string                            `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	ErrorMessage         *string                            `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
+	PlanId               *string                            `json:"PlanId,omitempty" xml:"PlanId,omitempty"`
+	Progress             *int32                             `json:"Progress,omitempty" xml:"Progress,omitempty"`
+	ProjectId            *string                            `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+	ReportConfigRevision *int64                             `json:"ReportConfigRevision,omitempty" xml:"ReportConfigRevision,omitempty"`
+	StaleConfig          *bool                              `json:"StaleConfig,omitempty" xml:"StaleConfig,omitempty"`
+	Status               *string                            `json:"Status,omitempty" xml:"Status,omitempty"`
+	SubmittedAt          *int64                             `json:"SubmittedAt,omitempty" xml:"SubmittedAt,omitempty"`
+	TaskId               *string                            `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	TaskType             *string                            `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
+	UpdatedAt            *int64                             `json:"UpdatedAt,omitempty" xml:"UpdatedAt,omitempty"`
 }
 
 func (s ContentPlanGenerationTask) String() string {
@@ -300,16 +224,9 @@ func (s *ContentPlanGenerationTask) Validate() error {
 }
 
 type ContentPlanGenerationTaskAnalysis struct {
-	// The analysis modules.
-	Modules []*ContentPlanGenerationTaskAnalysisModules `json:"Modules,omitempty" xml:"Modules,omitempty" type:"Repeated"`
-	// The reference article writing guidelines, which include only structure and perspective, excluding third-party facts.
-	ReferenceWritingNotes []*string `json:"ReferenceWritingNotes,omitempty" xml:"ReferenceWritingNotes,omitempty" type:"Repeated"`
-	// The analysis summary.
-	//
-	// example:
-	//
-	// Insufficient brand awareness is the current main shortcoming. It is recommended to prioritize adding content related to product capabilities
-	Summary *string `json:"Summary,omitempty" xml:"Summary,omitempty"`
+	Modules               []*ContentPlanGenerationTaskAnalysisModules `json:"Modules,omitempty" xml:"Modules,omitempty" type:"Repeated"`
+	ReferenceWritingNotes []*string                                   `json:"ReferenceWritingNotes,omitempty" xml:"ReferenceWritingNotes,omitempty" type:"Repeated"`
+	Summary               *string                                     `json:"Summary,omitempty" xml:"Summary,omitempty"`
 }
 
 func (s ContentPlanGenerationTaskAnalysis) String() string {
@@ -361,20 +278,9 @@ func (s *ContentPlanGenerationTaskAnalysis) Validate() error {
 }
 
 type ContentPlanGenerationTaskAnalysisModules struct {
-	// The module content.
-	//
-	// example:
-	//
-	// The current brand mention rate in the AI website builder category is lower than the industry average, and user perception is mostly focused on pricing
-	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The key questions.
+	Content      *string   `json:"Content,omitempty" xml:"Content,omitempty"`
 	KeyQuestions []*string `json:"KeyQuestions,omitempty" xml:"KeyQuestions,omitempty" type:"Repeated"`
-	// The module title.
-	//
-	// example:
-	//
-	// Current status of brand awareness
-	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
+	Title        *string   `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 
 func (s ContentPlanGenerationTaskAnalysisModules) String() string {

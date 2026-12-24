@@ -16,17 +16,13 @@ type iBrandKnowledgeProfileFaq interface {
 }
 
 type BrandKnowledgeProfileFaq struct {
-	// The answer to the FAQ question.
-	//
 	// example:
 	//
-	// Implementation services can be provided within the agreed scope
+	// 可按约定范围提供实施服务。
 	Answer *string `json:"Answer,omitempty" xml:"Answer,omitempty"`
-	// The text of the FAQ question.
-	//
 	// example:
 	//
-	// Are implementation services provided?
+	// 是否提供实施服务？
 	Question *string `json:"Question,omitempty" xml:"Question,omitempty"`
 }
 

@@ -20,29 +20,21 @@ type iBrandKnowledgeClaim interface {
 }
 
 type BrandKnowledgeClaim struct {
-	// The claim in the material.
-	//
 	// example:
 	//
-	// Standard Edition service starts at 2,000 CNY per month
+	// 标准版服务每月 2,000 元起。
 	Claim *string `json:"Claim,omitempty" xml:"Claim,omitempty"`
-	// The source text excerpt.
-	//
 	// example:
 	//
-	// Standard Edition service starts at 2,000 CNY per month, including basic implementation support
+	// 标准版服务每月 2,000 元起，含基础实施支持。
 	Excerpt *string `json:"Excerpt,omitempty" xml:"Excerpt,omitempty"`
-	// The source material ID.
-	//
 	// example:
 	//
 	// bkd_example001
 	SourceId *string `json:"SourceId,omitempty" xml:"SourceId,omitempty"`
-	// The source material name.
-	//
 	// example:
 	//
-	// Standard Edition service manual
+	// 标准版服务手册
 	SourceTitle *string `json:"SourceTitle,omitempty" xml:"SourceTitle,omitempty"`
 }
 

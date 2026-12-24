@@ -24,38 +24,26 @@ type iMarketingDiagnosisSummary interface {
 }
 
 type MarketingDiagnosisSummary struct {
-	// The brand mention rate, as a percentage from 0 to 100, where 25 indicates 25%. This field is empty when the value is missing.
-	//
 	// example:
 	//
 	// 0.42
 	BrandMentionRate *float64 `json:"BrandMentionRate,omitempty" xml:"BrandMentionRate,omitempty"`
-	// The brand name used for analysis or diagnosis.
-	//
 	// example:
 	//
-	// Example Technology
+	// 示例科技
 	BrandName *string `json:"BrandName,omitempty" xml:"BrandName,omitempty"`
-	// The diagnosis completion time, as a UNIX timestamp in milliseconds.
-	//
 	// example:
 	//
 	// 1795658460000
 	CompletedAt *int64 `json:"CompletedAt,omitempty" xml:"CompletedAt,omitempty"`
-	// The ID of the diagnosis record.
-	//
 	// example:
 	//
 	// diagnosis_example001
 	DiagnosisId *string `json:"DiagnosisId,omitempty" xml:"DiagnosisId,omitempty"`
-	// The web address of the diagnosis target.
-	//
 	// example:
 	//
 	// https://example.com/
 	TargetUrl *string `json:"TargetUrl,omitempty" xml:"TargetUrl,omitempty"`
-	// The task ID used to query the processing progress.
-	//
 	// example:
 	//
 	// bwb_example001

@@ -32,62 +32,42 @@ type iMarketingContentTodo interface {
 }
 
 type MarketingContentTodo struct {
-	// The article ID.
-	//
 	// example:
 	//
 	// article_example001
 	ArticleId *string `json:"ArticleId,omitempty" xml:"ArticleId,omitempty"`
-	// The article creation session ID.
-	//
 	// example:
 	//
 	// conversation_example001
 	ConversationId *string `json:"ConversationId,omitempty" xml:"ConversationId,omitempty"`
-	// The content creation plan ID.
-	//
 	// example:
 	//
 	// plan_example001
 	PlanId *string `json:"PlanId,omitempty" xml:"PlanId,omitempty"`
-	// The GEO project ID.
-	//
 	// example:
 	//
 	// AW20261126000000000001
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The reason for adding the entry to the to-do list.
-	//
 	// example:
 	//
 	// WEBSITE_PUBLISH_FAILED
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
-	// The scheduled publication date of the entry in yyyy-MM-dd format.
-	//
 	// example:
 	//
 	// 2026-11-26
 	ScheduledAt *string `json:"ScheduledAt,omitempty" xml:"ScheduledAt,omitempty"`
-	// The distribution status of the social media channel.
-	//
 	// example:
 	//
 	// PENDING
 	SocialStatus *string `json:"SocialStatus,omitempty" xml:"SocialStatus,omitempty"`
-	// The web page or content title.
-	//
 	// example:
 	//
-	// About Example Technology
+	// 关于示例科技
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The calendar topic ID.
-	//
 	// example:
 	//
 	// topic_example001
 	TopicId *string `json:"TopicId,omitempty" xml:"TopicId,omitempty"`
-	// The distribution status of the official website channel.
-	//
 	// example:
 	//
 	// SUCCESS

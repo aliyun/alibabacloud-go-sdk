@@ -17,6 +17,8 @@ type iCreateAppChatRequest interface {
 	GetConversationId() *string
 	SetMessages(v string) *CreateAppChatRequest
 	GetMessages() *string
+	SetMetaData(v string) *CreateAppChatRequest
+	GetMetaData() *string
 	SetSiteId(v string) *CreateAppChatRequest
 	GetSiteId() *string
 }
@@ -46,6 +48,12 @@ type CreateAppChatRequest struct {
 	//
 	// [\r\n  {\r\n    \"role\": \"user\",\r\n    \"content\": \"Prove that there are only five platonic solids, namely the tetrahedron, octahedron, icosahedron, cube, and dodecahedron.\"\r\n  }\r\n]
 	Messages *string `json:"Messages,omitempty" xml:"Messages,omitempty"`
+	// The JSON object string for the article writing source. Only Wxz3Article supports knowledgeBaseId, projectId, and siteId, which must be consistent with the source in the user message.
+	//
+	// example:
+	//
+	// {"knowledgeBaseId":"bkb_0123456789abcdef0123456789abcdef"}
+	MetaData *string `json:"MetaData,omitempty" xml:"MetaData,omitempty"`
 	// The site ID.
 	//
 	// example:
@@ -78,6 +86,10 @@ func (s *CreateAppChatRequest) GetMessages() *string {
 	return s.Messages
 }
 
+func (s *CreateAppChatRequest) GetMetaData() *string {
+	return s.MetaData
+}
+
 func (s *CreateAppChatRequest) GetSiteId() *string {
 	return s.SiteId
 }
@@ -99,6 +111,11 @@ func (s *CreateAppChatRequest) SetConversationId(v string) *CreateAppChatRequest
 
 func (s *CreateAppChatRequest) SetMessages(v string) *CreateAppChatRequest {
 	s.Messages = &v
+	return s
+}
+
+func (s *CreateAppChatRequest) SetMetaData(v string) *CreateAppChatRequest {
+	s.MetaData = &v
 	return s
 }
 

@@ -16,17 +16,13 @@ type iBrandKnowledgeMissing interface {
 }
 
 type BrandKnowledgeMissing struct {
-	// The content not covered in the materials.
-	//
 	// example:
 	//
-	// Missing the main feature differences between the Standard Edition and the Professional Edition
+	// 缺少标准版与专业版的主要功能差异。
 	Missing *string `json:"Missing,omitempty" xml:"Missing,omitempty"`
-	// The suggested supplementary materials.
-	//
 	// example:
 	//
-	// Supplement the existing service version comparison table
+	// 补充现有的服务版本对比表。
 	SuggestMaterial *string `json:"SuggestMaterial,omitempty" xml:"SuggestMaterial,omitempty"`
 }
 

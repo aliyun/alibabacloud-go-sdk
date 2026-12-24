@@ -18,15 +18,11 @@ type iBrandKnowledgeConflict interface {
 }
 
 type BrandKnowledgeConflict struct {
-	// The statement in the first material.
 	A *BrandKnowledgeClaim `json:"A,omitempty" xml:"A,omitempty"`
-	// The statement in the second material.
 	B *BrandKnowledgeClaim `json:"B,omitempty" xml:"B,omitempty"`
-	// The conflicting item.
-	//
 	// example:
 	//
-	// Starting monthly price for the Standard Edition service
+	// 标准版服务的每月起价
 	Topic *string `json:"Topic,omitempty" xml:"Topic,omitempty"`
 }
 

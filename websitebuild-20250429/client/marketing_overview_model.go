@@ -56,114 +56,75 @@ type iMarketingOverview interface {
 }
 
 type MarketingOverview struct {
-	// The number of articles distributed, aggregated by channel.
 	ChannelDistribution []*MarketingChannelDistribution `json:"ChannelDistribution,omitempty" xml:"ChannelDistribution,omitempty" type:"Repeated"`
-	// The number of items for which content generation failed.
-	//
 	// example:
 	//
 	// 1
 	ContentGenerationFailedCount *int64 `json:"ContentGenerationFailedCount,omitempty" xml:"ContentGenerationFailedCount,omitempty"`
-	// The number of content to-do items.
-	//
 	// example:
 	//
 	// 3
 	ContentTodoCount *int64 `json:"ContentTodoCount,omitempty" xml:"ContentTodoCount,omitempty"`
-	// The number of distributed articles.
-	//
 	// example:
 	//
 	// 4
 	DistributedArticles *int64 `json:"DistributedArticles,omitempty" xml:"DistributedArticles,omitempty"`
-	// The number of ended creation plans.
-	//
 	// example:
 	//
 	// 1
-	EndedPlanCount *int64 `json:"EndedPlanCount,omitempty" xml:"EndedPlanCount,omitempty"`
-	// The list of ended creation plans.
-	EndedPlans []*MarketingEndedPlan `json:"EndedPlans,omitempty" xml:"EndedPlans,omitempty" type:"Repeated"`
-	// The number of tasks for which articles have been generated.
-	//
+	EndedPlanCount *int64                `json:"EndedPlanCount,omitempty" xml:"EndedPlanCount,omitempty"`
+	EndedPlans     []*MarketingEndedPlan `json:"EndedPlans,omitempty" xml:"EndedPlans,omitempty" type:"Repeated"`
 	// example:
 	//
 	// 5
 	GeneratedArticleTasks *int64 `json:"GeneratedArticleTasks,omitempty" xml:"GeneratedArticleTasks,omitempty"`
-	// The number of tasks for which images have been generated.
-	//
 	// example:
 	//
 	// 2
 	GeneratedImageTasks *int64 `json:"GeneratedImageTasks,omitempty" xml:"GeneratedImageTasks,omitempty"`
-	// The number of tasks for which videos have been generated.
-	//
 	// example:
 	//
 	// 1
-	GeneratedVideoTasks *int64 `json:"GeneratedVideoTasks,omitempty" xml:"GeneratedVideoTasks,omitempty"`
-	// The daily content generation trend.
-	GenerationTrend []*MarketingGenerationDay `json:"GenerationTrend,omitempty" xml:"GenerationTrend,omitempty" type:"Repeated"`
-	// The list of recently completed single diagnoses.
+	GeneratedVideoTasks   *int64                       `json:"GeneratedVideoTasks,omitempty" xml:"GeneratedVideoTasks,omitempty"`
+	GenerationTrend       []*MarketingGenerationDay    `json:"GenerationTrend,omitempty" xml:"GenerationTrend,omitempty" type:"Repeated"`
 	LatestSingleDiagnoses []*MarketingDiagnosisSummary `json:"LatestSingleDiagnoses,omitempty" xml:"LatestSingleDiagnoses,omitempty" type:"Repeated"`
-	// The number of items pending distribution.
-	//
 	// example:
 	//
 	// 2
 	PendingDistributionCount *int64 `json:"PendingDistributionCount,omitempty" xml:"PendingDistributionCount,omitempty"`
-	// The number of pending plan drafts.
-	//
 	// example:
 	//
 	// 2
 	PendingPlanDrafts *int64 `json:"PendingPlanDrafts,omitempty" xml:"PendingPlanDrafts,omitempty"`
-	// The cumulative number of completed single GEO diagnostic nodes, which is not limited by the 30-day window and excludes project monitoring.
-	//
 	// example:
 	//
 	// 8
 	SingleDiagnosisCount *int64 `json:"SingleDiagnosisCount,omitempty" xml:"SingleDiagnosisCount,omitempty"`
-	// The IANA time zone used for the statistical window.
-	//
 	// example:
 	//
 	// Asia/Shanghai
 	Timezone *string `json:"Timezone,omitempty" xml:"Timezone,omitempty"`
-	// The number of records that are missing an available generation time.
-	//
 	// example:
 	//
 	// 1
 	UnknownGeneratedTimeCount *int64 `json:"UnknownGeneratedTimeCount,omitempty" xml:"UnknownGeneratedTimeCount,omitempty"`
-	// The number of records that are missing an available publish time.
-	//
 	// example:
 	//
 	// 1
-	UnknownPublishedTimeCount *int64 `json:"UnknownPublishedTimeCount,omitempty" xml:"UnknownPublishedTimeCount,omitempty"`
-	// The list of unread diagnoses.
-	UnreadDiagnoses []*MarketingDiagnosisSummary `json:"UnreadDiagnoses,omitempty" xml:"UnreadDiagnoses,omitempty" type:"Repeated"`
-	// The number of unread diagnosis records.
-	//
+	UnknownPublishedTimeCount *int64                       `json:"UnknownPublishedTimeCount,omitempty" xml:"UnknownPublishedTimeCount,omitempty"`
+	UnreadDiagnoses           []*MarketingDiagnosisSummary `json:"UnreadDiagnoses,omitempty" xml:"UnreadDiagnoses,omitempty" type:"Repeated"`
 	// example:
 	//
 	// 2
 	UnreadDiagnosisCount *int64 `json:"UnreadDiagnosisCount,omitempty" xml:"UnreadDiagnosisCount,omitempty"`
-	// The number of items for which publishing to the official website failed.
-	//
 	// example:
 	//
 	// 1
 	WebsitePublishFailedCount *int64 `json:"WebsitePublishFailedCount,omitempty" xml:"WebsitePublishFailedCount,omitempty"`
-	// The end time of the statistical window, as a Unix timestamp in milliseconds.
-	//
 	// example:
 	//
 	// 1795737600000
 	WindowEnd *int64 `json:"WindowEnd,omitempty" xml:"WindowEnd,omitempty"`
-	// The start time of the statistical window, as a Unix timestamp in milliseconds.
-	//
 	// example:
 	//
 	// 1795651200000

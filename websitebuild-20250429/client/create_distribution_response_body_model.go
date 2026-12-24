@@ -351,6 +351,12 @@ type CreateDistributionResponseBodyModuleDrafts struct {
 	//
 	// draft-789
 	DraftId *string `json:"DraftId,omitempty" xml:"DraftId,omitempty"`
+	// The current website draft version. This value is empty or 0 for old batches.
+	//
+	// example:
+	//
+	// 1
+	DraftVersion *int64 `json:"DraftVersion,omitempty" xml:"DraftVersion,omitempty"`
 	// The ID returned by the platform.
 	//
 	// example:
@@ -437,6 +443,10 @@ func (s *CreateDistributionResponseBodyModuleDrafts) GetDraftId() *string {
 	return s.DraftId
 }
 
+func (s *CreateDistributionResponseBodyModuleDrafts) GetDraftVersion() *int64 {
+	return s.DraftVersion
+}
+
 func (s *CreateDistributionResponseBodyModuleDrafts) GetExternalId() *string {
 	return s.ExternalId
 }
@@ -508,6 +518,11 @@ func (s *CreateDistributionResponseBodyModuleDrafts) SetCoverImages(v []*CreateD
 
 func (s *CreateDistributionResponseBodyModuleDrafts) SetDraftId(v string) *CreateDistributionResponseBodyModuleDrafts {
 	s.DraftId = &v
+	return s
+}
+
+func (s *CreateDistributionResponseBodyModuleDrafts) SetDraftVersion(v int64) *CreateDistributionResponseBodyModuleDrafts {
+	s.DraftVersion = &v
 	return s
 }
 

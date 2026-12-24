@@ -16,14 +16,10 @@ type iMarketingChannelDistribution interface {
 }
 
 type MarketingChannelDistribution struct {
-	// The number of articles in the channel.
-	//
 	// example:
 	//
 	// 5
 	ArticleCount *int64 `json:"ArticleCount,omitempty" xml:"ArticleCount,omitempty"`
-	// The content distribution channel.
-	//
 	// example:
 	//
 	// WEBSITE

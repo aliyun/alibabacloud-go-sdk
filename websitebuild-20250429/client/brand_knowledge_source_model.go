@@ -20,26 +20,18 @@ type iBrandKnowledgeSource interface {
 }
 
 type BrandKnowledgeSource struct {
-	// The extracted or parsed content.
-	//
 	// example:
 	//
-	// Example Technology provides enterprise software services
+	// 示例科技提供企业软件服务。
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The content hash of the material body.
-	//
 	// example:
 	//
 	// e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 	ContentHash *string `json:"ContentHash,omitempty" xml:"ContentHash,omitempty"`
-	// The knowledge base document ID.
-	//
 	// example:
 	//
 	// bkd_example001
 	DocumentId *string `json:"DocumentId,omitempty" xml:"DocumentId,omitempty"`
-	// The source web address of the material.
-	//
 	// example:
 	//
 	// https://example.com/about

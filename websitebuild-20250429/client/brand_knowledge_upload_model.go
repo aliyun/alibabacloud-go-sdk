@@ -24,38 +24,26 @@ type iBrandKnowledgeUpload interface {
 }
 
 type BrandKnowledgeUpload struct {
-	// The knowledge base document ID.
-	//
 	// example:
 	//
 	// bkd_example001
 	DocumentId *string `json:"DocumentId,omitempty" xml:"DocumentId,omitempty"`
-	// The expiration time of the temporary URL, in UNIX milliseconds.
-	//
 	// example:
 	//
 	// 1795659000000
 	ExpiresAt *int64 `json:"ExpiresAt,omitempty" xml:"ExpiresAt,omitempty"`
-	// The fields to be submitted as-is during form upload.
-	//
 	// example:
 	//
 	// {"key":"example/document.pdf"}
 	FormFields map[string]*string `json:"FormFields,omitempty" xml:"FormFields,omitempty"`
-	// The HTTP request headers included in the upload request.
-	//
 	// example:
 	//
 	// {"Content-Type":"application/pdf"}
 	Headers map[string]*string `json:"Headers,omitempty" xml:"Headers,omitempty"`
-	// The HTTP method used for uploading original documents.
-	//
 	// example:
 	//
 	// POST
 	Method *string `json:"Method,omitempty" xml:"Method,omitempty"`
-	// The temporary destination URL for uploading original documents.
-	//
 	// example:
 	//
 	// https://example.com/upload

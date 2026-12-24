@@ -18,20 +18,14 @@ type iBrandKnowledgeOperation interface {
 }
 
 type BrandKnowledgeOperation struct {
-	// The knowledge base document ID.
-	//
 	// example:
 	//
 	// bkd_example001
 	DocumentId *string `json:"DocumentId,omitempty" xml:"DocumentId,omitempty"`
-	// The processing status after the material operation.
-	//
 	// example:
 	//
 	// PARSING
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The task ID used to query the processing progress.
-	//
 	// example:
 	//
 	// bwb_example001

@@ -46,7 +46,7 @@ type GetAppTranslateConfigResponseBody struct {
 	//
 	// False
 	AllowRetry *bool `json:"AllowRetry,omitempty" xml:"AllowRetry,omitempty"`
-	// The app name.
+	// The application name.
 	//
 	// example:
 	//
@@ -58,15 +58,15 @@ type GetAppTranslateConfigResponseBody struct {
 	//
 	// ERROR-oo1
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic error message, which is used to replace `%s` in the **ErrMessage*	- error message.
+	// The dynamic error message, which is used to replace `%s` in the **ErrMessage*	- response parameter.
 	//
-	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, it indicates that the request parameter **DtsJobId*	- is invalid.
+	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, it indicates that the **DtsJobId*	- request parameter is invalid.
 	//
 	// example:
 	//
 	// SYSTEM_ERROR
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The returned error parameters.
+	// The error arguments returned.
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
 	// The response data.
 	Module *GetAppTranslateConfigResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
@@ -362,7 +362,7 @@ type GetAppTranslateConfigResponseBodyModuleBilling struct {
 	//
 	// PerToken
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// Specifies whether actual fees are charged for newly enabled and unlocked languages in the current request.
+	// Specifies whether actual charges apply to newly enabled and unlocked languages in this request.
 	//
 	// example:
 	//
@@ -429,7 +429,7 @@ type GetAppTranslateConfigResponseBodyModuleLanguages struct {
 	//
 	// en-US
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The English name.
+	// The English name of the language.
 	//
 	// example:
 	//
@@ -441,13 +441,13 @@ type GetAppTranslateConfigResponseBodyModuleLanguages struct {
 	//
 	// true
 	IsCommon *bool `json:"IsCommon,omitempty" xml:"IsCommon,omitempty"`
-	// The native name.
+	// The native name of the language.
 	//
 	// example:
 	//
 	// English
 	NativeName *string `json:"NativeName,omitempty" xml:"NativeName,omitempty"`
-	// The Chinese name.
+	// The Chinese name of the language.
 	//
 	// example:
 	//

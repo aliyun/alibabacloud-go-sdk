@@ -269,6 +269,12 @@ type RewriteChannelTitleResponseBodyModule struct {
 	//
 	// draft-789
 	DraftId *string `json:"DraftId,omitempty" xml:"DraftId,omitempty"`
+	// The version of the current website draft. This value is empty or 0 for legacy batches.
+	//
+	// example:
+	//
+	// 1
+	DraftVersion *int64 `json:"DraftVersion,omitempty" xml:"DraftVersion,omitempty"`
 	// The ID returned by the platform.
 	//
 	// example:
@@ -355,6 +361,10 @@ func (s *RewriteChannelTitleResponseBodyModule) GetDraftId() *string {
 	return s.DraftId
 }
 
+func (s *RewriteChannelTitleResponseBodyModule) GetDraftVersion() *int64 {
+	return s.DraftVersion
+}
+
 func (s *RewriteChannelTitleResponseBodyModule) GetExternalId() *string {
 	return s.ExternalId
 }
@@ -426,6 +436,11 @@ func (s *RewriteChannelTitleResponseBodyModule) SetCoverImages(v []*RewriteChann
 
 func (s *RewriteChannelTitleResponseBodyModule) SetDraftId(v string) *RewriteChannelTitleResponseBodyModule {
 	s.DraftId = &v
+	return s
+}
+
+func (s *RewriteChannelTitleResponseBodyModule) SetDraftVersion(v int64) *RewriteChannelTitleResponseBodyModule {
+	s.DraftVersion = &v
 	return s
 }
 

@@ -16,14 +16,10 @@ type iBrandKnowledgeOriginal interface {
 }
 
 type BrandKnowledgeOriginal struct {
-	// The temporary download URL used to access the original document.
-	//
 	// example:
 	//
 	// https://example.com/download/example.pdf
 	DownloadUrl *string `json:"DownloadUrl,omitempty" xml:"DownloadUrl,omitempty"`
-	// The expiration time of the temporary link, represented as a UNIX timestamp in milliseconds.
-	//
 	// example:
 	//
 	// 1795659000000

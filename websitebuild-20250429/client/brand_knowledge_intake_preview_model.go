@@ -22,31 +22,22 @@ type iBrandKnowledgeIntakePreview interface {
 }
 
 type BrandKnowledgeIntakePreview struct {
-	// The extracted or parsed body text.
-	//
 	// example:
 	//
-	// Example Technology provides enterprise software services
+	// 示例科技提供企业软件服务。
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The brand or collection target profile.
-	//
 	// example:
 	//
-	// Provides software services to enterprises
-	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The list of web pages discovered or processed.
-	Pages []*BrandKnowledgePageLink `json:"Pages,omitempty" xml:"Pages,omitempty" type:"Repeated"`
-	// The source web address of the data.
-	//
+	// 面向企业提供软件服务
+	Description *string                   `json:"Description,omitempty" xml:"Description,omitempty"`
+	Pages       []*BrandKnowledgePageLink `json:"Pages,omitempty" xml:"Pages,omitempty" type:"Repeated"`
 	// example:
 	//
 	// https://example.com/about
 	SourceUrl *string `json:"SourceUrl,omitempty" xml:"SourceUrl,omitempty"`
-	// The web page or content title.
-	//
 	// example:
 	//
-	// About Example Technology
+	// 关于示例科技
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 

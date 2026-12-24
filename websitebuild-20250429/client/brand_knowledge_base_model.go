@@ -32,54 +32,36 @@ type iBrandKnowledgeBase interface {
 }
 
 type BrandKnowledgeBase struct {
-	// The creation time, represented as a UNIX timestamp in milliseconds.
-	//
 	// example:
 	//
 	// 1795658400000
 	CreatedAt *int64 `json:"CreatedAt,omitempty" xml:"CreatedAt,omitempty"`
-	// The profile of the brand or collection object.
-	//
 	// example:
 	//
-	// Provides software services to enterprises
+	// 面向企业提供软件服务
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the brand knowledge base.
-	//
 	// example:
 	//
 	// bkb_example001
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The brand name.
-	//
 	// example:
 	//
-	// Example Technology
+	// 示例科技
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The URL of the official brand website.
-	//
 	// example:
 	//
 	// https://example.com/
-	OfficialSiteUrl *string `json:"OfficialSiteUrl,omitempty" xml:"OfficialSiteUrl,omitempty"`
-	// The structured brand profile.
-	Profile *BrandKnowledgeProfile `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The list of suggested questions for GEO monitoring.
-	Questions []*BrandKnowledgeQuestion `json:"Questions,omitempty" xml:"Questions,omitempty" type:"Repeated"`
-	// The status of the brand knowledge base.
-	//
+	OfficialSiteUrl *string                   `json:"OfficialSiteUrl,omitempty" xml:"OfficialSiteUrl,omitempty"`
+	Profile         *BrandKnowledgeProfile    `json:"Profile,omitempty" xml:"Profile,omitempty"`
+	Questions       []*BrandKnowledgeQuestion `json:"Questions,omitempty" xml:"Questions,omitempty" type:"Repeated"`
 	// example:
 	//
 	// ACTIVE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The last update time, represented as a UNIX timestamp in milliseconds.
-	//
 	// example:
 	//
 	// 1795658460000
 	UpdatedAt *int64 `json:"UpdatedAt,omitempty" xml:"UpdatedAt,omitempty"`
-	// The record version number used to detect concurrent modifications.
-	//
 	// example:
 	//
 	// 2

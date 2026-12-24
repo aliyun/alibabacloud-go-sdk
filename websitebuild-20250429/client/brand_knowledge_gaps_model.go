@@ -16,10 +16,8 @@ type iBrandKnowledgeGaps interface {
 }
 
 type BrandKnowledgeGaps struct {
-	// The material conflicts.
 	Conflicts []*BrandKnowledgeConflict `json:"Conflicts,omitempty" xml:"Conflicts,omitempty" type:"Repeated"`
-	// The missing materials.
-	Missing []*BrandKnowledgeMissing `json:"Missing,omitempty" xml:"Missing,omitempty" type:"Repeated"`
+	Missing   []*BrandKnowledgeMissing  `json:"Missing,omitempty" xml:"Missing,omitempty" type:"Repeated"`
 }
 
 func (s BrandKnowledgeGaps) String() string {

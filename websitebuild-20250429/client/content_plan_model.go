@@ -52,122 +52,32 @@ type iContentPlan interface {
 }
 
 type ContentPlan struct {
-	// The additional requirements provided by the user.
-	//
-	// example:
-	//
-	// Highlight the differentiated capabilities of the product and avoid exaggerated claims
 	AdditionalRequirements *string `json:"AdditionalRequirements,omitempty" xml:"AdditionalRequirements,omitempty"`
-	// The ID of the analysis task used for scheduling.
-	//
-	// example:
-	//
-	// cpt_1a2b3c4d5e6f708192a3b4c5d6e7f809
-	AnalysisTaskId *string `json:"AnalysisTaskId,omitempty" xml:"AnalysisTaskId,omitempty"`
-	// The current configuration version of the business workspace when the analysis is initiated.
-	//
-	// example:
-	//
-	// 12
-	ConfigRevision *int64 `json:"ConfigRevision,omitempty" xml:"ConfigRevision,omitempty"`
-	// The delivery mode. Valid values: SOCIAL, WEBSITE, and BOTH. Historical plans use SOCIAL.
-	//
+	AnalysisTaskId         *string `json:"AnalysisTaskId,omitempty" xml:"AnalysisTaskId,omitempty"`
+	ConfigRevision         *int64  `json:"ConfigRevision,omitempty" xml:"ConfigRevision,omitempty"`
 	// example:
 	//
 	// BOTH
-	DeliveryMode *string `json:"DeliveryMode,omitempty" xml:"DeliveryMode,omitempty"`
-	// The completion time of the GEO diagnosis, in milliseconds.
-	//
-	// example:
-	//
-	// 1735660800000
-	DiagnosisCompletedAt *int64 `json:"DiagnosisCompletedAt,omitempty" xml:"DiagnosisCompletedAt,omitempty"`
-	// The GEO diagnosis node ID.
-	//
-	// example:
-	//
-	// 1f2e3d4c-5b6a-4798-8a9b-c0d1e2f3a4b5
-	DiagnosisTaskId *string `json:"DiagnosisTaskId,omitempty" xml:"DiagnosisTaskId,omitempty"`
-	// The GEO diagnosis type.
-	//
-	// example:
-	//
-	// GEO_BRAND
-	DiagnosisType *string `json:"DiagnosisType,omitempty" xml:"DiagnosisType,omitempty"`
-	// The end date of the plan in yyyy-MM-dd format.
-	//
-	// example:
-	//
-	// 2026-10-18
-	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// The generation task ID.
-	//
-	// example:
-	//
-	// cpt_9b7d4a5f8c0e1d2b3a4c5d6e3f7a1c2e
-	GenerationTaskId *string `json:"GenerationTaskId,omitempty" xml:"GenerationTaskId,omitempty"`
-	// The content plan ID.
-	//
-	// example:
-	//
-	// plan_3f7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e
-	PlanId *string `json:"PlanId,omitempty" xml:"PlanId,omitempty"`
-	// The business workspace ID, which is the appWorkspaceId for GEO business workspaces of the brand marketing type.
-	//
-	// example:
-	//
-	// d4e5f60718293a4b5c6d7e8f90a1b2c3
-	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The number of scheduled articles, which corresponds to the number of matched generation days.
-	//
-	// example:
-	//
-	// 3
-	PublishFrequency *int32 `json:"PublishFrequency,omitempty" xml:"PublishFrequency,omitempty"`
-	// The business workspace configuration version used for the diagnostic report. Article generation always reads this version.
-	//
-	// example:
-	//
-	// 12
-	ReportConfigRevision *int64 `json:"ReportConfigRevision,omitempty" xml:"ReportConfigRevision,omitempty"`
-	// The start date of the plan in yyyy-MM-dd format.
-	//
-	// example:
-	//
-	// 2026-10-12
-	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
-	// The status of the plan. Valid values: ACTIVE, SUPERSEDED, COMPLETED, and FAILED.
-	//
-	// example:
-	//
-	// ACTIVE
-	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The overall strategy summary of the plan.
-	//
-	// example:
-	//
-	// This week focuses on two themes: brand awareness and product capabilities, with a total of 3 articles
-	Summary *string `json:"Summary,omitempty" xml:"Summary,omitempty"`
-	// The ID of the new plan that supersedes the current plan.
-	//
-	// example:
-	//
-	// plan_7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e3f
-	SupersededBy *string `json:"SupersededBy,omitempty" xml:"SupersededBy,omitempty"`
-	// The IANA time zone used for scheduling.
-	//
-	// example:
-	//
-	// Asia/Shanghai
-	Timezone *string `json:"Timezone,omitempty" xml:"Timezone,omitempty"`
-	// The ID of the website where the entire plan is published.
-	//
+	DeliveryMode         *string `json:"DeliveryMode,omitempty" xml:"DeliveryMode,omitempty"`
+	DiagnosisCompletedAt *int64  `json:"DiagnosisCompletedAt,omitempty" xml:"DiagnosisCompletedAt,omitempty"`
+	DiagnosisTaskId      *string `json:"DiagnosisTaskId,omitempty" xml:"DiagnosisTaskId,omitempty"`
+	DiagnosisType        *string `json:"DiagnosisType,omitempty" xml:"DiagnosisType,omitempty"`
+	EndDate              *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
+	GenerationTaskId     *string `json:"GenerationTaskId,omitempty" xml:"GenerationTaskId,omitempty"`
+	PlanId               *string `json:"PlanId,omitempty" xml:"PlanId,omitempty"`
+	ProjectId            *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+	PublishFrequency     *int32  `json:"PublishFrequency,omitempty" xml:"PublishFrequency,omitempty"`
+	ReportConfigRevision *int64  `json:"ReportConfigRevision,omitempty" xml:"ReportConfigRevision,omitempty"`
+	StartDate            *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
+	Status               *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	Summary              *string `json:"Summary,omitempty" xml:"Summary,omitempty"`
+	SupersededBy         *string `json:"SupersededBy,omitempty" xml:"SupersededBy,omitempty"`
+	Timezone             *string `json:"Timezone,omitempty" xml:"Timezone,omitempty"`
 	// example:
 	//
 	// WS20261126000000000001
-	WebsiteId *string `json:"WebsiteId,omitempty" xml:"WebsiteId,omitempty"`
-	// The weekly generation days, where ISO weekday 1 represents Monday and 7 represents Sunday.
-	Weekdays []*int32 `json:"Weekdays,omitempty" xml:"Weekdays,omitempty" type:"Repeated"`
+	WebsiteId *string  `json:"WebsiteId,omitempty" xml:"WebsiteId,omitempty"`
+	Weekdays  []*int32 `json:"Weekdays,omitempty" xml:"Weekdays,omitempty" type:"Repeated"`
 }
 
 func (s ContentPlan) String() string {

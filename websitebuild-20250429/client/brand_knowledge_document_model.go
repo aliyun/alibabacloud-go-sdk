@@ -58,128 +58,35 @@ type iBrandKnowledgeDocument interface {
 }
 
 type BrandKnowledgeDocument struct {
-	// Specifies whether the content is sufficient to be included as a candidate for plan summaries.
-	ContentSufficient *bool `json:"ContentSufficient,omitempty" xml:"ContentSufficient,omitempty"`
-	// The MIME type of the file.
-	//
-	// example:
-	//
-	// application/pdf
-	ContentType *string `json:"ContentType,omitempty" xml:"ContentType,omitempty"`
-	// The creation time in UNIX milliseconds.
-	//
-	// example:
-	//
-	// 1735660800000
-	CreatedAt *int64 `json:"CreatedAt,omitempty" xml:"CreatedAt,omitempty"`
-	// Specifies whether deletion is currently allowed.
-	Deletable *bool `json:"Deletable,omitempty" xml:"Deletable,omitempty"`
-	// The display title.
-	//
-	// example:
-	//
-	// Wanxiaozhi Product Introduction
-	DisplayTitle *string `json:"DisplayTitle,omitempty" xml:"DisplayTitle,omitempty"`
-	// The document category.
-	//
-	// example:
-	//
-	// PRODUCT
-	DocCategory *string `json:"DocCategory,omitempty" xml:"DocCategory,omitempty"`
-	// The brand knowledge document ID.
-	//
-	// example:
-	//
-	// bkd_3f7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e
-	DocumentId *string `json:"DocumentId,omitempty" xml:"DocumentId,omitempty"`
-	// Specifies whether the brand material corresponding to the document is enabled for retrieval.
-	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The stable error code for main processing failures.
-	//
-	// example:
-	//
-	// BRAND_KNOWLEDGE_PARSE_FAILED
-	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The desensitized error message for main processing failures.
-	//
-	// example:
-	//
-	// Document parsing failed. Please re-upload
-	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The file size in bytes.
-	//
-	// example:
-	//
-	// 1048576
-	FileSize *int64 `json:"FileSize,omitempty" xml:"FileSize,omitempty"`
-	// The summary keywords.
-	KeyTopics []*string `json:"KeyTopics,omitempty" xml:"KeyTopics,omitempty" type:"Repeated"`
-	// The ID of the brand knowledge base to which the document belongs.
-	//
+	ContentSufficient *bool     `json:"ContentSufficient,omitempty" xml:"ContentSufficient,omitempty"`
+	ContentType       *string   `json:"ContentType,omitempty" xml:"ContentType,omitempty"`
+	CreatedAt         *int64    `json:"CreatedAt,omitempty" xml:"CreatedAt,omitempty"`
+	Deletable         *bool     `json:"Deletable,omitempty" xml:"Deletable,omitempty"`
+	DisplayTitle      *string   `json:"DisplayTitle,omitempty" xml:"DisplayTitle,omitempty"`
+	DocCategory       *string   `json:"DocCategory,omitempty" xml:"DocCategory,omitempty"`
+	DocumentId        *string   `json:"DocumentId,omitempty" xml:"DocumentId,omitempty"`
+	Enabled           *bool     `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
+	ErrorCode         *string   `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	ErrorMessage      *string   `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
+	FileSize          *int64    `json:"FileSize,omitempty" xml:"FileSize,omitempty"`
+	KeyTopics         []*string `json:"KeyTopics,omitempty" xml:"KeyTopics,omitempty" type:"Repeated"`
 	// example:
 	//
 	// bkb_example001
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The brand material ID.
-	//
 	// example:
 	//
 	// bkm_example001
-	MaterialId *string `json:"MaterialId,omitempty" xml:"MaterialId,omitempty"`
-	// The one-line summary, which is used only to construct retrieval queries and cannot be used as factual evidence.
-	//
-	// example:
-	//
-	// Introduces the product positioning and core capabilities of the Wanxiaozhi AI website building platform, which can be used as a reference for content topic selection
-	OneLineSummary *string `json:"OneLineSummary,omitempty" xml:"OneLineSummary,omitempty"`
-	// The original file name.
-	//
-	// example:
-	//
-	// Wanxiaozhi Product Introduction.pdf
-	OriginalName *string `json:"OriginalName,omitempty" xml:"OriginalName,omitempty"`
-	// The workspace ID, which is the GEO workspace for brand marketing, namely appWorkspaceId.
-	//
-	// example:
-	//
-	// d4e5f60718293a4b5c6d7e8f90a1b2c3
-	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The time when the document is ready for citation, in UNIX milliseconds.
-	//
-	// example:
-	//
-	// 1735660900000
-	ReadyAt *int64 `json:"ReadyAt,omitempty" xml:"ReadyAt,omitempty"`
-	// The document processing status.
-	//
-	// example:
-	//
-	// READY
-	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The text displayed on the status page.
-	//
-	// example:
-	//
-	// Parsing completed and available for content plans
-	StatusMessage *string `json:"StatusMessage,omitempty" xml:"StatusMessage,omitempty"`
-	// The stable error code for summary failures.
-	//
-	// example:
-	//
-	// BRAND_KNOWLEDGE_SUMMARY_TIMEOUT
+	MaterialId       *string `json:"MaterialId,omitempty" xml:"MaterialId,omitempty"`
+	OneLineSummary   *string `json:"OneLineSummary,omitempty" xml:"OneLineSummary,omitempty"`
+	OriginalName     *string `json:"OriginalName,omitempty" xml:"OriginalName,omitempty"`
+	ProjectId        *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+	ReadyAt          *int64  `json:"ReadyAt,omitempty" xml:"ReadyAt,omitempty"`
+	Status           *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	StatusMessage    *string `json:"StatusMessage,omitempty" xml:"StatusMessage,omitempty"`
 	SummaryErrorCode *string `json:"SummaryErrorCode,omitempty" xml:"SummaryErrorCode,omitempty"`
-	// The summary status.
-	//
-	// example:
-	//
-	// SUCCEEDED
-	SummaryStatus *string `json:"SummaryStatus,omitempty" xml:"SummaryStatus,omitempty"`
-	// The last update time in UNIX milliseconds.
-	//
-	// example:
-	//
-	// 1735660900000
-	UpdatedAt *int64 `json:"UpdatedAt,omitempty" xml:"UpdatedAt,omitempty"`
+	SummaryStatus    *string `json:"SummaryStatus,omitempty" xml:"SummaryStatus,omitempty"`
+	UpdatedAt        *int64  `json:"UpdatedAt,omitempty" xml:"UpdatedAt,omitempty"`
 }
 
 func (s BrandKnowledgeDocument) String() string {

@@ -40,69 +40,46 @@ type iBrandKnowledgeProfile interface {
 }
 
 type BrandKnowledgeProfile struct {
-	// The differentiated advantages of the brand.
-	//
 	// example:
 	//
-	// Provides implementation support based on business processes
-	Advantages *string `json:"Advantages,omitempty" xml:"Advantages,omitempty"`
-	// The confirmed competitors.
+	// 按业务流程提供实施支持
+	Advantages  *string                     `json:"Advantages,omitempty" xml:"Advantages,omitempty"`
 	Competitors []*BrandKnowledgeCompetitor `json:"Competitors,omitempty" xml:"Competitors,omitempty" type:"Repeated"`
-	// The target customer description.
-	//
 	// example:
 	//
-	// Primarily serves operations teams of small and medium-sized enterprises that require cross-departmental collaboration
-	Customers *string `json:"Customers,omitempty" xml:"Customers,omitempty"`
-	// The list of brand FAQs with answers.
-	Faqs []*BrandKnowledgeFaq `json:"Faqs,omitempty" xml:"Faqs,omitempty" type:"Repeated"`
-	// The profile gaps and obvious conflicts.
-	Gaps *BrandKnowledgeGaps `json:"Gaps,omitempty" xml:"Gaps,omitempty"`
-	// The confirmed brand aliases.
-	IdentifierList []*string `json:"IdentifierList,omitempty" xml:"IdentifierList,omitempty" type:"Repeated"`
-	// The brand identity description.
-	//
+	// 主要服务需要跨部门协作的中小企业运营团队。
+	Customers      *string              `json:"Customers,omitempty" xml:"Customers,omitempty"`
+	Faqs           []*BrandKnowledgeFaq `json:"Faqs,omitempty" xml:"Faqs,omitempty" type:"Repeated"`
+	Gaps           *BrandKnowledgeGaps  `json:"Gaps,omitempty" xml:"Gaps,omitempty"`
+	IdentifierList []*string            `json:"IdentifierList,omitempty" xml:"IdentifierList,omitempty" type:"Repeated"`
 	// example:
 	//
-	// Example Technology is a collaborative software service provider for small and medium-sized enterprises
-	Identity *string `json:"Identity,omitempty" xml:"Identity,omitempty"`
-	// The list of core brand keywords.
+	// 示例科技是一家面向中小企业的协同软件服务商。
+	Identity *string   `json:"Identity,omitempty" xml:"Identity,omitempty"`
 	Keywords []*string `json:"Keywords,omitempty" xml:"Keywords,omitempty" type:"Repeated"`
-	// The products and services description.
-	//
 	// example:
 	//
-	// Provides task collaboration, project progress tracking, and online approval features
+	// 提供任务协作、项目进度跟踪和线上审批功能。
 	Offerings *string `json:"Offerings,omitempty" xml:"Offerings,omitempty"`
-	// The brand perception based on the profile.
-	//
 	// example:
 	//
-	// Values ease of use and emphasizes team collaboration and operational efficiency
+	// 重视易用性，强调团队协作和操作效率。
 	Perception *string `json:"Perception,omitempty" xml:"Perception,omitempty"`
-	// The one-sentence brand positioning.
-	//
 	// example:
 	//
-	// Software service provider for small and medium-sized enterprises
+	// 面向中小企业的软件服务商
 	Positioning *string `json:"Positioning,omitempty" xml:"Positioning,omitempty"`
-	// The main brand products and services.
-	//
 	// example:
 	//
-	// Enterprise collaboration software and implementation services
+	// 企业协同软件及实施服务
 	Products *string `json:"Products,omitempty" xml:"Products,omitempty"`
-	// The target audience of the brand.
-	//
 	// example:
 	//
-	// Operations teams of small and medium-sized enterprises
+	// 中小企业运营团队
 	TargetAudience *string `json:"TargetAudience,omitempty" xml:"TargetAudience,omitempty"`
-	// The writing tone for content creation.
-	//
 	// example:
 	//
-	// Pragmatic and clear
+	// 务实、清晰
 	WritingTone *string `json:"WritingTone,omitempty" xml:"WritingTone,omitempty"`
 }
 

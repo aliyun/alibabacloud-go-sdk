@@ -18,20 +18,14 @@ type iMarketingEndedPlan interface {
 }
 
 type MarketingEndedPlan struct {
-	// The end date of the plan, in yyyy-MM-dd format.
-	//
 	// example:
 	//
 	// 2026-12-25
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// The creation plan ID.
-	//
 	// example:
 	//
 	// plan_example001
 	PlanId *string `json:"PlanId,omitempty" xml:"PlanId,omitempty"`
-	// The GEO project ID.
-	//
 	// example:
 	//
 	// AW20261126000000000001

@@ -16,14 +16,10 @@ type iBrandKnowledgePageLink interface {
 }
 
 type BrandKnowledgePageLink struct {
-	// The web page or content title.
-	//
 	// example:
 	//
-	// About Sample Technology
+	// 关于示例科技
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The original web address.
-	//
 	// example:
 	//
 	// https://example.com/about

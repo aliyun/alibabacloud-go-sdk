@@ -235,7 +235,7 @@ type CreateAIStaffConversationResponseBodyModule struct {
 	//
 	// 11
 	SectionId *string `json:"SectionId,omitempty" xml:"SectionId,omitempty"`
-	// The site ID. You can obtain this ID by calling the [ListSites](~~ListSites~~) operation.
+	// The site ID.
 	//
 	// example:
 	//

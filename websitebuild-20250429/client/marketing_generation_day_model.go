@@ -20,26 +20,18 @@ type iMarketingGenerationDay interface {
 }
 
 type MarketingGenerationDay struct {
-	// The number of article generation tasks on the day.
-	//
 	// example:
 	//
 	// 5
 	ArticleTasks *int64 `json:"ArticleTasks,omitempty" xml:"ArticleTasks,omitempty"`
-	// The statistical date. Format: yyyy-MM-dd.
-	//
 	// example:
 	//
 	// 2026-11-26
 	Date *string `json:"Date,omitempty" xml:"Date,omitempty"`
-	// The number of image generation tasks on the day.
-	//
 	// example:
 	//
 	// 2
 	ImageTasks *int64 `json:"ImageTasks,omitempty" xml:"ImageTasks,omitempty"`
-	// The number of video generation tasks on the day.
-	//
 	// example:
 	//
 	// 1

@@ -20,26 +20,18 @@ type iBrandKnowledgeProfileEvidence interface {
 }
 
 type BrandKnowledgeProfileEvidence struct {
-	// The excerpt from the original text used to support brand analysis.
-	//
 	// example:
 	//
-	// Provides enterprise collaboration software and implementation services
+	// 提供企业协同软件与实施服务。
 	Excerpt *string `json:"Excerpt,omitempty" xml:"Excerpt,omitempty"`
-	// The brand profile field corresponding to the evidence.
-	//
 	// example:
 	//
 	// positioning
 	Field *string `json:"Field,omitempty" xml:"Field,omitempty"`
-	// The ID of the web page in the collection batch.
-	//
 	// example:
 	//
 	// bwp_example001
 	PageId *string `json:"PageId,omitempty" xml:"PageId,omitempty"`
-	// The original web address.
-	//
 	// example:
 	//
 	// https://example.com/about
