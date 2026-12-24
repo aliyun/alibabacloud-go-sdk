@@ -11,6 +11,8 @@ type iGetDatasetResponseBody interface {
 	GoString() string
 	SetAgentSpace(v string) *GetDatasetResponseBody
 	GetAgentSpace() *string
+	SetAttribution(v *GetDatasetResponseBodyAttribution) *GetDatasetResponseBody
+	GetAttribution() *GetDatasetResponseBodyAttribution
 	SetCreateTime(v string) *GetDatasetResponseBody
 	GetCreateTime() *string
 	SetDatasetName(v string) *GetDatasetResponseBody
@@ -40,6 +42,8 @@ type GetDatasetResponseBody struct {
 	//
 	// sop-agent
 	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
+	// 复制自数据广场时的开源许可证与来源归属快照信息。
+	Attribution *GetDatasetResponseBodyAttribution `json:"attribution,omitempty" xml:"attribution,omitempty" type:"Struct"`
 	// The time when the resource was created in RFC 3339 format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
@@ -146,6 +150,10 @@ func (s *GetDatasetResponseBody) GetAgentSpace() *string {
 	return s.AgentSpace
 }
 
+func (s *GetDatasetResponseBody) GetAttribution() *GetDatasetResponseBodyAttribution {
+	return s.Attribution
+}
+
 func (s *GetDatasetResponseBody) GetCreateTime() *string {
 	return s.CreateTime
 }
@@ -188,6 +196,11 @@ func (s *GetDatasetResponseBody) GetUpdateTime() *string {
 
 func (s *GetDatasetResponseBody) SetAgentSpace(v string) *GetDatasetResponseBody {
 	s.AgentSpace = &v
+	return s
+}
+
+func (s *GetDatasetResponseBody) SetAttribution(v *GetDatasetResponseBodyAttribution) *GetDatasetResponseBody {
+	s.Attribution = v
 	return s
 }
 
@@ -242,5 +255,155 @@ func (s *GetDatasetResponseBody) SetUpdateTime(v string) *GetDatasetResponseBody
 }
 
 func (s *GetDatasetResponseBody) Validate() error {
+	if s.Attribution != nil {
+		if err := s.Attribution.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type GetDatasetResponseBodyAttribution struct {
+	// example:
+	//
+	// Datacurve AI
+	Author *string `json:"author,omitempty" xml:"author,omitempty"`
+	// example:
+	//
+	// deepswe
+	CatalogId *string `json:"catalogId,omitempty" xml:"catalogId,omitempty"`
+	// example:
+	//
+	// Apache-2.0
+	License *string `json:"license,omitempty" xml:"license,omitempty"`
+	// example:
+	//
+	// Apache License, Version 2.0
+	LicenseText *string `json:"licenseText,omitempty" xml:"licenseText,omitempty"`
+	// example:
+	//
+	// DeepSWE
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// example:
+	//
+	// DeepSWE by Datacurve AI, licensed under Apache-2.0
+	Notice *string `json:"notice,omitempty" xml:"notice,omitempty"`
+	// example:
+	//
+	// 2026-12-21
+	ReleaseId *string `json:"releaseId,omitempty" xml:"releaseId,omitempty"`
+	// example:
+	//
+	// 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+	Sha256 *string `json:"sha256,omitempty" xml:"sha256,omitempty"`
+	// example:
+	//
+	// https://github.com/datacurve-ai/deep-swe
+	SourceUrl *string `json:"sourceUrl,omitempty" xml:"sourceUrl,omitempty"`
+	// example:
+	//
+	// sample-20
+	VariantId *string `json:"variantId,omitempty" xml:"variantId,omitempty"`
+}
+
+func (s GetDatasetResponseBodyAttribution) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetDatasetResponseBodyAttribution) GoString() string {
+	return s.String()
+}
+
+func (s *GetDatasetResponseBodyAttribution) GetAuthor() *string {
+	return s.Author
+}
+
+func (s *GetDatasetResponseBodyAttribution) GetCatalogId() *string {
+	return s.CatalogId
+}
+
+func (s *GetDatasetResponseBodyAttribution) GetLicense() *string {
+	return s.License
+}
+
+func (s *GetDatasetResponseBodyAttribution) GetLicenseText() *string {
+	return s.LicenseText
+}
+
+func (s *GetDatasetResponseBodyAttribution) GetName() *string {
+	return s.Name
+}
+
+func (s *GetDatasetResponseBodyAttribution) GetNotice() *string {
+	return s.Notice
+}
+
+func (s *GetDatasetResponseBodyAttribution) GetReleaseId() *string {
+	return s.ReleaseId
+}
+
+func (s *GetDatasetResponseBodyAttribution) GetSha256() *string {
+	return s.Sha256
+}
+
+func (s *GetDatasetResponseBodyAttribution) GetSourceUrl() *string {
+	return s.SourceUrl
+}
+
+func (s *GetDatasetResponseBodyAttribution) GetVariantId() *string {
+	return s.VariantId
+}
+
+func (s *GetDatasetResponseBodyAttribution) SetAuthor(v string) *GetDatasetResponseBodyAttribution {
+	s.Author = &v
+	return s
+}
+
+func (s *GetDatasetResponseBodyAttribution) SetCatalogId(v string) *GetDatasetResponseBodyAttribution {
+	s.CatalogId = &v
+	return s
+}
+
+func (s *GetDatasetResponseBodyAttribution) SetLicense(v string) *GetDatasetResponseBodyAttribution {
+	s.License = &v
+	return s
+}
+
+func (s *GetDatasetResponseBodyAttribution) SetLicenseText(v string) *GetDatasetResponseBodyAttribution {
+	s.LicenseText = &v
+	return s
+}
+
+func (s *GetDatasetResponseBodyAttribution) SetName(v string) *GetDatasetResponseBodyAttribution {
+	s.Name = &v
+	return s
+}
+
+func (s *GetDatasetResponseBodyAttribution) SetNotice(v string) *GetDatasetResponseBodyAttribution {
+	s.Notice = &v
+	return s
+}
+
+func (s *GetDatasetResponseBodyAttribution) SetReleaseId(v string) *GetDatasetResponseBodyAttribution {
+	s.ReleaseId = &v
+	return s
+}
+
+func (s *GetDatasetResponseBodyAttribution) SetSha256(v string) *GetDatasetResponseBodyAttribution {
+	s.Sha256 = &v
+	return s
+}
+
+func (s *GetDatasetResponseBodyAttribution) SetSourceUrl(v string) *GetDatasetResponseBodyAttribution {
+	s.SourceUrl = &v
+	return s
+}
+
+func (s *GetDatasetResponseBodyAttribution) SetVariantId(v string) *GetDatasetResponseBodyAttribution {
+	s.VariantId = &v
+	return s
+}
+
+func (s *GetDatasetResponseBodyAttribution) Validate() error {
 	return dara.Validate(s)
 }

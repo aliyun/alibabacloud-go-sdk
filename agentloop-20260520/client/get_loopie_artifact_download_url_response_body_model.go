@@ -18,14 +18,20 @@ type iGetLoopieArtifactDownloadUrlResponseBody interface {
 }
 
 type GetLoopieArtifactDownloadUrlResponseBody struct {
+	// The expiration time of the download URL. The value is a UNIX timestamp in seconds.
+	//
 	// example:
 	//
 	// 1796115900
 	Expire *int64 `json:"expire,omitempty" xml:"expire,omitempty"`
+	// The unique identifier of the request, which is used for troubleshooting.
+	//
 	// example:
 	//
 	// 7B6B5D4C-3F28-4AE2-9BCF-98B4A7A3C211
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// The signed temporary download URL. Use the URL within its validity period and keep it secure to prevent leakage.
+	//
 	// example:
 	//
 	// https://example-bucket.oss-cn-beijing.aliyuncs.com/threads/thread-abc123/report.md?Expires=1796115900&Signature=****

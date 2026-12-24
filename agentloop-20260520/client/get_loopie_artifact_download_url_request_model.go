@@ -16,12 +16,16 @@ type iGetLoopieArtifactDownloadUrlRequest interface {
 }
 
 type GetLoopieArtifactDownloadUrlRequest struct {
+	// The path of the artifact file. Specify a file under threads/{threadId}/ or upload/. The maximum length of the path is 1,024 bytes.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// threads/thread-abc123/report.md
 	ArtifactPath *string `json:"artifactPath,omitempty" xml:"artifactPath,omitempty"`
+	// The service name of the Loopie assistant. Set this parameter to agentloop_bot.
+	//
 	// This parameter is required.
 	//
 	// example:
