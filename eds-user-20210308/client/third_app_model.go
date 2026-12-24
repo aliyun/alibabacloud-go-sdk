@@ -30,7 +30,7 @@ type ThirdApp struct {
 	//
 	// example:
 	//
-	// 示例业务应用
+	// Sample business application
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The OIDC configuration.
 	OidcSsoConfig *ThirdAppOidcSsoConfig `json:"OidcSsoConfig,omitempty" xml:"OidcSsoConfig,omitempty" type:"Struct"`
@@ -113,13 +113,13 @@ type ThirdAppOidcSsoConfig struct {
 	//
 	// 300
 	CodeEffectiveTime *int32 `json:"CodeEffectiveTime,omitempty" xml:"CodeEffectiveTime,omitempty"`
-	// Specifies whether to enable authorized logon.
+	// Specifies whether authorization logon is enabled.
 	EnableAuthLogin *bool `json:"EnableAuthLogin,omitempty" xml:"EnableAuthLogin,omitempty"`
-	// The endpoints.
+	// The domain name.
 	Endpoints *ThirdAppOidcSsoConfigEndpoints `json:"Endpoints,omitempty" xml:"Endpoints,omitempty" type:"Struct"`
-	// The grant scopes.
+	// The authorization.
 	GrantScopes []*string `json:"GrantScopes,omitempty" xml:"GrantScopes,omitempty" type:"Repeated"`
-	// The grant types.
+	// The type.
 	GrantTypes []*string `json:"GrantTypes,omitempty" xml:"GrantTypes,omitempty" type:"Repeated"`
 	// The signature type.
 	//
@@ -282,8 +282,16 @@ type ThirdAppOidcSsoConfigEndpoints struct {
 	// https://example.com/app/login/app-example/oidc/jwks
 	JwksEndpoint *string `json:"JwksEndpoint,omitempty" xml:"JwksEndpoint,omitempty"`
 	// The logout endpoint.
+	//
+	// example:
+	//
+	// https://example.com/app/login/app-example/oidc/logout
 	LogoutEndpoint *string `json:"LogoutEndpoint,omitempty" xml:"LogoutEndpoint,omitempty"`
 	// The revocation endpoint.
+	//
+	// example:
+	//
+	// https://example.com/app/login/app-example/oidc/revoke
 	RevokeEndpoint *string `json:"RevokeEndpoint,omitempty" xml:"RevokeEndpoint,omitempty"`
 	// The token endpoint.
 	//
@@ -393,7 +401,7 @@ func (s *ThirdAppOidcSsoConfigEndpoints) Validate() error {
 }
 
 type ThirdAppSecrets struct {
-	// Specifies whether it is enabled.
+	// Specifies whether the secret is enabled.
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
 	// The ciphertext.
 	//

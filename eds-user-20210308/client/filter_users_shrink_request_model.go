@@ -65,10 +65,6 @@ type FilterUsersShrinkRequest struct {
 	// a*m
 	Filter *string `json:"Filter,omitempty" xml:"Filter,omitempty"`
 	// The mapping of fuzzy match conditions for user information. This parameter supports fields such as username, description, phone number, email address, nickname, and employee ID.
-	//
-	// example:
-	//
-	// {"nameFilter":"alice"}
 	FilterMapShrink *string `json:"FilterMap,omitempty" xml:"FilterMap,omitempty"`
 	// Specifies whether to return the number of cloud desktops assigned to the user.
 	//
@@ -121,10 +117,6 @@ type FilterUsersShrinkRequest struct {
 	// The list of attribute names and attribute values.
 	PropertyKeyValueFilterParam []*FilterUsersShrinkRequestPropertyKeyValueFilterParam `json:"PropertyKeyValueFilterParam,omitempty" xml:"PropertyKeyValueFilterParam,omitempty" type:"Repeated"`
 	// The mapping of switches for additional return information. This parameter controls whether to display desktop policy information.
-	//
-	// example:
-	//
-	// {"resourcePolicy":"true"}
 	ShowExtras map[string]*string `json:"ShowExtras,omitempty" xml:"ShowExtras,omitempty"`
 	// The status used to filter users.
 	//

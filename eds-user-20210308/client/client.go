@@ -150,7 +150,14 @@ func (client *Client) AuthorizeSaseWithOptions(request *AuthorizeSaseRequest, ru
 			return _result, _err
 		}
 	}
-	req := &openapiutil.OpenApiRequest{}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		query["BusinessChannel"] = request.BusinessChannel
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("AuthorizeSase"),
 		Version:     dara.String("2021-03-08"),

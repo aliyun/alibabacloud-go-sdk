@@ -77,10 +77,6 @@ type DescribeUserResponseBodyUser struct {
 	// The associated external user information.
 	ExternalInfo *DescribeUserResponseBodyUserExternalInfo `json:"ExternalInfo,omitempty" xml:"ExternalInfo,omitempty" type:"Struct"`
 	// The extended information.
-	//
-	// example:
-	//
-	// {}
 	Extras map[string]*string `json:"Extras,omitempty" xml:"Extras,omitempty"`
 	// The creation time.
 	//

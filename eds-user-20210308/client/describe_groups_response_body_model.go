@@ -86,10 +86,6 @@ type DescribeGroupsResponseBodyGroups struct {
 	// The logon policy associated with the user group.
 	AttachedLoginPolicy *DescribeGroupsResponseBodyGroupsAttachedLoginPolicy `json:"AttachedLoginPolicy,omitempty" xml:"AttachedLoginPolicy,omitempty" type:"Struct"`
 	// The list of allocated resources.
-	//
-	// example:
-	//
-	// {}
 	AuthedResources map[string]*string `json:"AuthedResources,omitempty" xml:"AuthedResources,omitempty"`
 	// The creation time in the ISO 8601 format in the UTC+08:00 time zone.
 	//
