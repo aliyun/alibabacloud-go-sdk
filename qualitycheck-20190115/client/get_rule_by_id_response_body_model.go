@@ -33,10 +33,6 @@ type GetRuleByIdResponseBody struct {
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The detailed information about the rule.
-	//
-	// example:
-	//
-	// 无
 	Data *RulesInfo `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The HTTP status code.
 	//

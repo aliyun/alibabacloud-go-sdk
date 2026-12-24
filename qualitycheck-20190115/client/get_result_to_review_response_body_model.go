@@ -22,7 +22,7 @@ type iGetResultToReviewResponseBody interface {
 }
 
 type GetResultToReviewResponseBody struct {
-	// The result code. A value of **200*	- indicates success, and any other value indicates failure. You can use this field to determine the cause of the failure.
+	// The result code. A value of **200*	- indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type GetResultToReviewResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The detailed response data.
 	Data *GetResultToReviewResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The error details when an error occurs, or **successful*	- when the request is successful.
+	// The error message. This field displays the error details when an error occurs, or **successful*	- when the request succeeds.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type GetResultToReviewResponseBody struct {
 	//
 	// 82C91484-B2D5-4D2A-A21F-A6D73F4***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. **true*	- indicates success, and **false*	- or **null*	- indicates failure.
+	// Indicates whether the request is successful. You can use this field to determine the request status. A value of **true*	- indicates success, whereas **false*	- or **null*	- indicates failure.
 	//
 	// example:
 	//
@@ -125,7 +125,7 @@ type GetResultToReviewResponseBodyData struct {
 	//
 	// https
 	AudioScheme *string `json:"AudioScheme,omitempty" xml:"AudioScheme,omitempty"`
-	// The audio URL, excluding http:// and https://. This value and AudioScheme form the complete URL.
+	// The audio URL. This value does not include http:// or https:// and forms a complete URL with AudioScheme.
 	//
 	// example:
 	//
@@ -160,13 +160,13 @@ type GetResultToReviewResponseBodyData struct {
 	//
 	// 100
 	SmartCheckScore *float32 `json:"SmartCheckScore,omitempty" xml:"SmartCheckScore,omitempty"`
-	// The current status of the task. Valid values:
+	// The current status of the task. You can use this field to determine whether the task is complete. Valid values:
 	//
-	// - 0: The task is not completed.
+	// - 0: The task is not complete.
 	//
-	// - 1: The task is completed.
+	// - 1: The task is complete.
 	//
-	// You can use this field to determine whether the task is completed. Any other value indicates an error.
+	// Any other value indicates an error.
 	//
 	// example:
 	//
