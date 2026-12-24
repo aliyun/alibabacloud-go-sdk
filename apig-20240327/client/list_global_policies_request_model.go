@@ -56,6 +56,8 @@ type ListGlobalPoliciesRequest struct {
 	//
 	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
+	// Deprecated
+	//
 	// Filters by environment ID.
 	//
 	// example:

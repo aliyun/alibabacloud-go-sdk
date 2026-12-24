@@ -38,17 +38,15 @@ type CreatePolicyAttachmentRequest struct {
 	//
 	// HttpApi
 	AttachResourceType *string `json:"attachResourceType,omitempty" xml:"attachResourceType,omitempty"`
-	// The environment ID.
+	// Deprecated
 	//
-	// This parameter is required.
+	// The environment ID.
 	//
 	// example:
 	//
 	// env-cquqsollhtgid***
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
 	// The gateway instance ID.
-	//
-	// This parameter is required.
 	//
 	// example:
 	//

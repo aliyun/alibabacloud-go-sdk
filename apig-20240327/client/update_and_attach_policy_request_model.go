@@ -66,6 +66,8 @@ type UpdateAndAttachPolicyRequest struct {
 	//
 	// This is a policy description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// Deprecated
+	//
 	// The ID of the environment to which the attachment point belongs.
 	//
 	// example:

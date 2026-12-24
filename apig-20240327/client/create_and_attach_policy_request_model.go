@@ -62,6 +62,8 @@ type CreateAndAttachPolicyRequest struct {
 	//
 	// Fallback when the primary route fails
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// Deprecated
+	//
 	// The environment ID.
 	//
 	// example:

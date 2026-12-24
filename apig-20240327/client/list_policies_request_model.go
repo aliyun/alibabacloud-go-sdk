@@ -54,6 +54,8 @@ type ListPoliciesRequest struct {
 	//
 	// HttpApi
 	AttachResourceType *string `json:"attachResourceType,omitempty" xml:"attachResourceType,omitempty"`
+	// Deprecated
+	//
 	// The ID of the environment. This parameter filters policies by environment.
 	//
 	// example:
