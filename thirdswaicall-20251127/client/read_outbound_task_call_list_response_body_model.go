@@ -32,16 +32,43 @@ type iReadOutboundTaskCallListResponseBody interface {
 }
 
 type ReadOutboundTaskCallListResponseBody struct {
-	Code      *string                                        `json:"Code,omitempty" xml:"Code,omitempty"`
-	Current   *int32                                         `json:"Current,omitempty" xml:"Current,omitempty"`
-	Message   *string                                        `json:"Message,omitempty" xml:"Message,omitempty"`
-	Records   []*ReadOutboundTaskCallListResponseBodyRecords `json:"Records,omitempty" xml:"Records,omitempty" type:"Repeated"`
-	RequestId *string                                        `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Size      *int32                                         `json:"Size,omitempty" xml:"Size,omitempty"`
-	Success   *bool                                          `json:"Success,omitempty" xml:"Success,omitempty"`
-	Timestamp *string                                        `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
-	Total     *int64                                         `json:"Total,omitempty" xml:"Total,omitempty"`
-	TraceId   *string                                        `json:"TraceId,omitempty" xml:"TraceId,omitempty"`
+	// example:
+	//
+	// 200
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// example:
+	//
+	// 1
+	Current *int32 `json:"Current,omitempty" xml:"Current,omitempty"`
+	// example:
+	//
+	// successful
+	Message *string                                        `json:"Message,omitempty" xml:"Message,omitempty"`
+	Records []*ReadOutboundTaskCallListResponseBodyRecords `json:"Records,omitempty" xml:"Records,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 202BFA44-28D8-571E-B992-BA70F2E92FB0
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// example:
+	//
+	// 10
+	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
+	// example:
+	//
+	// True
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
+	// example:
+	//
+	// 1743387963
+	Timestamp *string `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
+	// example:
+	//
+	// 3
+	Total *int64 `json:"Total,omitempty" xml:"Total,omitempty"`
+	// example:
+	//
+	// F47D4976-FC5A-5687-A890-B7923D3B429B
+	TraceId *string `json:"TraceId,omitempty" xml:"TraceId,omitempty"`
 }
 
 func (s ReadOutboundTaskCallListResponseBody) String() string {
@@ -156,6 +183,9 @@ func (s *ReadOutboundTaskCallListResponseBody) Validate() error {
 }
 
 type ReadOutboundTaskCallListResponseBodyRecords struct {
+	// example:
+	//
+	// 10
 	BillingDuration *int64 `json:"BillingDuration,omitempty" xml:"BillingDuration,omitempty"`
 	// example:
 	//
@@ -212,7 +242,10 @@ type ReadOutboundTaskCallListResponseBodyRecords struct {
 	// example:
 	//
 	// 2025-09-23 19:34:12
-	GmtModified     *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
+	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
+	// example:
+	//
+	// 用户
 	HangupDirection *string `json:"HangupDirection,omitempty" xml:"HangupDirection,omitempty"`
 	// example:
 	//
@@ -242,6 +275,14 @@ type ReadOutboundTaskCallListResponseBodyRecords struct {
 	//
 	// 0
 	RetryCount *int32 `json:"RetryCount,omitempty" xml:"RetryCount,omitempty"`
+	// example:
+	//
+	// true
+	Robot *bool `json:"Robot,omitempty" xml:"Robot,omitempty"`
+	// example:
+	//
+	// 语音通话
+	RobotReason *string `json:"RobotReason,omitempty" xml:"RobotReason,omitempty"`
 	// example:
 	//
 	// 1
@@ -371,6 +412,14 @@ func (s *ReadOutboundTaskCallListResponseBodyRecords) GetRemark() *string {
 
 func (s *ReadOutboundTaskCallListResponseBodyRecords) GetRetryCount() *int32 {
 	return s.RetryCount
+}
+
+func (s *ReadOutboundTaskCallListResponseBodyRecords) GetRobot() *bool {
+	return s.Robot
+}
+
+func (s *ReadOutboundTaskCallListResponseBodyRecords) GetRobotReason() *string {
+	return s.RobotReason
 }
 
 func (s *ReadOutboundTaskCallListResponseBodyRecords) GetSceneId() *string {
@@ -517,6 +566,16 @@ func (s *ReadOutboundTaskCallListResponseBodyRecords) SetRemark(v string) *ReadO
 
 func (s *ReadOutboundTaskCallListResponseBodyRecords) SetRetryCount(v int32) *ReadOutboundTaskCallListResponseBodyRecords {
 	s.RetryCount = &v
+	return s
+}
+
+func (s *ReadOutboundTaskCallListResponseBodyRecords) SetRobot(v bool) *ReadOutboundTaskCallListResponseBodyRecords {
+	s.Robot = &v
+	return s
+}
+
+func (s *ReadOutboundTaskCallListResponseBodyRecords) SetRobotReason(v string) *ReadOutboundTaskCallListResponseBodyRecords {
+	s.RobotReason = &v
 	return s
 }
 

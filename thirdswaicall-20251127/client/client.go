@@ -113,6 +113,10 @@ func (client *Client) CreateCallOutboundInstantWithOptions(request *CreateCallOu
 		body["EncryptCall"] = request.EncryptCall
 	}
 
+	if !dara.IsNil(request.OutBizId) {
+		body["OutBizId"] = request.OutBizId
+	}
+
 	if !dara.IsNil(request.PromptVariables) {
 		body["PromptVariables"] = request.PromptVariables
 	}

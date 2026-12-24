@@ -56,6 +56,10 @@ func (client *Client) CreateCallOutboundInstantWithContext(ctx context.Context, 
 		body["EncryptCall"] = request.EncryptCall
 	}
 
+	if !dara.IsNil(request.OutBizId) {
+		body["OutBizId"] = request.OutBizId
+	}
+
 	if !dara.IsNil(request.PromptVariables) {
 		body["PromptVariables"] = request.PromptVariables
 	}

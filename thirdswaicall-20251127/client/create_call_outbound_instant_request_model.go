@@ -25,6 +25,8 @@ type iCreateCallOutboundInstantRequest interface {
 	GetCustomerName() *string
 	SetEncryptCall(v bool) *CreateCallOutboundInstantRequest
 	GetEncryptCall() *bool
+	SetOutBizId(v string) *CreateCallOutboundInstantRequest
+	GetOutBizId() *string
 	SetPromptVariables(v string) *CreateCallOutboundInstantRequest
 	GetPromptVariables() *string
 	SetTaskId(v int64) *CreateCallOutboundInstantRequest
@@ -64,6 +66,10 @@ type CreateCallOutboundInstantRequest struct {
 	//
 	// false
 	EncryptCall *bool `json:"EncryptCall,omitempty" xml:"EncryptCall,omitempty"`
+	// example:
+	//
+	// dsadas12312
+	OutBizId *string `json:"OutBizId,omitempty" xml:"OutBizId,omitempty"`
 	// example:
 	//
 	// {"start":"2220"}
@@ -114,6 +120,10 @@ func (s *CreateCallOutboundInstantRequest) GetEncryptCall() *bool {
 	return s.EncryptCall
 }
 
+func (s *CreateCallOutboundInstantRequest) GetOutBizId() *string {
+	return s.OutBizId
+}
+
 func (s *CreateCallOutboundInstantRequest) GetPromptVariables() *string {
 	return s.PromptVariables
 }
@@ -159,6 +169,11 @@ func (s *CreateCallOutboundInstantRequest) SetCustomerName(v string) *CreateCall
 
 func (s *CreateCallOutboundInstantRequest) SetEncryptCall(v bool) *CreateCallOutboundInstantRequest {
 	s.EncryptCall = &v
+	return s
+}
+
+func (s *CreateCallOutboundInstantRequest) SetOutBizId(v string) *CreateCallOutboundInstantRequest {
+	s.OutBizId = &v
 	return s
 }
 
