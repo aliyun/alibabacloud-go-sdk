@@ -117,6 +117,8 @@ func (s *ListLlmTemplatesResponseBody) Validate() error {
 }
 
 type ListLlmTemplatesResponseBodyData struct {
+	// When querying by model group, only wuying-plan returns capability codes consistent with the model catalog. An empty array is returned if no matching capabilities are found, and the field is omitted if no model pool data is matched.
+	Capabilities []*string `json:"Capabilities,omitempty" xml:"Capabilities,omitempty" type:"Repeated"`
 	// The model configuration JSON object.
 	//
 	// example:
@@ -239,6 +241,10 @@ func (s ListLlmTemplatesResponseBodyData) GoString() string {
 	return s.String()
 }
 
+func (s *ListLlmTemplatesResponseBodyData) GetCapabilities() []*string {
+	return s.Capabilities
+}
+
 func (s *ListLlmTemplatesResponseBodyData) GetConfig() *string {
 	return s.Config
 }
@@ -301,6 +307,11 @@ func (s *ListLlmTemplatesResponseBodyData) GetRoutePolicyCount() *int32 {
 
 func (s *ListLlmTemplatesResponseBodyData) GetStatus() *string {
 	return s.Status
+}
+
+func (s *ListLlmTemplatesResponseBodyData) SetCapabilities(v []*string) *ListLlmTemplatesResponseBodyData {
+	s.Capabilities = v
+	return s
 }
 
 func (s *ListLlmTemplatesResponseBodyData) SetConfig(v string) *ListLlmTemplatesResponseBodyData {
