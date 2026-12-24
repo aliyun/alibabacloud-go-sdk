@@ -36,14 +36,14 @@ type iCreateTemplateRequest interface {
 }
 
 type CreateTemplateRequest struct {
-	// **[Deprecated]*	- This parameter is deprecated and retained for backward compatibility.
+	// **[Deprecated]*	- This parameter is retained for backward compatibility.
 	//
 	// example:
 	//
 	// 1
 	FromType *int32 `json:"FromType,omitempty" xml:"FromType,omitempty"`
 	OwnerId  *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// **[Deprecated]*	- This parameter is deprecated and retained for backward compatibility.
+	// **[Deprecated]*	- This parameter is retained for backward compatibility.
 	//
 	// example:
 	//
@@ -51,13 +51,13 @@ type CreateTemplateRequest struct {
 	Remark               *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// **[Deprecated]*	- This parameter is deprecated and retained for backward compatibility.
+	// **[Deprecated]*	- This parameter is retained for backward compatibility.
 	//
 	// example:
 	//
 	// Abandoned, historical reasons for compatibility
 	SmsContent *string `json:"SmsContent,omitempty" xml:"SmsContent,omitempty"`
-	// **[Deprecated]*	- This parameter is deprecated and retained for backward compatibility.
+	// **[Deprecated]*	- This parameter is retained for backward compatibility.
 	//
 	// example:
 	//

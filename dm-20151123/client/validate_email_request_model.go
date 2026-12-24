@@ -9,6 +9,8 @@ type iValidateEmailRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAsyncOnRateLimit(v bool) *ValidateEmailRequest
+	GetAsyncOnRateLimit() *bool
 	SetCheckGraylist(v bool) *ValidateEmailRequest
 	GetCheckGraylist() *bool
 	SetEmail(v string) *ValidateEmailRequest
@@ -20,6 +22,10 @@ type iValidateEmailRequest interface {
 }
 
 type ValidateEmailRequest struct {
+	// example:
+	//
+	// false
+	AsyncOnRateLimit *bool `json:"AsyncOnRateLimit,omitempty" xml:"AsyncOnRateLimit,omitempty"`
 	// Specifies whether to check the graylist. Default value: false. The result is asynchronously notified through EventBridge.
 	//
 	// example:
@@ -60,6 +66,10 @@ func (s ValidateEmailRequest) GoString() string {
 	return s.String()
 }
 
+func (s *ValidateEmailRequest) GetAsyncOnRateLimit() *bool {
+	return s.AsyncOnRateLimit
+}
+
 func (s *ValidateEmailRequest) GetCheckGraylist() *bool {
 	return s.CheckGraylist
 }
@@ -74,6 +84,11 @@ func (s *ValidateEmailRequest) GetProbeType() *string {
 
 func (s *ValidateEmailRequest) GetTimeout() *int64 {
 	return s.Timeout
+}
+
+func (s *ValidateEmailRequest) SetAsyncOnRateLimit(v bool) *ValidateEmailRequest {
+	s.AsyncOnRateLimit = &v
+	return s
 }
 
 func (s *ValidateEmailRequest) SetCheckGraylist(v bool) *ValidateEmailRequest {

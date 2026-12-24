@@ -11,6 +11,8 @@ type iValidateEmailResponseBody interface {
 	GoString() string
 	SetDomainPart(v string) *ValidateEmailResponseBody
 	GetDomainPart() *string
+	SetIsAsync(v bool) *ValidateEmailResponseBody
+	GetIsAsync() *bool
 	SetIsFreeMail(v bool) *ValidateEmailResponseBody
 	GetIsFreeMail() *bool
 	SetLocalPart(v string) *ValidateEmailResponseBody
@@ -32,6 +34,10 @@ type ValidateEmailResponseBody struct {
 	//
 	// yyy.com
 	DomainPart *string `json:"DomainPart,omitempty" xml:"DomainPart,omitempty"`
+	// example:
+	//
+	// false
+	IsAsync *bool `json:"IsAsync,omitempty" xml:"IsAsync,omitempty"`
 	// Indicates whether the address is a free email address.
 	//
 	// example:
@@ -86,6 +92,10 @@ func (s *ValidateEmailResponseBody) GetDomainPart() *string {
 	return s.DomainPart
 }
 
+func (s *ValidateEmailResponseBody) GetIsAsync() *bool {
+	return s.IsAsync
+}
+
 func (s *ValidateEmailResponseBody) GetIsFreeMail() *bool {
 	return s.IsFreeMail
 }
@@ -112,6 +122,11 @@ func (s *ValidateEmailResponseBody) GetSubStatus() *string {
 
 func (s *ValidateEmailResponseBody) SetDomainPart(v string) *ValidateEmailResponseBody {
 	s.DomainPart = &v
+	return s
+}
+
+func (s *ValidateEmailResponseBody) SetIsAsync(v bool) *ValidateEmailResponseBody {
+	s.IsAsync = &v
 	return s
 }
 
