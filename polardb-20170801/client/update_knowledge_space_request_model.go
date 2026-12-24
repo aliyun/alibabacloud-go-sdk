@@ -11,6 +11,10 @@ type iUpdateKnowledgeSpaceRequest interface {
 	GoString() string
 	SetDescription(v string) *UpdateKnowledgeSpaceRequest
 	GetDescription() *string
+	SetEmbeddingDimension(v int32) *UpdateKnowledgeSpaceRequest
+	GetEmbeddingDimension() *int32
+	SetEmbeddingModel(v string) *UpdateKnowledgeSpaceRequest
+	GetEmbeddingModel() *string
 	SetKnowledgeSpaceId(v string) *UpdateKnowledgeSpaceRequest
 	GetKnowledgeSpaceId() *string
 	SetLLMModel(v string) *UpdateKnowledgeSpaceRequest
@@ -32,6 +36,18 @@ type UpdateKnowledgeSpaceRequest struct {
 	//
 	// testDesc
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The new vector dimensions. If only the vector dimensions are modified, the current embedding model is retained.
+	//
+	// example:
+	//
+	// 1536
+	EmbeddingDimension *int32 `json:"EmbeddingDimension,omitempty" xml:"EmbeddingDimension,omitempty"`
+	// The name of the new embedding model for the knowledge base. If omitted, the current model is retained. Changing this value triggers a rebuild of the affected vector indexes.
+	//
+	// example:
+	//
+	// qwen3.7-text-embedding
+	EmbeddingModel *string `json:"EmbeddingModel,omitempty" xml:"EmbeddingModel,omitempty"`
 	// The unique identifier of the knowledge space.
 	//
 	// This parameter is required.
@@ -66,7 +82,11 @@ type UpdateKnowledgeSpaceRequest struct {
 	//
 	// qwen3-rerank
 	RerankModel *string `json:"RerankModel,omitempty" xml:"RerankModel,omitempty"`
-	// The default chunking strategy configuration for the knowledge space. Simple strategies and composite strategies matched by content type are supported.
+	// The default chunking strategy configuration for the knowledge base. If omitted, the existing chunking strategy is retained. Supports simple strategies and composite strategies matched by content type.
+	//
+	// example:
+	//
+	// {"DefaultStrategy":{"Type":"hybrid"}}
 	ShardingStrategyConfig *UpdateKnowledgeSpaceRequestShardingStrategyConfig `json:"ShardingStrategyConfig,omitempty" xml:"ShardingStrategyConfig,omitempty" type:"Struct"`
 }
 
@@ -80,6 +100,14 @@ func (s UpdateKnowledgeSpaceRequest) GoString() string {
 
 func (s *UpdateKnowledgeSpaceRequest) GetDescription() *string {
 	return s.Description
+}
+
+func (s *UpdateKnowledgeSpaceRequest) GetEmbeddingDimension() *int32 {
+	return s.EmbeddingDimension
+}
+
+func (s *UpdateKnowledgeSpaceRequest) GetEmbeddingModel() *string {
+	return s.EmbeddingModel
 }
 
 func (s *UpdateKnowledgeSpaceRequest) GetKnowledgeSpaceId() *string {
@@ -108,6 +136,16 @@ func (s *UpdateKnowledgeSpaceRequest) GetShardingStrategyConfig() *UpdateKnowled
 
 func (s *UpdateKnowledgeSpaceRequest) SetDescription(v string) *UpdateKnowledgeSpaceRequest {
 	s.Description = &v
+	return s
+}
+
+func (s *UpdateKnowledgeSpaceRequest) SetEmbeddingDimension(v int32) *UpdateKnowledgeSpaceRequest {
+	s.EmbeddingDimension = &v
+	return s
+}
+
+func (s *UpdateKnowledgeSpaceRequest) SetEmbeddingModel(v string) *UpdateKnowledgeSpaceRequest {
+	s.EmbeddingModel = &v
 	return s
 }
 
@@ -151,9 +189,9 @@ func (s *UpdateKnowledgeSpaceRequest) Validate() error {
 }
 
 type UpdateKnowledgeSpaceRequestShardingStrategyConfig struct {
-	// The default chunking strategy. This strategy is used when no rules are matched.
+	// The default chunking strategy. Required when ShardingStrategyConfig is specified. This strategy is used when no rules are matched.
 	DefaultStrategy *UpdateKnowledgeSpaceRequestShardingStrategyConfigDefaultStrategy `json:"DefaultStrategy,omitempty" xml:"DefaultStrategy,omitempty" type:"Struct"`
-	// The list of override rules matched in sequence. Currently, a maximum of one exact match rule with ContentType set to table is supported.
+	// The list of optional override rules. Currently, a maximum of one rule is supported. Each rule must specify both Match and Strategy.
 	Rules []*UpdateKnowledgeSpaceRequestShardingStrategyConfigRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
 }
 
@@ -202,9 +240,9 @@ func (s *UpdateKnowledgeSpaceRequestShardingStrategyConfig) Validate() error {
 }
 
 type UpdateKnowledgeSpaceRequestShardingStrategyConfigDefaultStrategy struct {
-	// The parameters of the default chunking strategy. MaxTokens and MergePeers take effect only when Type is set to hybrid.
+	// The parameters for the default chunking strategy. MaxTokens and MergePeers can be specified only when Type is set to hybrid.
 	Parameters *UpdateKnowledgeSpaceRequestShardingStrategyConfigDefaultStrategyParameters `json:"Parameters,omitempty" xml:"Parameters,omitempty" type:"Struct"`
-	// The type of the default chunking strategy. Valid values: hybrid and hierarchical.
+	// The type of the default chunking strategy. Required when DefaultStrategy is specified. Valid values: hybrid or hierarchical.
 	//
 	// example:
 	//
@@ -293,9 +331,9 @@ func (s *UpdateKnowledgeSpaceRequestShardingStrategyConfigDefaultStrategyParamet
 }
 
 type UpdateKnowledgeSpaceRequestShardingStrategyConfigRules struct {
-	// The match conditions of the rule. Currently, only exact match for table content by content type is supported.
+	// The match condition for the rule. Required when a rule is specified. Matches table content by exact match on content type.
 	Match *UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesMatch `json:"Match,omitempty" xml:"Match,omitempty" type:"Struct"`
-	// The chunking strategy used after a successful match.
+	// The chunking strategy for the rule. Required when a rule is specified. This strategy is used after a successful match.
 	Strategy *UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesStrategy `json:"Strategy,omitempty" xml:"Strategy,omitempty" type:"Struct"`
 }
 
@@ -340,7 +378,7 @@ func (s *UpdateKnowledgeSpaceRequestShardingStrategyConfigRules) Validate() erro
 }
 
 type UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesMatch struct {
-	// The content type. Currently, only table is supported.
+	// The content type. Required when Match is specified. Currently, only table is supported.
 	//
 	// example:
 	//
@@ -370,9 +408,9 @@ func (s *UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesMatch) Validate()
 }
 
 type UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesStrategy struct {
-	// The chunking strategy parameters for the override rule. MaxTokens takes effect only when Type is set to hybrid. MarkdownTables supports auto, on, or off.
+	// The chunking strategy parameters for the override rule. MaxTokens can be specified only when Type is set to hybrid. MarkdownTables supports auto, on, or off.
 	Parameters *UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesStrategyParameters `json:"Parameters,omitempty" xml:"Parameters,omitempty" type:"Struct"`
-	// The type of the chunking strategy used after a rule is matched. Valid values: hybrid and hierarchical.
+	// The type of the chunking strategy for the rule. Required when Strategy is specified. Valid values: hybrid or hierarchical.
 	//
 	// example:
 	//

@@ -11,6 +11,10 @@ type iUpdateKnowledgeSpaceShrinkRequest interface {
 	GoString() string
 	SetDescription(v string) *UpdateKnowledgeSpaceShrinkRequest
 	GetDescription() *string
+	SetEmbeddingDimension(v int32) *UpdateKnowledgeSpaceShrinkRequest
+	GetEmbeddingDimension() *int32
+	SetEmbeddingModel(v string) *UpdateKnowledgeSpaceShrinkRequest
+	GetEmbeddingModel() *string
 	SetKnowledgeSpaceId(v string) *UpdateKnowledgeSpaceShrinkRequest
 	GetKnowledgeSpaceId() *string
 	SetLLMModel(v string) *UpdateKnowledgeSpaceShrinkRequest
@@ -32,6 +36,18 @@ type UpdateKnowledgeSpaceShrinkRequest struct {
 	//
 	// testDesc
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The new vector dimensions. If only the vector dimensions are modified, the current embedding model is retained.
+	//
+	// example:
+	//
+	// 1536
+	EmbeddingDimension *int32 `json:"EmbeddingDimension,omitempty" xml:"EmbeddingDimension,omitempty"`
+	// The name of the new embedding model for the knowledge base. If omitted, the current model is retained. Changing this value triggers a rebuild of the affected vector indexes.
+	//
+	// example:
+	//
+	// qwen3.7-text-embedding
+	EmbeddingModel *string `json:"EmbeddingModel,omitempty" xml:"EmbeddingModel,omitempty"`
 	// The unique identifier of the knowledge space.
 	//
 	// This parameter is required.
@@ -66,7 +82,11 @@ type UpdateKnowledgeSpaceShrinkRequest struct {
 	//
 	// qwen3-rerank
 	RerankModel *string `json:"RerankModel,omitempty" xml:"RerankModel,omitempty"`
-	// The default chunking strategy configuration for the knowledge space. Simple strategies and composite strategies matched by content type are supported.
+	// The default chunking strategy configuration for the knowledge base. If omitted, the existing chunking strategy is retained. Supports simple strategies and composite strategies matched by content type.
+	//
+	// example:
+	//
+	// {"DefaultStrategy":{"Type":"hybrid"}}
 	ShardingStrategyConfigShrink *string `json:"ShardingStrategyConfig,omitempty" xml:"ShardingStrategyConfig,omitempty"`
 }
 
@@ -80,6 +100,14 @@ func (s UpdateKnowledgeSpaceShrinkRequest) GoString() string {
 
 func (s *UpdateKnowledgeSpaceShrinkRequest) GetDescription() *string {
 	return s.Description
+}
+
+func (s *UpdateKnowledgeSpaceShrinkRequest) GetEmbeddingDimension() *int32 {
+	return s.EmbeddingDimension
+}
+
+func (s *UpdateKnowledgeSpaceShrinkRequest) GetEmbeddingModel() *string {
+	return s.EmbeddingModel
 }
 
 func (s *UpdateKnowledgeSpaceShrinkRequest) GetKnowledgeSpaceId() *string {
@@ -108,6 +136,16 @@ func (s *UpdateKnowledgeSpaceShrinkRequest) GetShardingStrategyConfigShrink() *s
 
 func (s *UpdateKnowledgeSpaceShrinkRequest) SetDescription(v string) *UpdateKnowledgeSpaceShrinkRequest {
 	s.Description = &v
+	return s
+}
+
+func (s *UpdateKnowledgeSpaceShrinkRequest) SetEmbeddingDimension(v int32) *UpdateKnowledgeSpaceShrinkRequest {
+	s.EmbeddingDimension = &v
+	return s
+}
+
+func (s *UpdateKnowledgeSpaceShrinkRequest) SetEmbeddingModel(v string) *UpdateKnowledgeSpaceShrinkRequest {
+	s.EmbeddingModel = &v
 	return s
 }
 

@@ -53,6 +53,10 @@ type UpdateKnowledgeBaseFileShardingStrategyShrinkRequest struct {
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The file-level chunking strategy configuration. This parameter is required when InheritSpaceStrategy is not set to true.
+	//
+	// example:
+	//
+	// {"DefaultStrategy":{"Type":"hybrid"}}
 	ShardingStrategyConfigShrink *string `json:"ShardingStrategyConfig,omitempty" xml:"ShardingStrategyConfig,omitempty"`
 }
 

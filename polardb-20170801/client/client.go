@@ -7955,21 +7955,43 @@ func (client *Client) CreateKBSyncLink(request *CreateKBSyncLinkRequest) (_resul
 //
 // Creates a knowledge base.
 //
-// @param request - CreateKnowledgeBaseRequest
+// @param tmpReq - CreateKnowledgeBaseRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateKnowledgeBaseResponse
-func (client *Client) CreateKnowledgeBaseWithOptions(request *CreateKnowledgeBaseRequest, runtime *dara.RuntimeOptions) (_result *CreateKnowledgeBaseResponse, _err error) {
+func (client *Client) CreateKnowledgeBaseWithOptions(tmpReq *CreateKnowledgeBaseRequest, runtime *dara.RuntimeOptions) (_result *CreateKnowledgeBaseResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &CreateKnowledgeBaseShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ShardingStrategyConfig) {
+		request.ShardingStrategyConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ShardingStrategyConfig, dara.String("ShardingStrategyConfig"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.Administrators) {
+		query["Administrators"] = request.Administrators
+	}
+
 	if !dara.IsNil(request.Description) {
 		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.EmbeddingDimension) {
+		query["EmbeddingDimension"] = request.EmbeddingDimension
+	}
+
+	if !dara.IsNil(request.EmbeddingModel) {
+		query["EmbeddingModel"] = request.EmbeddingModel
+	}
+
+	if !dara.IsNil(request.IndexMode) {
+		query["IndexMode"] = request.IndexMode
 	}
 
 	if !dara.IsNil(request.KnowledgeBaseType) {
@@ -7988,12 +8010,24 @@ func (client *Client) CreateKnowledgeBaseWithOptions(request *CreateKnowledgeBas
 		query["RegionId"] = request.RegionId
 	}
 
+	if !dara.IsNil(request.RerankModel) {
+		query["RerankModel"] = request.RerankModel
+	}
+
 	if !dara.IsNil(request.SearchMode) {
 		query["SearchMode"] = request.SearchMode
 	}
 
+	if !dara.IsNil(request.ShardingStrategyConfigShrink) {
+		query["ShardingStrategyConfig"] = request.ShardingStrategyConfigShrink
+	}
+
 	if !dara.IsNil(request.SourceDeleteSyncEnabled) {
 		query["SourceDeleteSyncEnabled"] = request.SourceDeleteSyncEnabled
+	}
+
+	if !dara.IsNil(request.StagingEnabled) {
+		query["StagingEnabled"] = request.StagingEnabled
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -49969,21 +50003,35 @@ func (client *Client) UpdateKBSyncLink(request *UpdateKBSyncLinkRequest) (_resul
 //
 // Updates a knowledge base.
 //
-// @param request - UpdateKnowledgeBaseRequest
+// @param tmpReq - UpdateKnowledgeBaseRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return UpdateKnowledgeBaseResponse
-func (client *Client) UpdateKnowledgeBaseWithOptions(request *UpdateKnowledgeBaseRequest, runtime *dara.RuntimeOptions) (_result *UpdateKnowledgeBaseResponse, _err error) {
+func (client *Client) UpdateKnowledgeBaseWithOptions(tmpReq *UpdateKnowledgeBaseRequest, runtime *dara.RuntimeOptions) (_result *UpdateKnowledgeBaseResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &UpdateKnowledgeBaseShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ShardingStrategyConfig) {
+		request.ShardingStrategyConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ShardingStrategyConfig, dara.String("ShardingStrategyConfig"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.Administrators) {
+		query["Administrators"] = request.Administrators
+	}
+
 	if !dara.IsNil(request.Description) {
 		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.InheritSpaceStrategy) {
+		query["InheritSpaceStrategy"] = request.InheritSpaceStrategy
 	}
 
 	if !dara.IsNil(request.KnowledgeBaseId) {
@@ -50002,8 +50050,16 @@ func (client *Client) UpdateKnowledgeBaseWithOptions(request *UpdateKnowledgeBas
 		query["SearchMode"] = request.SearchMode
 	}
 
+	if !dara.IsNil(request.ShardingStrategyConfigShrink) {
+		query["ShardingStrategyConfig"] = request.ShardingStrategyConfigShrink
+	}
+
 	if !dara.IsNil(request.SourceDeleteSyncEnabled) {
 		query["SourceDeleteSyncEnabled"] = request.SourceDeleteSyncEnabled
+	}
+
+	if !dara.IsNil(request.StagingEnabled) {
+		query["StagingEnabled"] = request.StagingEnabled
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -50156,6 +50212,14 @@ func (client *Client) UpdateKnowledgeSpaceWithOptions(tmpReq *UpdateKnowledgeSpa
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Description) {
 		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.EmbeddingDimension) {
+		query["EmbeddingDimension"] = request.EmbeddingDimension
+	}
+
+	if !dara.IsNil(request.EmbeddingModel) {
+		query["EmbeddingModel"] = request.EmbeddingModel
 	}
 
 	if !dara.IsNil(request.KnowledgeSpaceId) {

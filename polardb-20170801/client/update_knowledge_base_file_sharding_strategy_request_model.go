@@ -53,6 +53,10 @@ type UpdateKnowledgeBaseFileShardingStrategyRequest struct {
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The file-level chunking strategy configuration. This parameter is required when InheritSpaceStrategy is not set to true.
+	//
+	// example:
+	//
+	// {"DefaultStrategy":{"Type":"hybrid"}}
 	ShardingStrategyConfig *UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfig `json:"ShardingStrategyConfig,omitempty" xml:"ShardingStrategyConfig,omitempty" type:"Struct"`
 }
 
@@ -119,11 +123,11 @@ func (s *UpdateKnowledgeBaseFileShardingStrategyRequest) Validate() error {
 }
 
 type UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfig struct {
-	// The default chunking strategy. This strategy is used when no rule is matched.
+	// The default chunking strategy. This strategy is used when no rules are matched.
 	//
 	// This parameter is required.
 	DefaultStrategy *UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigDefaultStrategy `json:"DefaultStrategy,omitempty" xml:"DefaultStrategy,omitempty" type:"Struct"`
-	// The list of override rules that are matched in order. Currently, a maximum of one exact-match rule with ContentType set to table is supported.
+	// The list of override rules matched in sequence. Currently, up to one exact match rule for ContentType=table is supported.
 	Rules []*UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
 }
 
@@ -174,11 +178,7 @@ func (s *UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfig) V
 type UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigDefaultStrategy struct {
 	// The parameters of the default chunking strategy. MaxTokens and MergePeers are supported only when Type is set to hybrid.
 	Parameters *UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigDefaultStrategyParameters `json:"Parameters,omitempty" xml:"Parameters,omitempty" type:"Struct"`
-	// The type of the default chunking strategy. Valid values:
-	//
-	// - hybrid: Splits by document structure and limits the token count.
-	//
-	// - hierarchical: Splits only by document structure.
+	// The default chunking strategy type. Valid values: hybrid (chunks by document structure and limits the number of tokens) or hierarchical (chunks only by document structure).
 	//
 	// This parameter is required.
 	//
@@ -269,11 +269,11 @@ func (s *UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigDef
 }
 
 type UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRules struct {
-	// The rule match condition. Currently, only exact matching by content type for table content is supported.
+	// The rule matching condition. Currently, only exact match for table content by content type is supported.
 	//
 	// This parameter is required.
 	Match *UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesMatch `json:"Match,omitempty" xml:"Match,omitempty" type:"Struct"`
-	// The chunking strategy to use when the rule is matched.
+	// The chunking strategy used after a successful match.
 	//
 	// This parameter is required.
 	Strategy *UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesStrategy `json:"Strategy,omitempty" xml:"Strategy,omitempty" type:"Struct"`
@@ -320,7 +320,7 @@ func (s *UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRul
 }
 
 type UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesMatch struct {
-	// The content type. Currently, only table is supported, which matches content that is parsed as tables.
+	// The content type. Currently, only table is supported, which matches content parsed as tables.
 	//
 	// example:
 	//
@@ -350,13 +350,9 @@ func (s *UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRul
 }
 
 type UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesStrategy struct {
-	// The chunking strategy parameters of the override rule. MaxTokens takes effect only when Type is set to hybrid. MarkdownTables supports auto, on, or off.
+	// The chunking strategy parameters for the override rule. MaxTokens takes effect only when Type=hybrid. MarkdownTables supports auto, on, or off.
 	Parameters *UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesStrategyParameters `json:"Parameters,omitempty" xml:"Parameters,omitempty" type:"Struct"`
-	// The chunking strategy type of the override rule. Valid values:
-	//
-	// - hybrid
-	//
-	// - hierarchical
+	// The chunking strategy type of the override rule. Valid values: hybrid or hierarchical.
 	//
 	// This parameter is required.
 	//
