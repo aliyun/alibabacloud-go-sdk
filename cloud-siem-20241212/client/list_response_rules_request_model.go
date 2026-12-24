@@ -100,19 +100,21 @@ type ListResponseRulesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The action type of the automatic response rule. Valid values:
+	// The action type of the automated response rule. Valid values:
 	//
-	// - doPlaybook: Execute a playbook.
+	// - doPlaybook: Executes a playbook.
 	//
-	// - changeEventStatus: Update the event status.
+	// - changeEventStatus: Updates the event status.
 	//
-	// - changeThreatLevel: Update the event threat level.
+	// - changeThreatLevel: Updates the threat level of the event.
 	//
-	// - addEventTag: Add an event tag.
+	// - addEventTag: Adds an event tag.
 	//
-	// - deleteEventTag: Delete an event tag.
+	// - deleteEventTag: Deletes an event tag.
 	//
-	// - alertWhitelist: Add an alert to the whitelist.
+	// - alertWhitelist: Adds an alert to the whitelist.
+	//
+	// - changeOwner: Changes the event owner.
 	//
 	// example:
 	//

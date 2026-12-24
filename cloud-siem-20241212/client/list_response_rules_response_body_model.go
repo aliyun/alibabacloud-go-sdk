@@ -52,7 +52,7 @@ type ListResponseRulesResponseBody struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//
@@ -165,25 +165,27 @@ type ListResponseRulesResponseBodyResponseRules struct {
 	//
 	// 1769843323000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The action configuration of the automatic response rule.
+	// The configuration of the action executed by the automated response rule. For changeOwner, the owner is the numeric user ID of the RAM user. For addEventTag and deleteEventTag, the eventTag is a JSON array string.
 	//
 	// example:
 	//
 	// [{"actionType":"doPlaybook","playbookName":"block waf IP","playbookUuid":"system_aliyun_waf_whole_process_book","disposeParam":{"period":"7d"}}]
 	ResponseActionConfig *string `json:"ResponseActionConfig,omitempty" xml:"ResponseActionConfig,omitempty"`
-	// The action type of the automatic response rule. Valid values:
+	// The action type of the automated response rule. Valid values:
 	//
-	// - doPlaybook: Execute a playbook.
+	// - doPlaybook: Executes a playbook.
 	//
-	// - changeEventStatus: Update the event status.
+	// - changeEventStatus: Updates the event status.
 	//
-	// - changeThreatLevel: Update the event threat level.
+	// - changeThreatLevel: Updates the threat level of the event.
 	//
-	// - addEventTag: Add an event tag.
+	// - addEventTag: Adds an event tag.
 	//
-	// - deleteEventTag: Delete an event tag.
+	// - deleteEventTag: Deletes an event tag.
 	//
-	// - alertWhitelist: Add an alert to the whitelist.
+	// - alertWhitelist: Adds an alert to the whitelist.
+	//
+	// - changeOwner: Changes the event owner.
 	//
 	// example:
 	//
