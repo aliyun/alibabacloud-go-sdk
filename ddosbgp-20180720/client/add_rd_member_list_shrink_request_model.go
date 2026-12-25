@@ -14,7 +14,7 @@ type iAddRdMemberListShrinkRequest interface {
 }
 
 type AddRdMemberListShrinkRequest struct {
-	// The list of the members.
+	// The list of member accounts.
 	//
 	// This parameter is required.
 	MemberListShrink *string `json:"MemberList,omitempty" xml:"MemberList,omitempty"`

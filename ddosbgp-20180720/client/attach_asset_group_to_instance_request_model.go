@@ -18,13 +18,13 @@ type iAttachAssetGroupToInstanceRequest interface {
 }
 
 type AttachAssetGroupToInstanceRequest struct {
-	// The information about the asset to be associated.
+	// The information about the asset groups to associate.
 	//
 	// This parameter is required.
 	AssetGroupList []*AttachAssetGroupToInstanceRequestAssetGroupList `json:"AssetGroupList,omitempty" xml:"AssetGroupList,omitempty" type:"Repeated"`
-	// The ID of the instance to query.
+	// The ID of the purchased Anti-DDoS Origin instance with which you want to associate the asset group. The ID is prefixed with ddosbgp-cn-.
 	//
-	// > You can call the [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html) operation to query the IDs of all Anti-DDoS Origin instances of paid editions.
+	// > You can call the [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html) operation to query the IDs of existing instances. If no available instance is found, purchase an instance on the Anti-DDoS Origin 2.0 buy page first.
 	//
 	// This parameter is required.
 	//
@@ -32,9 +32,9 @@ type AttachAssetGroupToInstanceRequest struct {
 	//
 	// ddosbgp-cn-n6w1r7nz****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the region in which the instance resides.
+	// The region ID of the Anti-DDoS Origin instance.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) operation to query all region IDs supported by Anti-DDoS Origin.
 	//
 	// example:
 	//
@@ -91,13 +91,13 @@ func (s *AttachAssetGroupToInstanceRequest) Validate() error {
 }
 
 type AttachAssetGroupToInstanceRequestAssetGroupList struct {
-	// The UID of the member to which the asset belongs.
+	// The UID of the member accounts to which the asset group belongs.
 	//
 	// example:
 	//
 	// 1743970208320***
 	MemberUid *string `json:"MemberUid,omitempty" xml:"MemberUid,omitempty"`
-	// The ID of the asset that you want to add. If the asset is a Web Application Firewall (WAF) instance, specify the ID of the WAF instance.
+	// The ID of the asset instance to add. For WAF, this parameter specifies the WAF instance ID.
 	//
 	// This parameter is required.
 	//
@@ -105,7 +105,7 @@ type AttachAssetGroupToInstanceRequestAssetGroupList struct {
 	//
 	// waf-test-001
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The region ID of the asset.
+	// The region ID of the asset instance.
 	//
 	// This parameter is required.
 	//
@@ -113,7 +113,7 @@ type AttachAssetGroupToInstanceRequestAssetGroupList struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The type of the asset.
+	// The type of the asset group.
 	//
 	// This parameter is required.
 	//

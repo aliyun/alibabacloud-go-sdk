@@ -26,7 +26,7 @@ type DescribeNetworkLayerInterceptsResponseBody struct {
 	//
 	// 10
 	InterceptionRecordCount *int64 `json:"InterceptionRecordCount,omitempty" xml:"InterceptionRecordCount,omitempty"`
-	// The interception record details.
+	// The details of the interception records.
 	InterceptionRecords []*DescribeNetworkLayerInterceptsResponseBodyInterceptionRecords `json:"InterceptionRecords,omitempty" xml:"InterceptionRecords,omitempty" type:"Repeated"`
 	// Id of the request
 	//
@@ -34,7 +34,7 @@ type DescribeNetworkLayerInterceptsResponseBody struct {
 	//
 	// B4B379C2-9319-4C6B-B579-FE36831B09F4
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of interception log entries that match the current filter conditions.
+	// The total number of interception logs that meet the current filter conditions.
 	//
 	// example:
 	//
@@ -118,15 +118,15 @@ type DescribeNetworkLayerInterceptsResponseBodyInterceptionRecords struct {
 	//
 	// drop
 	InterceptAction *string `json:"InterceptAction,omitempty" xml:"InterceptAction,omitempty"`
-	// The number of interceptions within the specified time range.
+	// The number of interceptions between the start time and the end time.
 	//
 	// example:
 	//
 	// 1
 	InterceptCount *int64 `json:"InterceptCount,omitempty" xml:"InterceptCount,omitempty"`
-	// The interception end time.
+	// The end time of the interception.
 	//
-	//  > The value is a Unix/POSIX timestamp. Unit: seconds.
+	// > The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -138,9 +138,9 @@ type DescribeNetworkLayerInterceptsResponseBodyInterceptionRecords struct {
 	//
 	// dip_blacklist
 	InterceptModule *string `json:"InterceptModule,omitempty" xml:"InterceptModule,omitempty"`
-	// The interception start time.
+	// The start time of the interception.
 	//
-	// > The value is a Unix/POSIX timestamp. Unit: seconds.
+	// > The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -152,7 +152,7 @@ type DescribeNetworkLayerInterceptsResponseBodyInterceptionRecords struct {
 	//
 	// tcp
 	NetworkProtocol *string `json:"NetworkProtocol,omitempty" xml:"NetworkProtocol,omitempty"`
-	// The network protocol number. This is a standard network protocol number.
+	// The standard network protocol number.
 	//
 	// example:
 	//

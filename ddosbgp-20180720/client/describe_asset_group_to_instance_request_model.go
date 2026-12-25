@@ -15,6 +15,10 @@ type iDescribeAssetGroupToInstanceRequest interface {
 	GetMemberUid() *string
 	SetName(v string) *DescribeAssetGroupToInstanceRequest
 	GetName() *string
+	SetPageNo(v int32) *DescribeAssetGroupToInstanceRequest
+	GetPageNo() *int32
+	SetPageSize(v int32) *DescribeAssetGroupToInstanceRequest
+	GetPageSize() *int32
 	SetRegion(v string) *DescribeAssetGroupToInstanceRequest
 	GetRegion() *string
 	SetRegionId(v string) *DescribeAssetGroupToInstanceRequest
@@ -24,45 +28,57 @@ type iDescribeAssetGroupToInstanceRequest interface {
 }
 
 type DescribeAssetGroupToInstanceRequest struct {
-	// The ID of the instance to query.
+	// The ID of the Anti-DDoS Origin instance to query.
 	//
-	// > You can call the [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html) operation to query the IDs of all Anti-DDoS Origin instances of paid editions.
+	// > You can call [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html) to query the IDs of all Anti-DDoS Origin instances.
 	//
 	// example:
 	//
 	// ddosbgp-cn-7212zaa5v***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The UID of the member to which the asset belongs.
+	// The UID of the member accounts to which the asset group belongs.
 	//
 	// example:
 	//
 	// 170858869679****
 	MemberUid *string `json:"MemberUid,omitempty" xml:"MemberUid,omitempty"`
-	// The ID of the asset. If the asset is a Web Application Firewall (WAF) instance, specify the ID of the WAF instance.
+	// The name of the asset group. For WAF, this refers to the WAF instance ID.
 	//
 	// example:
 	//
 	// waf_v2_public_cn-lbj382l****
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The region ID of the asset.
+	// The page number.
+	//
+	// example:
+	//
+	// 1
+	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
+	// The number of records per page.
+	//
+	// example:
+	//
+	// 10
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The region ID of the asset instance.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The ID of the region in which the instance resides.
+	// The region ID of the Anti-DDoS Origin instance.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) operation to query the most recent region list.
+	// > You can call [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) to query all region IDs supported by Anti-DDoS Origin.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The type of the asset. Valid values:
+	// The type of the asset group. Valid values:
 	//
-	// - **waf**: WAF instance
+	// - **waf**: WAF assets
 	//
-	// - **ga**: Global Accelerator (GA) instance
+	// - **ga**: GA assets
 	//
 	// example:
 	//
@@ -90,6 +106,14 @@ func (s *DescribeAssetGroupToInstanceRequest) GetName() *string {
 	return s.Name
 }
 
+func (s *DescribeAssetGroupToInstanceRequest) GetPageNo() *int32 {
+	return s.PageNo
+}
+
+func (s *DescribeAssetGroupToInstanceRequest) GetPageSize() *int32 {
+	return s.PageSize
+}
+
 func (s *DescribeAssetGroupToInstanceRequest) GetRegion() *string {
 	return s.Region
 }
@@ -114,6 +138,16 @@ func (s *DescribeAssetGroupToInstanceRequest) SetMemberUid(v string) *DescribeAs
 
 func (s *DescribeAssetGroupToInstanceRequest) SetName(v string) *DescribeAssetGroupToInstanceRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *DescribeAssetGroupToInstanceRequest) SetPageNo(v int32) *DescribeAssetGroupToInstanceRequest {
+	s.PageNo = &v
+	return s
+}
+
+func (s *DescribeAssetGroupToInstanceRequest) SetPageSize(v int32) *DescribeAssetGroupToInstanceRequest {
+	s.PageSize = &v
 	return s
 }
 

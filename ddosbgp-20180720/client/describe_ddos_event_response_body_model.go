@@ -18,7 +18,7 @@ type iDescribeDdosEventResponseBody interface {
 }
 
 type DescribeDdosEventResponseBody struct {
-	// The details of the DDoS attack events.
+	// The list of DDoS attack event details.
 	Events []*DescribeDdosEventResponseBodyEvents `json:"Events,omitempty" xml:"Events,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//
@@ -83,7 +83,7 @@ func (s *DescribeDdosEventResponseBody) Validate() error {
 }
 
 type DescribeDdosEventResponseBodyEvents struct {
-	// The end time of the attack. The time is a UNIX timestamp in seconds.
+	// The end time of the attack. The value is a UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//
@@ -95,19 +95,19 @@ type DescribeDdosEventResponseBodyEvents struct {
 	//
 	// 47.89.XX.XX
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The traffic volume at the start of the attack. Unit: Mbit/s.
+	// The size of the request traffic at the start of the attack. Unit: Mbit/s.
 	//
 	// example:
 	//
 	// 0
 	Mbps *int32 `json:"Mbps,omitempty" xml:"Mbps,omitempty"`
-	// The packet rate at the start of the attack. Unit: pps.
+	// The number of packets at the start of the attack. Unit: pps.
 	//
 	// example:
 	//
 	// 456
 	Pps *int32 `json:"Pps,omitempty" xml:"Pps,omitempty"`
-	// The end time of the attack. The time is a UNIX timestamp in seconds.
+	// The start time of the attack. The value is a UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//
@@ -117,11 +117,11 @@ type DescribeDdosEventResponseBodyEvents struct {
 	//
 	// - **hole_begin**: Indicates that the attacked IP address is in the blackhole filtering status.
 	//
-	// - **hole_end**: Indicates that the attacked IP address is removed from the blackhole filtering status.
+	// - **hole_end**: Indicates that the attacked IP address is released from the blackhole filtering status.
 	//
-	// - **defense_begin**: Indicates that the system scrubs traffic.
+	// - **defense_begin**: Indicates that the system scrubs attack traffic.
 	//
-	// - **defense_end**: Indicates that the attack ends and the system scrubs traffic no more.
+	// - **defense_end**: Indicates that the system has finished scrubbing attack traffic.
 	//
 	// example:
 	//

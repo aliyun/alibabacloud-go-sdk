@@ -26,11 +26,11 @@ type DescribeDdosOriginInstanceBillRequest struct {
 	//
 	// 1711382399410
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Specifies whether to display billing details. Valid values:
+	// Specifies whether to display the bill details. Valid values:
 	//
-	// - **true**: Displays billing information.
+	// - **true**: displays the billing information.
 	//
-	// - **false**: Displays only global instance information without billing details.
+	// - **false**: displays only the global instance information and does not display the bill details.
 	//
 	// example:
 	//
@@ -44,19 +44,19 @@ type DescribeDdosOriginInstanceBillRequest struct {
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The bill type. Valid values:
 	//
-	// - **flow_cn**: clean traffic bill for EIPs with Anti-DDoS (Enhanced) enabled in the Chinese mainland.
+	// - **flow_cn**: bills for clean traffic of EIPs with Anti-DDoS (Enhanced) enabled in the Chinese mainland.
 	//
-	// - **flow_ov**: clean traffic bill for EIPs with Anti-DDoS (Enhanced) enabled outside the Chinese mainland.
+	// - **flow_ov**: bills for clean traffic of EIPs with Anti-DDoS (Enhanced) enabled outside the Chinese mainland.
 	//
-	// - **standard_assets_flow_cn**: clean traffic bill for Regular Alibaba Cloud services in the Chinese mainland.
+	// - **standard_assets_flow_cn**: bills for clean traffic of regular Alibaba Cloud services in the Chinese mainland.
 	//
-	// - **standard_assets_flow_ov**: clean traffic bill for Regular Alibaba Cloud services outside the Chinese mainland.
+	// - **standard_assets_flow_ov**: bills for clean traffic of regular Alibaba Cloud services outside the Chinese mainland.
 	//
-	// - **function**: feature activation bill.
+	// - **function**: bills for feature activation.
 	//
-	// - **ip_count**: protected IP address count bill.
+	// - **ip_count**: bills for the number of protected IP addresses.
 	//
-	// - **monthly_summary**: monthly summary bill.
+	// - **monthly_summary**: monthly summary bills.
 	//
 	// example:
 	//

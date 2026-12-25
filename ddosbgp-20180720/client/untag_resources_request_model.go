@@ -24,13 +24,13 @@ type iUntagResourcesRequest interface {
 }
 
 type UntagResourcesRequest struct {
-	// Specifies whether to remove all tags from the instances. Default value: No.
+	// Specifies whether to remove all tags from the instances. Default value: false.
 	//
 	// example:
 	//
 	// false
 	All *bool `json:"All,omitempty" xml:"All,omitempty"`
-	// The ID of the region in which the instances reside.
+	// The region ID of the Anti-DDoS Origin instance.
 	//
 	// This parameter is required.
 	//
@@ -44,15 +44,15 @@ type UntagResourcesRequest struct {
 	//
 	// test
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The IDs of the instances. Valid values of N: 0 to 49. You can specify up to 50 instances at a time. Example: ResourceId.0, ResourceId.1, ... , ResourceId.49.
+	// The instance ID of the Anti-DDoS Origin instance. The value of N ranges from 1 to 50. You can specify up to 50 instances. Example: ResourceId.1, ResourceId.2, ..., ResourceId.50.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// ddosbgp-cn-v0h1fmwbc024
+	// ["ddosbgp-cn-v0h1fmwbc024"]
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
-	// The resource type. Set the value to **INSTANCE**.
+	// The resource type. Valid values: **INSTANCE**.
 	//
 	// This parameter is required.
 	//
@@ -60,11 +60,11 @@ type UntagResourcesRequest struct {
 	//
 	// INSTANCE
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The keys of the tag that you want to remove. Valid values of N: 0 to 19. You can specify up to 20 tag keys at a time. Example: Tag.0.Key, Tag.1.Key, ... , Tag.19.Key.
+	// The keys of the tags to be removed. The value of N ranges from 0 to 19. You can specify up to 20 tag keys. Example: Tag.0.Key, Tag.1.Key, ..., Tag.19.Key.
 	//
 	// example:
 	//
-	// testKey1
+	// ["testKey1"]
 	TagKey []*string `json:"TagKey,omitempty" xml:"TagKey,omitempty" type:"Repeated"`
 }
 

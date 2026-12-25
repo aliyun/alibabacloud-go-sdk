@@ -48,7 +48,7 @@ type DescribeNetworkLayerInterceptsRequest struct {
 	//
 	// 8080
 	DestinationPort *int64 `json:"DestinationPort,omitempty" xml:"DestinationPort,omitempty"`
-	// The end time of the DDoS attack event to query. The value is a UNIX timestamp. Unit: seconds.
+	// The end time of the DDoS attack event to query. The value is a UNIX timestamp in seconds.
 	//
 	// This parameter is required.
 	//
@@ -76,19 +76,19 @@ type DescribeNetworkLayerInterceptsRequest struct {
 	//
 	// tcp
 	NetworkProtocol *string `json:"NetworkProtocol,omitempty" xml:"NetworkProtocol,omitempty"`
-	// The page number.
+	// The pagination information.
 	//
 	// example:
 	//
 	// 1
 	Page *int64 `json:"Page,omitempty" xml:"Page,omitempty"`
-	// The number of interception log entries per page in a paged query.
+	// Settings for the number of interception logs to return on each page during a paged query. This parameter is used for paging.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The network protocol number. This is a standard network protocol number.
+	// The standard network protocol number.
 	//
 	// example:
 	//
@@ -106,7 +106,7 @@ type DescribeNetworkLayerInterceptsRequest struct {
 	//
 	// 37.60.241.154
 	SrcIp *string `json:"SrcIp,omitempty" xml:"SrcIp,omitempty"`
-	// The start time of the DDoS attack event to query. The value is a UNIX timestamp. Unit: seconds.
+	// The start time of the DDoS attack event to query. The value is a UNIX timestamp in seconds.
 	//
 	// This parameter is required.
 	//

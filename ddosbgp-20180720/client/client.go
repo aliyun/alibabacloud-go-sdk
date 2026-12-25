@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("ddosbgp")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	client.EndpointMap = map[string]*string{
 		"cn-qingdao":                  dara.String("ddosbgp.aliyuncs.com"),
@@ -189,11 +197,13 @@ func (client *Client) AddIp(request *AddIpRequest) (_result *AddIpResponse, _err
 
 // Summary:
 //
-// Adds members to a resource directory.
+// Adds member accounts.
 //
 // Description:
 //
-// Only a delegated administrator account or the management account of a resource directory can be used to add members to the resource directory.
+// Only a delegated administrator account or a management account can add member accounts.
+//
+// Before you begin: The Uid in MemberList must be an account that has been added to the member tree of the current resource directory. You can call the ListAccounts API of Resource Manager to query the Uids of available member accounts.
 //
 // @param tmpReq - AddRdMemberListRequest
 //
@@ -243,11 +253,13 @@ func (client *Client) AddRdMemberListWithOptions(tmpReq *AddRdMemberListRequest,
 
 // Summary:
 //
-// Adds members to a resource directory.
+// Adds member accounts.
 //
 // Description:
 //
-// Only a delegated administrator account or the management account of a resource directory can be used to add members to the resource directory.
+// Only a delegated administrator account or a management account can add member accounts.
+//
+// Before you begin: The Uid in MemberList must be an account that has been added to the member tree of the current resource directory. You can call the ListAccounts API of Resource Manager to query the Uids of available member accounts.
 //
 // @param request - AddRdMemberListRequest
 //
@@ -265,7 +277,7 @@ func (client *Client) AddRdMemberList(request *AddRdMemberListRequest) (_result 
 
 // Summary:
 //
-// Associates an asset with an Anti-DDoS Origin instance of a paid edition.
+// Associates an asset group with an Anti-DDoS Origin instance.
 //
 // @param tmpReq - AttachAssetGroupToInstanceRequest
 //
@@ -323,7 +335,7 @@ func (client *Client) AttachAssetGroupToInstanceWithOptions(tmpReq *AttachAssetG
 
 // Summary:
 //
-// Associates an asset with an Anti-DDoS Origin instance of a paid edition.
+// Associates an asset group with an Anti-DDoS Origin instance.
 //
 // @param request - AttachAssetGroupToInstanceRequest
 //
@@ -957,7 +969,7 @@ func (client *Client) DeleteRdMemberList(request *DeleteRdMemberListRequest) (_r
 
 // Summary:
 //
-// Queries the association between an asset and an Anti-DDoS Origin instance of a paid edition.
+// Queries the association between asset groups and Anti-DDoS Origin instances.
 //
 // @param request - DescribeAssetGroupRequest
 //
@@ -974,6 +986,14 @@ func (client *Client) DescribeAssetGroupWithOptions(request *DescribeAssetGroupR
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Name) {
 		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.PageNo) {
+		query["PageNo"] = request.PageNo
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
 	}
 
 	if !dara.IsNil(request.Region) {
@@ -1013,7 +1033,7 @@ func (client *Client) DescribeAssetGroupWithOptions(request *DescribeAssetGroupR
 
 // Summary:
 //
-// Queries the association between an asset and an Anti-DDoS Origin instance of a paid edition.
+// Queries the association between asset groups and Anti-DDoS Origin instances.
 //
 // @param request - DescribeAssetGroupRequest
 //
@@ -1031,7 +1051,7 @@ func (client *Client) DescribeAssetGroup(request *DescribeAssetGroupRequest) (_r
 
 // Summary:
 //
-// Queries the association between an asset and an Anti-DDoS Origin instance of a paid edition.
+// Queries the association between asset groups and Anti-DDoS Origin instances.
 //
 // @param request - DescribeAssetGroupToInstanceRequest
 //
@@ -1056,6 +1076,14 @@ func (client *Client) DescribeAssetGroupToInstanceWithOptions(request *DescribeA
 
 	if !dara.IsNil(request.Name) {
 		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.PageNo) {
+		query["PageNo"] = request.PageNo
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
 	}
 
 	if !dara.IsNil(request.Region) {
@@ -1095,7 +1123,7 @@ func (client *Client) DescribeAssetGroupToInstanceWithOptions(request *DescribeA
 
 // Summary:
 //
-// Queries the association between an asset and an Anti-DDoS Origin instance of a paid edition.
+// Queries the association between asset groups and Anti-DDoS Origin instances.
 //
 // @param request - DescribeAssetGroupToInstanceRequest
 //
@@ -1117,11 +1145,11 @@ func (client *Client) DescribeAssetGroupToInstance(request *DescribeAssetGroupTo
 //
 // Description:
 //
-// You can invoke this operation to perform a paged query for the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance. The paging result includes the start and end time of the attack, the attacked IP address, and the event status.
+// You can invoke this operation to perform a paged query for the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance. The paging feature returns details such as the start and end time of the attack, the attacked IP address, and the event status.
 //
-// ### QPS limits
+// ### QPS limit
 //
-// The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+// The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
 //
 // @param request - DescribeDdosEventRequest
 //
@@ -1197,11 +1225,11 @@ func (client *Client) DescribeDdosEventWithOptions(request *DescribeDdosEventReq
 //
 // Description:
 //
-// You can invoke this operation to perform a paged query for the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance. The paging result includes the start and end time of the attack, the attacked IP address, and the event status.
+// You can invoke this operation to perform a paged query for the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance. The paging feature returns details such as the start and end time of the attack, the attacked IP address, and the event status.
 //
-// ### QPS limits
+// ### QPS limit
 //
-// The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+// The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
 //
 // @param request - DescribeDdosEventRequest
 //
@@ -1219,11 +1247,11 @@ func (client *Client) DescribeDdosEvent(request *DescribeDdosEventRequest) (_res
 
 // Summary:
 //
-// Queries the pay-as-you-go billing information of an Anti-DDoS Origin instance.
+// Queries the pay-as-you-go billing information of Anti-DDoS Origin instances.
 //
 // Description:
 //
-// This operation is used to perform a paged query of the billing details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account. The billing details include instance IDs, validity periods, and statuses. Paging is supported for this query.
+// Queries the billing details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by using paging, such as the instance IDs, validity periods, and statuses.
 //
 // @param request - DescribeDdosOriginInstanceBillRequest
 //
@@ -1279,11 +1307,11 @@ func (client *Client) DescribeDdosOriginInstanceBillWithOptions(request *Describ
 
 // Summary:
 //
-// Queries the pay-as-you-go billing information of an Anti-DDoS Origin instance.
+// Queries the pay-as-you-go billing information of Anti-DDoS Origin instances.
 //
 // Description:
 //
-// This operation is used to perform a paged query of the billing details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account. The billing details include instance IDs, validity periods, and statuses. Paging is supported for this query.
+// Queries the billing details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by using paging, such as the instance IDs, validity periods, and statuses.
 //
 // @param request - DescribeDdosOriginInstanceBillRequest
 //
@@ -1301,15 +1329,15 @@ func (client *Client) DescribeDdosOriginInstanceBill(request *DescribeDdosOrigin
 
 // Summary:
 //
-// Queries the number of assets that are assigned public IP addresses in abnormal states and the number of Anti-DDoS Origin instances that are about to expire in a specified region.
+// Queries the number of assets that are assigned public IP addresses with abnormal status and the number of Anti-DDoS Origin instances that are about to expire in a specified region.
 //
 // Description:
 //
-// This operation queries the number of abnormal IP addresses (such as those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as a cloud server ECS instance, a Server Load Balancer (SLB) instance, and an elastic IP address (EIP)) and the number of Anti-DDoS Origin instances that are about to expire (with a remaining validity period of less than 7 calendar days) in a specified region.
+// This operation queries the number of abnormal IP addresses (for example, those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as cloud server ECS instances, Server Load Balancer (SLB) instances, and Elastic IP Address (EIP) instances) in a specified region, as well as the number of Anti-DDoS Origin instances that are about to expire (with a remaining validity period of less than 7 calendar days).
 //
 // ### QPS limit
 //
-// The queries per second (QPS) limit for a single user is 10 calls per second. If you invoke the API and exceed the limit, your requests are throttled, which may affect your services. Invoke the API at a reasonable rate.
+// The queries per second (QPS) limit on this operation is 10 invocations per second per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.
 //
 // @param request - DescribeExcpetionCountRequest
 //
@@ -1357,15 +1385,15 @@ func (client *Client) DescribeExcpetionCountWithOptions(request *DescribeExcpeti
 
 // Summary:
 //
-// Queries the number of assets that are assigned public IP addresses in abnormal states and the number of Anti-DDoS Origin instances that are about to expire in a specified region.
+// Queries the number of assets that are assigned public IP addresses with abnormal status and the number of Anti-DDoS Origin instances that are about to expire in a specified region.
 //
 // Description:
 //
-// This operation queries the number of abnormal IP addresses (such as those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as a cloud server ECS instance, a Server Load Balancer (SLB) instance, and an elastic IP address (EIP)) and the number of Anti-DDoS Origin instances that are about to expire (with a remaining validity period of less than 7 calendar days) in a specified region.
+// This operation queries the number of abnormal IP addresses (for example, those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as cloud server ECS instances, Server Load Balancer (SLB) instances, and Elastic IP Address (EIP) instances) in a specified region, as well as the number of Anti-DDoS Origin instances that are about to expire (with a remaining validity period of less than 7 calendar days).
 //
 // ### QPS limit
 //
-// The queries per second (QPS) limit for a single user is 10 calls per second. If you invoke the API and exceed the limit, your requests are throttled, which may affect your services. Invoke the API at a reasonable rate.
+// The queries per second (QPS) limit on this operation is 10 invocations per second per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.
 //
 // @param request - DescribeExcpetionCountRequest
 //
@@ -1387,11 +1415,11 @@ func (client *Client) DescribeExcpetionCount(request *DescribeExcpetionCountRequ
 //
 // Description:
 //
-// This operation is used to query the details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by paging, such as instance IDs, validity periods, and statuses.
+// This operation performs a paged query to retrieve the details of all Anti-DDoS Origin instances within the current Alibaba Cloud account. During paging, you can retrieve details such as the instance ID, expiration time, and status.
 //
-// ### QPS limit
+// ### QPS limits
 //
-// The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.
+// The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API requests are throttled, which may affect your services. Invoke the API at a reasonable rate.
 //
 // @param request - DescribeInstanceListRequest
 //
@@ -1487,11 +1515,11 @@ func (client *Client) DescribeInstanceListWithOptions(request *DescribeInstanceL
 //
 // Description:
 //
-// This operation is used to query the details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by paging, such as instance IDs, validity periods, and statuses.
+// This operation performs a paged query to retrieve the details of all Anti-DDoS Origin instances within the current Alibaba Cloud account. During paging, you can retrieve details such as the instance ID, expiration time, and status.
 //
-// ### QPS limit
+// ### QPS limits
 //
-// The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.
+// The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API requests are throttled, which may affect your services. Invoke the API at a reasonable rate.
 //
 // @param request - DescribeInstanceListRequest
 //
@@ -1579,15 +1607,15 @@ func (client *Client) DescribeInstanceSpecs(request *DescribeInstanceSpecsReques
 
 // Summary:
 //
-// Queries the network-layer interception records of Anti-DDoS Origin instances.
+// Queries the network-layer interception records of Anti-DDoS Origin.
 //
 // Description:
 //
-// This operation is used to query the details of Layer 3 and Layer 4 packet interception records for all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by using paging.
+// This operation performs a paged query to retrieve the details of Layer 3 and Layer 4 packet interception records for all Anti-DDoS Origin instances owned by the current Alibaba Cloud account. This operation supports paging.
 //
-// ### QPS limit
+// ### Rate limit
 //
-// The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API invoke is throttled, which may affect your business. Invoke this operation at an appropriate frequency.
+// The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, the system throttles your requests when you invoke the API, which may affect your services. Invoke this operation at a reasonable frequency.
 //
 // @param request - DescribeNetworkLayerInterceptsRequest
 //
@@ -1675,15 +1703,15 @@ func (client *Client) DescribeNetworkLayerInterceptsWithOptions(request *Describ
 
 // Summary:
 //
-// Queries the network-layer interception records of Anti-DDoS Origin instances.
+// Queries the network-layer interception records of Anti-DDoS Origin.
 //
 // Description:
 //
-// This operation is used to query the details of Layer 3 and Layer 4 packet interception records for all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by using paging.
+// This operation performs a paged query to retrieve the details of Layer 3 and Layer 4 packet interception records for all Anti-DDoS Origin instances owned by the current Alibaba Cloud account. This operation supports paging.
 //
-// ### QPS limit
+// ### Rate limit
 //
-// The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API invoke is throttled, which may affect your business. Invoke this operation at an appropriate frequency.
+// The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, the system throttles your requests when you invoke the API, which may affect your services. Invoke this operation at a reasonable frequency.
 //
 // @param request - DescribeNetworkLayerInterceptsRequest
 //
@@ -3116,7 +3144,15 @@ func (client *Client) ModifyRemark(request *ModifyRemarkRequest) (_result *Modif
 
 // Summary:
 //
-// Migrates protected IP addresses from an Anti-DDoS Origin instance.
+// Migrates the IP addresses of protected objects from an Anti-DDoS Origin instance.
+//
+// Description:
+//
+// ## Before you begin
+//
+// Before you call this operation, make sure that you have purchased an Anti-DDoS Origin instance.
+//
+// If no instance is found when you call [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html), go to the [Anti-DDoS Origin 2.0 buy page](https://common-buy.aliyun.com/?commodityCode=ddos_originpre_public_cn) to purchase an instance.
 //
 // @param request - MoveIpRequest
 //
@@ -3172,7 +3208,15 @@ func (client *Client) MoveIpWithOptions(request *MoveIpRequest, runtime *dara.Ru
 
 // Summary:
 //
-// Migrates protected IP addresses from an Anti-DDoS Origin instance.
+// Migrates the IP addresses of protected objects from an Anti-DDoS Origin instance.
+//
+// Description:
+//
+// ## Before you begin
+//
+// Before you call this operation, make sure that you have purchased an Anti-DDoS Origin instance.
+//
+// If no instance is found when you call [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html), go to the [Anti-DDoS Origin 2.0 buy page](https://common-buy.aliyun.com/?commodityCode=ddos_originpre_public_cn) to purchase an instance.
 //
 // @param request - MoveIpRequest
 //
@@ -3326,15 +3370,15 @@ func (client *Client) ReleaseDdosOriginInstance(request *ReleaseDdosOriginInstan
 
 // Summary:
 //
-// Add tags to Anti-DDoS Origin instances.
+// Attaches tags to specified Anti-DDoS Origin instances.
 //
 // Description:
 //
-// You can call the TagResources operation to add tags to instances.
+// This operation attaches tags to one or more Anti-DDoS Origin instances.
 //
-// ### Limit
+// ### QPS limits
 //
-// You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
 //
 // @param request - TagResourcesRequest
 //
@@ -3394,15 +3438,15 @@ func (client *Client) TagResourcesWithOptions(request *TagResourcesRequest, runt
 
 // Summary:
 //
-// Add tags to Anti-DDoS Origin instances.
+// Attaches tags to specified Anti-DDoS Origin instances.
 //
 // Description:
 //
-// You can call the TagResources operation to add tags to instances.
+// This operation attaches tags to one or more Anti-DDoS Origin instances.
 //
-// ### Limit
+// ### QPS limits
 //
-// You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
 //
 // @param request - TagResourcesRequest
 //
@@ -3420,7 +3464,7 @@ func (client *Client) TagResources(request *TagResourcesRequest) (_result *TagRe
 
 // Summary:
 //
-// Removes tags from Anti-DDoS Origin instances.
+// Removes tags from specified resources (Anti-DDoS Origin instances). Before you call this operation, make sure that the target instance is in the normal state (the value of the Status field is not 3). You can still query the tags of released instances (Status=3) by calling ListTagResources, but you cannot modify the tags by calling UntagResources or TagResources. You can call DescribeInstanceList or DescribeDdosOriginInstanceBill to view the Status field and confirm the instance status.
 //
 // @param request - UntagResourcesRequest
 //
@@ -3484,7 +3528,7 @@ func (client *Client) UntagResourcesWithOptions(request *UntagResourcesRequest, 
 
 // Summary:
 //
-// Removes tags from Anti-DDoS Origin instances.
+// Removes tags from specified resources (Anti-DDoS Origin instances). Before you call this operation, make sure that the target instance is in the normal state (the value of the Status field is not 3). You can still query the tags of released instances (Status=3) by calling ListTagResources, but you cannot modify the tags by calling UntagResources or TagResources. You can call DescribeInstanceList or DescribeDdosOriginInstanceBill to view the Status field and confirm the instance status.
 //
 // @param request - UntagResourcesRequest
 //

@@ -14,7 +14,7 @@ type iAddRdMemberListRequest interface {
 }
 
 type AddRdMemberListRequest struct {
-	// The list of the members.
+	// The list of member accounts.
 	//
 	// This parameter is required.
 	MemberList []*AddRdMemberListRequestMemberList `json:"MemberList,omitempty" xml:"MemberList,omitempty" type:"Repeated"`
@@ -51,7 +51,7 @@ func (s *AddRdMemberListRequest) Validate() error {
 }
 
 type AddRdMemberListRequestMemberList struct {
-	// The Alibaba Cloud account ID of the member.
+	// The ID of the member account. The account must have been added to the member tree of the current resource directory. You can call the ListAccounts API of Resource Manager to query the Uids of available member accounts.
 	//
 	// example:
 	//

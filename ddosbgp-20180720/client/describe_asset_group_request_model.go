@@ -11,6 +11,10 @@ type iDescribeAssetGroupRequest interface {
 	GoString() string
 	SetName(v string) *DescribeAssetGroupRequest
 	GetName() *string
+	SetPageNo(v int32) *DescribeAssetGroupRequest
+	GetPageNo() *int32
+	SetPageSize(v int32) *DescribeAssetGroupRequest
+	GetPageSize() *int32
 	SetRegion(v string) *DescribeAssetGroupRequest
 	GetRegion() *string
 	SetRegionId(v string) *DescribeAssetGroupRequest
@@ -20,13 +24,25 @@ type iDescribeAssetGroupRequest interface {
 }
 
 type DescribeAssetGroupRequest struct {
-	// The ID of the asset. If the asset is a Web Application Firewall (WAF) instance, specify the ID of the WAF instance.
+	// The name of the asset group. For WAF, this parameter specifies the WAF instance ID.
 	//
 	// example:
 	//
 	// waf_v2_public_cn-lbj382l****
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The region ID of the asset.
+	// The page number.
+	//
+	// example:
+	//
+	// 1
+	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
+	// The number of entries to return on each page.
+	//
+	// example:
+	//
+	// 10
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The region ID of the asset instance.
 	//
 	// This parameter is required.
 	//
@@ -34,19 +50,19 @@ type DescribeAssetGroupRequest struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The ID of the region in which the instance resides.
+	// The region ID of the Anti-DDoS Origin instance.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) operation to query the most recent region list.
+	// > You can call [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) to query all region IDs supported by Anti-DDoS Origin.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The type of the asset. Valid values:
+	// The type of the asset group. Valid values:
 	//
-	// - **waf**: WAF instance
+	// - **waf**: WAF assets.
 	//
-	// - **ga**: Global Accelerator (GA) instance
+	// - **ga**: Global Accelerator (GA) assets.
 	//
 	// This parameter is required.
 	//
@@ -68,6 +84,14 @@ func (s *DescribeAssetGroupRequest) GetName() *string {
 	return s.Name
 }
 
+func (s *DescribeAssetGroupRequest) GetPageNo() *int32 {
+	return s.PageNo
+}
+
+func (s *DescribeAssetGroupRequest) GetPageSize() *int32 {
+	return s.PageSize
+}
+
 func (s *DescribeAssetGroupRequest) GetRegion() *string {
 	return s.Region
 }
@@ -82,6 +106,16 @@ func (s *DescribeAssetGroupRequest) GetType() *string {
 
 func (s *DescribeAssetGroupRequest) SetName(v string) *DescribeAssetGroupRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *DescribeAssetGroupRequest) SetPageNo(v int32) *DescribeAssetGroupRequest {
+	s.PageNo = &v
+	return s
+}
+
+func (s *DescribeAssetGroupRequest) SetPageSize(v int32) *DescribeAssetGroupRequest {
+	s.PageSize = &v
 	return s
 }
 

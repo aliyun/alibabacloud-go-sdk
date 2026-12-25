@@ -83,45 +83,51 @@ func (s *DescribeInstanceListResponseBody) Validate() error {
 }
 
 type DescribeInstanceListResponseBodyInstanceList struct {
-	// The automatic binding condition.
+	// Specifies whether the instance is an Agentic instance.
+	//
+	// example:
+	//
+	// 2
+	AgenticSpec *int32 `json:"AgenticSpec,omitempty" xml:"AgenticSpec,omitempty"`
+	// The conditions for automatic association.
 	AutoProtectCondition *DescribeInstanceListResponseBodyInstanceListAutoProtectCondition `json:"AutoProtectCondition,omitempty" xml:"AutoProtectCondition,omitempty" type:"Struct"`
-	// Indicates whether auto-renewal is enabled for the instance. Valid values:
+	// Specifies whether auto-renewal is enabled for the instance. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enabled.
 	//
-	// - **false**: Disabled.
+	// - **false**: disabled.
 	//
 	// example:
 	//
 	// false
 	AutoRenewal *bool `json:"AutoRenewal,omitempty" xml:"AutoRenewal,omitempty"`
-	// The number of IP addresses that are in blackhole filtering status among the assets that are assigned public IP addresses protected by the instance.
+	// The number of assets that are assigned public IP addresses and protected by the instance that are in the blackhole filtering status.
 	//
-	// > You can invoke [DeleteBlackhole](https://help.aliyun.com/document_detail/118692.html) to deactivate blackhole filtering for a single protected IP address.
+	// > You can invoke the [DeleteBlackhole](https://help.aliyun.com/document_detail/118692.html) operation to deactivate the blackhole filtering status for a single protected IP address.
 	//
 	// example:
 	//
 	// 0
 	BlackholdingCount *string `json:"BlackholdingCount,omitempty" xml:"BlackholdingCount,omitempty"`
-	// The commodity type of the instance.
+	// The commodity type of the instance. Valid values:
 	//
-	// - **ddos_ddosorigin_public_cn**: Anti-DDoS Origin 2.0 (Pay-as-you-go) China site.
+	// - **ddos_ddosorigin_public_cn**: Anti-DDoS Origin 2.0 (Pay-as-you-go) on the Alibaba Cloud China site.
 	//
-	// - **ddos_ddosorigin_public_intl**: Anti-DDoS Origin 2.0 (Pay-as-you-go) International site.
+	// - **ddos_ddosorigin_public_intl**: Anti-DDoS Origin 2.0 (Pay-as-you-go) on the Alibaba Cloud International site.
 	//
 	// example:
 	//
 	// ddos_ddosorigin_public_cn
 	CommodityType *string `json:"CommodityType,omitempty" xml:"CommodityType,omitempty"`
-	// The asset overwrite type of the instance.
+	// The Asset overwrite type of the instance. Valid values:
 	//
-	// - **1**: Supports assets that are assigned public IP addresses in multiple regions globally.
+	// - **1**: assets that are assigned public IP addresses across multiple regions worldwide.
 	//
-	// - **2**: Supports assets that are assigned public IP addresses in multiple regions in the Chinese mainland.
+	// - **2**: assets that are assigned public IP addresses across multiple regions in the Chinese mainland.
 	//
-	// - **3**: Supports assets that are assigned public IP addresses in multiple regions outside the Chinese mainland.
+	// - **3**: assets that are assigned public IP addresses across multiple regions outside the Chinese mainland.
 	//
-	// - **4**: Supports assets that are assigned public IP addresses in a single region globally.
+	// - **4**: assets that are assigned public IP addresses in a single region worldwide.
 	//
 	// example:
 	//
@@ -129,21 +135,21 @@ type DescribeInstanceListResponseBodyInstanceList struct {
 	CoverageType *int32 `json:"CoverageType,omitempty" xml:"CoverageType,omitempty"`
 	// The overdue payment status. Valid values:
 	//
-	// - **0**: No overdue payment.
+	// - **0**: no overdue payments.
 	//
-	// - **1**: Overdue payment.
+	// - **1**: overdue payment.
 	//
 	// example:
 	//
 	// 0
 	DebtStatus *int64 `json:"DebtStatus,omitempty" xml:"DebtStatus,omitempty"`
-	// The expiration time of the instance. The value is a UNIX timestamp. Unit: milliseconds.
+	// The expiration time of the instance. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1640275200000
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The purchase time of the instance. The value is a UNIX timestamp. Unit: milliseconds.
+	// The purchase time of the instance. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -155,11 +161,11 @@ type DescribeInstanceListResponseBodyInstanceList struct {
 	//
 	// ddosbgp-cn-oew1pjrk****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The mitigation plan type of the instance. Valid values:
+	// The protection plan type of the instance. Valid values:
 	//
-	// - **0**: Professional.
+	// - **0**: Professional Edition.
 	//
-	// - **1**: Enterprise.
+	// - **1**: Enterprise Edition.
 	//
 	// example:
 	//
@@ -167,27 +173,27 @@ type DescribeInstanceListResponseBodyInstanceList struct {
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
 	// The protocol type of the IP assets protected by the instance. Valid values:
 	//
-	// - **IPv4**: IPv4 protocol.
+	// - **IPv4**: IPv4.
 	//
-	// - **IPv6**: IPv6 protocol.
+	// - **IPv6**: IPv6.
 	//
 	// example:
 	//
 	// IPv4
 	IpType *string `json:"IpType,omitempty" xml:"IpType,omitempty"`
-	// The full logs property.
+	// The properties of full logs.
 	//
 	// example:
 	//
-	// {\\"mitigationAnalysis\\":\\"on\\",\\"mitigationAnalysisCapacity\\":1,\\"ttl\\":180}
+	// {\"mitigationAnalysis\":\"on\",\"mitigationAnalysisCapacity\":1,\"ttl\":180}
 	LogExt *string `json:"LogExt,omitempty" xml:"LogExt,omitempty"`
-	// The type of the cloud service associated with the instance. This parameter is not returned by default. It is returned only when the Anti-DDoS Origin instance is created by another cloud service, with the corresponding cloud service code.
+	// The type of the cloud service associated with the instance. By default, this parameter is not returned. This parameter is returned only when the Anti-DDoS Origin instance is created by using another cloud service. In this case, the code of the cloud service is returned.
 	//
 	// Valid values:
 	//
-	// - **gamebox**: The Anti-DDoS Origin instance is created by Game Security Box.
+	// - **gamebox**: The Anti-DDoS Origin instance is created by using the Game Security Box service.
 	//
-	// - **eip**: The Anti-DDoS Origin instance is created by an EIP with Anti-DDoS (Enhanced) enabled.
+	// - **eip**: The Anti-DDoS Origin instance is created by using an Elastic IP Address (EIP) with Anti-DDoS (Enhanced) enabled.
 	//
 	// example:
 	//
@@ -199,7 +205,7 @@ type DescribeInstanceListResponseBodyInstanceList struct {
 	//
 	// test
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
@@ -207,11 +213,11 @@ type DescribeInstanceListResponseBodyInstanceList struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The status of the instance. Valid values:
 	//
-	// - **1**: Normal.
+	// - **1**: normal.
 	//
-	// - **2**: Expired.
+	// - **2**: expired.
 	//
-	// - **3**: Released.
+	// - **3**: released.
 	//
 	// example:
 	//
@@ -225,6 +231,10 @@ func (s DescribeInstanceListResponseBodyInstanceList) String() string {
 
 func (s DescribeInstanceListResponseBodyInstanceList) GoString() string {
 	return s.String()
+}
+
+func (s *DescribeInstanceListResponseBodyInstanceList) GetAgenticSpec() *int32 {
+	return s.AgenticSpec
 }
 
 func (s *DescribeInstanceListResponseBodyInstanceList) GetAutoProtectCondition() *DescribeInstanceListResponseBodyInstanceListAutoProtectCondition {
@@ -289,6 +299,11 @@ func (s *DescribeInstanceListResponseBodyInstanceList) GetResourceGroupId() *str
 
 func (s *DescribeInstanceListResponseBodyInstanceList) GetStatus() *string {
 	return s.Status
+}
+
+func (s *DescribeInstanceListResponseBodyInstanceList) SetAgenticSpec(v int32) *DescribeInstanceListResponseBodyInstanceList {
+	s.AgenticSpec = &v
+	return s
 }
 
 func (s *DescribeInstanceListResponseBodyInstanceList) SetAutoProtectCondition(v *DescribeInstanceListResponseBodyInstanceListAutoProtectCondition) *DescribeInstanceListResponseBodyInstanceList {
@@ -381,7 +396,7 @@ func (s *DescribeInstanceListResponseBodyInstanceList) Validate() error {
 }
 
 type DescribeInstanceListResponseBodyInstanceListAutoProtectCondition struct {
-	// The events on which automatic binding is based.
+	// The events based on which automatic association is triggered.
 	Events []*string `json:"Events,omitempty" xml:"Events,omitempty" type:"Repeated"`
 }
 
