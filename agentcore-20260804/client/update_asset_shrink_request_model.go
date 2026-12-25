@@ -14,7 +14,7 @@ type iUpdateAssetShrinkRequest interface {
 }
 
 type UpdateAssetShrinkRequest struct {
-	// Provide at least one of the following: name, enabled, metadata, or chunkConfiguration.
+	// At least one of the following fields must be provided: name, enabled, metadata, or chunkConfiguration.
 	//
 	// This parameter is required.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`

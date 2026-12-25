@@ -132,6 +132,12 @@ type GetAssetResponseBodyData struct {
 	//
 	// asset-001
 	AssetId *string `json:"assetId,omitempty" xml:"assetId,omitempty"`
+	// 当前已发布的音频片段数量。
+	//
+	// example:
+	//
+	// 0
+	AudioChunkCount *int32 `json:"audioChunkCount,omitempty" xml:"audioChunkCount,omitempty"`
 	// The effective chunking configuration used for processing this asset. Explicitly uploaded configurations take precedence over the knowledge base default values. Subsequent modifications to the knowledge base configuration do not change this snapshot.
 	ChunkConfiguration *GetAssetResponseBodyDataChunkConfiguration `json:"chunkConfiguration,omitempty" xml:"chunkConfiguration,omitempty" type:"Struct"`
 	// The total number of chunks in the currently published result. This value is 0 before the first publication. During re-chunking or editing, it still counts the published result.
@@ -152,6 +158,12 @@ type GetAssetResponseBodyData struct {
 	//
 	// 2026-10-27T02:00:00Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
+	// 音频或视频总时长，单位为毫秒。
+	//
+	// example:
+	//
+	// 3600000
+	DurationMs *int64 `json:"durationMs,omitempty" xml:"durationMs,omitempty"`
 	// Specifies whether the asset is enabled. If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.
 	//
 	// example:
@@ -164,6 +176,12 @@ type GetAssetResponseBodyData struct {
 	//
 	// guide.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
+	// 当前已发布结果中独立图片和文档内嵌图片的切片数。无已发布图片时为 0。
+	//
+	// example:
+	//
+	// 2
+	ImageChunkCount *int32 `json:"imageChunkCount,omitempty" xml:"imageChunkCount,omitempty"`
 	// The knowledge base to which the asset belongs.
 	//
 	// example:
@@ -220,12 +238,24 @@ type GetAssetResponseBodyData struct {
 	//
 	// PROCESSING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// 当前已发布的资产标签，未打标签时为空数组。
+	//
+	// example:
+	//
+	// ["设备维护"]
+	Tags []*string `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
 	// The creation time in ISO 8601 UTC format.
 	//
 	// example:
 	//
 	// 2026-10-27T02:05:00Z
 	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
+	// 已发布的视频片段数量，代表帧不单独计数。
+	//
+	// example:
+	//
+	// 120
+	VideoChunkCount *int32 `json:"videoChunkCount,omitempty" xml:"videoChunkCount,omitempty"`
 	// The workspace to which the asset belongs.
 	//
 	// example:
@@ -246,6 +276,10 @@ func (s *GetAssetResponseBodyData) GetAssetId() *string {
 	return s.AssetId
 }
 
+func (s *GetAssetResponseBodyData) GetAudioChunkCount() *int32 {
+	return s.AudioChunkCount
+}
+
 func (s *GetAssetResponseBodyData) GetChunkConfiguration() *GetAssetResponseBodyDataChunkConfiguration {
 	return s.ChunkConfiguration
 }
@@ -262,12 +296,20 @@ func (s *GetAssetResponseBodyData) GetCreatedAt() *string {
 	return s.CreatedAt
 }
 
+func (s *GetAssetResponseBodyData) GetDurationMs() *int64 {
+	return s.DurationMs
+}
+
 func (s *GetAssetResponseBodyData) GetEnabled() *bool {
 	return s.Enabled
 }
 
 func (s *GetAssetResponseBodyData) GetFileName() *string {
 	return s.FileName
+}
+
+func (s *GetAssetResponseBodyData) GetImageChunkCount() *int32 {
+	return s.ImageChunkCount
 }
 
 func (s *GetAssetResponseBodyData) GetKnowledgeBaseId() *string {
@@ -310,8 +352,16 @@ func (s *GetAssetResponseBodyData) GetStatus() *string {
 	return s.Status
 }
 
+func (s *GetAssetResponseBodyData) GetTags() []*string {
+	return s.Tags
+}
+
 func (s *GetAssetResponseBodyData) GetUpdatedAt() *string {
 	return s.UpdatedAt
+}
+
+func (s *GetAssetResponseBodyData) GetVideoChunkCount() *int32 {
+	return s.VideoChunkCount
 }
 
 func (s *GetAssetResponseBodyData) GetWorkspaceId() *string {
@@ -320,6 +370,11 @@ func (s *GetAssetResponseBodyData) GetWorkspaceId() *string {
 
 func (s *GetAssetResponseBodyData) SetAssetId(v string) *GetAssetResponseBodyData {
 	s.AssetId = &v
+	return s
+}
+
+func (s *GetAssetResponseBodyData) SetAudioChunkCount(v int32) *GetAssetResponseBodyData {
+	s.AudioChunkCount = &v
 	return s
 }
 
@@ -343,6 +398,11 @@ func (s *GetAssetResponseBodyData) SetCreatedAt(v string) *GetAssetResponseBodyD
 	return s
 }
 
+func (s *GetAssetResponseBodyData) SetDurationMs(v int64) *GetAssetResponseBodyData {
+	s.DurationMs = &v
+	return s
+}
+
 func (s *GetAssetResponseBodyData) SetEnabled(v bool) *GetAssetResponseBodyData {
 	s.Enabled = &v
 	return s
@@ -350,6 +410,11 @@ func (s *GetAssetResponseBodyData) SetEnabled(v bool) *GetAssetResponseBodyData 
 
 func (s *GetAssetResponseBodyData) SetFileName(v string) *GetAssetResponseBodyData {
 	s.FileName = &v
+	return s
+}
+
+func (s *GetAssetResponseBodyData) SetImageChunkCount(v int32) *GetAssetResponseBodyData {
+	s.ImageChunkCount = &v
 	return s
 }
 
@@ -403,8 +468,18 @@ func (s *GetAssetResponseBodyData) SetStatus(v string) *GetAssetResponseBodyData
 	return s
 }
 
+func (s *GetAssetResponseBodyData) SetTags(v []*string) *GetAssetResponseBodyData {
+	s.Tags = v
+	return s
+}
+
 func (s *GetAssetResponseBodyData) SetUpdatedAt(v string) *GetAssetResponseBodyData {
 	s.UpdatedAt = &v
+	return s
+}
+
+func (s *GetAssetResponseBodyData) SetVideoChunkCount(v int32) *GetAssetResponseBodyData {
+	s.VideoChunkCount = &v
 	return s
 }
 

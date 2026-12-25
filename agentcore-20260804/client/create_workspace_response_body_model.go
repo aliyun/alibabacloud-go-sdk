@@ -130,7 +130,7 @@ func (s *CreateWorkspaceResponseBody) Validate() error {
 }
 
 type CreateWorkspaceResponseBodyData struct {
-	// The AI Registry namespace ID. This value is returned after the related resources are bound and may be empty during initialization.
+	// The AI Registry namespace ID. This value is returned after related resources are bound and may be empty during initialization.
 	//
 	// if can be null:
 	// true
@@ -151,7 +151,7 @@ type CreateWorkspaceResponseBodyData struct {
 	//
 	// bucket-001
 	BucketName *string `json:"bucketName,omitempty" xml:"bucketName,omitempty"`
-	// The CloudMonitor workspace ID. This value is returned after the related resources are bound and may be empty during initialization.
+	// The CloudMonitor workspace ID. This value is returned after related resources are bound and may be empty during initialization.
 	//
 	// if can be null:
 	// true
@@ -160,7 +160,7 @@ type CreateWorkspaceResponseBodyData struct {
 	//
 	// cms-ws-0123456789abcdef
 	CmsWorkspaceId *string `json:"cmsWorkspaceId,omitempty" xml:"cmsWorkspaceId,omitempty"`
-	// The time when the workspace was created. The time is in the ISO 8601 format.
+	// The time when the workspace was created, in ISO 8601 format.
 	//
 	// This parameter is required.
 	//
@@ -176,7 +176,7 @@ type CreateWorkspaceResponseBodyData struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The network configuration of the workspace.
 	NetworkConfiguration *CreateWorkspaceResponseBodyDataNetworkConfiguration `json:"networkConfiguration,omitempty" xml:"networkConfiguration,omitempty" type:"Struct"`
-	// The ID of the region where the workspace is located.
+	// The region ID of the workspace.
 	//
 	// example:
 	//
@@ -216,7 +216,7 @@ type CreateWorkspaceResponseBodyData struct {
 	//
 	// This parameter is required.
 	Tags []*CreateWorkspaceResponseBodyDataTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
-	// The ID of the tenant to which the workspace belongs.
+	// The ID of the tenant.
 	//
 	// example:
 	//
@@ -392,7 +392,7 @@ func (s *CreateWorkspaceResponseBodyData) Validate() error {
 }
 
 type CreateWorkspaceResponseBodyDataNetworkConfiguration struct {
-	// The configuration value of the private ingress switch.
+	// The configuration value for the private ingress switch.
 	//
 	// example:
 	//
@@ -410,7 +410,7 @@ type CreateWorkspaceResponseBodyDataNetworkConfiguration struct {
 	//
 	// true
 	PublicIngressEnabled *bool `json:"publicIngressEnabled,omitempty" xml:"publicIngressEnabled,omitempty"`
-	// The VPC network configuration of the user.
+	// The network configuration of the user VPC.
 	Vpc *CreateWorkspaceResponseBodyDataNetworkConfigurationVpc `json:"vpc,omitempty" xml:"vpc,omitempty" type:"Struct"`
 }
 

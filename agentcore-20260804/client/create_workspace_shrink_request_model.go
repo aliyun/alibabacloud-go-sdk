@@ -28,13 +28,13 @@ type CreateWorkspaceShrinkRequest struct {
 	//
 	// workspace-create-20260805-001
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-	// The ID of the region where the workspace is located.
+	// The region ID of the workspace.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// Specifies the resource group to which the workspace belongs when it is created. If this parameter is omitted, the default resource group of the account is used.
+	// Specifies the resource group to which the workspace belongs when you create the workspace. If this parameter is not specified, the default resource group of the account is used.
 	//
 	// example:
 	//

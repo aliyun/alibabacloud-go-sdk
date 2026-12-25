@@ -30,7 +30,7 @@ type GetAssetDownloadUrlResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The time-limited presigned GET URL and file information for the published original file. A status conflict is returned if no published result is available.
+	// The time-limited presigned GET URL and file information for the published original file. Returns a status conflict if no published result is available.
 	Data *GetAssetDownloadUrlResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The actual HTTP status code.
 	//
@@ -138,7 +138,7 @@ type GetAssetDownloadUrlResponseBodyData struct {
 	//
 	// application/pdf
 	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
-	// The short-term presigned GET URL authorized only for downloading the published original object. A unified OSS public endpoint is used. Long-term credentials are not returned, and the URL is not recorded in common logs.
+	// The short-term presigned GET URL authorized only for downloading the published original object. A unified OSS public endpoint is used. Long-term credentials are not returned, and the URL is not recorded in standard logs.
 	//
 	// example:
 	//

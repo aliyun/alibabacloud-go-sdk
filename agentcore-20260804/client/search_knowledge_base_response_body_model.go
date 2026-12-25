@@ -215,18 +215,56 @@ type SearchKnowledgeBaseResponseBodyDataChunks struct {
 	//
 	// ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 	ChunkToken *string `json:"chunkToken,omitempty" xml:"chunkToken,omitempty"`
+	// TEXT 表示正文，IMAGE 表示独立图片或文档中的图片，AUDIO 和 VIDEO 表示音视频片段。省略时按 TEXT 处理。
+	//
+	// example:
+	//
+	// IMAGE
+	ChunkType *string `json:"chunkType,omitempty" xml:"chunkType,omitempty"`
 	// The chunk content that has passed permission, enablement status, and published version validations.
 	//
 	// example:
 	//
 	// Welcome to the product
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
+	// OCR 为识别文字，CAPTION 为图注，OCR_AND_CAPTION 为两者合并，ASR 为转写，SUBTITLE 为字幕，MIXED 为多来源，NONE 为无文字。
+	//
+	// example:
+	//
+	// OCR
+	ContentSource *string `json:"contentSource,omitempty" xml:"contentSource,omitempty"`
+	// 签名地址对应媒体文件的 MIME 类型。
+	//
+	// example:
+	//
+	// video/mp4
+	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
+	// 媒体签名地址过期的 UTC 时间。
+	//
+	// example:
+	//
+	// 2026-12-17T10:00:45Z
+	ExpiresAt *string `json:"expiresAt,omitempty" xml:"expiresAt,omitempty"`
 	// The file name that matches the published original file. It is not affected by changes to the asset display name.
 	//
 	// example:
 	//
 	// guide.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
+	// 文档页码、段落、整图或音视频起止时间。
+	Location *SearchKnowledgeBaseResponseBodyDataChunksLocation `json:"location,omitempty" xml:"location,omitempty" type:"Struct"`
+	// 有效期 15 分钟。拥有目标知识库 agentcore:GetChunkMediaUrl 权限的用户可将此令牌原样传给 GetChunkMediaUrl，获取该切片的媒体签名地址。过期后请重新查询。
+	//
+	// example:
+	//
+	// mt-example
+	MediaToken *string `json:"mediaToken,omitempty" xml:"mediaToken,omitempty"`
+	// URL 模式直返的媒体签名地址，有效期 15 分钟，以 expiresAt 为准。请勿持久保存或写入日志。
+	//
+	// example:
+	//
+	// https://example.com/media/clip.mp4
+	MediaUrl *string `json:"mediaUrl,omitempty" xml:"mediaUrl,omitempty"`
 	// The ranking score interpreted by scoreType. It is not guaranteed to be normalized and cannot be directly compared across different modes or queries.
 	//
 	// example:
@@ -273,12 +311,40 @@ func (s *SearchKnowledgeBaseResponseBodyDataChunks) GetChunkToken() *string {
 	return s.ChunkToken
 }
 
+func (s *SearchKnowledgeBaseResponseBodyDataChunks) GetChunkType() *string {
+	return s.ChunkType
+}
+
 func (s *SearchKnowledgeBaseResponseBodyDataChunks) GetContent() *string {
 	return s.Content
 }
 
+func (s *SearchKnowledgeBaseResponseBodyDataChunks) GetContentSource() *string {
+	return s.ContentSource
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunks) GetContentType() *string {
+	return s.ContentType
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunks) GetExpiresAt() *string {
+	return s.ExpiresAt
+}
+
 func (s *SearchKnowledgeBaseResponseBodyDataChunks) GetFileName() *string {
 	return s.FileName
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunks) GetLocation() *SearchKnowledgeBaseResponseBodyDataChunksLocation {
+	return s.Location
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunks) GetMediaToken() *string {
+	return s.MediaToken
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunks) GetMediaUrl() *string {
+	return s.MediaUrl
 }
 
 func (s *SearchKnowledgeBaseResponseBodyDataChunks) GetScore() *float64 {
@@ -317,13 +383,48 @@ func (s *SearchKnowledgeBaseResponseBodyDataChunks) SetChunkToken(v string) *Sea
 	return s
 }
 
+func (s *SearchKnowledgeBaseResponseBodyDataChunks) SetChunkType(v string) *SearchKnowledgeBaseResponseBodyDataChunks {
+	s.ChunkType = &v
+	return s
+}
+
 func (s *SearchKnowledgeBaseResponseBodyDataChunks) SetContent(v string) *SearchKnowledgeBaseResponseBodyDataChunks {
 	s.Content = &v
 	return s
 }
 
+func (s *SearchKnowledgeBaseResponseBodyDataChunks) SetContentSource(v string) *SearchKnowledgeBaseResponseBodyDataChunks {
+	s.ContentSource = &v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunks) SetContentType(v string) *SearchKnowledgeBaseResponseBodyDataChunks {
+	s.ContentType = &v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunks) SetExpiresAt(v string) *SearchKnowledgeBaseResponseBodyDataChunks {
+	s.ExpiresAt = &v
+	return s
+}
+
 func (s *SearchKnowledgeBaseResponseBodyDataChunks) SetFileName(v string) *SearchKnowledgeBaseResponseBodyDataChunks {
 	s.FileName = &v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunks) SetLocation(v *SearchKnowledgeBaseResponseBodyDataChunksLocation) *SearchKnowledgeBaseResponseBodyDataChunks {
+	s.Location = v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunks) SetMediaToken(v string) *SearchKnowledgeBaseResponseBodyDataChunks {
+	s.MediaToken = &v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunks) SetMediaUrl(v string) *SearchKnowledgeBaseResponseBodyDataChunks {
+	s.MediaUrl = &v
 	return s
 }
 
@@ -348,12 +449,182 @@ func (s *SearchKnowledgeBaseResponseBodyDataChunks) SetTitlePath(v string) *Sear
 }
 
 func (s *SearchKnowledgeBaseResponseBodyDataChunks) Validate() error {
+	if s.Location != nil {
+		if err := s.Location.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Scores != nil {
 		if err := s.Scores.Validate(); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+type SearchKnowledgeBaseResponseBodyDataChunksLocation struct {
+	// 相对于页面左上角，依次为左、上、右、下边界，无法定位时省略。
+	//
+	// example:
+	//
+	// [50,80,850,620]
+	BoxPx []*int32 `json:"boxPx,omitempty" xml:"boxPx,omitempty" type:"Repeated"`
+	// 相对原始媒体起点的毫秒数。
+	//
+	// example:
+	//
+	// 768000
+	EndMs *int64 `json:"endMs,omitempty" xml:"endMs,omitempty"`
+	// 图片在对应位置的序号，从 1 开始。
+	//
+	// example:
+	//
+	// 1
+	Figure *int32 `json:"figure,omitempty" xml:"figure,omitempty"`
+	// page 表示页，slide 表示幻灯片，paragraph 表示段落，image 表示整图，time 表示时间区间。
+	//
+	// example:
+	//
+	// page
+	Kind *string `json:"kind,omitempty" xml:"kind,omitempty"`
+	// 视觉检索命中视频画面的毫秒位置。
+	//
+	// example:
+	//
+	// 754000
+	MatchedFrameMs *int64 `json:"matchedFrameMs,omitempty" xml:"matchedFrameMs,omitempty"`
+	// 从 1 开始，仅在 kind 为 page 时返回。
+	//
+	// example:
+	//
+	// 3
+	Page *int32 `json:"page,omitempty" xml:"page,omitempty"`
+	// 依次为宽和高，无法定位页面时省略。
+	//
+	// example:
+	//
+	// [1200,1600]
+	PageSizePx []*int32 `json:"pageSizePx,omitempty" xml:"pageSizePx,omitempty" type:"Repeated"`
+	// 从 1 开始，仅在 kind 为 paragraph 时返回。
+	//
+	// example:
+	//
+	// 5
+	Paragraph *int32 `json:"paragraph,omitempty" xml:"paragraph,omitempty"`
+	// 从 1 开始，仅在 kind 为 slide 时返回。
+	//
+	// example:
+	//
+	// 2
+	Slide *int32 `json:"slide,omitempty" xml:"slide,omitempty"`
+	// 相对原始媒体起点的毫秒数。
+	//
+	// example:
+	//
+	// 750000
+	StartMs *int64 `json:"startMs,omitempty" xml:"startMs,omitempty"`
+}
+
+func (s SearchKnowledgeBaseResponseBodyDataChunksLocation) String() string {
+	return dara.Prettify(s)
+}
+
+func (s SearchKnowledgeBaseResponseBodyDataChunksLocation) GoString() string {
+	return s.String()
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) GetBoxPx() []*int32 {
+	return s.BoxPx
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) GetEndMs() *int64 {
+	return s.EndMs
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) GetFigure() *int32 {
+	return s.Figure
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) GetKind() *string {
+	return s.Kind
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) GetMatchedFrameMs() *int64 {
+	return s.MatchedFrameMs
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) GetPage() *int32 {
+	return s.Page
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) GetPageSizePx() []*int32 {
+	return s.PageSizePx
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) GetParagraph() *int32 {
+	return s.Paragraph
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) GetSlide() *int32 {
+	return s.Slide
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) GetStartMs() *int64 {
+	return s.StartMs
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) SetBoxPx(v []*int32) *SearchKnowledgeBaseResponseBodyDataChunksLocation {
+	s.BoxPx = v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) SetEndMs(v int64) *SearchKnowledgeBaseResponseBodyDataChunksLocation {
+	s.EndMs = &v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) SetFigure(v int32) *SearchKnowledgeBaseResponseBodyDataChunksLocation {
+	s.Figure = &v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) SetKind(v string) *SearchKnowledgeBaseResponseBodyDataChunksLocation {
+	s.Kind = &v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) SetMatchedFrameMs(v int64) *SearchKnowledgeBaseResponseBodyDataChunksLocation {
+	s.MatchedFrameMs = &v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) SetPage(v int32) *SearchKnowledgeBaseResponseBodyDataChunksLocation {
+	s.Page = &v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) SetPageSizePx(v []*int32) *SearchKnowledgeBaseResponseBodyDataChunksLocation {
+	s.PageSizePx = v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) SetParagraph(v int32) *SearchKnowledgeBaseResponseBodyDataChunksLocation {
+	s.Paragraph = &v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) SetSlide(v int32) *SearchKnowledgeBaseResponseBodyDataChunksLocation {
+	s.Slide = &v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) SetStartMs(v int64) *SearchKnowledgeBaseResponseBodyDataChunksLocation {
+	s.StartMs = &v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) Validate() error {
+	return dara.Validate(s)
 }
 
 type SearchKnowledgeBaseResponseBodyDataChunksScores struct {
@@ -381,6 +652,12 @@ type SearchKnowledgeBaseResponseBodyDataChunksScores struct {
 	//
 	// 0.9
 	Vector *float64 `json:"vector,omitempty" xml:"vector,omitempty"`
+	// 图文模型的视觉向量通道归一化分数，仅视觉向量命中时返回。
+	//
+	// example:
+	//
+	// 0.85
+	Visual *float64 `json:"visual,omitempty" xml:"visual,omitempty"`
 }
 
 func (s SearchKnowledgeBaseResponseBodyDataChunksScores) String() string {
@@ -407,6 +684,10 @@ func (s *SearchKnowledgeBaseResponseBodyDataChunksScores) GetVector() *float64 {
 	return s.Vector
 }
 
+func (s *SearchKnowledgeBaseResponseBodyDataChunksScores) GetVisual() *float64 {
+	return s.Visual
+}
+
 func (s *SearchKnowledgeBaseResponseBodyDataChunksScores) SetFusion(v float64) *SearchKnowledgeBaseResponseBodyDataChunksScores {
 	s.Fusion = &v
 	return s
@@ -424,6 +705,11 @@ func (s *SearchKnowledgeBaseResponseBodyDataChunksScores) SetRerank(v float64) *
 
 func (s *SearchKnowledgeBaseResponseBodyDataChunksScores) SetVector(v float64) *SearchKnowledgeBaseResponseBodyDataChunksScores {
 	s.Vector = &v
+	return s
+}
+
+func (s *SearchKnowledgeBaseResponseBodyDataChunksScores) SetVisual(v float64) *SearchKnowledgeBaseResponseBodyDataChunksScores {
+	s.Visual = &v
 	return s
 }
 

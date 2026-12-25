@@ -687,6 +687,14 @@ func (s *CreateManagedAgentResponseBodyData) Validate() error {
 }
 
 type CreateManagedAgentResponseBodyDataAgenticFsMounts struct {
+	// example:
+	//
+	// ap-0123456789abcdef0
+	AccessPointId *string `json:"accessPointId,omitempty" xml:"accessPointId,omitempty"`
+	// example:
+	//
+	// 0123456789
+	FileSystemId *string `json:"fileSystemId,omitempty" xml:"fileSystemId,omitempty"`
 	// The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.
 	//
 	// example:
@@ -721,6 +729,14 @@ func (s CreateManagedAgentResponseBodyDataAgenticFsMounts) GoString() string {
 	return s.String()
 }
 
+func (s *CreateManagedAgentResponseBodyDataAgenticFsMounts) GetAccessPointId() *string {
+	return s.AccessPointId
+}
+
+func (s *CreateManagedAgentResponseBodyDataAgenticFsMounts) GetFileSystemId() *string {
+	return s.FileSystemId
+}
+
 func (s *CreateManagedAgentResponseBodyDataAgenticFsMounts) GetMountPath() *string {
 	return s.MountPath
 }
@@ -735,6 +751,16 @@ func (s *CreateManagedAgentResponseBodyDataAgenticFsMounts) GetReadOnly() *bool 
 
 func (s *CreateManagedAgentResponseBodyDataAgenticFsMounts) GetServer() *string {
 	return s.Server
+}
+
+func (s *CreateManagedAgentResponseBodyDataAgenticFsMounts) SetAccessPointId(v string) *CreateManagedAgentResponseBodyDataAgenticFsMounts {
+	s.AccessPointId = &v
+	return s
+}
+
+func (s *CreateManagedAgentResponseBodyDataAgenticFsMounts) SetFileSystemId(v string) *CreateManagedAgentResponseBodyDataAgenticFsMounts {
+	s.FileSystemId = &v
+	return s
 }
 
 func (s *CreateManagedAgentResponseBodyDataAgenticFsMounts) SetMountPath(v string) *CreateManagedAgentResponseBodyDataAgenticFsMounts {

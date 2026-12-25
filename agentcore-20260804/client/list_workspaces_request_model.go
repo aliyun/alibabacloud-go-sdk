@@ -26,13 +26,13 @@ type ListWorkspacesRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The cursor used to query the next page.
+	// The cursor for querying the next page.
 	//
 	// example:
 	//
 	// d29ya3NwYWNlLW9mZnNldDoyMA
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// If specified, only workspaces that belong to the resource group are returned.
+	// If specified, only workspaces that belong to this resource group are returned.
 	//
 	// example:
 	//

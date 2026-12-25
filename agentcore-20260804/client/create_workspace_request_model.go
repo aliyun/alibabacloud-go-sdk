@@ -28,13 +28,13 @@ type CreateWorkspaceRequest struct {
 	//
 	// workspace-create-20260805-001
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-	// The ID of the region where the workspace is located.
+	// The region ID of the workspace.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// Specifies the resource group to which the workspace belongs when it is created. If this parameter is omitted, the default resource group of the account is used.
+	// Specifies the resource group to which the workspace belongs when you create the workspace. If this parameter is not specified, the default resource group of the account is used.
 	//
 	// example:
 	//
@@ -96,13 +96,13 @@ func (s *CreateWorkspaceRequest) Validate() error {
 }
 
 type CreateWorkspaceRequestBody struct {
-	// The name of the existing AgentSpace of the user. If this parameter is specified, the workspace is directly bound to the AgentSpace without creating a new one. The CloudMonitor workspace to which the AgentSpace belongs is subject to the server-side reverse lookup result, and the CmsWorkspace parameter does not need to be verified. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. The AgentSpace must match the current account and region, and the associated CloudMonitor workspace must be obtained through reverse lookup. Otherwise, InvalidParameter is returned.
+	// If this parameter is specified, the workspace is directly bound to the specified AgentSpace, and a new one is not created. The CMS workspace to which the AgentSpace belongs is subject to the server-side reverse lookup result, and CmsWorkspace does not need to be verified in this case. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. The specified AgentSpace must match the current account and region, and the associated CMS workspace must be obtained through reverse lookup. Otherwise, InvalidParameter is returned.
 	//
 	// example:
 	//
 	// my-agent-space
 	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
-	// The name of the existing CloudMonitor workspace of the user. If this parameter is specified, the workspace is bound to the CloudMonitor workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CloudMonitor workspace is not deleted. The CloudMonitor workspace must match the current account and region. Otherwise, InvalidParameter is returned.
+	// If this parameter is specified, the workspace is bound to the specified CMS workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CMS workspace is not deleted. The specified CMS workspace must match the current account and region. Otherwise, InvalidParameter is returned.
 	//
 	// example:
 	//
@@ -118,13 +118,13 @@ type CreateWorkspaceRequestBody struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The network configuration of the workspace.
 	NetworkConfiguration *CreateWorkspaceRequestBodyNetworkConfiguration `json:"networkConfiguration,omitempty" xml:"networkConfiguration,omitempty" type:"Struct"`
-	// The optional JSON string of the workspace skill security scan policy. If this parameter is omitted, the existing compatibility behavior is maintained.
+	// The optional JSON string for the workspace skill security scan policy. If this parameter is not specified, the existing compatibility behavior is maintained.
 	//
 	// example:
 	//
 	// {"enabled":false,"minBlockRiskLevel":"medium","maxSkipRatio":0.8}
 	ScanPolicy *string `json:"scanPolicy,omitempty" xml:"scanPolicy,omitempty"`
-	// The storage type of the workspace. PLATFORM indicates platform-managed storage, and PRIVATE indicates user-owned private Object Storage Service (OSS) storage.
+	// The storage type of the workspace. PLATFORM indicates platform-managed storage, and PRIVATE indicates private OSS storage owned by the user.
 	//
 	// example:
 	//
@@ -204,25 +204,25 @@ func (s *CreateWorkspaceRequestBody) Validate() error {
 }
 
 type CreateWorkspaceRequestBodyNetworkConfiguration struct {
-	// Specifies whether to enable private network ingress access. If this parameter is set to true, a VPC must be bound. If this parameter is not specified, the default value is false.
+	// Specifies whether to enable private ingress access. If you enable this feature, you must associate a VPC. If this parameter is not specified, the feature is disabled by default.
 	//
 	// example:
 	//
 	// true
 	PrivateIngressEnabled *bool `json:"privateIngressEnabled,omitempty" xml:"privateIngressEnabled,omitempty"`
-	// Specifies whether to allow public network egress access from the platform. If this parameter is not specified, the default value is true. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public network egress of the user VPC.
+	// Specifies whether to allow public egress access from the platform. If this parameter is not specified, the feature is enabled by default. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
 	//
 	// example:
 	//
 	// true
 	PublicEgressEnabled *bool `json:"publicEgressEnabled,omitempty" xml:"publicEgressEnabled,omitempty"`
-	// Specifies whether to allow public network ingress access. If this parameter is not specified, the default value is true. If this parameter is set to false, the public network entrances of all agent endpoints in the workspace are closed. If this parameter is set to true again, the original public network entrances are restored. INNER_DIRECT and user VPC entrances are not affected. Collaboration and Element Web entrances are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled.
+	// Specifies whether to allow public ingress access. If this parameter is not specified, the feature is enabled by default. If you disable this feature, the public ingress endpoints of all agent endpoints in the workspace are closed. If you re-enable this feature, the original public ingress endpoints are restored. INNER_DIRECT and user VPC ingress endpoints are not affected. Collaboration and Element Web ingress endpoints are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled.
 	//
 	// example:
 	//
 	// true
 	PublicIngressEnabled *bool `json:"publicIngressEnabled,omitempty" xml:"publicIngressEnabled,omitempty"`
-	// The VPC network configuration of the user.
+	// The network configuration of the user VPC.
 	Vpc *CreateWorkspaceRequestBodyNetworkConfigurationVpc `json:"vpc,omitempty" xml:"vpc,omitempty" type:"Struct"`
 }
 
@@ -280,7 +280,7 @@ func (s *CreateWorkspaceRequestBodyNetworkConfiguration) Validate() error {
 }
 
 type CreateWorkspaceRequestBodyNetworkConfigurationVpc struct {
-	// The ID of the security group bound to the egress direction of the user VPC. If this parameter is omitted, the platform creates an exclusive common egress security group for the workspace in the VPC. If this parameter is specified, the system verifies that the security group exists and matches the tenant, region, and VPC of the workspace. Otherwise, InvalidParameter is returned. The ingress and egress directions are independent of each other, and the same security group ID can be specified for both directions.
+	// The ID of the security group bound to the egress direction of the user VPC. If this parameter is not specified, the platform creates an exclusive standard egress security group for the workspace in the VPC. If this parameter is specified, the system verifies that the security group exists and matches the tenant, region, and VPC of the workspace. Otherwise, InvalidParameter is returned. The ingress and egress directions are independent of each other, and you can specify the same security group ID for both directions.
 	//
 	// example:
 	//
@@ -292,7 +292,7 @@ type CreateWorkspaceRequestBodyNetworkConfigurationVpc struct {
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The ID of the security group bound to the ingress direction of the user VPC. If this parameter is omitted, the platform creates an exclusive common ingress security group for the workspace, which is bound to the dedicated endpoint of the workspace when the VPC ingress is enabled. If this parameter is specified, the system verifies that the security group exists and matches the tenant, region, and VPC of the workspace. Otherwise, InvalidParameter is returned. If the workspace is bound to a VPC but the ingress is not enabled, you can save the ingress security group selection first, and the endpoint is allocated when the ingress is enabled. The ingress and egress directions are independent of each other, and the same security group ID can be specified for both directions.
+	// The ID of the security group bound to the ingress direction of the user VPC. If this parameter is not specified, the platform creates an exclusive standard ingress security group for the workspace, which is bound to the dedicated endpoint of the workspace when VPC ingress is enabled. If this parameter is specified, the system verifies that the security group exists and matches the tenant, region, and VPC of the workspace. Otherwise, InvalidParameter is returned. If the workspace is bound to a VPC but ingress is not enabled, you can save the ingress security group selection first, and the endpoint is allocated when ingress is enabled. The ingress and egress directions are independent of each other, and you can specify the same security group ID for both directions.
 	//
 	// example:
 	//

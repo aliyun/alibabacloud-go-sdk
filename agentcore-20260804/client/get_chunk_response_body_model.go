@@ -38,7 +38,7 @@ type GetChunkResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The description of the desensitization result.
+	// The description of the data masking result.
 	//
 	// example:
 	//
@@ -144,25 +144,37 @@ type GetChunkResponseBodyData struct {
 	//
 	// 512
 	ChunkSize *int32 `json:"chunkSize,omitempty" xml:"chunkSize,omitempty"`
-	// The opaque token to be passed back as-is during updates. It is verified against the current published result at the beginning of the request. An error is reported if it has expired. After a simple enable or disable operation starts, it does not follow new results from concurrent publishing. Do not parse or generate it manually.
+	// The opaque token to be passed back as-is during updates. It is verified against the current published result at the beginning of the request. An error is reported if it has expired. It does not follow new results of concurrent publishing after a pure start or stop operation. Do not parse or generate it manually.
 	//
 	// example:
 	//
 	// ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 	ChunkToken *string `json:"chunkToken,omitempty" xml:"chunkToken,omitempty"`
+	// The chunk type. TEXT indicates text content, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video clips. If omitted, it is processed as TEXT.
+	//
+	// example:
+	//
+	// IMAGE
+	ChunkType *string `json:"chunkType,omitempty" xml:"chunkType,omitempty"`
 	// The content of the currently published chunk.
 	//
 	// example:
 	//
 	// Welcome to the product
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
+	// The text source. OCR indicates recognized text, CAPTION indicates image captions, OCR_AND_CAPTION indicates a combination of both, ASR indicates transcription, SUBTITLE indicates subtitles, MIXED indicates multiple sources, and NONE indicates no text.
+	//
+	// example:
+	//
+	// OCR
+	ContentSource *string `json:"contentSource,omitempty" xml:"contentSource,omitempty"`
 	// The time in ISO 8601 UTC format.
 	//
 	// example:
 	//
 	// 2026-10-27T02:00:00Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
+	// Indicates whether the chunk is enabled. Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
 	//
 	// example:
 	//
@@ -174,13 +186,21 @@ type GetChunkResponseBodyData struct {
 	//
 	// guide.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// The location in the original file, following the EB format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for tables. The old location is not returned if manual editing invalidates the mapping.
+	// The document page number, paragraph, full image, or the start and end time of audio and video.
+	Location *GetChunkResponseBodyDataLocation `json:"location,omitempty" xml:"location,omitempty" type:"Struct"`
+	// The media access token. Valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission for the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after it expires.
+	//
+	// example:
+	//
+	// mt-example
+	MediaToken *string `json:"mediaToken,omitempty" xml:"mediaToken,omitempty"`
+	// Follows the EB location format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for a spreadsheet. The previous location is not returned if manual editing invalidates the mapping.
 	//
 	// example:
 	//
 	// p.3
 	SourceLocation *string `json:"sourceLocation,omitempty" xml:"sourceLocation,omitempty"`
-	// The hierarchical title path where the chunk is located. This field is not returned if the location cannot be determined.
+	// The hierarchical heading path where the chunk is located. This field is not returned if the location cannot be determined.
 	//
 	// example:
 	//
@@ -218,8 +238,16 @@ func (s *GetChunkResponseBodyData) GetChunkToken() *string {
 	return s.ChunkToken
 }
 
+func (s *GetChunkResponseBodyData) GetChunkType() *string {
+	return s.ChunkType
+}
+
 func (s *GetChunkResponseBodyData) GetContent() *string {
 	return s.Content
+}
+
+func (s *GetChunkResponseBodyData) GetContentSource() *string {
+	return s.ContentSource
 }
 
 func (s *GetChunkResponseBodyData) GetCreatedAt() *string {
@@ -232,6 +260,14 @@ func (s *GetChunkResponseBodyData) GetEnabled() *bool {
 
 func (s *GetChunkResponseBodyData) GetFileName() *string {
 	return s.FileName
+}
+
+func (s *GetChunkResponseBodyData) GetLocation() *GetChunkResponseBodyDataLocation {
+	return s.Location
+}
+
+func (s *GetChunkResponseBodyData) GetMediaToken() *string {
+	return s.MediaToken
 }
 
 func (s *GetChunkResponseBodyData) GetSourceLocation() *string {
@@ -266,8 +302,18 @@ func (s *GetChunkResponseBodyData) SetChunkToken(v string) *GetChunkResponseBody
 	return s
 }
 
+func (s *GetChunkResponseBodyData) SetChunkType(v string) *GetChunkResponseBodyData {
+	s.ChunkType = &v
+	return s
+}
+
 func (s *GetChunkResponseBodyData) SetContent(v string) *GetChunkResponseBodyData {
 	s.Content = &v
+	return s
+}
+
+func (s *GetChunkResponseBodyData) SetContentSource(v string) *GetChunkResponseBodyData {
+	s.ContentSource = &v
 	return s
 }
 
@@ -283,6 +329,16 @@ func (s *GetChunkResponseBodyData) SetEnabled(v bool) *GetChunkResponseBodyData 
 
 func (s *GetChunkResponseBodyData) SetFileName(v string) *GetChunkResponseBodyData {
 	s.FileName = &v
+	return s
+}
+
+func (s *GetChunkResponseBodyData) SetLocation(v *GetChunkResponseBodyDataLocation) *GetChunkResponseBodyData {
+	s.Location = v
+	return s
+}
+
+func (s *GetChunkResponseBodyData) SetMediaToken(v string) *GetChunkResponseBodyData {
+	s.MediaToken = &v
 	return s
 }
 
@@ -302,5 +358,175 @@ func (s *GetChunkResponseBodyData) SetUpdatedAt(v string) *GetChunkResponseBodyD
 }
 
 func (s *GetChunkResponseBodyData) Validate() error {
+	if s.Location != nil {
+		if err := s.Location.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type GetChunkResponseBodyDataLocation struct {
+	// The left, top, right, and bottom boundaries relative to the upper-left corner of the page in sequence. This field is omitted when the location cannot be determined.
+	//
+	// example:
+	//
+	// [50,80,850,620]
+	BoxPx []*int32 `json:"boxPx,omitempty" xml:"boxPx,omitempty" type:"Repeated"`
+	// The number of milliseconds relative to the start of the original media.
+	//
+	// example:
+	//
+	// 768000
+	EndMs *int64 `json:"endMs,omitempty" xml:"endMs,omitempty"`
+	// The 1-based sequence number of the image at the corresponding location.
+	//
+	// example:
+	//
+	// 1
+	Figure *int32 `json:"figure,omitempty" xml:"figure,omitempty"`
+	// The location type. page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
+	//
+	// example:
+	//
+	// page
+	Kind *string `json:"kind,omitempty" xml:"kind,omitempty"`
+	// The millisecond position of the video frame matched by visual retrieval.
+	//
+	// example:
+	//
+	// 754000
+	MatchedFrameMs *int64 `json:"matchedFrameMs,omitempty" xml:"matchedFrameMs,omitempty"`
+	// The 1-based page number. This field is returned only when kind is page.
+	//
+	// example:
+	//
+	// 3
+	Page *int32 `json:"page,omitempty" xml:"page,omitempty"`
+	// The width and height in sequence. This field is omitted when the page cannot be located.
+	//
+	// example:
+	//
+	// [1200,1600]
+	PageSizePx []*int32 `json:"pageSizePx,omitempty" xml:"pageSizePx,omitempty" type:"Repeated"`
+	// The 1-based paragraph number. This field is returned only when kind is paragraph.
+	//
+	// example:
+	//
+	// 5
+	Paragraph *int32 `json:"paragraph,omitempty" xml:"paragraph,omitempty"`
+	// The 1-based slide number. This field is returned only when kind is slide.
+	//
+	// example:
+	//
+	// 2
+	Slide *int32 `json:"slide,omitempty" xml:"slide,omitempty"`
+	// The number of milliseconds relative to the start of the original media.
+	//
+	// example:
+	//
+	// 750000
+	StartMs *int64 `json:"startMs,omitempty" xml:"startMs,omitempty"`
+}
+
+func (s GetChunkResponseBodyDataLocation) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetChunkResponseBodyDataLocation) GoString() string {
+	return s.String()
+}
+
+func (s *GetChunkResponseBodyDataLocation) GetBoxPx() []*int32 {
+	return s.BoxPx
+}
+
+func (s *GetChunkResponseBodyDataLocation) GetEndMs() *int64 {
+	return s.EndMs
+}
+
+func (s *GetChunkResponseBodyDataLocation) GetFigure() *int32 {
+	return s.Figure
+}
+
+func (s *GetChunkResponseBodyDataLocation) GetKind() *string {
+	return s.Kind
+}
+
+func (s *GetChunkResponseBodyDataLocation) GetMatchedFrameMs() *int64 {
+	return s.MatchedFrameMs
+}
+
+func (s *GetChunkResponseBodyDataLocation) GetPage() *int32 {
+	return s.Page
+}
+
+func (s *GetChunkResponseBodyDataLocation) GetPageSizePx() []*int32 {
+	return s.PageSizePx
+}
+
+func (s *GetChunkResponseBodyDataLocation) GetParagraph() *int32 {
+	return s.Paragraph
+}
+
+func (s *GetChunkResponseBodyDataLocation) GetSlide() *int32 {
+	return s.Slide
+}
+
+func (s *GetChunkResponseBodyDataLocation) GetStartMs() *int64 {
+	return s.StartMs
+}
+
+func (s *GetChunkResponseBodyDataLocation) SetBoxPx(v []*int32) *GetChunkResponseBodyDataLocation {
+	s.BoxPx = v
+	return s
+}
+
+func (s *GetChunkResponseBodyDataLocation) SetEndMs(v int64) *GetChunkResponseBodyDataLocation {
+	s.EndMs = &v
+	return s
+}
+
+func (s *GetChunkResponseBodyDataLocation) SetFigure(v int32) *GetChunkResponseBodyDataLocation {
+	s.Figure = &v
+	return s
+}
+
+func (s *GetChunkResponseBodyDataLocation) SetKind(v string) *GetChunkResponseBodyDataLocation {
+	s.Kind = &v
+	return s
+}
+
+func (s *GetChunkResponseBodyDataLocation) SetMatchedFrameMs(v int64) *GetChunkResponseBodyDataLocation {
+	s.MatchedFrameMs = &v
+	return s
+}
+
+func (s *GetChunkResponseBodyDataLocation) SetPage(v int32) *GetChunkResponseBodyDataLocation {
+	s.Page = &v
+	return s
+}
+
+func (s *GetChunkResponseBodyDataLocation) SetPageSizePx(v []*int32) *GetChunkResponseBodyDataLocation {
+	s.PageSizePx = v
+	return s
+}
+
+func (s *GetChunkResponseBodyDataLocation) SetParagraph(v int32) *GetChunkResponseBodyDataLocation {
+	s.Paragraph = &v
+	return s
+}
+
+func (s *GetChunkResponseBodyDataLocation) SetSlide(v int32) *GetChunkResponseBodyDataLocation {
+	s.Slide = &v
+	return s
+}
+
+func (s *GetChunkResponseBodyDataLocation) SetStartMs(v int64) *GetChunkResponseBodyDataLocation {
+	s.StartMs = &v
+	return s
+}
+
+func (s *GetChunkResponseBodyDataLocation) Validate() error {
 	return dara.Validate(s)
 }
