@@ -19,12 +19,14 @@ type iListInterceptionRulePageRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *ListInterceptionRulePageRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListInterceptionRulePageRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListInterceptionRulePageRequest struct {
 	// The ID of the container cluster to query.
 	//
-	// This parameter must be the ID of an ACK cluster that has the container firewall feature enabled. Call DescribeClusterInfoList with Type set to interceptionSwitch, or call ListClusterInterceptionConfig to query available clusters.
+	// This parameter must be the ID of an ACK cluster that has the container firewall feature enabled. You can call the DescribeClusterInfoList operation with Type set to interceptionSwitch, or call the ListClusterInterceptionConfig operation to query available clusters.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +34,7 @@ type ListInterceptionRulePageRequest struct {
 	//
 	// cc41de13ab5474210bc0ce772a009****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The query condition.
+	// The search criteria.
 	//
 	// example:
 	//
@@ -58,7 +60,7 @@ type ListInterceptionRulePageRequest struct {
 	//
 	// DST_PORT
 	CriteriaType *string `json:"CriteriaType,omitempty" xml:"CriteriaType,omitempty"`
-	// The page number of the current page when using paging.
+	// The number of the current page for paging in a paged query.
 	//
 	// This parameter is required.
 	//
@@ -66,14 +68,15 @@ type ListInterceptionRulePageRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries per page when using paging.
+	// The number of entries to return on each page for paging in a paged query.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 50
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListInterceptionRulePageRequest) String() string {
@@ -104,6 +107,10 @@ func (s *ListInterceptionRulePageRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListInterceptionRulePageRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListInterceptionRulePageRequest) SetClusterId(v string) *ListInterceptionRulePageRequest {
 	s.ClusterId = &v
 	return s
@@ -126,6 +133,11 @@ func (s *ListInterceptionRulePageRequest) SetCurrentPage(v int32) *ListIntercept
 
 func (s *ListInterceptionRulePageRequest) SetPageSize(v int32) *ListInterceptionRulePageRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListInterceptionRulePageRequest) SetResourceDirectoryAccountId(v int64) *ListInterceptionRulePageRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

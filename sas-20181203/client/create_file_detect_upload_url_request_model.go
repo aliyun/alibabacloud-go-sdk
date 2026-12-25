@@ -28,6 +28,10 @@ type CreateFileDetectUploadUrlRequest struct {
 	//
 	// > **HashKeyList*	- and **HashKeyContextList*	- cannot be empty at the same time.
 	HashKeyList []*string `json:"HashKeyList,omitempty" xml:"HashKeyList,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
@@ -108,7 +112,7 @@ type CreateFileDetectUploadUrlRequestHashKeyContextList struct {
 	//
 	// 2698557
 	FileSize *int32 `json:"FileSize,omitempty" xml:"FileSize,omitempty"`
-	// The file hash value.
+	// The file hash.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iDeleteBackupPolicyMachineRequest interface {
 type DeleteBackupPolicyMachineRequest struct {
 	// The ID of the anti-ransomware backup policy.
 	//
-	// > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
+	// > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type DeleteBackupPolicyMachineRequest struct {
 	//
 	// - **2.0.0**
 	//
-	// > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
+	// > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -46,21 +46,25 @@ type DeleteBackupPolicyMachineRequest struct {
 	//
 	// 2.0.0
 	PolicyVersion *string `json:"PolicyVersion,omitempty" xml:"PolicyVersion,omitempty"`
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The UUID of the server protected by the anti-ransomware backup policy.
 	//
-	// > Either UuidList or UUID must be specified.
+	// > `UuidList` and `UUID` cannot both be empty.
 	//
 	// example:
 	//
 	// 083036e9-8411-4a9d-83af-9acbd****
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
-	// The list of UUIDs of the servers protected by the anti-ransomware backup policy.
+	// The UUIDs of the servers protected by the anti-ransomware backup policy.
 	//
-	// > Either UuidList or UUID must be specified.
+	// > `UuidList` and `UUID` cannot both be empty.
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`
 }
 

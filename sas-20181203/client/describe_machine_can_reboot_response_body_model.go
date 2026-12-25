@@ -16,17 +16,17 @@ type iDescribeMachineCanRebootResponseBody interface {
 }
 
 type DescribeMachineCanRebootResponseBody struct {
-	// Indicates whether the server can be restarted. Valid values:
+	// Indicates whether the machine can be restarted. Valid values:
 	//
-	// - **true**: The server can be restarted.
+	// - **true**: The machine can be restarted.
 	//
-	// - **false**: The server cannot be restarted.
+	// - **false**: The machine cannot be restarted.
 	//
 	// example:
 	//
 	// true
 	CanReboot *bool `json:"CanReboot,omitempty" xml:"CanReboot,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

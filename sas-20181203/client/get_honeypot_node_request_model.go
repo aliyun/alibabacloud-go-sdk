@@ -13,6 +13,8 @@ type iGetHoneypotNodeRequest interface {
 	GetLang() *string
 	SetNodeId(v string) *GetHoneypotNodeRequest
 	GetNodeId() *string
+	SetResourceDirectoryAccountId(v int64) *GetHoneypotNodeRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetHoneypotNodeRequest struct {
@@ -33,7 +35,8 @@ type GetHoneypotNodeRequest struct {
 	// example:
 	//
 	// d3dd3864-4e02-4abd-8b6a-8f5f6fec4715
-	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
+	NodeId                     *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetHoneypotNodeRequest) String() string {
@@ -52,6 +55,10 @@ func (s *GetHoneypotNodeRequest) GetNodeId() *string {
 	return s.NodeId
 }
 
+func (s *GetHoneypotNodeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetHoneypotNodeRequest) SetLang(v string) *GetHoneypotNodeRequest {
 	s.Lang = &v
 	return s
@@ -59,6 +66,11 @@ func (s *GetHoneypotNodeRequest) SetLang(v string) *GetHoneypotNodeRequest {
 
 func (s *GetHoneypotNodeRequest) SetNodeId(v string) *GetHoneypotNodeRequest {
 	s.NodeId = &v
+	return s
+}
+
+func (s *GetHoneypotNodeRequest) SetResourceDirectoryAccountId(v int64) *GetHoneypotNodeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -23,6 +23,8 @@ type iDescribeImageListBySensitiveFileRequest interface {
 	GetRepoName() *string
 	SetRepoNamespace(v string) *DescribeImageListBySensitiveFileRequest
 	GetRepoNamespace() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeImageListBySensitiveFileRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevel(v string) *DescribeImageListBySensitiveFileRequest
 	GetRiskLevel() *string
 	SetScanRange(v []*string) *DescribeImageListBySensitiveFileRequest
@@ -34,7 +36,7 @@ type iDescribeImageListBySensitiveFileRequest interface {
 }
 
 type DescribeImageListBySensitiveFileRequest struct {
-	// The page number of the returned page. Pages start from 1. Default value: 1.
+	// The page number of the current page. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
@@ -48,17 +50,17 @@ type DescribeImageListBySensitiveFileRequest struct {
 	//
 	// v005
 	ImageDigest *string `json:"ImageDigest,omitempty" xml:"ImageDigest,omitempty"`
-	// The language of the request and response. Default value: **zh**. Valid values:
+	// The language type of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page during paging in a paged query. Default value: 20.
+	// During a paging query, the maximum number of entries to return on each page. Default value: 20.
 	//
 	// example:
 	//
@@ -87,14 +89,15 @@ type DescribeImageListBySensitiveFileRequest struct {
 	// example:
 	//
 	// libssh2
-	RepoNamespace *string `json:"RepoNamespace,omitempty" xml:"RepoNamespace,omitempty"`
+	RepoNamespace              *string `json:"RepoNamespace,omitempty" xml:"RepoNamespace,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The risk level of the file. Separate multiple risk levels with commas (,). Valid values:
 	//
-	// - **high**: High.
+	// - **high**: high
 	//
-	// - **medium**: Medium.
+	// - **medium**: medium
 	//
-	// - **low**: Low.
+	// - **low**: low
 	//
 	// example:
 	//
@@ -102,11 +105,11 @@ type DescribeImageListBySensitiveFileRequest struct {
 	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
 	// The scan scope. Valid values:
 	//
-	// - **image**: Images.
+	// - **image**: image
 	//
-	// - **container**: Containers.
+	// - **container**: container
 	ScanRange []*string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty" type:"Repeated"`
-	// The alert type for sensitive files. Valid values:
+	// The alerting type of the sensitive file. Valid values:
 	//
 	// - **npm_token**: NPM access token
 	//
@@ -142,7 +145,7 @@ type DescribeImageListBySensitiveFileRequest struct {
 	//
 	// - **pem**: PEM
 	//
-	// - **common_cred**: Common credential
+	// - **common_cred**: common credential
 	//
 	// - **sftp_cfg**: SFTP connection configuration
 	//
@@ -170,7 +173,7 @@ type DescribeImageListBySensitiveFileRequest struct {
 	//
 	// - **typeform_token**: Typeform token
 	//
-	// - **common_database_cfg**: Common database connection configuration
+	// - **common_database_cfg**: common database connection configuration
 	//
 	// - **wordpress_database_cfg**: WordPress database configuration
 	//
@@ -184,7 +187,7 @@ type DescribeImageListBySensitiveFileRequest struct {
 	//
 	// - **contentful_preview_token**: Contentful preview token
 	//
-	// - **php_database_cfg**: PHP application database password
+	// - **php_database_cfg**: PHP application program database password
 	//
 	// - **atom_remote_sync**: Atom remote synchronization configuration
 	//
@@ -194,13 +197,13 @@ type DescribeImageListBySensitiveFileRequest struct {
 	//
 	// - **asana_client_private_key**: Asana project management platform client key
 	//
-	// - **tencentcloud_ak**: SecretId of other cloud providers
+	// - **tencentcloud_ak**: SecretId of another cloud provider
 	//
 	// - **rsa_private_key**: RSA private key
 	//
 	// - **github_personal_token**: GitHub personal access token
 	//
-	// - **pgp**: PGP encrypt file
+	// - **pgp**: PGP ciphertext file
 	//
 	// - **stripe_skpk**: Stripe secret key
 	//
@@ -232,7 +235,7 @@ type DescribeImageListBySensitiveFileRequest struct {
 	//
 	// - **atlassian_token**: Atlassian token
 	//
-	// - **rdp**: Remote Desktop Protocol (RDP) connection
+	// - **rdp**: remote desktop connection RDP
 	//
 	// - **mailgun_key**: Mailgun webhook signing key
 	//
@@ -284,13 +287,13 @@ type DescribeImageListBySensitiveFileRequest struct {
 	//
 	// - **sshpasswd**: SSH password
 	//
-	// - **huaweicloud_ak**: Secret Access Key of other cloud providers
+	// - **huaweicloud_ak**: secret access key of another cloud provider
 	//
 	// - **aws_s3cmd**: AWS S3cmd configuration
 	//
 	// - **php_config**: PHP configuration
 	//
-	// - **common_private_key**: Common private key type
+	// - **common_private_key**: common private key type
 	//
 	// - **microsoft_mdf**: Microsoft SQL database
 	//
@@ -328,11 +331,11 @@ type DescribeImageListBySensitiveFileRequest struct {
 	//
 	// - **newrelic_api_key**: New Relic user API key
 	//
-	// - **github_hub**: Hub configuration that stores GitHub tokens
+	// - **github_hub**: hub configuration that stores GitHub tokens
 	//
 	// - **rubygem**: RubyGems token
 	//
-	// > This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code -101.
+	// > This parameter is required. If it is not specified, the API returns HTTP 400 and the fault code -101.
 	//
 	// example:
 	//
@@ -340,11 +343,11 @@ type DescribeImageListBySensitiveFileRequest struct {
 	SensitiveFileKey *string `json:"SensitiveFileKey,omitempty" xml:"SensitiveFileKey,omitempty"`
 	// The status of the sensitive file. Valid values:
 	//
-	// - **0**: Unhandled.
+	// - **0**: unhandled
 	//
-	// - **1**: Ignored.
+	// - **1**: ignored
 	//
-	// - **2**: False positive.
+	// - **2**: false positive
 	//
 	// example:
 	//
@@ -386,6 +389,10 @@ func (s *DescribeImageListBySensitiveFileRequest) GetRepoName() *string {
 
 func (s *DescribeImageListBySensitiveFileRequest) GetRepoNamespace() *string {
 	return s.RepoNamespace
+}
+
+func (s *DescribeImageListBySensitiveFileRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *DescribeImageListBySensitiveFileRequest) GetRiskLevel() *string {
@@ -436,6 +443,11 @@ func (s *DescribeImageListBySensitiveFileRequest) SetRepoName(v string) *Describ
 
 func (s *DescribeImageListBySensitiveFileRequest) SetRepoNamespace(v string) *DescribeImageListBySensitiveFileRequest {
 	s.RepoNamespace = &v
+	return s
+}
+
+func (s *DescribeImageListBySensitiveFileRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageListBySensitiveFileRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

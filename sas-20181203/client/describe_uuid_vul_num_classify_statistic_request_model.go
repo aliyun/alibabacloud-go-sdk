@@ -11,18 +11,30 @@ type iDescribeUuidVulNumClassifyStatisticRequest interface {
 	GoString() string
 	SetImageVul(v bool) *DescribeUuidVulNumClassifyStatisticRequest
 	GetImageVul() *bool
+	SetResourceDirectoryAccountId(v int64) *DescribeUuidVulNumClassifyStatisticRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuids(v string) *DescribeUuidVulNumClassifyStatisticRequest
 	GetUuids() *string
 }
 
 type DescribeUuidVulNumClassifyStatisticRequest struct {
-	// Specifies whether to query the statistics on image vulnerabilities. Valid values: true: The Uuids parameter specifies image IDs. false: The Uuids parameter specifies server UUIDs. Default value: false.
+	// Specifies whether to query the statistics of image vulnerabilities. Valid values:
+	//
+	// - true: The Uuids parameter specifies image IDs.
+	//
+	// - false: The Uuids parameter specifies server UUIDs.
+	//
+	// Default value: false.
 	//
 	// example:
 	//
 	// true
 	ImageVul *bool `json:"ImageVul,omitempty" xml:"ImageVul,omitempty"`
-	// The unique identifier of the asset. If ImageVul is set to false, specify the UUID of the server. If ImageVul is set to true, specify the image ID. Separate multiple values with commas (,).
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The unique identifier of the asset. If ImageVul is false, specify the server UUID. If ImageVul is true, specify the image ID. Separate multiple values with commas (,).
 	//
 	// This parameter is required.
 	//
@@ -46,12 +58,21 @@ func (s *DescribeUuidVulNumClassifyStatisticRequest) GetImageVul() *bool {
 	return s.ImageVul
 }
 
+func (s *DescribeUuidVulNumClassifyStatisticRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeUuidVulNumClassifyStatisticRequest) GetUuids() *string {
 	return s.Uuids
 }
 
 func (s *DescribeUuidVulNumClassifyStatisticRequest) SetImageVul(v bool) *DescribeUuidVulNumClassifyStatisticRequest {
 	s.ImageVul = &v
+	return s
+}
+
+func (s *DescribeUuidVulNumClassifyStatisticRequest) SetResourceDirectoryAccountId(v int64) *DescribeUuidVulNumClassifyStatisticRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

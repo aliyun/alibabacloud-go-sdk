@@ -20,9 +20,9 @@ type iListFileProtectEventResponseBody interface {
 type ListFileProtectEventResponseBody struct {
 	// The list of events.
 	EventList []*ListFileProtectEventResponseBodyEventList `json:"EventList,omitempty" xml:"EventList,omitempty" type:"Repeated"`
-	// The pagination information of the query result.
+	// The pagination information of the query results.
 	PageInfo *ListFileProtectEventResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the ID to troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -104,13 +104,13 @@ type ListFileProtectEventResponseBodyEventList struct {
 	//
 	// ["touch","/test/aaaa"]
 	CmdLine *string `json:"CmdLine,omitempty" xml:"CmdLine,omitempty"`
-	// The file path on which the process operated.
+	// The path of the file on which the process performed the operation.
 	//
 	// example:
 	//
 	// /etc/pam.d/su
 	FilePath *string `json:"FilePath,omitempty" xml:"FilePath,omitempty"`
-	// The time when the event was handled. This value is a UNIX timestamp in milliseconds.
+	// The time when the event was handled. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -134,13 +134,13 @@ type ListFileProtectEventResponseBodyEventList struct {
 	//
 	// 121.40.XX.XX
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
-	// The private IP address of the asset.
+	// The private IP address of the current asset.
 	//
 	// example:
 	//
 	// 172.22.XX.XX
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
-	// The most recent time when the event occurred. This value is a UNIX timestamp in milliseconds.
+	// The time when the event last occurred. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -168,7 +168,7 @@ type ListFileProtectEventResponseBodyEventList struct {
 	//
 	// /usr/bin/sshpass
 	ProcPath *string `json:"ProcPath,omitempty" xml:"ProcPath,omitempty"`
-	// The process permission.
+	// The process permissions.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ type ListFileProtectEventResponseBodyEventList struct {
 	//
 	// 52636
 	ProcessId *string `json:"ProcessId,omitempty" xml:"ProcessId,omitempty"`
-	// The remarks.
+	// The remark.
 	//
 	// example:
 	//
@@ -389,13 +389,13 @@ func (s *ListFileProtectEventResponseBodyEventList) Validate() error {
 }
 
 type ListFileProtectEventResponseBodyPageInfo struct {
-	// The number of the page to return in a paged query.
+	// The page number of the current page in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries returned per page in a paged query.
+	// The maximum number of entries returned on each page in a paged query.
 	//
 	// example:
 	//

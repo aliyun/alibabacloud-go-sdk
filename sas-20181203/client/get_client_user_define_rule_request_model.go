@@ -11,6 +11,8 @@ type iGetClientUserDefineRuleRequest interface {
 	GoString() string
 	SetId(v int64) *GetClientUserDefineRuleRequest
 	GetId() *int64
+	SetResourceDirectoryAccountId(v int64) *GetClientUserDefineRuleRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetClientUserDefineRuleRequest struct {
@@ -21,7 +23,8 @@ type GetClientUserDefineRuleRequest struct {
 	// example:
 	//
 	// 200****
-	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+	Id                         *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetClientUserDefineRuleRequest) String() string {
@@ -36,8 +39,17 @@ func (s *GetClientUserDefineRuleRequest) GetId() *int64 {
 	return s.Id
 }
 
+func (s *GetClientUserDefineRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetClientUserDefineRuleRequest) SetId(v int64) *GetClientUserDefineRuleRequest {
 	s.Id = &v
+	return s
+}
+
+func (s *GetClientUserDefineRuleRequest) SetResourceDirectoryAccountId(v int64) *GetClientUserDefineRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -17,12 +17,14 @@ type iListOpaClusterStrategyNewRequest interface {
 	GetLabel() []*string
 	SetPageSize(v int32) *ListOpaClusterStrategyNewRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListOpaClusterStrategyNewRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStrategyName(v []*string) *ListOpaClusterStrategyNewRequest
 	GetStrategyName() []*string
 }
 
 type ListOpaClusterStrategyNewRequest struct {
-	// The page number of the current page in a paged query.
+	// The page number during paging in a paged query.
 	//
 	// example:
 	//
@@ -32,13 +34,21 @@ type ListOpaClusterStrategyNewRequest struct {
 	ImageName []*string `json:"ImageName,omitempty" xml:"ImageName,omitempty" type:"Repeated"`
 	// The list of labels.
 	Label []*string `json:"Label,omitempty" xml:"Label,omitempty" type:"Repeated"`
-	// The number of entries per page in a paged query.
+	// The number of entries to display on the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The policy name.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The Policy Name.
 	StrategyName []*string `json:"StrategyName,omitempty" xml:"StrategyName,omitempty" type:"Repeated"`
 }
 
@@ -66,6 +76,10 @@ func (s *ListOpaClusterStrategyNewRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListOpaClusterStrategyNewRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListOpaClusterStrategyNewRequest) GetStrategyName() []*string {
 	return s.StrategyName
 }
@@ -87,6 +101,11 @@ func (s *ListOpaClusterStrategyNewRequest) SetLabel(v []*string) *ListOpaCluster
 
 func (s *ListOpaClusterStrategyNewRequest) SetPageSize(v int32) *ListOpaClusterStrategyNewRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListOpaClusterStrategyNewRequest) SetResourceDirectoryAccountId(v int64) *ListOpaClusterStrategyNewRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

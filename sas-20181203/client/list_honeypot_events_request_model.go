@@ -27,6 +27,8 @@ type iListHoneypotEventsRequest interface {
 	GetPortraitId() *string
 	SetRequestId(v string) *ListHoneypotEventsRequest
 	GetRequestId() *string
+	SetResourceDirectoryAccountId(v int64) *ListHoneypotEventsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevelList(v []*string) *ListHoneypotEventsRequest
 	GetRiskLevelList() []*string
 	SetSrcIp(v string) *ListHoneypotEventsRequest
@@ -89,7 +91,8 @@ type ListHoneypotEventsRequest struct {
 	// example:
 	//
 	// 2F9CE167-58D5-5DA6-AA3B-923EED02****
-	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	RequestId                  *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of risk levels.
 	RiskLevelList []*string `json:"RiskLevelList,omitempty" xml:"RiskLevelList,omitempty" type:"Repeated"`
 	// The source IP address of the attack.
@@ -144,6 +147,10 @@ func (s *ListHoneypotEventsRequest) GetRequestId() *string {
 	return s.RequestId
 }
 
+func (s *ListHoneypotEventsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListHoneypotEventsRequest) GetRiskLevelList() []*string {
 	return s.RiskLevelList
 }
@@ -194,6 +201,11 @@ func (s *ListHoneypotEventsRequest) SetPortraitId(v string) *ListHoneypotEventsR
 
 func (s *ListHoneypotEventsRequest) SetRequestId(v string) *ListHoneypotEventsRequest {
 	s.RequestId = &v
+	return s
+}
+
+func (s *ListHoneypotEventsRequest) SetResourceDirectoryAccountId(v int64) *ListHoneypotEventsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -17,6 +17,8 @@ type iListUnknownThreatDetectMachineRequest interface {
 	GetPageSize() *int32
 	SetRemark(v string) *ListUnknownThreatDetectMachineRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *ListUnknownThreatDetectMachineRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v string) *ListUnknownThreatDetectMachineRequest
 	GetStatus() *string
 	SetStudyMode(v string) *ListUnknownThreatDetectMachineRequest
@@ -69,7 +71,8 @@ type ListUnknownThreatDetectMachineRequest struct {
 	// example:
 	//
 	// test-ecs
-	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The running status of the server. Valid values:
 	//
 	// - **monitoring**: alerting
@@ -138,6 +141,10 @@ func (s *ListUnknownThreatDetectMachineRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *ListUnknownThreatDetectMachineRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListUnknownThreatDetectMachineRequest) GetStatus() *string {
 	return s.Status
 }
@@ -175,6 +182,11 @@ func (s *ListUnknownThreatDetectMachineRequest) SetPageSize(v int32) *ListUnknow
 
 func (s *ListUnknownThreatDetectMachineRequest) SetRemark(v string) *ListUnknownThreatDetectMachineRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *ListUnknownThreatDetectMachineRequest) SetResourceDirectoryAccountId(v int64) *ListUnknownThreatDetectMachineRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -11,6 +11,8 @@ type iGetAttackPathWhitelistRequest interface {
 	GoString() string
 	SetAttackPathWhitelistId(v string) *GetAttackPathWhitelistRequest
 	GetAttackPathWhitelistId() *string
+	SetResourceDirectoryAccountId(v int64) *GetAttackPathWhitelistRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetAttackPathWhitelistRequest struct {
@@ -24,6 +26,14 @@ type GetAttackPathWhitelistRequest struct {
 	//
 	// apwl-b33dec0acf9b42aabde032d656c0****
 	AttackPathWhitelistId *string `json:"AttackPathWhitelistId,omitempty" xml:"AttackPathWhitelistId,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >To obtain this parameter, invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetAttackPathWhitelistRequest) String() string {
@@ -38,8 +48,17 @@ func (s *GetAttackPathWhitelistRequest) GetAttackPathWhitelistId() *string {
 	return s.AttackPathWhitelistId
 }
 
+func (s *GetAttackPathWhitelistRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetAttackPathWhitelistRequest) SetAttackPathWhitelistId(v string) *GetAttackPathWhitelistRequest {
 	s.AttackPathWhitelistId = &v
+	return s
+}
+
+func (s *GetAttackPathWhitelistRequest) SetResourceDirectoryAccountId(v int64) *GetAttackPathWhitelistRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

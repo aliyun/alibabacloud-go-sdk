@@ -34,7 +34,7 @@ type CreateJenkinsImageRegistryResponseBody struct {
 	//
 	// 1AF1E723-53F1-55BF-A4B2-15CB7A32****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The time taken to create the repository, in seconds.
+	// The time consumed by the creation, in seconds.
 	//
 	// example:
 	//
@@ -108,13 +108,13 @@ type CreateJenkinsImageRegistryResponseBodyData struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The time when the repository was created. The time is in the yyyy-MM-dd HH:mm:ss format.
+	// The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-10-16 18:17:16
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The time when the repository was updated. The time is in the yyyy-MM-dd HH:mm:ss format.
+	// The update time. The time is in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ type CreateJenkinsImageRegistryResponseBodyData struct {
 	//
 	// Harbor******
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The retention period of the asset in days.
+	// The retention period of the asset, in days.
 	//
 	// example:
 	//

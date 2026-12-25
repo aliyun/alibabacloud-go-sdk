@@ -17,6 +17,8 @@ type iListHoneypotAlarmEventsRequest interface {
 	GetDstIp() *string
 	SetPageSize(v int32) *ListHoneypotAlarmEventsRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListHoneypotAlarmEventsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevelList(v []*string) *ListHoneypotAlarmEventsRequest
 	GetRiskLevelList() []*string
 	SetSrcIp(v string) *ListHoneypotAlarmEventsRequest
@@ -55,7 +57,8 @@ type ListHoneypotAlarmEventsRequest struct {
 	// example:
 	//
 	// 100
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of risk levels.
 	RiskLevelList []*string `json:"RiskLevelList,omitempty" xml:"RiskLevelList,omitempty" type:"Repeated"`
 	// The source IP address.
@@ -90,6 +93,10 @@ func (s *ListHoneypotAlarmEventsRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListHoneypotAlarmEventsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListHoneypotAlarmEventsRequest) GetRiskLevelList() []*string {
 	return s.RiskLevelList
 }
@@ -115,6 +122,11 @@ func (s *ListHoneypotAlarmEventsRequest) SetDstIp(v string) *ListHoneypotAlarmEv
 
 func (s *ListHoneypotAlarmEventsRequest) SetPageSize(v int32) *ListHoneypotAlarmEventsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListHoneypotAlarmEventsRequest) SetResourceDirectoryAccountId(v int64) *ListHoneypotAlarmEventsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -9,6 +9,8 @@ type iGetLastOnceTaskInfoRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *GetLastOnceTaskInfoRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *GetLastOnceTaskInfoRequest
 	GetSource() *string
 	SetTaskName(v string) *GetLastOnceTaskInfoRequest
@@ -18,33 +20,37 @@ type iGetLastOnceTaskInfoRequest interface {
 }
 
 type GetLastOnceTaskInfoRequest struct {
-	// The source from which the task was added.
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source from which the task is added.
 	//
 	// example:
 	//
 	// console_batch
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The task name. Valid values:
+	// The node name. Valid values:
 	//
-	// - **CLIENT_PROBLEM_CHECK**: client problem troubleshooting task
+	// - **CLIENT_PROBLEM_CHECK**: client troubleshooting node
 	//
-	// - **CLIENT_DEV_OPS**: cloud O&M task
+	// - **CLIENT_DEV_OPS**: cloud O&M node
 	//
-	// - **ASSET_SECURITY_CHECK**: asset collection task
+	// - **ASSET_SECURITY_CHECK**: asset collection node
 	//
-	// - **ASSETS_COLLECTION**: Asset Fingerprints collection task
+	// - **ASSETS_COLLECTION**: Asset Fingerprints collection node
 	//
-	// - **IMAGE_SCAN**: container image scan task
+	// - **IMAGE_SCAN**: container image scan node
 	//
-	// - **AI_SECURITY_CHECK**: AI asset synchronization task
+	// - **AI_SECURITY_CHECK**: AI asset synchronization node
 	//
-	// - **IDC_PROBE_SCAN**: IDC probe scan task
+	// - **IDC_PROBE_SCAN**: IDC probe scan node
 	//
-	// - **ATTACK_SURFACE_SCAN**: attack surface boundary asset scan task
+	// - **ATTACK_SURFACE_SCAN**: attack surface border asset scan node
 	//
-	// - **ASSET_EXPOSURE_SCAN**: asset exposure scan task
+	// - **ASSET_EXPOSURE_SCAN**: asset exposure scan node
 	//
-	// - **VUL_CHECK_TASK**: vulnerability scanning task
+	// - **VUL_CHECK_TASK**: vulnerability scanning node
 	//
 	// This parameter is required.
 	//
@@ -52,27 +58,27 @@ type GetLastOnceTaskInfoRequest struct {
 	//
 	// ASSETS_COLLECTION
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The task type. Valid values:
+	// The node type. Valid values:
 	//
-	// - **CLIENT_PROBLEM_CHECK**: client problem troubleshooting task
+	// - **CLIENT_PROBLEM_CHECK**: client troubleshooting node
 	//
-	// - **CLIENT_DEV_OPS**: cloud O&M task
+	// - **CLIENT_DEV_OPS**: cloud O&M node
 	//
-	// - **ASSET_SECURITY_CHECK**: asset collection task
+	// - **ASSET_SECURITY_CHECK**: asset collection node
 	//
-	// - **ASSETS_COLLECTION**: Asset Fingerprints collection task
+	// - **ASSETS_COLLECTION**: Asset Fingerprints collection node
 	//
-	// - **IMAGE_SCAN**: container image scan task
+	// - **IMAGE_SCAN**: container image scan node
 	//
-	// - **AI_SECURITY_CHECK**: AI asset synchronization task
+	// - **AI_SECURITY_CHECK**: AI asset synchronization node
 	//
-	// - **IDC_PROBE_SCAN**: IDC probe scan task
+	// - **IDC_PROBE_SCAN**: IDC probe scan node
 	//
-	// - **ATTACK_SURFACE_SCAN**: attack surface boundary asset scan task
+	// - **ATTACK_SURFACE_SCAN**: attack surface border asset scan node
 	//
-	// - **ASSET_EXPOSURE_SCAN**: asset exposure scan task
+	// - **ASSET_EXPOSURE_SCAN**: asset exposure scan node
 	//
-	// - **VUL_CHECK_TASK**: vulnerability scanning task
+	// - **VUL_CHECK_TASK**: vulnerability scanning node
 	//
 	// This parameter is required.
 	//
@@ -90,6 +96,10 @@ func (s GetLastOnceTaskInfoRequest) GoString() string {
 	return s.String()
 }
 
+func (s *GetLastOnceTaskInfoRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetLastOnceTaskInfoRequest) GetSource() *string {
 	return s.Source
 }
@@ -100,6 +110,11 @@ func (s *GetLastOnceTaskInfoRequest) GetTaskName() *string {
 
 func (s *GetLastOnceTaskInfoRequest) GetTaskType() *string {
 	return s.TaskType
+}
+
+func (s *GetLastOnceTaskInfoRequest) SetResourceDirectoryAccountId(v int64) *GetLastOnceTaskInfoRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *GetLastOnceTaskInfoRequest) SetSource(v string) *GetLastOnceTaskInfoRequest {

@@ -17,6 +17,8 @@ type iListHoneypotAttackerSourceRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *ListHoneypotAttackerSourceRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListHoneypotAttackerSourceRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevelList(v []*string) *ListHoneypotAttackerSourceRequest
 	GetRiskLevelList() []*string
 	SetSrcIp(v string) *ListHoneypotAttackerSourceRequest
@@ -26,13 +28,13 @@ type iListHoneypotAttackerSourceRequest interface {
 }
 
 type ListHoneypotAttackerSourceRequest struct {
-	// The page number of the current page in a paging query.
+	// The page number of the current page for paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The end time. The value is a UNIX timestamp.
+	// The end time in timestamp format.
 	//
 	// example:
 	//
@@ -48,12 +50,20 @@ type ListHoneypotAttackerSourceRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page in a paging query.
+	// The maximum number of entries to return on each page for paging in a paged query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of risk levels.
 	RiskLevelList []*string `json:"RiskLevelList,omitempty" xml:"RiskLevelList,omitempty" type:"Repeated"`
 	// The source IP address of the attack.
@@ -62,7 +72,7 @@ type ListHoneypotAttackerSourceRequest struct {
 	//
 	// 175.136.230.***
 	SrcIp *string `json:"SrcIp,omitempty" xml:"SrcIp,omitempty"`
-	// The start time. The value is a UNIX timestamp.
+	// The start time in timestamp format.
 	//
 	// example:
 	//
@@ -94,6 +104,10 @@ func (s *ListHoneypotAttackerSourceRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListHoneypotAttackerSourceRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListHoneypotAttackerSourceRequest) GetRiskLevelList() []*string {
 	return s.RiskLevelList
 }
@@ -123,6 +137,11 @@ func (s *ListHoneypotAttackerSourceRequest) SetLang(v string) *ListHoneypotAttac
 
 func (s *ListHoneypotAttackerSourceRequest) SetPageSize(v int32) *ListHoneypotAttackerSourceRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListHoneypotAttackerSourceRequest) SetResourceDirectoryAccountId(v int64) *ListHoneypotAttackerSourceRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

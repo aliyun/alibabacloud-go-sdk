@@ -11,6 +11,8 @@ type iMarkMonitorAccountsRequest interface {
 	GoString() string
 	SetAccountIds(v string) *MarkMonitorAccountsRequest
 	GetAccountIds() *string
+	SetResourceDirectoryAccountId(v int64) *MarkMonitorAccountsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type MarkMonitorAccountsRequest struct {
@@ -22,6 +24,14 @@ type MarkMonitorAccountsRequest struct {
 	//
 	// 131331822340XXXX,140649175187XXXX
 	AccountIds *string `json:"AccountIds,omitempty" xml:"AccountIds,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s MarkMonitorAccountsRequest) String() string {
@@ -36,8 +46,17 @@ func (s *MarkMonitorAccountsRequest) GetAccountIds() *string {
 	return s.AccountIds
 }
 
+func (s *MarkMonitorAccountsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *MarkMonitorAccountsRequest) SetAccountIds(v string) *MarkMonitorAccountsRequest {
 	s.AccountIds = &v
+	return s
+}
+
+func (s *MarkMonitorAccountsRequest) SetResourceDirectoryAccountId(v int64) *MarkMonitorAccountsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

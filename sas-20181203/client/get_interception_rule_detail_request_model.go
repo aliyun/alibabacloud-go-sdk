@@ -11,6 +11,8 @@ type iGetInterceptionRuleDetailRequest interface {
 	GoString() string
 	SetClusterId(v string) *GetInterceptionRuleDetailRequest
 	GetClusterId() *string
+	SetResourceDirectoryAccountId(v int64) *GetInterceptionRuleDetailRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleId(v string) *GetInterceptionRuleDetailRequest
 	GetRuleId() *string
 }
@@ -25,7 +27,8 @@ type GetInterceptionRuleDetailRequest struct {
 	// example:
 	//
 	// c7f60fdabc84xxx
-	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	ClusterId                  *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The ID of the rule.
 	//
 	// > You can call the [ListInterceptionRulePage](~~ListInterceptionRulePage~~) operation to query the IDs of rules.
@@ -50,12 +53,21 @@ func (s *GetInterceptionRuleDetailRequest) GetClusterId() *string {
 	return s.ClusterId
 }
 
+func (s *GetInterceptionRuleDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetInterceptionRuleDetailRequest) GetRuleId() *string {
 	return s.RuleId
 }
 
 func (s *GetInterceptionRuleDetailRequest) SetClusterId(v string) *GetInterceptionRuleDetailRequest {
 	s.ClusterId = &v
+	return s
+}
+
+func (s *GetInterceptionRuleDetailRequest) SetResourceDirectoryAccountId(v int64) *GetInterceptionRuleDetailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

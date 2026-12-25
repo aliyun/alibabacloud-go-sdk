@@ -13,6 +13,8 @@ type iEnableCustomInstanceBlockRecordRequest interface {
   GetBlockIp() *string 
   SetBound(v string) *EnableCustomInstanceBlockRecordRequest
   GetBound() *string 
+  SetResourceDirectoryAccountId(v int64) *EnableCustomInstanceBlockRecordRequest
+  GetResourceDirectoryAccountId() *int64 
   SetResourceOwnerId(v int64) *EnableCustomInstanceBlockRecordRequest
   GetResourceOwnerId() *int64 
   SetUuid(v string) *EnableCustomInstanceBlockRecordRequest
@@ -38,6 +40,7 @@ type EnableCustomInstanceBlockRecordRequest struct {
   // 
   // in
   Bound *string `json:"Bound,omitempty" xml:"Bound,omitempty"`
+  ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
   ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
   // The UUID of the server.
   // 
@@ -65,6 +68,10 @@ func (s *EnableCustomInstanceBlockRecordRequest) GetBound() *string  {
   return s.Bound
 }
 
+func (s *EnableCustomInstanceBlockRecordRequest) GetResourceDirectoryAccountId() *int64  {
+  return s.ResourceDirectoryAccountId
+}
+
 func (s *EnableCustomInstanceBlockRecordRequest) GetResourceOwnerId() *int64  {
   return s.ResourceOwnerId
 }
@@ -80,6 +87,11 @@ func (s *EnableCustomInstanceBlockRecordRequest) SetBlockIp(v string) *EnableCus
 
 func (s *EnableCustomInstanceBlockRecordRequest) SetBound(v string) *EnableCustomInstanceBlockRecordRequest {
   s.Bound = &v
+  return s
+}
+
+func (s *EnableCustomInstanceBlockRecordRequest) SetResourceDirectoryAccountId(v int64) *EnableCustomInstanceBlockRecordRequest {
+  s.ResourceDirectoryAccountId = &v
   return s
 }
 

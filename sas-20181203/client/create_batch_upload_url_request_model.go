@@ -22,13 +22,17 @@ type CreateBatchUploadUrlRequest struct {
 	//
 	// This parameter is required.
 	Md5List []*string `json:"Md5List,omitempty" xml:"Md5List,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The file type. Valid values:
 	//
-	// - **0**: Unknown file type.
+	// - **0**: unknown file type
 	//
 	// This parameter is required.
 	//

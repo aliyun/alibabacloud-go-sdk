@@ -21,10 +21,12 @@ type iListPodRiskRequest interface {
 	GetPageSize() *int64
 	SetPodName(v string) *ListPodRiskRequest
 	GetPodName() *string
+	SetResourceDirectoryAccountId(v int64) *ListPodRiskRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListPodRiskRequest struct {
-	// The application name.
+	// The name of the application.
 	//
 	// example:
 	//
@@ -38,30 +40,34 @@ type ListPodRiskRequest struct {
 	//
 	// c314aa5b2f208461dad821cdfed82****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The page number of the current page when paging is used.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int64 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The Kubernetes cluster namespace.
+	// The namespace of the Kubernetes cluster.
 	//
 	// example:
 	//
 	// taas
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The number of entries per page when paging is used. Default value: 20.
+	// The number of entries per page in a paging query. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The pod name.
+	// The name of the pod.
 	//
 	// example:
 	//
 	// abcd-84898334227-p****
 	PodName *string `json:"PodName,omitempty" xml:"PodName,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListPodRiskRequest) String() string {
@@ -96,6 +102,10 @@ func (s *ListPodRiskRequest) GetPodName() *string {
 	return s.PodName
 }
 
+func (s *ListPodRiskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListPodRiskRequest) SetAppName(v string) *ListPodRiskRequest {
 	s.AppName = &v
 	return s
@@ -123,6 +133,11 @@ func (s *ListPodRiskRequest) SetPageSize(v int64) *ListPodRiskRequest {
 
 func (s *ListPodRiskRequest) SetPodName(v string) *ListPodRiskRequest {
 	s.PodName = &v
+	return s
+}
+
+func (s *ListPodRiskRequest) SetResourceDirectoryAccountId(v int64) *ListPodRiskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

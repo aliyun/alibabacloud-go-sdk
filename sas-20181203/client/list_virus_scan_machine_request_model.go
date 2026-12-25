@@ -15,12 +15,14 @@ type iListVirusScanMachineRequest interface {
 	GetPageSize() *int32
 	SetRemark(v string) *ListVirusScanMachineRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *ListVirusScanMachineRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuid(v string) *ListVirusScanMachineRequest
 	GetUuid() *string
 }
 
 type ListVirusScanMachineRequest struct {
-	// The page number of the current page in a paging query.
+	// The current page number for a paging query.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +30,7 @@ type ListVirusScanMachineRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries to return on each page in a paging query.
+	// The number of entries per page for a paging query.
 	//
 	// This parameter is required.
 	//
@@ -36,12 +38,16 @@ type ListVirusScanMachineRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The asset information to query. You can set this parameter to an asset name or IP address.
+	// The asset information to query, such as the asset name or IP address.
 	//
 	// example:
 	//
 	// 192.168.1****
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The UUID of the asset instance.
 	//
 	// example:
@@ -70,6 +76,10 @@ func (s *ListVirusScanMachineRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *ListVirusScanMachineRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListVirusScanMachineRequest) GetUuid() *string {
 	return s.Uuid
 }
@@ -86,6 +96,11 @@ func (s *ListVirusScanMachineRequest) SetPageSize(v int32) *ListVirusScanMachine
 
 func (s *ListVirusScanMachineRequest) SetRemark(v string) *ListVirusScanMachineRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *ListVirusScanMachineRequest) SetResourceDirectoryAccountId(v int64) *ListVirusScanMachineRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

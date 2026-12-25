@@ -15,6 +15,8 @@ type iDescribeSimilarSecurityEventsRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribeSimilarSecurityEventsRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeSimilarSecurityEventsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeSimilarSecurityEventsRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *DescribeSimilarSecurityEventsRequest
@@ -24,36 +26,37 @@ type iDescribeSimilarSecurityEventsRequest interface {
 }
 
 type DescribeSimilarSecurityEventsRequest struct {
-	// The number of the page to return. Default value: **1**.
+	// Specifies the page number of the returned page to query. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of entries to return on each page. Default value: **20**.
+	// The number of alert events to return on each page during a paged query. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
-	PageSize        *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The source IP address of the request.
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
 	// 1.2.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The task ID. You can call the [CreateSimilarSecurityEventsQueryTask](~~CreateSimilarSecurityEventsQueryTask~~) operation to obtain the task ID.
+	// The ID of the query task. You can call the [CreateSimilarSecurityEventsQueryTask](~~CreateSimilarSecurityEventsQueryTask~~) operation to obtain the task ID.
 	//
 	// This parameter is required.
 	//
@@ -83,6 +86,10 @@ func (s *DescribeSimilarSecurityEventsRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeSimilarSecurityEventsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeSimilarSecurityEventsRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -107,6 +114,11 @@ func (s *DescribeSimilarSecurityEventsRequest) SetLang(v string) *DescribeSimila
 
 func (s *DescribeSimilarSecurityEventsRequest) SetPageSize(v int32) *DescribeSimilarSecurityEventsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeSimilarSecurityEventsRequest) SetResourceDirectoryAccountId(v int64) *DescribeSimilarSecurityEventsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -29,6 +29,8 @@ type iListAgentlessMaliciousFilesRequest interface {
 	GetPageSize() *string
 	SetRemark(v string) *ListAgentlessMaliciousFilesRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *ListAgentlessMaliciousFilesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanRange(v []*string) *ListAgentlessMaliciousFilesRequest
 	GetScanRange() []*string
 	SetUuid(v string) *ListAgentlessMaliciousFilesRequest
@@ -131,7 +133,8 @@ type ListAgentlessMaliciousFilesRequest struct {
 	// example:
 	//
 	// 192.168.XX.XX
-	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source of the file.
 	ScanRange []*string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty" type:"Repeated"`
 	// The UUID of the asset.
@@ -190,6 +193,10 @@ func (s *ListAgentlessMaliciousFilesRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *ListAgentlessMaliciousFilesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListAgentlessMaliciousFilesRequest) GetScanRange() []*string {
 	return s.ScanRange
 }
@@ -245,6 +252,11 @@ func (s *ListAgentlessMaliciousFilesRequest) SetPageSize(v string) *ListAgentles
 
 func (s *ListAgentlessMaliciousFilesRequest) SetRemark(v string) *ListAgentlessMaliciousFilesRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *ListAgentlessMaliciousFilesRequest) SetResourceDirectoryAccountId(v int64) *ListAgentlessMaliciousFilesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

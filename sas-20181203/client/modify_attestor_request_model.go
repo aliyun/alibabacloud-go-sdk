@@ -19,6 +19,8 @@ type iModifyAttestorRequest interface {
 	GetName() *string
 	SetRemark(v string) *ModifyAttestorRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyAttestorRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *ModifyAttestorRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *ModifyAttestorRequest
@@ -32,32 +34,35 @@ type ModifyAttestorRequest struct {
 	//
 	// key-********
 	KeyId *string `json:"KeyId,omitempty" xml:"KeyId,omitempty"`
-	// The region ID of the Key Management Service (KMS) key.
+	// The region ID of the KMS key.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	KeyRegionId *string `json:"KeyRegionId,omitempty" xml:"KeyRegionId,omitempty"`
-	// The version ID of the KMS key.
+	// The ID of the KMS key version.
 	//
 	// example:
 	//
 	// key-****
 	KeyVersionId *string `json:"KeyVersionId,omitempty" xml:"KeyVersionId,omitempty"`
-	// The name of the witness.
+	// The name of the attester.
+	//
+	// > Note: This parameter is required. If it is not provided, the API returns an InvalidParam error (HTTP 400) with the error message "The parameter Name should not be empty".
 	//
 	// example:
 	//
 	// attestor-auto-ad5316
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The description.
+	// The remark.
 	//
 	// example:
 	//
 	// remark
-	Remark          *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The source IP address of the request.
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
@@ -93,6 +98,10 @@ func (s *ModifyAttestorRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *ModifyAttestorRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyAttestorRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -123,6 +132,11 @@ func (s *ModifyAttestorRequest) SetName(v string) *ModifyAttestorRequest {
 
 func (s *ModifyAttestorRequest) SetRemark(v string) *ModifyAttestorRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *ModifyAttestorRequest) SetResourceDirectoryAccountId(v int64) *ModifyAttestorRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

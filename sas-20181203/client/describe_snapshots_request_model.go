@@ -23,6 +23,8 @@ type iDescribeSnapshotsRequest interface {
 	GetNextToken() *string
 	SetPageSize(v int32) *DescribeSnapshotsRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeSnapshotsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatusList(v string) *DescribeSnapshotsRequest
 	GetStatusList() *string
 	SetUuid(v string) *DescribeSnapshotsRequest
@@ -87,7 +89,8 @@ type DescribeSnapshotsRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The status of backup snapshots from which data can be restored. Valid values:
 	//
 	// 	- **COMPLETE**: complete
@@ -144,6 +147,10 @@ func (s *DescribeSnapshotsRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeSnapshotsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeSnapshotsRequest) GetStatusList() *string {
 	return s.StatusList
 }
@@ -184,6 +191,11 @@ func (s *DescribeSnapshotsRequest) SetNextToken(v string) *DescribeSnapshotsRequ
 
 func (s *DescribeSnapshotsRequest) SetPageSize(v int32) *DescribeSnapshotsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeSnapshotsRequest) SetResourceDirectoryAccountId(v int64) *DescribeSnapshotsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

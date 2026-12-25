@@ -17,6 +17,8 @@ type iGetHoneypotAttackStatisticsRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *GetHoneypotAttackStatisticsRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *GetHoneypotAttackStatisticsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevelList(v []*string) *GetHoneypotAttackStatisticsRequest
 	GetRiskLevelList() []*string
 	SetSrcIp(v string) *GetHoneypotAttackStatisticsRequest
@@ -28,37 +30,45 @@ type iGetHoneypotAttackStatisticsRequest interface {
 }
 
 type GetHoneypotAttackStatisticsRequest struct {
-	// The number of the page to return. Pages start from page **1**. Default value: **1**.
+	// The page number of the returned page. Pages start from page **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The end time in the timestamp format.
+	// The end time. The value is a UNIX timestamp.
 	//
 	// example:
 	//
 	// 1675058931215
 	EndTimeStamp *int64 `json:"EndTimeStamp,omitempty" xml:"EndTimeStamp,omitempty"`
-	// The language of the request and response messages. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave the paging parameter empty.
+	// The maximum number of entries to return on each page during paging. In a paged query, the default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default. We recommend that you specify a value for the PageSize parameter.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of risk levels.
 	RiskLevelList []*string `json:"RiskLevelList,omitempty" xml:"RiskLevelList,omitempty" type:"Repeated"`
-	// The IP address of the attack source.
+	// The source IP address of the attack.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +76,7 @@ type GetHoneypotAttackStatisticsRequest struct {
 	//
 	// 47.92.139.**
 	SrcIp *string `json:"SrcIp,omitempty" xml:"SrcIp,omitempty"`
-	// The start time in the timestamp format.
+	// The start time. The value is a UNIX timestamp.
 	//
 	// example:
 	//
@@ -74,9 +84,9 @@ type GetHoneypotAttackStatisticsRequest struct {
 	StartTimeStamp *int64 `json:"StartTimeStamp,omitempty" xml:"StartTimeStamp,omitempty"`
 	// The type of statistics information for the attack source. Valid values:
 	//
-	// - **TOP_ATTACKED_AGENT**: The top 5 most attacked probes.
+	// - **TOP_ATTACKED_AGENT**: The top 5 probes by number of attacks.
 	//
-	// - **TOP_ATTACKED_IP**: The top 5 most attacked IP addresses.
+	// - **TOP_ATTACKED_IP**: The top 5 IP addresses by number of attacks.
 	//
 	// - **ATTACK_EVENT_TYPE**: The intrusion event type.
 	//
@@ -114,6 +124,10 @@ func (s *GetHoneypotAttackStatisticsRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *GetHoneypotAttackStatisticsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetHoneypotAttackStatisticsRequest) GetRiskLevelList() []*string {
 	return s.RiskLevelList
 }
@@ -147,6 +161,11 @@ func (s *GetHoneypotAttackStatisticsRequest) SetLang(v string) *GetHoneypotAttac
 
 func (s *GetHoneypotAttackStatisticsRequest) SetPageSize(v int32) *GetHoneypotAttackStatisticsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *GetHoneypotAttackStatisticsRequest) SetResourceDirectoryAccountId(v int64) *GetHoneypotAttackStatisticsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

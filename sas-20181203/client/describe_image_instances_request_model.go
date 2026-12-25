@@ -17,6 +17,8 @@ type iDescribeImageInstancesRequest interface {
 	GetLogicalExp() *string
 	SetPageSize(v int32) *DescribeImageInstancesRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeImageInstancesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanned(v bool) *DescribeImageInstancesRequest
 	GetScanned() *bool
 	SetSortField(v string) *DescribeImageInstancesRequest
@@ -28,15 +30,15 @@ type iDescribeImageInstancesRequest interface {
 type DescribeImageInstancesRequest struct {
 	// Sets the conditions for searching assets. This parameter is in JSON format and includes the following fields:
 	//
-	// - **name**: The search field.
+	// - **name**: The search item.
 	//
-	// - **value**: The value of the search field.
+	// - **value**: The value of the search item.
 	//
-	// - **logicalExp**: The logical relationship between multiple values of the search field. Valid values:
+	// - **logicalExp**: The logical relationship among multiple search item values. Valid values:
 	//
-	//     - **OR**: The logical relationship between multiple values is OR.
+	//     - **OR**: Indicates an **OR*	- logical relationship among multiple search item values.
 	//
-	//     - **AND**: The logical relationship between multiple values is AND.
+	//     - **AND**: Indicates an **AND*	- logical relationship among multiple search item values.
 	//
 	// > You can call the [DescribeImageCriteria](~~DescribeImageCriteria~~) operation to query the supported search conditions.
 	//
@@ -50,27 +52,37 @@ type DescribeImageInstancesRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Sets the logical relationship between multiple search conditions. Valid values:
+	// Sets the logical relationship among multiple search conditions. Valid values:
 	//
-	// - **OR**: The logical relationship between multiple search conditions is OR.
+	// - **OR**: Indicates an **OR*	- logical relationship among multiple search conditions.
 	//
-	// - **AND**: The logical relationship between multiple search conditions is AND.
+	// - **AND**: Indicates an **AND*	- logical relationship among multiple search conditions.
 	//
 	// example:
 	//
 	// OR
 	LogicalExp *string `json:"LogicalExp,omitempty" xml:"LogicalExp,omitempty"`
-	// The maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave this parameter empty.
+	// The maximum number of entries to return on each page in a paged query. The default paging size is 20 entries. If this parameter is left empty, 20 entries are returned by default.
+	//
+	// > Do not leave PageSize empty.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Specifies whether the image has been scanned. Valid values:
 	//
-	// - **true**: Scanned.
+	// - **true**: Processed.
 	//
-	// - **false**: Not scanned.
+	// - **false**: Not processed.
 	//
 	// example:
 	//
@@ -82,7 +94,7 @@ type DescribeImageInstancesRequest struct {
 	//
 	// LAST_SUCCESSFUL_SCAN_TIME
 	SortField *string `json:"SortField,omitempty" xml:"SortField,omitempty"`
-	// The sort order. Valid values: ASC and DESC. This parameter must be specified together with SortField. If SortField is specified and this parameter is not, the default value is DESC.
+	// The sort order. Valid values: ASC and DESC. This parameter must be passed together with SortField. If SortField is specified, the default value is DESC.
 	//
 	// example:
 	//
@@ -114,6 +126,10 @@ func (s *DescribeImageInstancesRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeImageInstancesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageInstancesRequest) GetScanned() *bool {
 	return s.Scanned
 }
@@ -143,6 +159,11 @@ func (s *DescribeImageInstancesRequest) SetLogicalExp(v string) *DescribeImageIn
 
 func (s *DescribeImageInstancesRequest) SetPageSize(v int32) *DescribeImageInstancesRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeImageInstancesRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageInstancesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

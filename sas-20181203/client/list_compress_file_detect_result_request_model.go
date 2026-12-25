@@ -15,12 +15,14 @@ type iListCompressFileDetectResultRequest interface {
 	GetHashKey() *string
 	SetPageSize(v int32) *ListCompressFileDetectResultRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListCompressFileDetectResultRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *ListCompressFileDetectResultRequest
 	GetSourceIp() *string
 }
 
 type ListCompressFileDetectResultRequest struct {
-	// The page number of the current page in a paging query. Default value: 1.
+	// The page number of the current page returned for a paging query. Default value: 1.
 	//
 	// This parameter is required.
 	//
@@ -28,20 +30,21 @@ type ListCompressFileDetectResultRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The unique identifier of the file. This parameter is required in practice. If this parameter is not specified, the API returns ServerError (500). The value must be the MD5 or SHA-256 hash of the file.
+	// The unique identifier of the file. This parameter is actually required. If it is not provided, the API returns a ServerError (500) error. The value must be the MD5 or SHA-256 hash of the file.
 	//
 	// example:
 	//
 	// 0a212417e65c26ff133cfff28f6c****
 	HashKey *string `json:"HashKey,omitempty" xml:"HashKey,omitempty"`
-	// The maximum number of entries per page in a paging query. Default value: 20.
+	// The maximum number of entries returned per page for a paging query. Default value: 20.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request.
 	//
 	// example:
@@ -70,6 +73,10 @@ func (s *ListCompressFileDetectResultRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListCompressFileDetectResultRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListCompressFileDetectResultRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -86,6 +93,11 @@ func (s *ListCompressFileDetectResultRequest) SetHashKey(v string) *ListCompress
 
 func (s *ListCompressFileDetectResultRequest) SetPageSize(v int32) *ListCompressFileDetectResultRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListCompressFileDetectResultRequest) SetResourceDirectoryAccountId(v int64) *ListCompressFileDetectResultRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

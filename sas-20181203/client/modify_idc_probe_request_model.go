@@ -21,6 +21,8 @@ type iModifyIdcProbeRequest interface {
 	GetLinuxPort() *string
 	SetPeriodUnit(v string) *ModifyIdcProbeRequest
 	GetPeriodUnit() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyIdcProbeRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v int32) *ModifyIdcProbeRequest
 	GetStatus() *int32
 	SetUuids(v string) *ModifyIdcProbeRequest
@@ -30,13 +32,13 @@ type iModifyIdcProbeRequest interface {
 }
 
 type ModifyIdcProbeRequest struct {
-	// The name of the data center.
+	// The name of the IDC data center.
 	//
 	// example:
 	//
 	// test
 	IdcName *string `json:"IdcName,omitempty" xml:"IdcName,omitempty"`
-	// The region ID of the data center.
+	// The region.
 	//
 	// example:
 	//
@@ -48,7 +50,7 @@ type ModifyIdcProbeRequest struct {
 	//
 	// 1
 	IntervalPeriod *int32 `json:"IntervalPeriod,omitempty" xml:"IntervalPeriod,omitempty"`
-	// The settings of the CIDR block.
+	// The CIDR block settings.
 	//
 	// example:
 	//
@@ -62,14 +64,18 @@ type ModifyIdcProbeRequest struct {
 	LinuxPort *string `json:"LinuxPort,omitempty" xml:"LinuxPort,omitempty"`
 	// The unit of the scan interval. Valid values:
 	//
-	// - **day**
+	// - **day**: days.
 	//
-	// - **hour**
+	// - **hour**: hours.
 	//
 	// example:
 	//
 	// day
 	PeriodUnit *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The usage status. Valid values:
 	//
 	// - **0**: enabled.
@@ -80,9 +86,9 @@ type ModifyIdcProbeRequest struct {
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The UUID of the server. Separate multiple UUIDs with commas (,).
+	// The UUIDs of the servers. Separate multiple UUIDs with commas.
 	//
-	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUID.
+	// > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -130,6 +136,10 @@ func (s *ModifyIdcProbeRequest) GetPeriodUnit() *string {
 	return s.PeriodUnit
 }
 
+func (s *ModifyIdcProbeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyIdcProbeRequest) GetStatus() *int32 {
 	return s.Status
 }
@@ -169,6 +179,11 @@ func (s *ModifyIdcProbeRequest) SetLinuxPort(v string) *ModifyIdcProbeRequest {
 
 func (s *ModifyIdcProbeRequest) SetPeriodUnit(v string) *ModifyIdcProbeRequest {
 	s.PeriodUnit = &v
+	return s
+}
+
+func (s *ModifyIdcProbeRequest) SetResourceDirectoryAccountId(v int64) *ModifyIdcProbeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

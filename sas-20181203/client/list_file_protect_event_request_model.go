@@ -27,6 +27,8 @@ type iListFileProtectEventRequest interface {
 	GetOperation() *string
 	SetPageSize(v string) *ListFileProtectEventRequest
 	GetPageSize() *string
+	SetResourceDirectoryAccountId(v int64) *ListFileProtectEventRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleName(v string) *ListFileProtectEventRequest
 	GetRuleName() *string
 	SetStartTime(v int64) *ListFileProtectEventRequest
@@ -40,13 +42,13 @@ type iListFileProtectEventRequest interface {
 type ListFileProtectEventRequest struct {
 	// The list of alert notification levels.
 	AlertLevels []*int32 `json:"AlertLevels,omitempty" xml:"AlertLevels,omitempty" type:"Repeated"`
-	// The number of the page to return in a paged query.
+	// The page number of the current page in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The timestamp of the end time.
+	// The end timestamp.
 	//
 	// example:
 	//
@@ -78,15 +80,15 @@ type ListFileProtectEventRequest struct {
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
 	// The type of operation performed on the file. Valid values:
 	//
-	// - **DELETE**: Delete the file.
+	// - **DELETE**: Deletes a file.
 	//
-	// - **WRITE**: Write to the file.
+	// - **WRITE**: Writes to a file.
 	//
-	// - **READ**: Read the file.
+	// - **READ**: Reads a file.
 	//
-	// - **RENAME**: Rename the file.
+	// - **RENAME**: Renames a file.
 	//
-	// - **CHOWN**: Change the file owner and associated group.
+	// - **CHOWN**: Changes the owner and group of a file.
 	//
 	// example:
 	//
@@ -97,14 +99,15 @@ type ListFileProtectEventRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule name.
 	//
 	// example:
 	//
 	// test-rule-1
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The timestamp of the start time.
+	// The start timestamp.
 	//
 	// example:
 	//
@@ -126,7 +129,7 @@ type ListFileProtectEventRequest struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The UUID of the server to query.
 	//
-	// >You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -176,6 +179,10 @@ func (s *ListFileProtectEventRequest) GetOperation() *string {
 
 func (s *ListFileProtectEventRequest) GetPageSize() *string {
 	return s.PageSize
+}
+
+func (s *ListFileProtectEventRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ListFileProtectEventRequest) GetRuleName() *string {
@@ -236,6 +243,11 @@ func (s *ListFileProtectEventRequest) SetOperation(v string) *ListFileProtectEve
 
 func (s *ListFileProtectEventRequest) SetPageSize(v string) *ListFileProtectEventRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListFileProtectEventRequest) SetResourceDirectoryAccountId(v int64) *ListFileProtectEventRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

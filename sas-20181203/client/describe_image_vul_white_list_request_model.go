@@ -17,6 +17,8 @@ type iDescribeImageVulWhiteListRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribeImageVulWhiteListRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeImageVulWhiteListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *DescribeImageVulWhiteListRequest
 	GetSource() *string
 }
@@ -28,15 +30,15 @@ type DescribeImageVulWhiteListRequest struct {
 	//
 	// CVE-2007-5686:rpath_linux
 	AliasName *string `json:"AliasName,omitempty" xml:"AliasName,omitempty"`
-	// The page number of the current page in a paged query. Paging is used to display results.
+	// The page number of the current page returned when paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The language type for the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
@@ -44,17 +46,25 @@ type DescribeImageVulWhiteListRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries per page in a paged query. Paging is used to display results. Default value: 20.
+	// The maximum number of entries to return on each page when paging in a paged query. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source of the whitelist. Valid values:
 	//
-	// - **image**: image
+	// - **image**: Image.
 	//
-	// - **agentless**: agentless.
+	// - **agentless**: Agentless.
 	//
 	// example:
 	//
@@ -86,6 +96,10 @@ func (s *DescribeImageVulWhiteListRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeImageVulWhiteListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageVulWhiteListRequest) GetSource() *string {
 	return s.Source
 }
@@ -107,6 +121,11 @@ func (s *DescribeImageVulWhiteListRequest) SetLang(v string) *DescribeImageVulWh
 
 func (s *DescribeImageVulWhiteListRequest) SetPageSize(v int32) *DescribeImageVulWhiteListRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeImageVulWhiteListRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageVulWhiteListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

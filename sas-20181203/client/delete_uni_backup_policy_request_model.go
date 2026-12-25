@@ -29,8 +29,15 @@ type DeleteUniBackupPolicyRequest struct {
 	// example:
 	//
 	// 123,124
-	PolicyIds                  *string `json:"PolicyIds,omitempty" xml:"PolicyIds,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	PolicyIds *string `json:"PolicyIds,omitempty" xml:"PolicyIds,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteUniBackupPolicyRequest) String() string {

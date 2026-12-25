@@ -23,6 +23,8 @@ type iDescribeImageRepoListRequest interface {
 	GetRepoName() *string
 	SetRepoNamespace(v string) *DescribeImageRepoListRequest
 	GetRepoNamespace() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeImageRepoListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSelected(v int32) *DescribeImageRepoListRequest
 	GetSelected() *int32
 	SetTargetType(v string) *DescribeImageRepoListRequest
@@ -32,7 +34,7 @@ type iDescribeImageRepoListRequest interface {
 }
 
 type DescribeImageRepoListRequest struct {
-	// Specifies the number of the page to return. Default value: **1**, which indicates the first page.
+	// Specifies the page number of the returned results. Default value: **1**, which indicates the first page.
 	//
 	// example:
 	//
@@ -68,9 +70,9 @@ type DescribeImageRepoListRequest struct {
 	//
 	// count
 	OperateType *string `json:"OperateType,omitempty" xml:"OperateType,omitempty"`
-	// Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+	// Specifies the maximum number of entries to return on each page during paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
 	//
-	// > Do not leave this parameter empty.
+	// > Do not leave PageSize empty.
 	//
 	// example:
 	//
@@ -87,12 +89,13 @@ type DescribeImageRepoListRequest struct {
 	// example:
 	//
 	// libssh2
-	RepoNamespace *string `json:"RepoNamespace,omitempty" xml:"RepoNamespace,omitempty"`
+	RepoNamespace              *string `json:"RepoNamespace,omitempty" xml:"RepoNamespace,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Specifies whether the item is selected. Valid values:
 	//
-	// - **0**: no.
+	// - **0**: not selected.
 	//
-	// - **1**: yes.
+	// - **1**: selected.
 	//
 	// example:
 	//
@@ -156,6 +159,10 @@ func (s *DescribeImageRepoListRequest) GetRepoNamespace() *string {
 	return s.RepoNamespace
 }
 
+func (s *DescribeImageRepoListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageRepoListRequest) GetSelected() *int32 {
 	return s.Selected
 }
@@ -200,6 +207,11 @@ func (s *DescribeImageRepoListRequest) SetRepoName(v string) *DescribeImageRepoL
 
 func (s *DescribeImageRepoListRequest) SetRepoNamespace(v string) *DescribeImageRepoListRequest {
 	s.RepoNamespace = &v
+	return s
+}
+
+func (s *DescribeImageRepoListRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageRepoListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -11,6 +11,8 @@ type iGetFileDetectResultRequest interface {
 	GoString() string
 	SetHashKeyList(v []*string) *GetFileDetectResultRequest
 	GetHashKeyList() []*string
+	SetResourceDirectoryAccountId(v int64) *GetFileDetectResultRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *GetFileDetectResultRequest
 	GetSourceIp() *string
 	SetType(v int32) *GetFileDetectResultRequest
@@ -18,19 +20,20 @@ type iGetFileDetectResultRequest interface {
 }
 
 type GetFileDetectResultRequest struct {
-	// The list of file identifiers. A maximum of 200 elements can be specified.
+	// The list of file identifiers. You can specify up to 200 elements.
 	//
 	// This parameter is required.
-	HashKeyList []*string `json:"HashKeyList,omitempty" xml:"HashKeyList,omitempty" type:"Repeated"`
+	HashKeyList                []*string `json:"HashKeyList,omitempty" xml:"HashKeyList,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64    `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request.
 	//
 	// example:
 	//
 	// 183.46.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The type of file to detect. Valid values:
+	// The type of file to be detected. Valid values:
 	//
-	// -  **0**: malicious file detection
+	// - **0**: Malicious file detection.
 	//
 	// This parameter is required.
 	//
@@ -52,6 +55,10 @@ func (s *GetFileDetectResultRequest) GetHashKeyList() []*string {
 	return s.HashKeyList
 }
 
+func (s *GetFileDetectResultRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetFileDetectResultRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -62,6 +69,11 @@ func (s *GetFileDetectResultRequest) GetType() *int32 {
 
 func (s *GetFileDetectResultRequest) SetHashKeyList(v []*string) *GetFileDetectResultRequest {
 	s.HashKeyList = v
+	return s
+}
+
+func (s *GetFileDetectResultRequest) SetResourceDirectoryAccountId(v int64) *GetFileDetectResultRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

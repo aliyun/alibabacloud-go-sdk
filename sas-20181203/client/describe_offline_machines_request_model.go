@@ -21,6 +21,8 @@ type iDescribeOfflineMachinesRequest interface {
 	GetRegionNo() *string
 	SetRemark(v string) *DescribeOfflineMachinesRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeOfflineMachinesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeOfflineMachinesRequest
 	GetSourceIp() *string
 	SetVendor(v int32) *DescribeOfflineMachinesRequest
@@ -28,65 +30,66 @@ type iDescribeOfflineMachinesRequest interface {
 }
 
 type DescribeOfflineMachinesRequest struct {
-	// The number of the page to return. Default value: **1**.
+	// Specifies the page number from which to start displaying the query results. Default value: **1**, which indicates that the results are displayed starting from the first page.
 	//
 	// example:
 	//
 	// 4
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The operating system of the server.
+	// The operating system.
 	//
-	// >  The value of this parameter is the value of the Values parameter that is returned by calling the [DescribeCriteria](~~DescribeCriteria~~) operation. If the value of the **Name*	- parameter in the response is **osType**, the value of the **Values*	- parameter indicates an operating system.
+	// > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and obtain the supported operating systems from the **Values*	- of the item whose **Name*	- is **osType**.
 	//
 	// example:
 	//
 	// linux
 	Os *string `json:"Os,omitempty" xml:"Os,omitempty"`
-	// The number of entries to return on each page. Default value: **5**.
+	// Specifies the number of backup files to display on each page in a paged query. Default value: **5**, which indicates that 5 backup files are displayed on each page.
 	//
 	// example:
 	//
 	// 5
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region in which the server resides.
+	// The region where the server is located.
 	//
-	// >  The value of this parameter is the value of the Values parameter that is returned by calling the [DescribeCriteria](~~DescribeCriteria~~) operation. If the value of the **Name*	- parameter in the response is **regionId**, the value of the **Values*	- parameter indicates a region ID.
+	// > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and obtain the supported regions from the **Values*	- of the item whose **Name*	- is **regionId**.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionIdStr *string `json:"RegionIdStr,omitempty" xml:"RegionIdStr,omitempty"`
-	// The region in which the server resides.
+	// The region where the server is located.
 	//
-	// >  The value of this parameter is the value of the Values parameter that is returned by calling the [DescribeCriteria](~~DescribeCriteria~~) operation. If the value of the **Name*	- parameter in the response is **regionId**, the value of the **Values*	- parameter indicates a region ID.
+	// > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and obtain the supported regions from the **Values*	- of the item whose **Name*	- is **regionId**.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionNo *string `json:"RegionNo,omitempty" xml:"RegionNo,omitempty"`
-	// The information about the server that you want to query. The value can be the name or the public IP address of the server.
+	// The asset information to query. You can set this parameter to the asset name or public IP address.
 	//
 	// example:
 	//
 	// 172.20.XX.XX
-	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The source IP address of the request.
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The IP address of the access source.
 	//
 	// example:
 	//
 	// 180.113.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The source of the server. Valid values:
+	// The server vendor. Valid values:
 	//
-	// 	- **0**: an asset provided by Alibaba Cloud.
+	// - **0**: Alibaba Cloud asset
 	//
-	// 	- **1**: a third-party cloud server
+	// - **1**: asset outside Alibaba Cloud
 	//
-	// 	- **2**: a server in a data center
+	// - **2**: IDC asset
 	//
-	// 	- **3**, **4**, **5**, and **7**: other cloud asset
+	// - **3**, **4**, **5**, and **7**: assets on other clouds
 	//
-	// 	- **8**: a lightweight asset
+	// - **8**: lightweight asset
 	//
 	// example:
 	//
@@ -126,6 +129,10 @@ func (s *DescribeOfflineMachinesRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *DescribeOfflineMachinesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeOfflineMachinesRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -161,6 +168,11 @@ func (s *DescribeOfflineMachinesRequest) SetRegionNo(v string) *DescribeOfflineM
 
 func (s *DescribeOfflineMachinesRequest) SetRemark(v string) *DescribeOfflineMachinesRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *DescribeOfflineMachinesRequest) SetResourceDirectoryAccountId(v int64) *DescribeOfflineMachinesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -11,6 +11,8 @@ type iInstallBackupClientRequest interface {
 	GoString() string
 	SetPolicyVersion(v string) *InstallBackupClientRequest
 	GetPolicyVersion() *string
+	SetResourceDirectoryAccountId(v int64) *InstallBackupClientRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuid(v string) *InstallBackupClientRequest
 	GetUuid() *string
 	SetUuidList(v []*string) *InstallBackupClientRequest
@@ -20,9 +22,9 @@ type iInstallBackupClientRequest interface {
 type InstallBackupClientRequest struct {
 	// The version of the mitigation policies. Valid values:
 	//
-	// - **1.0.0**: The version of the mitigation policies is 1.0.0.
+	// - **1.0.0**: Version 1.0.0.
 	//
-	// - **2.0.0**: The version of the mitigation policies is 2.0.0.
+	// - **2.0.0**: Version 2.0.0.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +32,11 @@ type InstallBackupClientRequest struct {
 	//
 	// 2.0.0
 	PolicyVersion *string `json:"PolicyVersion,omitempty" xml:"PolicyVersion,omitempty"`
-	// The UUID of the server on which you want to install the anti-ransomware client.
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The UUID of the server on which to install the anti-ransomware client.
 	//
 	// > > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this value. UuidList and Uuid cannot both be empty.
 	//
@@ -38,9 +44,9 @@ type InstallBackupClientRequest struct {
 	//
 	// inet-617eddab-7df4-4a51-b217-a3f59194****
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
-	// The list of UUIDs of the servers that you want to protect.
+	// The UUIDs of the servers to be protected.
 	//
-	// > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -60,6 +66,10 @@ func (s *InstallBackupClientRequest) GetPolicyVersion() *string {
 	return s.PolicyVersion
 }
 
+func (s *InstallBackupClientRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *InstallBackupClientRequest) GetUuid() *string {
 	return s.Uuid
 }
@@ -70,6 +80,11 @@ func (s *InstallBackupClientRequest) GetUuidList() []*string {
 
 func (s *InstallBackupClientRequest) SetPolicyVersion(v string) *InstallBackupClientRequest {
 	s.PolicyVersion = &v
+	return s
+}
+
+func (s *InstallBackupClientRequest) SetResourceDirectoryAccountId(v int64) *InstallBackupClientRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

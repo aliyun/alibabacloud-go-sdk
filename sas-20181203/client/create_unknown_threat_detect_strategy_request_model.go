@@ -30,7 +30,7 @@ type CreateUnknownThreatDetectStrategyRequest struct {
 	//
 	// UNKNOWN_THREAT_DETECT_CONFIG_****
 	AssetSelectionType *string `json:"AssetSelectionType,omitempty" xml:"AssetSelectionType,omitempty"`
-	// The number of days to learn after the model is initially created.
+	// The number of days to continue learning after the model is initially created.
 	//
 	// example:
 	//
@@ -42,12 +42,16 @@ type CreateUnknownThreatDetectStrategyRequest struct {
 	//
 	// 1
 	DurationDaysAfterStop *int32 `json:"DurationDaysAfterStop,omitempty" xml:"DurationDaysAfterStop,omitempty"`
-	// The policy name.
+	// The Policy Name.
 	//
 	// example:
 	//
 	// strategy****
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

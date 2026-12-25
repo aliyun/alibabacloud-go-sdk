@@ -11,6 +11,8 @@ type iModifyContainerDefenseRuleShrinkRequest interface {
 	GoString() string
 	SetDescription(v string) *ModifyContainerDefenseRuleShrinkRequest
 	GetDescription() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyContainerDefenseRuleShrinkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleAction(v int32) *ModifyContainerDefenseRuleShrinkRequest
 	GetRuleAction() *int32
 	SetRuleId(v int64) *ModifyContainerDefenseRuleShrinkRequest
@@ -33,7 +35,8 @@ type ModifyContainerDefenseRuleShrinkRequest struct {
 	// example:
 	//
 	// 防御规则。
-	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	Description                *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The action specified in the rule. Valid values:
 	//
 	// - **1**: alert
@@ -96,6 +99,10 @@ func (s *ModifyContainerDefenseRuleShrinkRequest) GetDescription() *string {
 	return s.Description
 }
 
+func (s *ModifyContainerDefenseRuleShrinkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyContainerDefenseRuleShrinkRequest) GetRuleAction() *int32 {
 	return s.RuleAction
 }
@@ -126,6 +133,11 @@ func (s *ModifyContainerDefenseRuleShrinkRequest) GetWhitelistShrink() *string {
 
 func (s *ModifyContainerDefenseRuleShrinkRequest) SetDescription(v string) *ModifyContainerDefenseRuleShrinkRequest {
 	s.Description = &v
+	return s
+}
+
+func (s *ModifyContainerDefenseRuleShrinkRequest) SetResourceDirectoryAccountId(v int64) *ModifyContainerDefenseRuleShrinkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

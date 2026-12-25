@@ -21,6 +21,8 @@ type iDescribeSuspEventQuaraFilesRequest interface {
 	GetPageSize() *string
 	SetQuaraTag(v string) *DescribeSuspEventQuaraFilesRequest
 	GetQuaraTag() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeSuspEventQuaraFilesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeSuspEventQuaraFilesRequest
 	GetSourceIp() *string
 	SetStatus(v string) *DescribeSuspEventQuaraFilesRequest
@@ -54,7 +56,7 @@ type DescribeSuspEventQuaraFilesRequest struct {
 	//
 	// 11472451
 	GroupingId *int64 `json:"GroupingId,omitempty" xml:"GroupingId,omitempty"`
-	// The maximum number of entries to return on each page during paging in a paged query.
+	// The maximum number of entries to return on each page during paging.
 	//
 	// example:
 	//
@@ -66,13 +68,17 @@ type DescribeSuspEventQuaraFilesRequest struct {
 	//
 	// a31337789f64d39b2219733ec99f9af7
 	QuaraTag *string `json:"QuaraTag,omitempty" xml:"QuaraTag,omitempty"`
-	// The source IP address.
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The IP address of the access source.
 	//
 	// example:
 	//
 	// 59.82.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The status of the quarantined files that you want to query. Valid values:
+	// The status of the quarantined files to query. Valid values:
 	//
 	// - **quaraFailed**: Quarantine failed.
 	//
@@ -124,6 +130,10 @@ func (s *DescribeSuspEventQuaraFilesRequest) GetQuaraTag() *string {
 	return s.QuaraTag
 }
 
+func (s *DescribeSuspEventQuaraFilesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeSuspEventQuaraFilesRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -159,6 +169,11 @@ func (s *DescribeSuspEventQuaraFilesRequest) SetPageSize(v string) *DescribeSusp
 
 func (s *DescribeSuspEventQuaraFilesRequest) SetQuaraTag(v string) *DescribeSuspEventQuaraFilesRequest {
 	s.QuaraTag = &v
+	return s
+}
+
+func (s *DescribeSuspEventQuaraFilesRequest) SetResourceDirectoryAccountId(v int64) *DescribeSuspEventQuaraFilesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

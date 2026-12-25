@@ -9,6 +9,8 @@ type iDescribeInstanceVulStatisticsRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeInstanceVulStatisticsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTypes(v string) *DescribeInstanceVulStatisticsRequest
 	GetTypes() *string
 	SetUuid(v string) *DescribeInstanceVulStatisticsRequest
@@ -16,21 +18,22 @@ type iDescribeInstanceVulStatisticsRequest interface {
 }
 
 type DescribeInstanceVulStatisticsRequest struct {
-	// The vulnerability types for serverless assets. Valid values:
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The vulnerability types of serverless assets. Valid values:
 	//
 	// - **sca**: middleware vulnerabilities
 	//
 	// - **app**: scanner vulnerabilities
 	//
-	// >Serverless assets currently support only application vulnerability scanning.
+	// > Serverless assets support only application vulnerability scanning.
 	//
 	// example:
 	//
 	// sca,app
 	Types *string `json:"Types,omitempty" xml:"Types,omitempty"`
-	// The UUID of the asset instance to query.
+	// The UUID of the asset instance that you want to query.
 	//
-	// >You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -48,12 +51,21 @@ func (s DescribeInstanceVulStatisticsRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeInstanceVulStatisticsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeInstanceVulStatisticsRequest) GetTypes() *string {
 	return s.Types
 }
 
 func (s *DescribeInstanceVulStatisticsRequest) GetUuid() *string {
 	return s.Uuid
+}
+
+func (s *DescribeInstanceVulStatisticsRequest) SetResourceDirectoryAccountId(v int64) *DescribeInstanceVulStatisticsRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeInstanceVulStatisticsRequest) SetTypes(v string) *DescribeInstanceVulStatisticsRequest {

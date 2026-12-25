@@ -22,7 +22,7 @@ type iCheckTrialFixCountRequest interface {
 }
 
 type CheckTrialFixCountRequest struct {
-	// The information about the vulnerability to be handled. This parameter is in JSON format and contains the following fields:
+	// The information about the vulnerability to be handled. This parameter is in JSON format and includes the following fields:
 	//
 	// - **name**: The name of the vulnerability.
 	//
@@ -42,6 +42,10 @@ type CheckTrialFixCountRequest struct {
 	//
 	// [{\"name\":\"oval:com.redhat.rhsa:def:20192143\",\"uuid\":\"80ee3226-1f96-4da0-a3ed-55c104e2****\",\"tag\":\"oval\"}]
 	Info *string `json:"Info,omitempty" xml:"Info,omitempty"`
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
@@ -62,7 +66,7 @@ type CheckTrialFixCountRequest struct {
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 	// The list of server UUIDs.
 	Uuids []*string `json:"Uuids,omitempty" xml:"Uuids,omitempty" type:"Repeated"`
-	// The list of vulnerability names.
+	// The collection of vulnerability names.
 	VulNames []*string `json:"VulNames,omitempty" xml:"VulNames,omitempty" type:"Repeated"`
 }
 

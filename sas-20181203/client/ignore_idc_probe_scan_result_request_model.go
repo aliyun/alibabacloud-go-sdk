@@ -11,16 +11,18 @@ type iIgnoreIdcProbeScanResultRequest interface {
 	GoString() string
 	SetIgnoreAction(v int32) *IgnoreIdcProbeScanResultRequest
 	GetIgnoreAction() *int32
+	SetResourceDirectoryAccountId(v int64) *IgnoreIdcProbeScanResultRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanResultIds(v string) *IgnoreIdcProbeScanResultRequest
 	GetScanResultIds() *string
 }
 
 type IgnoreIdcProbeScanResultRequest struct {
-	// The action to perform. Valid values:
+	// Specifies the operation to perform. Valid values:
 	//
-	// - **1**: whitelist
+	// - **1**: Whitelist.
 	//
-	// - **2**: ignore.
+	// - **2**: Ignore.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +30,11 @@ type IgnoreIdcProbeScanResultRequest struct {
 	//
 	// 1
 	IgnoreAction *int32 `json:"IgnoreAction,omitempty" xml:"IgnoreAction,omitempty"`
-	// The IDs of scan results. Separate multiple IDs with commas (,).
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The IDs of the scan results. Separate multiple IDs with commas (,).
 	//
 	// > Call the [DescribeIdcProbeScanResultList](~~DescribeIdcProbeScanResultList~~) operation to obtain this parameter.
 	//
@@ -52,12 +58,21 @@ func (s *IgnoreIdcProbeScanResultRequest) GetIgnoreAction() *int32 {
 	return s.IgnoreAction
 }
 
+func (s *IgnoreIdcProbeScanResultRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *IgnoreIdcProbeScanResultRequest) GetScanResultIds() *string {
 	return s.ScanResultIds
 }
 
 func (s *IgnoreIdcProbeScanResultRequest) SetIgnoreAction(v int32) *IgnoreIdcProbeScanResultRequest {
 	s.IgnoreAction = &v
+	return s
+}
+
+func (s *IgnoreIdcProbeScanResultRequest) SetResourceDirectoryAccountId(v int64) *IgnoreIdcProbeScanResultRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -11,6 +11,8 @@ type iDescribeImageBaselineStrategyRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeImageBaselineStrategyRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeImageBaselineStrategyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *DescribeImageBaselineStrategyRequest
 	GetSource() *string
 	SetStrategyId(v int64) *DescribeImageBaselineStrategyRequest
@@ -18,7 +20,7 @@ type iDescribeImageBaselineStrategyRequest interface {
 }
 
 type DescribeImageBaselineStrategyRequest struct {
-	// The language of the request and response. Valid values:
+	// The language of the request and response.
 	//
 	// - **zh**: Chinese
 	//
@@ -28,11 +30,19 @@ type DescribeImageBaselineStrategyRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The data source. If this parameter is left empty, the image baseline policy is queried by default. Valid values:
 	//
-	// - **default**: Image
+	// - **default**: image
 	//
-	// - **agentless**: Agentless
+	// - **agentless**: agentless
 	//
 	// example:
 	//
@@ -58,6 +68,10 @@ func (s *DescribeImageBaselineStrategyRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeImageBaselineStrategyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageBaselineStrategyRequest) GetSource() *string {
 	return s.Source
 }
@@ -68,6 +82,11 @@ func (s *DescribeImageBaselineStrategyRequest) GetStrategyId() *int64 {
 
 func (s *DescribeImageBaselineStrategyRequest) SetLang(v string) *DescribeImageBaselineStrategyRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeImageBaselineStrategyRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageBaselineStrategyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

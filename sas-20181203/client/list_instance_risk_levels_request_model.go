@@ -11,11 +11,14 @@ type iListInstanceRiskLevelsRequest interface {
 	GoString() string
 	SetInstanceList(v []*ListInstanceRiskLevelsRequestInstanceList) *ListInstanceRiskLevelsRequest
 	GetInstanceList() []*ListInstanceRiskLevelsRequestInstanceList
+	SetResourceDirectoryAccountId(v int64) *ListInstanceRiskLevelsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListInstanceRiskLevelsRequest struct {
-	// The instances.
-	InstanceList []*ListInstanceRiskLevelsRequestInstanceList `json:"InstanceList,omitempty" xml:"InstanceList,omitempty" type:"Repeated"`
+	// The instance list.
+	InstanceList               []*ListInstanceRiskLevelsRequestInstanceList `json:"InstanceList,omitempty" xml:"InstanceList,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64                                       `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListInstanceRiskLevelsRequest) String() string {
@@ -30,8 +33,17 @@ func (s *ListInstanceRiskLevelsRequest) GetInstanceList() []*ListInstanceRiskLev
 	return s.InstanceList
 }
 
+func (s *ListInstanceRiskLevelsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListInstanceRiskLevelsRequest) SetInstanceList(v []*ListInstanceRiskLevelsRequestInstanceList) *ListInstanceRiskLevelsRequest {
 	s.InstanceList = v
+	return s
+}
+
+func (s *ListInstanceRiskLevelsRequest) SetResourceDirectoryAccountId(v int64) *ListInstanceRiskLevelsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -49,13 +61,13 @@ func (s *ListInstanceRiskLevelsRequest) Validate() error {
 }
 
 type ListInstanceRiskLevelsRequestInstanceList struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//
 	// i-m5efigezp50l2cmb****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The serial number of the instance.
+	// The UUID of the instance. You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to obtain the UUID of the server.
 	//
 	// example:
 	//

@@ -13,6 +13,8 @@ type iDescribeInstanceAntiBruteForceRulesRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *DescribeInstanceAntiBruteForceRulesRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeInstanceAntiBruteForceRulesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeInstanceAntiBruteForceRulesRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *DescribeInstanceAntiBruteForceRulesRequest
@@ -22,20 +24,21 @@ type iDescribeInstanceAntiBruteForceRulesRequest interface {
 }
 
 type DescribeInstanceAntiBruteForceRulesRequest struct {
-	// The page number of the page to return. Default value: **1**, which indicates that the first page is returned.
+	// The page number of the returned page. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of assets to display per page in a paging query. Default value: **10000**, which indicates that up to 10,000 entries of asset information are returned per page.
+	// The Settings for the number of Asset entries to return on each page during a paged query. Default value: **10000**, which means 10,000 pieces of Asset information are displayed per page during paging.
 	//
 	// example:
 	//
 	// 20
-	PageSize        *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The IP address of the access source.
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
@@ -43,7 +46,7 @@ type DescribeInstanceAntiBruteForceRulesRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// The list of server UUIDs to query.
 	//
-	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUIDs of servers.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain server UUIDs.
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`
 }
 
@@ -61,6 +64,10 @@ func (s *DescribeInstanceAntiBruteForceRulesRequest) GetCurrentPage() *int32 {
 
 func (s *DescribeInstanceAntiBruteForceRulesRequest) GetPageSize() *int32 {
 	return s.PageSize
+}
+
+func (s *DescribeInstanceAntiBruteForceRulesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *DescribeInstanceAntiBruteForceRulesRequest) GetResourceOwnerId() *int64 {
@@ -82,6 +89,11 @@ func (s *DescribeInstanceAntiBruteForceRulesRequest) SetCurrentPage(v int32) *De
 
 func (s *DescribeInstanceAntiBruteForceRulesRequest) SetPageSize(v int32) *DescribeInstanceAntiBruteForceRulesRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeInstanceAntiBruteForceRulesRequest) SetResourceDirectoryAccountId(v int64) *DescribeInstanceAntiBruteForceRulesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

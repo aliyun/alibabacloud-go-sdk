@@ -19,6 +19,8 @@ type iDescribeWebLockFileEventsRequest interface {
 	GetProcessName() *string
 	SetRemark(v string) *DescribeWebLockFileEventsRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeWebLockFileEventsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTsBegin(v int64) *DescribeWebLockFileEventsRequest
 	GetTsBegin() *int64
 	SetTsEnd(v int64) *DescribeWebLockFileEventsRequest
@@ -61,7 +63,8 @@ type DescribeWebLockFileEventsRequest struct {
 	// example:
 	//
 	// test-ecs
-	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The beginning of the time range to query. The value is a UNIX timestamp.
 	//
 	// example:
@@ -104,6 +107,10 @@ func (s *DescribeWebLockFileEventsRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *DescribeWebLockFileEventsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeWebLockFileEventsRequest) GetTsBegin() *int64 {
 	return s.TsBegin
 }
@@ -134,6 +141,11 @@ func (s *DescribeWebLockFileEventsRequest) SetProcessName(v string) *DescribeWeb
 
 func (s *DescribeWebLockFileEventsRequest) SetRemark(v string) *DescribeWebLockFileEventsRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *DescribeWebLockFileEventsRequest) SetResourceDirectoryAccountId(v int64) *DescribeWebLockFileEventsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

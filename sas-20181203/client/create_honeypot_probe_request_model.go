@@ -106,6 +106,10 @@ type CreateHoneypotProbeRequest struct {
 	//
 	// 192.168.XX.XX
 	ProxyIp *string `json:"ProxyIp,omitempty" xml:"ProxyIp,omitempty"`
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

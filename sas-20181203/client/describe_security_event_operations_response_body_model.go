@@ -16,13 +16,13 @@ type iDescribeSecurityEventOperationsResponseBody interface {
 }
 
 type DescribeSecurityEventOperationsResponseBody struct {
-	// The ID of the request, which is used to locate and troubleshoot issues.
+	// The request ID. Alibaba Cloud generates a unique identifier for each request to help troubleshoot and locate issues.
 	//
 	// example:
 	//
 	// B7A2000F-497E-5DA0-B14D-615CD410DD7E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The operations that are performed to handle the alert.
+	// The list of details about the operations for handling the alert event.
 	SecurityEventOperationsResponse []*DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponse `json:"SecurityEventOperationsResponse,omitempty" xml:"SecurityEventOperationsResponse,omitempty" type:"Repeated"`
 }
 
@@ -66,59 +66,59 @@ func (s *DescribeSecurityEventOperationsResponseBody) Validate() error {
 }
 
 type DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponse struct {
-	// The objects on which the operations are performed. This parameter is required when you add the alert to the whitelist by configuring precise defense rules.
+	// The list of whitelist configurations for precise defense.
 	MappingMarkFields []*DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMappingMarkFields `json:"MappingMarkFields,omitempty" xml:"MappingMarkFields,omitempty" type:"Repeated"`
-	// The configurations that are used when the value of the OperationCode parameter is **advance_mark_mis_info**.
+	// The list of configurations for the **advance_mark_mis_info*	- operation.
 	MarkField []*DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkField `json:"MarkField,omitempty" xml:"MarkField,omitempty" type:"Repeated"`
-	// The configuration items that can be used when the value of the OperationCode parameter is advance_mark_mis_info.
+	// The list of available configuration types for the whitelist operation.
 	MarkFieldsSource []*DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkFieldsSource `json:"MarkFieldsSource,omitempty" xml:"MarkFieldsSource,omitempty" type:"Repeated"`
-	// The operation that is performed to handle the alert. Valid values:
+	// The operation for handling the alert. Valid values:
 	//
-	// 	- **block_ip**: blocks the source IP address.
+	// - **block_ip**: block
 	//
-	// 	- **advance_mark_mis_info**: adds the alert to the whitelist.
+	// - **advance_mark_mis_info**: add to whitelist
 	//
-	// 	- **ignore**: ignores the alert.
+	// - **ignore**: ignore
 	//
-	// 	- **manual_handled**: marks the alert as manually handled.
+	// - **manual_handled**: manually handled
 	//
-	// 	- **kill_process**: terminates the malicious process.
+	// - **kill_process**: terminate process
 	//
-	// 	- **cleanup**: performs in-depth virus detection and removal.
+	// - **cleanup**: deep scan and remove
 	//
-	// 	- **kill_and_quara**: terminates the malicious process and quarantines the source file.
+	// - **kill_and_quara**: virus scan and removal
 	//
-	// 	- **disable_malicious_defense**: disables the malicious behavior defense feature.
+	// - **disable_malicious_defense**: disable malicious behavior defense
 	//
-	// 	- **client_problem_check**: performs troubleshooting.
+	// - **client_problem_check**: troubleshoot
 	//
-	// 	- **quara**: quarantines the source file of the malicious process.
+	// - **quara**: quarantine
 	//
-	// 	- **defense_mark_mis_info**: enables the precise defense feature but disables the notification feature.
+	// - **defense_mark_mis_info**: defend without notification
 	//
-	// 	- **rm_defense_mark_mis_info**: enables the notification feature.
+	// - **rm_defense_mark_mis_info**: enable message notification
 	//
-	// 	- **rm_mark_mis_info**: removes the alert from the whitelist.
+	// - **rm_mark_mis_info**: remove from whitelist
 	//
-	// 	- **cancle_manual**: cancels marking the alert as manually handled.
+	// - **cancle_manual**: cancel manual handling
 	//
 	// example:
 	//
 	// advance_mark_mis_info
 	OperationCode *string `json:"OperationCode,omitempty" xml:"OperationCode,omitempty"`
-	// The configuration of the operation that is performed to handle the alert.
+	// The configuration of the sub-operation for handling the alert event.
 	//
-	// >  If the value of the **OperationCode*	- parameter is **kill_and_quara*	- or **block_ip**, the OperationParams parameter is required. If the value of the **OperationCode*	- parameter is a different value, the OperationParams parameter can be left empty.
+	// > This parameter is required only when the value of **OperationCode*	- is **kill_and_quara*	- or **block_ip**. If **OperationCode*	- is set to other values, this parameter can be left empty.
 	//
 	// example:
 	//
 	// {"expireTime":1641566807783}
 	OperationParams *string `json:"OperationParams,omitempty" xml:"OperationParams,omitempty"`
-	// Indicates whether you can handle the alert in the current edition of Security Center. Valid values:
+	// Specifies whether the current edition of Security Center allows you to handle this alert. Valid values:
 	//
-	// 	- **true**
+	// - **true**: allowed
 	//
-	// 	- **false**
+	// - **false**: not allowed
 	//
 	// example:
 	//
@@ -220,63 +220,63 @@ func (s *DescribeSecurityEventOperationsResponseBodySecurityEventOperationsRespo
 }
 
 type DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMappingMarkFields struct {
-	// The description of the field that is added to the whitelist.
+	// The description of the whitelist configuration for precise defense.
 	//
 	// example:
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether the value of the field can be changed.
+	// Specifies whether the value of the current whitelisted field can be modified. Valid values:
 	//
-	// 	- **CUSTOM**: The value of the field can be changed.
+	// - **CUSTOM**: modifiable
 	//
-	// 	- **SYSTEM**: The value of the field cannot be changed.
+	// - **SYSTEM**: not modifiable
 	//
 	// example:
 	//
 	// CUSTOM
 	FillType *string `json:"FillType,omitempty" xml:"FillType,omitempty"`
-	// The maximum length of the field that is added to the whitelist.
+	// The maximum length of the value for the whitelist configuration of precise defense.
 	//
 	// example:
 	//
 	// 2048
 	MaxLength *int32 `json:"MaxLength,omitempty" xml:"MaxLength,omitempty"`
-	// The minimum length of the field that is added to the whitelist.
+	// The minimum length of the value for the whitelist configuration of precise defense.
 	//
 	// example:
 	//
 	// 1024
 	MinLength *int32 `json:"MinLength,omitempty" xml:"MinLength,omitempty"`
-	// The name of the field that is added to the whitelist.
+	// The name of the field that can be whitelisted for precise defense.
 	//
 	// example:
 	//
 	// pid
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Indicates whether the parameter is required. Valid values:
+	// Specifies whether the parameter is required. Valid values:
 	//
-	// 	- **true**
+	// - **true**: required
 	//
-	// 	- **false**
+	// - **false**: not required
 	//
 	// example:
 	//
 	// true
 	Required *bool `json:"Required,omitempty" xml:"Required,omitempty"`
-	// The display name of the field that can be used in the whitelist rule.
+	// The display name of the field to be whitelisted in the whitelist rule.
 	//
 	// example:
 	//
 	// pid
 	ShowName *string `json:"ShowName,omitempty" xml:"ShowName,omitempty"`
-	// The display name of the field that is added to the whitelist.
+	// The display name of the field that can be whitelisted for precise defense.
 	//
 	// example:
 	//
 	// 1791
 	ShowValue *string `json:"ShowValue,omitempty" xml:"ShowValue,omitempty"`
-	// The value of the field that is added to the whitelist.
+	// The value of the field that can be whitelisted for precise defense.
 	//
 	// example:
 	//
@@ -378,43 +378,43 @@ func (s *DescribeSecurityEventOperationsResponseBodySecurityEventOperationsRespo
 }
 
 type DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkField struct {
-	// The alias of the field that is used in the whitelist rule.
+	// The name of the field to be whitelisted in the configured whitelist rule.
 	//
 	// example:
 	//
 	// file path
 	FiledAliasName *string `json:"FiledAliasName,omitempty" xml:"FiledAliasName,omitempty"`
-	// The field that is used in the whitelist rule.
+	// The field to be whitelisted in the configured whitelist rule.
 	//
 	// example:
 	//
 	// gmtModified
 	FiledName *string `json:"FiledName,omitempty" xml:"FiledName,omitempty"`
-	// The operation that is used in the whitelist rule. Valid values:
+	// The wildcard in the configured whitelist rule. Valid values:
 	//
-	// 	- **contains**: contains
+	// - **contains**: contains
 	//
-	// 	- **notContains**: does not contain
+	// - **notContains**: does not contain
 	//
-	// 	- **regex**: regular expression
+	// - **regex**: regular expression
 	//
-	// 	- **strEqual**: equals
+	// - **strEqual**: equals
 	//
-	// 	- **strNotEqual**: does not equal
+	// - **strNotEqual**: does not equal
 	//
 	// example:
 	//
 	// contains
 	MarkMisType *string `json:"MarkMisType,omitempty" xml:"MarkMisType,omitempty"`
-	// The value of the field that is used in the whitelist rule.
+	// The rule value of the configured whitelist rule.
 	//
 	// example:
 	//
 	// 2022-04-25 10:11:04
 	MarkMisValue *string `json:"MarkMisValue,omitempty" xml:"MarkMisValue,omitempty"`
-	// An array consisting of the operations that are supported by the method to add the alert event to the whitelist.
+	// The specific operations supported for adding to the whitelist.
 	SupportedMisType []*string `json:"SupportedMisType,omitempty" xml:"SupportedMisType,omitempty" type:"Repeated"`
-	// The UUID of the server on which the alert event is detected.
+	// The UUID of the server where the alert event occurred.
 	//
 	// example:
 	//
@@ -489,25 +489,25 @@ func (s *DescribeSecurityEventOperationsResponseBodySecurityEventOperationsRespo
 }
 
 type DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkFieldsSource struct {
-	// The alias of the field that can be used in the whitelist rule.
+	// The name of the field to be whitelisted in the whitelist rule.
 	//
 	// example:
 	//
 	// file path
 	FiledAliasName *string `json:"FiledAliasName,omitempty" xml:"FiledAliasName,omitempty"`
-	// The field that can be used in the whitelist rule.
+	// The field to be whitelisted in the whitelist rule.
 	//
 	// example:
 	//
 	// gmtModified
 	FiledName *string `json:"FiledName,omitempty" xml:"FiledName,omitempty"`
-	// The value of the field that can be used in the whitelist rule.
+	// The rule value for configuring the whitelist rule.
 	//
 	// example:
 	//
 	// contains
 	MarkMisValue *string `json:"MarkMisValue,omitempty" xml:"MarkMisValue,omitempty"`
-	// An array consisting of the operations that are supported by the method to add the alert event to the whitelist.
+	// The specific operations supported for adding to the whitelist.
 	SupportedMisType []*string `json:"SupportedMisType,omitempty" xml:"SupportedMisType,omitempty" type:"Repeated"`
 }
 

@@ -22,7 +22,7 @@ type iAddPublishBatchRequest interface {
 }
 
 type AddPublishBatchRequest struct {
-	// The name of the release batch.
+	// The name of the rollout batch.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type AddPublishBatchRequest struct {
 	//
 	// Batch 1
 	BatchName *string `json:"BatchName,omitempty" xml:"BatchName,omitempty"`
-	// The interval between release batches.
+	// The interval between rollout batches.
 	//
 	// This parameter is required.
 	//
@@ -38,9 +38,9 @@ type AddPublishBatchRequest struct {
 	//
 	// 60
 	Interval *int32 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// The asset selection dimension. Valid values:
+	// The dimension for asset selection. Valid values:
 	//
-	// - **0**: server instance
+	// - **0**: instance
 	//
 	// - **1**: server group
 	//
@@ -49,9 +49,16 @@ type AddPublishBatchRequest struct {
 	// example:
 	//
 	// 0
-	OperationBase              *int32 `json:"OperationBase,omitempty" xml:"OperationBase,omitempty"`
+	OperationBase *int32 `json:"OperationBase,omitempty" xml:"OperationBase,omitempty"`
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// Specifies the target upgrade version.
+	// The target version to upgrade to.
 	//
 	// This parameter is required.
 	//

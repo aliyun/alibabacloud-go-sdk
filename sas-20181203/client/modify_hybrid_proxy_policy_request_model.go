@@ -13,6 +13,8 @@ type iModifyHybridProxyPolicyRequest interface {
 	GetClusterName() *string
 	SetPolicyInfo(v string) *ModifyHybridProxyPolicyRequest
 	GetPolicyInfo() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyHybridProxyPolicyRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ModifyHybridProxyPolicyRequest struct {
@@ -24,7 +26,7 @@ type ModifyHybridProxyPolicyRequest struct {
 	//
 	// sas-proxy
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The policy of the proxy cluster.
+	// Specifies the policy information of the proxy cluster. The value must be a JSON string.
 	//
 	// This parameter is required.
 	//
@@ -78,6 +80,14 @@ type ModifyHybridProxyPolicyRequest struct {
 	//
 	// ]
 	PolicyInfo *string `json:"PolicyInfo,omitempty" xml:"PolicyInfo,omitempty"`
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ModifyHybridProxyPolicyRequest) String() string {
@@ -96,6 +106,10 @@ func (s *ModifyHybridProxyPolicyRequest) GetPolicyInfo() *string {
 	return s.PolicyInfo
 }
 
+func (s *ModifyHybridProxyPolicyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyHybridProxyPolicyRequest) SetClusterName(v string) *ModifyHybridProxyPolicyRequest {
 	s.ClusterName = &v
 	return s
@@ -103,6 +117,11 @@ func (s *ModifyHybridProxyPolicyRequest) SetClusterName(v string) *ModifyHybridP
 
 func (s *ModifyHybridProxyPolicyRequest) SetPolicyInfo(v string) *ModifyHybridProxyPolicyRequest {
 	s.PolicyInfo = &v
+	return s
+}
+
+func (s *ModifyHybridProxyPolicyRequest) SetResourceDirectoryAccountId(v int64) *ModifyHybridProxyPolicyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

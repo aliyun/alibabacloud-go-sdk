@@ -22,7 +22,7 @@ type ListAutoTagRulesResponseBody struct {
 	AutoTagRuleList []*ListAutoTagRulesResponseBodyAutoTagRuleList `json:"AutoTagRuleList,omitempty" xml:"AutoTagRuleList,omitempty" type:"Repeated"`
 	// The pagination information.
 	PageInfo *ListAutoTagRulesResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// The ID of the request, which is used to locate and troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -132,7 +132,7 @@ type ListAutoTagRulesResponseBodyAutoTagRuleList struct {
 	//
 	// {\"tagId\":4577447}
 	TagContext *string `json:"TagContext,omitempty" xml:"TagContext,omitempty"`
-	// The type of the tag. Valid values:
+	// The tag type. Valid values:
 	//
 	// - **group**: Group.
 	//
@@ -238,19 +238,19 @@ func (s *ListAutoTagRulesResponseBodyAutoTagRuleList) Validate() error {
 }
 
 type ListAutoTagRulesResponseBodyPageInfo struct {
-	// The number of entries returned on the current page during paging.
+	// The number of entries returned on the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 2
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The current page number during paging.
+	// The page number of the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries returned per page during paging.
+	// The maximum number of entries returned per page during paging in a paged query.
 	//
 	// example:
 	//

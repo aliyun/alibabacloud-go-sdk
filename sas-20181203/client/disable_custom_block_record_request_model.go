@@ -13,6 +13,8 @@ type iDisableCustomBlockRecordRequest interface {
 	GetBlockIp() *string
 	SetBound(v string) *DisableCustomBlockRecordRequest
 	GetBound() *string
+	SetResourceDirectoryAccountId(v int64) *DisableCustomBlockRecordRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DisableCustomBlockRecordRequest
 	GetResourceOwnerId() *int64
 }
@@ -39,8 +41,9 @@ type DisableCustomBlockRecordRequest struct {
 	// example:
 	//
 	// in
-	Bound           *string `json:"Bound,omitempty" xml:"Bound,omitempty"`
-	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	Bound                      *string `json:"Bound,omitempty" xml:"Bound,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 }
 
 func (s DisableCustomBlockRecordRequest) String() string {
@@ -59,6 +62,10 @@ func (s *DisableCustomBlockRecordRequest) GetBound() *string {
 	return s.Bound
 }
 
+func (s *DisableCustomBlockRecordRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DisableCustomBlockRecordRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -70,6 +77,11 @@ func (s *DisableCustomBlockRecordRequest) SetBlockIp(v string) *DisableCustomBlo
 
 func (s *DisableCustomBlockRecordRequest) SetBound(v string) *DisableCustomBlockRecordRequest {
 	s.Bound = &v
+	return s
+}
+
+func (s *DisableCustomBlockRecordRequest) SetResourceDirectoryAccountId(v int64) *DisableCustomBlockRecordRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -11,11 +11,21 @@ type iModifyAssetCleanConfigRequest interface {
 	GoString() string
 	SetAssetCleanConfigs(v []*ModifyAssetCleanConfigRequestAssetCleanConfigs) *ModifyAssetCleanConfigRequest
 	GetAssetCleanConfigs() []*ModifyAssetCleanConfigRequestAssetCleanConfigs
+	SetResourceDirectoryAccountId(v int64) *ModifyAssetCleanConfigRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ModifyAssetCleanConfigRequest struct {
 	// The list of asset cleanup configurations.
 	AssetCleanConfigs []*ModifyAssetCleanConfigRequestAssetCleanConfigs `json:"AssetCleanConfigs,omitempty" xml:"AssetCleanConfigs,omitempty" type:"Repeated"`
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ModifyAssetCleanConfigRequest) String() string {
@@ -30,8 +40,17 @@ func (s *ModifyAssetCleanConfigRequest) GetAssetCleanConfigs() []*ModifyAssetCle
 	return s.AssetCleanConfigs
 }
 
+func (s *ModifyAssetCleanConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyAssetCleanConfigRequest) SetAssetCleanConfigs(v []*ModifyAssetCleanConfigRequestAssetCleanConfigs) *ModifyAssetCleanConfigRequest {
 	s.AssetCleanConfigs = v
+	return s
+}
+
+func (s *ModifyAssetCleanConfigRequest) SetResourceDirectoryAccountId(v int64) *ModifyAssetCleanConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -49,25 +68,25 @@ func (s *ModifyAssetCleanConfigRequest) Validate() error {
 }
 
 type ModifyAssetCleanConfigRequestAssetCleanConfigs struct {
-	// The number of offline days after which non-Alibaba Cloud hosts are automatically cleaned up. Valid values: integers from 1 to 30.
+	// The number of offline days after which servers outside Alibaba Cloud are automatically cleaned up. Valid values: integers from 1 to 30.
 	//
 	// example:
 	//
 	// 7
 	CleanDays *int32 `json:"CleanDays,omitempty" xml:"CleanDays,omitempty"`
-	// Specifies whether to enable automatic cleanup of offline non-Alibaba Cloud hosts. Valid values:
+	// Specifies whether to enable automatic cleanup of offline servers outside Alibaba Cloud. Valid values:
 	//
-	// - **0**: Disabled.
+	// - **0**: no
 	//
-	// - **1**: Enabled.
+	// - **1**: yes
 	//
 	// example:
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The type of host to clean up. Valid values:
+	// The type of server to clean up. Valid values:
 	//
-	// - **1**: non-Alibaba Cloud host.
+	// · **1**: servers outside Alibaba Cloud
 	//
 	// example:
 	//

@@ -11,6 +11,8 @@ type iDescribeUserBaselineAuthorizationRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeUserBaselineAuthorizationRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeUserBaselineAuthorizationRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeUserBaselineAuthorizationRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *DescribeUserBaselineAuthorizationRequest
@@ -18,23 +20,10 @@ type iDescribeUserBaselineAuthorizationRequest interface {
 }
 
 type DescribeUserBaselineAuthorizationRequest struct {
-	// The language type for requests and responses. Valid values:
-	//
-	// - **zh**: Chinese.
-	//
-	// - **en**: English.
-	//
-	// example:
-	//
-	// zh
-	Lang            *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The IP address of the access source.
-	//
-	// example:
-	//
-	// 1.2.3.4
-	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	SourceIp                   *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 }
 
 func (s DescribeUserBaselineAuthorizationRequest) String() string {
@@ -49,6 +38,10 @@ func (s *DescribeUserBaselineAuthorizationRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeUserBaselineAuthorizationRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeUserBaselineAuthorizationRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -59,6 +52,11 @@ func (s *DescribeUserBaselineAuthorizationRequest) GetSourceIp() *string {
 
 func (s *DescribeUserBaselineAuthorizationRequest) SetLang(v string) *DescribeUserBaselineAuthorizationRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeUserBaselineAuthorizationRequest) SetResourceDirectoryAccountId(v int64) *DescribeUserBaselineAuthorizationRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

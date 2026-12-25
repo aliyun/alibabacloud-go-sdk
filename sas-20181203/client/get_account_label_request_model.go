@@ -13,6 +13,8 @@ type iGetAccountLabelRequest interface {
 	GetLabelList() []*string
 	SetLang(v string) *GetAccountLabelRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetAccountLabelRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetAccountLabelRequest struct {
@@ -20,16 +22,24 @@ type GetAccountLabelRequest struct {
 	//
 	// This parameter is required.
 	LabelList []*string `json:"LabelList,omitempty" xml:"LabelList,omitempty" type:"Repeated"`
-	// Specifies the language type for requests and response messages. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetAccountLabelRequest) String() string {
@@ -48,6 +58,10 @@ func (s *GetAccountLabelRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetAccountLabelRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetAccountLabelRequest) SetLabelList(v []*string) *GetAccountLabelRequest {
 	s.LabelList = v
 	return s
@@ -55,6 +69,11 @@ func (s *GetAccountLabelRequest) SetLabelList(v []*string) *GetAccountLabelReque
 
 func (s *GetAccountLabelRequest) SetLang(v string) *GetAccountLabelRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetAccountLabelRequest) SetResourceDirectoryAccountId(v int64) *GetAccountLabelRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

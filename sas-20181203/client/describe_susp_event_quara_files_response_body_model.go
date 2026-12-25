@@ -30,13 +30,13 @@ type DescribeSuspEventQuaraFilesResponseBody struct {
 	//
 	// 7
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the returned file list.
+	// The current page number of the returned file list.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of quarantined files returned on each page.
+	// The maximum number of quarantined files returned per page.
 	//
 	// example:
 	//
@@ -158,25 +158,25 @@ type DescribeSuspEventQuaraFilesResponseBodyQuaraFiles struct {
 	//
 	// i-2ze9t1qp36n1436m****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the server where the quarantined file is located.
+	// The name of the server where the quarantined file resides.
 	//
 	// example:
 	//
 	// iZwz98dkiw3vbrtqrt5v****
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The public IP address of the server where the quarantined file is located.
+	// The public IP address of the server where the quarantined file resides.
 	//
 	// example:
 	//
 	// 47.XX.XX.131
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
-	// The private IP address of the server where the quarantined file is located.
+	// The private IP address of the server where the quarantined file resides.
 	//
 	// example:
 	//
 	// 192.168.XX.XX
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
-	// The public IP address of the server where the quarantined file is located.
+	// The public IP address of the server where the quarantined file resides.
 	//
 	// example:
 	//

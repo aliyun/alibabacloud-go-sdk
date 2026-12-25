@@ -23,6 +23,8 @@ type iListAgentlessAssetRequest interface {
 	GetPageSize() *int32
 	SetPlatform(v string) *ListAgentlessAssetRequest
 	GetPlatform() *string
+	SetResourceDirectoryAccountId(v int64) *ListAgentlessAssetRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanRegionId(v string) *ListAgentlessAssetRequest
 	GetScanRegionId() *string
 	SetTargetType(v int32) *ListAgentlessAssetRequest
@@ -30,7 +32,7 @@ type iListAgentlessAssetRequest interface {
 }
 
 type ListAgentlessAssetRequest struct {
-	// The page number of the current page during paging in a paged query.
+	// The page number of the current page during paging for a paged query.
 	//
 	// example:
 	//
@@ -60,7 +62,7 @@ type ListAgentlessAssetRequest struct {
 	//
 	// ca_cpm_******
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The maximum number of entries to return on each page during paging in a paged query.
+	// The maximum number of entries to return per page during paging for a paged query.
 	//
 	// example:
 	//
@@ -72,17 +74,23 @@ type ListAgentlessAssetRequest struct {
 	//
 	// CentOS
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The region ID.
 	//
 	// example:
 	//
 	// cn-beijing
 	ScanRegionId *string `json:"ScanRegionId,omitempty" xml:"ScanRegionId,omitempty"`
-	// The object type of the detection. Valid values:
+	// The object type. Valid values:
 	//
 	// - **3**: user snapshot
 	//
 	// - **4**: custom image
+	//
+	// This parameter is required. If this parameter is not specified, the service returns InvalidTargetTypeParam (HTTP 400).
 	//
 	// example:
 	//
@@ -126,6 +134,10 @@ func (s *ListAgentlessAssetRequest) GetPlatform() *string {
 	return s.Platform
 }
 
+func (s *ListAgentlessAssetRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListAgentlessAssetRequest) GetScanRegionId() *string {
 	return s.ScanRegionId
 }
@@ -166,6 +178,11 @@ func (s *ListAgentlessAssetRequest) SetPageSize(v int32) *ListAgentlessAssetRequ
 
 func (s *ListAgentlessAssetRequest) SetPlatform(v string) *ListAgentlessAssetRequest {
 	s.Platform = &v
+	return s
+}
+
+func (s *ListAgentlessAssetRequest) SetResourceDirectoryAccountId(v int64) *ListAgentlessAssetRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

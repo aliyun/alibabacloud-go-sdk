@@ -11,6 +11,8 @@ type iGetHoneypotStatisticsRequest interface {
 	GoString() string
 	SetLang(v string) *GetHoneypotStatisticsRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetHoneypotStatisticsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetHoneypotStatisticsRequest struct {
@@ -23,7 +25,8 @@ type GetHoneypotStatisticsRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetHoneypotStatisticsRequest) String() string {
@@ -38,8 +41,17 @@ func (s *GetHoneypotStatisticsRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetHoneypotStatisticsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetHoneypotStatisticsRequest) SetLang(v string) *GetHoneypotStatisticsRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetHoneypotStatisticsRequest) SetResourceDirectoryAccountId(v int64) *GetHoneypotStatisticsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

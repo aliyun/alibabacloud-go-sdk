@@ -15,6 +15,8 @@ type iDescribeWebLockProcessListRequest interface {
 	GetPageSize() *int32
 	SetProcessName(v string) *DescribeWebLockProcessListRequest
 	GetProcessName() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeWebLockProcessListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v int32) *DescribeWebLockProcessListRequest
 	GetStatus() *int32
 }
@@ -39,7 +41,8 @@ type DescribeWebLockProcessListRequest struct {
 	// example:
 	//
 	// cron
-	ProcessName *string `json:"ProcessName,omitempty" xml:"ProcessName,omitempty"`
+	ProcessName                *string `json:"ProcessName,omitempty" xml:"ProcessName,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Specifies whether the process is added to the process whitelist. Valid values:
 	//
 	// 	- **1**: The process is added to the process whitelist.
@@ -72,6 +75,10 @@ func (s *DescribeWebLockProcessListRequest) GetProcessName() *string {
 	return s.ProcessName
 }
 
+func (s *DescribeWebLockProcessListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeWebLockProcessListRequest) GetStatus() *int32 {
 	return s.Status
 }
@@ -88,6 +95,11 @@ func (s *DescribeWebLockProcessListRequest) SetPageSize(v int32) *DescribeWebLoc
 
 func (s *DescribeWebLockProcessListRequest) SetProcessName(v string) *DescribeWebLockProcessListRequest {
 	s.ProcessName = &v
+	return s
+}
+
+func (s *DescribeWebLockProcessListRequest) SetResourceDirectoryAccountId(v int64) *DescribeWebLockProcessListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

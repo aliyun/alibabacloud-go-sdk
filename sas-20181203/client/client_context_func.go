@@ -526,7 +526,7 @@ func (client *Client) AddCloudVendorAccountAKWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Adds the ingestion configuration for third-party cloud asset audit logs.
+// Adds the configuration for integrating third-party cloud asset audit logs.
 //
 // @param request - AddCloudVendorTrialConfigRequest
 //
@@ -792,11 +792,11 @@ func (client *Client) AddFileProtectBindMachineWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Adds an IDC probe to connect assets in an on-premises Internet Data Center (IDC) to Security Center, allowing unified management of IDC asset information through the Security Center console.
+// Adds an IDC probe to connect assets in an on-premises Internet Data Center (IDC) to Security Center for unified management of IDC asset information in the Security Center console.
 //
 // Description:
 //
-// Security Center supports adding IDC probes only on IDC servers where the agent is installed.
+// Security Center supports adding IDC probes only to IDC servers on which the Security Center agent is installed.
 //
 // @param request - AddIdcProbeRequest
 //
@@ -1184,11 +1184,11 @@ func (client *Client) AddOrUpdateAutoFixConfigWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Connects to a self-managed image repository.
+// Integrates a self-managed image repository.
 //
 // Description:
 //
-// When you call this operation, the service connects to and verifies the target image repository. Make sure that the image repository address is accessible and that the username and password are valid.
+// When this operation is called, the service actively connects to and verifies the target image repository. Make sure that the image repository address is accessible and the username and password are valid.
 //
 // @param request - AddPrivateRegistryRequest
 //
@@ -1336,11 +1336,11 @@ func (client *Client) AddProtectVpcListWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Creates an upgrade release batch for Security Center.
+// Creates an upgrade rollout batch for Security Center.
 //
 // Description:
 //
-// Before calling this operation, call GetCurrentVersionPublish to check the account qualification. You can call this operation only if the returned BigCustomer value is true, which indicates that the account is qualified as a key customer.
+// Before you call this operation, call GetCurrentVersionPublish to check the account qualifications. You can call this operation only if the returned value of BigCustomer is true, which indicates that the account has the key account qualification.
 //
 // @param request - AddPublishBatchRequest
 //
@@ -1400,11 +1400,11 @@ func (client *Client) AddPublishBatchWithContext(ctx context.Context, request *A
 
 // Summary:
 //
-// Adds a container file defense rule.
+// Creates a container file defense rule.
 //
 // Description:
 //
-// Before calling this operation, make sure that the container file defense module is enabled for the current account. You can verify this by checking the IsNewContainerVersion field returned by the DescribeVersionConfig operation. If the module is not enabled, this operation returns error code -107.
+// Before you call this operation, make sure that the container file defense module is enabled for your account. You can verify this by checking the IsNewContainerVersion field returned by the DescribeVersionConfig operation. If the module is not enabled, this operation returns error code -107.
 //
 // @param request - AddSasContainerWebDefenseRuleRequest
 //
@@ -1620,7 +1620,7 @@ func (client *Client) AddUninstallClientsByUuidsWithContext(ctx context.Context,
 
 // Summary:
 //
-// Adds intelligent behavior analytics processes.
+// Adds an intelligent behavior analytics process.
 //
 // @param request - AddUnknownThreatDetectProcessRequest
 //
@@ -2698,11 +2698,11 @@ func (client *Client) CheckStsTokenAuthWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Checks whether the remaining free fix quota for Security Center trial users is sufficient to fix vulnerabilities, and queries the estimated number of fix operations to be consumed.
+// Validates whether the remaining free fix quota of a Security Center trial user is sufficient for vulnerability fixing and queries the estimated number of fixes to be consumed.
 //
 // Description:
 //
-// Checks the remaining free fix quota for trial users without actually triggering vulnerability fixes.
+// Validates the remaining free fix quota for trial users without actually triggering vulnerability fixes.
 //
 // @param request - CheckTrialFixCountRequest
 //
@@ -2810,7 +2810,7 @@ func (client *Client) CheckUserHasEcsWithContext(ctx context.Context, request *C
 
 // Summary:
 //
-// Confirms the handling of a trojan scan alert.
+// Confirms the handling of virus scan alerts.
 //
 // @param request - ConfirmVirusEventsRequest
 //
@@ -2866,7 +2866,7 @@ func (client *Client) ConfirmVirusEventsWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Clones an existing security report. The new security report has the same configuration as the existing security report.
+// Clones a security report in Security Center. After the report is cloned, a new report with the same configuration is created.
 //
 // @param request - CopyCustomizeReportConfigRequest
 //
@@ -3010,7 +3010,7 @@ func (client *Client) CreateAgentlessScanTaskWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Creates a protection rule against brute-force attacks.
+// Creates an anti-brute-force rule.
 //
 // @param tmpReq - CreateAntiBruteForceRuleRequest
 //
@@ -3906,7 +3906,7 @@ func (client *Client) CreateContainerScanTaskWithContext(ctx context.Context, re
 //
 // Description:
 //
-// Before you call this operation, make sure that your Security Center edition supports container runtime scanning. Call the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation and check whether the IsNewContainerVersion response parameter is set to true. A value of true indicates that you are authorized to perform container runtime scanning. If the value is false, upgrade your Security Center edition before you call this operation.
+// Before you call this operation, make sure that your current Security Center edition supports container runtime scanning. Call the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation and check whether the IsNewContainerVersion response parameter is set to true. A value of true indicates that you are authorized to perform container runtime scanning. If the value is false, upgrade your Security Center edition before you call this operation.
 //
 // @param request - CreateContainerScanTaskByAppNameRequest
 //
@@ -3962,7 +3962,7 @@ func (client *Client) CreateContainerScanTaskByAppNameWithContext(ctx context.Co
 
 // Summary:
 //
-// Adds custom IP blocking policies for one or more specific servers based on your requirements.
+// Adds a specified IP blocking policy to one or more specific servers based on custom requirements.
 //
 // @param request - CreateCustomBlockRecordRequest
 //
@@ -4030,7 +4030,7 @@ func (client *Client) CreateCustomBlockRecordWithContext(ctx context.Context, re
 //
 // Description:
 //
-// Before calling this operation, call DescribeCustomizedDictUploadInfo to obtain the dictionary file upload information, including the host, key, and temporary access credentials. Upload the weak password dictionary file to the specified Object Storage Service (OSS) address, and then call this operation to import the file. After the dictionary is imported, you can query it by calling DescribeCustomizedDict or delete it by calling DeleteCustomizedDict.
+// Before calling this operation, call DescribeCustomizedDictUploadInfo to obtain the dictionary file upload information (Host, Key, and temporary access credentials), upload the weak password dictionary file to the corresponding OSS address, and then call this operation to import the file. After the dictionary is imported, you can call DescribeCustomizedDict to query the dictionary or call DeleteCustomizedDict to delete it.
 //
 // @param request - CreateCustomizedDictRequest
 //
@@ -4355,29 +4355,29 @@ func (client *Client) CreateFileDeepAnalyzeWithContext(ctx context.Context, requ
 //
 // Description:
 //
-// Pushes a file to the cloud for detection.
+// This operation pushes a file to the cloud for detection.
 //
 // ### File upload methods
 //
-// Two file upload methods are supported: pre-upload and download URL.
+// File upload methods support pre-upload and download URLs.
 //
-// If you use the pre-upload method, confirm that the file is uploaded before you invoke this operation. For more information about how to upload a file, see the [CreateFileDetectUploadUrl](~~CreateFileDetectUploadUrl~~) operation.
+// If you use the pre-upload method, confirm that the file is successfully uploaded before you invoke this operation. For more information about the file upload method, refer to the CreateFileDetectUploadUrl operation.
 //
-// If you use the download URL method, pass in a download URL that supports public network access by using the DownloadUrl parameter.
+// If you use the download URL method, pass a download URL that supports public network access by using the DownloadUrl parameter.
 //
 // ### Unique file identifier
 //
-// All file detection operations include the HashKey parameter, which specifies the unique identifier of the file to be detected and is used to query detection results.
+// All file detection-related operations include the HashKey parameter, which indicates the unique identifier of the file to be detected and is used to query the detection result.
 //
-// Calculate the HashKey before you call this operation. Only the MD5 or SHA-256 hash of the complete file content is supported.
+// Calculate the HashKey before you call the operation. Only the MD5 or SHA-256 hash of the complete file content is supported.
 //
-// To calculate the MD5 or SHA-256 hash of the file content, perform the following steps:
+// You can calculate the MD5 or SHA-256 hash of the file content by performing the following steps:
 //
-// 1. Use the MD5 or SHA-256 algorithm to encrypt the data and generate a 128-bit or 256-bit hash value. Available libraries include Java MessageDigest and Python hashlib.
+// 1. Use the MD5 or SHA-256 algorithm to encrypt the data and generate a 128-bit or 256-bit hash value. Available tool libraries include the MessageDigest tool in Java and the hashlib library in Python.
 //
-// 2. Encode the generated hash value as a hexadecimal string. Available libraries include Java Codec and the Python hex function. Make sure the final string is a combination of digits and lowercase letters. The MD5 hash is 32 characters long, and the SHA-256 hash is 64 characters long.
+// 2. Encode the generated hash value into a hexadecimal string. Available tool libraries include the Codec tool in Java and the hex function in Python. Make sure that the final generated string is a combination of digits and lowercase English letters. An MD5 hash is 32 characters long, and a SHA-256 hash is 64 characters long.
 //
-// The push and query operations for a single detection must use the same HashKey. Otherwise, the detection cannot be correctly pushed and the results cannot be queried.
+// Note: The push and query operations for a single detection task must use the same HashKey. Otherwise, the detection cannot be pushed and the result cannot be queried correctly.
 //
 // @param request - CreateFileDetectRequest
 //
@@ -4577,17 +4577,17 @@ func (client *Client) CreateFileDetectCustomRuleWithContext(ctx context.Context,
 //
 // Description:
 //
-// Retrieves file upload parameters. If the value of FileExist in the response parameters is true, the file to be checked already exists in the cloud and does not need to be uploaded. You can directly push the file for checking. If the value of FileExist is false, you must use the parameters returned by this operation to upload the file to the specified storage location by using form upload.
+// Retrieves file upload parameters through this operation. If the value of FileExist in the response parameters is true, the file to be checked already exists in the cloud. You do not need to upload the file again and can directly push it for checking. If the value of FileExist is false, you must use the parameters returned by this operation to upload the file to the specified storage location by using form upload.
 //
 // The form upload service is provided by Object Storage Service (OSS). For more information, see [Form upload](https://help.aliyun.com/document_detail/84788.html).
 //
-// All file check-related operations include the HashKey parameter, which indicates the unique identifier of the file. Only the MD5 or SHA-256 hash value of the complete file content is supported. Calculate this value before you call the operation. Note that the push and query operations for a single file check must use the same HashKey. Otherwise, the check cannot be pushed and the results cannot be queried correctly.
+// All file checking-related operations include the HashKey parameter, which indicates the unique identifier of the file. Only the MD5 or SHA-256 hash of the complete file content is supported. Calculate this value before you call the operation. Note that the push and query operations for a single file check must use the same HashKey. Otherwise, the check and query results cannot be correctly pushed and queried.
 //
-// You can calculate the MD5 or SHA-256 hash value of the file content by performing the following steps:
+// You can calculate the MD5 or SHA-256 hash of the file content by performing the following steps:
 //
 // 1. Use the MD5 or SHA-256 algorithm to encrypt the data and generate a 128-bit or 256-bit hash value. Available tool libraries include the MessageDigest tool in Java and the hashlib library in Python.
 //
-// 2. Encode the generated hash value into a hexadecimal string. Available tool libraries include the Codec tool in Java and the hex function in Python. Make sure that the final string is a combination of digits and lowercase letters. The MD5 string contains 32 characters, and the SHA-256 string contains 64 characters.
+// 2. Encode the generated hash value into a hexadecimal string. Available tool libraries include the Codec tool in Java and the hex function in Python. Make sure that the final string is a combination of digits and lowercase English letters. The MD5 string contains 32 characters, and the SHA-256 string contains 64 characters.
 //
 // @param request - CreateFileDetectUploadUrlRequest
 //
@@ -5159,7 +5159,7 @@ func (client *Client) CreateHoneypotProbeWithContext(ctx context.Context, reques
 //
 // Description:
 //
-// Before you call this operation to create a probe service, you must prepare the honeypot infrastructure. Purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance in sequence. You can call this operation only after the preceding resources are created.
+// Before you call this operation to create a probe service, you must prepare the honeypot infrastructure. Purchase the probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance in sequence. You can call this operation only after the preceding resources are created.
 //
 // @param request - CreateHoneypotProbeBindRequest
 //
@@ -5279,7 +5279,7 @@ func (client *Client) CreateHybridProxyClusterWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Creates a microsegmentation interception rule.
+// Creates a micro-segmentation interception rule.
 //
 // @param tmpReq - CreateInterceptionRuleRequest
 //
@@ -5445,7 +5445,7 @@ func (client *Client) CreateInterceptionTargetWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Creates a Jenkins image repository and token.
+// Creates a Jenkins image repository (token).
 //
 // @param request - CreateJenkinsImageRegistryRequest
 //
@@ -5649,7 +5649,7 @@ func (client *Client) CreateJenkinsImageScanTaskWithContext(ctx context.Context,
 
 // Summary:
 //
-// Creates a whitelist rule for sensitive file alerts detected by agentless detection.
+// Creates a whitelist rule for sensitive file alerts in agentless detection.
 //
 // @param request - CreateMaliciousFileWhitelistConfigRequest
 //
@@ -5777,13 +5777,13 @@ func (client *Client) CreateMaliciousNoteWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Creates the list of monitored accounts in Security Center for the multi-account management feature.
+// Creates a list of monitored accounts in Security Center for the multi-account management feature.
 //
 // Description:
 //
-// You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.
+// You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center.
 //
-// Before you use this operation for the first time, call EnableServiceAccessResourceDirectory to enable the multi-account management feature.
+// Before you use this operation for the first time, call the EnableServiceAccessResourceDirectory operation to enable the multi-account management feature.
 //
 // @param request - CreateMonitorAccountRequest
 //
@@ -5831,7 +5831,7 @@ func (client *Client) CreateMonitorAccountWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Installs the policy-template-controller, gatekeeper, and logtail-ds policy governance components required for the risky image blocking feature in a cluster.
+// Installs the policy governance components required for the risky image blocking feature in a cluster, including policy-template-controller, gatekeeper, and logtail-ds.
 //
 // @param request - CreateOpaClusterPluginRequest
 //
@@ -5993,7 +5993,7 @@ func (client *Client) CreateOpaStrategyNewWithContext(ctx context.Context, tmpRe
 
 // Summary:
 //
-// Modifies the relationship between assets and asset groups by changing the group to which an asset belongs or updating the list of assets in a specific asset group.
+// Modifies the relationship between assets and asset groups by changing the group to which an asset belongs or modifying the list of assets in an asset group.
 //
 // Description:
 //
@@ -6197,13 +6197,13 @@ func (client *Client) CreateOrUpdateDingTalkWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Creates a bucket detection task.
+// Creates a bucket scan task.
 //
 // Description:
 //
-// Before calling this operation to create a malicious file detection task for an Object Storage Service (OSS) bucket, complete the following prerequisites in sequence:
+// Before you call this operation to create a malicious file scan task for an Object Storage Service (OSS) bucket, you must complete the following prerequisites in sequence:
 //
-// 1. The malicious file detection feature for OSS is enabled for your Security Center instance.
+// 1. The malicious file scan feature for OSS is enabled for your Security Center instance.
 //
 // 2. The service-linked role AliyunServiceRoleForSas is created.
 //
@@ -6211,7 +6211,7 @@ func (client *Client) CreateOrUpdateDingTalkWithContext(ctx context.Context, req
 //
 // 4. The RefreshOssBucketScanInfo operation is called to synchronize the OSS bucket information to Security Center.
 //
-// After completing these steps, you can call this operation to create a detection task.
+// After you complete the preceding steps, you can call this operation to create a scan task.
 //
 // @param request - CreateOssBucketScanTaskRequest
 //
@@ -6299,11 +6299,11 @@ func (client *Client) CreateOssBucketScanTaskWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Creates a scan policy for detecting malicious files in Object Storage Service (OSS).
+// Creates a policy configuration for malicious file detection in Object Storage Service (OSS).
 //
 // Description:
 //
-// Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of container images covered by the container image security scan and the number of consumed authorizations. Ensure that you have sufficient authorizations to prevent the image scan node from being interrupted due to insufficient authorizations.
+// Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of container images to overwrite in container image security scans and the number of consumed authorizations. This ensures that you have sufficient authorizations for container image security scans and prevents a break in the image scan node due to insufficient authorizations.
 //
 // @param request - CreateOssScanConfigRequest
 //
@@ -6419,11 +6419,11 @@ func (client *Client) CreateOssScanConfigWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Creates an automatic control policy for new accounts in Security Center for the multi-account management feature. Member accounts in the folders specified by the automatic control policy are automatically added to the monitored account list.
+// Creates an automatic control policy for new accounts in the multi-account management feature of Security Center. Member accounts in the folders specified by the automatic control policy are automatically added to the monitored account list.
 //
 // Description:
 //
-// You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation. Before you call this operation, you must enable the multi-account management feature by calling the [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~) operation.
+// Use the management account of a resource directory or the delegated administrator account of Security Center to call this operation. Before calling this operation, enable the multi-account management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~).
 //
 // @param request - CreateRdDefaultSyncListRequest
 //
@@ -6475,7 +6475,7 @@ func (client *Client) CreateRdDefaultSyncListWithContext(ctx context.Context, re
 //
 // Description:
 //
-// Before you call this operation, make sure that the backup client is installed on the target server by calling InstallBackupClient and at least one backup is completed. You can call DescribeBackupClients to query the online status of the backup client. You can call DescribeSnapshots to query the generated snapshots and obtain parameters such as SnapshotId, SnapshotHash, and VaultId.
+// Before calling this operation, ensure that a backup client is installed on the target server by using InstallBackupClient and that at least one backup is completed. You can call DescribeBackupClients to query the online status of the backup client. You can call DescribeSnapshots to query generated snapshots and obtain parameters such as SnapshotId, SnapshotHash, and VaultId.
 //
 // @param request - CreateRestoreJobRequest
 //
@@ -6555,7 +6555,7 @@ func (client *Client) CreateRestoreJobWithContext(ctx context.Context, request *
 //
 // Description:
 //
-// Enables the Security Center trial. Before you call this operation, call GetCanTrySas to check the trial eligibility and use the returned TryVersion and TryType values. You can enable the trial only when both CanTry and TryType are not 0.
+// Enables the Security Center trial. Before you call this operation, call GetCanTrySas to query the trial eligibility and use the returned TryVersion and TryType values. You can enable the trial only when both CanTry and TryType are not 0.
 //
 // @param tmpReq - CreateSasTrialRequest
 //
@@ -7648,7 +7648,7 @@ func (client *Client) DeleteAttestorWithContext(ctx context.Context, request *De
 
 // Summary:
 //
-// Deletes an automatic asset tagging rule. This operation is used with the system configuration, feature settings, multi-cloud configuration management, and asset management rule features of Security Center.
+// Deletes a rule in the system configuration, feature settings, multi-cloud configuration management, or asset management rule features of Security Center.
 //
 // @param request - DeleteAutoTagRulesRequest
 //
@@ -7748,7 +7748,7 @@ func (client *Client) DeleteBackupPolicyWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Deletes the backup policy and client from a server. If the backup vault associated with the server contains only the backup data of the server to be deleted, the backup vault is also deleted.
+// Deletes the backup policy and client on a server. If the backup vault associated with the server contains only the backup data of the server, the backup vault is also deleted.
 //
 // @param request - DeleteBackupPolicyMachineRequest
 //
@@ -8232,7 +8232,7 @@ func (client *Client) DeleteCloudVendorAccountAKWithContext(ctx context.Context,
 
 // Summary:
 //
-// Deletes defense rules for non-image programs.
+// Deletes non-image program defense rules.
 //
 // @param request - DeleteContainerDefenseRuleRequest
 //
@@ -8900,7 +8900,7 @@ func (client *Client) DeleteHoneypotNodeWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Deletes the configuration of a specified honeypot template.
+// Deletes the specified honeypot preset configuration.
 //
 // @param request - DeleteHoneypotPresetRequest
 //
@@ -9676,7 +9676,7 @@ func (client *Client) DeleteMaliciousNoteWithContext(ctx context.Context, reques
 //
 // Description:
 //
-// Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
+// To call this operation, you must use the management account of the resource directory or the delegated administrator account of Security Center. Before you use this operation for the first time, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory. The account to be deleted must already exist in the resource directory. You can call ListAccountsInResourceDirectory to query member accounts.
 //
 // @param request - DeleteMonitorAccountRequest
 //
@@ -10834,7 +10834,7 @@ func (client *Client) DescribeAffectedAssetsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the details of malicious files detected in container images.
+// Queries the details of malicious files in an image.
 //
 // @param request - DescribeAffectedMaliciousFileImagesRequest
 //
@@ -15316,11 +15316,11 @@ func (client *Client) DescribeContainerServiceK8sClustersWithContext(ctx context
 
 // Summary:
 //
-// Queries the alert statistics of container assets.
+// Queries the alert statistics for container assets.
 //
 // Description:
 //
-// Only users who have purchased Container Registry Enterprise instances can invoke this API operation.
+// Only users who have purchased a Container Registry Enterprise instance can invoke this operation.
 //
 // @param request - DescribeContainerStatisticsRequest
 //
@@ -17072,7 +17072,7 @@ func (client *Client) DescribeEventOnStageWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the excluded directories of the anti-ransomware system.
+// Queries the system exclusion directories for anti-ransomware.
 //
 // @param request - DescribeExcludeSystemPathRequest
 //
@@ -18244,7 +18244,7 @@ func (client *Client) DescribeGroupedVulWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the file name, download URL, and other information about a baseline export.
+// Queries the file name, download URL, and other information about the exported baseline.
 //
 // @param request - DescribeHcExportInfoRequest
 //
@@ -19055,6 +19055,10 @@ func (client *Client) DescribeImageBaselineDetailWithContext(ctx context.Context
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -19119,6 +19123,10 @@ func (client *Client) DescribeImageBaselineItemListWithContext(ctx context.Conte
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ScanRange) {
 		query["ScanRange"] = request.ScanRange
 	}
@@ -19175,6 +19183,10 @@ func (client *Client) DescribeImageBaselineStrategyWithContext(ctx context.Conte
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Source) {
 		query["Source"] = request.Source
 	}
@@ -19208,7 +19220,7 @@ func (client *Client) DescribeImageBaselineStrategyWithContext(ctx context.Conte
 
 // Summary:
 //
-// Queries the build risks of images by paging.
+// Queries the build risks of images by using a paging query.
 //
 // @param request - DescribeImageBuildRiskByKeyRequest
 //
@@ -19237,6 +19249,10 @@ func (client *Client) DescribeImageBuildRiskByKeyWithContext(ctx context.Context
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RiskKey) {
@@ -19307,6 +19323,10 @@ func (client *Client) DescribeImageBuildRiskListWithContext(ctx context.Context,
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RiskLevel) {
 		query["RiskLevel"] = request.RiskLevel
 	}
@@ -19353,6 +19373,10 @@ func (client *Client) DescribeImageCriteriaWithContext(ctx context.Context, requ
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.CriteriaScene) {
 		query["CriteriaScene"] = request.CriteriaScene
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Value) {
@@ -19405,6 +19429,10 @@ func (client *Client) DescribeImageEventOperationConditionWithContext(ctx contex
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -19473,6 +19501,10 @@ func (client *Client) DescribeImageEventOperationPageWithContext(ctx context.Con
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -19573,6 +19605,10 @@ func (client *Client) DescribeImageFixTaskWithContext(ctx context.Context, reque
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.StartTime) {
@@ -19763,6 +19799,10 @@ func (client *Client) DescribeImageInfoListWithContext(ctx context.Context, requ
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuids) {
 		query["Uuids"] = request.Uuids
 	}
@@ -19792,7 +19832,7 @@ func (client *Client) DescribeImageInfoListWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the list of images.
+// Queries the image information list.
 //
 // @param request - DescribeImageInstancesRequest
 //
@@ -19821,6 +19861,10 @@ func (client *Client) DescribeImageInstancesWithContext(ctx context.Context, req
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Scanned) {
@@ -19877,6 +19921,10 @@ func (client *Client) DescribeImageLatestScanTaskWithContext(ctx context.Context
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Digest) {
 		query["Digest"] = request.Digest
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -19960,7 +20008,7 @@ func (client *Client) DescribeImageListWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries affected images by build risk with paging.
+// Queries the images affected by build risks through a paged query with paging.
 //
 // @param request - DescribeImageListByBuildRiskRequest
 //
@@ -19993,6 +20041,10 @@ func (client *Client) DescribeImageListByBuildRiskWithContext(ctx context.Contex
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RiskKey) {
@@ -20079,6 +20131,10 @@ func (client *Client) DescribeImageListBySensitiveFileWithContext(ctx context.Co
 
 	if !dara.IsNil(request.RepoNamespace) {
 		query["RepoNamespace"] = request.RepoNamespace
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RiskLevel) {
@@ -20201,6 +20257,10 @@ func (client *Client) DescribeImageListWithBaselineNameWithContext(ctx context.C
 		query["RepoNamespace"] = request.RepoNamespace
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ScanRange) {
 		query["ScanRange"] = request.ScanRange
 	}
@@ -20230,7 +20290,7 @@ func (client *Client) DescribeImageListWithBaselineNameWithContext(ctx context.C
 
 // Summary:
 //
-// Retrieves the supported search criteria for image repositories.
+// Queries the supported search criteria for image repositories.
 //
 // @param request - DescribeImageRepoCriteriaRequest
 //
@@ -20245,6 +20305,10 @@ func (client *Client) DescribeImageRepoCriteriaWithContext(ctx context.Context, 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Value) {
 		query["Value"] = request.Value
 	}
@@ -20305,6 +20369,10 @@ func (client *Client) DescribeImageRepoDetailListWithContext(ctx context.Context
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SortField) {
 		query["SortField"] = request.SortField
 	}
@@ -20338,7 +20406,7 @@ func (client *Client) DescribeImageRepoDetailListWithContext(ctx context.Context
 
 // Summary:
 //
-// Retrieves the statistics of image defense switch configurations.
+// Retrieves the statistics information on image defense switch configurations.
 //
 // @param request - DescribeImageRepoListRequest
 //
@@ -20379,6 +20447,10 @@ func (client *Client) DescribeImageRepoListWithContext(ctx context.Context, requ
 
 	if !dara.IsNil(request.RepoNamespace) {
 		query["RepoNamespace"] = request.RepoNamespace
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Selected) {
@@ -20506,7 +20578,7 @@ func (client *Client) DescribeImageScanAuthCountWithContext(ctx context.Context,
 
 // Summary:
 //
-// Retrieves the number of image security events.
+// Queries the number of image security events.
 //
 // @param request - DescribeImageSecurityScanCountRequest
 //
@@ -20551,6 +20623,10 @@ func (client *Client) DescribeImageSecurityScanCountWithContext(ctx context.Cont
 
 	if !dara.IsNil(request.RepoRegionId) {
 		query["RepoRegionId"] = request.RepoRegionId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ScanRange) {
@@ -20621,6 +20697,10 @@ func (client *Client) DescribeImageSensitiveFileByKeyWithContext(ctx context.Con
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ScanRangeShrink) {
@@ -20699,6 +20779,10 @@ func (client *Client) DescribeImageSensitiveFileListWithContext(ctx context.Cont
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RiskLevel) {
@@ -20987,6 +21071,10 @@ func (client *Client) DescribeImageVulWhiteListWithContext(ctx context.Context, 
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Source) {
 		query["Source"] = request.Source
 	}
@@ -21164,7 +21252,7 @@ func (client *Client) DescribeInstallCodesWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries information about servers on which brute-force attacks defense rules take effect.
+// Queries the information about servers to which defense rules against brute-force attacks are applied.
 //
 // @param request - DescribeInstanceAntiBruteForceRulesRequest
 //
@@ -21185,6 +21273,10 @@ func (client *Client) DescribeInstanceAntiBruteForceRulesWithContext(ctx context
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -21224,7 +21316,7 @@ func (client *Client) DescribeInstanceAntiBruteForceRulesWithContext(ctx context
 
 // Summary:
 //
-// Queries the restart status of instances.
+// Queries the reboot status of instances.
 //
 // @param request - DescribeInstanceRebootStatusRequest
 //
@@ -21239,6 +21331,10 @@ func (client *Client) DescribeInstanceRebootStatusWithContext(ctx context.Contex
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuids) {
 		query["Uuids"] = request.Uuids
 	}
@@ -21339,6 +21435,10 @@ func (client *Client) DescribeInstanceVulStatisticsWithContext(ctx context.Conte
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Types) {
 		query["Types"] = request.Types
 	}
@@ -21643,6 +21743,10 @@ func (client *Client) DescribeLogstoreStorageWithContext(ctx context.Context, re
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -21668,7 +21772,7 @@ func (client *Client) DescribeLogstoreStorageWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Checks whether a server can be restarted when a vulnerability fix requires a restart to take effect.
+// Determines whether a machine can be restarted when a vulnerability fix requires a restart to take effect.
 //
 // @param request - DescribeMachineCanRebootRequest
 //
@@ -21683,6 +21787,10 @@ func (client *Client) DescribeMachineCanRebootWithContext(ctx context.Context, r
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -21737,6 +21845,10 @@ func (client *Client) DescribeMatchedMaliciousNamesWithContext(ctx context.Conte
 
 	if !dara.IsNil(request.Levels) {
 		query["Levels"] = request.Levels
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -21908,6 +22020,10 @@ func (client *Client) DescribeNeedAsyncQueryWithContext(ctx context.Context, req
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -21937,7 +22053,7 @@ func (client *Client) DescribeNeedAsyncQueryWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries notification settings.
+// Retrieves notification settings.
 //
 // @param request - DescribeNoticeConfigRequest
 //
@@ -21954,6 +22070,10 @@ func (client *Client) DescribeNoticeConfigWithContext(ctx context.Context, reque
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.BizType) {
 		query["BizType"] = request.BizType
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -22028,6 +22148,10 @@ func (client *Client) DescribeNsasSuspEventTypeWithContext(ctx context.Context, 
 		query["Remark"] = request.Remark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -22065,7 +22189,7 @@ func (client *Client) DescribeNsasSuspEventTypeWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the information about the servers whose Security Center agent status is Offline.
+// Retrieves the information about offline servers.
 //
 // @param request - DescribeOfflineMachinesRequest
 //
@@ -22102,6 +22226,10 @@ func (client *Client) DescribeOfflineMachinesWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -22213,7 +22341,7 @@ func (client *Client) DescribeOnceTaskWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Retrieves the details of subtasks for a one-time scan task result, including image scanning and image asset synchronization.
+// Queries the details of subtasks for a one-time scan task result, including image scanning and image asset synchronization.
 //
 // @param request - DescribeOnceTaskLeafRecordPageRequest
 //
@@ -22242,6 +22370,10 @@ func (client *Client) DescribeOnceTaskLeafRecordPageWithContext(ctx context.Cont
 
 	if !dara.IsNil(request.RelateInfo) {
 		query["RelateInfo"] = request.RelateInfo
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -22360,6 +22492,10 @@ func (client *Client) DescribePluginSummaryWithContext(ctx context.Context, requ
 		query["PluginName"] = request.PluginName
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -22385,7 +22521,7 @@ func (client *Client) DescribePluginSummaryWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the statistics of asset fingerprints. The assets include processes, ports, software, accounts, middleware, websites, web services, scheduled tasks, startup items, and databases.
+// Retrieves the statistics of asset fingerprints, including the counts of 11 types of assets such as processes, ports, software, accounts, middleware, websites, web services, scheduled tasks, startup items, and databases.
 //
 // @param request - DescribePropertyCountRequest
 //
@@ -22400,6 +22536,10 @@ func (client *Client) DescribePropertyCountWithContext(ctx context.Context, requ
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -22540,6 +22680,10 @@ func (client *Client) DescribePropertyCronItemWithContext(ctx context.Context, r
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Source) {
 		query["Source"] = request.Source
 	}
@@ -22653,7 +22797,7 @@ func (client *Client) DescribePropertyPortDetailWithContext(ctx context.Context,
 
 // Summary:
 //
-// Retrieves information about all ports.
+// Retrieves all port information.
 //
 // @param request - DescribePropertyPortItemRequest
 //
@@ -22682,6 +22826,10 @@ func (client *Client) DescribePropertyPortItemWithContext(ctx context.Context, r
 
 	if !dara.IsNil(request.Port) {
 		query["Port"] = request.Port
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -22801,7 +22949,7 @@ func (client *Client) DescribePropertyProcDetailWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries information about all processes.
+// Queries all process information.
 //
 // @param request - DescribePropertyProcItemRequest
 //
@@ -22830,6 +22978,10 @@ func (client *Client) DescribePropertyProcItemWithContext(ctx context.Context, r
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -22993,7 +23145,7 @@ func (client *Client) DescribePropertyScaDetailWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries middleware fingerprints.
+// Queries the middleware list of Asset Fingerprints.
 //
 // @param request - DescribePropertyScaItemRequest
 //
@@ -23026,6 +23178,10 @@ func (client *Client) DescribePropertyScaItemWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SearchInfo) {
@@ -23100,6 +23256,10 @@ func (client *Client) DescribePropertyScaProcessDetailWithContext(ctx context.Co
 		query["Remark"] = request.Remark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuid) {
 		query["Uuid"] = request.Uuid
 	}
@@ -23144,6 +23304,10 @@ func (client *Client) DescribePropertyScheduleConfigWithContext(ctx context.Cont
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -23377,11 +23541,11 @@ func (client *Client) DescribePropertyTypeScaItemWithContext(ctx context.Context
 
 // Summary:
 //
-// Retrieves the top 5 statistics information for ports, processes, software, accounts, or middleware by occurrence count in your assets using the Asset Fingerprints feature.
+// Retrieves the statistics information on the top 5 ports, processes, software, accounts, or middleware that appear most frequently in assets by using the Asset Fingerprints feature.
 //
 // Description:
 //
-// Only Security Center Enterprise or Ultimate Edition users can call this operation.
+// Only users of Security Center Enterprise Edition or Ultimate Edition can call this API operation.
 //
 // @param request - DescribePropertyUsageTopRequest
 //
@@ -23396,6 +23560,10 @@ func (client *Client) DescribePropertyUsageTopWithContext(ctx context.Context, r
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -23513,7 +23681,7 @@ func (client *Client) DescribePropertyUserDetailWithContext(ctx context.Context,
 
 // Summary:
 //
-// Retrieves the account information of assets.
+// Retrieves the account information of an asset.
 //
 // @param request - DescribePropertyUserItemRequest
 //
@@ -23538,6 +23706,10 @@ func (client *Client) DescribePropertyUserItemWithContext(ctx context.Context, r
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.User) {
@@ -23590,6 +23762,10 @@ func (client *Client) DescribeQuaraFileDownloadInfoWithContext(ctx context.Conte
 
 	if !dara.IsNil(request.QuaraFileId) {
 		query["QuaraFileId"] = request.QuaraFileId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -23796,6 +23972,10 @@ func (client *Client) DescribeReportRecipientStatusWithContext(ctx context.Conte
 		query["Recipients"] = request.Recipients
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -23825,13 +24005,13 @@ func (client *Client) DescribeReportRecipientStatusWithContext(ctx context.Conte
 
 // Summary:
 //
-// Queries the details about restoration tasks.
+// Queries the details of anti-ransomware restoration tasks (data backups).
 //
 // Description:
 //
-// If the data on your servers is encrypted by ransomware, you can create a restoration task to restore the data on your servers by using backup data in Security Center.
+// If your server data is compromised by ransomware, Security Center executes restoration tasks to restore the data on the server by using backup data.
 //
-// >  After you enable an anti-ransomware policy, the data on your servers is backed up based on the policy. For more information about anti-ransomware policies, see [Manage protection policies](https://help.aliyun.com/document_detail/164781.html).
+// > When you enable an anti-ransomware protection policy, the anti-ransomware feature backs up your server data. For more information about anti-ransomware mitigation policies, see [Manage mitigation policies](https://help.aliyun.com/document_detail/164781.html).
 //
 // @param request - DescribeRestoreJobsRequest
 //
@@ -23856,6 +24036,10 @@ func (client *Client) DescribeRestoreJobsWithContext(ctx context.Context, reques
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Status) {
@@ -23912,6 +24096,10 @@ func (client *Client) DescribeRestorePlansWithContext(ctx context.Context, reque
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Status) {
@@ -24572,6 +24760,10 @@ func (client *Client) DescribeScanTaskProgressWithContext(ctx context.Context, r
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TaskId) {
 		query["TaskId"] = request.TaskId
 	}
@@ -24618,6 +24810,10 @@ func (client *Client) DescribeScanTaskStatisticsWithContext(ctx context.Context,
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Levels) {
 		query["Levels"] = request.Levels
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -24718,6 +24914,10 @@ func (client *Client) DescribeSearchConditionWithContext(ctx context.Context, re
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -24871,7 +25071,7 @@ func (client *Client) DescribeSecurityCheckScheduleConfigWithContext(ctx context
 
 // Summary:
 //
-// Queries the automatic whitelist rules for alerts.
+// Queries the automatic alert whitelist rules.
 //
 // @param request - DescribeSecurityEventMarkMissListRequest
 //
@@ -24900,6 +25100,10 @@ func (client *Client) DescribeSecurityEventMarkMissListWithContext(ctx context.C
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -24935,7 +25139,7 @@ func (client *Client) DescribeSecurityEventMarkMissListWithContext(ctx context.C
 
 // Summary:
 //
-// Queries the alert events that are triggered by the same IP address rule or of the same alert type as a specific alert event if you want to handle the specific alert event in batch operation mode.
+// Queries a list of alerting events that share the same IP rule or Alarm Metric as a specified alerting event when batch processing (that is, simultaneous processing of identical alerting) is selected.
 //
 // @param request - DescribeSecurityEventOperationStatusRequest
 //
@@ -24950,6 +25154,10 @@ func (client *Client) DescribeSecurityEventOperationStatusWithContext(ctx contex
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ResourceOwnerId) {
 		query["ResourceOwnerId"] = request.ResourceOwnerId
 	}
@@ -24991,7 +25199,7 @@ func (client *Client) DescribeSecurityEventOperationStatusWithContext(ctx contex
 
 // Summary:
 //
-// Queries the operations that you can perform to handle an alert.
+// Queries the list of operations that you can perform on an alert event.
 //
 // @param request - DescribeSecurityEventOperationsRequest
 //
@@ -25008,6 +25216,10 @@ func (client *Client) DescribeSecurityEventOperationsWithContext(ctx context.Con
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -25099,7 +25311,7 @@ func (client *Client) DescribeSecurityStatInfoWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Checks whether a service-linked role is created for Security Center.
+// Queries whether the service-linked role for Security Center is created.
 //
 // @param request - DescribeServiceLinkedRoleStatusRequest
 //
@@ -25114,6 +25326,10 @@ func (client *Client) DescribeServiceLinkedRoleStatusWithContext(ctx context.Con
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ServiceLinkedRole) {
 		query["ServiceLinkedRole"] = request.ServiceLinkedRole
 	}
@@ -25158,6 +25374,10 @@ func (client *Client) DescribeSimilarEventScenariosWithContext(ctx context.Conte
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ResourceOwnerId) {
 		query["ResourceOwnerId"] = request.ResourceOwnerId
 	}
@@ -25195,7 +25415,7 @@ func (client *Client) DescribeSimilarEventScenariosWithContext(ctx context.Conte
 
 // Summary:
 //
-// Queries alert events that are triggered by the same rule or of the same alert type.
+// Queries the aggregated alerts triggered by the same rule or type.
 //
 // @param request - DescribeSimilarSecurityEventsRequest
 //
@@ -25220,6 +25440,10 @@ func (client *Client) DescribeSimilarSecurityEventsWithContext(ctx context.Conte
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -25300,6 +25524,10 @@ func (client *Client) DescribeSnapshotsWithContext(ctx context.Context, request 
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.StatusList) {
@@ -25843,7 +26071,7 @@ func (client *Client) DescribeStrategyDetailWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the results of the last baseline check by using a specified baseline check policy.
+// Queries the details of the latest check result for a single baseline check policy.
 //
 // @param request - DescribeStrategyExecDetailRequest
 //
@@ -25864,6 +26092,10 @@ func (client *Client) DescribeStrategyExecDetailWithContext(ctx context.Context,
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -26206,6 +26438,10 @@ func (client *Client) DescribeSuspEventExportInfoWithContext(ctx context.Context
 		query["ExportId"] = request.ExportId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -26231,7 +26467,7 @@ func (client *Client) DescribeSuspEventExportInfoWithContext(ctx context.Context
 
 // Summary:
 //
-// Performs a paged query of quarantined files in the file quarantine box by using paging.
+// Queries quarantined files in the quarantine box by paging.
 //
 // @param request - DescribeSuspEventQuaraFilesRequest
 //
@@ -26268,6 +26504,10 @@ func (client *Client) DescribeSuspEventQuaraFilesWithContext(ctx context.Context
 
 	if !dara.IsNil(request.QuaraTag) {
 		query["QuaraTag"] = request.QuaraTag
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -26324,6 +26564,10 @@ func (client *Client) DescribeSuspEventUserSettingWithContext(ctx context.Contex
 
 	if !dara.IsNil(request.Id) {
 		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -26695,7 +26939,7 @@ func (client *Client) DescribeSuspiciousUUIDConfigWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the list of asset synchronization IDC scan tasks.
+// Queries the IDC scan tasks for asset synchronization.
 //
 // @param request - DescribeSyncAssetTaskListRequest
 //
@@ -26720,6 +26964,10 @@ func (client *Client) DescribeSyncAssetTaskListWithContext(ctx context.Context, 
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.StartTime) {
@@ -26780,6 +27028,10 @@ func (client *Client) DescribeSyncAssetTaskLogDetailWithContext(ctx context.Cont
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RootTaskId) {
@@ -26886,6 +27138,10 @@ func (client *Client) DescribeTaskErrorLogWithContext(ctx context.Context, reque
 		query["BuildTaskId"] = request.BuildTaskId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -26938,6 +27194,10 @@ func (client *Client) DescribeTotalStatisticsWithContext(ctx context.Context, re
 		query["Remark"] = request.Remark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -26988,6 +27248,10 @@ func (client *Client) DescribeTraceInfoDetailWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -27062,6 +27326,10 @@ func (client *Client) DescribeTraceInfoNodeWithContext(ctx context.Context, requ
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -27103,7 +27371,7 @@ func (client *Client) DescribeTraceInfoNodeWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the details of databases in database protection policies.
+// Queries the details of databases in a database protection policy.
 //
 // @param request - DescribeUniBackupDatabaseRequest
 //
@@ -27138,6 +27406,10 @@ func (client *Client) DescribeUniBackupDatabaseWithContext(ctx context.Context, 
 		query["QueryType"] = request.QueryType
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.UniRegionId) {
 		query["UniRegionId"] = request.UniRegionId
 	}
@@ -27167,7 +27439,7 @@ func (client *Client) DescribeUniBackupDatabaseWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the list of anti-ransomware policies for databases.
+// Queries a list of database anti-ransomware policies.
 //
 // @param request - DescribeUniBackupPoliciesRequest
 //
@@ -27192,6 +27464,10 @@ func (client *Client) DescribeUniBackupPoliciesWithContext(ctx context.Context, 
 
 	if !dara.IsNil(request.PolicyName) {
 		query["PolicyName"] = request.PolicyName
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -27236,6 +27512,10 @@ func (client *Client) DescribeUniBackupPolicyDetailWithContext(ctx context.Conte
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.PolicyId) {
 		query["PolicyId"] = request.PolicyId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -27336,6 +27616,10 @@ func (client *Client) DescribeUniRecoverableListWithContext(ctx context.Context,
 
 	if !dara.IsNil(request.PolicyId) {
 		query["PolicyId"] = request.PolicyId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -27470,6 +27754,10 @@ func (client *Client) DescribeUserBaselineAuthorizationWithContext(ctx context.C
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ResourceOwnerId) {
 		query["ResourceOwnerId"] = request.ResourceOwnerId
 	}
@@ -27547,7 +27835,7 @@ func (client *Client) DescribeUserSettingWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries the statistics on the number of vulnerabilities by UUID.
+// Queries the number of vulnerabilities by UUID.
 //
 // @param request - DescribeUuidVulNumClassifyStatisticRequest
 //
@@ -27564,6 +27852,10 @@ func (client *Client) DescribeUuidVulNumClassifyStatisticWithContext(ctx context
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ImageVul) {
 		query["ImageVul"] = request.ImageVul
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Uuids) {
@@ -27791,7 +28083,7 @@ func (client *Client) DescribeVersionConfigWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the QR code address of a DingTalk group.
+// Queries the QR code URL of a DingTalk service group.
 //
 // @param request - DescribeVolDingdingMessageRequest
 //
@@ -27808,6 +28100,10 @@ func (client *Client) DescribeVolDingdingMessageWithContext(ctx context.Context,
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -27839,7 +28135,7 @@ func (client *Client) DescribeVolDingdingMessageWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the search conditions that can be used to query honeypots.
+// Queries the supported search criteria for cloud honeypot instances.
 //
 // @param request - DescribeVpcHoneyPotCriteriaRequest
 //
@@ -27856,6 +28152,10 @@ func (client *Client) DescribeVpcHoneyPotCriteriaWithContext(ctx context.Context
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -27912,6 +28212,10 @@ func (client *Client) DescribeVpcHoneyPotListWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.VpcId) {
@@ -28162,6 +28466,10 @@ func (client *Client) DescribeVulDefendCountStatisticsWithContext(ctx context.Co
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.VulType) {
 		query["VulType"] = request.VulType
 	}
@@ -28775,7 +29083,7 @@ func (client *Client) DescribeVulWhitelistWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the progress of a export task for a baseline check result.
+// Queries the progress of an export task.
 //
 // @param request - DescribeWarningExportInfoRequest
 //
@@ -28792,6 +29100,10 @@ func (client *Client) DescribeWarningExportInfoWithContext(ctx context.Context, 
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ExportId) {
 		query["ExportId"] = request.ExportId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -28870,6 +29182,10 @@ func (client *Client) DescribeWarningMachinesWithContext(ctx context.Context, re
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RiskId) {
 		query["RiskId"] = request.RiskId
 	}
@@ -28946,6 +29262,10 @@ func (client *Client) DescribeWebLockBindListWithContext(ctx context.Context, re
 		query["Remark"] = request.Remark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -28983,7 +29303,7 @@ func (client *Client) DescribeWebLockBindListWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the configurations of web tamper proofing for a specified server.
+// Queries the web tamper-proofing protection settings of a specified server.
 //
 // @param request - DescribeWebLockConfigListRequest
 //
@@ -29004,6 +29324,10 @@ func (client *Client) DescribeWebLockConfigListWithContext(ctx context.Context, 
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -29211,7 +29535,7 @@ func (client *Client) DescribeWebLockExclusiveFileTypeWithContext(ctx context.Co
 
 // Summary:
 //
-// Queries the file change statistics for web tamper-proofing.
+// Queries the statistics information on file changes for web tamper-proofing.
 //
 // @param request - DescribeWebLockFileChangeStatisticsRequest
 //
@@ -29232,6 +29556,10 @@ func (client *Client) DescribeWebLockFileChangeStatisticsWithContext(ctx context
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -29292,6 +29620,10 @@ func (client *Client) DescribeWebLockFileEventsWithContext(ctx context.Context, 
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TsBegin) {
@@ -29438,6 +29770,10 @@ func (client *Client) DescribeWebLockProcessBlockStatisticsWithContext(ctx conte
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -29490,6 +29826,10 @@ func (client *Client) DescribeWebLockProcessListWithContext(ctx context.Context,
 		query["ProcessName"] = request.ProcessName
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Status) {
 		query["Status"] = request.Status
 	}
@@ -29540,6 +29880,10 @@ func (client *Client) DescribeWebLockStatusWithContext(ctx context.Context, requ
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -29638,6 +29982,10 @@ func (client *Client) DescribeWebPathWithContext(ctx context.Context, request *D
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -29698,6 +30046,10 @@ func (client *Client) DescribeWhiteListAssetWithContext(ctx context.Context, req
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -29756,6 +30108,10 @@ func (client *Client) DescribeWhiteListAuthorizeWithContext(ctx context.Context,
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -29826,6 +30182,10 @@ func (client *Client) DescribeWhiteListEffectiveAssetsWithContext(ctx context.Co
 		query["Remark"] = request.Remark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -29859,11 +30219,11 @@ func (client *Client) DescribeWhiteListEffectiveAssetsWithContext(ctx context.Co
 
 // Summary:
 //
-// Queries the information about the processes that are detected in an application whitelist policy.
+// Queries the process information of applications in an application whitelist policy.
 //
 // Description:
 //
-// The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in use, you can call this operation.
+// The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
 //
 // @param request - DescribeWhiteListProcessRequest
 //
@@ -29906,6 +30266,10 @@ func (client *Client) DescribeWhiteListProcessWithContext(ctx context.Context, r
 		query["ProcessType"] = request.ProcessType
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -29943,7 +30307,7 @@ func (client *Client) DescribeWhiteListProcessWithContext(ctx context.Context, r
 //
 // Description:
 //
-// The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in use, you can call this operation.
+// The application whitelist feature was in public preview and is no longer accepting new applications. Users who have already applied for or are currently using this feature can continue to call this API operation.
 //
 // @param request - DescribeWhiteListStrategyListRequest
 //
@@ -29960,6 +30324,10 @@ func (client *Client) DescribeWhiteListStrategyListWithContext(ctx context.Conte
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -30026,6 +30394,10 @@ func (client *Client) DescribeWhiteListStrategyStatisticsWithContext(ctx context
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -30082,6 +30454,10 @@ func (client *Client) DescribeWhiteListStrategyUuidCountWithContext(ctx context.
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -30119,11 +30495,11 @@ func (client *Client) DescribeWhiteListStrategyUuidCountWithContext(ctx context.
 
 // Summary:
 //
-// Tests whether DingTalk notification configurations are valid.
+// Tests whether the DingTalk configuration is valid.
 //
 // Description:
 //
-// 被测试的钉钉通知配置需已通过 CreateOrUpdateDingTalk 设置通知范围（ConfigList），否则本接口返回 400 错误。
+// The DingTalk notification configuration to be tested must have its notification scope (ConfigList) configured by using CreateOrUpdateDingTalk. Otherwise, this operation returns a 400 error.
 //
 // @param request - DingTalkOnlineTestRequest
 //
@@ -30140,6 +30516,10 @@ func (client *Client) DingTalkOnlineTestWithContext(ctx context.Context, request
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Id) {
 		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -30167,11 +30547,11 @@ func (client *Client) DingTalkOnlineTestWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Disables an IP address blocking policy that is in effect.
+// Disables the active IP blocking records for brute-force attacks.
 //
 // Description:
 //
-// 暴力破解拦截记录由系统在检测到暴力破解攻击时自动生成，无法通过 API 创建；可通过 DescribeBruteForceRecords 查询当前账号已有的记录。CreateCustomBlockRecord 创建的是自定义拦截记录，与暴力破解拦截记录不是同一类数据，不能互相替代。
+// Brute-force attack IP blocking records are automatically generated by the system when brute-force attacks are detected and cannot be created by using API operations. You can call the DescribeBruteForceRecords operation to query the existing records of the current account. The CreateCustomBlockRecord operation creates custom blocking records, which are a different type of data from brute-force attack blocking records and cannot be used as a substitute.
 //
 // @param request - DisableBruteForceRecordRequest
 //
@@ -30200,6 +30580,10 @@ func (client *Client) DisableBruteForceRecordWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.Port) {
 		query["Port"] = request.Port
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -30256,6 +30640,10 @@ func (client *Client) DisableCustomBlockRecordWithContext(ctx context.Context, r
 
 	if !dara.IsNil(request.Bound) {
 		query["Bound"] = request.Bound
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -30322,6 +30710,10 @@ func (client *Client) EnableBruteForceRecordWithContext(ctx context.Context, req
 		query["Port"] = request.Port
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ResourceOwnerId) {
 		query["ResourceOwnerId"] = request.ResourceOwnerId
 	}
@@ -30378,6 +30770,10 @@ func (client *Client) EnableCustomBlockRecordWithContext(ctx context.Context, re
 		query["Bound"] = request.Bound
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ResourceOwnerId) {
 		query["ResourceOwnerId"] = request.ResourceOwnerId
 	}
@@ -30432,6 +30828,10 @@ func (client *Client) EnableCustomInstanceBlockRecordWithContext(ctx context.Con
 
 	if !dara.IsNil(request.Bound) {
 		query["Bound"] = request.Bound
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -30567,7 +30967,7 @@ func (client *Client) ExecBackupClientTaskWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Executes a specified policy to scan the servers within the policy for check items.
+// Scans check items for servers in a specified policy.
 //
 // @param request - ExecStrategyRequest
 //
@@ -30588,6 +30988,10 @@ func (client *Client) ExecStrategyWithContext(ctx context.Context, request *Exec
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.StrategyId) {
@@ -31224,6 +31628,10 @@ func (client *Client) FindContainerNetworkConnectWithContext(ctx context.Context
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SrcNodeShrink) {
 		query["SrcNode"] = request.SrcNodeShrink
 	}
@@ -31272,6 +31680,10 @@ func (client *Client) FinishGuidTaskWithContext(ctx context.Context, request *Fi
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TaskTypeName) {
 		query["TaskTypeName"] = request.TaskTypeName
 	}
@@ -31322,6 +31734,10 @@ func (client *Client) FixCheckWarningsWithContext(ctx context.Context, request *
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RetentionDays) {
@@ -31392,6 +31808,10 @@ func (client *Client) GenerateClusterScannerWebhookYamlWithContext(ctx context.C
 		query["ClusterId"] = request.ClusterId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.WebhookOpen) {
 		query["WebhookOpen"] = request.WebhookOpen
 	}
@@ -31448,6 +31868,10 @@ func (client *Client) GenerateDynamicDictWithContext(ctx context.Context, reques
 		query["Names"] = request.Names
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -31477,11 +31901,11 @@ func (client *Client) GenerateDynamicDictWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Generates the access command for a self-managed Kubernetes cluster.
+// Generates the onboarding command for a self-managed Kubernetes cluster.
 //
 // Description:
 //
-// If ClusterId is provided, the system reuses the discovered multi-cloud cluster identity of the current tenant. If ClusterId is not provided, the system generates installation information based on the original access method for self-managed clusters.
+// If ClusterId is provided, the identity of the multi-cloud cluster discovered by the current tenant is reused. If ClusterId is not provided, the installation information is generated based on the original onboarding method for self-managed clusters.
 //
 // @param request - GenerateK8sAccessInfoRequest
 //
@@ -31546,6 +31970,10 @@ func (client *Client) GenerateK8sAccessInfoWithContext(ctx context.Context, requ
 
 	if !dara.IsNil(request.InstallPolicyVersion) {
 		query["InstallPolicyVersion"] = request.InstallPolicyVersion
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Vendor) {
@@ -31756,6 +32184,10 @@ func (client *Client) GetAccountLabelWithContext(ctx context.Context, request *G
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -31785,7 +32217,7 @@ func (client *Client) GetAccountLabelWithContext(ctx context.Context, request *G
 //
 // Description:
 //
-// Only users of the Ultimate edition of Security Center can call this operation.
+// This operation is available only to users of the Ultimate edition of Security Center.
 //
 // @param request - GetAegisContainerPluginRuleRequest
 //
@@ -31806,6 +32238,10 @@ func (client *Client) GetAegisContainerPluginRuleWithContext(ctx context.Context
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleType) {
@@ -31856,6 +32292,10 @@ func (client *Client) GetAegisContainerPluginRuleCriteriaWithContext(ctx context
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Value) {
 		query["Value"] = request.Value
 	}
@@ -31885,7 +32325,7 @@ func (client *Client) GetAegisContainerPluginRuleCriteriaWithContext(ctx context
 
 // Summary:
 //
-// Queries the number of agentless detection tasks.
+// Retrieves the statistics of agentless detection tasks.
 //
 // @param request - GetAgentlessTaskCountRequest
 //
@@ -31900,6 +32340,10 @@ func (client *Client) GetAgentlessTaskCountWithContext(ctx context.Context, requ
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Target) {
 		query["Target"] = request.Target
 	}
@@ -31952,6 +32396,10 @@ func (client *Client) GetAgentlessTaskCountBatchWithContext(ctx context.Context,
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TargetType) {
 		query["TargetType"] = request.TargetType
 	}
@@ -32004,6 +32452,10 @@ func (client *Client) GetAgentlessTaskUsedSizeEstimateWithContext(ctx context.Co
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AssetSelectionType) {
 		query["AssetSelectionType"] = request.AssetSelectionType
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -32188,6 +32640,10 @@ func (client *Client) GetAssetSelectionConfigWithContext(ctx context.Context, re
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.BusinessType) {
 		query["BusinessType"] = request.BusinessType
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -32394,6 +32850,10 @@ func (client *Client) GetAttackEventDashboardWithContext(ctx context.Context, re
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.StartTime) {
 		query["StartTime"] = request.StartTime
 	}
@@ -32450,6 +32910,10 @@ func (client *Client) GetAttackEventDetailWithContext(ctx context.Context, reque
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -32500,6 +32964,10 @@ func (client *Client) GetAttackPathEventDetailWithContext(ctx context.Context, r
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -32594,6 +33062,10 @@ func (client *Client) GetAttackPathSensitiveAssetConfigWithContext(ctx context.C
 		query["ConfigType"] = request.ConfigType
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -32636,6 +33108,10 @@ func (client *Client) GetAttackPathWhitelistWithContext(ctx context.Context, req
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AttackPathWhitelistId) {
 		query["AttackPathWhitelistId"] = request.AttackPathWhitelistId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -32931,7 +33407,7 @@ func (client *Client) GetBackupStorageCountWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the risk scan configuration for image build commands.
+// Queries the risk scan configuration for image build instructions.
 //
 // @param request - GetBuildRiskDefineRuleConfigRequest
 //
@@ -32948,6 +33424,10 @@ func (client *Client) GetBuildRiskDefineRuleConfigWithContext(ctx context.Contex
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -32989,6 +33469,11 @@ func (client *Client) GetCanTrySasWithContext(ctx context.Context, request *GetC
 			return _result, _err
 		}
 	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.FromEcs) {
 		body["FromEcs"] = request.FromEcs
@@ -32999,7 +33484,8 @@ func (client *Client) GetCanTrySasWithContext(ctx context.Context, request *GetC
 	}
 
 	req := &openapiutil.OpenApiRequest{
-		Body: openapiutil.ParseToMap(body),
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetCanTrySas"),
@@ -33698,6 +34184,10 @@ func (client *Client) GetClientUserDefineRuleWithContext(ctx context.Context, re
 		query["Id"] = request.Id
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -33891,7 +34381,7 @@ func (client *Client) GetCloudAssetSummaryWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Retrieves the number of baseline check issues for a container cluster.
+// Queries the number of baseline check issues for a container cluster.
 //
 // @param request - GetClusterCheckItemWarningStatisticsRequest
 //
@@ -33908,6 +34398,10 @@ func (client *Client) GetClusterCheckItemWarningStatisticsWithContext(ctx contex
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterId) {
 		query["ClusterId"] = request.ClusterId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Uuid) {
@@ -33958,6 +34452,10 @@ func (client *Client) GetClusterCheckSummaryWithContext(ctx context.Context, req
 		query["ClusterId"] = request.ClusterId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -33983,7 +34481,7 @@ func (client *Client) GetClusterCheckSummaryWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the overall information about cluster defense rules that are configured for the container firewall feature.
+// Queries the overview information of microsegmentation cluster rules.
 //
 // @param request - GetClusterRuleSummaryRequest
 //
@@ -34000,6 +34498,10 @@ func (client *Client) GetClusterRuleSummaryWithContext(ctx context.Context, requ
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterId) {
 		query["ClusterId"] = request.ClusterId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -34044,6 +34546,10 @@ func (client *Client) GetClusterScannerYamlWithContext(ctx context.Context, requ
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterId) {
 		query["ClusterId"] = request.ClusterId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -34115,7 +34621,7 @@ func (client *Client) GetClusterStrategyCountWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Retrieves statistics on container security events.
+// Retrieves the statistics on container security events.
 //
 // @param request - GetClusterSuspEventStatisticsRequest
 //
@@ -34136,6 +34642,10 @@ func (client *Client) GetClusterSuspEventStatisticsWithContext(ctx context.Conte
 
 	if !dara.IsNil(request.From) {
 		query["From"] = request.From
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -34280,6 +34790,10 @@ func (client *Client) GetContainerDefenseRuleDetailWithContext(ctx context.Conte
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleId) {
@@ -34522,6 +35036,10 @@ func (client *Client) GetDockerhubImageRiskRankInfoWithContext(ctx context.Conte
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Types) {
 		query["Types"] = request.Types
 	}
@@ -34566,6 +35084,10 @@ func (client *Client) GetDockerhubImageRiskStatisticWithContext(ctx context.Cont
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Types) {
 		query["Types"] = request.Types
 	}
@@ -34755,6 +35277,10 @@ func (client *Client) GetFileDetectReportWithContext(ctx context.Context, reques
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceType) {
 		query["SourceType"] = request.SourceType
 	}
@@ -34788,25 +35314,25 @@ func (client *Client) GetFileDetectReportWithContext(ctx context.Context, reques
 //
 // Description:
 //
-// You can retrieve detection results only for files that have been submitted for detection. Detection results are retained for 5 hours and can be queried repeatedly within this period. To submit files for detection, refer to [CreateFileDetect](~~CreateFileDetect~~).
+// You can obtain detection results only for files that have been submitted for detection. The detection results are retained for 5 hours and can be queried repeatedly within this period. For more information about the API operation used to submit files for detection, see [CreateFileDetect](~~CreateFileDetect~~).
 //
-// ### File unique identifier
+// ### Unique file identifier
 //
-// All file detection-related operations include the HashKey parameter, which represents the unique identifier of the file being detected and is used to query detection results. Only the MD5 or SHA-256 hash of the complete file content is supported.
+// All API operations related to file detection include the HashKey parameter, which represents the unique identifier of the file being detected and is used to query the detection results. Only the MD5 or SHA-256 hash of the complete file content is supported.
 //
 // ### Query detection results
 //
-// You can filter file properties by using the FileLabel field in the Ext extension field. For example, you can combine the encrypted and Zip properties to filter encrypted archives. Supported file labels for compressed file types: Zip, RAR, 7-Zip, XAR, ZLib, GZip, and tar. You can use the Highlight field in the Ext extension field to locate malicious code segments in web shell files. The Highlight field is a list type. Each element in the list corresponds to a code range, and the numbers represent the offset in characters from the beginning of the file.
+// You can filter file attributes by using the FileLabel field in the Ext extension field. For example, you can filter encrypted compressed packages by combining the encrypted and Zip attributes. Supported file tags for compressed file types include Zip, RAR, 7-Zip, XAR, ZLib, GZip, and tar. You can locate malicious code segments in web shell files by using the Highlight field in the Ext extension field. The Highlight field is of the list type. Each element in the list corresponds to a code range, and the number indicates the character offset relative to the file header.
 //
-// Before querying file detection results, complete the following steps in order:
+// Before querying file detection results, complete the following steps in sequence:
 //
-// 1. Call [CreateFileDetectUploadUrl](~~CreateFileDetectUploadUrl~~) to obtain OSS upload parameters.
+// 1. Call [CreateFileDetectUploadUrl](~~CreateFileDetectUploadUrl~~) to obtain the OSS upload parameters.
 //
 // 2. Use the returned signature information to upload the file to OSS by using a form. For more information about the upload method, see [OSS PostObject form upload documentation](https://www.alibabacloud.com/help/zh/oss/developer-reference/postobject).
 //
 // 3. Call [CreateFileDetect](~~CreateFileDetect~~) to submit a file detection task.
 //
-// 4. Call [GetFileDetectResult](~~GetFileDetectResult~~) to query the detection result.
+// 4. Call [GetFileDetectResult](~~GetFileDetectResult~~) to query the detection results.
 //
 // @param request - GetFileDetectResultRequest
 //
@@ -34823,6 +35349,10 @@ func (client *Client) GetFileDetectResultWithContext(ctx context.Context, reques
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.HashKeyList) {
 		query["HashKeyList"] = request.HashKeyList
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -34858,7 +35388,7 @@ func (client *Client) GetFileDetectResultWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Retrieves file tamper-proofing events.
+// Retrieves file protection events.
 //
 // @param request - GetFileProtectClientEventRequest
 //
@@ -34925,6 +35455,10 @@ func (client *Client) GetFileProtectClientEventDashboardWithContext(ctx context.
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.StartTime) {
 		query["StartTime"] = request.StartTime
 	}
@@ -34971,6 +35505,10 @@ func (client *Client) GetFileProtectClientRuleWithContext(ctx context.Context, r
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Id) {
 		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -35098,6 +35636,10 @@ func (client *Client) GetFileProtectEventWithContext(ctx context.Context, reques
 		query["Id"] = request.Id
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -35123,7 +35665,7 @@ func (client *Client) GetFileProtectEventWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries the total number of monitoring events for core files of the current user based on specified filter conditions.
+// Retrieves the total number of monitoring events for the core files of the current user based on specified conditions.
 //
 // @param request - GetFileProtectEventCountRequest
 //
@@ -35138,6 +35680,10 @@ func (client *Client) GetFileProtectEventCountWithContext(ctx context.Context, r
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Status) {
 		query["Status"] = request.Status
 	}
@@ -35167,7 +35713,7 @@ func (client *Client) GetFileProtectEventCountWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the information about a core file monitoring rule based on the ID of the rule.
+// Retrieves file protection rules.
 //
 // @param request - GetFileProtectRuleRequest
 //
@@ -35184,6 +35730,10 @@ func (client *Client) GetFileProtectRuleWithContext(ctx context.Context, request
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Id) {
 		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -35255,7 +35805,7 @@ func (client *Client) GetFileUploadLimitWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Retrieves the status of feature trial eligibility.
+// Retrieves the trial eligibility status of a feature.
 //
 // @param request - GetFunctionTrialStatusRequest
 //
@@ -35272,6 +35822,10 @@ func (client *Client) GetFunctionTrialStatusWithContext(ctx context.Context, req
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.FunctionName) {
 		query["FunctionName"] = request.FunctionName
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -35299,7 +35853,7 @@ func (client *Client) GetFunctionTrialStatusWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves the file upload policy information, such as the upload address, for uploading files to a honeypot.
+// Retrieves the file upload URL and related information for uploading files to a honeypot.
 //
 // @param request - GetHoneyPotUploadPolicyInfoRequest
 //
@@ -35316,6 +35870,10 @@ func (client *Client) GetHoneyPotUploadPolicyInfoWithContext(ctx context.Context
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -35343,7 +35901,7 @@ func (client *Client) GetHoneyPotUploadPolicyInfoWithContext(ctx context.Context
 
 // Summary:
 //
-// Retrieves the statistics information of attack events from honeypot attack sources.
+// Retrieves statistics information on attack events from honeypot attack sources.
 //
 // @param request - GetHoneypotAttackStatisticsRequest
 //
@@ -35372,6 +35930,10 @@ func (client *Client) GetHoneypotAttackStatisticsWithContext(ctx context.Context
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RiskLevelList) {
@@ -35438,6 +36000,10 @@ func (client *Client) GetHoneypotEventTrendWithContext(ctx context.Context, requ
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RiskLevelList) {
 		query["RiskLevelList"] = request.RiskLevelList
 	}
@@ -35496,6 +36062,10 @@ func (client *Client) GetHoneypotNodeWithContext(ctx context.Context, request *G
 
 	if !dara.IsNil(request.NodeId) {
 		query["NodeId"] = request.NodeId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -35566,6 +36136,10 @@ func (client *Client) GetHoneypotNodeMetricListWithContext(ctx context.Context, 
 		query["Period"] = request.Period
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.StartTime) {
 		query["StartTime"] = request.StartTime
 	}
@@ -35616,6 +36190,10 @@ func (client *Client) GetHoneypotPresetWithContext(ctx context.Context, request 
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -35670,6 +36248,10 @@ func (client *Client) GetHoneypotProbeWithContext(ctx context.Context, request *
 		query["ProbeId"] = request.ProbeId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -35712,6 +36294,10 @@ func (client *Client) GetHoneypotStatisticsWithContext(ctx context.Context, requ
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -35762,6 +36348,10 @@ func (client *Client) GetImageEventOperationWithContext(ctx context.Context, req
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -35804,6 +36394,10 @@ func (client *Client) GetImageScanNumInPeriodWithContext(ctx context.Context, re
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.PastDay) {
 		query["PastDay"] = request.PastDay
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -35998,6 +36592,10 @@ func (client *Client) GetInterceptionRuleDetailWithContext(ctx context.Context, 
 		query["ClusterId"] = request.ClusterId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleId) {
 		query["RuleId"] = request.RuleId
 	}
@@ -36027,7 +36625,7 @@ func (client *Client) GetInterceptionRuleDetailWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the micro-segmentation defense overview.
+// Queries the microsegmentation defense overview.
 //
 // @param request - GetInterceptionSummaryRequest
 //
@@ -36048,6 +36646,10 @@ func (client *Client) GetInterceptionSummaryWithContext(ctx context.Context, req
 
 	if !dara.IsNil(request.ExcludeClusterTypes) {
 		query["ExcludeClusterTypes"] = request.ExcludeClusterTypes
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -36090,6 +36692,10 @@ func (client *Client) GetInterceptionTargetDetailWithContext(ctx context.Context
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TargetId) {
 		query["TargetId"] = request.TargetId
 	}
@@ -36119,7 +36725,7 @@ func (client *Client) GetInterceptionTargetDetailWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries the running information of the latest scan task to determine whether the task is complete.
+// Queries the running information of the latest scan task to determine whether the task is completed.
 //
 // @param request - GetLastOnceTaskInfoRequest
 //
@@ -36134,6 +36740,10 @@ func (client *Client) GetLastOnceTaskInfoWithContext(ctx context.Context, reques
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Source) {
 		query["Source"] = request.Source
 	}
@@ -36186,6 +36796,10 @@ func (client *Client) GetLocalDefaultRegionWithContext(ctx context.Context, requ
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Vendor) {
 		query["Vendor"] = request.Vendor
 	}
@@ -36263,7 +36877,7 @@ func (client *Client) GetLogMetaWithContext(ctx context.Context, request *GetLog
 
 // Summary:
 //
-// Queries an alert whitelist rule of sensitive files that are detected by using the agentless detection feature.
+// Queries the whitelist rules for sensitive file alerts in agentless detection.
 //
 // @param request - GetMaliciousFileWhitelistConfigRequest
 //
@@ -36280,6 +36894,10 @@ func (client *Client) GetMaliciousFileWhitelistConfigWithContext(ctx context.Con
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ConfigId) {
 		query["ConfigId"] = request.ConfigId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -36380,6 +36998,10 @@ func (client *Client) GetModuleConfigStatusWithContext(ctx context.Context, tmpR
 		query["ModuleNames"] = request.ModuleNamesShrink
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -36405,7 +37027,7 @@ func (client *Client) GetModuleConfigStatusWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Queries the qualification information about the trial use of Security Center value-added features, including vulnerability fixing and threat analysis and response.
+// Retrieves the trial eligibility information for value-added modules of Security Center, including modules such as vulnerability fixing and threat detection and response.
 //
 // @param request - GetModuleTrialAuthInfoRequest
 //
@@ -36426,6 +37048,10 @@ func (client *Client) GetModuleTrialAuthInfoWithContext(ctx context.Context, req
 
 	if !dara.IsNil(request.ModuleCode) {
 		query["ModuleCode"] = request.ModuleCode
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -36474,6 +37100,10 @@ func (client *Client) GetObjectScanEventWithContext(ctx context.Context, request
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -36601,7 +37231,7 @@ func (client *Client) GetOpaClusterBaseLineListWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Get cluster image information.
+// Queries cluster images.
 //
 // @param request - GetOpaClusterImageListRequest
 //
@@ -36632,6 +37262,10 @@ func (client *Client) GetOpaClusterImageListWithContext(ctx context.Context, req
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -36657,7 +37291,7 @@ func (client *Client) GetOpaClusterImageListWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves information about the tags that are added to containers based on the feature of proactive defense for containers.
+// Queries the container tag information for container active defense.
 //
 // @param request - GetOpaClusterLabelListRequest
 //
@@ -36682,6 +37316,10 @@ func (client *Client) GetOpaClusterLabelListWithContext(ctx context.Context, req
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TagName) {
@@ -36713,7 +37351,7 @@ func (client *Client) GetOpaClusterLabelListWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves information about the namespaces of clusters for which the rules of the at-risk image blocking type are configured in proactive defense for containers.
+// Queries the cluster namespace information for risky image blocking in container active defense.
 //
 // @param request - GetOpaClusterNamespaceListRequest
 //
@@ -36744,6 +37382,10 @@ func (client *Client) GetOpaClusterNamespaceListWithContext(ctx context.Context,
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -36769,7 +37411,7 @@ func (client *Client) GetOpaClusterNamespaceListWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the installation status of the container proactive defense component.
+// Queries the installation status of container proactive defense components.
 //
 // @param request - GetOpaPluginStatusRequest
 //
@@ -36786,6 +37428,10 @@ func (client *Client) GetOpaPluginStatusWithContext(ctx context.Context, request
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterIds) {
 		query["ClusterIds"] = request.ClusterIds
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -36828,6 +37474,10 @@ func (client *Client) GetOpaStrategyDetailNewWithContext(ctx context.Context, re
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.StrategyId) {
 		query["StrategyId"] = request.StrategyId
 	}
@@ -36920,6 +37570,10 @@ func (client *Client) GetOssBucketScanStatisticWithContext(ctx context.Context, 
 		query["BucketNameList"] = request.BucketNameList
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Source) {
 		query["Source"] = request.Source
 	}
@@ -36972,6 +37626,10 @@ func (client *Client) GetOssScanConfigWithContext(ctx context.Context, request *
 		query["Id"] = request.Id
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -36997,7 +37655,7 @@ func (client *Client) GetOssScanConfigWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the collection cycle configuration of Asset Fingerprints.
+// Queries the collection schedule configuration for asset fingerprints.
 //
 // @param request - GetPropertyScheduleConfigRequest
 //
@@ -37012,6 +37670,10 @@ func (client *Client) GetPropertyScheduleConfigWithContext(ctx context.Context, 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -37273,7 +37935,7 @@ func (client *Client) GetRulesCountWithContext(ctx context.Context, request *Get
 
 // Summary:
 //
-// Retrieves a container file defense rule.
+// Retrieves container file defense rules.
 //
 // @param request - GetSasContainerWebDefenseRuleRequest
 //
@@ -37288,6 +37950,10 @@ func (client *Client) GetSasContainerWebDefenseRuleWithContext(ctx context.Conte
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleId) {
 		query["RuleId"] = request.RuleId
 	}
@@ -37332,6 +37998,10 @@ func (client *Client) GetSasContainerWebDefenseRuleApplicationWithContext(ctx co
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleId) {
 		query["RuleId"] = request.RuleId
 	}
@@ -37361,7 +38031,7 @@ func (client *Client) GetSasContainerWebDefenseRuleApplicationWithContext(ctx co
 
 // Summary:
 //
-// Retrieves the query criteria for container tamper-proofing rules.
+// Retrieves the query conditions for container tamper-proofing rules.
 //
 // @param request - GetSasContainerWebDefenseRuleCriteriaRequest
 //
@@ -37376,6 +38046,10 @@ func (client *Client) GetSasContainerWebDefenseRuleCriteriaWithContext(ctx conte
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Value) {
 		query["Value"] = request.Value
 	}
@@ -37476,6 +38150,10 @@ func (client *Client) GetSensitiveDefineRuleConfigWithContext(ctx context.Contex
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Source) {
 		query["Source"] = request.Source
 	}
@@ -37532,6 +38210,10 @@ func (client *Client) GetServerlessAppAuthDetailWithContext(ctx context.Context,
 		query["MachineType"] = request.MachineType
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.VendorType) {
 		query["VendorType"] = request.VendorType
 	}
@@ -37582,6 +38264,10 @@ func (client *Client) GetServerlessAuthSummaryWithContext(ctx context.Context, r
 
 	if !dara.IsNil(request.MachineType) {
 		query["MachineType"] = request.MachineType
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.VendorType) {
@@ -37661,7 +38347,7 @@ func (client *Client) GetServiceTrailWithContext(ctx context.Context, request *G
 
 // Summary:
 //
-// Queries the details of a rule template for container proactive defense.
+// Queries the details of a rule template for container active defense.
 //
 // @param request - GetStrategyTemplateDetailRequest
 //
@@ -37676,6 +38362,10 @@ func (client *Client) GetStrategyTemplateDetailWithContext(ctx context.Context, 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.StrategyId) {
 		query["StrategyId"] = request.StrategyId
 	}
@@ -37801,7 +38491,7 @@ func (client *Client) GetSuspiciousStatisticsWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the progress of a service switchover. For example, when a server connection is being migrated from China to Singapore, you can retrieve the migration progress and status.
+// Queries the progress of a service switchover. For example, retrieves the migration progress and status when server connections are migrated from China to Singapore.
 //
 // @param request - GetSwitchRegionDetailRequest
 //
@@ -37818,6 +38508,10 @@ func (client *Client) GetSwitchRegionDetailWithContext(ctx context.Context, requ
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Type) {
@@ -37970,7 +38664,7 @@ func (client *Client) GetUserLangWithContext(ctx context.Context, request *GetUs
 
 // Summary:
 //
-// Retrieves active resource plan instances.
+// Retrieves valid resource plan instances.
 //
 // @param request - GetValidDeductInstancesRequest
 //
@@ -37991,6 +38685,10 @@ func (client *Client) GetValidDeductInstancesWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.Modules) {
 		query["Modules"] = request.Modules
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Status) {
@@ -38066,7 +38764,7 @@ func (client *Client) GetVendorModulesPermissionWithContext(ctx context.Context,
 
 // Summary:
 //
-// Retrieves the configuration of a periodic virus scan task.
+// Retrieves the configuration of periodic virus scan tasks.
 //
 // @param request - GetVirusScanConfigRequest
 //
@@ -38081,6 +38779,10 @@ func (client *Client) GetVirusScanConfigWithContext(ctx context.Context, request
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TaskType) {
 		query["TaskType"] = request.TaskType
 	}
@@ -38225,6 +38927,10 @@ func (client *Client) GetVulWhitelistWithContext(ctx context.Context, request *G
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.VulWhitelistId) {
 		query["VulWhitelistId"] = request.VulWhitelistId
 	}
@@ -38254,7 +38960,7 @@ func (client *Client) GetVulWhitelistWithContext(ctx context.Context, request *G
 
 // Summary:
 //
-// Grants authorization for feature migration.
+// Authorizes feature migration.
 //
 // @param request - GrantSwitchAgreementRequest
 //
@@ -38283,6 +38989,10 @@ func (client *Client) GrantSwitchAgreementWithContext(ctx context.Context, reque
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Type) {
@@ -38314,7 +39024,7 @@ func (client *Client) GrantSwitchAgreementWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Adds or removes security alerts detected by the agentless detection feature to or from the whitelist.
+// Adds security alerts detected by the agentless detection feature to a whitelist or removes them from the whitelist.
 //
 // @param request - HandleMaliciousFilesRequest
 //
@@ -38335,6 +39045,10 @@ func (client *Client) HandleMaliciousFilesWithContext(ctx context.Context, reque
 
 	if !dara.IsNil(request.Operation) {
 		query["Operation"] = request.Operation
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -38362,7 +39076,7 @@ func (client *Client) HandleMaliciousFilesWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Handles malicious file detection alerts.
+// Processes malicious file detection alerts.
 //
 // @param request - HandleObjectScanEventRequest
 //
@@ -38395,6 +39109,10 @@ func (client *Client) HandleObjectScanEventWithContext(ctx context.Context, requ
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleConditionList) {
@@ -38533,6 +39251,10 @@ func (client *Client) HandleSimilarMaliciousFilesWithContext(ctx context.Context
 		query["Operation"] = request.Operation
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ScanRange) {
 		query["ScanRange"] = request.ScanRange
 	}
@@ -38665,6 +39387,10 @@ func (client *Client) HandleUnknownThreatDetectEventWithContext(ctx context.Cont
 		query["HandleRemark"] = request.HandleRemark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Status) {
 		query["Status"] = request.Status
 	}
@@ -38727,6 +39453,10 @@ func (client *Client) IgnoreCheckItemsWithContext(ctx context.Context, request *
 
 	if !dara.IsNil(request.Reason) {
 		query["Reason"] = request.Reason
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -38836,7 +39566,7 @@ func (client *Client) IgnoreHcCheckWarningsWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Adds scan results from IDC probes to the whitelist or ignores them.
+// Whitelists or ignores IDC probe scan results.
 //
 // @param request - IgnoreIdcProbeScanResultRequest
 //
@@ -38853,6 +39583,10 @@ func (client *Client) IgnoreIdcProbeScanResultWithContext(ctx context.Context, r
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.IgnoreAction) {
 		query["IgnoreAction"] = request.IgnoreAction
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ScanResultIds) {
@@ -38992,7 +39726,7 @@ func (client *Client) InitSasPostPaidAsyncWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Installs the Security Center agent on Lingjun bare metal servers.
+// Installs the Security Center agent on Lingjun bare metal instances.
 //
 // @param tmpReq - InstallAegisForLingjunRequest
 //
@@ -39013,6 +39747,10 @@ func (client *Client) InstallAegisForLingjunWithContext(ctx context.Context, tmp
 	}
 
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.UuidsShrink) {
 		query["Uuids"] = request.UuidsShrink
 	}
@@ -39059,6 +39797,10 @@ func (client *Client) InstallBackupClientWithContext(ctx context.Context, reques
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.PolicyVersion) {
 		query["PolicyVersion"] = request.PolicyVersion
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Uuid) {
@@ -39129,6 +39871,10 @@ func (client *Client) InstallCloudMonitorWithContext(ctx context.Context, reques
 
 	if !dara.IsNil(request.InstanceIdList) {
 		query["InstanceIdList"] = request.InstanceIdList
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.UuidList) {
@@ -39235,6 +39981,10 @@ func (client *Client) InstallPmAgentWithContext(ctx context.Context, request *In
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -39272,7 +40022,7 @@ func (client *Client) InstallPmAgentWithContext(ctx context.Context, request *In
 
 // Summary:
 //
-// Installs the anti-ransomware client for databases.
+// Installs the database anti-ransomware client.
 //
 // @param request - InstallUniBackupAgentRequest
 //
@@ -39289,6 +40039,10 @@ func (client *Client) InstallUniBackupAgentWithContext(ctx context.Context, requ
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.PolicyId) {
 		query["PolicyId"] = request.PolicyId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -39333,6 +40087,10 @@ func (client *Client) JoinWebLockProcessWhiteListWithContext(ctx context.Context
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ProcessPaths) {
 		query["ProcessPaths"] = request.ProcessPaths
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Uuids) {
@@ -39443,6 +40201,10 @@ func (client *Client) ListAegisContainerPluginRuleWithContext(ctx context.Contex
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleType) {
 		query["RuleType"] = request.RuleType
 	}
@@ -39472,7 +40234,7 @@ func (client *Client) ListAegisContainerPluginRuleWithContext(ctx context.Contex
 
 // Summary:
 //
-// Query the Aegis client installation result for Lingjun bare metal.
+// Queries the Security Center client installation results for Lingjun bare metal instances.
 //
 // @param tmpReq - ListAegisForLingjunStatusRequest
 //
@@ -39493,6 +40255,10 @@ func (client *Client) ListAegisForLingjunStatusWithContext(ctx context.Context, 
 	}
 
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.UuidsShrink) {
 		query["Uuids"] = request.UuidsShrink
 	}
@@ -39522,11 +40288,11 @@ func (client *Client) ListAegisForLingjunStatusWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries agentless detection assets.
+// Queries the assets for agentless scanning.
 //
 // Description:
 //
-// Queries the list of assets for agentless detection.
+// Queries the list of assets for agentless scanning.
 //
 // @param request - ListAgentlessAssetRequest
 //
@@ -39567,6 +40333,10 @@ func (client *Client) ListAgentlessAssetWithContext(ctx context.Context, request
 
 	if !dara.IsNil(request.Platform) {
 		query["Platform"] = request.Platform
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ScanRegionId) {
@@ -39657,6 +40427,10 @@ func (client *Client) ListAgentlessMaliciousFilesWithContext(ctx context.Context
 		query["Remark"] = request.Remark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ScanRange) {
 		query["ScanRange"] = request.ScanRange
 	}
@@ -39734,7 +40508,7 @@ func (client *Client) ListAgentlessRegionWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Retrieves risks associated with agentless detection events.
+// Retrieves the risks associated with an agentless detection event.
 //
 // @param request - ListAgentlessRelateMaliciousRequest
 //
@@ -39763,6 +40537,10 @@ func (client *Client) ListAgentlessRelateMaliciousWithContext(ctx context.Contex
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Scenario) {
@@ -39794,7 +40572,7 @@ func (client *Client) ListAgentlessRelateMaliciousWithContext(ctx context.Contex
 
 // Summary:
 //
-// Retrieves a list of vulnerable servers detected by agentless detection.
+// Queries the list of vulnerable servers detected by agentless scanning.
 //
 // @param request - ListAgentlessRiskUuidRequest
 //
@@ -39841,6 +40619,10 @@ func (client *Client) ListAgentlessRiskUuidWithContext(ctx context.Context, requ
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Risk) {
 		query["Risk"] = request.Risk
 	}
@@ -39878,7 +40660,7 @@ func (client *Client) ListAgentlessRiskUuidWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Retrieves a list of agentless detection tasks.
+// Queries a list of agentless scan tasks.
 //
 // @param tmpReq - ListAgentlessTaskRequest
 //
@@ -39925,6 +40707,10 @@ func (client *Client) ListAgentlessTaskWithContext(ctx context.Context, tmpReq *
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RootTask) {
@@ -40104,7 +40890,7 @@ func (client *Client) ListAssetCleanConfigWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Retrieves the list of custom upgrade information for a specified asset of the user.
+// Retrieves the custom upgrade information for specified assets.
 //
 // @param request - ListAssetInfoPublishRequest
 //
@@ -40121,6 +40907,10 @@ func (client *Client) ListAssetInfoPublishWithContext(ctx context.Context, reque
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Name) {
 		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.UuidList) {
@@ -40411,6 +41201,10 @@ func (client *Client) ListAttackEventInfoWithContext(ctx context.Context, reques
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SrcIp) {
 		query["SrcIp"] = request.SrcIp
 	}
@@ -40487,6 +41281,10 @@ func (client *Client) ListAttackPathEventWithContext(ctx context.Context, reques
 		query["PathType"] = request.PathType
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RiskLevelList) {
 		query["RiskLevelList"] = request.RiskLevelList
 	}
@@ -40553,6 +41351,10 @@ func (client *Client) ListAttackPathWhitelistWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.PathType) {
 		query["PathType"] = request.PathType
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.WhitelistName) {
@@ -40660,7 +41462,7 @@ func (client *Client) ListAttackSurfacePathEventWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the list of asset tag rules by using the system configuration, feature settings, multi-cloud configuration management, and asset management rule features of Security Center.
+// Queries asset tag rules by using the system configuration, feature settings, multi-cloud configuration management, and asset management rule features of Security Center.
 //
 // @param request - ListAutoTagRulesRequest
 //
@@ -40681,6 +41483,10 @@ func (client *Client) ListAutoTagRulesWithContext(ctx context.Context, request *
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleName) {
@@ -40731,6 +41537,10 @@ func (client *Client) ListAvailableAttackPathWithContext(ctx context.Context, re
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -40775,6 +41585,10 @@ func (client *Client) ListAvailableHoneypotWithContext(ctx context.Context, requ
 		query["NodeId"] = request.NodeId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -40800,7 +41614,7 @@ func (client *Client) ListAvailableHoneypotWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the backup records.
+// Queries the list of backup records.
 //
 // @param request - ListBackupRecordRequest
 //
@@ -40833,6 +41647,10 @@ func (client *Client) ListBackupRecordWithContext(ctx context.Context, request *
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.StatusList) {
@@ -40911,6 +41729,10 @@ func (client *Client) ListBaselineCheckWhiteRecordWithContext(ctx context.Contex
 
 	if !dara.IsNil(request.RecordIdsShrink) {
 		query["RecordIds"] = request.RecordIdsShrink
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -41706,7 +42528,7 @@ func (client *Client) ListCheckStandardWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the types of check items that meet the specified conditions based on the ID of a baseline.
+// Queries the list of baseline check item types that meet the specified conditions.
 //
 // @param request - ListCheckTypesRequest
 //
@@ -41731,6 +42553,10 @@ func (client *Client) ListCheckTypesWithContext(ctx context.Context, request *Li
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RiskId) {
@@ -41935,6 +42761,10 @@ func (client *Client) ListClientUserDefineRulesWithContext(ctx context.Context, 
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleCategory) {
@@ -42166,7 +42996,7 @@ func (client *Client) ListCloudAssetSchemasWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the synchronization region configurations of other clouds on a site.
+// Retrieves the synchronization region configurations for other cloud providers under the current site.
 //
 // @param request - ListCloudVendorRegionsRequest
 //
@@ -42183,6 +43013,10 @@ func (client *Client) ListCloudVendorRegionsWithContext(ctx context.Context, req
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Vendor) {
@@ -42249,6 +43083,10 @@ func (client *Client) ListClusterCheckResultWithContext(ctx context.Context, req
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RiskLevels) {
 		query["RiskLevels"] = request.RiskLevels
 	}
@@ -42305,6 +43143,10 @@ func (client *Client) ListClusterCnnfStatusDetailWithContext(ctx context.Context
 		query["ClusterIds"] = request.ClusterIds
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -42330,7 +43172,7 @@ func (client *Client) ListClusterCnnfStatusDetailWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries the list of cluster interception rules.
+// Queries cluster interception rules.
 //
 // @param request - ListClusterInterceptionConfigRequest
 //
@@ -42367,6 +43209,10 @@ func (client *Client) ListClusterInterceptionConfigWithContext(ctx context.Conte
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -42421,6 +43267,10 @@ func (client *Client) ListClusterPluginInfoWithContext(ctx context.Context, requ
 		query["PluginName"] = request.PluginName
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -42446,31 +43296,31 @@ func (client *Client) ListClusterPluginInfoWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Retrieves the detection results of files within a compressed archive.
+// Queries the file detection results for files in a compressed archive.
 //
 // Description:
 //
-// Only files that have been submitted for detection and identified as compressed archives can be queried through this operation. Detection results are retained for 5 hours and can be queried repeatedly within that period. To submit a file for detection, refer to [CreateFileDetect](~~CreateFileDetect~~). To retrieve the detection result of the compressed archive file itself, refer to [GetFileDetectResult](~~GetFileDetectResult~~).
+// Only files that have been submitted for detection and identified as compressed archives can use this operation to obtain the list of file detection results. The detection results are retained for 5 hours and can be queried repeatedly within this period. To submit a file for detection, refer to the CreateFileDetect operation. To obtain the detection results of the compressed archive itself, refer to the GetFileDetectResult operation.
 //
-// All file detection operations include the HashKey parameter, which represents the unique identifier of a file.
+// All file detection-related operations include the HashKey parameter, which represents the unique identifier of the file.
 //
 // In the malicious file detection scenario (Type is 0), only the MD5 or SHA-256 hash of the complete file content is supported. Calculate this value before calling the operation.
 //
 // In the Skill compressed archive detection scenario (Type is 6), obtain the value from the response of the CreateFileDetect operation.
 //
-// Note that the submission and query operations for a single detection must use the same HashKey. Otherwise, the detection cannot be correctly submitted or the results cannot be correctly queried.
+// Note that the submission and query operations for a single detection task must use the same HashKey. Otherwise, the detection cannot be submitted and the results cannot be queried correctly.
 //
 // ### Compressed archive detection workflow
 //
-// To retrieve the detection results of files within a compressed archive, complete the following four steps in order:
+// To obtain the file detection results in a compressed archive, complete the following four steps in sequence:
 //
-// 1. Call the [CreateFileDetectUploadUrl](~~CreateFileDetectUploadUrl~~) operation to obtain a file upload URL.
+// 1. Call the [CreateFileDetectUploadUrl](~~CreateFileDetectUploadUrl~~) operation to obtain the file upload URL.
 //
 // 2. Upload the file to be detected to OSS.
 //
 // 3. Call the [CreateFileDetect](~~CreateFileDetect~~) operation to submit the file for detection, and set the Decompress parameter to true.
 //
-// 4. Call this operation (ListCompressFileDetectResult) to query the detection results of files within the compressed archive.
+// 4. Call this operation (ListCompressFileDetectResult) to query the detection results of the files in the compressed archive.
 //
 // @param request - ListCompressFileDetectResultRequest
 //
@@ -42495,6 +43345,10 @@ func (client *Client) ListCompressFileDetectResultWithContext(ctx context.Contex
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -42559,6 +43413,10 @@ func (client *Client) ListContainerDefenseRuleWithContext(ctx context.Context, r
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleType) {
@@ -42634,7 +43492,7 @@ func (client *Client) ListContainerDefenseRuleClustersWithContext(ctx context.Co
 
 // Summary:
 //
-// Queries the IDs and names of rules configured for proactive defense for containers.
+// Queries the IDs and names of container proactive defense rules.
 //
 // @param request - ListCriteriaStrategyRequest
 //
@@ -42663,6 +43521,10 @@ func (client *Client) ListCriteriaStrategyWithContext(ctx context.Context, reque
 
 	if !dara.IsNil(request.Namespace) {
 		query["Namespace"] = request.Namespace
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.StrategyName) {
@@ -42869,6 +43731,10 @@ func (client *Client) ListDockerhubImageWithContext(ctx context.Context, request
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Query) {
 		query["Query"] = request.Query
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -43203,6 +44069,10 @@ func (client *Client) ListFileProtectClientRuleWithContext(ctx context.Context, 
 		query["Platform"] = request.Platform
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleAction) {
 		query["RuleAction"] = request.RuleAction
 	}
@@ -43273,7 +44143,7 @@ func (client *Client) ListFileProtectClientRuleFileTypeWithContext(ctx context.C
 
 // Summary:
 //
-// Filters and retrieves a list of rules that match the specified conditions.
+// Queries a list of rules that match the specified conditions.
 //
 // @param request - ListFileProtectEventRequest
 //
@@ -43324,6 +44194,10 @@ func (client *Client) ListFileProtectEventWithContext(ctx context.Context, reque
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleName) {
 		query["RuleName"] = request.RuleName
 	}
@@ -43365,7 +44239,7 @@ func (client *Client) ListFileProtectEventWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Retrieves information about the Security Center agent installed on servers on which core file monitoring rules take effect. The information includes the installation status of the Security Center agent and whether the core file monitoring feature is supported.
+// Retrieves a list of supported core file plugin statuses.
 //
 // @param request - ListFileProtectPluginStatusRequest
 //
@@ -43386,6 +44260,10 @@ func (client *Client) ListFileProtectPluginStatusWithContext(ctx context.Context
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SwitchId) {
@@ -43448,6 +44326,10 @@ func (client *Client) ListFileProtectRuleWithContext(ctx context.Context, reques
 		query["Platform"] = request.Platform
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleAction) {
 		query["RuleAction"] = request.RuleAction
 	}
@@ -43481,7 +44363,7 @@ func (client *Client) ListFileProtectRuleWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Retrieves the list of server groups.
+// Queries the server groups of a user.
 //
 // @param request - ListGroupsRequest
 //
@@ -43510,6 +44392,10 @@ func (client *Client) ListGroupsWithContext(ctx context.Context, request *ListGr
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.UseNextToken) {
@@ -43580,6 +44466,10 @@ func (client *Client) ListHoneypotWithContext(ctx context.Context, request *List
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -43645,7 +44535,7 @@ func (client *Client) ListHoneypotAlarmEventsWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the attacker profile based on the source IP address of the attack.
+// Retrieves the attacker profile information based on the source IP address.
 //
 // @param request - ListHoneypotAttackerPortraitRequest
 //
@@ -43674,6 +44564,10 @@ func (client *Client) ListHoneypotAttackerPortraitWithContext(ctx context.Contex
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SrcIp) {
@@ -43709,7 +44603,7 @@ func (client *Client) ListHoneypotAttackerPortraitWithContext(ctx context.Contex
 
 // Summary:
 //
-// Retrieves the list of attack sources that attacked honeypots.
+// Queries the list of attack sources that attacked honeypots.
 //
 // @param request - ListHoneypotAttackerSourceRequest
 //
@@ -43738,6 +44632,10 @@ func (client *Client) ListHoneypotAttackerSourceWithContext(ctx context.Context,
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RiskLevelList) {
@@ -43810,6 +44708,10 @@ func (client *Client) ListHoneypotEventFlowsWithContext(ctx context.Context, req
 
 	if !dara.IsNil(request.RequestId) {
 		query["RequestId"] = request.RequestId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SecurityEventId) {
@@ -43912,6 +44814,10 @@ func (client *Client) ListHoneypotNodeWithContext(ctx context.Context, request *
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -43980,6 +44886,10 @@ func (client *Client) ListHoneypotPresetWithContext(ctx context.Context, request
 		query["PresetName"] = request.PresetName
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -44044,6 +44954,10 @@ func (client *Client) ListHoneypotProbeWithContext(ctx context.Context, request 
 		query["ProbeType"] = request.ProbeType
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -44096,6 +45010,10 @@ func (client *Client) ListHoneypotProbeUuidWithContext(ctx context.Context, requ
 		query["ProbeType"] = request.ProbeType
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -44121,7 +45039,7 @@ func (client *Client) ListHoneypotProbeUuidWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the types of risky image build commands.
+// Queries the list of risky build command types for images.
 //
 // @param request - ListImageBuildRiskItemRequest
 //
@@ -44138,6 +45056,10 @@ func (client *Client) ListImageBuildRiskItemWithContext(ctx context.Context, req
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -44184,6 +45106,10 @@ func (client *Client) ListImageRegistryExtraWithContext(ctx context.Context, req
 		query["RegistryId"] = request.RegistryId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -44209,7 +45135,7 @@ func (client *Client) ListImageRegistryExtraWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the regions that support private image registry access.
+// Queries the regions that support private image repository integration.
 //
 // @param request - ListImageRegistryRegionRequest
 //
@@ -44226,6 +45152,10 @@ func (client *Client) ListImageRegistryRegionWithContext(ctx context.Context, re
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -44290,6 +45220,10 @@ func (client *Client) ListImageRiskWithContext(ctx context.Context, request *Lis
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -44385,7 +45319,7 @@ func (client *Client) ListInstanceCatalogWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries the risk levels of instances.
+// Queries the security risk levels of a list of instances.
 //
 // @param request - ListInstanceRiskLevelsRequest
 //
@@ -44402,6 +45336,10 @@ func (client *Client) ListInstanceRiskLevelsWithContext(ctx context.Context, req
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.InstanceList) {
 		query["InstanceList"] = request.InstanceList
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -44446,6 +45384,10 @@ func (client *Client) ListInstanceRiskNumWithContext(ctx context.Context, reques
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.InstanceList) {
 		query["InstanceList"] = request.InstanceList
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -44516,6 +45458,10 @@ func (client *Client) ListInterceptionHistoryWithContext(ctx context.Context, re
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.StartTime) {
 		query["StartTime"] = request.StartTime
 	}
@@ -44545,7 +45491,7 @@ func (client *Client) ListInterceptionHistoryWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries micro-segmentation defense rules.
+// Queries microsegmentation protection rules.
 //
 // @param request - ListInterceptionRulePageRequest
 //
@@ -44578,6 +45524,10 @@ func (client *Client) ListInterceptionRulePageWithContext(ctx context.Context, r
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -44638,6 +45588,10 @@ func (client *Client) ListInterceptionTargetPageWithContext(ctx context.Context,
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TagList) {
@@ -44716,6 +45670,10 @@ func (client *Client) ListK8sAccessInfoWithContext(ctx context.Context, request 
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -44778,6 +45736,10 @@ func (client *Client) ListKspmInstancesWithContext(ctx context.Context, request 
 
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -44921,7 +45883,7 @@ func (client *Client) ListMachineAppsWithContext(ctx context.Context, request *L
 
 // Summary:
 //
-// Queries the list of allowlist rules for agentless sensitive file detection alerts.
+// Queries the whitelist rules for sensitive file alerts in agentless detection.
 //
 // @param request - ListMaliciousFileWhitelistConfigsRequest
 //
@@ -44956,6 +45918,10 @@ func (client *Client) ListMaliciousFileWhitelistConfigsWithContext(ctx context.C
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Source) {
 		query["Source"] = request.Source
 	}
@@ -44985,11 +45951,11 @@ func (client *Client) ListMaliciousFileWhitelistConfigsWithContext(ctx context.C
 
 // Summary:
 //
-// Queries the list of multi-account authorization assignments under multi-account authorization management.
+// Queries the list of multi-account authorization assignments.
 //
 // Description:
 //
-// You can search for assets by conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can also configure logical relationships between different search conditions to find assets that meet multiple conditions.
+// You can search for assets by instance ID, instance name, VPC ID, region, or public IP address. You can also configure logical relationships between search conditions to find assets that match multiple criteria.
 //
 // @param request - ListMultiUserInstancesRequest
 //
@@ -45010,6 +45976,10 @@ func (client *Client) ListMultiUserInstancesWithContext(ctx context.Context, req
 
 	if !dara.IsNil(request.NextToken) {
 		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -45100,6 +46070,10 @@ func (client *Client) ListObjectScanEventWithContext(ctx context.Context, reques
 		query["ParentEventId"] = request.ParentEventId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RiskLevel) {
 		query["RiskLevel"] = request.RiskLevel
 	}
@@ -45145,7 +46119,7 @@ func (client *Client) ListObjectScanEventWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Retrieves the list of risky image blocking policies.
+// Queries a list of policies for blocking risky images.
 //
 // @param request - ListOpaClusterStrategyNewRequest
 //
@@ -45174,6 +46148,10 @@ func (client *Client) ListOpaClusterStrategyNewWithContext(ctx context.Context, 
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.StrategyName) {
@@ -45484,6 +46462,10 @@ func (client *Client) ListOssBucketWithContext(ctx context.Context, request *Lis
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Source) {
 		query["Source"] = request.Source
 	}
@@ -45554,6 +46536,10 @@ func (client *Client) ListOssBucketScanInfoWithContext(ctx context.Context, requ
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -45731,7 +46717,7 @@ func (client *Client) ListPluginSupportKernelStatusWithContext(ctx context.Conte
 
 // Summary:
 //
-// Retrieves the security risks of pod groups.
+// Retrieves the security risks of pods.
 //
 // @param request - ListPodRiskRequest
 //
@@ -45768,6 +46754,10 @@ func (client *Client) ListPodRiskWithContext(ctx context.Context, request *ListP
 
 	if !dara.IsNil(request.PodName) {
 		query["PodName"] = request.PodName
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -45858,6 +46848,10 @@ func (client *Client) ListPrivateRegistryListWithContext(ctx context.Context, re
 		query["RegistryType"] = request.RegistryType
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -45900,6 +46894,10 @@ func (client *Client) ListPrivateRegistryTypeWithContext(ctx context.Context, re
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -45952,6 +46950,10 @@ func (client *Client) ListPublishBatchWithContext(ctx context.Context, request *
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.UpgradeVersion) {
@@ -46120,6 +47122,10 @@ func (client *Client) ListRuleTargetAllWithContext(ctx context.Context, request 
 		query["ClusterId"] = request.ClusterId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -46145,7 +47151,7 @@ func (client *Client) ListRuleTargetAllWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries container file defense rules.
+// Lists container file defense rules.
 //
 // @param request - ListSasContainerWebDefenseRuleRequest
 //
@@ -46174,6 +47180,10 @@ func (client *Client) ListSasContainerWebDefenseRuleWithContext(ctx context.Cont
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -46226,6 +47236,10 @@ func (client *Client) ListSupportAttackPathAssetWithContext(ctx context.Context,
 
 	if !dara.IsNil(request.PathType) {
 		query["PathType"] = request.PathType
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SupportType) {
@@ -46301,7 +47315,7 @@ func (client *Client) ListSupportObjectSuffixWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the details of system rule aggregations.
+// Retrieves the details of system rule aggregations.
 //
 // @param request - ListSystemAggregationRulesRequest
 //
@@ -46420,6 +47434,10 @@ func (client *Client) ListSystemClientRulesWithContext(ctx context.Context, requ
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleName) {
 		query["RuleName"] = request.RuleName
 	}
@@ -46497,7 +47515,7 @@ func (client *Client) ListSystemRuleAggregationTypesWithContext(ctx context.Cont
 
 // Summary:
 //
-// Queries the list of publish target information for a specified batch.
+// Queries the release targets of a specified batch.
 //
 // @param request - ListTargetByBatchRequest
 //
@@ -46528,6 +47546,10 @@ func (client *Client) ListTargetByBatchWithContext(ctx context.Context, request 
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -46553,7 +47575,7 @@ func (client *Client) ListTargetByBatchWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the list of unfinished tasks by task type.
+// Queries a list of unfinished tasks based on the task type.
 //
 // @param request - ListUnfinishedOnceTaskRequest
 //
@@ -46568,6 +47590,10 @@ func (client *Client) ListUnfinishedOnceTaskWithContext(ctx context.Context, req
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Target) {
 		query["Target"] = request.Target
 	}
@@ -46601,7 +47627,7 @@ func (client *Client) ListUnfinishedOnceTaskWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the list of database backup records.
+// Queries a list of database backup records.
 //
 // @param request - ListUniBackupRecordRequest
 //
@@ -46630,6 +47656,10 @@ func (client *Client) ListUniBackupRecordWithContext(ctx context.Context, reques
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.State) {
@@ -46661,7 +47691,7 @@ func (client *Client) ListUniBackupRecordWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries information about assets that do not have the client installed.
+// Queries the information about assets on which the client is not installed.
 //
 // @param request - ListUninstallAegisMachinesRequest
 //
@@ -46698,6 +47728,10 @@ func (client *Client) ListUninstallAegisMachinesWithContext(ctx context.Context,
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -46780,6 +47814,10 @@ func (client *Client) ListUnknownThreatDetectEventWithContext(ctx context.Contex
 		query["Remark"] = request.Remark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Status) {
 		query["Status"] = request.Status
 	}
@@ -46842,6 +47880,10 @@ func (client *Client) ListUnknownThreatDetectMachineWithContext(ctx context.Cont
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Status) {
@@ -46940,6 +47982,10 @@ func (client *Client) ListUnknownThreatDetectProcessWithContext(ctx context.Cont
 		query["Remark"] = request.Remark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Sha256) {
 		query["Sha256"] = request.Sha256
 	}
@@ -47006,6 +48052,10 @@ func (client *Client) ListUnknownThreatDetectStrategyWithContext(ctx context.Con
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.StudyMode) {
@@ -47116,6 +48166,10 @@ func (client *Client) ListUserVpcWithContext(ctx context.Context, request *ListU
 		query["K8sRegionId"] = request.K8sRegionId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -47205,7 +48259,7 @@ func (client *Client) ListUuidsByAppIdWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries protected assets by web path.
+// Queries protected assets based on a web path.
 //
 // @param request - ListUuidsByWebPathRequest
 //
@@ -47226,6 +48280,10 @@ func (client *Client) ListUuidsByWebPathWithContext(ctx context.Context, request
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Type) {
@@ -47261,7 +48319,7 @@ func (client *Client) ListUuidsByWebPathWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the list of alert hosts for virus scanning.
+// Queries the list of servers with virus scan alerts.
 //
 // @param request - ListVirusScanMachineRequest
 //
@@ -47286,6 +48344,10 @@ func (client *Client) ListVirusScanMachineWithContext(ctx context.Context, reque
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Uuid) {
@@ -47317,7 +48379,7 @@ func (client *Client) ListVirusScanMachineWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries virus alerts detected by a virus scan on a specific server.
+// Queries the virus alerts detected by virus scans on a specific server.
 //
 // @param request - ListVirusScanMachineEventRequest
 //
@@ -47346,6 +48408,10 @@ func (client *Client) ListVirusScanMachineEventWithContext(ctx context.Context, 
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Uuid) {
@@ -47377,7 +48443,7 @@ func (client *Client) ListVirusScanMachineEventWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries virus scan tasks that meet the specified conditions based on the scan type, scan status, and machine information.
+// Queries virus scan tasks that match the specified scan type, scan status, and machine information.
 //
 // @param request - ListVirusScanTaskRequest
 //
@@ -47418,6 +48484,10 @@ func (client *Client) ListVirusScanTaskWithContext(ctx context.Context, request 
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RootTask) {
@@ -47473,7 +48543,7 @@ func (client *Client) ListVirusScanTaskWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the configurations of vulnerabilities that can be automatically fixed.
+// Queries the configurations of automatically fixable vulnerabilities.
 //
 // @param request - ListVulAutoRepairConfigRequest
 //
@@ -47502,6 +48572,10 @@ func (client *Client) ListVulAutoRepairConfigWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Type) {
@@ -47533,7 +48607,7 @@ func (client *Client) ListVulAutoRepairConfigWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the global configuration of vulnerabilities.
+// Queries the global vulnerability configuration.
 //
 // @param request - ListVulGlobalConfigRequest
 //
@@ -47550,6 +48624,10 @@ func (client *Client) ListVulGlobalConfigWithContext(ctx context.Context, reques
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ConfigKey) {
 		query["ConfigKey"] = request.ConfigKey
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -47577,13 +48655,13 @@ func (client *Client) ListVulGlobalConfigWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Marks selected member accounts as key accounts in multi-account management. Key accounts are displayed first in the drop-down list above the left-side navigation pane in the Security Center console.
+// Tags selected member accounts as key accounts in multi-account management. Key accounts are prioritized in the drop-down list above the left-side navigation pane in the Security Center console.
 //
 // Description:
 //
-// Before you call this operation, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory. Make sure that the accounts specified in AccountIds exist in the resource directory. You can call ListAccountsInResourceDirectory to query the IDs of member accounts.
+// Before you call this operation, you must call EnableServiceAccessResourceDirectory to enable the multi-account management feature. Make sure that the accounts specified in AccountIds exist in the resource directory. You can call ListAccountsInResourceDirectory to query the IDs of member accounts.
 //
-// Only the management account or a delegated administrator account of the resource directory can call EnableServiceAccessResourceDirectory. Otherwise, the ManageOnly error is returned. The accounts specified in AccountIds must be added to the monitored account list of the resource directory. Otherwise, the AccountIdNotInResourceDirectory error is returned.
+// Only the management account or delegated administrator account of a resource directory can call EnableServiceAccessResourceDirectory. Otherwise, the ManageOnly error is returned. The accounts specified in AccountIds must be added to the monitored account list of the resource directory. Otherwise, the AccountIdNotInResourceDirectory error is returned.
 //
 // @param request - MarkMonitorAccountsRequest
 //
@@ -47600,6 +48678,10 @@ func (client *Client) MarkMonitorAccountsWithContext(ctx context.Context, reques
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AccountIds) {
 		query["AccountIds"] = request.AccountIds
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -47656,6 +48738,10 @@ func (client *Client) ModifyAccessKeyLeakDealWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Type) {
@@ -47730,6 +48816,10 @@ func (client *Client) ModifyAntiBruteForceRuleWithContext(ctx context.Context, t
 
 	if !dara.IsNil(request.ProtocolTypeShrink) {
 		query["ProtocolType"] = request.ProtocolTypeShrink
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -47817,7 +48907,7 @@ func (client *Client) ModifyAppVulScanCycleWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Modifies the cleanup configuration for offline hosts. Only non-Alibaba Cloud hosts are supported.
+// Modifies the offline server cleanup configuration. This operation supports only servers outside Alibaba Cloud.
 //
 // @param request - ModifyAssetCleanConfigRequest
 //
@@ -47834,6 +48924,10 @@ func (client *Client) ModifyAssetCleanConfigWithContext(ctx context.Context, req
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AssetCleanConfigs) {
 		query["AssetCleanConfigs"] = request.AssetCleanConfigs
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -47969,7 +49063,7 @@ func (client *Client) ModifyAssetImportantWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Modifies the information about a witness that is created by using the container signature feature.
+// Modifies the information of an existing attester in the container image signing feature.
 //
 // @param request - ModifyAttestorRequest
 //
@@ -48002,6 +49096,10 @@ func (client *Client) ModifyAttestorWithContext(ctx context.Context, request *Mo
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -48122,6 +49220,10 @@ func (client *Client) ModifyBackupPolicyWithContext(ctx context.Context, tmpReq 
 		query["PolicyVersion"] = request.PolicyVersion
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SelectType) {
 		query["SelectType"] = request.SelectType
 	}
@@ -48159,7 +49261,7 @@ func (client *Client) ModifyBackupPolicyWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
-// Enables or shuts down an anti-ransomware policy.
+// Starts or shutdown anti-ransomware protection policies.
 //
 // @param request - ModifyBackupPolicyStatusRequest
 //
@@ -48180,6 +49282,10 @@ func (client *Client) ModifyBackupPolicyStatusWithContext(ctx context.Context, r
 
 	if !dara.IsNil(request.PolicyVersion) {
 		query["PolicyVersion"] = request.PolicyVersion
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Status) {
@@ -48211,7 +49317,7 @@ func (client *Client) ModifyBackupPolicyStatusWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Modifies a container image signing security policy.
+// Modifies the security policy for container image signing.
 //
 // @param request - ModifyBinarySecurityPolicyRequest
 //
@@ -48240,6 +49346,10 @@ func (client *Client) ModifyBinarySecurityPolicyWithContext(ctx context.Context,
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -48363,7 +49473,7 @@ func (client *Client) ModifyCheckRuleWithContext(ctx context.Context, request *M
 //
 // Description:
 //
-// Logs cannot be recovered after they are cleared. Perform log export and store the logs locally before you call this operation to clear the logs and release storage capacity.
+// Logs cannot be recovered after they are cleared. Perform log export and store the logs locally before calling this operation to clear the logs and release storage capacity.
 //
 // @param request - ModifyClearLogstoreStorageRequest
 //
@@ -48384,6 +49494,10 @@ func (client *Client) ModifyClearLogstoreStorageWithContext(ctx context.Context,
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.UserLogStore) {
@@ -48539,7 +49653,7 @@ func (client *Client) ModifyClientConfStrategyWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Modifies a custom rule for malicious behavior defense.
+// Modifies custom rules for malicious behavior defense.
 //
 // @param request - ModifyClientUserDefineRuleRequest
 //
@@ -48626,6 +49740,10 @@ func (client *Client) ModifyClientUserDefineRuleWithContext(ctx context.Context,
 		query["RegistryKey"] = request.RegistryKey
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -48655,7 +49773,7 @@ func (client *Client) ModifyClientUserDefineRuleWithContext(ctx context.Context,
 
 // Summary:
 //
-// Modifies the authorization and authentication configuration information of multi-cloud assets.
+// Modifies the authorization and authentication configuration of multi-cloud assets.
 //
 // @param request - ModifyCloudVendorAccountAKRequest
 //
@@ -48696,6 +49814,10 @@ func (client *Client) ModifyCloudVendorAccountAKWithContext(ctx context.Context,
 
 	if !dara.IsNil(request.Regions) {
 		query["Regions"] = request.Regions
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SecretId) {
@@ -48751,7 +49873,7 @@ func (client *Client) ModifyCloudVendorAccountAKWithContext(ctx context.Context,
 
 // Summary:
 //
-// # Modify the Trail configuration information for the AK
+// Modifies the ActionTrail configuration for multi-cloud integration.
 //
 // @param request - ModifyCloudVendorTrialConfigRequest
 //
@@ -48776,6 +49898,10 @@ func (client *Client) ModifyCloudVendorTrialConfigWithContext(ctx context.Contex
 
 	if !dara.IsNil(request.DeleteTrail) {
 		query["DeleteTrail"] = request.DeleteTrail
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Vendor) {
@@ -48807,7 +49933,7 @@ func (client *Client) ModifyCloudVendorTrialConfigWithContext(ctx context.Contex
 
 // Summary:
 //
-// Fixes the blocking status of clusters whose status is Normal to be confirmed.
+// Fixes the pending cluster interception status.
 //
 // @param request - ModifyClusterCnnfStatusUserConfirmRequest
 //
@@ -48824,6 +49950,10 @@ func (client *Client) ModifyClusterCnnfStatusUserConfirmWithContext(ctx context.
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterIds) {
 		query["ClusterIds"] = request.ClusterIds
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.UserConfirm) {
@@ -48928,6 +50058,10 @@ func (client *Client) ModifyContainerDefenseRuleWithContext(ctx context.Context,
 		query["Description"] = request.Description
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleAction) {
 		query["RuleAction"] = request.RuleAction
 	}
@@ -48981,7 +50115,7 @@ func (client *Client) ModifyContainerDefenseRuleWithContext(ctx context.Context,
 
 // Summary:
 //
-// Modifies the switch status of a non-image program defense rule.
+// Modifies the switch for non-image program defense rules.
 //
 // @param request - ModifyContainerDefenseRuleSwitchRequest
 //
@@ -48996,6 +50130,10 @@ func (client *Client) ModifyContainerDefenseRuleSwitchWithContext(ctx context.Co
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleIds) {
 		query["RuleIds"] = request.RuleIds
 	}
@@ -49029,7 +50167,7 @@ func (client *Client) ModifyContainerDefenseRuleSwitchWithContext(ctx context.Co
 
 // Summary:
 //
-// Modifies a container escape prevention rule.
+// Modifies container escape prevention rules.
 //
 // @param request - ModifyContainerPluginRuleRequest
 //
@@ -49050,6 +50188,10 @@ func (client *Client) ModifyContainerPluginRuleWithContext(ctx context.Context, 
 
 	if !dara.IsNil(request.Mode) {
 		query["Mode"] = request.Mode
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleId) {
@@ -49122,6 +50264,10 @@ func (client *Client) ModifyContainerScanConfigWithContext(ctx context.Context, 
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -49238,6 +50384,10 @@ func (client *Client) ModifyCustomBlockRecordWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.ExpireTime) {
 		query["ExpireTime"] = request.ExpireTime
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -49376,6 +50526,10 @@ func (client *Client) ModifyDingTalkStatusWithContext(ctx context.Context, reque
 		query["Ids"] = request.Ids
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Status) {
 		query["Status"] = request.Status
 	}
@@ -49488,6 +50642,10 @@ func (client *Client) ModifyGroupPropertyWithContext(ctx context.Context, reques
 		query["Data"] = request.Data
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -49561,7 +50719,7 @@ func (client *Client) ModifyHybridPaidModuleSwitchWithContext(ctx context.Contex
 
 // Summary:
 //
-// Modifies the remarks of a proxy cluster.
+// Modifies the remark of a proxy cluster.
 //
 // @param request - ModifyHybridProxyClusterRequest
 //
@@ -49582,6 +50740,10 @@ func (client *Client) ModifyHybridProxyClusterWithContext(ctx context.Context, r
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -49609,7 +50771,7 @@ func (client *Client) ModifyHybridProxyClusterWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Modify proxy policy.
+// Modifies the policy of the proxy cluster.
 //
 // @param request - ModifyHybridProxyPolicyRequest
 //
@@ -49630,6 +50792,10 @@ func (client *Client) ModifyHybridProxyPolicyWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.PolicyInfo) {
 		query["PolicyInfo"] = request.PolicyInfo
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -49657,7 +50823,7 @@ func (client *Client) ModifyHybridProxyPolicyWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Updates the configurations of an IDC probe.
+// Modifies the configuration information of an IDC probe.
 //
 // @param request - ModifyIdcProbeRequest
 //
@@ -49694,6 +50860,10 @@ func (client *Client) ModifyIdcProbeWithContext(ctx context.Context, request *Mo
 
 	if !dara.IsNil(request.PeriodUnit) {
 		query["PeriodUnit"] = request.PeriodUnit
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Status) {
@@ -60439,7 +61609,7 @@ func (client *Client) VerifyCheckInstanceResultWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Validates check item dimensions.
+// Validates check items by dimension.
 //
 // @param request - VerifyCheckResultRequest
 //

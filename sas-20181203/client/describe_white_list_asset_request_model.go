@@ -15,6 +15,8 @@ type iDescribeWhiteListAssetRequest interface {
 	GetLastMaxId() *int64
 	SetPageSize(v int32) *DescribeWhiteListAssetRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeWhiteListAssetRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeWhiteListAssetRequest
 	GetSourceIp() *string
 	SetStrategyId(v int64) *DescribeWhiteListAssetRequest
@@ -47,7 +49,8 @@ type DescribeWhiteListAssetRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
 	//
 	// example:
@@ -96,6 +99,10 @@ func (s *DescribeWhiteListAssetRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeWhiteListAssetRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeWhiteListAssetRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -120,6 +127,11 @@ func (s *DescribeWhiteListAssetRequest) SetLastMaxId(v int64) *DescribeWhiteList
 
 func (s *DescribeWhiteListAssetRequest) SetPageSize(v int32) *DescribeWhiteListAssetRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeWhiteListAssetRequest) SetResourceDirectoryAccountId(v int64) *DescribeWhiteListAssetRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

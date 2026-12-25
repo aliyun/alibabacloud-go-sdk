@@ -25,6 +25,8 @@ type iDescribeImageSecurityScanCountRequest interface {
 	GetRepoInstanceId() *string
 	SetRepoRegionId(v string) *DescribeImageSecurityScanCountRequest
 	GetRepoRegionId() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeImageSecurityScanCountRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanRange(v []*string) *DescribeImageSecurityScanCountRequest
 	GetScanRange() []*string
 	SetUuids(v []*string) *DescribeImageSecurityScanCountRequest
@@ -42,7 +44,7 @@ type DescribeImageSecurityScanCountRequest struct {
 	//
 	// - **Y**: Handled.
 	//
-	// - **N**: Not handled.
+	// - **N**: Unhandled.
 	//
 	// - **A**: All.
 	//
@@ -50,7 +52,7 @@ type DescribeImageSecurityScanCountRequest struct {
 	//
 	// N
 	Dealed *string `json:"Dealed,omitempty" xml:"Dealed,omitempty"`
-	// The SHA256 value of the image digest.
+	// The SHA-256 value of the image digest.
 	//
 	// example:
 	//
@@ -74,7 +76,7 @@ type DescribeImageSecurityScanCountRequest struct {
 	//
 	// 3df5b5a1f2339eb7ebc7d474b8d4****
 	RepoId *string `json:"RepoId,omitempty" xml:"RepoId,omitempty"`
-	// The instance ID of the container image.
+	// The container image instance ID.
 	//
 	// > Invoke the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
 	//
@@ -88,7 +90,15 @@ type DescribeImageSecurityScanCountRequest struct {
 	//
 	// cn-beijing
 	RepoRegionId *string `json:"RepoRegionId,omitempty" xml:"RepoRegionId,omitempty"`
-	// The scan scope.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The scan range.
 	ScanRange []*string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty" type:"Repeated"`
 	// The instance ID for image security scanning.
 	Uuids []*string `json:"Uuids,omitempty" xml:"Uuids,omitempty" type:"Repeated"`
@@ -132,6 +142,10 @@ func (s *DescribeImageSecurityScanCountRequest) GetRepoInstanceId() *string {
 
 func (s *DescribeImageSecurityScanCountRequest) GetRepoRegionId() *string {
 	return s.RepoRegionId
+}
+
+func (s *DescribeImageSecurityScanCountRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *DescribeImageSecurityScanCountRequest) GetScanRange() []*string {
@@ -179,6 +193,11 @@ func (s *DescribeImageSecurityScanCountRequest) SetRepoInstanceId(v string) *Des
 
 func (s *DescribeImageSecurityScanCountRequest) SetRepoRegionId(v string) *DescribeImageSecurityScanCountRequest {
 	s.RepoRegionId = &v
+	return s
+}
+
+func (s *DescribeImageSecurityScanCountRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageSecurityScanCountRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

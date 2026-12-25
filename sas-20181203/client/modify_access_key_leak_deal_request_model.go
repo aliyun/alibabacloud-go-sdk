@@ -15,6 +15,8 @@ type iModifyAccessKeyLeakDealRequest interface {
 	GetIdList() []*int64
 	SetRemark(v string) *ModifyAccessKeyLeakDealRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyAccessKeyLeakDealRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *ModifyAccessKeyLeakDealRequest
 	GetType() *string
 }
@@ -35,7 +37,8 @@ type ModifyAccessKeyLeakDealRequest struct {
 	// example:
 	//
 	// disabled.
-	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The method used to process AccessKey leak information. Valid values:
 	//
 	// - **manual**: Manual processing.
@@ -72,6 +75,10 @@ func (s *ModifyAccessKeyLeakDealRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *ModifyAccessKeyLeakDealRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyAccessKeyLeakDealRequest) GetType() *string {
 	return s.Type
 }
@@ -88,6 +95,11 @@ func (s *ModifyAccessKeyLeakDealRequest) SetIdList(v []*int64) *ModifyAccessKeyL
 
 func (s *ModifyAccessKeyLeakDealRequest) SetRemark(v string) *ModifyAccessKeyLeakDealRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *ModifyAccessKeyLeakDealRequest) SetResourceDirectoryAccountId(v int64) *ModifyAccessKeyLeakDealRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

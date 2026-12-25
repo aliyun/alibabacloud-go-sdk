@@ -17,6 +17,8 @@ type iListGroupsRequest interface {
 	GetNextToken() *string
 	SetPageSize(v int32) *ListGroupsRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListGroupsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUseNextToken(v bool) *ListGroupsRequest
 	GetUseNextToken() *bool
 }
@@ -38,18 +40,19 @@ type ListGroupsRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The pagination token for the next query. If this parameter is empty, no subsequent queries are available. If a value is returned, it is used as the token to start the next query.
+	// The token for the next query. If NextToken is empty, no more results are available. If NextToken is returned, the value is the token for the next query.
 	//
 	// example:
 	//
 	// 1426C575705AE8545E8360A6EFA3B***
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The maximum number of entries to return on each page for paging in a paged query. Default value: 20. Maximum value: 2000.
+	// The maximum number of entries to return on each page during paging for a paged query. Default value: 20. Maximum value: 2000.
 	//
 	// example:
 	//
 	// 10
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Specifies whether to use the NextToken method to retrieve the vulnerability list. If this parameter is used, TotalCount is not returned. Valid values:
 	//
 	// - **true**: Use the NextToken method.
@@ -86,6 +89,10 @@ func (s *ListGroupsRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListGroupsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListGroupsRequest) GetUseNextToken() *bool {
 	return s.UseNextToken
 }
@@ -107,6 +114,11 @@ func (s *ListGroupsRequest) SetNextToken(v string) *ListGroupsRequest {
 
 func (s *ListGroupsRequest) SetPageSize(v int32) *ListGroupsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListGroupsRequest) SetResourceDirectoryAccountId(v int64) *ListGroupsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

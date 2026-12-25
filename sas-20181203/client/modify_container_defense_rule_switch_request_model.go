@@ -9,6 +9,8 @@ type iModifyContainerDefenseRuleSwitchRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *ModifyContainerDefenseRuleSwitchRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleIds(v []*int64) *ModifyContainerDefenseRuleSwitchRequest
 	GetRuleIds() []*int64
 	SetRuleSwitch(v int32) *ModifyContainerDefenseRuleSwitchRequest
@@ -16,13 +18,21 @@ type iModifyContainerDefenseRuleSwitchRequest interface {
 }
 
 type ModifyContainerDefenseRuleSwitchRequest struct {
-	// The IDs of the rules that you want to modify.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The list of IDs of the rules to be modified.
 	RuleIds []*int64 `json:"RuleIds,omitempty" xml:"RuleIds,omitempty" type:"Repeated"`
 	// The switch status of the rule. Valid values:
 	//
-	// - **1**: enabled.
+	// - **1**: Enabled.
 	//
-	// - **0**: disabled.
+	// - **0**: Disabled.
 	//
 	// example:
 	//
@@ -38,12 +48,21 @@ func (s ModifyContainerDefenseRuleSwitchRequest) GoString() string {
 	return s.String()
 }
 
+func (s *ModifyContainerDefenseRuleSwitchRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyContainerDefenseRuleSwitchRequest) GetRuleIds() []*int64 {
 	return s.RuleIds
 }
 
 func (s *ModifyContainerDefenseRuleSwitchRequest) GetRuleSwitch() *int32 {
 	return s.RuleSwitch
+}
+
+func (s *ModifyContainerDefenseRuleSwitchRequest) SetResourceDirectoryAccountId(v int64) *ModifyContainerDefenseRuleSwitchRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *ModifyContainerDefenseRuleSwitchRequest) SetRuleIds(v []*int64) *ModifyContainerDefenseRuleSwitchRequest {

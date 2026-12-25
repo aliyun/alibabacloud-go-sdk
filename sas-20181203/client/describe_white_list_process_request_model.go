@@ -23,6 +23,8 @@ type iDescribeWhiteListProcessRequest interface {
 	GetProcessName() *string
 	SetProcessType(v int32) *DescribeWhiteListProcessRequest
 	GetProcessType() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeWhiteListProcessRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeWhiteListProcessRequest
 	GetSourceIp() *string
 	SetStrategyId(v int64) *DescribeWhiteListProcessRequest
@@ -30,45 +32,45 @@ type iDescribeWhiteListProcessRequest interface {
 }
 
 type DescribeWhiteListProcessRequest struct {
-	// The page number. Default value: **1**. Pages start from page 1.
+	// The page number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The sort order. Default value: descending order. Valid values:
+	// The sorting order. Default value: descending order. Valid values:
 	//
-	// 	- **1**: ascending order
+	// - **1**: ascending order
 	//
-	// 	- **2**: descending order
+	// - **2**: descending order
 	//
 	// example:
 	//
 	// 2
 	Desc *int32 `json:"Desc,omitempty" xml:"Desc,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The item based on which you want to sort the returned results. Default value: **process type**. Valid values:
+	// The sorting method of the returned results. By default, the results are sorted by **process type**. Valid values:
 	//
-	// 	- **1**: process type
+	// - **1**: process type
 	//
-	// 	- **2**: degree of trustability
+	// - **2**: trust level
 	//
 	// example:
 	//
 	// 1
 	OrderBy *int32 `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The number of entries per page. Maximum value: 1000. Default value: 20. If you leave this parameter empty, 20 data entries are returned per page.
+	// The maximum number of entries to return on each page in a paging query. Maximum value: 1000. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.
 	//
-	// >  We recommend that you do not leave this parameter empty.
+	// > Specify a value for the PageSize parameter.
 	//
 	// example:
 	//
@@ -82,17 +84,18 @@ type DescribeWhiteListProcessRequest struct {
 	ProcessName *string `json:"ProcessName,omitempty" xml:"ProcessName,omitempty"`
 	// The type of the process. Valid values:
 	//
-	// 	- **1**: trusted
+	// - **1**: trusted
 	//
-	// 	- **2**: suspicious
+	// - **2**: suspicious
 	//
-	// 	- **3**: malicious
+	// - **3**: malicious
 	//
 	// example:
 	//
 	// 1
-	ProcessType *int32 `json:"ProcessType,omitempty" xml:"ProcessType,omitempty"`
-	// The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+	ProcessType                *int32 `json:"ProcessType,omitempty" xml:"ProcessType,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
 	//
 	// example:
 	//
@@ -100,7 +103,7 @@ type DescribeWhiteListProcessRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// The ID of the policy.
 	//
-	// >  You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the ID.
+	// > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -146,6 +149,10 @@ func (s *DescribeWhiteListProcessRequest) GetProcessType() *int32 {
 	return s.ProcessType
 }
 
+func (s *DescribeWhiteListProcessRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeWhiteListProcessRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -186,6 +193,11 @@ func (s *DescribeWhiteListProcessRequest) SetProcessName(v string) *DescribeWhit
 
 func (s *DescribeWhiteListProcessRequest) SetProcessType(v int32) *DescribeWhiteListProcessRequest {
 	s.ProcessType = &v
+	return s
+}
+
+func (s *DescribeWhiteListProcessRequest) SetResourceDirectoryAccountId(v int64) *DescribeWhiteListProcessRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -21,6 +21,8 @@ type iListUninstallAegisMachinesRequest interface {
 	GetRegionNo() *string
 	SetRemark(v string) *ListUninstallAegisMachinesRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *ListUninstallAegisMachinesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *ListUninstallAegisMachinesRequest
 	GetSourceIp() *string
 	SetVendor(v int32) *ListUninstallAegisMachinesRequest
@@ -28,7 +30,7 @@ type iListUninstallAegisMachinesRequest interface {
 }
 
 type ListUninstallAegisMachinesRequest struct {
-	// The page number of the first page to display in the query results. Default value: **1**, which indicates that the query results are displayed from page 1.
+	// The number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
@@ -36,13 +38,13 @@ type ListUninstallAegisMachinesRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The operating system.
 	//
-	// > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to obtain supported operating systems from the **Values*	- of the item whose **Name*	- is **osType**.
+	// > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and set **Name*	- to **osType*	- to query the supported operating systems from the **Values*	- field.
 	//
 	// example:
 	//
 	// linux
 	Os *string `json:"Os,omitempty" xml:"Os,omitempty"`
-	// The number of entries per page in a paged query. Default value: **5**, which indicates that 5 entries are displayed per page.
+	// The Settings for paging in a paged query specify the number of backup files to return on each page. Default value: **5**, which indicates that 5 backup files are displayed on each page.
 	//
 	// example:
 	//
@@ -50,7 +52,7 @@ type ListUninstallAegisMachinesRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The region where the server resides.
 	//
-	// > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to obtain supported regions from the **Values*	- of the item whose **Name*	- is **regionId**.
+	// > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and set **Name*	- to **regionId*	- to query the supported regions from the **Values*	- field.
 	//
 	// example:
 	//
@@ -58,7 +60,7 @@ type ListUninstallAegisMachinesRequest struct {
 	RegionIdStr *string `json:"RegionIdStr,omitempty" xml:"RegionIdStr,omitempty"`
 	// The region where the server resides.
 	//
-	// > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to obtain supported regions from the **Values*	- of the item whose **Name*	- is **regionId**.
+	// > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and set **Name*	- to **regionId*	- to query the supported regions from the **Values*	- field.
 	//
 	// example:
 	//
@@ -69,8 +71,9 @@ type ListUninstallAegisMachinesRequest struct {
 	// example:
 	//
 	// 172.20.XX.XX
-	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The IP address of the access source.
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
@@ -80,13 +83,13 @@ type ListUninstallAegisMachinesRequest struct {
 	//
 	// - **0**: Alibaba Cloud asset
 	//
-	// - **1**: non-cloud asset
+	// - **1**: non-Alibaba Cloud asset
 	//
 	// - **2**: IDC asset
 	//
-	// - **3**, **4**, **5**, **7**: third-party cloud asset
+	// - **3**, **4**, **5**, and **7**: asset from another cloud provider
 	//
-	// - **8**: lightweight asset.
+	// - **8**: lightweight asset
 	//
 	// example:
 	//
@@ -126,6 +129,10 @@ func (s *ListUninstallAegisMachinesRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *ListUninstallAegisMachinesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListUninstallAegisMachinesRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -161,6 +168,11 @@ func (s *ListUninstallAegisMachinesRequest) SetRegionNo(v string) *ListUninstall
 
 func (s *ListUninstallAegisMachinesRequest) SetRemark(v string) *ListUninstallAegisMachinesRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *ListUninstallAegisMachinesRequest) SetResourceDirectoryAccountId(v int64) *ListUninstallAegisMachinesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

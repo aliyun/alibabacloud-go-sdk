@@ -19,6 +19,8 @@ type iModifyBackupPolicyRequest interface {
 	GetPolicyRegionId() *string
 	SetPolicyVersion(v string) *ModifyBackupPolicyRequest
 	GetPolicyVersion() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyBackupPolicyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSelectType(v string) *ModifyBackupPolicyRequest
 	GetSelectType() *string
 	SetServerType(v string) *ModifyBackupPolicyRequest
@@ -28,7 +30,7 @@ type iModifyBackupPolicyRequest interface {
 }
 
 type ModifyBackupPolicyRequest struct {
-	// The ID of the anti-ransomware policy that you want to modify.
+	// The ID of the anti-ransomware policy to modify.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +38,7 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// 11
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the anti-ransomware policy that you want to modify.
+	// The name of the anti-ransomware policy to modify.
 	//
 	// This parameter is required.
 	//
@@ -44,15 +46,15 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// policy_name_A
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The content of the policy that you want to modify. The value is a JSON string that contains the following fields:
+	// The content of the policy to modify. The value is a JSON string that contains the following fields:
 	//
-	// - **Source**: the server directories to be protected. To protect all directories, set this field to [].
+	// - **Source**: the server directories to protect. To protect all directories, set this field to [].
 	//
-	// - **Include**: the types of files to be protected. Examples: "\*.jpg" and "\*.doc".
+	// - **Include**: the file types to protect. Examples: "\*.jpg" and "\*.doc".
 	//
-	// - **Exclude**: the custom directories to be excluded. To exclude the "/home/user" directory, call the DescribeExcludeSystemPath operation to obtain all directories and then add the directories to be excluded. Example: exclude the "/home/user" directory.
+	// - **Exclude**: the custom directories to exclude. To exclude a directory such as "/home/user", call the DescribeExcludeSystemPath operation to query all directories and then add the directory to exclude.
 	//
-	// - **Schedule**: the start time and interval of the data backup task. Specify a time during off-peak hours and avoid exact hours.
+	// - **Schedule**: the start time and interval for the data backup task. We recommend that you specify a time during off-peak hours and avoid the top of the hour.
 	//
 	//     - Example 1: I|1583216092|P21D indicates that the start time is 2020-03-03 14:14:52 and the interval is 3 weeks.
 	//
@@ -60,9 +62,9 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// - **Retention**: the retention period of backup data. Unit: days. A value of 7 indicates 1 week, 365 indicates 1 year, and -1 indicates permanent retention.
 	//
-	// - **SpeedLimiter**: the bandwidth limit for the backup network. Example: 12:15:15360|6:12:5120 indicates a limit of 15 MB from 12:00 to 15:00 and 5 MB from 06:00 to 12:00.
+	// - **SpeedLimiter**: the network bandwidth limit for backup. Example: 12:15:15360|6:12:5120 indicates a limit of 15 MB from 12:00 to 15:00 and 5 MB from 06:00 to 12:00.
 	//
-	// If the cloud server is connected to the internal network, do not limit the backup network bandwidth. To remove the bandwidth limit, set this parameter to an empty string ("").
+	// If the cloud server is connected to the internal network, we recommend that you do not limit the backup network bandwidth. To remove the network bandwidth limit, set this parameter to an empty string ("").
 	//
 	// This parameter is required.
 	//
@@ -70,7 +72,7 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// {"Source":["home","admin"]}
 	Policy map[string]interface{} `json:"Policy,omitempty" xml:"Policy,omitempty"`
-	// The region where the server to which the policy applies resides.
+	// The region where the server protected by the policy resides.
 	//
 	// You can call the [DescribeSupportRegion](~~DescribeSupportRegion~~) operation to query the regions supported by the anti-ransomware feature.
 	//
@@ -88,11 +90,15 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// 2.0.0
 	PolicyVersion *string `json:"PolicyVersion,omitempty" xml:"PolicyVersion,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The method to cover assets. Valid values:
 	//
 	// - **ALL_MACHINE**: all assets
 	//
-	// > To cover all assets of this type, set this parameter to **ALL_MACHINE**. In this case, **UuidList*	- does not take effect. Only one policy that covers all assets can exist for the same server type.
+	// > If you want to cover all assets of this type, set this parameter to **ALL_MACHINE**. In this case, **UuidList*	- is invalid. Only one policy that covers all assets can exist for the same server type.
 	//
 	// example:
 	//
@@ -100,17 +106,17 @@ type ModifyBackupPolicyRequest struct {
 	SelectType *string `json:"SelectType,omitempty" xml:"SelectType,omitempty"`
 	// The server type. Valid values:
 	//
-	// - **ALIYUN**: Alibaba Cloud server
+	// - **ALIYUN**: Alibaba Cloud servers
 	//
-	// - **OUT_CLOUD**: third-party server
+	// - **OUT_CLOUD**: servers outside Alibaba Cloud
 	//
-	// - **TRIPARTITE**: simple application server
+	// - **TRIPARTITE**: Simple Application Server instances
 	//
 	// example:
 	//
 	// ALIYUN
 	ServerType *string `json:"ServerType,omitempty" xml:"ServerType,omitempty"`
-	// The list of UUIDs of the servers protected by the policy.
+	// The UUIDs of the servers protected by the policy.
 	//
 	// example:
 	//
@@ -144,6 +150,10 @@ func (s *ModifyBackupPolicyRequest) GetPolicyRegionId() *string {
 
 func (s *ModifyBackupPolicyRequest) GetPolicyVersion() *string {
 	return s.PolicyVersion
+}
+
+func (s *ModifyBackupPolicyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ModifyBackupPolicyRequest) GetSelectType() *string {
@@ -180,6 +190,11 @@ func (s *ModifyBackupPolicyRequest) SetPolicyRegionId(v string) *ModifyBackupPol
 
 func (s *ModifyBackupPolicyRequest) SetPolicyVersion(v string) *ModifyBackupPolicyRequest {
 	s.PolicyVersion = &v
+	return s
+}
+
+func (s *ModifyBackupPolicyRequest) SetResourceDirectoryAccountId(v int64) *ModifyBackupPolicyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

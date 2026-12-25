@@ -11,10 +11,12 @@ type iGetClusterScannerYamlRequest interface {
 	GoString() string
 	SetClusterId(v string) *GetClusterScannerYamlRequest
 	GetClusterId() *string
+	SetResourceDirectoryAccountId(v int64) *GetClusterScannerYamlRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetClusterScannerYamlRequest struct {
-	// The ID of the container cluster to query.
+	// The ID of the container cluster.
 	//
 	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
 	//
@@ -24,6 +26,10 @@ type GetClusterScannerYamlRequest struct {
 	//
 	// cd49575861a3044d49c954e4b3911****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetClusterScannerYamlRequest) String() string {
@@ -38,8 +44,17 @@ func (s *GetClusterScannerYamlRequest) GetClusterId() *string {
 	return s.ClusterId
 }
 
+func (s *GetClusterScannerYamlRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetClusterScannerYamlRequest) SetClusterId(v string) *GetClusterScannerYamlRequest {
 	s.ClusterId = &v
+	return s
+}
+
+func (s *GetClusterScannerYamlRequest) SetResourceDirectoryAccountId(v int64) *GetClusterScannerYamlRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -15,6 +15,8 @@ type iDescribeTotalStatisticsRequest interface {
 	GetGroupId() *int64
 	SetRemark(v string) *DescribeTotalStatisticsRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeTotalStatisticsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeTotalStatisticsRequest struct {
@@ -41,7 +43,8 @@ type DescribeTotalStatisticsRequest struct {
 	// example:
 	//
 	// 222.185.XX.XX
-	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeTotalStatisticsRequest) String() string {
@@ -64,6 +67,10 @@ func (s *DescribeTotalStatisticsRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *DescribeTotalStatisticsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeTotalStatisticsRequest) SetFrom(v string) *DescribeTotalStatisticsRequest {
 	s.From = &v
 	return s
@@ -76,6 +83,11 @@ func (s *DescribeTotalStatisticsRequest) SetGroupId(v int64) *DescribeTotalStati
 
 func (s *DescribeTotalStatisticsRequest) SetRemark(v string) *DescribeTotalStatisticsRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *DescribeTotalStatisticsRequest) SetResourceDirectoryAccountId(v int64) *DescribeTotalStatisticsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

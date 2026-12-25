@@ -19,6 +19,8 @@ type iDescribeWhiteListEffectiveAssetsRequest interface {
 	GetPageSize() *int32
 	SetRemark(v string) *DescribeWhiteListEffectiveAssetsRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeWhiteListEffectiveAssetsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeWhiteListEffectiveAssetsRequest
 	GetSourceIp() *string
 	SetStrategyId(v int64) *DescribeWhiteListEffectiveAssetsRequest
@@ -65,7 +67,8 @@ type DescribeWhiteListEffectiveAssetsRequest struct {
 	// example:
 	//
 	// 222.185.XX.XX
-	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
 	//
 	// example:
@@ -110,6 +113,10 @@ func (s *DescribeWhiteListEffectiveAssetsRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *DescribeWhiteListEffectiveAssetsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeWhiteListEffectiveAssetsRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -140,6 +147,11 @@ func (s *DescribeWhiteListEffectiveAssetsRequest) SetPageSize(v int32) *Describe
 
 func (s *DescribeWhiteListEffectiveAssetsRequest) SetRemark(v string) *DescribeWhiteListEffectiveAssetsRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *DescribeWhiteListEffectiveAssetsRequest) SetResourceDirectoryAccountId(v int64) *DescribeWhiteListEffectiveAssetsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

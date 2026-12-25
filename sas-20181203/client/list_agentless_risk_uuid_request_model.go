@@ -25,6 +25,8 @@ type iListAgentlessRiskUuidRequest interface {
 	GetMachineName() *string
 	SetPageSize(v int32) *ListAgentlessRiskUuidRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListAgentlessRiskUuidRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRisk(v bool) *ListAgentlessRiskUuidRequest
 	GetRisk() *bool
 	SetTargetName(v string) *ListAgentlessRiskUuidRequest
@@ -34,7 +36,7 @@ type iListAgentlessRiskUuidRequest interface {
 }
 
 type ListAgentlessRiskUuidRequest struct {
-	// The page number of the current page for paging in a paged query.
+	// The page number of the current page for paging.
 	//
 	// example:
 	//
@@ -66,9 +68,9 @@ type ListAgentlessRiskUuidRequest struct {
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
 	// The language of the report. Valid values:
 	//
-	// - `zh`: Chinese.
+	// - `zh`: Chinese
 	//
-	// - `en`: English.
+	// - `en`: English
 	//
 	// If this parameter is not specified or is left empty, a Chinese report is returned by default.
 	//
@@ -76,18 +78,22 @@ type ListAgentlessRiskUuidRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The name of the instance.
+	// The instance name.
 	//
 	// example:
 	//
 	// oracle-win-001****
 	MachineName *string `json:"MachineName,omitempty" xml:"MachineName,omitempty"`
-	// The maximum number of entries to return on each page for paging in a paged query.
+	// The maximum number of entries to return on each page for paging.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Specifies whether a risk exists. Valid values:
 	//
 	// - **true**: A risk exists.
@@ -160,6 +166,10 @@ func (s *ListAgentlessRiskUuidRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListAgentlessRiskUuidRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListAgentlessRiskUuidRequest) GetRisk() *bool {
 	return s.Risk
 }
@@ -209,6 +219,11 @@ func (s *ListAgentlessRiskUuidRequest) SetMachineName(v string) *ListAgentlessRi
 
 func (s *ListAgentlessRiskUuidRequest) SetPageSize(v int32) *ListAgentlessRiskUuidRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListAgentlessRiskUuidRequest) SetResourceDirectoryAccountId(v int64) *ListAgentlessRiskUuidRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

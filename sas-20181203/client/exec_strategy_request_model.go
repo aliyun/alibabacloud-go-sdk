@@ -13,6 +13,8 @@ type iExecStrategyRequest interface {
   GetExecAction() *string 
   SetLang(v string) *ExecStrategyRequest
   GetLang() *string 
+  SetResourceDirectoryAccountId(v int64) *ExecStrategyRequest
+  GetResourceDirectoryAccountId() *int64 
   SetStrategyId(v int32) *ExecStrategyRequest
   GetStrategyId() *int32 
 }
@@ -20,9 +22,9 @@ type iExecStrategyRequest interface {
 type ExecStrategyRequest struct {
   // Specifies the action for this execution. Default value: **exec**. Valid values:
   // 
-  // - **exec**: Execute.
+  // - **exec**: execute
   // 
-  // - **terminate**: Stop.
+  // - **terminate**: stop
   // 
   // example:
   // 
@@ -38,9 +40,10 @@ type ExecStrategyRequest struct {
   // 
   // zh
   Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+  ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
   // The ID of the baseline check policy.
   // 
-  // >You can call the [DescribeStrategy](~~DescribeStrategy~~) operation to obtain the policy ID.
+  // >You can call the [DescribeStrategy](~~DescribeStrategy~~) operation to query the ID.
   // 
   // example:
   // 
@@ -64,6 +67,10 @@ func (s *ExecStrategyRequest) GetLang() *string  {
   return s.Lang
 }
 
+func (s *ExecStrategyRequest) GetResourceDirectoryAccountId() *int64  {
+  return s.ResourceDirectoryAccountId
+}
+
 func (s *ExecStrategyRequest) GetStrategyId() *int32  {
   return s.StrategyId
 }
@@ -75,6 +82,11 @@ func (s *ExecStrategyRequest) SetExecAction(v string) *ExecStrategyRequest {
 
 func (s *ExecStrategyRequest) SetLang(v string) *ExecStrategyRequest {
   s.Lang = &v
+  return s
+}
+
+func (s *ExecStrategyRequest) SetResourceDirectoryAccountId(v int64) *ExecStrategyRequest {
+  s.ResourceDirectoryAccountId = &v
   return s
 }
 

@@ -62,7 +62,7 @@ func (s *AddPrivateRegistryResponseBody) Validate() error {
 }
 
 type AddPrivateRegistryResponseBodyData struct {
-	// The user ID.
+	// The ID of the user.
 	//
 	// example:
 	//
@@ -120,15 +120,15 @@ type AddPrivateRegistryResponseBodyData struct {
 	RegistryHostIp *string `json:"RegistryHostIp,omitempty" xml:"RegistryHostIp,omitempty"`
 	// The type of the image repository. Valid values:
 	//
-	// - **harbor**: harbor environment.
+	// - **harbor**: Harbor environment.
 	//
-	// - **quay**: quay environment.
+	// - **quay**: Quay environment.
 	//
 	// example:
 	//
 	// harbor
 	RegistryType *string `json:"RegistryType,omitempty" xml:"RegistryType,omitempty"`
-	// The version of the image repository. Default value: **-**. Valid values:
+	// The version of the image repository. Default value: -. Valid values:
 	//
 	// - **\-**: Default.
 	//

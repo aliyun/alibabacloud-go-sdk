@@ -17,6 +17,8 @@ type iDescribeImageSensitiveFileByKeyShrinkRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribeImageSensitiveFileByKeyShrinkRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeImageSensitiveFileByKeyShrinkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanRangeShrink(v string) *DescribeImageSensitiveFileByKeyShrinkRequest
 	GetScanRangeShrink() *string
 	SetSensitiveFileKey(v string) *DescribeImageSensitiveFileByKeyShrinkRequest
@@ -57,7 +59,8 @@ type DescribeImageSensitiveFileByKeyShrinkRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The scan scope. Valid values:
 	//
 	// - **image**: image
@@ -320,6 +323,10 @@ func (s *DescribeImageSensitiveFileByKeyShrinkRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeImageSensitiveFileByKeyShrinkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageSensitiveFileByKeyShrinkRequest) GetScanRangeShrink() *string {
 	return s.ScanRangeShrink
 }
@@ -345,6 +352,11 @@ func (s *DescribeImageSensitiveFileByKeyShrinkRequest) SetLang(v string) *Descri
 
 func (s *DescribeImageSensitiveFileByKeyShrinkRequest) SetPageSize(v int32) *DescribeImageSensitiveFileByKeyShrinkRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeImageSensitiveFileByKeyShrinkRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageSensitiveFileByKeyShrinkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

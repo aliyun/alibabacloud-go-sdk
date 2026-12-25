@@ -9,6 +9,8 @@ type iDescribePropertyCountRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribePropertyCountRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *DescribePropertyCountRequest
 	GetType() *string
 	SetUuidList(v string) *DescribePropertyCountRequest
@@ -16,35 +18,36 @@ type iDescribePropertyCountRequest interface {
 }
 
 type DescribePropertyCountRequest struct {
-	// The type of the asset fingerprints. Separate multiple types with commas (,). Valid values:
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The fingerprint type. Separate multiple values with commas. Valid values:
 	//
-	// 	- **port**: port
+	// - **port**: Port.
 	//
-	// 	- **process**: process
+	// - **process**: Process.
 	//
-	// 	- **software**: software
+	// - **software**: Software.
 	//
-	// 	- **user**: account
+	// - **user**: Account.
 	//
-	// 	- **cron**: scheduled task
+	// - **cron**: Scheduled task.
 	//
-	// 	- **sca**: middleware
+	// - **sca**: Middleware.
 	//
-	// 	- **web**: website
+	// - **web**: Website.
 	//
-	// 	- **database**: database
+	// - **database**: Database.
 	//
-	// 	- **lkm**: kernel module
+	// - **lkm**: Kernel module.
 	//
-	// 	- **autorun**: startup item
+	// - **autorun**: Startup item.
 	//
-	// 	- **web_server**: web service
+	// - **web_server**: Web service.
 	//
 	// example:
 	//
 	// port,process
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The UUIDs of the assets. Separate multiple UUIDs with commas (,).
+	// The UUIDs of the assets to query. Separate multiple UUIDs with commas.
 	//
 	// example:
 	//
@@ -62,12 +65,21 @@ func (s DescribePropertyCountRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribePropertyCountRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribePropertyCountRequest) GetType() *string {
 	return s.Type
 }
 
 func (s *DescribePropertyCountRequest) GetUuidList() *string {
 	return s.UuidList
+}
+
+func (s *DescribePropertyCountRequest) SetResourceDirectoryAccountId(v int64) *DescribePropertyCountRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribePropertyCountRequest) SetType(v string) *DescribePropertyCountRequest {

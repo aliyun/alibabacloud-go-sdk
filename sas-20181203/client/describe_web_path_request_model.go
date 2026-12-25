@@ -13,6 +13,8 @@ type iDescribeWebPathRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *DescribeWebPathRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeWebPathRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *DescribeWebPathRequest
 	GetType() *string
 }
@@ -29,7 +31,8 @@ type DescribeWebPathRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The alert configuration type. Valid values:
 	//
 	// - **web_path**.
@@ -56,6 +59,10 @@ func (s *DescribeWebPathRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeWebPathRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeWebPathRequest) GetType() *string {
 	return s.Type
 }
@@ -67,6 +74,11 @@ func (s *DescribeWebPathRequest) SetCurrentPage(v int32) *DescribeWebPathRequest
 
 func (s *DescribeWebPathRequest) SetPageSize(v int32) *DescribeWebPathRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeWebPathRequest) SetResourceDirectoryAccountId(v int64) *DescribeWebPathRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

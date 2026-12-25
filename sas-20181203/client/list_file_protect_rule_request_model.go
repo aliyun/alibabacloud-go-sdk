@@ -17,6 +17,8 @@ type iListFileProtectRuleRequest interface {
 	GetPageSize() *int32
 	SetPlatform(v string) *ListFileProtectRuleRequest
 	GetPlatform() *string
+	SetResourceDirectoryAccountId(v int64) *ListFileProtectRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleAction(v string) *ListFileProtectRuleRequest
 	GetRuleAction() *string
 	SetRuleName(v string) *ListFileProtectRuleRequest
@@ -44,7 +46,7 @@ type ListFileProtectRuleRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page in a paging query.
+	// Specifies the maximum number of entries to return per page in a paging query.
 	//
 	// example:
 	//
@@ -59,12 +61,13 @@ type ListFileProtectRuleRequest struct {
 	// example:
 	//
 	// linux
-	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
-	// The action of the rule on the client. Valid values:
+	Platform                   *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The action that the rule takes on the client. Valid values:
 	//
-	// - pass: allow
+	// - pass: Allow.
 	//
-	// - alert: alert
+	// - alert: Alert.
 	//
 	// example:
 	//
@@ -102,6 +105,10 @@ func (s *ListFileProtectRuleRequest) GetPlatform() *string {
 	return s.Platform
 }
 
+func (s *ListFileProtectRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListFileProtectRuleRequest) GetRuleAction() *string {
 	return s.RuleAction
 }
@@ -127,6 +134,11 @@ func (s *ListFileProtectRuleRequest) SetPageSize(v int32) *ListFileProtectRuleRe
 
 func (s *ListFileProtectRuleRequest) SetPlatform(v string) *ListFileProtectRuleRequest {
 	s.Platform = &v
+	return s
+}
+
+func (s *ListFileProtectRuleRequest) SetResourceDirectoryAccountId(v int64) *ListFileProtectRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

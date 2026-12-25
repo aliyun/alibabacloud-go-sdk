@@ -30,7 +30,7 @@ type DescribeImageEventOperationConditionResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *DescribeImageEventOperationConditionResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message.
+	// The message returned by the request.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type DescribeImageEventOperationConditionResponseBody struct {
 	//
 	// ADE57832-9666-511C-9A80-B87DE2E8****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: The call is successful.
+	// - **true**: The request is successful.
 	//
-	// - **false**: The call fails.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
@@ -127,7 +127,7 @@ type DescribeImageEventOperationConditionResponseBodyData struct {
 	EventType *string `json:"EventType,omitempty" xml:"EventType,omitempty"`
 	// The list of operations.
 	Operations []*DescribeImageEventOperationConditionResponseBodyDataOperations `json:"Operations,omitempty" xml:"Operations,omitempty" type:"Repeated"`
-	// The rule scope.
+	// The rule scopes.
 	Scenarios []*string `json:"Scenarios,omitempty" xml:"Scenarios,omitempty" type:"Repeated"`
 }
 
@@ -263,7 +263,7 @@ type DescribeImageEventOperationConditionResponseBodyDataOperationsConditions st
 	//
 	// MD5
 	ConditionName *string `json:"ConditionName,omitempty" xml:"ConditionName,omitempty"`
-	// The match type.
+	// The match types.
 	SupportedMisType []*string `json:"SupportedMisType,omitempty" xml:"SupportedMisType,omitempty" type:"Repeated"`
 }
 

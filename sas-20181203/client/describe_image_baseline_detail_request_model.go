@@ -15,6 +15,8 @@ type iDescribeImageBaselineDetailRequest interface {
 	GetImageUuid() *string
 	SetLang(v string) *DescribeImageBaselineDetailRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeImageBaselineDetailRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeImageBaselineDetailRequest struct {
@@ -22,19 +24,19 @@ type DescribeImageBaselineDetailRequest struct {
 	//
 	// > You can call the [DescribeImageBaselineItemList](~~DescribeImageBaselineItemList~~) operation to obtain this parameter from the BaselineItemInfos[].BaselineItemKey field in the response.
 	//
-	// This parameter is required. If it is not provided, the API returns HTTP 400 and the error code -101.
+	// This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
 	//
 	// example:
 	//
-	// Values include but are not limited to: ak_leak, duplicate_uid, duplicate_pwd_hash, and non_pwd_user
+	// Valid values include but are not limited to: ak_leak, duplicate_uid, duplicate_pwd_hash, and non_pwd_user
 	BaselineItemKey *string `json:"BaselineItemKey,omitempty" xml:"BaselineItemKey,omitempty"`
-	// The UUID of the image.
+	// The image UUID.
 	//
 	// example:
 	//
 	// 06293273b67d19516cfcc712194f****
 	ImageUuid *string `json:"ImageUuid,omitempty" xml:"ImageUuid,omitempty"`
-	// The language of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -43,7 +45,8 @@ type DescribeImageBaselineDetailRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeImageBaselineDetailRequest) String() string {
@@ -66,6 +69,10 @@ func (s *DescribeImageBaselineDetailRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeImageBaselineDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageBaselineDetailRequest) SetBaselineItemKey(v string) *DescribeImageBaselineDetailRequest {
 	s.BaselineItemKey = &v
 	return s
@@ -78,6 +85,11 @@ func (s *DescribeImageBaselineDetailRequest) SetImageUuid(v string) *DescribeIma
 
 func (s *DescribeImageBaselineDetailRequest) SetLang(v string) *DescribeImageBaselineDetailRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeImageBaselineDetailRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageBaselineDetailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

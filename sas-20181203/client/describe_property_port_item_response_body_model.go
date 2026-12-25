@@ -18,16 +18,9 @@ type iDescribePropertyPortItemResponseBody interface {
 }
 
 type DescribePropertyPortItemResponseBody struct {
-	// The pagination information.
-	PageInfo *DescribePropertyPortItemResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// The port information.
+	PageInfo      *DescribePropertyPortItemResponseBodyPageInfo        `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
 	PropertyItems []*DescribePropertyPortItemResponseBodyPropertyItems `json:"PropertyItems,omitempty" xml:"PropertyItems,omitempty" type:"Repeated"`
-	// The request ID.
-	//
-	// example:
-	//
-	// 7E0618A9-D5EF-4220-9471-C42B5E92719F
-	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	RequestId     *string                                              `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 
 func (s DescribePropertyPortItemResponseBody) String() string {
@@ -84,30 +77,10 @@ func (s *DescribePropertyPortItemResponseBody) Validate() error {
 }
 
 type DescribePropertyPortItemResponseBodyPageInfo struct {
-	// The number of entries on the current page in a paged query.
-	//
-	// example:
-	//
-	// 5
-	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page to display in a paged query.
-	//
-	// example:
-	//
-	// 1
+	Count       *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries to display on each page in a paged query.
-	//
-	// example:
-	//
-	// 5
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries.
-	//
-	// example:
-	//
-	// 163
-	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
+	PageSize    *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	TotalCount  *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
 }
 
 func (s DescribePropertyPortItemResponseBodyPageInfo) String() string {
@@ -159,23 +132,8 @@ func (s *DescribePropertyPortItemResponseBodyPageInfo) Validate() error {
 }
 
 type DescribePropertyPortItemResponseBodyPropertyItems struct {
-	// The number of servers associated with the port.
-	//
-	// example:
-	//
-	// 495
-	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The listening port number.
-	//
-	// example:
-	//
-	// 22
-	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The network protocol associated with the port.
-	//
-	// example:
-	//
-	// tcp
+	Count *int32  `json:"Count,omitempty" xml:"Count,omitempty"`
+	Port  *string `json:"Port,omitempty" xml:"Port,omitempty"`
 	Proto *string `json:"Proto,omitempty" xml:"Proto,omitempty"`
 }
 

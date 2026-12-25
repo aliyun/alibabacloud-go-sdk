@@ -42,13 +42,13 @@ type CreateHoneypotPresetRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:
+	// The custom parameters of the honeypot template, formatted as a JSON string. The string includes the following fields:
 	//
-	// - **portrait_option**: social tracing
+	// - **portrait_option**: Social tracing
 	//
-	// - **burp**: Burp countermeasure
+	// - **burp**: Burp countermeasures
 	//
-	// - **trojan_git**: Git countermeasure
+	// - **trojan_git**: Git countermeasures
 	//
 	// This parameter is required.
 	//
@@ -74,6 +74,10 @@ type CreateHoneypotPresetRequest struct {
 	//
 	// WebMin-online
 	PresetName *string `json:"PresetName,omitempty" xml:"PresetName,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

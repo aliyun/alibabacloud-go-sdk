@@ -11,6 +11,8 @@ type iGetModuleConfigStatusShrinkRequest interface {
 	GoString() string
 	SetModuleNamesShrink(v string) *GetModuleConfigStatusShrinkRequest
 	GetModuleNamesShrink() *string
+	SetResourceDirectoryAccountId(v int64) *GetModuleConfigStatusShrinkRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetModuleConfigStatusShrinkRequest struct {
@@ -18,6 +20,10 @@ type GetModuleConfigStatusShrinkRequest struct {
 	//
 	// This parameter is required.
 	ModuleNamesShrink *string `json:"ModuleNames,omitempty" xml:"ModuleNames,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetModuleConfigStatusShrinkRequest) String() string {
@@ -32,8 +38,17 @@ func (s *GetModuleConfigStatusShrinkRequest) GetModuleNamesShrink() *string {
 	return s.ModuleNamesShrink
 }
 
+func (s *GetModuleConfigStatusShrinkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetModuleConfigStatusShrinkRequest) SetModuleNamesShrink(v string) *GetModuleConfigStatusShrinkRequest {
 	s.ModuleNamesShrink = &v
+	return s
+}
+
+func (s *GetModuleConfigStatusShrinkRequest) SetResourceDirectoryAccountId(v int64) *GetModuleConfigStatusShrinkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

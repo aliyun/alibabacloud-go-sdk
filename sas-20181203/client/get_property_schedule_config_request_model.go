@@ -9,6 +9,8 @@ type iGetPropertyScheduleConfigRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *GetPropertyScheduleConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *GetPropertyScheduleConfigRequest
 	GetType() *string
 	SetUuid(v string) *GetPropertyScheduleConfigRequest
@@ -16,25 +18,29 @@ type iGetPropertyScheduleConfigRequest interface {
 }
 
 type GetPropertyScheduleConfigRequest struct {
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The type of Asset Fingerprints for which the automatic collection frequency is configured. Valid values:
 	//
-	// - **scheduler_port_period**: listening port
+	// - **scheduler_port_period**: listening ports
 	//
-	// - **scheduler_process_period**: running process
+	// - **scheduler_process_period**: running processes
 	//
-	// - **scheduler_account_period**: account asset
+	// - **scheduler_account_period**: account assets
 	//
-	// - **scheduler_software_period**: software asset
+	// - **scheduler_software_period**: software assets
 	//
-	// - **scheduler_cron_period**: scheduled node
+	// - **scheduler_cron_period**: scheduled nodes
 	//
 	// - **scheduler_sca_period**: middleware
 	//
-	// - **scheduler_autorun_period**: startup item
+	// - **scheduler_autorun_period**: startup items
 	//
-	// - **scheduler_lkm_period**: kernel module
+	// - **scheduler_lkm_period**: kernel modules
 	//
-	// - **scheduler_sca_proxy_period**: website
+	// - **scheduler_sca_proxy_period**: web sites
 	//
 	// example:
 	//
@@ -42,7 +48,7 @@ type GetPropertyScheduleConfigRequest struct {
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 	// The UUID of the server to query.
 	//
-	// >You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -58,12 +64,21 @@ func (s GetPropertyScheduleConfigRequest) GoString() string {
 	return s.String()
 }
 
+func (s *GetPropertyScheduleConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetPropertyScheduleConfigRequest) GetType() *string {
 	return s.Type
 }
 
 func (s *GetPropertyScheduleConfigRequest) GetUuid() *string {
 	return s.Uuid
+}
+
+func (s *GetPropertyScheduleConfigRequest) SetResourceDirectoryAccountId(v int64) *GetPropertyScheduleConfigRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *GetPropertyScheduleConfigRequest) SetType(v string) *GetPropertyScheduleConfigRequest {

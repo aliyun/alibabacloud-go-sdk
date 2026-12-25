@@ -15,6 +15,8 @@ type iListOssScanConfigRequest interface {
 	GetName() *string
 	SetPageSize(v int32) *ListOssScanConfigRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListOssScanConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *ListOssScanConfigRequest
 	GetSource() *string
 }
@@ -37,7 +39,8 @@ type ListOssScanConfigRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The business source. Valid values:
 	//
 	// - **OSS**: OSS.
@@ -70,6 +73,10 @@ func (s *ListOssScanConfigRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListOssScanConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListOssScanConfigRequest) GetSource() *string {
 	return s.Source
 }
@@ -86,6 +93,11 @@ func (s *ListOssScanConfigRequest) SetName(v string) *ListOssScanConfigRequest {
 
 func (s *ListOssScanConfigRequest) SetPageSize(v int32) *ListOssScanConfigRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListOssScanConfigRequest) SetResourceDirectoryAccountId(v int64) *ListOssScanConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

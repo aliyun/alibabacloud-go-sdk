@@ -15,34 +15,37 @@ type iGetOpaClusterLabelListRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *GetOpaClusterLabelListRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *GetOpaClusterLabelListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTagName(v string) *GetOpaClusterLabelListRequest
 	GetTagName() *string
 }
 
 type GetOpaClusterLabelListRequest struct {
-	// The ID of the cluster to which the container belongs.
+	// The ID of the container cluster to query.
 	//
-	// > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to query the IDs of clusters.
+	// > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// c556c8133b5ad4378b7fc533ddbda****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The page number.
+	// The number of the current page when paging.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries per page. Default value: 200. If you leave the PageSize parameter empty, 200 entries are returned by default. Maximum value: 200.
+	// The maximum number of entries to return on each page when paging. Default value: 200. Maximum value: 200. If this parameter is left empty, 200 entries are returned by default.
 	//
-	// > We recommend that you do not leave this parameter empty.
+	// > Specify a value for the PageSize parameter.
 	//
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The name of the tag.
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The tag name.
 	//
 	// example:
 	//
@@ -70,6 +73,10 @@ func (s *GetOpaClusterLabelListRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *GetOpaClusterLabelListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetOpaClusterLabelListRequest) GetTagName() *string {
 	return s.TagName
 }
@@ -86,6 +93,11 @@ func (s *GetOpaClusterLabelListRequest) SetCurrentPage(v int32) *GetOpaClusterLa
 
 func (s *GetOpaClusterLabelListRequest) SetPageSize(v int32) *GetOpaClusterLabelListRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *GetOpaClusterLabelListRequest) SetResourceDirectoryAccountId(v int64) *GetOpaClusterLabelListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

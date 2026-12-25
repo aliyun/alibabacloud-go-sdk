@@ -32,7 +32,7 @@ type iCreateAntiBruteForceRuleRequest interface {
 }
 
 type CreateAntiBruteForceRuleRequest struct {
-	// Specifies whether the protection rule against brute-force attacks is configured in the Settings as the default rule. Valid values:
+	// Specifies whether the anti-brute-force rule is set as the default rule. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -44,7 +44,7 @@ type CreateAntiBruteForceRuleRequest struct {
 	//
 	// true
 	DefaultRule *bool `json:"DefaultRule,omitempty" xml:"DefaultRule,omitempty"`
-	// Specifies the threshold for the number of account logon failures. Unit: attempts. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.
+	// Specifies the threshold for the number of account logon failures. Unit: times. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type CreateAntiBruteForceRuleRequest struct {
 	//
 	// 2
 	FailCount *int32 `json:"FailCount,omitempty" xml:"FailCount,omitempty"`
-	// Specifies the duration for which an account is blocked from logging on, in minutes. Valid values:
+	// Specifies the duration for which an account is prohibited from logging on, in minutes. Valid values:
 	//
 	// - **5**: 5 minutes
 	//
@@ -80,7 +80,7 @@ type CreateAntiBruteForceRuleRequest struct {
 	//
 	// 5
 	ForbiddenTime *int32 `json:"ForbiddenTime,omitempty" xml:"ForbiddenTime,omitempty"`
-	// The name of the protection rule against brute-force attacks.
+	// The name of the anti-brute-force rule.
 	//
 	// This parameter is required.
 	//
@@ -88,8 +88,12 @@ type CreateAntiBruteForceRuleRequest struct {
 	//
 	// TestAntiBruteForceRule
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The protocol types supported for interception by the protection rule against brute-force attacks.
+	// The protocol types supported for interception by the anti-brute-force rule.
 	ProtocolType *CreateAntiBruteForceRuleRequestProtocolType `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty" type:"Struct"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
@@ -101,7 +105,7 @@ type CreateAntiBruteForceRuleRequest struct {
 	//
 	// 192.168.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The Settings for the time threshold when account logon failed, in minutes. Valid values:
+	// Specifies the time threshold for failed account logons, in minutes. Valid values:
 	//
 	// - **1**: 1 minute
 	//
@@ -113,7 +117,7 @@ type CreateAntiBruteForceRuleRequest struct {
 	//
 	// - **15**: 15 minutes
 	//
-	// > The Span, FailCount, and ForbiddenTime parameters form an array that combines into a protection rule against brute-force attacks. This rule specifies that if an account exceeds the allowed number of times when account logon failed within a specified time span, the account is blocked from logging on for a specified duration.
+	// > The Span, FailCount, and ForbiddenTime parameters combine to form an anti-brute-force rule. This rule specifies that if the number of failed account logons exceeds the specified threshold within the specified time span, the account is prohibited from logging on for the specified duration.
 	//
 	// This parameter is required.
 	//
@@ -121,7 +125,7 @@ type CreateAntiBruteForceRuleRequest struct {
 	//
 	// 1
 	Span *int32 `json:"Span,omitempty" xml:"Span,omitempty"`
-	// The list of UUIDs of the servers to which the protection rule against brute-force attacks applies.
+	// The array of UUIDs of the servers to which the anti-brute-force rule applies.
 	//
 	// This parameter is required.
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`
@@ -235,7 +239,7 @@ func (s *CreateAntiBruteForceRuleRequest) Validate() error {
 }
 
 type CreateAntiBruteForceRuleRequestProtocolType struct {
-	// Specifies whether to enable RDP interception. Enabled by default. Valid values:
+	// Specifies whether to enable the RDP interception method. Default value: on. Valid values:
 	//
 	//   - **on**: Enabled.
 	//
@@ -245,7 +249,7 @@ type CreateAntiBruteForceRuleRequestProtocolType struct {
 	//
 	// on
 	Rdp *string `json:"Rdp,omitempty" xml:"Rdp,omitempty"`
-	// Specifies whether to enable SQL Server interception. Disabled by default. Valid values:
+	// Specifies whether to enable the SQL Server interception method. Default value: off. Valid values:
 	//
 	//   - **on**: Enabled.
 	//
@@ -255,7 +259,7 @@ type CreateAntiBruteForceRuleRequestProtocolType struct {
 	//
 	// off
 	SqlServer *string `json:"SqlServer,omitempty" xml:"SqlServer,omitempty"`
-	// Specifies whether to enable SSH interception. Enabled by default. Valid values:
+	// Specifies whether to enable the SSH interception method. Default value: on. Valid values:
 	//
 	//   - **on**: Enabled.
 	//

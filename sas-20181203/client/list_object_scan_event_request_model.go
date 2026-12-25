@@ -33,6 +33,8 @@ type iListObjectScanEventRequest interface {
 	GetPageSize() *int32
 	SetParentEventId(v int64) *ListObjectScanEventRequest
 	GetParentEventId() *int64
+	SetResourceDirectoryAccountId(v int64) *ListObjectScanEventRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevel(v string) *ListObjectScanEventRequest
 	GetRiskLevel() *string
 	SetSource(v string) *ListObjectScanEventRequest
@@ -135,7 +137,8 @@ type ListObjectScanEventRequest struct {
 	// example:
 	//
 	// 1
-	ParentEventId *int64 `json:"ParentEventId,omitempty" xml:"ParentEventId,omitempty"`
+	ParentEventId              *int64 `json:"ParentEventId,omitempty" xml:"ParentEventId,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The risk level. Valid values:
 	//
 	// - **high**: high risk
@@ -244,6 +247,10 @@ func (s *ListObjectScanEventRequest) GetParentEventId() *int64 {
 	return s.ParentEventId
 }
 
+func (s *ListObjectScanEventRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListObjectScanEventRequest) GetRiskLevel() *string {
 	return s.RiskLevel
 }
@@ -321,6 +328,11 @@ func (s *ListObjectScanEventRequest) SetPageSize(v int32) *ListObjectScanEventRe
 
 func (s *ListObjectScanEventRequest) SetParentEventId(v int64) *ListObjectScanEventRequest {
 	s.ParentEventId = &v
+	return s
+}
+
+func (s *ListObjectScanEventRequest) SetResourceDirectoryAccountId(v int64) *ListObjectScanEventRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -11,21 +11,24 @@ type iGetFunctionTrialStatusRequest interface {
 	GoString() string
 	SetFunctionName(v string) *GetFunctionTrialStatusRequest
 	GetFunctionName() *string
+	SetResourceDirectoryAccountId(v int64) *GetFunctionTrialStatusRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetFunctionTrialStatusRequest struct {
 	// The name of the feature module. Valid values:
 	//
-	// - trail_file_detect_api_reward: File detection API trial.
+	// - trail_file_detect_api_reward: file detection API trial
 	//
-	// - trail_honeypot_reward: Honeypot trial.
+	// - trail_honeypot_reward: honeypot trial
 	//
 	// > This parameter is required. If it is not provided, the API returns an HTTP 400 error with the error code -101.
 	//
 	// example:
 	//
 	// trail_file_detect_api_reward
-	FunctionName *string `json:"FunctionName,omitempty" xml:"FunctionName,omitempty"`
+	FunctionName               *string `json:"FunctionName,omitempty" xml:"FunctionName,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetFunctionTrialStatusRequest) String() string {
@@ -40,8 +43,17 @@ func (s *GetFunctionTrialStatusRequest) GetFunctionName() *string {
 	return s.FunctionName
 }
 
+func (s *GetFunctionTrialStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetFunctionTrialStatusRequest) SetFunctionName(v string) *GetFunctionTrialStatusRequest {
 	s.FunctionName = &v
+	return s
+}
+
+func (s *GetFunctionTrialStatusRequest) SetResourceDirectoryAccountId(v int64) *GetFunctionTrialStatusRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -13,6 +13,8 @@ type iGetCanTrySasRequest interface {
 	GetFromEcs() *bool
 	SetLang(v string) *GetCanTrySasRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetCanTrySasRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetCanTrySasRequest struct {
@@ -36,7 +38,8 @@ type GetCanTrySasRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetCanTrySasRequest) String() string {
@@ -55,6 +58,10 @@ func (s *GetCanTrySasRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetCanTrySasRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetCanTrySasRequest) SetFromEcs(v bool) *GetCanTrySasRequest {
 	s.FromEcs = &v
 	return s
@@ -62,6 +69,11 @@ func (s *GetCanTrySasRequest) SetFromEcs(v bool) *GetCanTrySasRequest {
 
 func (s *GetCanTrySasRequest) SetLang(v string) *GetCanTrySasRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetCanTrySasRequest) SetResourceDirectoryAccountId(v int64) *GetCanTrySasRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

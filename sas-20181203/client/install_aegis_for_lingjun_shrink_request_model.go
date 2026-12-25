@@ -9,12 +9,18 @@ type iInstallAegisForLingjunShrinkRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *InstallAegisForLingjunShrinkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuidsShrink(v string) *InstallAegisForLingjunShrinkRequest
 	GetUuidsShrink() *string
 }
 
 type InstallAegisForLingjunShrinkRequest struct {
-	// The list of unique UUIDs for Lingjun bare metal servers.
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The list of UUIDs that uniquely identify the Lingjun bare metal instances.
 	UuidsShrink *string `json:"Uuids,omitempty" xml:"Uuids,omitempty"`
 }
 
@@ -26,8 +32,17 @@ func (s InstallAegisForLingjunShrinkRequest) GoString() string {
 	return s.String()
 }
 
+func (s *InstallAegisForLingjunShrinkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *InstallAegisForLingjunShrinkRequest) GetUuidsShrink() *string {
 	return s.UuidsShrink
+}
+
+func (s *InstallAegisForLingjunShrinkRequest) SetResourceDirectoryAccountId(v int64) *InstallAegisForLingjunShrinkRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *InstallAegisForLingjunShrinkRequest) SetUuidsShrink(v string) *InstallAegisForLingjunShrinkRequest {

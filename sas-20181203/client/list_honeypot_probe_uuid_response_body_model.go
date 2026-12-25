@@ -38,7 +38,7 @@ type ListHoneypotProbeUuidResponseBody struct {
 	//
 	// 10
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The list of resources associated with the probe.
+	// The list of resources corresponding to the probes.
 	Data []*string `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The HTTP status code.
 	//
@@ -46,7 +46,7 @@ type ListHoneypotProbeUuidResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The message returned in the response.
+	// The message returned for the request.
 	//
 	// example:
 	//
@@ -60,9 +60,9 @@ type ListHoneypotProbeUuidResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: successful
 	//
-	// - **false**: The call failed.
+	// - **false**: failed
 	//
 	// example:
 	//

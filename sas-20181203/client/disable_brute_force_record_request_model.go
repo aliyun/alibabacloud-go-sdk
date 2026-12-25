@@ -17,6 +17,8 @@ type iDisableBruteForceRecordRequest interface {
 	GetId() *int64
 	SetPort(v string) *DisableBruteForceRecordRequest
 	GetPort() *string
+	SetResourceDirectoryAccountId(v int64) *DisableBruteForceRecordRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DisableBruteForceRecordRequest
 	GetResourceOwnerId() *int64
 	SetUuid(v string) *DisableBruteForceRecordRequest
@@ -24,7 +26,7 @@ type iDisableBruteForceRecordRequest interface {
 }
 
 type DisableBruteForceRecordRequest struct {
-	// The IP address that you want to specify in the policy.
+	// The IP address blocked against brute-force attacks.
 	//
 	// This parameter is required.
 	//
@@ -32,27 +34,28 @@ type DisableBruteForceRecordRequest struct {
 	//
 	// 8.210.XX.XX
 	BlockIp *string `json:"BlockIp,omitempty" xml:"BlockIp,omitempty"`
-	// The traffic direction that you want to specify in the policy. Valid values:
+	// The direction of the IP address blocked by the brute-force attacks blocking policy of the server. Valid values:
 	//
-	// 	- **in**: inbound
+	// - **in**: inbound
 	//
-	// 	- **out**: outbound
+	// - **out**: outbound
 	//
 	// example:
 	//
 	// in
 	Bound *string `json:"Bound,omitempty" xml:"Bound,omitempty"`
-	// The ID of the IP address blocking policy.
+	// The ID of the IP blocking record against brute-force attacks.
 	//
-	// > You can call the [DescribeBruteForceRecords](~~DescribeBruteForceRecords~~) operation to query the policy ID.
+	// > You can invoke the [DescribeBruteForceRecords](~~DescribeBruteForceRecords~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 114166XX
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The port number.
-	Port            *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	Port                       *string `json:"Port,omitempty" xml:"Port,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The UUID of the server.
 	//
 	// This parameter is required.
@@ -87,6 +90,10 @@ func (s *DisableBruteForceRecordRequest) GetPort() *string {
 	return s.Port
 }
 
+func (s *DisableBruteForceRecordRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DisableBruteForceRecordRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -112,6 +119,11 @@ func (s *DisableBruteForceRecordRequest) SetId(v int64) *DisableBruteForceRecord
 
 func (s *DisableBruteForceRecordRequest) SetPort(v string) *DisableBruteForceRecordRequest {
 	s.Port = &v
+	return s
+}
+
+func (s *DisableBruteForceRecordRequest) SetResourceDirectoryAccountId(v int64) *DisableBruteForceRecordRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

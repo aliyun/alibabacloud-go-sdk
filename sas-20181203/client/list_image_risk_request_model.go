@@ -21,18 +21,18 @@ type iListImageRiskRequest interface {
 	GetNamespace() *string
 	SetPageSize(v int32) *ListImageRiskRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListImageRiskRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListImageRiskRequest struct {
-	// The application name.
+	// The name of the application.
 	//
 	// example:
 	//
 	// e****
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The ID of the container cluster to query.
-	//
-	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+	// The ID of the container cluster to query. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
@@ -44,24 +44,28 @@ type ListImageRiskRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The image name.
+	// The name of the image.
 	//
 	// example:
 	//
 	// container-***:****
 	ImageName *string `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
-	// The image namespace.
+	// The namespace of the image.
 	//
 	// example:
 	//
 	// kube-sy****
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The maximum number of entries per page in a paging query. Default value: 20.
+	// The maximum number of entries to return on each page in a paging query. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListImageRiskRequest) String() string {
@@ -96,6 +100,10 @@ func (s *ListImageRiskRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListImageRiskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListImageRiskRequest) SetAppName(v string) *ListImageRiskRequest {
 	s.AppName = &v
 	return s
@@ -123,6 +131,11 @@ func (s *ListImageRiskRequest) SetNamespace(v string) *ListImageRiskRequest {
 
 func (s *ListImageRiskRequest) SetPageSize(v int32) *ListImageRiskRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListImageRiskRequest) SetResourceDirectoryAccountId(v int64) *ListImageRiskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

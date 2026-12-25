@@ -23,6 +23,8 @@ type iGetHoneypotNodeMetricListRequest interface {
 	GetNodeId() *string
 	SetPeriod(v string) *GetHoneypotNodeMetricListRequest
 	GetPeriod() *string
+	SetResourceDirectoryAccountId(v int64) *GetHoneypotNodeMetricListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStartTime(v string) *GetHoneypotNodeMetricListRequest
 	GetStartTime() *string
 }
@@ -38,15 +40,15 @@ type GetHoneypotNodeMetricListRequest struct {
 	//
 	// 2019-01-30 00:10:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The expression used to perform real-time calculations on the queried results.
+	// The expression used to perform real-time computation on the queried results.
 	//
-	// > Currently, only groupby (similar to the GROUP BY clause in databases) is supported.
+	// > Currently, only groupby (similar to the GROUP BY statement in databases) is supported.
 	//
 	// example:
 	//
 	// {"groupby":["userId","instanceId"]}
 	Express *string `json:"Express,omitempty" xml:"Express,omitempty"`
-	// The number of records to return on each page for paged queries.
+	// The number of records to return on each page for paging in a paged query.
 	//
 	// > The maximum value of Length for a single request is 1440.
 	//
@@ -60,13 +62,15 @@ type GetHoneypotNodeMetricListRequest struct {
 	//
 	// cpu_total
 	MetricName *string `json:"MetricName,omitempty" xml:"MetricName,omitempty"`
-	// The data namespace of the cloud service. Naming convention: acs_ServiceName.
+	// The data namespace of the cloud service. Naming format: acs_<service_name>.
 	//
 	// example:
 	//
 	// acs_ecs_dashboard
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
 	// The ID of the management node.
+	//
+	// > Call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to query the honeypot node list, and use the returned **NodeId*	- as the value of this parameter.
 	//
 	// This parameter is required. If you do not specify this parameter, the API returns an IllegalParam error (HTTP 400).
 	//
@@ -80,6 +84,14 @@ type GetHoneypotNodeMetricListRequest struct {
 	//
 	// 60
 	Period *string `json:"Period,omitempty" xml:"Period,omitempty"`
+	// The ID of the member account in the resource folder (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The start time. Supported formats:
 	//
 	// - UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970.
@@ -130,6 +142,10 @@ func (s *GetHoneypotNodeMetricListRequest) GetPeriod() *string {
 	return s.Period
 }
 
+func (s *GetHoneypotNodeMetricListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetHoneypotNodeMetricListRequest) GetStartTime() *string {
 	return s.StartTime
 }
@@ -166,6 +182,11 @@ func (s *GetHoneypotNodeMetricListRequest) SetNodeId(v string) *GetHoneypotNodeM
 
 func (s *GetHoneypotNodeMetricListRequest) SetPeriod(v string) *GetHoneypotNodeMetricListRequest {
 	s.Period = &v
+	return s
+}
+
+func (s *GetHoneypotNodeMetricListRequest) SetResourceDirectoryAccountId(v int64) *GetHoneypotNodeMetricListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

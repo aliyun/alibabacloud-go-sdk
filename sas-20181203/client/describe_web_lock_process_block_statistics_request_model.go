@@ -13,6 +13,8 @@ type iDescribeWebLockProcessBlockStatisticsRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *DescribeWebLockProcessBlockStatisticsRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeWebLockProcessBlockStatisticsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeWebLockProcessBlockStatisticsRequest struct {
@@ -29,7 +31,8 @@ type DescribeWebLockProcessBlockStatisticsRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeWebLockProcessBlockStatisticsRequest) String() string {
@@ -48,6 +51,10 @@ func (s *DescribeWebLockProcessBlockStatisticsRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeWebLockProcessBlockStatisticsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeWebLockProcessBlockStatisticsRequest) SetCurrentPage(v int32) *DescribeWebLockProcessBlockStatisticsRequest {
 	s.CurrentPage = &v
 	return s
@@ -55,6 +62,11 @@ func (s *DescribeWebLockProcessBlockStatisticsRequest) SetCurrentPage(v int32) *
 
 func (s *DescribeWebLockProcessBlockStatisticsRequest) SetPageSize(v int32) *DescribeWebLockProcessBlockStatisticsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeWebLockProcessBlockStatisticsRequest) SetResourceDirectoryAccountId(v int64) *DescribeWebLockProcessBlockStatisticsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

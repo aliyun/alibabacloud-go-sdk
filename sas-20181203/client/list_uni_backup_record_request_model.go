@@ -17,6 +17,8 @@ type iListUniBackupRecordRequest interface {
 	GetMachineRemark() *string
 	SetPageSize(v int32) *ListUniBackupRecordRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListUniBackupRecordRequest
+	GetResourceDirectoryAccountId() *int64
 	SetState(v string) *ListUniBackupRecordRequest
 	GetState() *string
 }
@@ -30,24 +32,25 @@ type ListUniBackupRecordRequest struct {
 	//
 	// cn-shanghai
 	BackupRegionId *string `json:"BackupRegionId,omitempty" xml:"BackupRegionId,omitempty"`
-	// The Settings of the paging page number for the paged query. Default value: **1**.
+	// The Settings for the page number of the current page during paging in a paged query. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The identification information of the server protected by the anti-ransomware policy that you want to query. You can enter the IP address or instance ID of the server.
+	// The identification information of the server protected by the anti-ransomware policy to query. You can enter the IP address or instance ID of the server.
 	//
 	// example:
 	//
 	// 1.1.XX.XX
 	MachineRemark *string `json:"MachineRemark,omitempty" xml:"MachineRemark,omitempty"`
-	// The maximum number of entries to return on each page for the paged query. This paging parameter defines the page size.
+	// The maximum number of entries to return per page during paging in a paged query.
 	//
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The backup status. Valid values:
 	//
 	// - **completed**: Successful.
@@ -86,6 +89,10 @@ func (s *ListUniBackupRecordRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListUniBackupRecordRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListUniBackupRecordRequest) GetState() *string {
 	return s.State
 }
@@ -107,6 +114,11 @@ func (s *ListUniBackupRecordRequest) SetMachineRemark(v string) *ListUniBackupRe
 
 func (s *ListUniBackupRecordRequest) SetPageSize(v int32) *ListUniBackupRecordRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListUniBackupRecordRequest) SetResourceDirectoryAccountId(v int64) *ListUniBackupRecordRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

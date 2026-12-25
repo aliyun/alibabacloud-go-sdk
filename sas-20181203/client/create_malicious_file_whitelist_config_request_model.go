@@ -32,7 +32,7 @@ type iCreateMaliciousFileWhitelistConfigRequest interface {
 type CreateMaliciousFileWhitelistConfigRequest struct {
 	// The alert name. Valid values:
 	//
-	// - ALL: All alerts.
+	// - ALL: all alerts.
 	//
 	// example:
 	//
@@ -50,9 +50,9 @@ type CreateMaliciousFileWhitelistConfigRequest struct {
 	//
 	// b2cf9747ee49d8d9b105cf16e078cc16
 	FieldValue *string `json:"FieldValue,omitempty" xml:"FieldValue,omitempty"`
-	// The operator used for rule evaluation. Valid values:
+	// The rule evaluation operator. Valid values:
 	//
-	// - strEqual: String equality.
+	// - strEqual: string equality.
 	//
 	// example:
 	//
@@ -64,23 +64,27 @@ type CreateMaliciousFileWhitelistConfigRequest struct {
 	//
 	// whitelist
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The business source. Valid values:
 	//
-	// - agentless: Agentless detection.
+	// - agentless: agentless detection.
 	//
 	// example:
 	//
 	// agentless
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The target type to which the rule applies. Valid values:
+	// The target type for the rule to take effect. Valid values:
 	//
-	// - ALL: All assets.
+	// - ALL: all assets.
 	//
-	// - SELECTION_KEY: Assets selected by using the asset selection component.
+	// - SELECTION_KEY: assets selected by using the asset selection component.
 	//
 	// example:
 	//
@@ -88,9 +92,9 @@ type CreateMaliciousFileWhitelistConfigRequest struct {
 	TargetType *string `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
 	// The target scope. Valid values:
 	//
-	// - ALL: All assets.
+	// - ALL: all assets.
 	//
-	// - Other values: The key of the asset scope selected by using the asset selection component.
+	// - Other values: the key of the asset scope selected by using the asset selection component.
 	//
 	// example:
 	//

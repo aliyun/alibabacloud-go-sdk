@@ -30,7 +30,7 @@ type iCreateFileDetectRequest interface {
 }
 
 type CreateFileDetectRequest struct {
-	// Specifies whether to identify and decompress compressed files. Valid values:
+	// Specifies whether to identify and decompress compressed packages. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -40,23 +40,23 @@ type CreateFileDetectRequest struct {
 	//
 	// false
 	Decompress *bool `json:"Decompress,omitempty" xml:"Decompress,omitempty"`
-	// The maximum number of files to decompress. Maximum value: 1000.
+	// The maximum number of files to decompress. The maximum value is 1000.
 	//
-	// This parameter is required if Decompress is set to true.
+	// This parameter is required when Decompress is set to true.
 	//
 	// example:
 	//
 	// 100
 	DecompressMaxFileCount *int32 `json:"DecompressMaxFileCount,omitempty" xml:"DecompressMaxFileCount,omitempty"`
-	// The maximum number of decompression layers when compressed files are nested within a compressed package. Maximum value: 5.
+	// The maximum number of decompression layers when nested compressed packages exist at multiple levels within a compressed package. The maximum value is 5.
 	//
-	// This parameter is required if Decompress is set to true.
+	// This parameter is required when Decompress is set to true.
 	//
 	// example:
 	//
 	// 1
 	DecompressMaxLayer *int32 `json:"DecompressMaxLayer,omitempty" xml:"DecompressMaxLayer,omitempty"`
-	// The download URL of the file. You can pass in a file download URL (public URL) to directly trigger file detection without uploading the file in advance.
+	// The download URL of the file. You can specify a file download URL (a public URL) to directly trigger file detection without uploading the file in advance.
 	//
 	// example:
 	//
@@ -70,15 +70,18 @@ type CreateFileDetectRequest struct {
 	HashKey *string `json:"HashKey,omitempty" xml:"HashKey,omitempty"`
 	// The storage key of the file in the OSS bucket.
 	//
-	// If you push the file for detection by using DownloadUrl, this parameter is optional. You can obtain this parameter by calling the [CreateFileDetectUploadUrl](~~CreateFileDetectUploadUrl~~) operation.
+	// If you push the file for detection by using DownloadUrl, you do not need to specify this parameter. You can obtain this parameter by calling the [CreateFileDetectUploadUrl](~~CreateFileDetectUploadUrl~~) operation.
 	//
-	// Note: If Type is set to 0 and DownloadUrl is not provided, this parameter is required and must be obtained by calling the CreateFileDetectUploadUrl operation.
+	// Note: When Type is set to 0 and DownloadUrl is not provided, this parameter is required and must be obtained by calling CreateFileDetectUploadUrl.
 	//
 	// example:
 	//
 	// 1/2022/06/23/15/41/16559701077444693a0c6-33b2-4cc2-a99f-9f38b8b8****
-	OssKey                     *string `json:"OssKey,omitempty" xml:"OssKey,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	OssKey *string `json:"OssKey,omitempty" xml:"OssKey,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -87,7 +90,7 @@ type CreateFileDetectRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// The type of the file to be detected. Valid values:
 	//
-	// - **0**: malicious file detection
+	// - **0**: malicious file detection.
 	//
 	// This parameter is required.
 	//

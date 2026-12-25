@@ -17,6 +17,8 @@ type iListVulAutoRepairConfigRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *ListVulAutoRepairConfigRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListVulAutoRepairConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *ListVulAutoRepairConfigRequest
 	GetType() *string
 }
@@ -28,7 +30,7 @@ type ListVulAutoRepairConfigRequest struct {
 	//
 	// RHSA-2022:0274-Important: polkit pkexec Local Privilege Escalation Vulnerability(CVE-2021-4034)
 	AliasName *string `json:"AliasName,omitempty" xml:"AliasName,omitempty"`
-	// The page number of the page to return. Default value: **1**, which indicates that the first page is returned.
+	// The page number of the returned page. Default value: **1**.
 	//
 	// example:
 	//
@@ -36,7 +38,7 @@ type ListVulAutoRepairConfigRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
@@ -44,15 +46,19 @@ type ListVulAutoRepairConfigRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of entries per page in a paged query. Default value: **10**, which indicates that 10 auto-fix vulnerability configurations are displayed per page.
+	// The settings for the number of automatically fixable vulnerability configurations to return on each page in a paged query. Default value: **10**, which indicates that 10 automatically fixable vulnerability configurations are displayed on each page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The type of the vulnerability. Valid values:
+	// example:
 	//
-	// - **cve**: Linux software vulnerability
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The vulnerability type. Valid values:
+	//
+	// - **cve**: Linux software vulnerability.
 	//
 	// - **sys**: Windows system vulnerability.
 	//
@@ -86,6 +92,10 @@ func (s *ListVulAutoRepairConfigRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListVulAutoRepairConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListVulAutoRepairConfigRequest) GetType() *string {
 	return s.Type
 }
@@ -107,6 +117,11 @@ func (s *ListVulAutoRepairConfigRequest) SetLang(v string) *ListVulAutoRepairCon
 
 func (s *ListVulAutoRepairConfigRequest) SetPageSize(v int32) *ListVulAutoRepairConfigRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListVulAutoRepairConfigRequest) SetResourceDirectoryAccountId(v int64) *ListVulAutoRepairConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

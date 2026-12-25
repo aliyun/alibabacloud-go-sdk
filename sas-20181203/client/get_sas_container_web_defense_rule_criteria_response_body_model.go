@@ -18,7 +18,7 @@ type iGetSasContainerWebDefenseRuleCriteriaResponseBody interface {
 type GetSasContainerWebDefenseRuleCriteriaResponseBody struct {
 	// The list of query criteria.
 	CriteriaList []*GetSasContainerWebDefenseRuleCriteriaResponseBodyCriteriaList `json:"CriteriaList,omitempty" xml:"CriteriaList,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -66,25 +66,25 @@ func (s *GetSasContainerWebDefenseRuleCriteriaResponseBody) Validate() error {
 }
 
 type GetSasContainerWebDefenseRuleCriteriaResponseBodyCriteriaList struct {
-	// The name of the query criterion.
+	// The name of the query condition.
 	//
 	// example:
 	//
 	// name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The type of the query criterion. Valid values:
+	// The type of the query condition. Valid values:
 	//
-	// - **input**: Input type. You must manually enter the query content when using this query criterion.
+	// - **input**: Input type. Indicates that you must manually enter the query content when using this query condition.
 	//
-	// - **select**: Selection type. You must select a value from the options list (the **Values*	- field) when using this query criterion.
+	// - **select**: Selection type. Indicates that you must select an option from the list of options (the **Values*	- parameter) when using this query condition.
 	//
 	// example:
 	//
 	// select
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The available options when **Type*	- (the type of the query criterion) is set to **select*	- (selection type).
+	// The values of the options when **Type*	- is set to **select**.
 	//
-	// > When **Type*	- (the type of the query criterion) is set to **input*	- (input type), this parameter returns an empty value.
+	// > If **Type*	- is set to **input**, this parameter is empty.
 	//
 	// example:
 	//

@@ -11,6 +11,8 @@ type iGetClusterCheckSummaryRequest interface {
 	GoString() string
 	SetClusterId(v string) *GetClusterCheckSummaryRequest
 	GetClusterId() *string
+	SetResourceDirectoryAccountId(v int64) *GetClusterCheckSummaryRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetClusterCheckSummaryRequest struct {
@@ -21,7 +23,8 @@ type GetClusterCheckSummaryRequest struct {
 	// example:
 	//
 	// c3aaf6c8085f84791882eef200cd2****
-	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	ClusterId                  *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetClusterCheckSummaryRequest) String() string {
@@ -36,8 +39,17 @@ func (s *GetClusterCheckSummaryRequest) GetClusterId() *string {
 	return s.ClusterId
 }
 
+func (s *GetClusterCheckSummaryRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetClusterCheckSummaryRequest) SetClusterId(v string) *GetClusterCheckSummaryRequest {
 	s.ClusterId = &v
+	return s
+}
+
+func (s *GetClusterCheckSummaryRequest) SetResourceDirectoryAccountId(v int64) *GetClusterCheckSummaryRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

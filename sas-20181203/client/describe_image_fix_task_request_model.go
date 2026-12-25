@@ -15,6 +15,8 @@ type iDescribeImageFixTaskRequest interface {
 	GetEndTime() *int64
 	SetPageSize(v int32) *DescribeImageFixTaskRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeImageFixTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStartTime(v int64) *DescribeImageFixTaskRequest
 	GetStartTime() *int64
 	SetStatus(v string) *DescribeImageFixTaskRequest
@@ -22,7 +24,7 @@ type iDescribeImageFixTaskRequest interface {
 }
 
 type DescribeImageFixTaskRequest struct {
-	// The page number of the results to return. Default value: **1**, which indicates that the results start from page 1.
+	// The page number of the returned results. Default value: **1**.
 	//
 	// This parameter is required.
 	//
@@ -30,33 +32,34 @@ type DescribeImageFixTaskRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The end timestamp of the repair task that you want to query. Unit: milliseconds.
+	// The end timestamp of the repair tasks to query, in milliseconds.
 	//
 	// example:
 	//
 	// 1635575219000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The number of entries per page in a paginated query. Default value: **20**, which indicates that up to 20 entries are returned per page.
+	// The page size Settings in a paged query specify the number of repair nodes to return on each page during paging. Default value: **20**, which indicates that 20 repair nodes are displayed on each page.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The start timestamp of the repair task that you want to query. Unit: milliseconds.
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The start timestamp of the repair tasks to query, in milliseconds.
 	//
 	// example:
 	//
 	// 1634725571000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The status of the image repair task that you want to query. Valid values:
+	// The status of the image repair tasks to query. Valid values:
 	//
-	// - **1**: Repairing
+	// - **1**: Repairing.
 	//
-	// - **2**: Repaired
+	// - **2**: Succeeded.
 	//
-	// - **3**: Repair failed
+	// - **3**: Failed.
 	//
 	// example:
 	//
@@ -84,6 +87,10 @@ func (s *DescribeImageFixTaskRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeImageFixTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageFixTaskRequest) GetStartTime() *int64 {
 	return s.StartTime
 }
@@ -104,6 +111,11 @@ func (s *DescribeImageFixTaskRequest) SetEndTime(v int64) *DescribeImageFixTaskR
 
 func (s *DescribeImageFixTaskRequest) SetPageSize(v int32) *DescribeImageFixTaskRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeImageFixTaskRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageFixTaskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

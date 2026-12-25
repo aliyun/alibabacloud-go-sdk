@@ -15,6 +15,8 @@ type iDescribeSyncAssetTaskLogDetailRequest interface {
 	GetEndTime() *int64
 	SetPageSize(v int32) *DescribeSyncAssetTaskLogDetailRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeSyncAssetTaskLogDetailRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRootTaskId(v string) *DescribeSyncAssetTaskLogDetailRequest
 	GetRootTaskId() *string
 	SetStartTime(v int64) *DescribeSyncAssetTaskLogDetailRequest
@@ -41,7 +43,8 @@ type DescribeSyncAssetTaskLogDetailRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The ID of the IDC scan task to query. You can call the [DescribeSyncAssetTaskList](https://help.aliyun.com/document_detail/141932.html) operation to obtain the ID of the abnormal task. This parameter is required. If this parameter is not specified, the API returns HTTP 400 and the error code -101.
 	//
 	// example:
@@ -82,6 +85,10 @@ func (s *DescribeSyncAssetTaskLogDetailRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeSyncAssetTaskLogDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeSyncAssetTaskLogDetailRequest) GetRootTaskId() *string {
 	return s.RootTaskId
 }
@@ -106,6 +113,11 @@ func (s *DescribeSyncAssetTaskLogDetailRequest) SetEndTime(v int64) *DescribeSyn
 
 func (s *DescribeSyncAssetTaskLogDetailRequest) SetPageSize(v int32) *DescribeSyncAssetTaskLogDetailRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeSyncAssetTaskLogDetailRequest) SetResourceDirectoryAccountId(v int64) *DescribeSyncAssetTaskLogDetailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

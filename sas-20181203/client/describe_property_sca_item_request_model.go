@@ -19,6 +19,8 @@ type iDescribePropertyScaItemRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribePropertyScaItemRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribePropertyScaItemRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSearchInfo(v string) *DescribePropertyScaItemRequest
 	GetSearchInfo() *string
 	SetSearchItem(v string) *DescribePropertyScaItemRequest
@@ -26,15 +28,15 @@ type iDescribePropertyScaItemRequest interface {
 }
 
 type DescribePropertyScaItemRequest struct {
-	// The type of the asset fingerprint that you want to query. Default value: **sca**. Valid values:
+	// The type of Asset Fingerprints to query. Default value: **sca**. Valid values:
 	//
-	// 	- **sca**: middleware
+	// - **sca**: middleware
 	//
-	// 	- **sca_database**: database
+	// - **sca_database**: database
 	//
-	// 	- **sca_web**: web service
+	// - **sca_web**: web service
 	//
-	// > If you do not specify this parameter, the default value **sca*	- is used, which indicates that middleware fingerprints are queried.
+	// > If you do not specify the Settings for this parameter, the default value **sca*	- is used, which indicates that middleware Asset Fingerprints information is queried.
 	//
 	// example:
 	//
@@ -46,55 +48,56 @@ type DescribePropertyScaItemRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies whether to forcefully refresh the data that you want to query. Valid values:
+	// Specifies whether to forcibly refresh the data to be queried. Valid values:
 	//
-	// 	- **true**: yes
+	// - **true**: Forcibly refreshes the data.
 	//
-	// 	- **false**: no
+	// - **false**: Does not forcibly refresh the data.
 	//
 	// example:
 	//
 	// false
 	ForceFlush *bool `json:"ForceFlush,omitempty" xml:"ForceFlush,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of entries to return on each page.
+	// The maximum number of entries to return on each page during paging in a paged query.
 	//
-	// > We recommend that you do not leave this parameter empty.
+	// > Do not leave PageSize empty.
 	//
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The search keyword. You must specify this parameter based on the value of the **SearchItem*	- parameter.
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The content to query. The content you need to enter varies based on the value of **SearchItem**:
 	//
-	// 	- If the **SearchItem*	- parameter is set to **name**, you must enter the name of an asset fingerprint.
+	// - If **SearchItem*	- is set to **name**, enter the name of the asset fingerprint.
 	//
-	// 	- If the **SearchItem*	- parameter is set to **type**, you must enter the type of an asset fingerprint. Valid values:
+	// - If **SearchItem*	- is set to **type**, select the type of the asset fingerprint to query. Valid values:
 	//
-	//     	- **system_service**: system service
+	//     - **system_service**: system service
 	//
-	//     	- **software_library**: software library
+	//     - **software_library**: software library
 	//
-	//     	- **docker_component**: container component
+	//     - **docker_component**: container component
 	//
-	//     	- **database**: database
+	//     - **database**: database
 	//
-	//     	- **web_container**: web container
+	//     - **web_container**: web container
 	//
-	//     	- **jar**: JAR package
+	//     - **jar**: JAR package
 	//
-	//     	- **web_framework**: web framework
+	//     - **web_framework**: web framework
 	//
-	// > You must specify both the **SearchItem*	- and **SearchInfo*	- parameters before you can query the asset fingerprints based on the specified name or type.
+	// > The **SearchItem*	- and **SearchInfo*	- parameters must be used together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specified name or type.
 	//
 	// example:
 	//
@@ -102,11 +105,11 @@ type DescribePropertyScaItemRequest struct {
 	SearchInfo *string `json:"SearchInfo,omitempty" xml:"SearchInfo,omitempty"`
 	// The type of the search condition. Valid values:
 	//
-	// 	- **name**: the name of a database, middleware, or web service
+	// - **name**: the name of the middleware, database, or web service.
 	//
-	// 	- **type**: the type of a database, middleware, or web service
+	// - **type**: the type of the middleware, database, or web service.
 	//
-	// > You must specify both the **SearchItem*	- and **SearchInfo*	- parameters before you can query the asset fingerprints based on the specified name or type.
+	// > The **SearchItem*	- and **SearchInfo*	- parameters must be used together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specified name or type.
 	//
 	// example:
 	//
@@ -142,6 +145,10 @@ func (s *DescribePropertyScaItemRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribePropertyScaItemRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribePropertyScaItemRequest) GetSearchInfo() *string {
 	return s.SearchInfo
 }
@@ -172,6 +179,11 @@ func (s *DescribePropertyScaItemRequest) SetLang(v string) *DescribePropertyScaI
 
 func (s *DescribePropertyScaItemRequest) SetPageSize(v int32) *DescribePropertyScaItemRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribePropertyScaItemRequest) SetResourceDirectoryAccountId(v int64) *DescribePropertyScaItemRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

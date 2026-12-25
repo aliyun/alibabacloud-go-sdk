@@ -13,6 +13,8 @@ type iFixCheckWarningsRequest interface {
 	GetCheckParams() *string
 	SetLang(v string) *FixCheckWarningsRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *FixCheckWarningsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRetentionDays(v int32) *FixCheckWarningsRequest
 	GetRetentionDays() *int32
 	SetRiskId(v int64) *FixCheckWarningsRequest
@@ -26,21 +28,21 @@ type iFixCheckWarningsRequest interface {
 }
 
 type FixCheckWarningsRequest struct {
-	// The parameters of the baseline check items to be fixed. Parameter description:
+	// The parameters of the baseline check items to be fixed. The parameters are described as follows:
 	//
 	// - **checkId**: The ID of the check item.
 	//
-	// - **rules**: The fix rules. This parameter is an array.
+	// - **rules**: The fix rules. Format: array.
 	//
 	//     - **value**: Specifies whether the fix method is selected. Valid values: **0*	- (not selected) and **1*	- (selected).
 	//
 	//     - **ruleId**: The ID of the fix method.
 	//
-	//     - **paramList**: The list of fix methods. This parameter is an array.
+	//     - **paramList**: The list of fix methods. Format: array.
 	//
-	//                 • **paramName**: The name of the fix method.
+	//         - **paramName**: The name of the fix method.
 	//
-	//                 • **value**: The specific value of the fix method.
+	//         - **value**: The specific value of the fix method.
 	//
 	// This parameter is required.
 	//
@@ -50,14 +52,15 @@ type FixCheckWarningsRequest struct {
 	CheckParams *string `json:"CheckParams,omitempty" xml:"CheckParams,omitempty"`
 	// The language of the request and response. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The retention period of the snapshot created when the baseline fix operation is performed. Valid values: 1 to 365. Unit: days.
 	//
 	// example:
@@ -108,6 +111,10 @@ func (s *FixCheckWarningsRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *FixCheckWarningsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *FixCheckWarningsRequest) GetRetentionDays() *int32 {
 	return s.RetentionDays
 }
@@ -135,6 +142,11 @@ func (s *FixCheckWarningsRequest) SetCheckParams(v string) *FixCheckWarningsRequ
 
 func (s *FixCheckWarningsRequest) SetLang(v string) *FixCheckWarningsRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *FixCheckWarningsRequest) SetResourceDirectoryAccountId(v int64) *FixCheckWarningsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

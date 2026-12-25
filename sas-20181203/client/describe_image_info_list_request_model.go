@@ -9,11 +9,14 @@ type iDescribeImageInfoListRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeImageInfoListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuids(v string) *DescribeImageInfoListRequest
 	GetUuids() *string
 }
 
 type DescribeImageInfoListRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The UUIDs of the servers. Separate multiple UUIDs with commas (,).
 	//
 	// > Call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to obtain this parameter.
@@ -36,8 +39,17 @@ func (s DescribeImageInfoListRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeImageInfoListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageInfoListRequest) GetUuids() *string {
 	return s.Uuids
+}
+
+func (s *DescribeImageInfoListRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageInfoListRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeImageInfoListRequest) SetUuids(v string) *DescribeImageInfoListRequest {

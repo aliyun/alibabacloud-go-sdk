@@ -11,6 +11,8 @@ type iJoinWebLockProcessWhiteListRequest interface {
 	GoString() string
 	SetProcessPaths(v []*string) *JoinWebLockProcessWhiteListRequest
 	GetProcessPaths() []*string
+	SetResourceDirectoryAccountId(v int64) *JoinWebLockProcessWhiteListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuids(v string) *JoinWebLockProcessWhiteListRequest
 	GetUuids() *string
 }
@@ -21,7 +23,8 @@ type JoinWebLockProcessWhiteListRequest struct {
 	// This parameter is required. If it is not provided, the service returns HTTP 400, error code -101, and the error message "illegal parameter, param is processPath".
 	//
 	// Note: The required flag in the schema is set to false, which does not match the actual behavior. You must provide this parameter when you call the operation.
-	ProcessPaths []*string `json:"ProcessPaths,omitempty" xml:"ProcessPaths,omitempty" type:"Repeated"`
+	ProcessPaths               []*string `json:"ProcessPaths,omitempty" xml:"ProcessPaths,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64    `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of server UUIDs to be added to the tamper-proofing process whitelist. Separate multiple UUIDs with commas (,).
 	//
 	// This parameter is required. If it is not provided, the service returns HTTP 400, error code -101, and the error message "illegal parameter, param is uuids".
@@ -46,12 +49,21 @@ func (s *JoinWebLockProcessWhiteListRequest) GetProcessPaths() []*string {
 	return s.ProcessPaths
 }
 
+func (s *JoinWebLockProcessWhiteListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *JoinWebLockProcessWhiteListRequest) GetUuids() *string {
 	return s.Uuids
 }
 
 func (s *JoinWebLockProcessWhiteListRequest) SetProcessPaths(v []*string) *JoinWebLockProcessWhiteListRequest {
 	s.ProcessPaths = v
+	return s
+}
+
+func (s *JoinWebLockProcessWhiteListRequest) SetResourceDirectoryAccountId(v int64) *JoinWebLockProcessWhiteListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

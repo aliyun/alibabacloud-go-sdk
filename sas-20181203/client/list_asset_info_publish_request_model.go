@@ -11,18 +11,21 @@ type iListAssetInfoPublishRequest interface {
 	GoString() string
 	SetName(v string) *ListAssetInfoPublishRequest
 	GetName() *string
+	SetResourceDirectoryAccountId(v int64) *ListAssetInfoPublishRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuidList(v []*string) *ListAssetInfoPublishRequest
 	GetUuidList() []*string
 }
 
 type ListAssetInfoPublishRequest struct {
-	// An extension field. This parameter is currently not used.
+	// The extended field. This field is currently unused.
 	//
 	// example:
 	//
 	// test
-	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The list of server UUIDs to query.
+	Name                       *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The UUIDs of the servers to query.
 	//
 	// This parameter is required.
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`
@@ -40,12 +43,21 @@ func (s *ListAssetInfoPublishRequest) GetName() *string {
 	return s.Name
 }
 
+func (s *ListAssetInfoPublishRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListAssetInfoPublishRequest) GetUuidList() []*string {
 	return s.UuidList
 }
 
 func (s *ListAssetInfoPublishRequest) SetName(v string) *ListAssetInfoPublishRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *ListAssetInfoPublishRequest) SetResourceDirectoryAccountId(v int64) *ListAssetInfoPublishRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

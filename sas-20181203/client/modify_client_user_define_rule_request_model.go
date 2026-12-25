@@ -45,6 +45,8 @@ type iModifyClientUserDefineRuleRequest interface {
 	GetRegistryContent() *string
 	SetRegistryKey(v string) *ModifyClientUserDefineRuleRequest
 	GetRegistryKey() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyClientUserDefineRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v int32) *ModifyClientUserDefineRuleRequest
 	GetType() *int32
 }
@@ -68,7 +70,7 @@ type ModifyClientUserDefineRuleRequest struct {
 	//
 	// /usr/sbin/s****
 	Cmdline *string `json:"Cmdline,omitempty" xml:"Cmdline,omitempty"`
-	// The traffic direction for common IP rules (Type 9). in indicates the inbound direction, and out indicates the outbound direction.
+	// The traffic direction for common IP rules (Type 9). A value of in indicates inbound traffic, and a value of out indicates outbound traffic.
 	//
 	// example:
 	//
@@ -94,7 +96,7 @@ type ModifyClientUserDefineRuleRequest struct {
 	IP *string `json:"IP,omitempty" xml:"IP,omitempty"`
 	// The ID of the custom rule.
 	//
-	// > You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to retrieve the value of this parameter.
+	// >You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -110,7 +112,7 @@ type ModifyClientUserDefineRuleRequest struct {
 	Md5List *string `json:"Md5List,omitempty" xml:"Md5List,omitempty"`
 	// The rule name.
 	//
-	// > Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message "The name of the custom rule is too long."
+	// > Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) and the error message The user-defined rule name is too long.
 	//
 	// example:
 	//
@@ -148,7 +150,7 @@ type ModifyClientUserDefineRuleRequest struct {
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- The port number.
+	// The port number. **[Deprecated]**
 	//
 	// example:
 	//
@@ -181,23 +183,31 @@ type ModifyClientUserDefineRuleRequest struct {
 	//
 	// HKEY_DYN_****
 	RegistryKey *string `json:"RegistryKey,omitempty" xml:"RegistryKey,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule type. Valid values:
 	//
-	// - **1**: Process hash.
+	// - **1**: process hash
 	//
-	// - **2**: Command line.
+	// - **2**: command line
 	//
-	// - **3**: Process network.
+	// - **3**: process network
 	//
-	// - **4**: File read and write.
+	// - **4**: file read and write
 	//
-	// - **5**: Registry operation.
+	// - **5**: registry operation
 	//
-	// - **6**: Dynamic-link library loading.
+	// - **6**: dynamic-link library loading
 	//
-	// - **7**: File renaming.
+	// - **7**: file renaming
 	//
-	// This parameter is required. If you do not specify this parameter, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message Invalid Type value.
+	// This parameter is required. If this parameter is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) and the error message Invalid Type value.
 	//
 	// example:
 	//
@@ -283,6 +293,10 @@ func (s *ModifyClientUserDefineRuleRequest) GetRegistryContent() *string {
 
 func (s *ModifyClientUserDefineRuleRequest) GetRegistryKey() *string {
 	return s.RegistryKey
+}
+
+func (s *ModifyClientUserDefineRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ModifyClientUserDefineRuleRequest) GetType() *int32 {
@@ -376,6 +390,11 @@ func (s *ModifyClientUserDefineRuleRequest) SetRegistryContent(v string) *Modify
 
 func (s *ModifyClientUserDefineRuleRequest) SetRegistryKey(v string) *ModifyClientUserDefineRuleRequest {
 	s.RegistryKey = &v
+	return s
+}
+
+func (s *ModifyClientUserDefineRuleRequest) SetResourceDirectoryAccountId(v int64) *ModifyClientUserDefineRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

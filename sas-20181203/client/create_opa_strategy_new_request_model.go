@@ -76,7 +76,7 @@ type CreateOpaStrategyNewRequest struct {
 	ImageName []*string `json:"ImageName,omitempty" xml:"ImageName,omitempty" type:"Repeated"`
 	// The list of container labels.
 	Label []*string `json:"Label,omitempty" xml:"Label,omitempty" type:"Repeated"`
-	// Specifies whether the policy applies to malicious images from the Internet. Valid values:
+	// Specifies whether the policy supports malicious images from the Internet. Valid values:
 	//
 	// - **true**: Supported.
 	//
@@ -86,19 +86,23 @@ type CreateOpaStrategyNewRequest struct {
 	//
 	// true
 	MaliciousImage *bool `json:"MaliciousImage,omitempty" xml:"MaliciousImage,omitempty"`
-	// The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.
+	// The list of sources included in the check. If left empty, all sources are included. Limits the ACR image sources to which the rule applies. If omitted, no filtering by source is performed.
 	RegistryScope *CreateOpaStrategyNewRequestRegistryScope `json:"RegistryScope,omitempty" xml:"RegistryScope,omitempty" type:"Struct"`
+	// The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The action to perform when the policy is matched. Valid values:
 	//
-	// - **1**: Alert.
+	// - **1**: alert
 	//
-	// - **2**: Block.
+	// - **2**: block
 	//
-	// - **3**: Allow.
+	// - **3**: allow
 	//
 	// example:
 	//
@@ -106,9 +110,11 @@ type CreateOpaStrategyNewRequest struct {
 	RuleAction *int32 `json:"RuleAction,omitempty" xml:"RuleAction,omitempty"`
 	// The list of policy scopes.
 	Scopes []*CreateOpaStrategyNewRequestScopes `json:"Scopes,omitempty" xml:"Scopes,omitempty" type:"Repeated"`
-	// The policy ID. You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+	// The policy ID.
 	//
-	// <notice>This parameter is ignored when creating a policy.</notice>
+	// > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+	//
+	// 	Notice: This parameter is invalid when you create a policy.</notice>
 	//
 	// example:
 	//
@@ -120,13 +126,15 @@ type CreateOpaStrategyNewRequest struct {
 	//
 	// default
 	StrategyName *string `json:"StrategyName,omitempty" xml:"StrategyName,omitempty"`
-	// The policy template ID. You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+	// The policy template ID.
+	//
+	// > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 109
 	StrategyTemplateId *int64 `json:"StrategyTemplateId,omitempty" xml:"StrategyTemplateId,omitempty"`
-	// Specifies whether the policy applies to unscanned images. Valid values:
+	// Specifies whether the policy supports unscanned images. Valid values:
 	//
 	// - **true**: Supported.
 	//
@@ -324,7 +332,7 @@ type CreateOpaStrategyNewRequestAlarmDetail struct {
 	MaliciousFile *CreateOpaStrategyNewRequestAlarmDetailMaliciousFile `json:"MaliciousFile,omitempty" xml:"MaliciousFile,omitempty" type:"Struct"`
 	// The sensitive file information.
 	SensitiveFile *CreateOpaStrategyNewRequestAlarmDetailSensitiveFile `json:"SensitiveFile,omitempty" xml:"SensitiveFile,omitempty" type:"Struct"`
-	// The vulnerability information.
+	// The vulnerability item information.
 	Vul *CreateOpaStrategyNewRequestAlarmDetailVul `json:"Vul,omitempty" xml:"Vul,omitempty" type:"Struct"`
 }
 
@@ -457,13 +465,17 @@ func (s *CreateOpaStrategyNewRequestAlarmDetailBaseline) Validate() error {
 }
 
 type CreateOpaStrategyNewRequestAlarmDetailBaselineItem struct {
-	// The ID of the baseline check item. You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (ItemKey).
+	// The ID of the baseline check item.
+	//
+	// > You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (ItemKey).
 	//
 	// example:
 	//
 	// hc.image.checklist.identify.hc_exploit_couchdb_linux.item
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the baseline check item. You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (Alias).
+	// The name of the baseline check item.
+	//
+	// > You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (Alias).
 	//
 	// example:
 	//
@@ -548,13 +560,17 @@ func (s *CreateOpaStrategyNewRequestAlarmDetailBuildRisk) Validate() error {
 }
 
 type CreateOpaStrategyNewRequestAlarmDetailBuildRiskItem struct {
-	// The ID of the risky image build command type. You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
+	// The ID of the risky image build command type.
+	//
+	// > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
 	//
 	// example:
 	//
 	// key
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the risky image build command type. You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
+	// The name of the risky image build command type.
+	//
+	// > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
 	//
 	// example:
 	//
@@ -639,13 +655,17 @@ func (s *CreateOpaStrategyNewRequestAlarmDetailMaliciousFile) Validate() error {
 }
 
 type CreateOpaStrategyNewRequestAlarmDetailMaliciousFileItem struct {
-	// The ID of the malicious sample. You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
+	// The ID of the malicious sample.
+	//
+	// > You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
 	//
 	// example:
 	//
 	// 3685699
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the malicious sample. You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
+	// The name of the malicious sample.
+	//
+	// > You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
 	//
 	// example:
 	//
@@ -730,13 +750,17 @@ func (s *CreateOpaStrategyNewRequestAlarmDetailSensitiveFile) Validate() error {
 }
 
 type CreateOpaStrategyNewRequestAlarmDetailSensitiveFileItem struct {
-	// The ID of the sensitive file type. You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
+	// The ID of the sensitive file type.
+	//
+	// > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
 	//
 	// example:
 	//
 	// key
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the sensitive file type. You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
+	// The name of the sensitive file type.
+	//
+	// > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
 	//
 	// example:
 	//
@@ -841,13 +865,17 @@ func (s *CreateOpaStrategyNewRequestAlarmDetailVul) Validate() error {
 }
 
 type CreateOpaStrategyNewRequestAlarmDetailVulItem struct {
-	// The vulnerability ID. You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
+	// The vulnerability ID.
+	//
+	// > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
 	//
 	// example:
 	//
 	// CVE-2023-36034
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The vulnerability name. You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
+	// The vulnerability name.
+	//
+	// > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
 	//
 	// example:
 	//
@@ -888,9 +916,9 @@ func (s *CreateOpaStrategyNewRequestAlarmDetailVulItem) Validate() error {
 type CreateOpaStrategyNewRequestAlarmDetailVulRiskClass struct {
 	// The ID of the vulnerability type. Valid values:
 	//
-	// - **cve**: System vulnerability.
+	// - **cve**: system vulnerability
 	//
-	// - **app**: Application vulnerability.
+	// - **app**: application vulnerability
 	//
 	// example:
 	//
@@ -939,9 +967,9 @@ func (s *CreateOpaStrategyNewRequestAlarmDetailVulRiskClass) Validate() error {
 }
 
 type CreateOpaStrategyNewRequestRegistryScope struct {
-	// The list of excluded sources. If an image matches both an included source and an excluded source, the exclusion takes precedence.
+	// The list of excluded sources. If an image matches both an included item and an excluded item, the exclusion takes precedence.
 	Exclude []*CreateOpaStrategyNewRequestRegistryScopeExclude `json:"Exclude,omitempty" xml:"Exclude,omitempty" type:"Repeated"`
-	// The list of sources included in the check. If this parameter is left empty, all sources are included.
+	// The list of sources included in the check. If left empty, all sources are included.
 	Include []*CreateOpaStrategyNewRequestRegistryScopeInclude `json:"Include,omitempty" xml:"Include,omitempty" type:"Repeated"`
 }
 
@@ -1000,7 +1028,7 @@ type CreateOpaStrategyNewRequestRegistryScopeExclude struct {
 	//
 	// example-team
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The domain name of the repository in the image pull address, which can include a port. Use the domain name that is actually used when the image is pulled.
+	// The repository domain name in the image pull address, which can include a port. Use the domain name used when the image is actually pulled.
 	//
 	// example:
 	//
@@ -1060,7 +1088,7 @@ type CreateOpaStrategyNewRequestRegistryScopeInclude struct {
 	//
 	// example-team
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The domain name of the repository in the image pull address, which can include a port. Use the domain name that is actually used when the image is pulled.
+	// The repository domain name in the image pull address, which can include a port. Use the domain name used when the image is actually pulled.
 	//
 	// example:
 	//
@@ -1114,9 +1142,9 @@ func (s *CreateOpaStrategyNewRequestRegistryScopeInclude) Validate() error {
 }
 
 type CreateOpaStrategyNewRequestScopes struct {
-	// The instance ID of the policy in the cluster.
+	// The policy instance ID in the cluster.
 	//
-	// 	Notice: This parameter is not required when creating a policy.</notice>
+	// 	Notice: This parameter is not required when you create a policy.</notice>
 	//
 	// example:
 	//
@@ -1124,15 +1152,17 @@ type CreateOpaStrategyNewRequestScopes struct {
 	AckPolicyInstanceId *string `json:"AckPolicyInstanceId,omitempty" xml:"AckPolicyInstanceId,omitempty"`
 	// Specifies whether all namespaces are included. Valid values:
 	//
-	// - **1**: Yes.
+	// - **1**: yes
 	//
-	// - **0**: No.
+	// - **0**: no
 	//
 	// example:
 	//
 	// 1
 	AllNamespace *int32 `json:"AllNamespace,omitempty" xml:"AllNamespace,omitempty"`
-	// The ID of the cluster included in the policy. You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
+	// The ID of the cluster included in the policy.
+	//
+	// > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -1140,7 +1170,7 @@ type CreateOpaStrategyNewRequestScopes struct {
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
 	// The list of namespaces.
 	//
-	// 	Notice: This parameter takes effect only when AllNamespace is set to 0.</notice>
+	// 	Notice: This parameter is valid only when AllNamespace is set to 0.</notice>
 	NamespaceList []*string `json:"NamespaceList,omitempty" xml:"NamespaceList,omitempty" type:"Repeated"`
 }
 

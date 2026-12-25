@@ -13,6 +13,8 @@ type iGetHoneypotEventTrendRequest interface {
 	GetEndTimeStamp() *int64
 	SetLang(v string) *GetHoneypotEventTrendRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetHoneypotEventTrendRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevelList(v []*string) *GetHoneypotEventTrendRequest
 	GetRiskLevelList() []*string
 	SetSrcIp(v string) *GetHoneypotEventTrendRequest
@@ -37,7 +39,8 @@ type GetHoneypotEventTrendRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of risk levels.
 	RiskLevelList []*string `json:"RiskLevelList,omitempty" xml:"RiskLevelList,omitempty" type:"Repeated"`
 	// The IP address of the attack source.
@@ -72,6 +75,10 @@ func (s *GetHoneypotEventTrendRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetHoneypotEventTrendRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetHoneypotEventTrendRequest) GetRiskLevelList() []*string {
 	return s.RiskLevelList
 }
@@ -91,6 +98,11 @@ func (s *GetHoneypotEventTrendRequest) SetEndTimeStamp(v int64) *GetHoneypotEven
 
 func (s *GetHoneypotEventTrendRequest) SetLang(v string) *GetHoneypotEventTrendRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetHoneypotEventTrendRequest) SetResourceDirectoryAccountId(v int64) *GetHoneypotEventTrendRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

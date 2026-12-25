@@ -43,8 +43,15 @@ type DeleteLoginBaseConfigRequest struct {
 	// example:
 	//
 	// {"startTime":"06:00:00","endTime":"16:00:00"}
-	Config                     *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >To retrieve this parameter, invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Specifies the UUID of the server for which you want to delete the configuration.
 	//
 	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.

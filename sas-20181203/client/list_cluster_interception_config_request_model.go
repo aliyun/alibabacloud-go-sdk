@@ -21,10 +21,12 @@ type iListClusterInterceptionConfigRequest interface {
 	GetExcludeClusterTypes() []*string
 	SetPageSize(v int32) *ListClusterInterceptionConfigRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListClusterInterceptionConfigRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListClusterInterceptionConfigRequest struct {
-	// The container firewall status of the cluster. Valid values:
+	// The status of the container firewall for the cluster. Valid values:
 	//
 	// - **-1**: unknown
 	//
@@ -32,7 +34,7 @@ type ListClusterInterceptionConfigRequest struct {
 	//
 	// - **1**: normal
 	//
-	// - **2**: normal pending confirmation
+	// - **2**: normal and pending confirmation
 	//
 	// example:
 	//
@@ -40,32 +42,33 @@ type ListClusterInterceptionConfigRequest struct {
 	ClusterCNNFStatus *int32 `json:"ClusterCNNFStatus,omitempty" xml:"ClusterCNNFStatus,omitempty"`
 	// The ID of the container cluster.
 	//
-	// >You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to query the value of this parameter.
 	//
 	// example:
 	//
 	// c22143730ab6e40b09ec7c1c51d4d****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The cluster name.
+	// The name of the cluster.
 	//
 	// example:
 	//
 	// sas
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The page number of the page to return. Default value: 1, which indicates the first page.
+	// The number of the page to return. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The list of excluded cluster types.
+	// The cluster types to exclude.
 	ExcludeClusterTypes []*string `json:"ExcludeClusterTypes,omitempty" xml:"ExcludeClusterTypes,omitempty" type:"Repeated"`
-	// The maximum number of entries per page in a paging query. Default value: 20.
+	// The maximum number of entries to return per page during paging in a paged query. Default value: 20.
 	//
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListClusterInterceptionConfigRequest) String() string {
@@ -100,6 +103,10 @@ func (s *ListClusterInterceptionConfigRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListClusterInterceptionConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListClusterInterceptionConfigRequest) SetClusterCNNFStatus(v int32) *ListClusterInterceptionConfigRequest {
 	s.ClusterCNNFStatus = &v
 	return s
@@ -127,6 +134,11 @@ func (s *ListClusterInterceptionConfigRequest) SetExcludeClusterTypes(v []*strin
 
 func (s *ListClusterInterceptionConfigRequest) SetPageSize(v int32) *ListClusterInterceptionConfigRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListClusterInterceptionConfigRequest) SetResourceDirectoryAccountId(v int64) *ListClusterInterceptionConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

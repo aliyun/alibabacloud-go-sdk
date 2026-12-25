@@ -23,6 +23,8 @@ type iDescribeImageEventOperationPageRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribeImageEventOperationPageRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeImageEventOperationPageRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *DescribeImageEventOperationPageRequest
 	GetSource() *string
 }
@@ -75,7 +77,8 @@ type DescribeImageEventOperationPageRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source of the alert handling rule. Valid values:
 	//
 	// - **default**: image
@@ -124,6 +127,10 @@ func (s *DescribeImageEventOperationPageRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeImageEventOperationPageRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageEventOperationPageRequest) GetSource() *string {
 	return s.Source
 }
@@ -160,6 +167,11 @@ func (s *DescribeImageEventOperationPageRequest) SetLang(v string) *DescribeImag
 
 func (s *DescribeImageEventOperationPageRequest) SetPageSize(v int32) *DescribeImageEventOperationPageRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeImageEventOperationPageRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageEventOperationPageRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

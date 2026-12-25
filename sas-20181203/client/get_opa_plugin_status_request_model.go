@@ -11,15 +11,19 @@ type iGetOpaPluginStatusRequest interface {
 	GoString() string
 	SetClusterIds(v []*string) *GetOpaPluginStatusRequest
 	GetClusterIds() []*string
+	SetResourceDirectoryAccountId(v int64) *GetOpaPluginStatusRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetOpaPluginStatusRequest struct {
-	// The list of cluster IDs.
-	//
-	// > You can query this value by calling the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation.
+	// The list of cluster IDs. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query this value.
 	//
 	// This parameter is required.
 	ClusterIds []*string `json:"ClusterIds,omitempty" xml:"ClusterIds,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetOpaPluginStatusRequest) String() string {
@@ -34,8 +38,17 @@ func (s *GetOpaPluginStatusRequest) GetClusterIds() []*string {
 	return s.ClusterIds
 }
 
+func (s *GetOpaPluginStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetOpaPluginStatusRequest) SetClusterIds(v []*string) *GetOpaPluginStatusRequest {
 	s.ClusterIds = v
+	return s
+}
+
+func (s *GetOpaPluginStatusRequest) SetResourceDirectoryAccountId(v int64) *GetOpaPluginStatusRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

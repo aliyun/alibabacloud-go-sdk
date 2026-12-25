@@ -11,6 +11,8 @@ type iListRuleTargetAllRequest interface {
 	GoString() string
 	SetClusterId(v string) *ListRuleTargetAllRequest
 	GetClusterId() *string
+	SetResourceDirectoryAccountId(v int64) *ListRuleTargetAllRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListRuleTargetAllRequest struct {
@@ -23,7 +25,8 @@ type ListRuleTargetAllRequest struct {
 	// example:
 	//
 	// cfa7e2fb8c221483ba59e098c34c6****
-	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	ClusterId                  *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListRuleTargetAllRequest) String() string {
@@ -38,8 +41,17 @@ func (s *ListRuleTargetAllRequest) GetClusterId() *string {
 	return s.ClusterId
 }
 
+func (s *ListRuleTargetAllRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListRuleTargetAllRequest) SetClusterId(v string) *ListRuleTargetAllRequest {
 	s.ClusterId = &v
+	return s
+}
+
+func (s *ListRuleTargetAllRequest) SetResourceDirectoryAccountId(v int64) *ListRuleTargetAllRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

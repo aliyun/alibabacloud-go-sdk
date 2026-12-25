@@ -24,7 +24,7 @@ type iCreateCustomBlockRecordRequest interface {
 }
 
 type CreateCustomBlockRecordRequest struct {
-	// The IP address to block. Traffic from this IP address to the server is blocked.
+	// The single IP address to block. Traffic from this IP address to the server is blocked.
 	//
 	// This parameter is required.
 	//
@@ -32,13 +32,11 @@ type CreateCustomBlockRecordRequest struct {
 	//
 	// 192.168.xx.xx
 	BlockIp *string `json:"BlockIp,omitempty" xml:"BlockIp,omitempty"`
-	// The direction of traffic to block between the custom IP address and the server.
+	// The direction of traffic to block between the custom IP address and the server. Valid values:
 	//
-	// Valid values:
+	// - **in**: inbound traffic.
 	//
-	// - **in**: inbound
-	//
-	// - **out**: outbound
+	// - **out**: outbound traffic.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +44,7 @@ type CreateCustomBlockRecordRequest struct {
 	//
 	// in
 	Bound *string `json:"Bound,omitempty" xml:"Bound,omitempty"`
-	// The expiration time of the policy. This value is a UNIX timestamp in milliseconds.
+	// The expiration time of the policy. The value is a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -54,12 +52,16 @@ type CreateCustomBlockRecordRequest struct {
 	//
 	// 1859094550000
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The UUIDs of the asset instances. Separate multiple UUIDs with commas (,). You can call DescribeCloudCenterInstances to obtain the UUIDs of asset instances.
+	// The list of UUIDs of the asset instances. Separate multiple UUIDs with commas (,). You can call the DescribeCloudCenterInstances operation to obtain the UUIDs of the asset instances.
 	//
 	// This parameter is required.
 	//

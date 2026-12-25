@@ -21,6 +21,8 @@ type iModifyAntiBruteForceRuleRequest interface {
 	GetName() *string
 	SetProtocolType(v *ModifyAntiBruteForceRuleRequestProtocolType) *ModifyAntiBruteForceRuleRequest
 	GetProtocolType() *ModifyAntiBruteForceRuleRequestProtocolType
+	SetResourceDirectoryAccountId(v int64) *ModifyAntiBruteForceRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *ModifyAntiBruteForceRuleRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *ModifyAntiBruteForceRuleRequest
@@ -32,39 +34,39 @@ type iModifyAntiBruteForceRuleRequest interface {
 }
 
 type ModifyAntiBruteForceRuleRequest struct {
-	// Specifies whether the defense rule against brute-force attacks is set as the default policy in Settings. Valid values:
+	// Specifies whether the added defense rule against brute-force attacks is set as the default policy Settings. Valid values:
 	//
-	// - **true**: The rule is set as the default policy.
+	// - **true**: Sets the rule as the default policy.
 	//
-	// - **false**: The rule is not set as the default policy.
+	// - **false**: Does not set the rule as the default policy.
 	//
 	// example:
 	//
 	// true
 	DefaultRule *bool `json:"DefaultRule,omitempty" xml:"DefaultRule,omitempty"`
-	// The threshold for the number of logon failures. Valid values:
+	// The threshold for the number of account logon failures. Valid values:
 	//
-	// - **2**: 2 times
+	// - **2**: 2
 	//
-	// - **3**: 3 times
+	// - **3**: 3
 	//
-	// - **4**: 4 times
+	// - **4**: 4
 	//
-	// - **5**: 5 times
+	// - **5**: 5
 	//
-	// - **10**: 10 times
+	// - **10**: 10
 	//
-	// - **50**: 50 times
+	// - **50**: 50
 	//
-	// - **80**: 80 times
+	// - **80**: 80
 	//
-	// - **100**: 100 times.
+	// - **100**: 100
 	//
 	// example:
 	//
 	// 10
 	FailCount *int32 `json:"FailCount,omitempty" xml:"FailCount,omitempty"`
-	// The duration for which logon is prohibited, in minutes. Valid values:
+	// The duration for which account logon is prohibited, in minutes. Valid values:
 	//
 	// - **5**: 5 minutes
 	//
@@ -84,7 +86,7 @@ type ModifyAntiBruteForceRuleRequest struct {
 	//
 	// - **10080**: 7 days
 	//
-	// - **52560000**: permanent (100 years).
+	// - **52560000**: Permanent (100 years)
 	//
 	// example:
 	//
@@ -104,16 +106,17 @@ type ModifyAntiBruteForceRuleRequest struct {
 	//
 	// TestRule
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The protocol types that the defense rule against brute-force attacks supports for interception.
-	ProtocolType    *ModifyAntiBruteForceRuleRequestProtocolType `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty" type:"Struct"`
-	ResourceOwnerId *int64                                       `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The IP address of the access source.
+	// The protocol types supported for interception by the defense rule against brute-force attacks.
+	ProtocolType               *ModifyAntiBruteForceRuleRequestProtocolType `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty" type:"Struct"`
+	ResourceDirectoryAccountId *int64                                       `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64                                       `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
 	// 1.2.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The threshold for the period of time during which logon failures are counted, in minutes. Valid values:
+	// The time threshold for account logon failures, in minutes. Valid values:
 	//
 	// - **1**: 1 minute
 	//
@@ -123,17 +126,13 @@ type ModifyAntiBruteForceRuleRequest struct {
 	//
 	// - **10**: 10 minutes
 	//
-	// - **15**: 15 minutes.
+	// - **15**: 15 minutes
 	//
 	// example:
 	//
 	// 1
 	Span *int32 `json:"Span,omitempty" xml:"Span,omitempty"`
 	// The list of servers to which the defense rule against brute-force attacks applies.
-	//
-	// example:
-	//
-	// uuid-13213-dasda
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`
 }
 
@@ -167,6 +166,10 @@ func (s *ModifyAntiBruteForceRuleRequest) GetName() *string {
 
 func (s *ModifyAntiBruteForceRuleRequest) GetProtocolType() *ModifyAntiBruteForceRuleRequestProtocolType {
 	return s.ProtocolType
+}
+
+func (s *ModifyAntiBruteForceRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ModifyAntiBruteForceRuleRequest) GetResourceOwnerId() *int64 {
@@ -215,6 +218,11 @@ func (s *ModifyAntiBruteForceRuleRequest) SetProtocolType(v *ModifyAntiBruteForc
 	return s
 }
 
+func (s *ModifyAntiBruteForceRuleRequest) SetResourceDirectoryAccountId(v int64) *ModifyAntiBruteForceRuleRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
+}
+
 func (s *ModifyAntiBruteForceRuleRequest) SetResourceOwnerId(v int64) *ModifyAntiBruteForceRuleRequest {
 	s.ResourceOwnerId = &v
 	return s
@@ -245,31 +253,31 @@ func (s *ModifyAntiBruteForceRuleRequest) Validate() error {
 }
 
 type ModifyAntiBruteForceRuleRequestProtocolType struct {
-	// Specifies whether to enable RDP interception. This is enabled by default. Valid values:
+	// Specifies whether to modify the Remote Desktop Protocol (RDP) interception method. Default value: on. Valid values:
 	//
-	//   - **on**: enabled
+	//   - **on**: Enable
 	//
-	//   - **off**: disabled.
+	//   - **off**: Disable
 	//
 	// example:
 	//
 	// on
 	Rdp *string `json:"Rdp,omitempty" xml:"Rdp,omitempty"`
-	// Specifies whether to enable SqlServer interception. This is disabled by default. Valid values:
+	// Specifies whether to modify the SQL Server interception method. Default value: off. Valid values:
 	//
-	//   - **on**: enabled
+	//   - **on**: Enable
 	//
-	//   - **off**: disabled.
+	//   - **off**: Disable
 	//
 	// example:
 	//
 	// off
 	SqlServer *string `json:"SqlServer,omitempty" xml:"SqlServer,omitempty"`
-	// Specifies whether to enable SSH interception. This is enabled by default. Valid values:
+	// Specifies whether to modify the SSH interception method. Default value: on. Valid values:
 	//
-	//   - **on**: enabled
+	//   - **on**: Enable
 	//
-	//   - **off**: disabled.
+	//   - **off**: Disable
 	//
 	// example:
 	//

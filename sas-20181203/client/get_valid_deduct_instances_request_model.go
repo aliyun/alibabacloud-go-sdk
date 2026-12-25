@@ -13,34 +13,37 @@ type iGetValidDeductInstancesRequest interface {
 	GetInstanceId() *string
 	SetModules(v string) *GetValidDeductInstancesRequest
 	GetModules() *string
+	SetResourceDirectoryAccountId(v int64) *GetValidDeductInstancesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v int32) *GetValidDeductInstancesRequest
 	GetStatus() *int32
 }
 
 type GetValidDeductInstancesRequest struct {
-	// Instance ID of the resource plan instance. You can call [QueryResourcePackageInstances]() to query instance ID.
+	// Instance ID of the resource plan instance. You can call the [QueryResourcePackageInstances](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2017-12-14-queryresourcepackageinstances) operation to query instance ID.
 	//
 	// example:
 	//
 	// sas_cspm_dp_cn-***80001
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The code of the resource plan. Valid values:
+	// The code of the resource plan name. Valid values:
 	//
-	// - Vulnerability resource plan: **sas_vul_dp_cn**
+	// - **sas_vul_dp_cn**: vulnerability resource plan
 	//
-	// - CSPM resource plan: **sas_cspm_dp_cn**
+	// - **sas_cspm_dp_cn**: CSPM resource plan
 	//
-	// - Anti-virus Edition resource plan: **sas_viruspackage_dp_cn**
+	// - **sas_viruspackage_dp_cn**: Anti-virus Edition resource plan
 	//
 	// example:
 	//
 	// sas_vul_dp_cn
-	Modules *string `json:"Modules,omitempty" xml:"Modules,omitempty"`
-	// The status of the resource plan. Default value: valid. This parameter does not support modification.
+	Modules                    *string `json:"Modules,omitempty" xml:"Modules,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The status of the resource plan. Default value: valid. This parameter cannot be modified.
 	//
 	// example:
 	//
-	// Available
+	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 
@@ -60,6 +63,10 @@ func (s *GetValidDeductInstancesRequest) GetModules() *string {
 	return s.Modules
 }
 
+func (s *GetValidDeductInstancesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetValidDeductInstancesRequest) GetStatus() *int32 {
 	return s.Status
 }
@@ -71,6 +78,11 @@ func (s *GetValidDeductInstancesRequest) SetInstanceId(v string) *GetValidDeduct
 
 func (s *GetValidDeductInstancesRequest) SetModules(v string) *GetValidDeductInstancesRequest {
 	s.Modules = &v
+	return s
+}
+
+func (s *GetValidDeductInstancesRequest) SetResourceDirectoryAccountId(v int64) *GetValidDeductInstancesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

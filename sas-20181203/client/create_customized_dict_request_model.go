@@ -20,7 +20,7 @@ type iCreateCustomizedDictRequest interface {
 }
 
 type CreateCustomizedDictRequest struct {
-	// Specifies the language for requests and responses. Default value: **zh**. Valid values:
+	// Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -40,6 +40,10 @@ type CreateCustomizedDictRequest struct {
 	//
 	// false
 	Override *bool `json:"Override,omitempty" xml:"Override,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

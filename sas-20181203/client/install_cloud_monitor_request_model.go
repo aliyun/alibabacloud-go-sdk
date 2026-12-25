@@ -17,6 +17,8 @@ type iInstallCloudMonitorRequest interface {
 	GetArgusVersion() *string
 	SetInstanceIdList(v []*string) *InstallCloudMonitorRequest
 	GetInstanceIdList() []*string
+	SetResourceDirectoryAccountId(v int64) *InstallCloudMonitorRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuidList(v []*string) *InstallCloudMonitorRequest
 	GetUuidList() []*string
 }
@@ -47,7 +49,8 @@ type InstallCloudMonitorRequest struct {
 	// 3.5.6
 	ArgusVersion *string `json:"ArgusVersion,omitempty" xml:"ArgusVersion,omitempty"`
 	// The list of instance IDs of the servers on which you want to install the CloudMonitor agent. Separate multiple IDs with commas (,).
-	InstanceIdList []*string `json:"InstanceIdList,omitempty" xml:"InstanceIdList,omitempty" type:"Repeated"`
+	InstanceIdList             []*string `json:"InstanceIdList,omitempty" xml:"InstanceIdList,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64    `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of UUIDs of the servers on which you want to install the CloudMonitor agent. Separate multiple UUIDs with commas (,).
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`
 }
@@ -76,6 +79,10 @@ func (s *InstallCloudMonitorRequest) GetInstanceIdList() []*string {
 	return s.InstanceIdList
 }
 
+func (s *InstallCloudMonitorRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *InstallCloudMonitorRequest) GetUuidList() []*string {
 	return s.UuidList
 }
@@ -97,6 +104,11 @@ func (s *InstallCloudMonitorRequest) SetArgusVersion(v string) *InstallCloudMoni
 
 func (s *InstallCloudMonitorRequest) SetInstanceIdList(v []*string) *InstallCloudMonitorRequest {
 	s.InstanceIdList = v
+	return s
+}
+
+func (s *InstallCloudMonitorRequest) SetResourceDirectoryAccountId(v int64) *InstallCloudMonitorRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

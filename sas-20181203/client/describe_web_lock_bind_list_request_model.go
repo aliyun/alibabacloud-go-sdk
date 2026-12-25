@@ -17,6 +17,8 @@ type iDescribeWebLockBindListRequest interface {
 	GetPageSize() *int32
 	SetRemark(v string) *DescribeWebLockBindListRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeWebLockBindListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeWebLockBindListRequest
 	GetSourceIp() *string
 	SetStatus(v string) *DescribeWebLockBindListRequest
@@ -53,7 +55,8 @@ type DescribeWebLockBindListRequest struct {
 	// example:
 	//
 	// 192.168.XX.XX
-	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -104,6 +107,10 @@ func (s *DescribeWebLockBindListRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *DescribeWebLockBindListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeWebLockBindListRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -133,6 +140,11 @@ func (s *DescribeWebLockBindListRequest) SetPageSize(v int32) *DescribeWebLockBi
 
 func (s *DescribeWebLockBindListRequest) SetRemark(v string) *DescribeWebLockBindListRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *DescribeWebLockBindListRequest) SetResourceDirectoryAccountId(v int64) *DescribeWebLockBindListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

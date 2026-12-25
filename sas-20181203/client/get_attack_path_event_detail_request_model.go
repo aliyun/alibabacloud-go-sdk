@@ -15,12 +15,14 @@ type iGetAttackPathEventDetailRequest interface {
 	GetEventSource() *string
 	SetLang(v string) *GetAttackPathEventDetailRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetAttackPathEventDetailRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetAttackPathEventDetailRequest struct {
 	// The event ID.
 	//
-	// > You can call the [ListAttackPathEvent](~~ListAttackPathEvent~~) operation to query the event ID.
+	// > You can call [ListAttackPathEvent](~~ListAttackPathEvent~~) to query the event ID.
 	//
 	// > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message "The parameter EventId should not be null".
 	//
@@ -30,24 +32,25 @@ type GetAttackPathEventDetailRequest struct {
 	EventId *int64 `json:"EventId,omitempty" xml:"EventId,omitempty"`
 	// The data source. Default value: **default**. Valid values:
 	//
-	// - **caasm**: Attack surface
+	// - **caasm**: Attack surface.
 	//
-	// - **default**: Attack path
+	// - **default**: Attack path.
 	//
 	// example:
 	//
 	// default
 	EventSource *string `json:"EventSource,omitempty" xml:"EventSource,omitempty"`
-	// The language of the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response messages. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// en
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetAttackPathEventDetailRequest) String() string {
@@ -70,6 +73,10 @@ func (s *GetAttackPathEventDetailRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetAttackPathEventDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetAttackPathEventDetailRequest) SetEventId(v int64) *GetAttackPathEventDetailRequest {
 	s.EventId = &v
 	return s
@@ -82,6 +89,11 @@ func (s *GetAttackPathEventDetailRequest) SetEventSource(v string) *GetAttackPat
 
 func (s *GetAttackPathEventDetailRequest) SetLang(v string) *GetAttackPathEventDetailRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetAttackPathEventDetailRequest) SetResourceDirectoryAccountId(v int64) *GetAttackPathEventDetailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

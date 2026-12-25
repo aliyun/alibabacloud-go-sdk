@@ -11,6 +11,8 @@ type iDescribeImageLatestScanTaskRequest interface {
 	GoString() string
 	SetDigest(v string) *DescribeImageLatestScanTaskRequest
 	GetDigest() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeImageLatestScanTaskRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeImageLatestScanTaskRequest struct {
@@ -21,7 +23,8 @@ type DescribeImageLatestScanTaskRequest struct {
 	// example:
 	//
 	// 8f0fbdb41d3d1ade4ffdf21558443f4c03342010563bb8c43ccc09594d50****
-	Digest *string `json:"Digest,omitempty" xml:"Digest,omitempty"`
+	Digest                     *string `json:"Digest,omitempty" xml:"Digest,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeImageLatestScanTaskRequest) String() string {
@@ -36,8 +39,17 @@ func (s *DescribeImageLatestScanTaskRequest) GetDigest() *string {
 	return s.Digest
 }
 
+func (s *DescribeImageLatestScanTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageLatestScanTaskRequest) SetDigest(v string) *DescribeImageLatestScanTaskRequest {
 	s.Digest = &v
+	return s
+}
+
+func (s *DescribeImageLatestScanTaskRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageLatestScanTaskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

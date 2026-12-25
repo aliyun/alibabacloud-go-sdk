@@ -13,6 +13,8 @@ type iGetHoneypotProbeRequest interface {
 	GetLang() *string
 	SetProbeId(v string) *GetHoneypotProbeRequest
 	GetProbeId() *string
+	SetResourceDirectoryAccountId(v int64) *GetHoneypotProbeRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetHoneypotProbeRequest struct {
@@ -35,7 +37,8 @@ type GetHoneypotProbeRequest struct {
 	// example:
 	//
 	// d6c1ebc9-a90d-4c9e-9490-328814d1ca00
-	ProbeId *string `json:"ProbeId,omitempty" xml:"ProbeId,omitempty"`
+	ProbeId                    *string `json:"ProbeId,omitempty" xml:"ProbeId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetHoneypotProbeRequest) String() string {
@@ -54,6 +57,10 @@ func (s *GetHoneypotProbeRequest) GetProbeId() *string {
 	return s.ProbeId
 }
 
+func (s *GetHoneypotProbeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetHoneypotProbeRequest) SetLang(v string) *GetHoneypotProbeRequest {
 	s.Lang = &v
 	return s
@@ -61,6 +68,11 @@ func (s *GetHoneypotProbeRequest) SetLang(v string) *GetHoneypotProbeRequest {
 
 func (s *GetHoneypotProbeRequest) SetProbeId(v string) *GetHoneypotProbeRequest {
 	s.ProbeId = &v
+	return s
+}
+
+func (s *GetHoneypotProbeRequest) SetResourceDirectoryAccountId(v int64) *GetHoneypotProbeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

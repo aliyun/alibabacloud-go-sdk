@@ -15,6 +15,8 @@ type iGetFileProtectClientEventDashboardRequest interface {
 	GetEndTime() *int64
 	SetPageSize(v string) *GetFileProtectClientEventDashboardRequest
 	GetPageSize() *string
+	SetResourceDirectoryAccountId(v int64) *GetFileProtectClientEventDashboardRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStartTime(v int64) *GetFileProtectClientEventDashboardRequest
 	GetStartTime() *int64
 }
@@ -37,7 +39,8 @@ type GetFileProtectClientEventDashboardRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The start timestamp of the query.
 	//
 	// example:
@@ -66,6 +69,10 @@ func (s *GetFileProtectClientEventDashboardRequest) GetPageSize() *string {
 	return s.PageSize
 }
 
+func (s *GetFileProtectClientEventDashboardRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetFileProtectClientEventDashboardRequest) GetStartTime() *int64 {
 	return s.StartTime
 }
@@ -82,6 +89,11 @@ func (s *GetFileProtectClientEventDashboardRequest) SetEndTime(v int64) *GetFile
 
 func (s *GetFileProtectClientEventDashboardRequest) SetPageSize(v string) *GetFileProtectClientEventDashboardRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *GetFileProtectClientEventDashboardRequest) SetResourceDirectoryAccountId(v int64) *GetFileProtectClientEventDashboardRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

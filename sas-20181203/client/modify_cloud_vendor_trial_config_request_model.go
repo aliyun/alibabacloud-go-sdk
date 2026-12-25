@@ -15,14 +15,16 @@ type iModifyCloudVendorTrialConfigRequest interface {
 	GetAuthInfo() *string
 	SetDeleteTrail(v bool) *ModifyCloudVendorTrialConfigRequest
 	GetDeleteTrail() *bool
+	SetResourceDirectoryAccountId(v int64) *ModifyCloudVendorTrialConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetVendor(v string) *ModifyCloudVendorTrialConfigRequest
 	GetVendor() *string
 }
 
 type ModifyCloudVendorTrialConfigRequest struct {
-	// The ID of the audit log configuration to be modified.
+	// The ID of the ActionTrail configuration to be modified.
 	//
-	// > The ID can be queried via [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~).
+	// > You can query the ID by calling [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~).
 	//
 	// This parameter is required.
 	//
@@ -30,27 +32,35 @@ type ModifyCloudVendorTrialConfigRequest struct {
 	//
 	// 23**
 	AuthId *int64 `json:"AuthId,omitempty" xml:"AuthId,omitempty"`
-	// Enter the multi-cloud configuration information:
+	// The multi-cloud configuration information. Specify the following parameters based on the vendor:
 	//
-	// - AWS: parameters sqsQueueName, sqsRegion
+	// - AWS: sqsQueueName and sqsRegion
 	//
-	// - Tencent: parameters kafkaUserName, kafkaBootstrapServers, kafkaTopic
+	// - Tencent: kafkaUserName, kafkaBootstrapServers, and kafkaTopic
 	//
 	// example:
 	//
 	// {\"sqsRegion\":\"us-west-2\",\"sqsQueueName\":\"****\"}
 	AuthInfo *string `json:"AuthInfo,omitempty" xml:"AuthInfo,omitempty"`
-	// Whether to delete this audit log configuration:
+	// Specifies whether to delete the ActionTrail configuration. Valid values:
 	//
-	// - true: Delete
+	// - true: Deletes the configuration.
 	//
-	// - false: Do not delete
+	// - false: Does not delete the configuration.
 	//
 	// example:
 	//
 	// true
 	DeleteTrail *bool `json:"DeleteTrail,omitempty" xml:"DeleteTrail,omitempty"`
-	// Cloud asset vendor. Values:
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The cloud asset vendor. Valid values:
 	//
 	// - **Tencent**: Tencent Cloud
 	//
@@ -84,6 +94,10 @@ func (s *ModifyCloudVendorTrialConfigRequest) GetDeleteTrail() *bool {
 	return s.DeleteTrail
 }
 
+func (s *ModifyCloudVendorTrialConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyCloudVendorTrialConfigRequest) GetVendor() *string {
 	return s.Vendor
 }
@@ -100,6 +114,11 @@ func (s *ModifyCloudVendorTrialConfigRequest) SetAuthInfo(v string) *ModifyCloud
 
 func (s *ModifyCloudVendorTrialConfigRequest) SetDeleteTrail(v bool) *ModifyCloudVendorTrialConfigRequest {
 	s.DeleteTrail = &v
+	return s
+}
+
+func (s *ModifyCloudVendorTrialConfigRequest) SetResourceDirectoryAccountId(v int64) *ModifyCloudVendorTrialConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

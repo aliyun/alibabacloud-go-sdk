@@ -11,6 +11,8 @@ type iListAvailableAttackPathRequest interface {
 	GoString() string
 	SetLang(v string) *ListAvailableAttackPathRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *ListAvailableAttackPathRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListAvailableAttackPathRequest struct {
@@ -23,7 +25,8 @@ type ListAvailableAttackPathRequest struct {
 	// example:
 	//
 	// en
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListAvailableAttackPathRequest) String() string {
@@ -38,8 +41,17 @@ func (s *ListAvailableAttackPathRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *ListAvailableAttackPathRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListAvailableAttackPathRequest) SetLang(v string) *ListAvailableAttackPathRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *ListAvailableAttackPathRequest) SetResourceDirectoryAccountId(v int64) *ListAvailableAttackPathRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -20,24 +20,24 @@ type iDescribeDataSourceRequest interface {
 }
 
 type DescribeDataSourceRequest struct {
-	// The type of data source to retrieve. This parameter is currently fixed to DingTalk.
+	// The type of the data source. Set the value to DingTalk.
 	//
 	// example:
 	//
 	// DingTalk
 	ConfigType *string `json:"ConfigType,omitempty" xml:"ConfigType,omitempty"`
-	// The language type for the request and response messages. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The IP address of the access source.
+	// The source IP address.
 	//
 	// example:
 	//

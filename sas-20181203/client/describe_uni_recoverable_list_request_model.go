@@ -17,6 +17,8 @@ type iDescribeUniRecoverableListRequest interface {
 	GetPageSize() *int32
 	SetPolicyId(v int64) *DescribeUniRecoverableListRequest
 	GetPolicyId() *int64
+	SetResourceDirectoryAccountId(v int64) *DescribeUniRecoverableListRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeUniRecoverableListRequest struct {
@@ -32,7 +34,7 @@ type DescribeUniRecoverableListRequest struct {
 	//
 	// msdb
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
-	// The maximum number of entries to return per page in a paged query. The default value for paging is 20. If this parameter is left empty, 20 entries are returned.
+	// The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging.
 	//
 	// > Specify a value for PageSize.
 	//
@@ -42,14 +44,15 @@ type DescribeUniRecoverableListRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The ID of the anti-ransomware backup policy for the database.
 	//
-	// >You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
+	// > You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to query the value of this parameter.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123
-	PolicyId *int64 `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
+	PolicyId                   *int64 `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeUniRecoverableListRequest) String() string {
@@ -76,6 +79,10 @@ func (s *DescribeUniRecoverableListRequest) GetPolicyId() *int64 {
 	return s.PolicyId
 }
 
+func (s *DescribeUniRecoverableListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeUniRecoverableListRequest) SetCurrentPage(v int32) *DescribeUniRecoverableListRequest {
 	s.CurrentPage = &v
 	return s
@@ -93,6 +100,11 @@ func (s *DescribeUniRecoverableListRequest) SetPageSize(v int32) *DescribeUniRec
 
 func (s *DescribeUniRecoverableListRequest) SetPolicyId(v int64) *DescribeUniRecoverableListRequest {
 	s.PolicyId = &v
+	return s
+}
+
+func (s *DescribeUniRecoverableListRequest) SetResourceDirectoryAccountId(v int64) *DescribeUniRecoverableListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

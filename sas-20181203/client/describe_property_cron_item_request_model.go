@@ -15,6 +15,8 @@ type iDescribePropertyCronItemRequest interface {
 	GetForceFlush() *bool
 	SetPageSize(v int32) *DescribePropertyCronItemRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribePropertyCronItemRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *DescribePropertyCronItemRequest
 	GetSource() *string
 }
@@ -41,7 +43,8 @@ type DescribePropertyCronItemRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The path to the scheduled task.
 	//
 	// example:
@@ -70,6 +73,10 @@ func (s *DescribePropertyCronItemRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribePropertyCronItemRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribePropertyCronItemRequest) GetSource() *string {
 	return s.Source
 }
@@ -86,6 +93,11 @@ func (s *DescribePropertyCronItemRequest) SetForceFlush(v bool) *DescribePropert
 
 func (s *DescribePropertyCronItemRequest) SetPageSize(v int32) *DescribePropertyCronItemRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribePropertyCronItemRequest) SetResourceDirectoryAccountId(v int64) *DescribePropertyCronItemRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

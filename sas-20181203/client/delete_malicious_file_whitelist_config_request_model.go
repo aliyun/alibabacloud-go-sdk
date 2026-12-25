@@ -21,7 +21,12 @@ type DeleteMaliciousFileWhitelistConfigRequest struct {
 	// example:
 	//
 	// 1
-	ConfigId                   *int64 `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
+	ConfigId *int64 `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 

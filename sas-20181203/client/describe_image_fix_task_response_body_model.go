@@ -22,7 +22,7 @@ type DescribeImageFixTaskResponseBody struct {
 	BuildTasks []*DescribeImageFixTaskResponseBodyBuildTasks `json:"BuildTasks,omitempty" xml:"BuildTasks,omitempty" type:"Repeated"`
 	// The pagination information.
 	PageInfo *DescribeImageFixTaskResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// The request ID, which is a unique identifier that Alibaba Cloud generates for the request. You can use the ID to troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -90,13 +90,13 @@ type DescribeImageFixTaskResponseBodyBuildTasks struct {
 	//
 	// ivf-939536b5-c3ca-427b-8183-91007756
 	BuildTaskId *string `json:"BuildTaskId,omitempty" xml:"BuildTaskId,omitempty"`
-	// The timestamp when the repair task started. Unit: milliseconds.
+	// The start timestamp of the repair task, in milliseconds.
 	//
 	// example:
 	//
 	// 2021-10-14 20:34:07
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The timestamp when the repair task ended. Unit: milliseconds.
+	// The end timestamp of the repair task, in milliseconds.
 	//
 	// example:
 	//
@@ -146,11 +146,11 @@ type DescribeImageFixTaskResponseBodyBuildTasks struct {
 	RepoNamespace *string `json:"RepoNamespace,omitempty" xml:"RepoNamespace,omitempty"`
 	// The status of the image repair task. Valid values:
 	//
-	// - **1**: Repairing
+	// - **1**: Repairing.
 	//
-	// - **2**: Repaired
+	// - **2**: Succeeded.
 	//
-	// - **3**: Repair failed
+	// - **3**: Failed.
 	//
 	// example:
 	//
@@ -162,7 +162,7 @@ type DescribeImageFixTaskResponseBodyBuildTasks struct {
 	//
 	// IMAGE_REPAIR
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// The name of the vulnerability that was repaired.
+	// The name of the repaired vulnerability.
 	//
 	// example:
 	//
@@ -306,13 +306,13 @@ type DescribeImageFixTaskResponseBodyPageInfo struct {
 	//
 	// 12
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the results returned. Default value: **1**, which indicates that the results start from page 1.
+	// The page number of the returned results. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries per page in a paginated query. Default value: **20**, which indicates that up to 20 entries are returned per page.
+	// The number of repair nodes returned on each page in a paged query. Default value: **20**, which indicates that 20 repair nodes are displayed on each page during paging.
 	//
 	// example:
 	//

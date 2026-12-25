@@ -16,11 +16,15 @@ type iAddVpcHoneyPotRequest interface {
 }
 
 type AddVpcHoneyPotRequest struct {
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The ID of the VPC where the cloud honeypot is created.
+	// The ID of the VPC where you want to create the cloud honeypot.
 	//
 	// > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC ID from the InstanceId response parameter.
 	//

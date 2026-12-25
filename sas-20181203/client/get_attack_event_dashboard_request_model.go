@@ -13,6 +13,8 @@ type iGetAttackEventDashboardRequest interface {
 	GetEndTime() *int64
 	SetLang(v string) *GetAttackEventDashboardRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetAttackEventDashboardRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStartTime(v int64) *GetAttackEventDashboardRequest
 	GetStartTime() *int64
 }
@@ -34,6 +36,14 @@ type GetAttackEventDashboardRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The timestamp of the start time.
 	//
 	// example:
@@ -58,6 +68,10 @@ func (s *GetAttackEventDashboardRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetAttackEventDashboardRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetAttackEventDashboardRequest) GetStartTime() *int64 {
 	return s.StartTime
 }
@@ -69,6 +83,11 @@ func (s *GetAttackEventDashboardRequest) SetEndTime(v int64) *GetAttackEventDash
 
 func (s *GetAttackEventDashboardRequest) SetLang(v string) *GetAttackEventDashboardRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetAttackEventDashboardRequest) SetResourceDirectoryAccountId(v int64) *GetAttackEventDashboardRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

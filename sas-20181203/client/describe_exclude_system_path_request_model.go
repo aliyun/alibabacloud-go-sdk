@@ -18,7 +18,7 @@ type iDescribeExcludeSystemPathRequest interface {
 }
 
 type DescribeExcludeSystemPathRequest struct {
-	// The page number of the page to return. Default value: 1, which indicates that the first page is returned.
+	// Specifies the number of the page to return. Default value: 1.
 	//
 	// This parameter is required.
 	//
@@ -26,14 +26,19 @@ type DescribeExcludeSystemPathRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries to return on each page when paging is used for a paged query.
+	// Specifies the maximum number of entries to return on each page during paging for a paged query.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 

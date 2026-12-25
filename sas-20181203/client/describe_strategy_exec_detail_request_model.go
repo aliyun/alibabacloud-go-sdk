@@ -13,6 +13,8 @@ type iDescribeStrategyExecDetailRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *DescribeStrategyExecDetailRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeStrategyExecDetailRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeStrategyExecDetailRequest
 	GetSourceIp() *string
 	SetStrategyId(v int32) *DescribeStrategyExecDetailRequest
@@ -20,21 +22,20 @@ type iDescribeStrategyExecDetailRequest interface {
 }
 
 type DescribeStrategyExecDetailRequest struct {
-	// The number of the page to return. Default value: **1**.
+	// The number of the page to return. Default value: **1**, which indicates that the first page is returned.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries to return on each page. Default value: 10. If you leave this parameter empty, 10 entries are returned on each page.
-	//
-	// >  We recommend that you do not leave this parameter empty.
+	// Specifies the number of baseline check results to return on each page when you configure the Settings for a paged query. Default value: **10**, which indicates that 10 baseline check results are returned on each page.
 	//
 	// example:
 	//
 	// 10
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The source IP address of the request.
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
@@ -42,7 +43,7 @@ type DescribeStrategyExecDetailRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// The ID of the baseline check policy.
 	//
-	// >  You can call the [DescribeStrategy](~~DescribeStrategy~~) operation to query the IDs of baseline check policies.
+	// > Call the [DescribeStrategy](~~DescribeStrategy~~) operation to query this parameter.
 	//
 	// This parameter is required.
 	//
@@ -68,6 +69,10 @@ func (s *DescribeStrategyExecDetailRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeStrategyExecDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeStrategyExecDetailRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -83,6 +88,11 @@ func (s *DescribeStrategyExecDetailRequest) SetCurrentPage(v int32) *DescribeStr
 
 func (s *DescribeStrategyExecDetailRequest) SetPageSize(v int32) *DescribeStrategyExecDetailRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeStrategyExecDetailRequest) SetResourceDirectoryAccountId(v int64) *DescribeStrategyExecDetailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

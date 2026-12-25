@@ -9,11 +9,14 @@ type iGetLocalDefaultRegionRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *GetLocalDefaultRegionRequest
+	GetResourceDirectoryAccountId() *int64
 	SetVendor(v string) *GetLocalDefaultRegionRequest
 	GetVendor() *string
 }
 
 type GetLocalDefaultRegionRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The cloud asset vendor. Valid values:
 	//
 	// - **Tencent**: Tencent Cloud.
@@ -40,8 +43,17 @@ func (s GetLocalDefaultRegionRequest) GoString() string {
 	return s.String()
 }
 
+func (s *GetLocalDefaultRegionRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetLocalDefaultRegionRequest) GetVendor() *string {
 	return s.Vendor
+}
+
+func (s *GetLocalDefaultRegionRequest) SetResourceDirectoryAccountId(v int64) *GetLocalDefaultRegionRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *GetLocalDefaultRegionRequest) SetVendor(v string) *GetLocalDefaultRegionRequest {

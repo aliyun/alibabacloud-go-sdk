@@ -36,7 +36,7 @@ type CreateInterceptionRuleRequest struct {
 	//
 	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
 	//
-	// This parameter must be from an ACK cluster. You can query existing clusters by calling the DescribeClustersV1 operation of Container Service, or create a cluster by calling the CreateCluster operation, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of the managed cluster.
+	// The value of this parameter must be from an ACK cluster. You can call the DescribeClustersV1 operation of Container Service for Kubernetes (CS) to query existing clusters, or call the CreateCluster operation to create a cluster. Then, call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of a managed cluster.
 	//
 	// This parameter is required.
 	//
@@ -80,11 +80,11 @@ type CreateInterceptionRuleRequest struct {
 	DstTargetList map[string]interface{} `json:"DstTargetList,omitempty" xml:"DstTargetList,omitempty"`
 	// The interception mode. Valid values:
 	//
-	// - **1**: Block mode.
+	// - **1**: block mode
 	//
-	// - **2**: Alert mode.
+	// - **2**: alert mode
 	//
-	// - **3**: Allow mode.
+	// - **3**: allow mode
 	//
 	// This parameter is required.
 	//
@@ -100,6 +100,10 @@ type CreateInterceptionRuleRequest struct {
 	//
 	// 1
 	OrderIndex *int64 `json:"OrderIndex,omitempty" xml:"OrderIndex,omitempty"`
+	// The ID of the Resource folder member accounts (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
@@ -112,11 +116,11 @@ type CreateInterceptionRuleRequest struct {
 	//
 	// test-rule-1
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// Specifies whether to enable the rule. Valid values:
+	// Specifies whether the rule is enabled. Valid values:
 	//
-	// - **0**: Disabled.
+	// - **0**: disabled
 	//
-	// - **1**: Enabled.
+	// - **1**: enabled
 	//
 	// This parameter is required.
 	//
@@ -124,9 +128,9 @@ type CreateInterceptionRuleRequest struct {
 	//
 	// 0
 	RuleSwitch *int32 `json:"RuleSwitch,omitempty" xml:"RuleSwitch,omitempty"`
-	// The type of the rule. Valid values:
+	// The rule type. Valid values:
 	//
-	// - customize: custom rule.
+	// - customize: custom rule
 	//
 	// example:
 	//

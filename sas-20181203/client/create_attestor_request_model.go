@@ -48,7 +48,7 @@ type CreateAttestorRequest struct {
 	KeyVersionId *string `json:"KeyVersionId,omitempty" xml:"KeyVersionId,omitempty"`
 	// The name of the attester.
 	//
-	// > Note: This parameter is required. If you do not specify this parameter, the API returns an InvalidParam fault (HTTP 400) with the error message "The parameter Name should not be empty".
+	// > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter Name should not be empty.
 	//
 	// example:
 	//
@@ -56,12 +56,16 @@ type CreateAttestorRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The remark.
 	//
-	// This parameter is required. If you do not specify this parameter, the service returns an InvalidParam fault (HTTP 400) with the error message "The parameter Remark should not be empty".
+	// This parameter is required. If it is not provided, the service returns InvalidParam (HTTP 400) with the error message The parameter Remark should not be empty.
 	//
 	// example:
 	//
 	// attestor
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

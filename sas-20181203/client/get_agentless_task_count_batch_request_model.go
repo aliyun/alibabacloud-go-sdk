@@ -9,6 +9,8 @@ type iGetAgentlessTaskCountBatchRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *GetAgentlessTaskCountBatchRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTargetType(v int32) *GetAgentlessTaskCountBatchRequest
 	GetTargetType() *int32
 	SetUuidList(v []*string) *GetAgentlessTaskCountBatchRequest
@@ -16,6 +18,7 @@ type iGetAgentlessTaskCountBatchRequest interface {
 }
 
 type GetAgentlessTaskCountBatchRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The object type for detection. Valid values:
 	//
 	// - **1**: host snapshot
@@ -54,12 +57,21 @@ func (s GetAgentlessTaskCountBatchRequest) GoString() string {
 	return s.String()
 }
 
+func (s *GetAgentlessTaskCountBatchRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetAgentlessTaskCountBatchRequest) GetTargetType() *int32 {
 	return s.TargetType
 }
 
 func (s *GetAgentlessTaskCountBatchRequest) GetUuidList() []*string {
 	return s.UuidList
+}
+
+func (s *GetAgentlessTaskCountBatchRequest) SetResourceDirectoryAccountId(v int64) *GetAgentlessTaskCountBatchRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *GetAgentlessTaskCountBatchRequest) SetTargetType(v int32) *GetAgentlessTaskCountBatchRequest {

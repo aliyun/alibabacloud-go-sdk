@@ -23,6 +23,8 @@ type iDescribeNsasSuspEventTypeRequest interface {
 	GetName() *string
 	SetRemark(v string) *DescribeNsasSuspEventTypeRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeNsasSuspEventTypeRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeNsasSuspEventTypeRequest
 	GetSourceIp() *string
 	SetSupportOperateCodeList(v []*string) *DescribeNsasSuspEventTypeRequest
@@ -83,7 +85,8 @@ type DescribeNsasSuspEventTypeRequest struct {
 	// example:
 	//
 	// testECS
-	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -138,6 +141,10 @@ func (s *DescribeNsasSuspEventTypeRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *DescribeNsasSuspEventTypeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeNsasSuspEventTypeRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -182,6 +189,11 @@ func (s *DescribeNsasSuspEventTypeRequest) SetName(v string) *DescribeNsasSuspEv
 
 func (s *DescribeNsasSuspEventTypeRequest) SetRemark(v string) *DescribeNsasSuspEventTypeRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *DescribeNsasSuspEventTypeRequest) SetResourceDirectoryAccountId(v int64) *DescribeNsasSuspEventTypeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

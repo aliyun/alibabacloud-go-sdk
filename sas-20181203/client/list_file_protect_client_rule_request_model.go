@@ -19,6 +19,8 @@ type iListFileProtectClientRuleRequest interface {
 	GetPageSize() *int32
 	SetPlatform(v string) *ListFileProtectClientRuleRequest
 	GetPlatform() *string
+	SetResourceDirectoryAccountId(v int64) *ListFileProtectClientRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleAction(v string) *ListFileProtectClientRuleRequest
 	GetRuleAction() *string
 	SetRuleName(v string) *ListFileProtectClientRuleRequest
@@ -67,7 +69,8 @@ type ListFileProtectClientRuleRequest struct {
 	// example:
 	//
 	// linux
-	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	Platform                   *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule action. Valid values:
 	//
 	// - **block**: block
@@ -116,6 +119,10 @@ func (s *ListFileProtectClientRuleRequest) GetPlatform() *string {
 	return s.Platform
 }
 
+func (s *ListFileProtectClientRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListFileProtectClientRuleRequest) GetRuleAction() *string {
 	return s.RuleAction
 }
@@ -146,6 +153,11 @@ func (s *ListFileProtectClientRuleRequest) SetPageSize(v int32) *ListFileProtect
 
 func (s *ListFileProtectClientRuleRequest) SetPlatform(v string) *ListFileProtectClientRuleRequest {
 	s.Platform = &v
+	return s
+}
+
+func (s *ListFileProtectClientRuleRequest) SetResourceDirectoryAccountId(v int64) *ListFileProtectClientRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -19,6 +19,8 @@ type iListSystemClientRulesRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *ListSystemClientRulesRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListSystemClientRulesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleName(v string) *ListSystemClientRulesRequest
 	GetRuleName() *string
 	SetRuleTypes(v []*int32) *ListSystemClientRulesRequest
@@ -28,9 +30,9 @@ type iListSystemClientRulesRequest interface {
 }
 
 type ListSystemClientRulesRequest struct {
-	// The IDs of the aggregation types for rules.
+	// The rule aggregation ID.
 	AggregationIds []*int32 `json:"AggregationIds,omitempty" xml:"AggregationIds,omitempty" type:"Repeated"`
-	// The number of the page to return.
+	// The page number of the current page in a paging query.
 	//
 	// This parameter is required.
 	//
@@ -40,47 +42,48 @@ type ListSystemClientRulesRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// Specifies whether to query only container images. Valid values:
 	//
-	// - **0**: no
+	// - **0**: No.
 	//
-	// - **1**: yes
+	// - **1**: Yes.
 	//
 	// example:
 	//
 	// 1
 	IsContainer *int32 `json:"IsContainer,omitempty" xml:"IsContainer,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// Specifies the language type for requests and responses. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of entries to return on each page.
+	// The maximum number of entries per page in a paging query.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The name of the system defense rule.
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The name of the system rule.
 	//
 	// example:
 	//
-	// 规则****
+	// Rule****
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The types of the system defense rules.
+	// The type of the system rule.
 	RuleTypes []*int32 `json:"RuleTypes,omitempty" xml:"RuleTypes,omitempty" type:"Repeated"`
-	// The type of the OS. Valid values:
+	// The type of the operating system. Valid values:
 	//
-	// - **2**: Windows
+	// - **2**: Windows.
 	//
-	// - **1**: Linux
+	// - **1**: Linux.
 	//
-	// - **0**: all types
+	// - **0**: All.
 	//
 	// example:
 	//
@@ -114,6 +117,10 @@ func (s *ListSystemClientRulesRequest) GetLang() *string {
 
 func (s *ListSystemClientRulesRequest) GetPageSize() *int32 {
 	return s.PageSize
+}
+
+func (s *ListSystemClientRulesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ListSystemClientRulesRequest) GetRuleName() *string {
@@ -150,6 +157,11 @@ func (s *ListSystemClientRulesRequest) SetLang(v string) *ListSystemClientRulesR
 
 func (s *ListSystemClientRulesRequest) SetPageSize(v int32) *ListSystemClientRulesRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListSystemClientRulesRequest) SetResourceDirectoryAccountId(v int64) *ListSystemClientRulesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

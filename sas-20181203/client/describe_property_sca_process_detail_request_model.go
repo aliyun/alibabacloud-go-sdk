@@ -21,6 +21,8 @@ type iDescribePropertyScaProcessDetailRequest interface {
 	GetPid() *string
 	SetRemark(v string) *DescribePropertyScaProcessDetailRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *DescribePropertyScaProcessDetailRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuid(v string) *DescribePropertyScaProcessDetailRequest
 	GetUuid() *string
 }
@@ -71,7 +73,8 @@ type DescribePropertyScaProcessDetailRequest struct {
 	// example:
 	//
 	// 10.167.XX.XX
-	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The UUID of the server.
 	//
 	// >- You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
@@ -116,6 +119,10 @@ func (s *DescribePropertyScaProcessDetailRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *DescribePropertyScaProcessDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribePropertyScaProcessDetailRequest) GetUuid() *string {
 	return s.Uuid
 }
@@ -147,6 +154,11 @@ func (s *DescribePropertyScaProcessDetailRequest) SetPid(v string) *DescribeProp
 
 func (s *DescribePropertyScaProcessDetailRequest) SetRemark(v string) *DescribePropertyScaProcessDetailRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *DescribePropertyScaProcessDetailRequest) SetResourceDirectoryAccountId(v int64) *DescribePropertyScaProcessDetailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -11,6 +11,8 @@ type iGetModuleConfigStatusRequest interface {
 	GoString() string
 	SetModuleNames(v []*string) *GetModuleConfigStatusRequest
 	GetModuleNames() []*string
+	SetResourceDirectoryAccountId(v int64) *GetModuleConfigStatusRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetModuleConfigStatusRequest struct {
@@ -18,6 +20,10 @@ type GetModuleConfigStatusRequest struct {
 	//
 	// This parameter is required.
 	ModuleNames []*string `json:"ModuleNames,omitempty" xml:"ModuleNames,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetModuleConfigStatusRequest) String() string {
@@ -32,8 +38,17 @@ func (s *GetModuleConfigStatusRequest) GetModuleNames() []*string {
 	return s.ModuleNames
 }
 
+func (s *GetModuleConfigStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetModuleConfigStatusRequest) SetModuleNames(v []*string) *GetModuleConfigStatusRequest {
 	s.ModuleNames = v
+	return s
+}
+
+func (s *GetModuleConfigStatusRequest) SetResourceDirectoryAccountId(v int64) *GetModuleConfigStatusRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

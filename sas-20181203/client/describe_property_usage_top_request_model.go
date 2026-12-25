@@ -9,11 +9,17 @@ type iDescribePropertyUsageTopRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribePropertyUsageTopRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *DescribePropertyUsageTopRequest
 	GetType() *string
 }
 
 type DescribePropertyUsageTopRequest struct {
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The Asset Fingerprints type. Valid values:
 	//
 	// - **port**: port
@@ -24,7 +30,7 @@ type DescribePropertyUsageTopRequest struct {
 	//
 	// - **user**: account
 	//
-	// - **sca**: middleware.
+	// - **sca**: middleware
 	//
 	// This parameter is required.
 	//
@@ -42,8 +48,17 @@ func (s DescribePropertyUsageTopRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribePropertyUsageTopRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribePropertyUsageTopRequest) GetType() *string {
 	return s.Type
+}
+
+func (s *DescribePropertyUsageTopRequest) SetResourceDirectoryAccountId(v int64) *DescribePropertyUsageTopRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribePropertyUsageTopRequest) SetType(v string) *DescribePropertyUsageTopRequest {

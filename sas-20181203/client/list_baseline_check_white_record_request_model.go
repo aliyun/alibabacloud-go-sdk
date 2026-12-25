@@ -21,6 +21,8 @@ type iListBaselineCheckWhiteRecordRequest interface {
 	GetPageSize() *int32
 	SetRecordIds(v []*int64) *ListBaselineCheckWhiteRecordRequest
 	GetRecordIds() []*int64
+	SetResourceDirectoryAccountId(v int64) *ListBaselineCheckWhiteRecordRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *ListBaselineCheckWhiteRecordRequest
 	GetSource() *string
 }
@@ -28,41 +30,42 @@ type iListBaselineCheckWhiteRecordRequest interface {
 type ListBaselineCheckWhiteRecordRequest struct {
 	// The list of check item IDs.
 	CheckIds []*int64 `json:"CheckIds,omitempty" xml:"CheckIds,omitempty" type:"Repeated"`
-	// The check item name for fuzzy match.
+	// The keyword for fuzzy matching the check item name.
 	//
 	// example:
 	//
 	// redis
 	CheckItemFuzzy *string `json:"CheckItemFuzzy,omitempty" xml:"CheckItemFuzzy,omitempty"`
-	// The page number of the current page when using paging. The value starts from 1. Default value: 1.
+	// The page number of the current page returned for a paged query. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The language type for requests and responses. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of entries per page when using paging.
+	// The number of entries to return on each page for a paged query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The list of whitelist record IDs.
-	RecordIds []*int64 `json:"RecordIds,omitempty" xml:"RecordIds,omitempty" type:"Repeated"`
-	// The data source. If this parameter is left empty, host data is queried by default. Valid values:
+	RecordIds                  []*int64 `json:"RecordIds,omitempty" xml:"RecordIds,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64   `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The data source. If this parameter is left empty, servers are queried by default. Valid values:
 	//
-	// - **default**: host
+	// - **default**: server
 	//
-	// - **agentless**: agentless.
+	// - **agentless**: agentless
 	//
 	// example:
 	//
@@ -102,6 +105,10 @@ func (s *ListBaselineCheckWhiteRecordRequest) GetRecordIds() []*int64 {
 	return s.RecordIds
 }
 
+func (s *ListBaselineCheckWhiteRecordRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListBaselineCheckWhiteRecordRequest) GetSource() *string {
 	return s.Source
 }
@@ -133,6 +140,11 @@ func (s *ListBaselineCheckWhiteRecordRequest) SetPageSize(v int32) *ListBaseline
 
 func (s *ListBaselineCheckWhiteRecordRequest) SetRecordIds(v []*int64) *ListBaselineCheckWhiteRecordRequest {
 	s.RecordIds = v
+	return s
+}
+
+func (s *ListBaselineCheckWhiteRecordRequest) SetResourceDirectoryAccountId(v int64) *ListBaselineCheckWhiteRecordRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

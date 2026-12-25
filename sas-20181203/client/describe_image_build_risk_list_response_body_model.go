@@ -22,7 +22,7 @@ type iDescribeImageBuildRiskListResponseBody interface {
 }
 
 type DescribeImageBuildRiskListResponseBody struct {
-	// The result code. A value of **200*	- indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
+	// The result code. A value of **200*	- indicates success. Any other value indicates failure. You can use this field to identify the cause of the failure.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type DescribeImageBuildRiskListResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *DescribeImageBuildRiskListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The detailed information about the error code.
+	// The error message.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type DescribeImageBuildRiskListResponseBody struct {
 	//
 	// BE120DAB-F4E7-4C53-ADC3-A97578AB****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: The request is successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
@@ -119,7 +119,7 @@ func (s *DescribeImageBuildRiskListResponseBody) Validate() error {
 type DescribeImageBuildRiskListResponseBodyData struct {
 	// The summary list of build risks.
 	List []*DescribeImageBuildRiskListResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// The paging parameters.
+	// The paged query parameters.
 	PageInfo *DescribeImageBuildRiskListResponseBodyDataPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
 }
 
@@ -180,7 +180,7 @@ type DescribeImageBuildRiskListResponseBodyDataList struct {
 	//
 	// 1723710827000
 	FirstScanTime *int64 `json:"FirstScanTime,omitempty" xml:"FirstScanTime,omitempty"`
-	// The timestamp of the most recent scan. Unit: milliseconds.
+	// The timestamp of the latest scan. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -192,13 +192,13 @@ type DescribeImageBuildRiskListResponseBodyDataList struct {
 	//
 	// other
 	RiskClass *string `json:"RiskClass,omitempty" xml:"RiskClass,omitempty"`
-	// The category name of the build risk rule.
+	// The name of the build risk rule category.
 	//
 	// example:
 	//
 	// other
 	RiskClassName *string `json:"RiskClassName,omitempty" xml:"RiskClassName,omitempty"`
-	// The key of the build risk rule. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the value of **RiskKey**.
+	// The key of the build risk rule. You can obtain the **RiskKey*	- by calling the [DescribeImageBuildRiskList](~~~~) operation.
 	//
 	// example:
 	//
@@ -212,11 +212,11 @@ type DescribeImageBuildRiskListResponseBodyDataList struct {
 	RiskKeyName *string `json:"RiskKeyName,omitempty" xml:"RiskKeyName,omitempty"`
 	// The risk level. Valid values:
 	//
-	// - **high**: High.
+	// - **high**: High risk.
 	//
-	// - **medium**: Medium.
+	// - **medium**: Medium risk.
 	//
-	// - **low**: Low.
+	// - **low**: Low risk.
 	//
 	// example:
 	//
@@ -324,21 +324,21 @@ func (s *DescribeImageBuildRiskListResponseBodyDataList) Validate() error {
 }
 
 type DescribeImageBuildRiskListResponseBodyDataPageInfo struct {
-	// The page number of the current page when paging is used. Default value: **1**.
+	// The page number of the current page in paging. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page when paging is used. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
+	// The maximum number of entries to return on each page in paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
 	//
-	// > Do not leave PageSize empty.
+	// > Specify a value for PageSize.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//

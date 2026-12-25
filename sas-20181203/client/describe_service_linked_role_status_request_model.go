@@ -9,16 +9,19 @@ type iDescribeServiceLinkedRoleStatusRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeServiceLinkedRoleStatusRequest
+	GetResourceDirectoryAccountId() *int64
 	SetServiceLinkedRole(v string) *DescribeServiceLinkedRoleStatusRequest
 	GetServiceLinkedRole() *string
 }
 
 type DescribeServiceLinkedRoleStatusRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The service-linked role. Default value: **AliyunServiceRoleForSas**. Valid values:
 	//
-	// 	- **AliyunServiceRoleForSas**: the service-linked role of Security Center. Security Center assumes this role to access the resources of other cloud services within your account.
+	// - **AliyunServiceRoleForSas**: the service-linked role for Security Center. Security Center uses this role to access your resources in other Alibaba Cloud services.
 	//
-	// 	- **AliyunServiceRoleForSasCspm**: the service-linked role of Security Center-CSPM. Security Center-CSPM assumes this role to access the resources of other cloud services within your account.
+	// - **AliyunServiceRoleForSasCspm**: the service-linked role for Cloud Security Posture Management (CSPM). CSPM uses this role to access your resources in other Alibaba Cloud services.
 	//
 	// example:
 	//
@@ -34,8 +37,17 @@ func (s DescribeServiceLinkedRoleStatusRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeServiceLinkedRoleStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeServiceLinkedRoleStatusRequest) GetServiceLinkedRole() *string {
 	return s.ServiceLinkedRole
+}
+
+func (s *DescribeServiceLinkedRoleStatusRequest) SetResourceDirectoryAccountId(v int64) *DescribeServiceLinkedRoleStatusRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeServiceLinkedRoleStatusRequest) SetServiceLinkedRole(v string) *DescribeServiceLinkedRoleStatusRequest {

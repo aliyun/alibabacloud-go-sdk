@@ -15,6 +15,8 @@ type iGenerateDynamicDictRequest interface {
 	GetDomains() *string
 	SetNames(v string) *GenerateDynamicDictRequest
 	GetNames() *string
+	SetResourceDirectoryAccountId(v int64) *GenerateDynamicDictRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *GenerateDynamicDictRequest
 	GetSourceIp() *string
 }
@@ -37,7 +39,8 @@ type GenerateDynamicDictRequest struct {
 	// example:
 	//
 	// Alibaba
-	Names *string `json:"Names,omitempty" xml:"Names,omitempty"`
+	Names                      *string `json:"Names,omitempty" xml:"Names,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request.
 	//
 	// example:
@@ -66,6 +69,10 @@ func (s *GenerateDynamicDictRequest) GetNames() *string {
 	return s.Names
 }
 
+func (s *GenerateDynamicDictRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GenerateDynamicDictRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -82,6 +89,11 @@ func (s *GenerateDynamicDictRequest) SetDomains(v string) *GenerateDynamicDictRe
 
 func (s *GenerateDynamicDictRequest) SetNames(v string) *GenerateDynamicDictRequest {
 	s.Names = &v
+	return s
+}
+
+func (s *GenerateDynamicDictRequest) SetResourceDirectoryAccountId(v int64) *GenerateDynamicDictRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

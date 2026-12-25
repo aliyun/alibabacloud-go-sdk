@@ -13,6 +13,8 @@ type iEnableCustomBlockRecordRequest interface {
   GetBlockIp() *string 
   SetBound(v string) *EnableCustomBlockRecordRequest
   GetBound() *string 
+  SetResourceDirectoryAccountId(v int64) *EnableCustomBlockRecordRequest
+  GetResourceDirectoryAccountId() *int64 
   SetResourceOwnerId(v int64) *EnableCustomBlockRecordRequest
   GetResourceOwnerId() *int64 
 }
@@ -38,6 +40,7 @@ type EnableCustomBlockRecordRequest struct {
   // 
   // in
   Bound *string `json:"Bound,omitempty" xml:"Bound,omitempty"`
+  ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
   ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 }
 
@@ -57,6 +60,10 @@ func (s *EnableCustomBlockRecordRequest) GetBound() *string  {
   return s.Bound
 }
 
+func (s *EnableCustomBlockRecordRequest) GetResourceDirectoryAccountId() *int64  {
+  return s.ResourceDirectoryAccountId
+}
+
 func (s *EnableCustomBlockRecordRequest) GetResourceOwnerId() *int64  {
   return s.ResourceOwnerId
 }
@@ -68,6 +75,11 @@ func (s *EnableCustomBlockRecordRequest) SetBlockIp(v string) *EnableCustomBlock
 
 func (s *EnableCustomBlockRecordRequest) SetBound(v string) *EnableCustomBlockRecordRequest {
   s.Bound = &v
+  return s
+}
+
+func (s *EnableCustomBlockRecordRequest) SetResourceDirectoryAccountId(v int64) *EnableCustomBlockRecordRequest {
+  s.ResourceDirectoryAccountId = &v
   return s
 }
 

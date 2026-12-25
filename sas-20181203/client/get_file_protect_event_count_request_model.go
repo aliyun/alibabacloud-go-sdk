@@ -9,12 +9,22 @@ type iGetFileProtectEventCountRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *GetFileProtectEventCountRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v int32) *GetFileProtectEventCountRequest
 	GetStatus() *int32
 }
 
 type GetFileProtectEventCountRequest struct {
-	// The event filter status. Valid values:
+	// The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The status used to filter events. Valid values:
 	//
 	// - 0: Unhandled.
 	//
@@ -34,8 +44,17 @@ func (s GetFileProtectEventCountRequest) GoString() string {
 	return s.String()
 }
 
+func (s *GetFileProtectEventCountRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetFileProtectEventCountRequest) GetStatus() *int32 {
 	return s.Status
+}
+
+func (s *GetFileProtectEventCountRequest) SetResourceDirectoryAccountId(v int64) *GetFileProtectEventCountRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *GetFileProtectEventCountRequest) SetStatus(v int32) *GetFileProtectEventCountRequest {

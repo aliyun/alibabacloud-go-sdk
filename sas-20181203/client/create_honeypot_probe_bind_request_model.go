@@ -24,11 +24,11 @@ type iCreateHoneypotProbeBindRequest interface {
 }
 
 type CreateHoneypotProbeBindRequest struct {
-	// The list of port bindings.
+	// The list of bound ports.
 	BindPortList []*CreateHoneypotProbeBindRequestBindPortList `json:"BindPortList,omitempty" xml:"BindPortList,omitempty" type:"Repeated"`
-	// The ID of the honeypot.
+	// The honeypot ID.
 	//
-	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value of this parameter.
+	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
 	//
 	// This parameter is required. If you do not specify this parameter, the API returns InternalError(400).
 	//
@@ -38,17 +38,17 @@ type CreateHoneypotProbeBindRequest struct {
 	HoneypotId *string `json:"HoneypotId,omitempty" xml:"HoneypotId,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the probe.
+	// The probe ID.
 	//
-	// > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain the value of this parameter.
+	// > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
 	//
 	// This parameter is required. If you do not specify this parameter, the API returns InvalidParam(400).
 	//
@@ -56,6 +56,10 @@ type CreateHoneypotProbeBindRequest struct {
 	//
 	// 36bad711-d1ac-4419-ac68-c1aa280f****
 	ProbeId *string `json:"ProbeId,omitempty" xml:"ProbeId,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

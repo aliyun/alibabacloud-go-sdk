@@ -24,7 +24,7 @@ type iCreateHoneypotProbeResponseBody interface {
 }
 
 type CreateHoneypotProbeResponseBody struct {
-	// The result code. A value of **200*	- indicates success. Other values indicate failure. You can use this field to identify the cause of the failure.
+	// The result code. A value of **200*	- indicates success. Any other value indicates failure. You can use this field to identify the cause of the failure.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type CreateHoneypotProbeResponseBody struct {
 	//
 	// B7A839E8-70AE-591D-8D9E-C5419A2240DB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
 	// - **true**: successful
 	//

@@ -13,6 +13,8 @@ type iModifyClearLogstoreStorageRequest interface {
 	GetFrom() *string
 	SetLang(v string) *ModifyClearLogstoreStorageRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyClearLogstoreStorageRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUserLogStore(v string) *ModifyClearLogstoreStorageRequest
 	GetUserLogStore() *string
 	SetUserProject(v string) *ModifyClearLogstoreStorageRequest
@@ -20,13 +22,13 @@ type iModifyClearLogstoreStorageRequest interface {
 }
 
 type ModifyClearLogstoreStorageRequest struct {
-	// The identifier of the request source. Set the value to **sas**.
+	// The request source identifier. Set the value to **sas**.
 	//
 	// example:
 	//
 	// sas
 	From *string `json:"From,omitempty" xml:"From,omitempty"`
-	// Specifies the language of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language for the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -35,7 +37,8 @@ type ModifyClearLogstoreStorageRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The name of the Logstore for user log storage.
 	//
 	// example:
@@ -66,6 +69,10 @@ func (s *ModifyClearLogstoreStorageRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *ModifyClearLogstoreStorageRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyClearLogstoreStorageRequest) GetUserLogStore() *string {
 	return s.UserLogStore
 }
@@ -81,6 +88,11 @@ func (s *ModifyClearLogstoreStorageRequest) SetFrom(v string) *ModifyClearLogsto
 
 func (s *ModifyClearLogstoreStorageRequest) SetLang(v string) *ModifyClearLogstoreStorageRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *ModifyClearLogstoreStorageRequest) SetResourceDirectoryAccountId(v int64) *ModifyClearLogstoreStorageRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -13,6 +13,8 @@ type iHandleUnknownThreatDetectEventRequest interface {
 	GetEventIdList() []*string
 	SetHandleRemark(v string) *HandleUnknownThreatDetectEventRequest
 	GetHandleRemark() *string
+	SetResourceDirectoryAccountId(v int64) *HandleUnknownThreatDetectEventRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v int32) *HandleUnknownThreatDetectEventRequest
 	GetStatus() *int32
 }
@@ -25,7 +27,8 @@ type HandleUnknownThreatDetectEventRequest struct {
 	// example:
 	//
 	// Confirmed and handled
-	HandleRemark *string `json:"HandleRemark,omitempty" xml:"HandleRemark,omitempty"`
+	HandleRemark               *string `json:"HandleRemark,omitempty" xml:"HandleRemark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The event handling status. Valid values:
 	//
 	// - **1**: Unhandled.
@@ -56,6 +59,10 @@ func (s *HandleUnknownThreatDetectEventRequest) GetHandleRemark() *string {
 	return s.HandleRemark
 }
 
+func (s *HandleUnknownThreatDetectEventRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *HandleUnknownThreatDetectEventRequest) GetStatus() *int32 {
 	return s.Status
 }
@@ -67,6 +74,11 @@ func (s *HandleUnknownThreatDetectEventRequest) SetEventIdList(v []*string) *Han
 
 func (s *HandleUnknownThreatDetectEventRequest) SetHandleRemark(v string) *HandleUnknownThreatDetectEventRequest {
 	s.HandleRemark = &v
+	return s
+}
+
+func (s *HandleUnknownThreatDetectEventRequest) SetResourceDirectoryAccountId(v int64) *HandleUnknownThreatDetectEventRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

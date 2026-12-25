@@ -30,13 +30,17 @@ type AddUnknownThreatDetectProcessRequest struct {
 	//
 	// Confirmed
 	HandleRemark *string `json:"HandleRemark,omitempty" xml:"HandleRemark,omitempty"`
-	// The list of processes.
+	// The process list.
 	ProcessList []*AddUnknownThreatDetectProcessRequestProcessList `json:"ProcessList,omitempty" xml:"ProcessList,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The list of asset UUIDs to which the processes are to be added.
+	// The list of UUIDs of the assets to which the process is to be added.
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`
 }
 

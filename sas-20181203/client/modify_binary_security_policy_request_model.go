@@ -17,6 +17,8 @@ type iModifyBinarySecurityPolicyRequest interface {
 	GetPolicy() *string
 	SetRemark(v string) *ModifyBinarySecurityPolicyRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyBinarySecurityPolicyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *ModifyBinarySecurityPolicyRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *ModifyBinarySecurityPolicyRequest
@@ -34,7 +36,7 @@ type ModifyBinarySecurityPolicyRequest struct {
 	//
 	// [{\"Namespaces\":[\"default\"],\"ClusterId\":\"c9f5b93a8da8f4341b77***********\"},{\"Namespaces\":[\"default\"],\"ClusterId\":\"cc12429dbb8f644f690b0***********\"}]
 	Clusters *string `json:"Clusters,omitempty" xml:"Clusters,omitempty"`
-	// The policy name.
+	// The policy name. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
 	//
 	// example:
 	//
@@ -42,9 +44,9 @@ type ModifyBinarySecurityPolicyRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The policy content in JSON format. Valid keys:
 	//
-	// - **policyMode**: The policy type. Default value: requireAttestor.
+	// - **policyMode**: the policy type. Default value: requireAttestor.
 	//
-	// - **requiredAttestors**: The required attestors.
+	// - **requiredAttestors**: the required attestors.
 	//
 	// This parameter is required.
 	//
@@ -52,14 +54,18 @@ type ModifyBinarySecurityPolicyRequest struct {
 	//
 	// {\"PolicyMode\":\"requireAttestor\",\"RequiredAttestors\":[\"test-xcs-04-11-****\"]}
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
-	// The remarks.
+	// The remark. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
 	//
 	// example:
 	//
 	// Remark
-	Remark          *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The IP address of the access source.
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
@@ -67,9 +73,11 @@ type ModifyBinarySecurityPolicyRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// Settings to enable or disable the policy. Valid values:
 	//
-	// - **enabled**: Enables the mitigation policies.
+	// - **enabled**: enables the mitigation policies.
 	//
-	// - **disabled**: Disables the mitigation policies.
+	// - **disabled**: disables the mitigation policies.
+	//
+	// This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
 	//
 	// example:
 	//
@@ -101,6 +109,10 @@ func (s *ModifyBinarySecurityPolicyRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *ModifyBinarySecurityPolicyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyBinarySecurityPolicyRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -130,6 +142,11 @@ func (s *ModifyBinarySecurityPolicyRequest) SetPolicy(v string) *ModifyBinarySec
 
 func (s *ModifyBinarySecurityPolicyRequest) SetRemark(v string) *ModifyBinarySecurityPolicyRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *ModifyBinarySecurityPolicyRequest) SetResourceDirectoryAccountId(v int64) *ModifyBinarySecurityPolicyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

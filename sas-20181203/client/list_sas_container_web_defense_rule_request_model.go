@@ -17,47 +17,53 @@ type iListSasContainerWebDefenseRuleRequest interface {
 	GetLogicalExp() *string
 	SetPageSize(v int32) *ListSasContainerWebDefenseRuleRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListSasContainerWebDefenseRuleRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListSasContainerWebDefenseRuleRequest struct {
-	// The conditions for searching assets. This parameter is in JSON format and contains the following fields:
+	// Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:
 	//
-	// - **name**: The search item.
+	// - **name**: The search field.
 	//
-	// - **value**: The value of the search item.
+	// - **value**: The value of the search field.
 	//
-	// - **logicalExp**: The logical relationship among multiple search item values. Valid values:
+	// - **logicalExp**: The logical relationship between multiple values of the search field. Valid values:
 	//
-	//     - **OR**: The search item values are evaluated by using the OR operator.
+	//     - **OR**: The values have an **OR*	- relationship.
 	//
-	//     - **AND**: The search item values are evaluated by using the AND operator.
+	//     - **AND**: The values have an **AND*	- relationship.
 	//
 	// example:
 	//
 	// [{\"name\":\"ruleName\",\"value\":\"test-1818\",\"logicalExp\":\"AND\"}]
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
-	// The page number of the current page in a paged query. Minimum value: 1. Default value: 1.
+	// The page number of the current page during paging in a paged query. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The logical relationship among multiple search conditions. Valid values:
+	// Sets the logical relationship between multiple search conditions. Valid values:
 	//
-	// - **OR**: The search conditions are evaluated by using the OR operator.
+	// - **OR**: The search conditions have an **OR*	- relationship.
 	//
-	// - **AND**: The search conditions are evaluated by using the AND operator.
+	// - **AND**: The search conditions have an **AND*	- relationship.
 	//
 	// example:
 	//
 	// OR
 	LogicalExp *string `json:"LogicalExp,omitempty" xml:"LogicalExp,omitempty"`
-	// The number of entries per page in a paged query. Default value: **20**, which indicates that 20 entries are displayed per page.
+	// Settings for paging in a paged query. The number of assets displayed on each page. Default value: **20**, which indicates that 20 assets are displayed on each page.
 	//
 	// example:
 	//
 	// 50
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListSasContainerWebDefenseRuleRequest) String() string {
@@ -84,6 +90,10 @@ func (s *ListSasContainerWebDefenseRuleRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListSasContainerWebDefenseRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListSasContainerWebDefenseRuleRequest) SetCriteria(v string) *ListSasContainerWebDefenseRuleRequest {
 	s.Criteria = &v
 	return s
@@ -101,6 +111,11 @@ func (s *ListSasContainerWebDefenseRuleRequest) SetLogicalExp(v string) *ListSas
 
 func (s *ListSasContainerWebDefenseRuleRequest) SetPageSize(v int32) *ListSasContainerWebDefenseRuleRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListSasContainerWebDefenseRuleRequest) SetResourceDirectoryAccountId(v int64) *ListSasContainerWebDefenseRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

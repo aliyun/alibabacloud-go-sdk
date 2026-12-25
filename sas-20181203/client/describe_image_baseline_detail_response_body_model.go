@@ -62,7 +62,7 @@ func (s *DescribeImageBaselineDetailResponseBody) Validate() error {
 }
 
 type DescribeImageBaselineDetailResponseBodyBaselineDetail struct {
-	// The hardening suggestions for the baseline check risk items.
+	// The hardening suggestions for the baseline check risk item.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type DescribeImageBaselineDetailResponseBodyBaselineDetail struct {
 	//
 	// example:
 	//
-	// AccessKey leak
+	// AccessKey leakage
 	BaselineItemAlias *string `json:"BaselineItemAlias,omitempty" xml:"BaselineItemAlias,omitempty"`
 	// The key of the baseline sub-item.
 	//
@@ -90,13 +90,13 @@ type DescribeImageBaselineDetailResponseBodyBaselineDetail struct {
 	//
 	// example:
 	//
-	// AccessKey leak
+	// AccessKey leakage
 	BaselineNameAlias *string `json:"BaselineNameAlias,omitempty" xml:"BaselineNameAlias,omitempty"`
 	// The description of the baseline risk item.
 	//
 	// example:
 	//
-	// An AccessKey leak may result in the unauthorized use of the AccessKey
+	// AccessKey leakage may lead to the risk of AccessKey misuse
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The risk level of the check item. Valid values:
 	//

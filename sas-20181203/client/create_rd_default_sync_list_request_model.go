@@ -16,15 +16,22 @@ type iCreateRdDefaultSyncListRequest interface {
 }
 
 type CreateRdDefaultSyncListRequest struct {
-	// The IDs of the folders in the resource directory.
+	// The list of folder IDs in the resource directory.
 	//
-	// > You can call the [GetRdTree](~~GetRdTree~~) operation to obtain the folder IDs. Separate multiple folder IDs with commas (,). If you do not specify this parameter, the existing configuration list is cleared.
+	// > You can call [GetRdTree](~~GetRdTree~~) to obtain folder IDs. Separate multiple folder IDs with commas (,). If you do not specify this parameter, the existing configuration list is cleared.
 	//
 	// example:
 	//
 	// fd-BwoXuf****,fd-CFamY7****
-	FolderIds                  *string `json:"FolderIds,omitempty" xml:"FolderIds,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	FolderIds *string `json:"FolderIds,omitempty" xml:"FolderIds,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s CreateRdDefaultSyncListRequest) String() string {

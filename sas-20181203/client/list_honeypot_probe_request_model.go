@@ -21,6 +21,8 @@ type iListHoneypotProbeRequest interface {
 	GetProbeStatus() *string
 	SetProbeType(v string) *ListHoneypotProbeRequest
 	GetProbeType() *string
+	SetResourceDirectoryAccountId(v int64) *ListHoneypotProbeRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListHoneypotProbeRequest struct {
@@ -89,7 +91,8 @@ type ListHoneypotProbeRequest struct {
 	// example:
 	//
 	// host_probe
-	ProbeType *string `json:"ProbeType,omitempty" xml:"ProbeType,omitempty"`
+	ProbeType                  *string `json:"ProbeType,omitempty" xml:"ProbeType,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListHoneypotProbeRequest) String() string {
@@ -124,6 +127,10 @@ func (s *ListHoneypotProbeRequest) GetProbeType() *string {
 	return s.ProbeType
 }
 
+func (s *ListHoneypotProbeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListHoneypotProbeRequest) SetCurrentPage(v int32) *ListHoneypotProbeRequest {
 	s.CurrentPage = &v
 	return s
@@ -151,6 +158,11 @@ func (s *ListHoneypotProbeRequest) SetProbeStatus(v string) *ListHoneypotProbeRe
 
 func (s *ListHoneypotProbeRequest) SetProbeType(v string) *ListHoneypotProbeRequest {
 	s.ProbeType = &v
+	return s
+}
+
+func (s *ListHoneypotProbeRequest) SetResourceDirectoryAccountId(v int64) *ListHoneypotProbeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

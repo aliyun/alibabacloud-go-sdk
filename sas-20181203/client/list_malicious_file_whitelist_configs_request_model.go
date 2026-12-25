@@ -19,20 +19,22 @@ type iListMaliciousFileWhitelistConfigsRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *ListMaliciousFileWhitelistConfigsRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListMaliciousFileWhitelistConfigsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *ListMaliciousFileWhitelistConfigsRequest
 	GetSource() *string
 }
 
 type ListMaliciousFileWhitelistConfigsRequest struct {
-	// The page number of the current page to return. Minimum value: 1. Default value: 1.
+	// The page number of the returned page. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The alerting name. Valid values:
+	// The alert name. Valid values:
 	//
-	// - ALL: all Alarm Metric values.
+	// - ALL: all alert types
 	//
 	// example:
 	//
@@ -40,9 +42,9 @@ type ListMaliciousFileWhitelistConfigsRequest struct {
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
 	// Deprecated
 	//
-	// The event ID.
+	// The event IDs.
 	//
-	// 	Notice: This field is deprecated..
+	// 	Notice: **[Deprecated]**</notice>
 	//
 	// example:
 	//
@@ -52,18 +54,22 @@ type ListMaliciousFileWhitelistConfigsRequest struct {
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return per page in a paging query. Default value: 20.
+	// The maximum number of entries to return on each page in a paging query. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The business source. This parameter can be left empty. Default value: agentless.
 	//
 	// example:
@@ -100,6 +106,10 @@ func (s *ListMaliciousFileWhitelistConfigsRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListMaliciousFileWhitelistConfigsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListMaliciousFileWhitelistConfigsRequest) GetSource() *string {
 	return s.Source
 }
@@ -126,6 +136,11 @@ func (s *ListMaliciousFileWhitelistConfigsRequest) SetLang(v string) *ListMalici
 
 func (s *ListMaliciousFileWhitelistConfigsRequest) SetPageSize(v int32) *ListMaliciousFileWhitelistConfigsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListMaliciousFileWhitelistConfigsRequest) SetResourceDirectoryAccountId(v int64) *ListMaliciousFileWhitelistConfigsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

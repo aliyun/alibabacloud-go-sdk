@@ -38,7 +38,7 @@ type CreateHoneypotPresetResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The message returned for the request.
+	// The response message.
 	//
 	// example:
 	//

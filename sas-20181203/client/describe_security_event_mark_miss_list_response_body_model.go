@@ -84,7 +84,7 @@ func (s *DescribeSecurityEventMarkMissListResponseBody) Validate() error {
 }
 
 type DescribeSecurityEventMarkMissListResponseBodyList struct {
-	// The ID of the user.
+	// The user ID.
 	//
 	// example:
 	//
@@ -102,13 +102,13 @@ type DescribeSecurityEventMarkMissListResponseBodyList struct {
 	//
 	// login_common_location
 	EventNameOriginal *string `json:"EventNameOriginal,omitempty" xml:"EventNameOriginal,omitempty"`
-	// The alerting event type (child class).
+	// The alert event type (subtype).
 	//
 	// example:
 	//
 	// Unusual Logon
 	EventType *string `json:"EventType,omitempty" xml:"EventType,omitempty"`
-	// The alerting event type (parent type).
+	// The alert event type (parent type).
 	//
 	// example:
 	//
@@ -164,9 +164,9 @@ type DescribeSecurityEventMarkMissListResponseBodyList struct {
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
 	// The operator. Valid values:
 	//
-	// - **contains**: includes
+	// - **contains**: contains
 	//
-	// - **notContains**: does not include
+	// - **notContains**: does not contain
 	//
 	// - **strEqual**: equals
 	//
@@ -334,25 +334,25 @@ func (s *DescribeSecurityEventMarkMissListResponseBodyList) Validate() error {
 }
 
 type DescribeSecurityEventMarkMissListResponseBodyPageInfo struct {
-	// The number of whitelist rules on the current page.
+	// The number of whitelist rules returned on the current page.
 	//
 	// example:
 	//
 	// 9
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page during paging.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of whitelist rules to return on each page during paging. Default value: **20**, which indicates that 20 whitelist rules are returned on each page.
+	// The number of whitelist rules to return on each page in a paging query. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of whitelist rules returned.
+	// The total number of returned whitelist rules.
 	//
 	// example:
 	//

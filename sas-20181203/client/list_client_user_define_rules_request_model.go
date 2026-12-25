@@ -15,6 +15,8 @@ type iListClientUserDefineRulesRequest interface {
 	GetName() *string
 	SetPageSize(v int32) *ListClientUserDefineRulesRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListClientUserDefineRulesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleCategory(v string) *ListClientUserDefineRulesRequest
 	GetRuleCategory() *string
 	SetType(v []*int32) *ListClientUserDefineRulesRequest
@@ -43,7 +45,8 @@ type ListClientUserDefineRulesRequest struct {
 	// example:
 	//
 	// 10
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule category. process indicates process rules, and network indicates network rules. If this parameter is not specified, all categories are queried.
 	//
 	// example:
@@ -74,6 +77,10 @@ func (s *ListClientUserDefineRulesRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListClientUserDefineRulesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListClientUserDefineRulesRequest) GetRuleCategory() *string {
 	return s.RuleCategory
 }
@@ -94,6 +101,11 @@ func (s *ListClientUserDefineRulesRequest) SetName(v string) *ListClientUserDefi
 
 func (s *ListClientUserDefineRulesRequest) SetPageSize(v int32) *ListClientUserDefineRulesRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListClientUserDefineRulesRequest) SetResourceDirectoryAccountId(v int64) *ListClientUserDefineRulesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

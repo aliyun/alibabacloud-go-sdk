@@ -23,6 +23,8 @@ type iListAgentlessTaskShrinkRequest interface {
 	GetMachineName() *string
 	SetPageSize(v int32) *ListAgentlessTaskShrinkRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListAgentlessTaskShrinkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRootTask(v bool) *ListAgentlessTaskShrinkRequest
 	GetRootTask() *bool
 	SetRootTaskId(v string) *ListAgentlessTaskShrinkRequest
@@ -44,13 +46,13 @@ type iListAgentlessTaskShrinkRequest interface {
 }
 
 type ListAgentlessTaskShrinkRequest struct {
-	// The page number of the current page in a paging query.
+	// The page number of the current page returned for a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The timestamp of the end time.
+	// The end timestamp.
 	//
 	// example:
 	//
@@ -84,17 +86,18 @@ type ListAgentlessTaskShrinkRequest struct {
 	//
 	// oracle-win-001****
 	MachineName *string `json:"MachineName,omitempty" xml:"MachineName,omitempty"`
-	// The maximum number of entries to return per page in a paging query.
+	// The maximum number of entries per page returned for a paging query.
 	//
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Specifies whether to query the root task list. Valid values:
 	//
-	// - **true**: Queries root tasks.
+	// - **true**: root task
 	//
-	// - **false**: Queries subtasks.
+	// - **false**: subtask
 	//
 	// example:
 	//
@@ -106,15 +109,15 @@ type ListAgentlessTaskShrinkRequest struct {
 	//
 	// 12c27343861610c5db3f7a2573b4****
 	RootTaskId *string `json:"RootTaskId,omitempty" xml:"RootTaskId,omitempty"`
-	// The timestamp of the start time.
+	// The start timestamp.
 	//
 	// example:
 	//
 	// 1651290987000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The status of the detection task. Valid values:
+	// The scan status. Valid values:
 	//
-	// - **1**: running
+	// - **1**: scanning
 	//
 	// - **2**: completed
 	//
@@ -132,7 +135,7 @@ type ListAgentlessTaskShrinkRequest struct {
 	//
 	// source-test-obj-0****
 	TargetName *string `json:"TargetName,omitempty" xml:"TargetName,omitempty"`
-	// The object type of the scan. Valid values:
+	// The object type of the scan target. Valid values:
 	//
 	// - **1**: snapshot
 	//
@@ -142,13 +145,13 @@ type ListAgentlessTaskShrinkRequest struct {
 	//
 	// 1
 	TargetType *int32 `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
-	// The ID of the root task. Specify this parameter when you query the list of subtasks under a root task.
+	// The ID of the root task. Specify this parameter to query the subtasks of a root task.
 	//
 	// example:
 	//
 	// d7b2acf8d362742123e4a84e1bf8****
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The list of task IDs to return. You can specify up to 100 IDs. You must specify RootTask and cannot specify this parameter together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is specified, the intersection is returned.
+	// The list of task IDs to return. You can specify up to 100 IDs. You must specify RootTask, and you cannot specify this parameter together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is specified, the intersection is returned.
 	TaskIdListShrink *string `json:"TaskIdList,omitempty" xml:"TaskIdList,omitempty"`
 	// The UUID of the server to query.
 	//
@@ -192,6 +195,10 @@ func (s *ListAgentlessTaskShrinkRequest) GetMachineName() *string {
 
 func (s *ListAgentlessTaskShrinkRequest) GetPageSize() *int32 {
 	return s.PageSize
+}
+
+func (s *ListAgentlessTaskShrinkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ListAgentlessTaskShrinkRequest) GetRootTask() *bool {
@@ -262,6 +269,11 @@ func (s *ListAgentlessTaskShrinkRequest) SetMachineName(v string) *ListAgentless
 
 func (s *ListAgentlessTaskShrinkRequest) SetPageSize(v int32) *ListAgentlessTaskShrinkRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListAgentlessTaskShrinkRequest) SetResourceDirectoryAccountId(v int64) *ListAgentlessTaskShrinkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

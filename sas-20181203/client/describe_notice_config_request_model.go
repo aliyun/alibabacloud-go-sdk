@@ -11,22 +11,32 @@ type iDescribeNoticeConfigRequest interface {
 	GoString() string
 	SetBizType(v string) *DescribeNoticeConfigRequest
 	GetBizType() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeNoticeConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeNoticeConfigRequest
 	GetSourceIp() *string
 }
 
 type DescribeNoticeConfigRequest struct {
-	// Notification configuration type, with values:
+	// The notification configuration type. Valid values:
 	//
-	// - **Default (not provided)**: SMS/Email/Site Message
+	// - **Default (not specified)**: text message, email, and internal message.
 	//
-	// - **cms**: Cloud Monitor Push
+	// - **cms**: CloudMonitor push notifications.
 	//
 	// example:
 	//
 	// cms
 	BizType *string `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The source IP address of the request.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
@@ -46,12 +56,21 @@ func (s *DescribeNoticeConfigRequest) GetBizType() *string {
 	return s.BizType
 }
 
+func (s *DescribeNoticeConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeNoticeConfigRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
 
 func (s *DescribeNoticeConfigRequest) SetBizType(v string) *DescribeNoticeConfigRequest {
 	s.BizType = &v
+	return s
+}
+
+func (s *DescribeNoticeConfigRequest) SetResourceDirectoryAccountId(v int64) *DescribeNoticeConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -19,6 +19,8 @@ type iListK8sAccessInfoRequest interface {
 	GetClusterId() *string
 	SetLang(v string) *ListK8sAccessInfoRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *ListK8sAccessInfoRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListK8sAccessInfoRequest struct {
@@ -61,7 +63,8 @@ type ListK8sAccessInfoRequest struct {
 	// example:
 	//
 	// en
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListK8sAccessInfoRequest) String() string {
@@ -92,6 +95,10 @@ func (s *ListK8sAccessInfoRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *ListK8sAccessInfoRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListK8sAccessInfoRequest) SetAliyunYundunGatewayApiName(v string) *ListK8sAccessInfoRequest {
 	s.AliyunYundunGatewayApiName = &v
 	return s
@@ -114,6 +121,11 @@ func (s *ListK8sAccessInfoRequest) SetClusterId(v string) *ListK8sAccessInfoRequ
 
 func (s *ListK8sAccessInfoRequest) SetLang(v string) *ListK8sAccessInfoRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *ListK8sAccessInfoRequest) SetResourceDirectoryAccountId(v int64) *ListK8sAccessInfoRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

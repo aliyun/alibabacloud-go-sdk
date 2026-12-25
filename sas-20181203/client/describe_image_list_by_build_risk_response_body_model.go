@@ -22,27 +22,27 @@ type iDescribeImageListByBuildRiskResponseBody interface {
 }
 
 type DescribeImageListByBuildRiskResponseBody struct {
-	// The HTTP status code.
+	// The status code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned data.
+	// The response data.
 	Data *DescribeImageListByBuildRiskResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The detailed information about the error code.
+	// The error message.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 52870893-48A7-5A9E-9E05-6253E5B6****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// The status of the API call result. Valid values:
 	//
 	// - **true**: The call was successful.
 	//
@@ -186,7 +186,7 @@ type DescribeImageListByBuildRiskResponseBodyDataList struct {
 	//
 	// 39010****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The timestamp of the most recent scan. Unit: milliseconds.
+	// The timestamp of the latest scan. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -212,11 +212,11 @@ type DescribeImageListByBuildRiskResponseBodyDataList struct {
 	RepoNamespace *string `json:"RepoNamespace,omitempty" xml:"RepoNamespace,omitempty"`
 	// The risk level. Valid values:
 	//
-	// - **high**
+	// - **high**: high risk
 	//
-	// - **medium**
+	// - **medium**: medium risk
 	//
-	// - **low**.
+	// - **low**: low risk
 	//
 	// example:
 	//
@@ -224,11 +224,11 @@ type DescribeImageListByBuildRiskResponseBodyDataList struct {
 	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
 	// The status of the alert event to query. Valid values:
 	//
-	// - **0**: Unhandled.
+	// - **0**: unhandled
 	//
-	// - **1**: Ignored.
+	// - **1**: ignored
 	//
-	// - **2**: False positive.
+	// - **2**: false positive
 	//
 	// example:
 	//
@@ -360,21 +360,21 @@ func (s *DescribeImageListByBuildRiskResponseBodyDataList) Validate() error {
 }
 
 type DescribeImageListByBuildRiskResponseBodyDataPageInfo struct {
-	// The page number of the current page in paging query. Default value: **1**.
+	// The page number Settings for the current page during a paged query with paging. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page in paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned.
+	// The maximum number of entries to return on each page during a paged query with paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
 	//
-	// > Do not leave PageSize empty.
+	// > Specify a value for this parameter.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of returned entries.
 	//
 	// example:
 	//

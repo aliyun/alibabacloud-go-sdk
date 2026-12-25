@@ -16,12 +16,19 @@ type iChangeUserLangRequest interface {
 }
 
 type ChangeUserLangRequest struct {
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Sets the language. Valid values:
 	//
-	// - zh: Chinese.
+	// - zh: Chinese
 	//
-	// - en: English.
+	// - en: English
 	//
 	// example:
 	//

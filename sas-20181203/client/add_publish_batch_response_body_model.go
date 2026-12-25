@@ -16,7 +16,7 @@ type iAddPublishBatchResponseBody interface {
 }
 
 type AddPublishBatchResponseBody struct {
-	// The ID of the release batch.
+	// The ID of the rollout batch.
 	//
 	// example:
 	//

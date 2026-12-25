@@ -13,21 +13,24 @@ type iListMultiUserInstancesRequest interface {
 	GetMaxResults() *int32
 	SetNextToken(v string) *ListMultiUserInstancesRequest
 	GetNextToken() *string
+	SetResourceDirectoryAccountId(v int64) *ListMultiUserInstancesRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListMultiUserInstancesRequest struct {
-	// The number of rows per page for paging. The maximum value is 100. Valid values: 10 to 100. Default value: 10.
+	// The number of entries to return per page. Maximum value: 100. Valid values: 10 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// Used for paging. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.
+	// The token for paged queries. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.
 	//
 	// example:
 	//
 	// CAESGgoSChAKDGNvbXBsZXRlVGltZRABCgQiAggAGAAiQAoJAB4SwmEAAAAACjMDLgAAADFTNzMyZDMwMzAzMDM0NzY3YTZjNjI3NjZmNmU3MjcxNjk3NDY5MzY3MjY4****
-	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	NextToken                  *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListMultiUserInstancesRequest) String() string {
@@ -46,6 +49,10 @@ func (s *ListMultiUserInstancesRequest) GetNextToken() *string {
 	return s.NextToken
 }
 
+func (s *ListMultiUserInstancesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListMultiUserInstancesRequest) SetMaxResults(v int32) *ListMultiUserInstancesRequest {
 	s.MaxResults = &v
 	return s
@@ -53,6 +60,11 @@ func (s *ListMultiUserInstancesRequest) SetMaxResults(v int32) *ListMultiUserIns
 
 func (s *ListMultiUserInstancesRequest) SetNextToken(v string) *ListMultiUserInstancesRequest {
 	s.NextToken = &v
+	return s
+}
+
+func (s *ListMultiUserInstancesRequest) SetResourceDirectoryAccountId(v int64) *ListMultiUserInstancesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

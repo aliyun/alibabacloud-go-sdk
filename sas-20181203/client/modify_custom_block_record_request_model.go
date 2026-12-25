@@ -15,6 +15,8 @@ type iModifyCustomBlockRecordRequest interface {
 	GetBound() *string
 	SetExpireTime(v int64) *ModifyCustomBlockRecordRequest
 	GetExpireTime() *int64
+	SetResourceDirectoryAccountId(v int64) *ModifyCustomBlockRecordRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *ModifyCustomBlockRecordRequest
 	GetResourceOwnerId() *int64
 	SetUuids(v string) *ModifyCustomBlockRecordRequest
@@ -49,8 +51,9 @@ type ModifyCustomBlockRecordRequest struct {
 	// example:
 	//
 	// 1940899881000
-	ExpireTime      *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	ExpireTime                 *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The list of servers.
 	//
 	// This parameter is required.
@@ -81,6 +84,10 @@ func (s *ModifyCustomBlockRecordRequest) GetExpireTime() *int64 {
 	return s.ExpireTime
 }
 
+func (s *ModifyCustomBlockRecordRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyCustomBlockRecordRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -101,6 +108,11 @@ func (s *ModifyCustomBlockRecordRequest) SetBound(v string) *ModifyCustomBlockRe
 
 func (s *ModifyCustomBlockRecordRequest) SetExpireTime(v int64) *ModifyCustomBlockRecordRequest {
 	s.ExpireTime = &v
+	return s
+}
+
+func (s *ModifyCustomBlockRecordRequest) SetResourceDirectoryAccountId(v int64) *ModifyCustomBlockRecordRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

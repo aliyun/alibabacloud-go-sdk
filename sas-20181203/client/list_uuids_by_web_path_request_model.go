@@ -13,6 +13,8 @@ type iListUuidsByWebPathRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *ListUuidsByWebPathRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListUuidsByWebPathRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *ListUuidsByWebPathRequest
 	GetType() *string
 	SetWebPath(v string) *ListUuidsByWebPathRequest
@@ -20,7 +22,7 @@ type iListUuidsByWebPathRequest interface {
 }
 
 type ListUuidsByWebPathRequest struct {
-	// The page number of the current page to display in a paging query.
+	// The page number of the current page in a paging query.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +30,7 @@ type ListUuidsByWebPathRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries to display on each page in a paging query.
+	// The maximum number of entries to return on each page in a paging query.
 	//
 	// This parameter is required.
 	//
@@ -36,11 +38,15 @@ type ListUuidsByWebPathRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The type of the web path. Valid values:
 	//
-	// - **def**: automatically identified by the system
+	// - **def**: Automatically identified by the system.
 	//
-	// - **customize**: manually added.
+	// - **customize**: Manually added.
 	//
 	// example:
 	//
@@ -70,6 +76,10 @@ func (s *ListUuidsByWebPathRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListUuidsByWebPathRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListUuidsByWebPathRequest) GetType() *string {
 	return s.Type
 }
@@ -85,6 +95,11 @@ func (s *ListUuidsByWebPathRequest) SetCurrentPage(v int32) *ListUuidsByWebPathR
 
 func (s *ListUuidsByWebPathRequest) SetPageSize(v int32) *ListUuidsByWebPathRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListUuidsByWebPathRequest) SetResourceDirectoryAccountId(v int64) *ListUuidsByWebPathRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

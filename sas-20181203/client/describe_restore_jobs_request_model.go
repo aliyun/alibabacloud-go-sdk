@@ -15,12 +15,14 @@ type iDescribeRestoreJobsRequest interface {
 	GetMachineRemark() *string
 	SetPageSize(v int32) *DescribeRestoreJobsRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeRestoreJobsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v string) *DescribeRestoreJobsRequest
 	GetStatus() *string
 }
 
 type DescribeRestoreJobsRequest struct {
-	// The number of the page to return. Default value: **1**.
+	// The page number of the page to return. Default value: **1**.
 	//
 	// This parameter is required.
 	//
@@ -28,41 +30,42 @@ type DescribeRestoreJobsRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The unique identifier of the server on which the restoration task is run. For example, you can use the IP address or the name of the server.
+	// The identifier of the server on which the anti-ransomware restoration task is executed, such as the IP address or name of the server.
 	//
 	// example:
 	//
 	// 1.1.XX.XX
 	MachineRemark *string `json:"MachineRemark,omitempty" xml:"MachineRemark,omitempty"`
-	// The number of entries to return on each page. Default value: **10**.
+	// The number of restoration tasks displayed on each page. Default value: **10**, which indicates that 10 restoration tasks are displayed per page.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 10
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The status of the restoration task. Valid values:
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The restoration status. Valid values:
 	//
-	// 	- **RUNNING**: The task is running.
+	// - **RUNNING**: The restoration task is running.
 	//
-	// 	- **COMPLETE**: The task is complete.
+	// - **COMPLETE**: The restoration task is completed.
 	//
-	// 	- **FAILED**: The task fails.
+	// - **FAILED**: The restoration task failed.
 	//
-	// 	- **CANCELING**: The task is being canceled.
+	// - **CANCELING**: The restoration task is being canceled.
 	//
-	// 	- **CANCELED**: The task is canceled.
+	// - **CANCELED**: The restoration task is canceled.
 	//
-	// 	- **PARTIAL_COMPLETE**: The task is partially successful.
+	// - **PARTIAL_COMPLETE**: The restoration task is partially completed.
 	//
-	// 	- **CREATED**: The task is created but is not run.
+	// - **CREATED**: The restoration task is created but has not started.
 	//
-	// 	- **EXPIRED**: The task is not updated.
+	// - **EXPIRED**: The restoration task is not updated.
 	//
-	// 	- **QUEUED**: The task is waiting to be run.
+	// - **QUEUED**: The restoration task is queued.
 	//
-	// 	- **CLIENT_DELETED**: The task fails because the anti-ransomware agent is uninstalled.
+	// - **CLIENT_DELETED**: The anti-ransomware client is deleted, and the task failed.
 	//
 	// example:
 	//
@@ -90,6 +93,10 @@ func (s *DescribeRestoreJobsRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeRestoreJobsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeRestoreJobsRequest) GetStatus() *string {
 	return s.Status
 }
@@ -106,6 +113,11 @@ func (s *DescribeRestoreJobsRequest) SetMachineRemark(v string) *DescribeRestore
 
 func (s *DescribeRestoreJobsRequest) SetPageSize(v int32) *DescribeRestoreJobsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeRestoreJobsRequest) SetResourceDirectoryAccountId(v int64) *DescribeRestoreJobsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

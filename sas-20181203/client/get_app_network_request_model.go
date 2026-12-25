@@ -13,6 +13,8 @@ type iGetAppNetworkRequest interface {
 	GetClusterId() *string
 	SetEndTime(v int64) *GetAppNetworkRequest
 	GetEndTime() *int64
+	SetResourceDirectoryAccountId(v int64) *GetAppNetworkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStartTime(v int64) *GetAppNetworkRequest
 	GetStartTime() *int64
 }
@@ -28,17 +30,18 @@ type GetAppNetworkRequest struct {
 	//
 	// cf77xxx
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The timestamp of the end time. Unit: milliseconds.
+	// The end timestamp. Unit: milliseconds.
 	//
-	// > Both **StartTime*	- and **EndTime*	- are required. **StartTime*	- must be earlier than **EndTime**, and the interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
+	// > Both **StartTime*	- and **EndTime*	- are required, and **StartTime*	- must be earlier than **EndTime**. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
 	//
 	// example:
 	//
 	// 1650470399999
-	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The timestamp of the start time. Unit: milliseconds.
+	EndTime                    *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The start timestamp. Unit: milliseconds.
 	//
-	// > Both **StartTime*	- and **EndTime*	- are required. **StartTime*	- must be earlier than **EndTime**, and the interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
+	// > Both **StartTime*	- and **EndTime*	- are required, and **StartTime*	- must be earlier than **EndTime**. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
 	//
 	// example:
 	//
@@ -62,6 +65,10 @@ func (s *GetAppNetworkRequest) GetEndTime() *int64 {
 	return s.EndTime
 }
 
+func (s *GetAppNetworkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetAppNetworkRequest) GetStartTime() *int64 {
 	return s.StartTime
 }
@@ -73,6 +80,11 @@ func (s *GetAppNetworkRequest) SetClusterId(v string) *GetAppNetworkRequest {
 
 func (s *GetAppNetworkRequest) SetEndTime(v int64) *GetAppNetworkRequest {
 	s.EndTime = &v
+	return s
+}
+
+func (s *GetAppNetworkRequest) SetResourceDirectoryAccountId(v int64) *GetAppNetworkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

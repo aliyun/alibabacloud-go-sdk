@@ -13,32 +13,38 @@ type iListOssBucketRequest interface {
 	GetBucketName() *string
 	SetLang(v string) *ListOssBucketRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *ListOssBucketRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *ListOssBucketRequest
 	GetSource() *string
 }
 
 type ListOssBucketRequest struct {
-	// The bucket name.
+	// The name of the bucket.
 	//
 	// example:
 	//
 	// iboxpublic****
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The language type for requests and responses. Default value: **zh**. Valid values:
+	// Specifies the language type for requests and response messages. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The business source. Valid values:
 	//
-	// - **OSS**: OSS
+	// - **OSS**: OSS.
 	//
-	// - **NAS**: NAS
+	// - **NAS**: NAS.
 	//
 	// example:
 	//
@@ -62,6 +68,10 @@ func (s *ListOssBucketRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *ListOssBucketRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListOssBucketRequest) GetSource() *string {
 	return s.Source
 }
@@ -73,6 +83,11 @@ func (s *ListOssBucketRequest) SetBucketName(v string) *ListOssBucketRequest {
 
 func (s *ListOssBucketRequest) SetLang(v string) *ListOssBucketRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *ListOssBucketRequest) SetResourceDirectoryAccountId(v int64) *ListOssBucketRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

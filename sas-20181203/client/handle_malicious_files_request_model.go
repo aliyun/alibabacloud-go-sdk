@@ -13,6 +13,8 @@ type iHandleMaliciousFilesRequest interface {
 	GetFileIdList() []*int64
 	SetOperation(v string) *HandleMaliciousFilesRequest
 	GetOperation() *string
+	SetResourceDirectoryAccountId(v int64) *HandleMaliciousFilesRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type HandleMaliciousFilesRequest struct {
@@ -24,14 +26,15 @@ type HandleMaliciousFilesRequest struct {
 	FileIdList []*int64 `json:"FileIdList,omitempty" xml:"FileIdList,omitempty" type:"Repeated"`
 	// The type of the operation. Valid values:
 	//
-	// - addWhitelist: Adds the security alerts to the whitelist.
+	// - addWhitelist: Adds the alerts to the whitelist.
 	//
-	// - offWhitelist: Removes the security alerts from the whitelist.
+	// - offWhitelist: Removes the alerts from the whitelist.
 	//
 	// example:
 	//
 	// addWhitelist
-	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
+	Operation                  *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s HandleMaliciousFilesRequest) String() string {
@@ -50,6 +53,10 @@ func (s *HandleMaliciousFilesRequest) GetOperation() *string {
 	return s.Operation
 }
 
+func (s *HandleMaliciousFilesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *HandleMaliciousFilesRequest) SetFileIdList(v []*int64) *HandleMaliciousFilesRequest {
 	s.FileIdList = v
 	return s
@@ -57,6 +64,11 @@ func (s *HandleMaliciousFilesRequest) SetFileIdList(v []*int64) *HandleMalicious
 
 func (s *HandleMaliciousFilesRequest) SetOperation(v string) *HandleMaliciousFilesRequest {
 	s.Operation = &v
+	return s
+}
+
+func (s *HandleMaliciousFilesRequest) SetResourceDirectoryAccountId(v int64) *HandleMaliciousFilesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

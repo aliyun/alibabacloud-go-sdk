@@ -23,6 +23,8 @@ type iListOssBucketScanInfoRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *ListOssBucketScanInfoRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListOssBucketScanInfoRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *ListOssBucketScanInfoRequest
 	GetSource() *string
 	SetStatus(v int32) *ListOssBucketScanInfoRequest
@@ -36,7 +38,7 @@ type ListOssBucketScanInfoRequest struct {
 	//
 	// iboxpublic****
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The page number of the current page in a paged query.
+	// The page number of the current page in a paging query.
 	//
 	// This parameter is required.
 	//
@@ -44,13 +46,13 @@ type ListOssBucketScanInfoRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The bucket name for fuzzy match.
+	// The bucket name for fuzzy matching.
 	//
 	// example:
 	//
 	// test
 	FuzzBucketName *string `json:"FuzzBucketName,omitempty" xml:"FuzzBucketName,omitempty"`
-	// The NAS file system name for fuzzy match.
+	// The NAS file system name for fuzzy matching.
 	//
 	// example:
 	//
@@ -60,13 +62,13 @@ type ListOssBucketScanInfoRequest struct {
 	//
 	// - **0**: No risks detected.
 	//
-	// - **1**: Risky files exist.
+	// - **1**: Risky files detected.
 	//
 	// example:
 	//
 	// 1
 	HasRisk *int32 `json:"HasRisk,omitempty" xml:"HasRisk,omitempty"`
-	// The language type of the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -76,14 +78,15 @@ type ListOssBucketScanInfoRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page in a paged query.
+	// The maximum number of entries to return per page in a paging query.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The business source. Valid values:
 	//
 	// - **OSS**: OSS
@@ -146,6 +149,10 @@ func (s *ListOssBucketScanInfoRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListOssBucketScanInfoRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListOssBucketScanInfoRequest) GetSource() *string {
 	return s.Source
 }
@@ -186,6 +193,11 @@ func (s *ListOssBucketScanInfoRequest) SetLang(v string) *ListOssBucketScanInfoR
 
 func (s *ListOssBucketScanInfoRequest) SetPageSize(v int32) *ListOssBucketScanInfoRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListOssBucketScanInfoRequest) SetResourceDirectoryAccountId(v int64) *ListOssBucketScanInfoRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

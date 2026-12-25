@@ -23,6 +23,8 @@ type iListAttackPathEventRequest interface {
 	GetPathNameDesc() *string
 	SetPathType(v string) *ListAttackPathEventRequest
 	GetPathType() *string
+	SetResourceDirectoryAccountId(v int64) *ListAttackPathEventRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevelList(v []*string) *ListAttackPathEventRequest
 	GetRiskLevelList() []*string
 	SetStartTime(v int64) *ListAttackPathEventRequest
@@ -75,7 +77,8 @@ type ListAttackPathEventRequest struct {
 	// example:
 	//
 	// role_escalation
-	PathType *string `json:"PathType,omitempty" xml:"PathType,omitempty"`
+	PathType                   *string `json:"PathType,omitempty" xml:"PathType,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of risk levels.
 	RiskLevelList []*string `json:"RiskLevelList,omitempty" xml:"RiskLevelList,omitempty" type:"Repeated"`
 	// The timestamp of the start time. Unit: milliseconds.
@@ -122,6 +125,10 @@ func (s *ListAttackPathEventRequest) GetPathType() *string {
 	return s.PathType
 }
 
+func (s *ListAttackPathEventRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListAttackPathEventRequest) GetRiskLevelList() []*string {
 	return s.RiskLevelList
 }
@@ -162,6 +169,11 @@ func (s *ListAttackPathEventRequest) SetPathNameDesc(v string) *ListAttackPathEv
 
 func (s *ListAttackPathEventRequest) SetPathType(v string) *ListAttackPathEventRequest {
 	s.PathType = &v
+	return s
+}
+
+func (s *ListAttackPathEventRequest) SetResourceDirectoryAccountId(v int64) *ListAttackPathEventRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

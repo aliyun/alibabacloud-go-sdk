@@ -11,6 +11,8 @@ type iGenerateClusterScannerWebhookYamlRequest interface {
 	GoString() string
 	SetClusterId(v string) *GenerateClusterScannerWebhookYamlRequest
 	GetClusterId() *string
+	SetResourceDirectoryAccountId(v int64) *GenerateClusterScannerWebhookYamlRequest
+	GetResourceDirectoryAccountId() *int64
 	SetWebhookOpen(v int32) *GenerateClusterScannerWebhookYamlRequest
 	GetWebhookOpen() *int32
 }
@@ -27,7 +29,8 @@ type GenerateClusterScannerWebhookYamlRequest struct {
 	// example:
 	//
 	// c3aaf6c8085f84791882eef200cd2****
-	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	ClusterId                  *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Specifies whether incremental scanning is enabled. Valid values:
 	//
 	// - **0**: Disabled.
@@ -52,12 +55,21 @@ func (s *GenerateClusterScannerWebhookYamlRequest) GetClusterId() *string {
 	return s.ClusterId
 }
 
+func (s *GenerateClusterScannerWebhookYamlRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GenerateClusterScannerWebhookYamlRequest) GetWebhookOpen() *int32 {
 	return s.WebhookOpen
 }
 
 func (s *GenerateClusterScannerWebhookYamlRequest) SetClusterId(v string) *GenerateClusterScannerWebhookYamlRequest {
 	s.ClusterId = &v
+	return s
+}
+
+func (s *GenerateClusterScannerWebhookYamlRequest) SetResourceDirectoryAccountId(v int64) *GenerateClusterScannerWebhookYamlRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

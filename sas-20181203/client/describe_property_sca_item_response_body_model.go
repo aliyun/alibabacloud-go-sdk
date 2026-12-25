@@ -20,9 +20,9 @@ type iDescribePropertyScaItemResponseBody interface {
 type DescribePropertyScaItemResponseBody struct {
 	// The pagination information.
 	PageInfo *DescribePropertyScaItemResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// An array that consists of the information about middleware fingerprints.
+	// The middleware Asset Fingerprints entries.
 	PropertyItems []*DescribePropertyScaItemResponseBodyPropertyItems `json:"PropertyItems,omitempty" xml:"PropertyItems,omitempty" type:"Repeated"`
-	// The ID of the request, which is used to locate and troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -84,25 +84,25 @@ func (s *DescribePropertyScaItemResponseBody) Validate() error {
 }
 
 type DescribePropertyScaItemResponseBodyPageInfo struct {
-	// The number of entries returned on the current page.
+	// The number of middleware Asset Fingerprints entries returned on the current page.
 	//
 	// example:
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the returned page.
+	// The current page number during paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries returned per page.
+	// The number of middleware Asset Fingerprints entries returned on each page during paging in a paged query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of middleware Asset Fingerprints entries returned.
 	//
 	// example:
 	//
@@ -161,25 +161,25 @@ func (s *DescribePropertyScaItemResponseBodyPageInfo) Validate() error {
 type DescribePropertyScaItemResponseBodyPropertyItems struct {
 	// The type of the middleware, database, or web service. Valid values:
 	//
-	// 	- **system_service**: system service
+	// - **system_service**: system service
 	//
-	// 	- **software_library**: software library
+	// - **software_library**: software library
 	//
-	// 	- **docker_component**: container component
+	// - **docker_component**: container component
 	//
-	// 	- **database**: database
+	// - **database**: database
 	//
-	// 	- **web_container**: web container
+	// - **web_container**: web container
 	//
-	// 	- **jar**: JAR package
+	// - **jar**: JAR package
 	//
-	// 	- **web_framework**: web framework
+	// - **web_framework**: web framework
 	//
 	// example:
 	//
 	// docker_component
 	BizType *string `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The number of servers on which the middleware is run.
+	// The number of servers associated with the middleware.
 	//
 	// example:
 	//

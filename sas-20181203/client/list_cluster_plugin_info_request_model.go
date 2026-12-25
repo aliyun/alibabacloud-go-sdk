@@ -15,18 +15,20 @@ type iListClusterPluginInfoRequest interface {
 	GetLang() *string
 	SetPluginName(v string) *ListClusterPluginInfoRequest
 	GetPluginName() *string
+	SetResourceDirectoryAccountId(v int64) *ListClusterPluginInfoRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListClusterPluginInfoRequest struct {
-	// The cluster IDs.
+	// The list of cluster IDs.
 	//
 	// This parameter is required.
 	ClusterIds []*string `json:"ClusterIds,omitempty" xml:"ClusterIds,omitempty" type:"Repeated"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
@@ -38,6 +40,14 @@ type ListClusterPluginInfoRequest struct {
 	//
 	// alihips
 	PluginName *string `json:"PluginName,omitempty" xml:"PluginName,omitempty"`
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListClusterPluginInfoRequest) String() string {
@@ -60,6 +70,10 @@ func (s *ListClusterPluginInfoRequest) GetPluginName() *string {
 	return s.PluginName
 }
 
+func (s *ListClusterPluginInfoRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListClusterPluginInfoRequest) SetClusterIds(v []*string) *ListClusterPluginInfoRequest {
 	s.ClusterIds = v
 	return s
@@ -72,6 +86,11 @@ func (s *ListClusterPluginInfoRequest) SetLang(v string) *ListClusterPluginInfoR
 
 func (s *ListClusterPluginInfoRequest) SetPluginName(v string) *ListClusterPluginInfoRequest {
 	s.PluginName = &v
+	return s
+}
+
+func (s *ListClusterPluginInfoRequest) SetResourceDirectoryAccountId(v int64) *ListClusterPluginInfoRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

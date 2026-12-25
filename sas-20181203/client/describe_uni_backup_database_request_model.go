@@ -19,24 +19,26 @@ type iDescribeUniBackupDatabaseRequest interface {
 	GetPageSize() *int32
 	SetQueryType(v string) *DescribeUniBackupDatabaseRequest
 	GetQueryType() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeUniBackupDatabaseRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUniRegionId(v string) *DescribeUniBackupDatabaseRequest
 	GetUniRegionId() *string
 }
 
 type DescribeUniBackupDatabaseRequest struct {
-	// The page number of the page to return. Default value: **1**, which indicates the first page.
+	// The page number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The type of the database. Valid values:
+	// The database type. Valid values:
 	//
 	// - **MYSQL**
 	//
 	// - **MSSQL**
 	//
-	// - **Oracle**.
+	// - **Oracle**
 	//
 	// example:
 	//
@@ -48,24 +50,25 @@ type DescribeUniBackupDatabaseRequest struct {
 	//
 	// test
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page by default.
+	// The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
 	//
-	// > Do not leave PageSize empty.
+	// > Specify a value for this parameter.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The query type for the database. Valid values:
+	// The database query type. Valid values:
 	//
-	// - **create**: create
+	// - **create**: creation
 	//
-	// - **restore**: restore.
+	// - **restore**: restoration
 	//
 	// example:
 	//
 	// create
-	QueryType *string `json:"QueryType,omitempty" xml:"QueryType,omitempty"`
+	QueryType                  *string `json:"QueryType,omitempty" xml:"QueryType,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The region ID of the database server.
 	//
 	// example:
@@ -102,6 +105,10 @@ func (s *DescribeUniBackupDatabaseRequest) GetQueryType() *string {
 	return s.QueryType
 }
 
+func (s *DescribeUniBackupDatabaseRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeUniBackupDatabaseRequest) GetUniRegionId() *string {
 	return s.UniRegionId
 }
@@ -128,6 +135,11 @@ func (s *DescribeUniBackupDatabaseRequest) SetPageSize(v int32) *DescribeUniBack
 
 func (s *DescribeUniBackupDatabaseRequest) SetQueryType(v string) *DescribeUniBackupDatabaseRequest {
 	s.QueryType = &v
+	return s
+}
+
+func (s *DescribeUniBackupDatabaseRequest) SetResourceDirectoryAccountId(v int64) *DescribeUniBackupDatabaseRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

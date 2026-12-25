@@ -15,6 +15,8 @@ type iHandleSimilarMaliciousFilesRequest interface {
 	GetLang() *string
 	SetOperation(v string) *HandleSimilarMaliciousFilesRequest
 	GetOperation() *string
+	SetResourceDirectoryAccountId(v int64) *HandleSimilarMaliciousFilesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanRange(v string) *HandleSimilarMaliciousFilesRequest
 	GetScanRange() *string
 	SetScenario(v string) *HandleSimilarMaliciousFilesRequest
@@ -30,7 +32,7 @@ type HandleSimilarMaliciousFilesRequest struct {
 	//
 	// 123
 	EventId *int64 `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// The language of the request and response. Valid values:
+	// The language of the request and response messages. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -42,13 +44,13 @@ type HandleSimilarMaliciousFilesRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The handling action. Valid values:
 	//
-	// - addWhitelist: Adds the alert to the whitelist.
+	// - addWhitelist: Adds to the whitelist.
 	//
-	// - offWhitelist: Removes the alert from the whitelist.
+	// - offWhitelist: Removes from the whitelist.
 	//
-	// - offline_handled: Marks the alert as handled offline.
+	// - offline_handled: Handled offline.
 	//
-	// - mark_mis_info: Submits the alert as a false positive.
+	// - mark_mis_info: Submits as a false positive.
 	//
 	// - ignore: Ignores the alert.
 	//
@@ -57,8 +59,9 @@ type HandleSimilarMaliciousFilesRequest struct {
 	// example:
 	//
 	// ignore
-	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	// The file source. Valid values:
+	Operation                  *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source of the file. Valid values:
 	//
 	// - agentless: Host detection.
 	//
@@ -72,9 +75,9 @@ type HandleSimilarMaliciousFilesRequest struct {
 	ScanRange *string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty"`
 	// The scenario for batch processing. Valid values:
 	//
-	// - same_file_md5: The same file MD5.
+	// - same_file_md5: Same file MD5.
 	//
-	// - default: The same alerting type. This is the default value.
+	// - default: Same alerting type. This is the default value.
 	//
 	// example:
 	//
@@ -102,6 +105,10 @@ func (s *HandleSimilarMaliciousFilesRequest) GetOperation() *string {
 	return s.Operation
 }
 
+func (s *HandleSimilarMaliciousFilesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *HandleSimilarMaliciousFilesRequest) GetScanRange() *string {
 	return s.ScanRange
 }
@@ -122,6 +129,11 @@ func (s *HandleSimilarMaliciousFilesRequest) SetLang(v string) *HandleSimilarMal
 
 func (s *HandleSimilarMaliciousFilesRequest) SetOperation(v string) *HandleSimilarMaliciousFilesRequest {
 	s.Operation = &v
+	return s
+}
+
+func (s *HandleSimilarMaliciousFilesRequest) SetResourceDirectoryAccountId(v int64) *HandleSimilarMaliciousFilesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

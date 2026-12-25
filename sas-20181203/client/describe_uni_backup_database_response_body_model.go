@@ -18,11 +18,11 @@ type iDescribeUniBackupDatabaseResponseBody interface {
 }
 
 type DescribeUniBackupDatabaseResponseBody struct {
-	// The list of database details.
+	// The list of databases.
 	DatabaseList []*DescribeUniBackupDatabaseResponseBodyDatabaseList `json:"DatabaseList,omitempty" xml:"DatabaseList,omitempty" type:"Repeated"`
 	// The pagination information.
 	PageInfo *DescribeUniBackupDatabaseResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -86,47 +86,47 @@ func (s *DescribeUniBackupDatabaseResponseBody) Validate() error {
 type DescribeUniBackupDatabaseResponseBodyDatabaseList struct {
 	// The status of the database client agent. Valid values:
 	//
-	// - **UNKNOWN**: unknown.
+	// - **UNKNOWN**: unknown
 	//
-	// - **INSTALLED**: installed.
+	// - **INSTALLED**: installed
 	//
-	// - **INSTALL_FAILED**: installation failed.
+	// - **INSTALL_FAILED**: installation failed
 	//
-	// - **UNINSTALL_FAILED**: uninstallation failed.
+	// - **UNINSTALL_FAILED**: uninstallation failed
 	//
 	// example:
 	//
 	// INSTALLED
 	AgentStatus *string `json:"AgentStatus,omitempty" xml:"AgentStatus,omitempty"`
-	// The method used to create the database. Valid values:
+	// The product that created the database. Valid values:
 	//
-	// - **HBR**: Cloud Backup.
+	// - **HBR**: Cloud Backup
 	//
-	// - **AEGIS**: Security Center.
+	// - **AEGIS**: Security Center
 	//
 	// example:
 	//
 	// AEGIS
 	CreatedByProduct *string `json:"CreatedByProduct,omitempty" xml:"CreatedByProduct,omitempty"`
-	// The name of the database.
+	// The database name.
 	//
 	// example:
 	//
 	// apns_tt180
 	DatabaseName *string `json:"DatabaseName,omitempty" xml:"DatabaseName,omitempty"`
-	// The type of the database. Valid values:
+	// The database type. Valid values:
 	//
 	// - **MYSQL**
 	//
 	// - **MSSQL**
 	//
-	// - **Oracle**.
+	// - **Oracle**
 	//
 	// example:
 	//
 	// MYSQL
 	DatabaseType *string `json:"DatabaseType,omitempty" xml:"DatabaseType,omitempty"`
-	// The version of the database.
+	// The database version.
 	//
 	// example:
 	//
@@ -144,7 +144,7 @@ type DescribeUniBackupDatabaseResponseBodyDatabaseList struct {
 	//
 	// sql-test-001
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The unique identifier of the database backup client on the server.
+	// The UUID of the database backup client on the server.
 	//
 	// example:
 	//
@@ -156,11 +156,11 @@ type DescribeUniBackupDatabaseResponseBodyDatabaseList struct {
 	//
 	// 123
 	PolicyId *int64 `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-	// The instance status of the ECS instance. Valid values:
+	// The ECS instance status. Valid values:
 	//
-	// - **Stopped**: stopped.
+	// - **Stopped**: stopped
 	//
-	// - **Running**: running.
+	// - **Running**: running
 	//
 	// example:
 	//
@@ -271,25 +271,25 @@ func (s *DescribeUniBackupDatabaseResponseBodyDatabaseList) Validate() error {
 }
 
 type DescribeUniBackupDatabaseResponseBodyPageInfo struct {
-	// The number of databases on the current page.
+	// The number of databases returned on the current page.
 	//
 	// example:
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page in a paging query.
+	// The current page number in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of databases per page in a paging query.
+	// The number of databases returned per page in a paging query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of databases.
+	// The total number of databases returned.
 	//
 	// example:
 	//

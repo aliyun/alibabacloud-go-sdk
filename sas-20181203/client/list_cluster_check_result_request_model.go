@@ -19,6 +19,8 @@ type iListClusterCheckResultRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *ListClusterCheckResultRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListClusterCheckResultRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevels(v []*string) *ListClusterCheckResultRequest
 	GetRiskLevels() []*string
 	SetSortType(v string) *ListClusterCheckResultRequest
@@ -42,7 +44,7 @@ type ListClusterCheckResultRequest struct {
 	//
 	// c3aaf6c8085f84791882eef200cd2****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// Specifies the page number of the current page during paging in a paged query. Default value: **1**.
+	// Specifies the current page number for paging in a paged query. Default value: **1**.
 	//
 	// example:
 	//
@@ -60,12 +62,18 @@ type ListClusterCheckResultRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The Settings for paging specify the number of records to return on each page in a paged query. Default value: **20**, which indicates that 20 records are displayed on each page.
+	// The Settings for paging. Specifies the record count to return on each page in a paged query. Default value: **20**, which indicates that 20 records are displayed on each page.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of risk levels.
 	RiskLevels []*string `json:"RiskLevels,omitempty" xml:"RiskLevels,omitempty" type:"Repeated"`
 	// The custom sort type. Valid values:
@@ -110,6 +118,10 @@ func (s *ListClusterCheckResultRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListClusterCheckResultRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListClusterCheckResultRequest) GetRiskLevels() []*string {
 	return s.RiskLevels
 }
@@ -144,6 +156,11 @@ func (s *ListClusterCheckResultRequest) SetLang(v string) *ListClusterCheckResul
 
 func (s *ListClusterCheckResultRequest) SetPageSize(v int32) *ListClusterCheckResultRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListClusterCheckResultRequest) SetResourceDirectoryAccountId(v int64) *ListClusterCheckResultRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

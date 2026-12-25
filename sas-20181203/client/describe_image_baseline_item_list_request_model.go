@@ -21,6 +21,8 @@ type iDescribeImageBaselineItemListRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribeImageBaselineItemListRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeImageBaselineItemListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanRange(v []*string) *DescribeImageBaselineItemListRequest
 	GetScanRange() []*string
 	SetStatus(v string) *DescribeImageBaselineItemListRequest
@@ -71,7 +73,8 @@ type DescribeImageBaselineItemListRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The scan scope collection.
 	ScanRange []*string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty" type:"Repeated"`
 	// The fix status of the baseline risk. Valid values:
@@ -124,6 +127,10 @@ func (s *DescribeImageBaselineItemListRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeImageBaselineItemListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageBaselineItemListRequest) GetScanRange() []*string {
 	return s.ScanRange
 }
@@ -163,6 +170,11 @@ func (s *DescribeImageBaselineItemListRequest) SetLang(v string) *DescribeImageB
 
 func (s *DescribeImageBaselineItemListRequest) SetPageSize(v int32) *DescribeImageBaselineItemListRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeImageBaselineItemListRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageBaselineItemListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

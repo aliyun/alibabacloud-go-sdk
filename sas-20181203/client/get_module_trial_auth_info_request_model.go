@@ -13,29 +13,32 @@ type iGetModuleTrialAuthInfoRequest interface {
 	GetLang() *string
 	SetModuleCode(v string) *GetModuleTrialAuthInfoRequest
 	GetModuleCode() *string
+	SetResourceDirectoryAccountId(v int64) *GetModuleTrialAuthInfoRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetModuleTrialAuthInfoRequest struct {
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// 	- **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The code of the feature. Valid values:
+	// The module code. Valid values:
 	//
-	// 	- **vulFix**: vulnerability fixing.
+	// - **vulFix**: Vulnerability fixing.
 	//
-	// 	- **cloudSiem**: threat analysis and response.
+	// - **cloudSiem**: Threat detection and response.
 	//
 	// example:
 	//
 	// vulFix
-	ModuleCode *string `json:"ModuleCode,omitempty" xml:"ModuleCode,omitempty"`
+	ModuleCode                 *string `json:"ModuleCode,omitempty" xml:"ModuleCode,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetModuleTrialAuthInfoRequest) String() string {
@@ -54,6 +57,10 @@ func (s *GetModuleTrialAuthInfoRequest) GetModuleCode() *string {
 	return s.ModuleCode
 }
 
+func (s *GetModuleTrialAuthInfoRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetModuleTrialAuthInfoRequest) SetLang(v string) *GetModuleTrialAuthInfoRequest {
 	s.Lang = &v
 	return s
@@ -61,6 +68,11 @@ func (s *GetModuleTrialAuthInfoRequest) SetLang(v string) *GetModuleTrialAuthInf
 
 func (s *GetModuleTrialAuthInfoRequest) SetModuleCode(v string) *GetModuleTrialAuthInfoRequest {
 	s.ModuleCode = &v
+	return s
+}
+
+func (s *GetModuleTrialAuthInfoRequest) SetResourceDirectoryAccountId(v int64) *GetModuleTrialAuthInfoRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

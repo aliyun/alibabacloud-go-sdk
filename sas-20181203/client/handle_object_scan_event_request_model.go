@@ -19,6 +19,8 @@ type iHandleObjectScanEventRequest interface {
 	GetLang() *string
 	SetRemark(v string) *HandleObjectScanEventRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *HandleObjectScanEventRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleConditionList(v []*HandleObjectScanEventRequestRuleConditionList) *HandleObjectScanEventRequest
 	GetRuleConditionList() []*HandleObjectScanEventRequestRuleConditionList
 	SetStatus(v int32) *HandleObjectScanEventRequest
@@ -26,25 +28,25 @@ type iHandleObjectScanEventRequest interface {
 }
 
 type HandleObjectScanEventRequest struct {
-	// The type for batch handling of similar alerts. Valid values:
+	// The batch processing type for similar alerts. Valid values:
 	//
-	// - **sha256**: by file content.
+	// - **sha256**: By file content.
 	//
-	// - **eventName**: by alert name.
+	// - **eventName**: By alert name.
 	//
 	// example:
 	//
 	// sha256
 	BatchType *string `json:"BatchType,omitempty" xml:"BatchType,omitempty"`
-	// The event ID. You must specify at least one of EventId and EventIdList to identify the target scan events to handle.
+	// The event ID. You must specify at least one of the EventId and EventIdList parameters to identify the target scan event to process.
 	//
 	// example:
 	//
 	// 81****
 	EventId *string `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// The list of event IDs. You must specify at least one of EventId and EventIdList to identify the target scan events to handle.
+	// The list of event IDs. You must specify at least one of the EventId and EventIdList parameters to identify the target scan event to process.
 	EventIdList []*int64 `json:"EventIdList,omitempty" xml:"EventIdList,omitempty" type:"Repeated"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -54,19 +56,20 @@ type HandleObjectScanEventRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The remarks.
+	// The remark.
 	//
 	// example:
 	//
 	// test
-	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The list of whitelisting rules. This parameter takes effect only when the alert is whitelisted.
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The list of whitelist rules. This parameter is valid only when the alert is whitelisted.
 	RuleConditionList []*HandleObjectScanEventRequestRuleConditionList `json:"RuleConditionList,omitempty" xml:"RuleConditionList,omitempty" type:"Repeated"`
 	// The target status. Valid values:
 	//
-	// - **0**: Unhandled.
+	// - **0**: Unprocessed.
 	//
-	// - **1**: Manually handled.
+	// - **1**: Manually processed.
 	//
 	// - **2**: Whitelisted.
 	//
@@ -108,6 +111,10 @@ func (s *HandleObjectScanEventRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *HandleObjectScanEventRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *HandleObjectScanEventRequest) GetRuleConditionList() []*HandleObjectScanEventRequestRuleConditionList {
 	return s.RuleConditionList
 }
@@ -141,6 +148,11 @@ func (s *HandleObjectScanEventRequest) SetRemark(v string) *HandleObjectScanEven
 	return s
 }
 
+func (s *HandleObjectScanEventRequest) SetResourceDirectoryAccountId(v int64) *HandleObjectScanEventRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
+}
+
 func (s *HandleObjectScanEventRequest) SetRuleConditionList(v []*HandleObjectScanEventRequestRuleConditionList) *HandleObjectScanEventRequest {
 	s.RuleConditionList = v
 	return s
@@ -165,15 +177,15 @@ func (s *HandleObjectScanEventRequest) Validate() error {
 }
 
 type HandleObjectScanEventRequestRuleConditionList struct {
-	// The whitelisting field. Valid values:
+	// The whitelist field. Valid values:
 	//
-	// - **ossKey**: file path.
+	// - **ossKey**: File path.
 	//
-	// - **bucketName**: bucket name.
+	// - **bucketName**: Bucket name.
 	//
-	// - **md5**: file MD5.
+	// - **md5**: File MD5.
 	//
-	// - **sha256**: file SHA-256.
+	// - **sha256**: File SHA-256.
 	//
 	// example:
 	//
@@ -181,15 +193,15 @@ type HandleObjectScanEventRequestRuleConditionList struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The operator. Valid values:
 	//
-	// - **contains**: contains.
+	// - **contains**: Contains.
 	//
-	// - **not_contains**: does not contain.
+	// - **not_contains**: Does not contain.
 	//
-	// - **str_equal**: equals.
+	// - **str_equal**: Equals.
 	//
-	// - **str_not_equal**: does not equal.
+	// - **str_not_equal**: Does not equal.
 	//
-	// - **regex**: regular expression.
+	// - **regex**: Regular expression.
 	//
 	// example:
 	//

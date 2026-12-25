@@ -13,6 +13,8 @@ type iGetAttackEventDetailRequest interface {
 	GetId() *string
 	SetLang(v string) *GetAttackEventDetailRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetAttackEventDetailRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetAttackEventDetailRequest struct {
@@ -31,7 +33,8 @@ type GetAttackEventDetailRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetAttackEventDetailRequest) String() string {
@@ -50,6 +53,10 @@ func (s *GetAttackEventDetailRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetAttackEventDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetAttackEventDetailRequest) SetId(v string) *GetAttackEventDetailRequest {
 	s.Id = &v
 	return s
@@ -57,6 +64,11 @@ func (s *GetAttackEventDetailRequest) SetId(v string) *GetAttackEventDetailReque
 
 func (s *GetAttackEventDetailRequest) SetLang(v string) *GetAttackEventDetailRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetAttackEventDetailRequest) SetResourceDirectoryAccountId(v int64) *GetAttackEventDetailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

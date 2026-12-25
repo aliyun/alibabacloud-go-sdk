@@ -20,7 +20,7 @@ type iDescribePropertyProcItemResponseBody interface {
 type DescribePropertyProcItemResponseBody struct {
 	// The pagination information.
 	PageInfo *DescribePropertyProcItemResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// An array that consists of the processes returned.
+	// The process information.
 	PropertyItems []*DescribePropertyProcItemResponseBodyPropertyItems `json:"PropertyItems,omitempty" xml:"PropertyItems,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//
@@ -84,25 +84,25 @@ func (s *DescribePropertyProcItemResponseBody) Validate() error {
 }
 
 type DescribePropertyProcItemResponseBodyPageInfo struct {
-	// The number of entries returned on the current page.
+	// The number of entries returned on the current page for a paging query.
 	//
 	// example:
 	//
 	// 5
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the returned page.
+	// The current page number for a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries returned per page.
+	// The maximum number of entries to return per page for a paging query.
 	//
 	// example:
 	//
 	// 5
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -159,13 +159,13 @@ func (s *DescribePropertyProcItemResponseBodyPageInfo) Validate() error {
 }
 
 type DescribePropertyProcItemResponseBodyPropertyItems struct {
-	// The number of servers on which the process runs.
+	// The number of servers that run the process.
 	//
 	// example:
 	//
 	// 8888
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The name of the process.
+	// The process name.
 	//
 	// example:
 	//

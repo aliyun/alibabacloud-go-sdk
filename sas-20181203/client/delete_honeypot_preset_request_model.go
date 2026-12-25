@@ -18,7 +18,7 @@ type iDeleteHoneypotPresetRequest interface {
 }
 
 type DeleteHoneypotPresetRequest struct {
-	// The unique ID of the honeypot template.
+	// The unique ID of the honeypot preset.
 	//
 	// >You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain this parameter.
 	//
@@ -38,6 +38,10 @@ type DeleteHoneypotPresetRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

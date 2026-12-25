@@ -11,6 +11,8 @@ type iDescribeUniBackupPolicyDetailRequest interface {
 	GoString() string
 	SetPolicyId(v string) *DescribeUniBackupPolicyDetailRequest
 	GetPolicyId() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeUniBackupPolicyDetailRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeUniBackupPolicyDetailRequest struct {
@@ -25,7 +27,8 @@ type DescribeUniBackupPolicyDetailRequest struct {
 	// example:
 	//
 	// 123
-	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
+	PolicyId                   *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeUniBackupPolicyDetailRequest) String() string {
@@ -40,8 +43,17 @@ func (s *DescribeUniBackupPolicyDetailRequest) GetPolicyId() *string {
 	return s.PolicyId
 }
 
+func (s *DescribeUniBackupPolicyDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeUniBackupPolicyDetailRequest) SetPolicyId(v string) *DescribeUniBackupPolicyDetailRequest {
 	s.PolicyId = &v
+	return s
+}
+
+func (s *DescribeUniBackupPolicyDetailRequest) SetResourceDirectoryAccountId(v int64) *DescribeUniBackupPolicyDetailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -23,6 +23,8 @@ type iModifyCloudVendorAccountAKRequest interface {
 	GetLang() *string
 	SetRegions(v []*string) *ModifyCloudVendorAccountAKRequest
 	GetRegions() []*string
+	SetResourceDirectoryAccountId(v int64) *ModifyCloudVendorAccountAKRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSecretId(v string) *ModifyCloudVendorAccountAKRequest
 	GetSecretId() *string
 	SetSecretKey(v string) *ModifyCloudVendorAccountAKRequest
@@ -40,9 +42,9 @@ type iModifyCloudVendorAccountAKRequest interface {
 }
 
 type ModifyCloudVendorAccountAKRequest struct {
-	// The unique ID of the AK.
+	// The unique ID of the AccessKey (AK).
 	//
-	// >You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain the value of this parameter.
+	// >You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +54,7 @@ type ModifyCloudVendorAccountAKRequest struct {
 	AuthIds *string `json:"AuthIds,omitempty" xml:"AuthIds,omitempty"`
 	// The list of codes for the modules associated with the AK. Valid values:
 	//
-	// - **HOST**: servers
+	// - **HOST**: hosts
 	//
 	// - **CSPM**: cloud product configuration check
 	//
@@ -78,7 +80,7 @@ type ModifyCloudVendorAccountAKRequest struct {
 	//
 	// - **europe**: HUAWEI CLOUD Europe site
 	//
-	// > This parameter is valid and required only when **Vendor*	- is set to **HUAWEICLOUD**, **Azure**, **AWS**, **VOLCENGINE**, **KingsoftCloud**, **UCloud**, **BaiduCloud**, or **OracleCloud**. For **KingsoftCloud*	- and **BaiduCloud**, the value is fixed to **china**. For **OracleCloud**, the value is fixed to **global**.
+	// > This parameter is valid and required only when **Vendor*	- is set to **HUAWEICLOUD**, **Azure**, **AWS**, **VOLCENGINE**, **KingsoftCloud**, **UCloud**, **BaiduCloud**, or **OracleCloud**. For **KingsoftCloud*	- and **BaiduCloud**, this parameter is fixed to **china**. For **OracleCloud**, this parameter is fixed to **global**.
 	//
 	// example:
 	//
@@ -106,8 +108,12 @@ type ModifyCloudVendorAccountAKRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The list of regions used for AK information verification. This parameter is valid only when **Vendor*	- is set to **AWS*	- or **OracleCloud**.
 	//
-	// >You can call the [ListCloudVendorRegions](~~ListCloudVendorRegions~~) operation to obtain the value of this parameter.
+	// >You can call the [ListCloudVendorRegions](~~ListCloudVendorRegions~~) operation to obtain this parameter.
 	Regions []*string `json:"Regions,omitempty" xml:"Regions,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The ID of the AK parameter. Valid values:
 	//
 	// - If AkType is set to primary:
@@ -140,7 +146,7 @@ type ModifyCloudVendorAccountAKRequest struct {
 	//
 	// - - **google**: the private_key_id
 	//
-	// - - **OracleCloud**: the OCID of the sub-user
+	// - - **OracleCloud**: the OCID of the sub-account
 	//
 	// - - **BaiduCloud**: the AccessKey ID of the sub-account
 	//
@@ -150,7 +156,7 @@ type ModifyCloudVendorAccountAKRequest struct {
 	//
 	// - - **StateCloud**: the AccessKey ID of the sub-account
 	//
-	// >If AkType is set to **primary**, this value is the SecretID of the primary account in the third-party cloud. If AkType is set to **sub**, this value is the AccessKey ID of the sub-account in the third-party cloud. For **Azure**, this parameter is not differentiated and the value is the **appId*	- of the authentication information. Google Cloud is connected through a service account, and AkType defaults to sub. The value is obtained from the private_key_id property of the JSON-formatted service key file. If the vendor is **OracleCloud**, this value is the OCID of the sub-user.
+	// >If AkType is set to **primary**, this value is the SecretID of the primary account for the third-party cloud. If AkType is set to **sub**, this value is the AccessKey ID of the sub-account for the third-party cloud. For **Azure**, this value is not differentiated and is the **appId*	- of the authentication information. Google Cloud is connected through a service account, and AkType defaults to **sub**. This value is obtained from the private_key_id property in the JSON-formatted service key file. If the vendor is **OracleCloud**, this value is the OCID of the sub-account.
 	//
 	// example:
 	//
@@ -186,7 +192,7 @@ type ModifyCloudVendorAccountAKRequest struct {
 	//
 	// - - **google**: the private_key
 	//
-	// - - **OracleCloud**: the private_key of the sub-user
+	// - - **OracleCloud**: the private_key of the sub-account
 	//
 	// - - **BaiduCloud**: the SecretAccessKey of the sub-account
 	//
@@ -196,7 +202,7 @@ type ModifyCloudVendorAccountAKRequest struct {
 	//
 	// - - **StateCloud**: the SecretAccessKey of the sub-account
 	//
-	// >If AkType is set to **primary**, this value is the Secret Access Key of the primary account in the third-party cloud. If AkType is set to **sub**, this value is the Secret Access Key of the sub-account in the third-party cloud. For **Azure**, this parameter is not differentiated and the value is the **password*	- of the authentication information. Google Cloud is connected through a service account, and AkType defaults to sub. The value is obtained from the private_key property of the JSON-formatted service key file. For **OracleCloud**, the value is obtained from the content of the corresponding private key file.
+	// >If AkType is set to **primary**, this value is the Secret Access Key of the primary account for the third-party cloud. If AkType is set to **sub**, this value is the Secret Access Key of the sub-account for the third-party cloud. For **Azure**, this value is not differentiated and is the **password*	- of the authentication information. Google Cloud is connected through a service account, and AkType defaults to **sub**. This value is obtained from the private_key property in the JSON-formatted service key file. For **OracleCloud**, this value is obtained from the content of the corresponding private key file.
 	//
 	// example:
 	//
@@ -214,7 +220,7 @@ type ModifyCloudVendorAccountAKRequest struct {
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The list of subscription IDs.
 	//
-	// > **[Deprecated]*	- This parameter is no longer valid.
+	// > This parameter is no longer valid.
 	SubscriptionIds []*string `json:"SubscriptionIds,omitempty" xml:"SubscriptionIds,omitempty" type:"Repeated"`
 	// The tenant ID.
 	//
@@ -226,7 +232,7 @@ type ModifyCloudVendorAccountAKRequest struct {
 	TenantId *string `json:"TenantId,omitempty" xml:"TenantId,omitempty"`
 	// The name of the AK account.
 	//
-	// >This parameter is used to identify the account to which the third-party server assets belong.
+	// >This parameter is used to identify the account to which the third-party host assets belong.
 	//
 	// example:
 	//
@@ -234,7 +240,7 @@ type ModifyCloudVendorAccountAKRequest struct {
 	VendorAuthAlias *string `json:"VendorAuthAlias,omitempty" xml:"VendorAuthAlias,omitempty"`
 	// The account name corresponding to the SecretId.
 	//
-	// > This parameter is required when the **Vendor*	- to which the **SecretId*	- belongs is **UCloud**.
+	// > This parameter is required when the **Vendor*	- of the **SecretId*	- is **UCloud**.
 	//
 	// example:
 	//
@@ -276,6 +282,10 @@ func (s *ModifyCloudVendorAccountAKRequest) GetLang() *string {
 
 func (s *ModifyCloudVendorAccountAKRequest) GetRegions() []*string {
 	return s.Regions
+}
+
+func (s *ModifyCloudVendorAccountAKRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ModifyCloudVendorAccountAKRequest) GetSecretId() *string {
@@ -338,6 +348,11 @@ func (s *ModifyCloudVendorAccountAKRequest) SetLang(v string) *ModifyCloudVendor
 
 func (s *ModifyCloudVendorAccountAKRequest) SetRegions(v []*string) *ModifyCloudVendorAccountAKRequest {
 	s.Regions = v
+	return s
+}
+
+func (s *ModifyCloudVendorAccountAKRequest) SetResourceDirectoryAccountId(v int64) *ModifyCloudVendorAccountAKRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

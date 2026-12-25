@@ -13,6 +13,8 @@ type iDescribeSuspEventUserSettingRequest interface {
 	GetFrom() *string
 	SetId(v int32) *DescribeSuspEventUserSettingRequest
 	GetId() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeSuspEventUserSettingRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeSuspEventUserSettingRequest
 	GetSourceIp() *string
 }
@@ -29,7 +31,8 @@ type DescribeSuspEventUserSettingRequest struct {
 	// example:
 	//
 	// 123
-	Id *int32 `json:"Id,omitempty" xml:"Id,omitempty"`
+	Id                         *int32 `json:"Id,omitempty" xml:"Id,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the request. You do not need to specify this parameter.
 	//
 	// example:
@@ -54,6 +57,10 @@ func (s *DescribeSuspEventUserSettingRequest) GetId() *int32 {
 	return s.Id
 }
 
+func (s *DescribeSuspEventUserSettingRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeSuspEventUserSettingRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -65,6 +72,11 @@ func (s *DescribeSuspEventUserSettingRequest) SetFrom(v string) *DescribeSuspEve
 
 func (s *DescribeSuspEventUserSettingRequest) SetId(v int32) *DescribeSuspEventUserSettingRequest {
 	s.Id = &v
+	return s
+}
+
+func (s *DescribeSuspEventUserSettingRequest) SetResourceDirectoryAccountId(v int64) *DescribeSuspEventUserSettingRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

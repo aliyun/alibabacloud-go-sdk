@@ -24,7 +24,7 @@ type iDescribeImageRepoListResponseBody interface {
 }
 
 type DescribeImageRepoListResponseBody struct {
-	// The number of added image repositories.
+	// The number of onboarded image repositories.
 	//
 	// example:
 	//
@@ -214,19 +214,19 @@ func (s *DescribeImageRepoListResponseBodyImageRepoList) Validate() error {
 }
 
 type DescribeImageRepoListResponseBodyPageInfo struct {
-	// The number of entries returned on the current page in a paging query.
+	// The number of entries returned on the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 2
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page in a paging query.
+	// The page number of the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of statistics entries returned on each page in a paging query.
+	// The number of statistics information entries returned on each page during paging in a paged query.
 	//
 	// example:
 	//

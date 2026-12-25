@@ -11,6 +11,8 @@ type iDescribeScanTaskStatisticsRequest interface {
 	GoString() string
 	SetLevels(v string) *DescribeScanTaskStatisticsRequest
 	GetLevels() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeScanTaskStatisticsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeScanTaskStatisticsRequest struct {
@@ -25,7 +27,8 @@ type DescribeScanTaskStatisticsRequest struct {
 	// example:
 	//
 	// serious,suspicious,remind
-	Levels *string `json:"Levels,omitempty" xml:"Levels,omitempty"`
+	Levels                     *string `json:"Levels,omitempty" xml:"Levels,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeScanTaskStatisticsRequest) String() string {
@@ -40,8 +43,17 @@ func (s *DescribeScanTaskStatisticsRequest) GetLevels() *string {
 	return s.Levels
 }
 
+func (s *DescribeScanTaskStatisticsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeScanTaskStatisticsRequest) SetLevels(v string) *DescribeScanTaskStatisticsRequest {
 	s.Levels = &v
+	return s
+}
+
+func (s *DescribeScanTaskStatisticsRequest) SetResourceDirectoryAccountId(v int64) *DescribeScanTaskStatisticsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

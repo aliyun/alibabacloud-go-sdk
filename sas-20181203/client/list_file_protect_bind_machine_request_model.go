@@ -13,6 +13,8 @@ type iListFileProtectBindMachineRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *ListFileProtectBindMachineRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListFileProtectBindMachineRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListFileProtectBindMachineRequest struct {
@@ -27,7 +29,8 @@ type ListFileProtectBindMachineRequest struct {
 	// example:
 	//
 	// 10
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListFileProtectBindMachineRequest) String() string {
@@ -46,6 +49,10 @@ func (s *ListFileProtectBindMachineRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListFileProtectBindMachineRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListFileProtectBindMachineRequest) SetCurrentPage(v int32) *ListFileProtectBindMachineRequest {
 	s.CurrentPage = &v
 	return s
@@ -53,6 +60,11 @@ func (s *ListFileProtectBindMachineRequest) SetCurrentPage(v int32) *ListFilePro
 
 func (s *ListFileProtectBindMachineRequest) SetPageSize(v int32) *ListFileProtectBindMachineRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListFileProtectBindMachineRequest) SetResourceDirectoryAccountId(v int64) *ListFileProtectBindMachineRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

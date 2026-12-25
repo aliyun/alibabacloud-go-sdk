@@ -19,12 +19,14 @@ type iDescribeImageBuildRiskListRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribeImageBuildRiskListRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeImageBuildRiskListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevel(v string) *DescribeImageBuildRiskListRequest
 	GetRiskLevel() *string
 }
 
 type DescribeImageBuildRiskListRequest struct {
-	// The **rule name*	- or **category name*	- of the build risk. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the value. Valid values:
+	// The **rule name*	- or **category name*	- of the build risk. You can obtain the value by calling the [DescribeImageBuildRiskList](~~~~) operation. This parameter is optional.
 	//
 	// - If **CriteriaType*	- is set to **RiskKeyName**, the value is the **rule name*	- of the build risk.
 	//
@@ -36,21 +38,21 @@ type DescribeImageBuildRiskListRequest struct {
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
 	// The query type of the build risk. Valid values:
 	//
-	// - **RiskKeyName**: build risk rule name.
+	// - **RiskKeyName**: the rule name of the build risk.
 	//
-	// - **RiskClassName**: build risk category name.
+	// - **RiskClassName**: the category name of the build risk.
 	//
 	// example:
 	//
 	// RiskKeyName
 	CriteriaType *string `json:"CriteriaType,omitempty" xml:"CriteriaType,omitempty"`
-	// The page number of the current page when paging is used. Default value: **1**.
+	// The page number of the current page in paging. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The language of the content in the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -60,21 +62,22 @@ type DescribeImageBuildRiskListRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries per page when paging is used. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
+	// The maximum number of entries to return on each page in paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
 	//
-	// > Do not leave PageSize empty.
+	// > Specify a value for PageSize.
 	//
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The risk level. Valid values:
 	//
-	// - **high**: High.
+	// - **high**: High risk.
 	//
-	// - **medium**: Medium.
+	// - **medium**: Medium risk.
 	//
-	// - **low**: Low.
+	// - **low**: Low risk.
 	//
 	// example:
 	//
@@ -110,6 +113,10 @@ func (s *DescribeImageBuildRiskListRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeImageBuildRiskListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageBuildRiskListRequest) GetRiskLevel() *string {
 	return s.RiskLevel
 }
@@ -136,6 +143,11 @@ func (s *DescribeImageBuildRiskListRequest) SetLang(v string) *DescribeImageBuil
 
 func (s *DescribeImageBuildRiskListRequest) SetPageSize(v int32) *DescribeImageBuildRiskListRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeImageBuildRiskListRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageBuildRiskListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

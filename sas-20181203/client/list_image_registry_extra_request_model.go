@@ -11,6 +11,8 @@ type iListImageRegistryExtraRequest interface {
 	GoString() string
 	SetRegistryId(v int64) *ListImageRegistryExtraRequest
 	GetRegistryId() *int64
+	SetResourceDirectoryAccountId(v int64) *ListImageRegistryExtraRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListImageRegistryExtraRequest struct {
@@ -23,7 +25,8 @@ type ListImageRegistryExtraRequest struct {
 	// example:
 	//
 	// 25363
-	RegistryId *int64 `json:"RegistryId,omitempty" xml:"RegistryId,omitempty"`
+	RegistryId                 *int64 `json:"RegistryId,omitempty" xml:"RegistryId,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListImageRegistryExtraRequest) String() string {
@@ -38,8 +41,17 @@ func (s *ListImageRegistryExtraRequest) GetRegistryId() *int64 {
 	return s.RegistryId
 }
 
+func (s *ListImageRegistryExtraRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListImageRegistryExtraRequest) SetRegistryId(v int64) *ListImageRegistryExtraRequest {
 	s.RegistryId = &v
+	return s
+}
+
+func (s *ListImageRegistryExtraRequest) SetResourceDirectoryAccountId(v int64) *ListImageRegistryExtraRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

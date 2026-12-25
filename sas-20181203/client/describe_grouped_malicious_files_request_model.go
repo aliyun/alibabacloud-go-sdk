@@ -46,13 +46,13 @@ type iDescribeGroupedMaliciousFilesRequest interface {
 }
 
 type DescribeGroupedMaliciousFilesRequest struct {
-	// The cluster ID of the server for which you want to query exception events.
+	// The ID of the cluster to which the server whose abnormal events you want to query belongs.
 	//
 	// example:
 	//
 	// c556c8133b5ad4378b7fc533ddbda****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The number of the page to return. Pages start from page **1**. Default value: **1**.
+	// The page number of the page to return. Pages start from page **1**. Default value: **1**.
 	//
 	// This parameter is required.
 	//
@@ -68,19 +68,19 @@ type DescribeGroupedMaliciousFilesRequest struct {
 	//
 	// Mining
 	FuzzyMaliciousName *string `json:"FuzzyMaliciousName,omitempty" xml:"FuzzyMaliciousName,omitempty"`
-	// The image digest.
+	// The digest of the image.
 	//
 	// example:
 	//
 	// 6a5e103187b31a94592a47a5858617f7****
 	ImageDigest *string `json:"ImageDigest,omitempty" xml:"ImageDigest,omitempty"`
-	// The image layer.
+	// The layer of the image.
 	//
 	// example:
 	//
 	// 27213ad375b53628dd152a5ca****
 	ImageLayer *string `json:"ImageLayer,omitempty" xml:"ImageLayer,omitempty"`
-	// The image tag.
+	// The tag of the image.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type DescribeGroupedMaliciousFilesRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The severity levels of the malicious image samples to query. You can specify multiple values separated by commas (,). Valid values:
+	// The severity levels of the malicious samples in images to query. You can specify multiple values separated by commas (,). Valid values:
 	//
 	// - **serious**: Urgent
 	//
@@ -108,13 +108,13 @@ type DescribeGroupedMaliciousFilesRequest struct {
 	//
 	// serious
 	Levels *string `json:"Levels,omitempty" xml:"Levels,omitempty"`
-	// The MD5 hash value of the malicious file.
+	// The MD5 hash of the malicious file.
 	//
 	// example:
 	//
 	// d836968041f7683b5459****
 	MaliciousMd5 *string `json:"MaliciousMd5,omitempty" xml:"MaliciousMd5,omitempty"`
-	// The maximum number of entries to return on each page in a paging query. Default value: **20**.
+	// The maximum number of entries to return on each page during paging in a paged query. Default value: **20**.
 	//
 	// This parameter is required.
 	//
@@ -130,7 +130,7 @@ type DescribeGroupedMaliciousFilesRequest struct {
 	//
 	// crr-vridcl4****
 	RepoId *string `json:"RepoId,omitempty" xml:"RepoId,omitempty"`
-	// The instance ID of the container image.
+	// The ID of the Container Registry instance.
 	//
 	// > You can call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry to obtain the instance ID from the **InstanceId*	- response parameter.
 	//
@@ -146,7 +146,7 @@ type DescribeGroupedMaliciousFilesRequest struct {
 	//
 	// centos
 	RepoName *string `json:"RepoName,omitempty" xml:"RepoName,omitempty"`
-	// The namespace of the image repository.
+	// The name of the namespace to which the image repository belongs.
 	//
 	// > Fuzzy search is supported.
 	//
@@ -185,7 +185,7 @@ type DescribeGroupedMaliciousFilesRequest struct {
 	// cn-shanghai
 	RepoRegionId               *string `json:"RepoRegionId,omitempty" xml:"RepoRegionId,omitempty"`
 	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The scan ranges.
+	// The scan scopes.
 	ScanRange []*string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty" type:"Repeated"`
 }
 

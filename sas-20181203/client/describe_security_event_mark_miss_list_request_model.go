@@ -17,6 +17,8 @@ type iDescribeSecurityEventMarkMissListRequest interface {
 	GetPageSize() *int32
 	SetRemark(v string) *DescribeSecurityEventMarkMissListRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeSecurityEventMarkMissListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeSecurityEventMarkMissListRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *DescribeSecurityEventMarkMissListRequest
@@ -38,7 +40,7 @@ type DescribeSecurityEventMarkMissListRequest struct {
 	//
 	// Login with unusual location
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// The number of whitelist rules to return on each page during paging. Default value: **20**, which indicates that 20 whitelist rules are returned on each page.
+	// The number of whitelist rules to return on each page in a paging query. Default value: **20**.
 	//
 	// This parameter is required.
 	//
@@ -46,13 +48,21 @@ type DescribeSecurityEventMarkMissListRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The asset search criterion. You can specify the IP address, public IP address, private IP address, or name of an asset for fuzzy matching.
+	// The asset search criterion. You can enter the IP address, public IP address, internal IP address, or asset name for fuzzy matching.
 	//
 	// example:
 	//
 	// 192.168.XX.XX
-	Remark          *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.
+	//
+	// >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter value.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -85,6 +95,10 @@ func (s *DescribeSecurityEventMarkMissListRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *DescribeSecurityEventMarkMissListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeSecurityEventMarkMissListRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -110,6 +124,11 @@ func (s *DescribeSecurityEventMarkMissListRequest) SetPageSize(v int32) *Describ
 
 func (s *DescribeSecurityEventMarkMissListRequest) SetRemark(v string) *DescribeSecurityEventMarkMissListRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *DescribeSecurityEventMarkMissListRequest) SetResourceDirectoryAccountId(v int64) *DescribeSecurityEventMarkMissListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

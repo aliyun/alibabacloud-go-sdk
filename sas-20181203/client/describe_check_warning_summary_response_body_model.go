@@ -176,7 +176,7 @@ type DescribeCheckWarningSummaryResponseBodyWarningSummarys struct {
 	//
 	// 1
 	HighWarningCount *int32 `json:"HighWarningCount,omitempty" xml:"HighWarningCount,omitempty"`
-	// The time when the last baseline check was performed. The time is in the YYYY-MM-DD HH:mm:ss format.
+	// The time when the last baseline check was performed. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//

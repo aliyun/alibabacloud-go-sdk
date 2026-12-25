@@ -9,6 +9,8 @@ type iDescribeMachineCanRebootRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeMachineCanRebootRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *DescribeMachineCanRebootRequest
 	GetType() *string
 	SetUuid(v string) *DescribeMachineCanRebootRequest
@@ -16,17 +18,29 @@ type iDescribeMachineCanRebootRequest interface {
 }
 
 type DescribeMachineCanRebootRequest struct {
-	// The type of vulnerability that requires a restart to fix. Valid values:
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
 	//
-	// - cve: Linux software vulnerability
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
-	// - sys: Windows system vulnerability.
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The type of vulnerability that requires a restart to take effect. Valid values:
+	//
+	// - cve: Linux system vulnerability
+	//
+	// - sys: Windows system vulnerability
+	//
+	// This parameter is required. If you do not specify this parameter, the service returns an HTTP 400 fault with the error message "illegal parameter, param is type".
 	//
 	// example:
 	//
 	// sys
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The UUID of the server to restart.
+	// The UUID of the machine to be restarted.
+	//
+	// This parameter is required. If you do not specify this parameter, the service returns an HTTP 400 fault with the error message "illegal parameter, param is uuid".
 	//
 	// example:
 	//
@@ -42,12 +56,21 @@ func (s DescribeMachineCanRebootRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeMachineCanRebootRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeMachineCanRebootRequest) GetType() *string {
 	return s.Type
 }
 
 func (s *DescribeMachineCanRebootRequest) GetUuid() *string {
 	return s.Uuid
+}
+
+func (s *DescribeMachineCanRebootRequest) SetResourceDirectoryAccountId(v int64) *DescribeMachineCanRebootRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeMachineCanRebootRequest) SetType(v string) *DescribeMachineCanRebootRequest {

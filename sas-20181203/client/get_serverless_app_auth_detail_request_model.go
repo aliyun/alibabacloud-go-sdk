@@ -15,6 +15,8 @@ type iGetServerlessAppAuthDetailRequest interface {
 	GetAppRegionId() *string
 	SetMachineType(v string) *GetServerlessAppAuthDetailRequest
 	GetMachineType() *string
+	SetResourceDirectoryAccountId(v int64) *GetServerlessAppAuthDetailRequest
+	GetResourceDirectoryAccountId() *int64
 	SetVendorType(v string) *GetServerlessAppAuthDetailRequest
 	GetVendorType() *string
 }
@@ -43,7 +45,8 @@ type GetServerlessAppAuthDetailRequest struct {
 	// example:
 	//
 	// RunD
-	MachineType *string `json:"MachineType,omitempty" xml:"MachineType,omitempty"`
+	MachineType                *string `json:"MachineType,omitempty" xml:"MachineType,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The cloud service to which the application belongs. Valid values:
 	//
 	// - **ASK**
@@ -78,6 +81,10 @@ func (s *GetServerlessAppAuthDetailRequest) GetMachineType() *string {
 	return s.MachineType
 }
 
+func (s *GetServerlessAppAuthDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetServerlessAppAuthDetailRequest) GetVendorType() *string {
 	return s.VendorType
 }
@@ -94,6 +101,11 @@ func (s *GetServerlessAppAuthDetailRequest) SetAppRegionId(v string) *GetServerl
 
 func (s *GetServerlessAppAuthDetailRequest) SetMachineType(v string) *GetServerlessAppAuthDetailRequest {
 	s.MachineType = &v
+	return s
+}
+
+func (s *GetServerlessAppAuthDetailRequest) SetResourceDirectoryAccountId(v int64) *GetServerlessAppAuthDetailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

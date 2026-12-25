@@ -9,14 +9,20 @@ type iDescribeScanTaskProgressRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeScanTaskProgressRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTaskId(v int64) *DescribeScanTaskProgressRequest
 	GetTaskId() *int64
 }
 
 type DescribeScanTaskProgressRequest struct {
-	// The ID of the virus scan task that you want to query.
+	// example:
 	//
-	// > You can call the [StartVirusScanTask](~~StartVirusScanTask~~) operation to obtain this parameter.
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The ID of the virus scan task to query.
+	//
+	// > You can call the [StartVirusScanTask](~~StartVirusScanTask~~) operation to retrieve this parameter.
 	//
 	// This parameter is required.
 	//
@@ -34,8 +40,17 @@ func (s DescribeScanTaskProgressRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeScanTaskProgressRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeScanTaskProgressRequest) GetTaskId() *int64 {
 	return s.TaskId
+}
+
+func (s *DescribeScanTaskProgressRequest) SetResourceDirectoryAccountId(v int64) *DescribeScanTaskProgressRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeScanTaskProgressRequest) SetTaskId(v int64) *DescribeScanTaskProgressRequest {

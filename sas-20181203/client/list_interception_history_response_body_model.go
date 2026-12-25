@@ -140,7 +140,7 @@ type ListInterceptionHistoryResponseBodyInterceptionHistoryList struct {
 	//
 	// Unusual Access
 	InterceptionName *int64 `json:"InterceptionName,omitempty" xml:"InterceptionName,omitempty"`
-	// The action type. Valid values:
+	// The processing type. Valid values:
 	//
 	// - **0**: Monitor
 	//
@@ -154,7 +154,7 @@ type ListInterceptionHistoryResponseBodyInterceptionHistoryList struct {
 	//
 	// 0
 	InterceptionType *int32 `json:"InterceptionType,omitempty" xml:"InterceptionType,omitempty"`
-	// The timestamp of the last occurrence on the current day.
+	// The timestamp of the latest occurrence on the current day.
 	//
 	// example:
 	//
@@ -184,7 +184,7 @@ type ListInterceptionHistoryResponseBodyInterceptionHistoryList struct {
 	//
 	// sas-web-84cc7dd9****
 	RealDstPodName *string `json:"RealDstPodName,omitempty" xml:"RealDstPodName,omitempty"`
-	// The actual action type that is triggered. Valid values:
+	// The actual processing type that is matched. Valid values:
 	//
 	// - **0**: Monitor
 	//
@@ -555,19 +555,19 @@ func (s *ListInterceptionHistoryResponseBodyInterceptionHistoryList) Validate() 
 }
 
 type ListInterceptionHistoryResponseBodyPageInfo struct {
-	// The number of entries returned on the current page in a paging query.
+	// The number of entries returned on the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 10
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page in a paging query.
+	// The page number of the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries to return on each page in a paging query.
+	// The maximum number of entries to return per page during paging in a paged query.
 	//
 	// example:
 	//

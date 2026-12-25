@@ -19,6 +19,8 @@ type iIgnoreCheckItemsRequest interface {
 	GetLang() *string
 	SetReason(v string) *IgnoreCheckItemsRequest
 	GetReason() *string
+	SetResourceDirectoryAccountId(v int64) *IgnoreCheckItemsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *IgnoreCheckItemsRequest
 	GetSource() *string
 	SetType(v int32) *IgnoreCheckItemsRequest
@@ -49,7 +51,8 @@ type IgnoreCheckItemsRequest struct {
 	// example:
 	//
 	// already config in another way
-	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
+	Reason                     *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The data source. Valid values:
 	//
 	// 	- **default**: host baseline
@@ -106,6 +109,10 @@ func (s *IgnoreCheckItemsRequest) GetReason() *string {
 	return s.Reason
 }
 
+func (s *IgnoreCheckItemsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *IgnoreCheckItemsRequest) GetSource() *string {
 	return s.Source
 }
@@ -140,6 +147,11 @@ func (s *IgnoreCheckItemsRequest) SetLang(v string) *IgnoreCheckItemsRequest {
 
 func (s *IgnoreCheckItemsRequest) SetReason(v string) *IgnoreCheckItemsRequest {
 	s.Reason = &v
+	return s
+}
+
+func (s *IgnoreCheckItemsRequest) SetResourceDirectoryAccountId(v int64) *IgnoreCheckItemsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -27,6 +27,8 @@ type iListUnknownThreatDetectProcessRequest interface {
 	GetProcessPath() *string
 	SetRemark(v string) *ListUnknownThreatDetectProcessRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *ListUnknownThreatDetectProcessRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSha256(v string) *ListUnknownThreatDetectProcessRequest
 	GetSha256() *string
 	SetTag(v string) *ListUnknownThreatDetectProcessRequest
@@ -93,7 +95,8 @@ type ListUnknownThreatDetectProcessRequest struct {
 	// example:
 	//
 	// 172.20.XX.XX
-	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The SHA-256 hash of the file.
 	//
 	// example:
@@ -158,6 +161,10 @@ func (s *ListUnknownThreatDetectProcessRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *ListUnknownThreatDetectProcessRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListUnknownThreatDetectProcessRequest) GetSha256() *string {
 	return s.Sha256
 }
@@ -212,6 +219,11 @@ func (s *ListUnknownThreatDetectProcessRequest) SetProcessPath(v string) *ListUn
 
 func (s *ListUnknownThreatDetectProcessRequest) SetRemark(v string) *ListUnknownThreatDetectProcessRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *ListUnknownThreatDetectProcessRequest) SetResourceDirectoryAccountId(v int64) *ListUnknownThreatDetectProcessRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

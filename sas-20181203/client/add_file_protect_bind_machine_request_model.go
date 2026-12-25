@@ -26,6 +26,10 @@ type AddFileProtectBindMachineRequest struct {
 	BlockUuids []*string `json:"BlockUuids,omitempty" xml:"BlockUuids,omitempty" type:"Repeated"`
 	// The list of servers for which the file protection feature is disabled.
 	NoneUuids []*string `json:"NoneUuids,omitempty" xml:"NoneUuids,omitempty" type:"Repeated"`
+	// The ID of member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

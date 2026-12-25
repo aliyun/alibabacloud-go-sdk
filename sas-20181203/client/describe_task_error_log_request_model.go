@@ -11,6 +11,8 @@ type iDescribeTaskErrorLogRequest interface {
 	GoString() string
 	SetBuildTaskId(v string) *DescribeTaskErrorLogRequest
 	GetBuildTaskId() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeTaskErrorLogRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeTaskErrorLogRequest struct {
@@ -23,7 +25,8 @@ type DescribeTaskErrorLogRequest struct {
 	// example:
 	//
 	// ivf-6e520160-205d-4801-b8e9-9e7e****
-	BuildTaskId *string `json:"BuildTaskId,omitempty" xml:"BuildTaskId,omitempty"`
+	BuildTaskId                *string `json:"BuildTaskId,omitempty" xml:"BuildTaskId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeTaskErrorLogRequest) String() string {
@@ -38,8 +41,17 @@ func (s *DescribeTaskErrorLogRequest) GetBuildTaskId() *string {
 	return s.BuildTaskId
 }
 
+func (s *DescribeTaskErrorLogRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeTaskErrorLogRequest) SetBuildTaskId(v string) *DescribeTaskErrorLogRequest {
 	s.BuildTaskId = &v
+	return s
+}
+
+func (s *DescribeTaskErrorLogRequest) SetResourceDirectoryAccountId(v int64) *DescribeTaskErrorLogRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

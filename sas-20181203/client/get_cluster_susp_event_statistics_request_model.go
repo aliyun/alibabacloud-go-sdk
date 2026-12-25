@@ -13,10 +13,12 @@ type iGetClusterSuspEventStatisticsRequest interface {
 	GetClusterId() *string
 	SetFrom(v string) *GetClusterSuspEventStatisticsRequest
 	GetFrom() *string
+	SetResourceDirectoryAccountId(v int64) *GetClusterSuspEventStatisticsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetClusterSuspEventStatisticsRequest struct {
-	// The ID of the container cluster that you want to query.
+	// The ID of the container cluster to query.
 	//
 	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
 	//
@@ -24,12 +26,13 @@ type GetClusterSuspEventStatisticsRequest struct {
 	//
 	// c6094b964bfc145fe9e418c869e7e****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The source of the request. Set this parameter to sas.
+	// The identifier of the request source. The value is fixed to sas.
 	//
 	// example:
 	//
 	// sas
-	From *string `json:"From,omitempty" xml:"From,omitempty"`
+	From                       *string `json:"From,omitempty" xml:"From,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetClusterSuspEventStatisticsRequest) String() string {
@@ -48,6 +51,10 @@ func (s *GetClusterSuspEventStatisticsRequest) GetFrom() *string {
 	return s.From
 }
 
+func (s *GetClusterSuspEventStatisticsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetClusterSuspEventStatisticsRequest) SetClusterId(v string) *GetClusterSuspEventStatisticsRequest {
 	s.ClusterId = &v
 	return s
@@ -55,6 +62,11 @@ func (s *GetClusterSuspEventStatisticsRequest) SetClusterId(v string) *GetCluste
 
 func (s *GetClusterSuspEventStatisticsRequest) SetFrom(v string) *GetClusterSuspEventStatisticsRequest {
 	s.From = &v
+	return s
+}
+
+func (s *GetClusterSuspEventStatisticsRequest) SetResourceDirectoryAccountId(v int64) *GetClusterSuspEventStatisticsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

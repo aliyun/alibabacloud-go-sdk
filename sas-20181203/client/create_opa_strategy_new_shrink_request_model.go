@@ -76,7 +76,7 @@ type CreateOpaStrategyNewShrinkRequest struct {
 	ImageName []*string `json:"ImageName,omitempty" xml:"ImageName,omitempty" type:"Repeated"`
 	// The list of container labels.
 	Label []*string `json:"Label,omitempty" xml:"Label,omitempty" type:"Repeated"`
-	// Specifies whether the policy applies to malicious images from the Internet. Valid values:
+	// Specifies whether the policy supports malicious images from the Internet. Valid values:
 	//
 	// - **true**: Supported.
 	//
@@ -86,19 +86,23 @@ type CreateOpaStrategyNewShrinkRequest struct {
 	//
 	// true
 	MaliciousImage *bool `json:"MaliciousImage,omitempty" xml:"MaliciousImage,omitempty"`
-	// The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.
+	// The list of sources included in the check. If left empty, all sources are included. Limits the ACR image sources to which the rule applies. If omitted, no filtering by source is performed.
 	RegistryScopeShrink *string `json:"RegistryScope,omitempty" xml:"RegistryScope,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The action to perform when the policy is matched. Valid values:
 	//
-	// - **1**: Alert.
+	// - **1**: alert
 	//
-	// - **2**: Block.
+	// - **2**: block
 	//
-	// - **3**: Allow.
+	// - **3**: allow
 	//
 	// example:
 	//
@@ -106,9 +110,11 @@ type CreateOpaStrategyNewShrinkRequest struct {
 	RuleAction *int32 `json:"RuleAction,omitempty" xml:"RuleAction,omitempty"`
 	// The list of policy scopes.
 	Scopes []*CreateOpaStrategyNewShrinkRequestScopes `json:"Scopes,omitempty" xml:"Scopes,omitempty" type:"Repeated"`
-	// The policy ID. You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+	// The policy ID.
 	//
-	// <notice>This parameter is ignored when creating a policy.</notice>
+	// > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+	//
+	// 	Notice: This parameter is invalid when you create a policy.</notice>
 	//
 	// example:
 	//
@@ -120,13 +126,15 @@ type CreateOpaStrategyNewShrinkRequest struct {
 	//
 	// default
 	StrategyName *string `json:"StrategyName,omitempty" xml:"StrategyName,omitempty"`
-	// The policy template ID. You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+	// The policy template ID.
+	//
+	// > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 109
 	StrategyTemplateId *int64 `json:"StrategyTemplateId,omitempty" xml:"StrategyTemplateId,omitempty"`
-	// Specifies whether the policy applies to unscanned images. Valid values:
+	// Specifies whether the policy supports unscanned images. Valid values:
 	//
 	// - **true**: Supported.
 	//
@@ -306,9 +314,9 @@ func (s *CreateOpaStrategyNewShrinkRequest) Validate() error {
 }
 
 type CreateOpaStrategyNewShrinkRequestScopes struct {
-	// The instance ID of the policy in the cluster.
+	// The policy instance ID in the cluster.
 	//
-	// 	Notice: This parameter is not required when creating a policy.</notice>
+	// 	Notice: This parameter is not required when you create a policy.</notice>
 	//
 	// example:
 	//
@@ -316,15 +324,17 @@ type CreateOpaStrategyNewShrinkRequestScopes struct {
 	AckPolicyInstanceId *string `json:"AckPolicyInstanceId,omitempty" xml:"AckPolicyInstanceId,omitempty"`
 	// Specifies whether all namespaces are included. Valid values:
 	//
-	// - **1**: Yes.
+	// - **1**: yes
 	//
-	// - **0**: No.
+	// - **0**: no
 	//
 	// example:
 	//
 	// 1
 	AllNamespace *int32 `json:"AllNamespace,omitempty" xml:"AllNamespace,omitempty"`
-	// The ID of the cluster included in the policy. You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
+	// The ID of the cluster included in the policy.
+	//
+	// > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -332,7 +342,7 @@ type CreateOpaStrategyNewShrinkRequestScopes struct {
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
 	// The list of namespaces.
 	//
-	// 	Notice: This parameter takes effect only when AllNamespace is set to 0.</notice>
+	// 	Notice: This parameter is valid only when AllNamespace is set to 0.</notice>
 	NamespaceList []*string `json:"NamespaceList,omitempty" xml:"NamespaceList,omitempty" type:"Repeated"`
 }
 

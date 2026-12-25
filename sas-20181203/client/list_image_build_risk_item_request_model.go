@@ -11,19 +11,22 @@ type iListImageBuildRiskItemRequest interface {
 	GoString() string
 	SetLang(v string) *ListImageBuildRiskItemRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *ListImageBuildRiskItemRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListImageBuildRiskItemRequest struct {
-	// The language of the content within the request and response. Default value: zh. Valid values:
+	// The language of the request and response messages. Default value: zh. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// 	- **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListImageBuildRiskItemRequest) String() string {
@@ -38,8 +41,17 @@ func (s *ListImageBuildRiskItemRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *ListImageBuildRiskItemRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListImageBuildRiskItemRequest) SetLang(v string) *ListImageBuildRiskItemRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *ListImageBuildRiskItemRequest) SetResourceDirectoryAccountId(v int64) *ListImageBuildRiskItemRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

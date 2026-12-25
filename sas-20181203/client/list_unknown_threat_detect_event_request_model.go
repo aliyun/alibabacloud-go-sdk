@@ -25,6 +25,8 @@ type iListUnknownThreatDetectEventRequest interface {
 	GetProcessPath() *string
 	SetRemark(v string) *ListUnknownThreatDetectEventRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *ListUnknownThreatDetectEventRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v int32) *ListUnknownThreatDetectEventRequest
 	GetStatus() *int32
 	SetUuid(v string) *ListUnknownThreatDetectEventRequest
@@ -87,7 +89,8 @@ type ListUnknownThreatDetectEventRequest struct {
 	// example:
 	//
 	// 10.167.XX.XX
-	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The status of the event. Valid values:
 	//
 	// - **1**: Unhandled.
@@ -148,6 +151,10 @@ func (s *ListUnknownThreatDetectEventRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *ListUnknownThreatDetectEventRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListUnknownThreatDetectEventRequest) GetStatus() *int32 {
 	return s.Status
 }
@@ -193,6 +200,11 @@ func (s *ListUnknownThreatDetectEventRequest) SetProcessPath(v string) *ListUnkn
 
 func (s *ListUnknownThreatDetectEventRequest) SetRemark(v string) *ListUnknownThreatDetectEventRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *ListUnknownThreatDetectEventRequest) SetResourceDirectoryAccountId(v int64) *ListUnknownThreatDetectEventRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

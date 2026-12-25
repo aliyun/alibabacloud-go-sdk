@@ -9,11 +9,14 @@ type iDescribePropertyScheduleConfigRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribePropertyScheduleConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *DescribePropertyScheduleConfigRequest
 	GetType() *string
 }
 
 type DescribePropertyScheduleConfigRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The type of the asset fingerprints. Valid values:
 	//
 	// 	- **scheduler_port_period**: listening port
@@ -50,8 +53,17 @@ func (s DescribePropertyScheduleConfigRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribePropertyScheduleConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribePropertyScheduleConfigRequest) GetType() *string {
 	return s.Type
+}
+
+func (s *DescribePropertyScheduleConfigRequest) SetResourceDirectoryAccountId(v int64) *DescribePropertyScheduleConfigRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribePropertyScheduleConfigRequest) SetType(v string) *DescribePropertyScheduleConfigRequest {

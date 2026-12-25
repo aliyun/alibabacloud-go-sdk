@@ -11,6 +11,8 @@ type iDescribeSecurityEventOperationsRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeSecurityEventOperationsRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeSecurityEventOperationsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeSecurityEventOperationsRequest
 	GetResourceOwnerId() *int64
 	SetSecurityEventId(v int64) *DescribeSecurityEventOperationsRequest
@@ -20,18 +22,19 @@ type iDescribeSecurityEventOperationsRequest interface {
 }
 
 type DescribeSecurityEventOperationsRequest struct {
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
-	Lang            *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The ID of the alert event that you want to handle.
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The ID of the security alert event to be handled.
 	//
 	// This parameter is required.
 	//
@@ -39,7 +42,7 @@ type DescribeSecurityEventOperationsRequest struct {
 	//
 	// 61352054
 	SecurityEventId *int64 `json:"SecurityEventId,omitempty" xml:"SecurityEventId,omitempty"`
-	// The source IP address of the request.
+	// The source IP address.
 	//
 	// example:
 	//
@@ -59,6 +62,10 @@ func (s *DescribeSecurityEventOperationsRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeSecurityEventOperationsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeSecurityEventOperationsRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -73,6 +80,11 @@ func (s *DescribeSecurityEventOperationsRequest) GetSourceIp() *string {
 
 func (s *DescribeSecurityEventOperationsRequest) SetLang(v string) *DescribeSecurityEventOperationsRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeSecurityEventOperationsRequest) SetResourceDirectoryAccountId(v int64) *DescribeSecurityEventOperationsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

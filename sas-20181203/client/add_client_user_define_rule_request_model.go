@@ -54,9 +54,9 @@ type iAddClientUserDefineRuleRequest interface {
 type AddClientUserDefineRuleRequest struct {
 	// The action type. Valid values:
 	//
-	// - **0**: Whitelist
+	// - **0**: Add to whitelist
 	//
-	// - **1**: Blacklist
+	// - **1**: Add to blacklist
 	//
 	// This parameter is required.
 	//
@@ -70,7 +70,7 @@ type AddClientUserDefineRuleRequest struct {
 	//
 	// /usr/sbin/s****
 	Cmdline *string `json:"Cmdline,omitempty" xml:"Cmdline,omitempty"`
-	// The traffic direction for common IP rules (Type is 9). in indicates inbound traffic, and out indicates outbound traffic.
+	// The traffic direction for standard IP rules (Type 9). A value of in indicates inbound traffic, and a value of out indicates outbound traffic.
 	//
 	// example:
 	//
@@ -108,7 +108,7 @@ type AddClientUserDefineRuleRequest struct {
 	//
 	// Rule 1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The new file path after the file is renamed.
+	// The new file path for file renaming.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type AddClientUserDefineRuleRequest struct {
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
 	// Deprecated
 	//
-	// The port number. **[Deprecated]**
+	// **[Deprecated]*	- The port number.
 	//
 	// example:
 	//
@@ -170,11 +170,15 @@ type AddClientUserDefineRuleRequest struct {
 	//
 	// HKEY_DYN_****
 	RegistryKey *string `json:"RegistryKey,omitempty" xml:"RegistryKey,omitempty"`
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:
+	// Specifies whether machines are automatically added to the rule. Default value: add. Valid values:
 	//
 	// - **add**: Added by default.
 	//
@@ -184,27 +188,27 @@ type AddClientUserDefineRuleRequest struct {
 	//
 	// add
 	TargetDefault *string `json:"TargetDefault,omitempty" xml:"TargetDefault,omitempty"`
-	// The type of the rule. Valid values:
+	// The rule type. Valid values:
 	//
-	// - **1**: Process hash
+	// - **1**: Process hash.
 	//
-	// - **2**: Command line
+	// - **2**: Command line.
 	//
-	// - **3**: Process network
+	// - **3**: Process network.
 	//
-	// - **4**: File read and write
+	// - **4**: File read and write.
 	//
-	// - **5**: Registry operation
+	// - **5**: Registry operation.
 	//
-	// - **6**: Dynamic-link library loading
+	// - **6**: Dynamic-link library loading.
 	//
-	// - **7**: File renaming
+	// - **7**: File renaming.
 	//
-	// - **8**: Network domain name
+	// - **8**: Network domain name.
 	//
-	// - **9**: Network IP address
+	// - **9**: Network IP address.
 	//
-	// - **10**: File path
+	// - **10**: File path.
 	//
 	// This parameter is required.
 	//

@@ -172,7 +172,7 @@ type GetFileProtectClientEventResponseBodyData struct {
 	//
 	// test
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The action of the interception rule.
+	// The action of the blocking rule.
 	//
 	// example:
 	//

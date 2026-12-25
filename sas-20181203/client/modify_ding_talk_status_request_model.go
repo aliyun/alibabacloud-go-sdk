@@ -11,6 +11,8 @@ type iModifyDingTalkStatusRequest interface {
 	GoString() string
 	SetIds(v string) *ModifyDingTalkStatusRequest
 	GetIds() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyDingTalkStatusRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v int32) *ModifyDingTalkStatusRequest
 	GetStatus() *int32
 }
@@ -25,7 +27,8 @@ type ModifyDingTalkStatusRequest struct {
 	// example:
 	//
 	// 2259
-	Ids *string `json:"Ids,omitempty" xml:"Ids,omitempty"`
+	Ids                        *string `json:"Ids,omitempty" xml:"Ids,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The notification status of a DingTalk chatbot. Valid values:
 	//
 	// 	- **0**: disabled
@@ -52,12 +55,21 @@ func (s *ModifyDingTalkStatusRequest) GetIds() *string {
 	return s.Ids
 }
 
+func (s *ModifyDingTalkStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyDingTalkStatusRequest) GetStatus() *int32 {
 	return s.Status
 }
 
 func (s *ModifyDingTalkStatusRequest) SetIds(v string) *ModifyDingTalkStatusRequest {
 	s.Ids = &v
+	return s
+}
+
+func (s *ModifyDingTalkStatusRequest) SetResourceDirectoryAccountId(v int64) *ModifyDingTalkStatusRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

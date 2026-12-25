@@ -20,9 +20,9 @@ type iListSasContainerWebDefenseRuleResponseBody interface {
 type ListSasContainerWebDefenseRuleResponseBody struct {
 	// The list of container file defense rules.
 	ContainerWebDefenseRuleList []*ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleList `json:"ContainerWebDefenseRuleList,omitempty" xml:"ContainerWebDefenseRuleList,omitempty" type:"Repeated"`
-	// The pagination information of the query result.
+	// The pagination information of the query results.
 	PageInfo *ListSasContainerWebDefenseRuleResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// The request ID. It is used to locate logs and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -108,21 +108,21 @@ type ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleList struc
 	//
 	// 1678852686000
 	GmtModified *int64 `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The rule ID.
+	// The ID of the rule.
 	//
 	// example:
 	//
 	// 420336648
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The list of rule defense paths.
+	// The list of defense paths for the rule.
 	PathConfDTOList []*ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleListPathConfDTOList `json:"PathConfDTOList,omitempty" xml:"PathConfDTOList,omitempty" type:"Repeated"`
-	// The rule name.
+	// The name of the rule.
 	//
 	// example:
 	//
 	// test2
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The rule status. Valid values:
+	// The status of the rule. Valid values:
 	//
 	// - **1**: Enabled.
 	//
@@ -234,7 +234,7 @@ type ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleListPathCo
 	//
 	// /tmp/test
 	BackupPath *string `json:"BackupPath,omitempty" xml:"BackupPath,omitempty"`
-	// The action to take. Valid values:
+	// The action to perform. Valid values:
 	//
 	// - **block**: Block.
 	//
@@ -250,41 +250,41 @@ type ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleListPathCo
 	//
 	// /usr/test/
 	DefensePath *string `json:"DefensePath,omitempty" xml:"DefensePath,omitempty"`
-	// The excluded file.
+	// The excluded files.
 	//
 	// example:
 	//
 	// php
 	ExcludeFile *string `json:"ExcludeFile,omitempty" xml:"ExcludeFile,omitempty"`
-	// The excluded file path.
+	// The paths of the excluded files.
 	//
 	// example:
 	//
 	// /usr/tt
 	ExcludeFilePath *string `json:"ExcludeFilePath,omitempty" xml:"ExcludeFilePath,omitempty"`
-	// The excluded file type.
+	// The types of the excluded files.
 	//
 	// example:
 	//
 	// jsp
 	ExcludeFileType *string `json:"ExcludeFileType,omitempty" xml:"ExcludeFileType,omitempty"`
-	// The defense mode. Valid values:
+	// The Defense mode. Valid values:
 	//
 	// - **0**: Basic pattern (whitelist).
 	//
-	// - **1**: Advanced pattern (blacklist).
+	// - **1**: Complex pattern (blacklist).
 	//
 	// example:
 	//
 	// 0
 	GuardType *int32 `json:"GuardType,omitempty" xml:"GuardType,omitempty"`
-	// The included file.
+	// The included files.
 	//
 	// example:
 	//
 	// /usr/test
 	IncludeFile *string `json:"IncludeFile,omitempty" xml:"IncludeFile,omitempty"`
-	// The type of the included file.
+	// The types of the included files.
 	//
 	// example:
 	//
@@ -397,19 +397,19 @@ func (s *ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleListPa
 }
 
 type ListSasContainerWebDefenseRuleResponseBodyPageInfo struct {
-	// The number of entries on the current page in a paged query.
+	// The number of entries returned on the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 4
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page in a paged query.
+	// The page number of the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page in a paged query.
+	// The maximum number of entries returned per page during paging in a paged query.
 	//
 	// example:
 	//

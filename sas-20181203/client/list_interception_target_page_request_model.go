@@ -19,6 +19,8 @@ type iListInterceptionTargetPageRequest interface {
 	GetNamespace() *string
 	SetPageSize(v int32) *ListInterceptionTargetPageRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListInterceptionTargetPageRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTagList(v []*string) *ListInterceptionTargetPageRequest
 	GetTagList() []*string
 	SetTargetName(v string) *ListInterceptionTargetPageRequest
@@ -34,29 +36,30 @@ type ListInterceptionTargetPageRequest struct {
 	//
 	// frontend
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The number of the page to return. Default value: **1**.
+	// Specifies the page number from which to display the query results. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The list of images included in the network object.
+	// The list of images contained in the network object.
 	ImageList []*string `json:"ImageList,omitempty" xml:"ImageList,omitempty" type:"Repeated"`
-	// The namespace to which the network object belongs.
+	// The namespace of the network object.
 	//
 	// example:
 	//
 	// default
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+	// Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
 	//
 	// > Do not leave this parameter empty.
 	//
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The list of tags included in the network object.
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The list of tags contained in the network object.
 	TagList []*string `json:"TagList,omitempty" xml:"TagList,omitempty" type:"Repeated"`
 	// The name of the network object.
 	//
@@ -102,6 +105,10 @@ func (s *ListInterceptionTargetPageRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListInterceptionTargetPageRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListInterceptionTargetPageRequest) GetTagList() []*string {
 	return s.TagList
 }
@@ -136,6 +143,11 @@ func (s *ListInterceptionTargetPageRequest) SetNamespace(v string) *ListIntercep
 
 func (s *ListInterceptionTargetPageRequest) SetPageSize(v int32) *ListInterceptionTargetPageRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListInterceptionTargetPageRequest) SetResourceDirectoryAccountId(v int64) *ListInterceptionTargetPageRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -17,6 +17,8 @@ type iListAgentlessRelateMaliciousRequest interface {
 	GetLang() *string
 	SetPageSize(v string) *ListAgentlessRelateMaliciousRequest
 	GetPageSize() *string
+	SetResourceDirectoryAccountId(v int64) *ListAgentlessRelateMaliciousRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScenario(v string) *ListAgentlessRelateMaliciousRequest
 	GetScenario() *string
 }
@@ -32,6 +34,10 @@ type ListAgentlessRelateMaliciousRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The event ID.
 	//
+	// > Note: This parameter is actually required. If it is not provided, the API returns HTTP 400, Code -101, and Message: aliUid or eventId is null.
+	//
+	// > You can call the [ListAgentlessMaliciousFiles](~~ListAgentlessMaliciousFiles~~) operation to obtain this parameter from the List[].Id field in the response.
+	//
 	// example:
 	//
 	// 80****
@@ -46,19 +52,20 @@ type ListAgentlessRelateMaliciousRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries per page in a paging query.
+	// The maximum number of entries to return per page in a paging query.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 20
-	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The scenario for batch processing. Valid values:
 	//
-	// - same_file_md5: same file MD5.
+	// - same_file_md5: Same file MD5.
 	//
-	// - default (default value): same alerting type.
+	// - default: Same alerting type. This is the default value.
 	//
 	// example:
 	//
@@ -90,6 +97,10 @@ func (s *ListAgentlessRelateMaliciousRequest) GetPageSize() *string {
 	return s.PageSize
 }
 
+func (s *ListAgentlessRelateMaliciousRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListAgentlessRelateMaliciousRequest) GetScenario() *string {
 	return s.Scenario
 }
@@ -111,6 +122,11 @@ func (s *ListAgentlessRelateMaliciousRequest) SetLang(v string) *ListAgentlessRe
 
 func (s *ListAgentlessRelateMaliciousRequest) SetPageSize(v string) *ListAgentlessRelateMaliciousRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListAgentlessRelateMaliciousRequest) SetResourceDirectoryAccountId(v int64) *ListAgentlessRelateMaliciousRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

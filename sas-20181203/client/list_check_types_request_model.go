@@ -15,6 +15,8 @@ type iListCheckTypesRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *ListCheckTypesRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListCheckTypesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskId(v int64) *ListCheckTypesRequest
 	GetRiskId() *int64
 	SetShowChecks(v bool) *ListCheckTypesRequest
@@ -26,53 +28,54 @@ type iListCheckTypesRequest interface {
 }
 
 type ListCheckTypesRequest struct {
-	// The page number. Default value: **1**.
+	// The number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of entries per page. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
+	// The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned per page during paging.
 	//
-	// >  We recommend that you do not leave this parameter empty.
+	// > Specify a value for this parameter.
 	//
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The ID of the baseline.
 	//
-	// >  You can call the [DescribeCheckWarningSummary](https://help.aliyun.com/document_detail/116179.html) operation to query the IDs of baselines.
+	// > You can call the [DescribeCheckWarningSummary](https://help.aliyun.com/document_detail/116179.html) operation to obtain the baseline ID.
 	//
 	// example:
 	//
 	// 34
 	RiskId *int64 `json:"RiskId,omitempty" xml:"RiskId,omitempty"`
-	// Whether to query the check item list. The default value is false. Valid values:
+	// Specifies whether to query the list of check items. Default value: false. Valid values:
 	//
-	// - **false**: Not Query
+	// - **false**: no
 	//
-	// - **true**: Query
+	// - **true**: yes
 	//
 	// example:
 	//
-	// false
+	// true
 	ShowChecks *bool `json:"ShowChecks,omitempty" xml:"ShowChecks,omitempty"`
-	// The data source. Default value: **default**. Valid values:
+	// The source of the data. Valid values:
 	//
-	// 	- **agentless**: The check items of baselines for agentless detection.
+	// - **default**: host baseline
 	//
-	// 	- **default**: The check items of baselines for hosts.
+	// - **agentless**: agentless baseline
 	//
 	// example:
 	//
@@ -80,7 +83,7 @@ type ListCheckTypesRequest struct {
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The UUID of the server.
 	//
-	// >  You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID.
 	//
 	// example:
 	//
@@ -106,6 +109,10 @@ func (s *ListCheckTypesRequest) GetLang() *string {
 
 func (s *ListCheckTypesRequest) GetPageSize() *int32 {
 	return s.PageSize
+}
+
+func (s *ListCheckTypesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ListCheckTypesRequest) GetRiskId() *int64 {
@@ -136,6 +143,11 @@ func (s *ListCheckTypesRequest) SetLang(v string) *ListCheckTypesRequest {
 
 func (s *ListCheckTypesRequest) SetPageSize(v int32) *ListCheckTypesRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListCheckTypesRequest) SetResourceDirectoryAccountId(v int64) *ListCheckTypesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

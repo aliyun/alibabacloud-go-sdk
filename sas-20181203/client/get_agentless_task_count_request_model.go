@@ -9,6 +9,8 @@ type iGetAgentlessTaskCountRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *GetAgentlessTaskCountRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTarget(v string) *GetAgentlessTaskCountRequest
 	GetTarget() *string
 	SetTargetType(v int32) *GetAgentlessTaskCountRequest
@@ -16,17 +18,18 @@ type iGetAgentlessTaskCountRequest interface {
 }
 
 type GetAgentlessTaskCountRequest struct {
-	// The instance ID of the asset.
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The target instance.
 	//
 	// example:
 	//
 	// s-m5edddcwq7d57d******
 	Target *string `json:"Target,omitempty" xml:"Target,omitempty"`
-	// Specifies the type of the object being inspected. Valid values:
+	// The detection target. Valid values:
 	//
-	// 	- **3**: User Snapshot.
+	// - **3**: User snapshot detection.
 	//
-	// 	- **4**: User Image.
+	// - **4**: Custom image detection.
 	//
 	// example:
 	//
@@ -42,12 +45,21 @@ func (s GetAgentlessTaskCountRequest) GoString() string {
 	return s.String()
 }
 
+func (s *GetAgentlessTaskCountRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetAgentlessTaskCountRequest) GetTarget() *string {
 	return s.Target
 }
 
 func (s *GetAgentlessTaskCountRequest) GetTargetType() *int32 {
 	return s.TargetType
+}
+
+func (s *GetAgentlessTaskCountRequest) SetResourceDirectoryAccountId(v int64) *GetAgentlessTaskCountRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *GetAgentlessTaskCountRequest) SetTarget(v string) *GetAgentlessTaskCountRequest {

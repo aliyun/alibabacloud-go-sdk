@@ -11,19 +11,22 @@ type iDescribeWarningExportInfoRequest interface {
 	GoString() string
 	SetExportId(v int64) *DescribeWarningExportInfoRequest
 	GetExportId() *int64
+	SetResourceDirectoryAccountId(v int64) *DescribeWarningExportInfoRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeWarningExportInfoRequest struct {
 	// The ID of the export task.
 	//
-	// >  You can can call the [ExportWarning](~~ExportWarning~~) operation to query the IDs of export tasks.
+	// > The **ExportWarning*	- operation is deprecated. Call the [ExportRecord](~~ExportRecord~~) operation, set **ExportType*	- to **exportHcWarning*	- (system baseline risk list) to initiate the export, and use the returned **Id*	- as the value for this parameter.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 14356
-	ExportId *int64 `json:"ExportId,omitempty" xml:"ExportId,omitempty"`
+	ExportId                   *int64 `json:"ExportId,omitempty" xml:"ExportId,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeWarningExportInfoRequest) String() string {
@@ -38,8 +41,17 @@ func (s *DescribeWarningExportInfoRequest) GetExportId() *int64 {
 	return s.ExportId
 }
 
+func (s *DescribeWarningExportInfoRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeWarningExportInfoRequest) SetExportId(v int64) *DescribeWarningExportInfoRequest {
 	s.ExportId = &v
+	return s
+}
+
+func (s *DescribeWarningExportInfoRequest) SetResourceDirectoryAccountId(v int64) *DescribeWarningExportInfoRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

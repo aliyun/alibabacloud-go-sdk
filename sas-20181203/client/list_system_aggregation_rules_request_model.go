@@ -17,6 +17,8 @@ type iListSystemAggregationRulesRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *ListSystemAggregationRulesRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListSystemAggregationRulesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleName(v string) *ListSystemAggregationRulesRequest
 	GetRuleName() *string
 	SetRuleTypes(v []*int32) *ListSystemAggregationRulesRequest
@@ -28,7 +30,7 @@ type iListSystemAggregationRulesRequest interface {
 type ListSystemAggregationRulesRequest struct {
 	// The ID of the rule aggregation.
 	AggregationIds []*int32 `json:"AggregationIds,omitempty" xml:"AggregationIds,omitempty" type:"Repeated"`
-	// The page number of the current page for a paged query. This parameter is used for paging.
+	// The page number of the current page for a paging query.
 	//
 	// This parameter is required.
 	//
@@ -36,25 +38,26 @@ type ListSystemAggregationRulesRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies the language type for requests and responses. Default value: **zh**. Valid values:
+	// Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page for a paged query. This parameter is used for paging.
+	// The maximum number of entries returned per page for a paging query.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The name of the rule.
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The rule name.
 	//
 	// example:
 	//
@@ -100,6 +103,10 @@ func (s *ListSystemAggregationRulesRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListSystemAggregationRulesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListSystemAggregationRulesRequest) GetRuleName() *string {
 	return s.RuleName
 }
@@ -129,6 +136,11 @@ func (s *ListSystemAggregationRulesRequest) SetLang(v string) *ListSystemAggrega
 
 func (s *ListSystemAggregationRulesRequest) SetPageSize(v int32) *ListSystemAggregationRulesRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListSystemAggregationRulesRequest) SetResourceDirectoryAccountId(v int64) *ListSystemAggregationRulesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

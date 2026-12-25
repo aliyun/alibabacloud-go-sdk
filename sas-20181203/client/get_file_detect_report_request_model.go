@@ -17,6 +17,8 @@ type iGetFileDetectReportRequest interface {
 	GetFileHash() *string
 	SetLang(v string) *GetFileDetectReportRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetFileDetectReportRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceType(v string) *GetFileDetectReportRequest
 	GetSourceType() *string
 }
@@ -63,7 +65,8 @@ type GetFileDetectReportRequest struct {
 	// example:
 	//
 	// en
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The type of the data source. Valid values:
 	//
 	// - **machine**: alerts for hosts.
@@ -100,6 +103,10 @@ func (s *GetFileDetectReportRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetFileDetectReportRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetFileDetectReportRequest) GetSourceType() *string {
 	return s.SourceType
 }
@@ -121,6 +128,11 @@ func (s *GetFileDetectReportRequest) SetFileHash(v string) *GetFileDetectReportR
 
 func (s *GetFileDetectReportRequest) SetLang(v string) *GetFileDetectReportRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetFileDetectReportRequest) SetResourceDirectoryAccountId(v int64) *GetFileDetectReportRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

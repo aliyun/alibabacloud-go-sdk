@@ -17,6 +17,8 @@ type iDescribeImageRepoDetailListRequest interface {
 	GetLogicalExp() *string
 	SetPageSize(v int32) *DescribeImageRepoDetailListRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeImageRepoDetailListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSortField(v string) *DescribeImageRepoDetailListRequest
 	GetSortField() *string
 	SetSortOrder(v string) *DescribeImageRepoDetailListRequest
@@ -65,7 +67,8 @@ type DescribeImageRepoDetailListRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The sort field. Valid values: HAS_RISK_IMAGE_COUNT, VUL_COUNT, and HC_COUNT. If this parameter is not specified, the repositories are sorted in descending order of repository name.
 	//
 	// example:
@@ -104,6 +107,10 @@ func (s *DescribeImageRepoDetailListRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeImageRepoDetailListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageRepoDetailListRequest) GetSortField() *string {
 	return s.SortField
 }
@@ -129,6 +136,11 @@ func (s *DescribeImageRepoDetailListRequest) SetLogicalExp(v string) *DescribeIm
 
 func (s *DescribeImageRepoDetailListRequest) SetPageSize(v int32) *DescribeImageRepoDetailListRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeImageRepoDetailListRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageRepoDetailListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

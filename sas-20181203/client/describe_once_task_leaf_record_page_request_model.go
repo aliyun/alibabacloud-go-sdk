@@ -17,6 +17,8 @@ type iDescribeOnceTaskLeafRecordPageRequest interface {
 	GetPageSize() *int32
 	SetRelateInfo(v bool) *DescribeOnceTaskLeafRecordPageRequest
 	GetRelateInfo() *bool
+	SetResourceDirectoryAccountId(v int64) *DescribeOnceTaskLeafRecordPageRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *DescribeOnceTaskLeafRecordPageRequest
 	GetSource() *string
 	SetStartTime(v int64) *DescribeOnceTaskLeafRecordPageRequest
@@ -30,7 +32,7 @@ type iDescribeOnceTaskLeafRecordPageRequest interface {
 }
 
 type DescribeOnceTaskLeafRecordPageRequest struct {
-	// The page number of the current page in a paged query.
+	// The number of the current page when paging in a paged query.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +46,7 @@ type DescribeOnceTaskLeafRecordPageRequest struct {
 	//
 	// 1668064495000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The maximum number of entries per page in a paged query. Default value: 20.
+	// Specifies the maximum number of entries to return on each page when paging in a paged query. Default value: 20.
 	//
 	// This parameter is required.
 	//
@@ -59,8 +61,9 @@ type DescribeOnceTaskLeafRecordPageRequest struct {
 	// example:
 	//
 	// true
-	RelateInfo *bool `json:"RelateInfo,omitempty" xml:"RelateInfo,omitempty"`
-	// The request source.
+	RelateInfo                 *bool  `json:"RelateInfo,omitempty" xml:"RelateInfo,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source of the request.
 	//
 	// example:
 	//
@@ -72,9 +75,9 @@ type DescribeOnceTaskLeafRecordPageRequest struct {
 	//
 	// 1648438617000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The status list.
+	// The list of statuses.
 	StatusList []*string `json:"StatusList,omitempty" xml:"StatusList,omitempty" type:"Repeated"`
-	// The ID of the task to retrieve.
+	// The ID of the task to query.
 	//
 	// example:
 	//
@@ -82,9 +85,9 @@ type DescribeOnceTaskLeafRecordPageRequest struct {
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 	// The task type. Valid values:
 	//
-	// - **IMAGE_SCAN**: image scanning.
+	// - **IMAGE_SCAN**: Image scanning.
 	//
-	// - **IMAGE_REGISTRY_PULL**: image asset synchronization.
+	// - **IMAGE_REGISTRY_PULL**: Image asset synchronization.
 	//
 	// This parameter is required.
 	//
@@ -116,6 +119,10 @@ func (s *DescribeOnceTaskLeafRecordPageRequest) GetPageSize() *int32 {
 
 func (s *DescribeOnceTaskLeafRecordPageRequest) GetRelateInfo() *bool {
 	return s.RelateInfo
+}
+
+func (s *DescribeOnceTaskLeafRecordPageRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *DescribeOnceTaskLeafRecordPageRequest) GetSource() *string {
@@ -155,6 +162,11 @@ func (s *DescribeOnceTaskLeafRecordPageRequest) SetPageSize(v int32) *DescribeOn
 
 func (s *DescribeOnceTaskLeafRecordPageRequest) SetRelateInfo(v bool) *DescribeOnceTaskLeafRecordPageRequest {
 	s.RelateInfo = &v
+	return s
+}
+
+func (s *DescribeOnceTaskLeafRecordPageRequest) SetResourceDirectoryAccountId(v int64) *DescribeOnceTaskLeafRecordPageRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

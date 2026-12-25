@@ -28,17 +28,13 @@ type iAddInstallCodeRequest interface {
 }
 
 type AddInstallCodeRequest struct {
-	// The expiration date of the installation verification code. The value is a 13-digit timestamp.
-	//
-	// >The installation verification code can only be used within its validity period. An expired installation verification code cannot be used.
+	// The expiration time of the installation verification code. The value is a 13-digit timestamp. The installation verification code can be used only within the validity period. Expired installation verification codes cannot be used.
 	//
 	// example:
 	//
 	// 1680257463853
 	ExpiredDate *int64 `json:"ExpiredDate,omitempty" xml:"ExpiredDate,omitempty"`
-	// The ID of the group to which the asset is to be bound.
-	//
-	// >You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the value of this parameter.
+	// The ID of the group to which the asset is to be bound. You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the group ID.
 	//
 	// example:
 	//
@@ -46,9 +42,9 @@ type AddInstallCodeRequest struct {
 	GroupId *int64 `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// Specifies whether to create an image. Default value: **false**. Valid values:
 	//
-	// - **false**: No
+	// - **false**: no
 	//
-	// - **true**: Yes
+	// - **true**: yes
 	//
 	// example:
 	//
@@ -75,11 +71,14 @@ type AddInstallCodeRequest struct {
 	// example:
 	//
 	// proxy_test
-	ProxyCluster               *string `json:"ProxyCluster,omitempty" xml:"ProxyCluster,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The name of the service provider of the asset. Default value: **ALIYUN**.
+	ProxyCluster *string `json:"ProxyCluster,omitempty" xml:"ProxyCluster,omitempty"`
+	// The ID of the member accounts in the resource folder. The member account is an Alibaba Cloud account. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the parameter.
 	//
-	// >You can call the [DescribeVendorList](~~DescribeVendorList~~) operation to query the value of this parameter.
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The name of the service provider for the asset. Default value: **ALIYUN**. You can call the [DescribeVendorList](~~DescribeVendorList~~) operation to query the provider name.
 	//
 	// example:
 	//

@@ -11,6 +11,8 @@ type iListSystemRuleAggregationTypesRequest interface {
 	GoString() string
 	SetLang(v string) *ListSystemRuleAggregationTypesRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *ListSystemRuleAggregationTypesRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListSystemRuleAggregationTypesRequest struct {
@@ -23,7 +25,8 @@ type ListSystemRuleAggregationTypesRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListSystemRuleAggregationTypesRequest) String() string {
@@ -38,8 +41,17 @@ func (s *ListSystemRuleAggregationTypesRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *ListSystemRuleAggregationTypesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListSystemRuleAggregationTypesRequest) SetLang(v string) *ListSystemRuleAggregationTypesRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *ListSystemRuleAggregationTypesRequest) SetResourceDirectoryAccountId(v int64) *ListSystemRuleAggregationTypesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

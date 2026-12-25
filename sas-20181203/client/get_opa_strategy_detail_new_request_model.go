@@ -9,11 +9,14 @@ type iGetOpaStrategyDetailNewRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *GetOpaStrategyDetailNewRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStrategyId(v int64) *GetOpaStrategyDetailNewRequest
 	GetStrategyId() *int64
 }
 
 type GetOpaStrategyDetailNewRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The policy ID.
 	//
 	// >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain the value of this parameter.
@@ -34,8 +37,17 @@ func (s GetOpaStrategyDetailNewRequest) GoString() string {
 	return s.String()
 }
 
+func (s *GetOpaStrategyDetailNewRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetOpaStrategyDetailNewRequest) GetStrategyId() *int64 {
 	return s.StrategyId
+}
+
+func (s *GetOpaStrategyDetailNewRequest) SetResourceDirectoryAccountId(v int64) *GetOpaStrategyDetailNewRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *GetOpaStrategyDetailNewRequest) SetStrategyId(v int64) *GetOpaStrategyDetailNewRequest {

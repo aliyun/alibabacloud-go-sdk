@@ -19,6 +19,8 @@ type iFindContainerNetworkConnectShrinkRequest interface {
 	GetEndTime() *int64
 	SetPageSize(v int64) *FindContainerNetworkConnectShrinkRequest
 	GetPageSize() *int64
+	SetResourceDirectoryAccountId(v int64) *FindContainerNetworkConnectShrinkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSrcNodeShrink(v string) *FindContainerNetworkConnectShrinkRequest
 	GetSrcNodeShrink() *string
 	SetStartTime(v int64) *FindContainerNetworkConnectShrinkRequest
@@ -65,7 +67,8 @@ type FindContainerNetworkConnectShrinkRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source node information, which is used to filter source nodes.
 	//
 	// > Both **SrcNode*	- and **DstNode*	- must be provided. If either parameter is not provided, the API returns HTTP 400 with the error code -101.
@@ -110,6 +113,10 @@ func (s *FindContainerNetworkConnectShrinkRequest) GetPageSize() *int64 {
 	return s.PageSize
 }
 
+func (s *FindContainerNetworkConnectShrinkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *FindContainerNetworkConnectShrinkRequest) GetSrcNodeShrink() *string {
 	return s.SrcNodeShrink
 }
@@ -140,6 +147,11 @@ func (s *FindContainerNetworkConnectShrinkRequest) SetEndTime(v int64) *FindCont
 
 func (s *FindContainerNetworkConnectShrinkRequest) SetPageSize(v int64) *FindContainerNetworkConnectShrinkRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *FindContainerNetworkConnectShrinkRequest) SetResourceDirectoryAccountId(v int64) *FindContainerNetworkConnectShrinkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

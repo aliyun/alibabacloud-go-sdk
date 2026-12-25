@@ -13,6 +13,8 @@ type iDescribePluginSummaryRequest interface {
 	GetLang() *string
 	SetPluginName(v string) *DescribePluginSummaryRequest
 	GetPluginName() *string
+	SetResourceDirectoryAccountId(v int64) *DescribePluginSummaryRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribePluginSummaryRequest struct {
@@ -43,7 +45,8 @@ type DescribePluginSummaryRequest struct {
 	// example:
 	//
 	// alihips
-	PluginName *string `json:"PluginName,omitempty" xml:"PluginName,omitempty"`
+	PluginName                 *string `json:"PluginName,omitempty" xml:"PluginName,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribePluginSummaryRequest) String() string {
@@ -62,6 +65,10 @@ func (s *DescribePluginSummaryRequest) GetPluginName() *string {
 	return s.PluginName
 }
 
+func (s *DescribePluginSummaryRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribePluginSummaryRequest) SetLang(v string) *DescribePluginSummaryRequest {
 	s.Lang = &v
 	return s
@@ -69,6 +76,11 @@ func (s *DescribePluginSummaryRequest) SetLang(v string) *DescribePluginSummaryR
 
 func (s *DescribePluginSummaryRequest) SetPluginName(v string) *DescribePluginSummaryRequest {
 	s.PluginName = &v
+	return s
+}
+
+func (s *DescribePluginSummaryRequest) SetResourceDirectoryAccountId(v int64) *DescribePluginSummaryRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

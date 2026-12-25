@@ -13,6 +13,8 @@ type iGetImageEventOperationRequest interface {
 	GetId() *int64
 	SetLang(v string) *GetImageEventOperationRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetImageEventOperationRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetImageEventOperationRequest struct {
@@ -22,16 +24,17 @@ type GetImageEventOperationRequest struct {
 	//
 	// 814163
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The language of the content within the request and response. Valid values:
+	// The language of the request and response. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// 	- **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetImageEventOperationRequest) String() string {
@@ -50,6 +53,10 @@ func (s *GetImageEventOperationRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetImageEventOperationRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetImageEventOperationRequest) SetId(v int64) *GetImageEventOperationRequest {
 	s.Id = &v
 	return s
@@ -57,6 +64,11 @@ func (s *GetImageEventOperationRequest) SetId(v int64) *GetImageEventOperationRe
 
 func (s *GetImageEventOperationRequest) SetLang(v string) *GetImageEventOperationRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetImageEventOperationRequest) SetResourceDirectoryAccountId(v int64) *GetImageEventOperationRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

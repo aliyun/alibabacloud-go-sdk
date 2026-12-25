@@ -21,6 +21,8 @@ type iListHoneypotRequest interface {
 	GetNodeName() *string
 	SetPageSize(v int32) *ListHoneypotRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListHoneypotRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListHoneypotRequest struct {
@@ -55,7 +57,8 @@ type ListHoneypotRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListHoneypotRequest) String() string {
@@ -90,6 +93,10 @@ func (s *ListHoneypotRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListHoneypotRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListHoneypotRequest) SetCurrentPage(v int32) *ListHoneypotRequest {
 	s.CurrentPage = &v
 	return s
@@ -117,6 +124,11 @@ func (s *ListHoneypotRequest) SetNodeName(v string) *ListHoneypotRequest {
 
 func (s *ListHoneypotRequest) SetPageSize(v int32) *ListHoneypotRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListHoneypotRequest) SetResourceDirectoryAccountId(v int64) *ListHoneypotRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

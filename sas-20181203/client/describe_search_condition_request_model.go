@@ -11,6 +11,8 @@ type iDescribeSearchConditionRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeSearchConditionRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeSearchConditionRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeSearchConditionRequest
 	GetSourceIp() *string
 	SetType(v string) *DescribeSearchConditionRequest
@@ -27,7 +29,8 @@ type DescribeSearchConditionRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -58,6 +61,10 @@ func (s *DescribeSearchConditionRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeSearchConditionRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeSearchConditionRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -68,6 +75,11 @@ func (s *DescribeSearchConditionRequest) GetType() *string {
 
 func (s *DescribeSearchConditionRequest) SetLang(v string) *DescribeSearchConditionRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeSearchConditionRequest) SetResourceDirectoryAccountId(v int64) *DescribeSearchConditionRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

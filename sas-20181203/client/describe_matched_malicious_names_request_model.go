@@ -13,12 +13,14 @@ type iDescribeMatchedMaliciousNamesRequest interface {
 	GetLang() *string
 	SetLevels(v string) *DescribeMatchedMaliciousNamesRequest
 	GetLevels() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeMatchedMaliciousNamesRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeMatchedMaliciousNamesRequest struct {
-	// The language type for the request and response messages. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
@@ -26,18 +28,26 @@ type DescribeMatchedMaliciousNamesRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The risk levels of the malicious samples in images to query. You can specify multiple values. Separate multiple values with commas (,). Valid values:
+	// The severity levels of the malicious image samples to query. You can specify multiple values separated by commas (,). Valid values:
 	//
-	// - **serious**: urgent
+	// - **serious**: Urgent.
 	//
-	// - **suspicious**: suspicious
+	// - **suspicious**: Suspicious.
 	//
-	// - **remind**: reminder.
+	// - **remind**: Reminder.
 	//
 	// example:
 	//
 	// serious
 	Levels *string `json:"Levels,omitempty" xml:"Levels,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeMatchedMaliciousNamesRequest) String() string {
@@ -56,6 +66,10 @@ func (s *DescribeMatchedMaliciousNamesRequest) GetLevels() *string {
 	return s.Levels
 }
 
+func (s *DescribeMatchedMaliciousNamesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeMatchedMaliciousNamesRequest) SetLang(v string) *DescribeMatchedMaliciousNamesRequest {
 	s.Lang = &v
 	return s
@@ -63,6 +77,11 @@ func (s *DescribeMatchedMaliciousNamesRequest) SetLang(v string) *DescribeMatche
 
 func (s *DescribeMatchedMaliciousNamesRequest) SetLevels(v string) *DescribeMatchedMaliciousNamesRequest {
 	s.Levels = &v
+	return s
+}
+
+func (s *DescribeMatchedMaliciousNamesRequest) SetResourceDirectoryAccountId(v int64) *DescribeMatchedMaliciousNamesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

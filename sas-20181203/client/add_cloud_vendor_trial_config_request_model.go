@@ -20,22 +20,58 @@ type iAddCloudVendorTrialConfigRequest interface {
 }
 
 type AddCloudVendorTrialConfigRequest struct {
+	// The unique ID of the AccessKey.
+	//
+	// > You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain the AuthId.
+	//
+	// > -
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 2363
 	AuthId *int64 `json:"AuthId,omitempty" xml:"AuthId,omitempty"`
+	// The multi-cloud configuration information:
+	//
+	// - *AWS*: Specify the sqsQueueName and sqsRegion parameters.
+	//
+	// - *Tencent Cloud*: Specify the kafkaUserName, kafkaBootstrapServers, and kafkaTopic parameters.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// {\"sqsRegion\":\"us-west-2\",\"sqsQueueName\":\"****\"}
 	AuthInfo *string `json:"AuthInfo,omitempty" xml:"AuthInfo,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The cloud asset vendor. Valid values:
+	//
+	// - **Tencent**: Tencent Cloud
+	//
+	// - **HUAWEICLOUD**: HUAWEI CLOUD
+	//
+	// - **Azure**: Azure
+	//
+	// - **AWS**: AWS
+	//
+	// - **VOLCENGINE**: Volcengine
+	//
+	// - **google**: Google Cloud
+	//
+	// - **CHAITIN**: Chaitin Tech
+	//
+	// - **FORTINET**: Fortinet
+	//
+	// - **THREATBOOK**: ThreatBook
+	//
 	// This parameter is required.
 	//
 	// example:

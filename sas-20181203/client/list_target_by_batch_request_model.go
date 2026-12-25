@@ -17,16 +17,18 @@ type iListTargetByBatchRequest interface {
 	GetOperationBase() *int32
 	SetPageSize(v int32) *ListTargetByBatchRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListTargetByBatchRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListTargetByBatchRequest struct {
-	// The publish batch ID.
+	// The ID of the release batch. This parameter is required. If this parameter is not specified, the service returns a 503 ServiceUnavailable error.
 	//
 	// example:
 	//
 	// 1371
 	BatchId *int64 `json:"BatchId,omitempty" xml:"BatchId,omitempty"`
-	// The page number of the current page to display in a paged query.
+	// The page number of the current page in a paging query.
 	//
 	// This parameter is required.
 	//
@@ -36,17 +38,17 @@ type ListTargetByBatchRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The asset selection dimension. Valid values:
 	//
-	// - **0**: machine instance
+	// - **0**: Machine instance.
 	//
-	// - **1**: machine group
+	// - **1**: Machine group.
 	//
-	// - **2**: VPC-connected instance ID
+	// - **2**: VPC-connected instance ID.
 	//
 	// example:
 	//
 	// 0
 	OperationBase *int32 `json:"OperationBase,omitempty" xml:"OperationBase,omitempty"`
-	// The maximum number of entries to display per page in a paged query.
+	// The maximum number of entries to return on each page in a paging query.
 	//
 	// This parameter is required.
 	//
@@ -54,6 +56,10 @@ type ListTargetByBatchRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListTargetByBatchRequest) String() string {
@@ -80,6 +86,10 @@ func (s *ListTargetByBatchRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListTargetByBatchRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListTargetByBatchRequest) SetBatchId(v int64) *ListTargetByBatchRequest {
 	s.BatchId = &v
 	return s
@@ -97,6 +107,11 @@ func (s *ListTargetByBatchRequest) SetOperationBase(v int32) *ListTargetByBatchR
 
 func (s *ListTargetByBatchRequest) SetPageSize(v int32) *ListTargetByBatchRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListTargetByBatchRequest) SetResourceDirectoryAccountId(v int64) *ListTargetByBatchRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

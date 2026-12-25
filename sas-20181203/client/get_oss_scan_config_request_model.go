@@ -13,6 +13,8 @@ type iGetOssScanConfigRequest interface {
 	GetBucketName() *string
 	SetId(v string) *GetOssScanConfigRequest
 	GetId() *string
+	SetResourceDirectoryAccountId(v int64) *GetOssScanConfigRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetOssScanConfigRequest struct {
@@ -27,7 +29,8 @@ type GetOssScanConfigRequest struct {
 	// example:
 	//
 	// 1
-	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
+	Id                         *string `json:"Id,omitempty" xml:"Id,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetOssScanConfigRequest) String() string {
@@ -46,6 +49,10 @@ func (s *GetOssScanConfigRequest) GetId() *string {
 	return s.Id
 }
 
+func (s *GetOssScanConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetOssScanConfigRequest) SetBucketName(v string) *GetOssScanConfigRequest {
 	s.BucketName = &v
 	return s
@@ -53,6 +60,11 @@ func (s *GetOssScanConfigRequest) SetBucketName(v string) *GetOssScanConfigReque
 
 func (s *GetOssScanConfigRequest) SetId(v string) *GetOssScanConfigRequest {
 	s.Id = &v
+	return s
+}
+
+func (s *GetOssScanConfigRequest) SetResourceDirectoryAccountId(v int64) *GetOssScanConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

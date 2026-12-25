@@ -13,6 +13,8 @@ type iModifyContainerPluginRuleRequest interface {
 	GetLang() *string
 	SetMode(v int32) *ModifyContainerPluginRuleRequest
 	GetMode() *int32
+	SetResourceDirectoryAccountId(v int64) *ModifyContainerPluginRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleId(v int32) *ModifyContainerPluginRuleRequest
 	GetRuleId() *int32
 	SetRuleName(v string) *ModifyContainerPluginRuleRequest
@@ -26,11 +28,11 @@ type iModifyContainerPluginRuleRequest interface {
 }
 
 type ModifyContainerPluginRuleRequest struct {
-	// The language type for requests and responses. Default value: **zh**. Valid values:
+	// The language type of the request and response messages. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
@@ -38,17 +40,18 @@ type ModifyContainerPluginRuleRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The action mode of the rule. Valid values:
 	//
-	// - **1**: Alert.
+	// - **1**: alert
 	//
-	// - **2**: Block.
+	// - **2**: block
 	//
 	// example:
 	//
 	// 1
-	Mode *int32 `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	Mode                       *int32 `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule ID.
 	//
-	// > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to obtain this parameter.
+	// > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to query the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -64,9 +67,9 @@ type ModifyContainerPluginRuleRequest struct {
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
 	// The rule type. Valid values:
 	//
-	// - **0**: User-defined.
+	// - **0**: custom
 	//
-	// - **1**: System built-in.
+	// - **1**: built-in
 	//
 	// example:
 	//
@@ -92,6 +95,10 @@ func (s *ModifyContainerPluginRuleRequest) GetLang() *string {
 
 func (s *ModifyContainerPluginRuleRequest) GetMode() *int32 {
 	return s.Mode
+}
+
+func (s *ModifyContainerPluginRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ModifyContainerPluginRuleRequest) GetRuleId() *int32 {
@@ -121,6 +128,11 @@ func (s *ModifyContainerPluginRuleRequest) SetLang(v string) *ModifyContainerPlu
 
 func (s *ModifyContainerPluginRuleRequest) SetMode(v int32) *ModifyContainerPluginRuleRequest {
 	s.Mode = &v
+	return s
+}
+
+func (s *ModifyContainerPluginRuleRequest) SetResourceDirectoryAccountId(v int64) *ModifyContainerPluginRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

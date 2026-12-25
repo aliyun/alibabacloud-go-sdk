@@ -16,7 +16,7 @@ type iDescribeImageFixCycleConfigResponseBody interface {
 }
 
 type DescribeImageFixCycleConfigResponseBody struct {
-	// The returned data.
+	// The response data.
 	Data *DescribeImageFixCycleConfigResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The unique request ID.
 	//
@@ -80,9 +80,9 @@ type DescribeImageFixCycleConfigResponseBodyData struct {
 	ImageFixSwitch *string `json:"ImageFixSwitch,omitempty" xml:"ImageFixSwitch,omitempty"`
 	// The scope of scheduled image repair. This parameter is in JSON format and contains the following fields:
 	//
-	// - **type**: The target type, which is fixed to repo.
+	// - **type**: The target type, fixed to repo.
 	//
-	// - **target**: The target content, in the format of namespace/image repository.
+	// - **target**: The target content. Format: namespace/image repository.
 	//
 	// example:
 	//

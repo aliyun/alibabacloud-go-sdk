@@ -17,6 +17,8 @@ type iEnableBruteForceRecordRequest interface {
   GetId() *int64 
   SetPort(v string) *EnableBruteForceRecordRequest
   GetPort() *string 
+  SetResourceDirectoryAccountId(v int64) *EnableBruteForceRecordRequest
+  GetResourceDirectoryAccountId() *int64 
   SetResourceOwnerId(v int64) *EnableBruteForceRecordRequest
   GetResourceOwnerId() *int64 
   SetUuid(v string) *EnableBruteForceRecordRequest
@@ -56,6 +58,7 @@ type EnableBruteForceRecordRequest struct {
   // 
   // 22/22
   Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
+  ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
   ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
   // The UUID of the server to which the brute-force attacks prevention rule applies.
   // 
@@ -91,6 +94,10 @@ func (s *EnableBruteForceRecordRequest) GetPort() *string  {
   return s.Port
 }
 
+func (s *EnableBruteForceRecordRequest) GetResourceDirectoryAccountId() *int64  {
+  return s.ResourceDirectoryAccountId
+}
+
 func (s *EnableBruteForceRecordRequest) GetResourceOwnerId() *int64  {
   return s.ResourceOwnerId
 }
@@ -116,6 +123,11 @@ func (s *EnableBruteForceRecordRequest) SetId(v int64) *EnableBruteForceRecordRe
 
 func (s *EnableBruteForceRecordRequest) SetPort(v string) *EnableBruteForceRecordRequest {
   s.Port = &v
+  return s
+}
+
+func (s *EnableBruteForceRecordRequest) SetResourceDirectoryAccountId(v int64) *EnableBruteForceRecordRequest {
+  s.ResourceDirectoryAccountId = &v
   return s
 }
 

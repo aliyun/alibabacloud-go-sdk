@@ -19,12 +19,14 @@ type iListAttackPathWhitelistRequest interface {
 	GetPathNameDesc() *string
 	SetPathType(v string) *ListAttackPathWhitelistRequest
 	GetPathType() *string
+	SetResourceDirectoryAccountId(v int64) *ListAttackPathWhitelistRequest
+	GetResourceDirectoryAccountId() *int64
 	SetWhitelistName(v string) *ListAttackPathWhitelistRequest
 	GetWhitelistName() *string
 }
 
 type ListAttackPathWhitelistRequest struct {
-	// The page number Settings for the current page during paging in a paged query. Default value: **1**.
+	// The Settings of the page number for the current page during paging in a paged query. Default value: **1**.
 	//
 	// example:
 	//
@@ -40,25 +42,31 @@ type ListAttackPathWhitelistRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries per page during paging in a paged query. Default value: 20.
+	// The maximum number of entries displayed per page during paging in a paged query. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The description of the path name. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path name descriptions.
+	// The path name description. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path name description.
 	//
 	// example:
 	//
 	// ECS Instance Can Obtain Long-term Access Credential by Enabling Console Logon for RAM User
 	PathNameDesc *string `json:"PathNameDesc,omitempty" xml:"PathNameDesc,omitempty"`
-	// The path type. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path types.
+	// The path type. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
 	//
 	// example:
 	//
 	// role_escalation
 	PathType *string `json:"PathType,omitempty" xml:"PathType,omitempty"`
-	// The name of the whitelist.
+	// The member accounts ID in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The whitelist name.
 	//
 	// example:
 	//
@@ -94,6 +102,10 @@ func (s *ListAttackPathWhitelistRequest) GetPathType() *string {
 	return s.PathType
 }
 
+func (s *ListAttackPathWhitelistRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListAttackPathWhitelistRequest) GetWhitelistName() *string {
 	return s.WhitelistName
 }
@@ -120,6 +132,11 @@ func (s *ListAttackPathWhitelistRequest) SetPathNameDesc(v string) *ListAttackPa
 
 func (s *ListAttackPathWhitelistRequest) SetPathType(v string) *ListAttackPathWhitelistRequest {
 	s.PathType = &v
+	return s
+}
+
+func (s *ListAttackPathWhitelistRequest) SetResourceDirectoryAccountId(v int64) *ListAttackPathWhitelistRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

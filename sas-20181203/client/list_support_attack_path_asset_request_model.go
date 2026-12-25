@@ -15,6 +15,8 @@ type iListSupportAttackPathAssetRequest interface {
 	GetPathName() *string
 	SetPathType(v string) *ListSupportAttackPathAssetRequest
 	GetPathType() *string
+	SetResourceDirectoryAccountId(v int64) *ListSupportAttackPathAssetRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSupportType(v string) *ListSupportAttackPathAssetRequest
 	GetSupportType() *string
 }
@@ -45,7 +47,8 @@ type ListSupportAttackPathAssetRequest struct {
 	// example:
 	//
 	// role_escalation
-	PathType *string `json:"PathType,omitempty" xml:"PathType,omitempty"`
+	PathType                   *string `json:"PathType,omitempty" xml:"PathType,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The support type. Valid values:
 	//
 	// - **event**: attack path alert events
@@ -82,6 +85,10 @@ func (s *ListSupportAttackPathAssetRequest) GetPathType() *string {
 	return s.PathType
 }
 
+func (s *ListSupportAttackPathAssetRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListSupportAttackPathAssetRequest) GetSupportType() *string {
 	return s.SupportType
 }
@@ -98,6 +105,11 @@ func (s *ListSupportAttackPathAssetRequest) SetPathName(v string) *ListSupportAt
 
 func (s *ListSupportAttackPathAssetRequest) SetPathType(v string) *ListSupportAttackPathAssetRequest {
 	s.PathType = &v
+	return s
+}
+
+func (s *ListSupportAttackPathAssetRequest) SetResourceDirectoryAccountId(v int64) *ListSupportAttackPathAssetRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

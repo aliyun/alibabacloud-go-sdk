@@ -23,6 +23,8 @@ type iListHoneypotPresetRequest interface {
 	GetPageSize() *int32
 	SetPresetName(v string) *ListHoneypotPresetRequest
 	GetPresetName() *string
+	SetResourceDirectoryAccountId(v int64) *ListHoneypotPresetRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListHoneypotPresetRequest struct {
@@ -73,7 +75,8 @@ type ListHoneypotPresetRequest struct {
 	// example:
 	//
 	// mx-rouyi
-	PresetName *string `json:"PresetName,omitempty" xml:"PresetName,omitempty"`
+	PresetName                 *string `json:"PresetName,omitempty" xml:"PresetName,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListHoneypotPresetRequest) String() string {
@@ -112,6 +115,10 @@ func (s *ListHoneypotPresetRequest) GetPresetName() *string {
 	return s.PresetName
 }
 
+func (s *ListHoneypotPresetRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListHoneypotPresetRequest) SetCurrentPage(v int32) *ListHoneypotPresetRequest {
 	s.CurrentPage = &v
 	return s
@@ -144,6 +151,11 @@ func (s *ListHoneypotPresetRequest) SetPageSize(v int32) *ListHoneypotPresetRequ
 
 func (s *ListHoneypotPresetRequest) SetPresetName(v string) *ListHoneypotPresetRequest {
 	s.PresetName = &v
+	return s
+}
+
+func (s *ListHoneypotPresetRequest) SetResourceDirectoryAccountId(v int64) *ListHoneypotPresetRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

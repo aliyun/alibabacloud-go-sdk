@@ -11,6 +11,8 @@ type iDescribeWhiteListStrategyUuidCountRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeWhiteListStrategyUuidCountRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeWhiteListStrategyUuidCountRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeWhiteListStrategyUuidCountRequest
 	GetSourceIp() *string
 	SetStrategyId(v int64) *DescribeWhiteListStrategyUuidCountRequest
@@ -29,7 +31,8 @@ type DescribeWhiteListStrategyUuidCountRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request. You do not need to specify this parameter because the system automatically retrieves the value.
 	//
 	// example:
@@ -72,6 +75,10 @@ func (s *DescribeWhiteListStrategyUuidCountRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeWhiteListStrategyUuidCountRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeWhiteListStrategyUuidCountRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -86,6 +93,11 @@ func (s *DescribeWhiteListStrategyUuidCountRequest) GetType() *int32 {
 
 func (s *DescribeWhiteListStrategyUuidCountRequest) SetLang(v string) *DescribeWhiteListStrategyUuidCountRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeWhiteListStrategyUuidCountRequest) SetResourceDirectoryAccountId(v int64) *DescribeWhiteListStrategyUuidCountRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

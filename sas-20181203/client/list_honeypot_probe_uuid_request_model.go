@@ -15,12 +15,14 @@ type iListHoneypotProbeUuidRequest interface {
 	GetLang() *string
 	SetProbeType(v string) *ListHoneypotProbeUuidRequest
 	GetProbeType() *string
+	SetResourceDirectoryAccountId(v int64) *ListHoneypotProbeUuidRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListHoneypotProbeUuidRequest struct {
 	// The ID of the management node.
 	//
-	// > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to retrieve this value.
+	// > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
 	//
 	// example:
 	//
@@ -28,9 +30,9 @@ type ListHoneypotProbeUuidRequest struct {
 	ControlNodeId *string `json:"ControlNodeId,omitempty" xml:"ControlNodeId,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
@@ -38,14 +40,20 @@ type ListHoneypotProbeUuidRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The probe type. Valid values:
 	//
-	// - **host_probe**: host probe.
+	// - **host_probe**: host probe
 	//
-	// - **vpc_black_hole_probe**: VPC blackhole probe.
+	// - **vpc_black_hole_probe**: VPC blackhole probe
+	//
+	// This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400).
 	//
 	// example:
 	//
 	// host_probe
 	ProbeType *string `json:"ProbeType,omitempty" xml:"ProbeType,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListHoneypotProbeUuidRequest) String() string {
@@ -68,6 +76,10 @@ func (s *ListHoneypotProbeUuidRequest) GetProbeType() *string {
 	return s.ProbeType
 }
 
+func (s *ListHoneypotProbeUuidRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListHoneypotProbeUuidRequest) SetControlNodeId(v string) *ListHoneypotProbeUuidRequest {
 	s.ControlNodeId = &v
 	return s
@@ -80,6 +92,11 @@ func (s *ListHoneypotProbeUuidRequest) SetLang(v string) *ListHoneypotProbeUuidR
 
 func (s *ListHoneypotProbeUuidRequest) SetProbeType(v string) *ListHoneypotProbeUuidRequest {
 	s.ProbeType = &v
+	return s
+}
+
+func (s *ListHoneypotProbeUuidRequest) SetResourceDirectoryAccountId(v int64) *ListHoneypotProbeUuidRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

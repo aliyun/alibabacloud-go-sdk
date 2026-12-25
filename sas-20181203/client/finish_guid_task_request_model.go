@@ -9,11 +9,14 @@ type iFinishGuidTaskRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *FinishGuidTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTaskTypeName(v string) *FinishGuidTaskRequest
 	GetTaskTypeName() *string
 }
 
 type FinishGuidTaskRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The name of the task type.
 	//
 	// This parameter is required.
@@ -32,8 +35,17 @@ func (s FinishGuidTaskRequest) GoString() string {
 	return s.String()
 }
 
+func (s *FinishGuidTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *FinishGuidTaskRequest) GetTaskTypeName() *string {
 	return s.TaskTypeName
+}
+
+func (s *FinishGuidTaskRequest) SetResourceDirectoryAccountId(v int64) *FinishGuidTaskRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *FinishGuidTaskRequest) SetTaskTypeName(v string) *FinishGuidTaskRequest {

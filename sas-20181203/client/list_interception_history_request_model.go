@@ -23,6 +23,8 @@ type iListInterceptionHistoryRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *ListInterceptionHistoryRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListInterceptionHistoryRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStartTime(v int64) *ListInterceptionHistoryRequest
 	GetStartTime() *int64
 }
@@ -34,13 +36,13 @@ type ListInterceptionHistoryRequest struct {
 	//
 	// c7c190a82d9a048be9038d352840f****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The page number of the current page in a paging query.
+	// The page number of the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The end timestamp of the query.
+	// The end timestamp for the query.
 	//
 	// example:
 	//
@@ -64,13 +66,21 @@ type ListInterceptionHistoryRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page in a paging query.
+	// The maximum number of entries to return per page during paging in a paged query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The start timestamp of the query.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The start timestamp for the query.
 	//
 	// example:
 	//
@@ -114,6 +124,10 @@ func (s *ListInterceptionHistoryRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListInterceptionHistoryRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListInterceptionHistoryRequest) GetStartTime() *int64 {
 	return s.StartTime
 }
@@ -150,6 +164,11 @@ func (s *ListInterceptionHistoryRequest) SetLang(v string) *ListInterceptionHist
 
 func (s *ListInterceptionHistoryRequest) SetPageSize(v int32) *ListInterceptionHistoryRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListInterceptionHistoryRequest) SetResourceDirectoryAccountId(v int64) *ListInterceptionHistoryRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

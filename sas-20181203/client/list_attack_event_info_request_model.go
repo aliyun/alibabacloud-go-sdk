@@ -23,6 +23,8 @@ type iListAttackEventInfoRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *ListAttackEventInfoRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListAttackEventInfoRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSrcIp(v string) *ListAttackEventInfoRequest
 	GetSrcIp() *string
 	SetStartTime(v int64) *ListAttackEventInfoRequest
@@ -107,7 +109,8 @@ type ListAttackEventInfoRequest struct {
 	// example:
 	//
 	// 10
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The attack source IP addresses.
 	//
 	// example:
@@ -158,6 +161,10 @@ func (s *ListAttackEventInfoRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListAttackEventInfoRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListAttackEventInfoRequest) GetSrcIp() *string {
 	return s.SrcIp
 }
@@ -198,6 +205,11 @@ func (s *ListAttackEventInfoRequest) SetLang(v string) *ListAttackEventInfoReque
 
 func (s *ListAttackEventInfoRequest) SetPageSize(v int32) *ListAttackEventInfoRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListAttackEventInfoRequest) SetResourceDirectoryAccountId(v int64) *ListAttackEventInfoRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

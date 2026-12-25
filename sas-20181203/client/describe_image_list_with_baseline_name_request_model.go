@@ -41,6 +41,8 @@ type iDescribeImageListWithBaselineNameRequest interface {
 	GetRepoName() *string
 	SetRepoNamespace(v string) *DescribeImageListWithBaselineNameRequest
 	GetRepoNamespace() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeImageListWithBaselineNameRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanRange(v []*string) *DescribeImageListWithBaselineNameRequest
 	GetScanRange() []*string
 }
@@ -84,7 +86,7 @@ type DescribeImageListWithBaselineNameRequest struct {
 	//
 	// - **BaselineNameAlias**: baseline name
 	//
-	// - **BaselineClassAlias**: baseline classification
+	// - **BaselineClassAlias**: baseline category
 	//
 	// example:
 	//
@@ -124,7 +126,7 @@ type DescribeImageListWithBaselineNameRequest struct {
 	//
 	// test-002
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: **10**, which indicates that 10 image baseline check result details are displayed on each page during paging.
+	// The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: **10**, which indicates that 10 image baseline check result details are displayed on each page for paging.
 	//
 	// example:
 	//
@@ -153,8 +155,9 @@ type DescribeImageListWithBaselineNameRequest struct {
 	// example:
 	//
 	// libssh2
-	RepoNamespace *string `json:"RepoNamespace,omitempty" xml:"RepoNamespace,omitempty"`
-	// The collection of scan ranges.
+	RepoNamespace              *string `json:"RepoNamespace,omitempty" xml:"RepoNamespace,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The scan scopes.
 	ScanRange []*string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty" type:"Repeated"`
 }
 
@@ -228,6 +231,10 @@ func (s *DescribeImageListWithBaselineNameRequest) GetRepoName() *string {
 
 func (s *DescribeImageListWithBaselineNameRequest) GetRepoNamespace() *string {
 	return s.RepoNamespace
+}
+
+func (s *DescribeImageListWithBaselineNameRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *DescribeImageListWithBaselineNameRequest) GetScanRange() []*string {
@@ -311,6 +318,11 @@ func (s *DescribeImageListWithBaselineNameRequest) SetRepoName(v string) *Descri
 
 func (s *DescribeImageListWithBaselineNameRequest) SetRepoNamespace(v string) *DescribeImageListWithBaselineNameRequest {
 	s.RepoNamespace = &v
+	return s
+}
+
+func (s *DescribeImageListWithBaselineNameRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageListWithBaselineNameRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

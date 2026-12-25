@@ -24,14 +24,18 @@ type iVerifyCheckResultRequest interface {
 type VerifyCheckResultRequest struct {
 	// The list of check item IDs.
 	CheckIds []*int64 `json:"CheckIds,omitempty" xml:"CheckIds,omitempty" type:"Repeated"`
-	// Specifies whether to forcibly execute the specified check item. Default value: false.
+	// Specifies whether to forcibly execute the specified check items. Default value: false.
 	//
-	// - true: Forcibly executes the specified check item. Forcible execution means that the check item is initiated directly without being subject to frequency or quantity limits, which may result in repeated executions of the same check within a short period of time.
+	// - true: Forcibly executes the specified check items. Forcible execution bypasses frequency and quantity limits and directly initiates the check items, which may cause repeated executions within a short period.
 	//
-	// - false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period of time.
+	// - false (default): Does not forcibly execute the specified check items. This ensures that the same check item is executed only once within a short period.
 	Force *bool `json:"Force,omitempty" xml:"Force,omitempty"`
-	// The list of instance IDs for the assets of the check items.
+	// The list of instance IDs of the assets for the check items.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

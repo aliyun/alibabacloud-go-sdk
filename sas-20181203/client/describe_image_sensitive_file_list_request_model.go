@@ -21,6 +21,8 @@ type iDescribeImageSensitiveFileListRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribeImageSensitiveFileListRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeImageSensitiveFileListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevel(v string) *DescribeImageSensitiveFileListRequest
 	GetRiskLevel() *string
 	SetScanRange(v []*string) *DescribeImageSensitiveFileListRequest
@@ -299,7 +301,8 @@ type DescribeImageSensitiveFileListRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The risk level. Valid values:
 	//
 	// - **high**: high
@@ -354,6 +357,10 @@ func (s *DescribeImageSensitiveFileListRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeImageSensitiveFileListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageSensitiveFileListRequest) GetRiskLevel() *string {
 	return s.RiskLevel
 }
@@ -393,6 +400,11 @@ func (s *DescribeImageSensitiveFileListRequest) SetLang(v string) *DescribeImage
 
 func (s *DescribeImageSensitiveFileListRequest) SetPageSize(v int32) *DescribeImageSensitiveFileListRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeImageSensitiveFileListRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageSensitiveFileListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -20,6 +20,10 @@ type iAddSasContainerWebDefenseRuleRequest interface {
 type AddSasContainerWebDefenseRuleRequest struct {
 	// The list of defense paths for the rule.
 	PathConfDTOList []*AddSasContainerWebDefenseRuleRequestPathConfDTOList `json:"PathConfDTOList,omitempty" xml:"PathConfDTOList,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
@@ -105,7 +109,7 @@ type AddSasContainerWebDefenseRuleRequestPathConfDTOList struct {
 	//
 	// /usr/test/
 	DefensePath *string `json:"DefensePath,omitempty" xml:"DefensePath,omitempty"`
-	// The excluded files.
+	// The excluded file.
 	//
 	// example:
 	//
@@ -123,7 +127,7 @@ type AddSasContainerWebDefenseRuleRequestPathConfDTOList struct {
 	//
 	// jsp
 	ExcludeFileType *string `json:"ExcludeFileType,omitempty" xml:"ExcludeFileType,omitempty"`
-	// Defense mode. Valid values:
+	// The Defense mode. Valid values:
 	//
 	// - **0**: Basic pattern (whitelist).
 	//
@@ -135,7 +139,7 @@ type AddSasContainerWebDefenseRuleRequestPathConfDTOList struct {
 	//
 	// 0
 	GuardType *int32 `json:"GuardType,omitempty" xml:"GuardType,omitempty"`
-	// The included files.
+	// The included file.
 	//
 	// example:
 	//

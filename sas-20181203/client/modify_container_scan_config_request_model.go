@@ -15,10 +15,14 @@ type iModifyContainerScanConfigRequest interface {
 	GetClusterId() *string
 	SetLang(v string) *ModifyContainerScanConfigRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyContainerScanConfigRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ModifyContainerScanConfigRequest struct {
-	// The name of the container application.
+	// The names of the container applications.
+	//
+	// > Note: This parameter is actually required. If it is not provided, the operation returns error code -101 (HTTP 400) and the error message "illegal parameter, param is appNames".
 	//
 	// example:
 	//
@@ -26,22 +30,25 @@ type ModifyContainerScanConfigRequest struct {
 	AppNames *string `json:"AppNames,omitempty" xml:"AppNames,omitempty"`
 	// The ID of the container cluster.
 	//
-	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the value of this parameter.
+	//
+	// > Note: This parameter is actually required. If it is not provided, the operation returns error code -101 (HTTP 400) and the error message "illegal parameter, param is clusterId".
 	//
 	// example:
 	//
 	// cfb7a55a81f7246b5ac18845ea79a****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// Sets the language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ModifyContainerScanConfigRequest) String() string {
@@ -64,6 +71,10 @@ func (s *ModifyContainerScanConfigRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *ModifyContainerScanConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyContainerScanConfigRequest) SetAppNames(v string) *ModifyContainerScanConfigRequest {
 	s.AppNames = &v
 	return s
@@ -76,6 +87,11 @@ func (s *ModifyContainerScanConfigRequest) SetClusterId(v string) *ModifyContain
 
 func (s *ModifyContainerScanConfigRequest) SetLang(v string) *ModifyContainerScanConfigRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *ModifyContainerScanConfigRequest) SetResourceDirectoryAccountId(v int64) *ModifyContainerScanConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

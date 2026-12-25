@@ -15,6 +15,8 @@ type iDescribeVpcHoneyPotListRequest interface {
 	GetHoneyPotExistence() *bool
 	SetPageSize(v int32) *DescribeVpcHoneyPotListRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeVpcHoneyPotListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetVpcId(v string) *DescribeVpcHoneyPotListRequest
 	GetVpcId() *string
 	SetVpcName(v string) *DescribeVpcHoneyPotListRequest
@@ -47,7 +49,8 @@ type DescribeVpcHoneyPotListRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The ID of the VPC where the honeypot instance resides.
 	//
 	// > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC ID.
@@ -94,6 +97,10 @@ func (s *DescribeVpcHoneyPotListRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeVpcHoneyPotListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeVpcHoneyPotListRequest) GetVpcId() *string {
 	return s.VpcId
 }
@@ -118,6 +125,11 @@ func (s *DescribeVpcHoneyPotListRequest) SetHoneyPotExistence(v bool) *DescribeV
 
 func (s *DescribeVpcHoneyPotListRequest) SetPageSize(v int32) *DescribeVpcHoneyPotListRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeVpcHoneyPotListRequest) SetResourceDirectoryAccountId(v int64) *DescribeVpcHoneyPotListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

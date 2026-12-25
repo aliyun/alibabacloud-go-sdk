@@ -18,7 +18,7 @@ type iListAttackPathWhitelistResponseBody interface {
 }
 
 type ListAttackPathWhitelistResponseBody struct {
-	// The list of attack path whitelists.
+	// The attack path whitelists.
 	AttackPathWhitelistList []*ListAttackPathWhitelistResponseBodyAttackPathWhitelistList `json:"AttackPathWhitelistList,omitempty" xml:"AttackPathWhitelistList,omitempty" type:"Repeated"`
 	// The page information during paging in a paged query.
 	PageInfo *ListAttackPathWhitelistResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
@@ -96,13 +96,13 @@ type ListAttackPathWhitelistResponseBodyAttackPathWhitelistList struct {
 	//
 	// 1731897750000
 	LastModifiedTimestamp *int64 `json:"LastModifiedTimestamp,omitempty" xml:"LastModifiedTimestamp,omitempty"`
-	// The name of the path.
+	// The path name.
 	//
 	// example:
 	//
 	// ecs_get_credential_by_create_login_profile
 	PathName *string `json:"PathName,omitempty" xml:"PathName,omitempty"`
-	// The type of the path.
+	// The path type.
 	//
 	// example:
 	//
@@ -114,13 +114,13 @@ type ListAttackPathWhitelistResponseBodyAttackPathWhitelistList struct {
 	//
 	// test
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The name of the whitelist.
+	// The whitelist name.
 	//
 	// example:
 	//
 	// test
 	WhitelistName *string `json:"WhitelistName,omitempty" xml:"WhitelistName,omitempty"`
-	// The type of the whitelist.
+	// The whitelist type.
 	//
 	// example:
 	//
@@ -210,13 +210,13 @@ type ListAttackPathWhitelistResponseBodyPageInfo struct {
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The current page number during paging in a paged query.
+	// The page number of the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries per page.
+	// The number of entries returned per page.
 	//
 	// example:
 	//

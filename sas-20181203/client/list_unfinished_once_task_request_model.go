@@ -9,6 +9,8 @@ type iListUnfinishedOnceTaskRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *ListUnfinishedOnceTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTarget(v string) *ListUnfinishedOnceTaskRequest
 	GetTarget() *string
 	SetTaskType(v string) *ListUnfinishedOnceTaskRequest
@@ -16,13 +18,12 @@ type iListUnfinishedOnceTaskRequest interface {
 }
 
 type ListUnfinishedOnceTaskRequest struct {
-	// The value of the target object.
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The value of the target object. This parameter is required for all task types. If this parameter is not provided, the service returns HTTP 400 with the error code -101 (ILLEGAL_PARAM). The semantic meaning of the value depends on the task type:
 	//
-	// - If TaskType is set to IMAGE_SCAN, you must provide the image digest.
+	// - If TaskType is IMAGE_SCAN, provide the image digest.
 	//
-	// - If TaskType is set to ASSETS_COLLECTION, you must provide the machine UUID.
-	//
-	// If this parameter is not provided in the preceding scenarios, the service returns an HTTP 400 error with the error code -101.
+	// - If TaskType is ASSETS_COLLECTION, provide the machine UUID.
 	//
 	// example:
 	//
@@ -30,9 +31,9 @@ type ListUnfinishedOnceTaskRequest struct {
 	Target *string `json:"Target,omitempty" xml:"Target,omitempty"`
 	// The task type. Valid values:
 	//
-	// - **ASSETS_COLLECTION**: Asset collection task.
+	// - **ASSETS_COLLECTION**: asset collection task
 	//
-	// - **IMAGE_SCAN**: Image scan task.
+	// - **IMAGE_SCAN**: image scan task
 	//
 	// This parameter is required.
 	//
@@ -50,12 +51,21 @@ func (s ListUnfinishedOnceTaskRequest) GoString() string {
 	return s.String()
 }
 
+func (s *ListUnfinishedOnceTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListUnfinishedOnceTaskRequest) GetTarget() *string {
 	return s.Target
 }
 
 func (s *ListUnfinishedOnceTaskRequest) GetTaskType() *string {
 	return s.TaskType
+}
+
+func (s *ListUnfinishedOnceTaskRequest) SetResourceDirectoryAccountId(v int64) *ListUnfinishedOnceTaskRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *ListUnfinishedOnceTaskRequest) SetTarget(v string) *ListUnfinishedOnceTaskRequest {

@@ -21,6 +21,8 @@ type iListKspmInstancesRequest interface {
 	GetPageSize() *int32
 	SetRegionId(v string) *ListKspmInstancesRequest
 	GetRegionId() *string
+	SetResourceDirectoryAccountId(v int64) *ListKspmInstancesRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListKspmInstancesRequest struct {
@@ -71,7 +73,8 @@ type ListKspmInstancesRequest struct {
 	// example:
 	//
 	// cn-hangzhou
-	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	RegionId                   *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListKspmInstancesRequest) String() string {
@@ -106,6 +109,10 @@ func (s *ListKspmInstancesRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *ListKspmInstancesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListKspmInstancesRequest) SetCloudAssetTypes(v []*ListKspmInstancesRequestCloudAssetTypes) *ListKspmInstancesRequest {
 	s.CloudAssetTypes = v
 	return s
@@ -133,6 +140,11 @@ func (s *ListKspmInstancesRequest) SetPageSize(v int32) *ListKspmInstancesReques
 
 func (s *ListKspmInstancesRequest) SetRegionId(v string) *ListKspmInstancesRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *ListKspmInstancesRequest) SetResourceDirectoryAccountId(v int64) *ListKspmInstancesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -9,14 +9,17 @@ type iGetStrategyTemplateDetailRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *GetStrategyTemplateDetailRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStrategyId(v int64) *GetStrategyTemplateDetailRequest
 	GetStrategyId() *int64
 }
 
 type GetStrategyTemplateDetailRequest struct {
-	// The rule template ID.
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The ID of the rule template.
 	//
-	// >Call the [GetOpaStrategyTemplateSummary](~~GetOpaStrategyTemplateSummary~~) operation to obtain this parameter.
+	// > You can call the [GetOpaStrategyTemplateSummary](~~GetOpaStrategyTemplateSummary~~) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -32,8 +35,17 @@ func (s GetStrategyTemplateDetailRequest) GoString() string {
 	return s.String()
 }
 
+func (s *GetStrategyTemplateDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetStrategyTemplateDetailRequest) GetStrategyId() *int64 {
 	return s.StrategyId
+}
+
+func (s *GetStrategyTemplateDetailRequest) SetResourceDirectoryAccountId(v int64) *GetStrategyTemplateDetailRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *GetStrategyTemplateDetailRequest) SetStrategyId(v int64) *GetStrategyTemplateDetailRequest {

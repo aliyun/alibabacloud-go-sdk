@@ -15,6 +15,8 @@ type iDescribeWhiteListStrategyStatisticsRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribeWhiteListStrategyStatisticsRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeWhiteListStrategyStatisticsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeWhiteListStrategyStatisticsRequest
 	GetSourceIp() *string
 	SetStrategyIds(v string) *DescribeWhiteListStrategyStatisticsRequest
@@ -45,7 +47,8 @@ type DescribeWhiteListStrategyStatisticsRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
 	//
 	// example:
@@ -82,6 +85,10 @@ func (s *DescribeWhiteListStrategyStatisticsRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeWhiteListStrategyStatisticsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeWhiteListStrategyStatisticsRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -102,6 +109,11 @@ func (s *DescribeWhiteListStrategyStatisticsRequest) SetLang(v string) *Describe
 
 func (s *DescribeWhiteListStrategyStatisticsRequest) SetPageSize(v int32) *DescribeWhiteListStrategyStatisticsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeWhiteListStrategyStatisticsRequest) SetResourceDirectoryAccountId(v int64) *DescribeWhiteListStrategyStatisticsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

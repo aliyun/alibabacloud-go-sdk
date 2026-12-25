@@ -11,6 +11,8 @@ type iGetFileProtectClientRuleRequest interface {
 	GoString() string
 	SetId(v int64) *GetFileProtectClientRuleRequest
 	GetId() *int64
+	SetResourceDirectoryAccountId(v int64) *GetFileProtectClientRuleRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetFileProtectClientRuleRequest struct {
@@ -19,7 +21,8 @@ type GetFileProtectClientRuleRequest struct {
 	// example:
 	//
 	// 123
-	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+	Id                         *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetFileProtectClientRuleRequest) String() string {
@@ -34,8 +37,17 @@ func (s *GetFileProtectClientRuleRequest) GetId() *int64 {
 	return s.Id
 }
 
+func (s *GetFileProtectClientRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetFileProtectClientRuleRequest) SetId(v int64) *GetFileProtectClientRuleRequest {
 	s.Id = &v
+	return s
+}
+
+func (s *GetFileProtectClientRuleRequest) SetResourceDirectoryAccountId(v int64) *GetFileProtectClientRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

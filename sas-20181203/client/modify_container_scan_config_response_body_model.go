@@ -20,9 +20,9 @@ type iModifyContainerScanConfigResponseBody interface {
 type ModifyContainerScanConfigResponseBody struct {
 	// The processing result.
 	//
-	// - **true**: Succeeded.
+	// - **true**: The processing succeeded.
 	//
-	// - **false**: Failed.
+	// - **false**: The processing failed.
 	//
 	// example:
 	//

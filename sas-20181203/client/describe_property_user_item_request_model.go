@@ -15,39 +15,18 @@ type iDescribePropertyUserItemRequest interface {
 	GetForceFlush() *bool
 	SetPageSize(v int32) *DescribePropertyUserItemRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribePropertyUserItemRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUser(v string) *DescribePropertyUserItemRequest
 	GetUser() *string
 }
 
 type DescribePropertyUserItemRequest struct {
-	// The page number of the current page returned for a paging query.
-	//
-	// example:
-	//
-	// 1
-	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies whether to forcibly refresh the data to be queried. Valid values:
-	//
-	// - **true**: Forces a refresh.
-	//
-	// - **false**: Does not force a refresh.
-	//
-	// example:
-	//
-	// true
-	ForceFlush *bool `json:"ForceFlush,omitempty" xml:"ForceFlush,omitempty"`
-	// The maximum number of entries returned per page for a paging query.
-	//
-	// example:
-	//
-	// 2
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The account information of Asset Fingerprints.
-	//
-	// example:
-	//
-	// adm
-	User *string `json:"User,omitempty" xml:"User,omitempty"`
+	CurrentPage                *int32  `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
+	ForceFlush                 *bool   `json:"ForceFlush,omitempty" xml:"ForceFlush,omitempty"`
+	PageSize                   *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	User                       *string `json:"User,omitempty" xml:"User,omitempty"`
 }
 
 func (s DescribePropertyUserItemRequest) String() string {
@@ -70,6 +49,10 @@ func (s *DescribePropertyUserItemRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribePropertyUserItemRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribePropertyUserItemRequest) GetUser() *string {
 	return s.User
 }
@@ -86,6 +69,11 @@ func (s *DescribePropertyUserItemRequest) SetForceFlush(v bool) *DescribePropert
 
 func (s *DescribePropertyUserItemRequest) SetPageSize(v int32) *DescribePropertyUserItemRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribePropertyUserItemRequest) SetResourceDirectoryAccountId(v int64) *DescribePropertyUserItemRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

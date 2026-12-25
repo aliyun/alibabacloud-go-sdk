@@ -20,13 +20,13 @@ type iDescribeRestoreJobsResponseBody interface {
 type DescribeRestoreJobsResponseBody struct {
 	// The pagination information.
 	PageInfo *DescribeRestoreJobsResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// The ID of the request, which is used to locate and troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 0ED92280-4363-57D3-A4D3-4D3FBC99B29F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The details about the restoration tasks.
+	// The details of the restoration tasks.
 	RestoreJobs []*DescribeRestoreJobsResponseBodyRestoreJobs `json:"RestoreJobs,omitempty" xml:"RestoreJobs,omitempty" type:"Repeated"`
 }
 
@@ -90,13 +90,13 @@ type DescribeRestoreJobsResponseBodyPageInfo struct {
 	//
 	// 2
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the returned page.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries returned per page. Default value: **10**.
+	// The number of restoration tasks displayed on each page. Default value: **10**, which indicates that 10 restoration tasks are displayed per page.
 	//
 	// example:
 	//
@@ -159,37 +159,37 @@ func (s *DescribeRestoreJobsResponseBodyPageInfo) Validate() error {
 }
 
 type DescribeRestoreJobsResponseBodyRestoreJobs struct {
-	// The size of backup data. Unit: bytes.
+	// The size of the backup file. Unit: bytes.
 	//
 	// example:
 	//
 	// 20
 	ActualBytes *int64 `json:"ActualBytes,omitempty" xml:"ActualBytes,omitempty"`
-	// The total size of data that is restored. Unit: bytes.
+	// The total amount of data that is successfully restored. Unit: bytes.
 	//
 	// example:
 	//
 	// 20
 	BytesDone *int64 `json:"BytesDone,omitempty" xml:"BytesDone,omitempty"`
-	// The total size of data that you want to restore. Unit: bytes.
+	// The total amount of data to be restored. Unit: bytes.
 	//
 	// example:
 	//
 	// 20
 	BytesTotal *int64 `json:"BytesTotal,omitempty" xml:"BytesTotal,omitempty"`
-	// The ID of the anti-ransomware agent that is used to perform the restoration task.
+	// The ID of the client for the restoration task.
 	//
 	// example:
 	//
 	// c-000frxwusjauhp9ajpu6
 	ClientId *string `json:"ClientId,omitempty" xml:"ClientId,omitempty"`
-	// The timestamp when the restoration task is complete. Unit: milliseconds.
+	// The timestamp when the restoration task was completed. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1583289054000
 	CompleteTime *int64 `json:"CompleteTime,omitempty" xml:"CompleteTime,omitempty"`
-	// The timestamp when the restoration task is created. Unit: milliseconds.
+	// The timestamp when the restoration task was created. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -201,97 +201,97 @@ type DescribeRestoreJobsResponseBodyRestoreJobs struct {
 	//
 	// 100
 	Duration *int64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The number of the restoration tasks on which errors occur.
+	// The number of restoration tasks that reported errors.
 	//
 	// example:
 	//
 	// 0
 	ErrorCount *int64 `json:"ErrorCount,omitempty" xml:"ErrorCount,omitempty"`
-	// The name of the CSV file. The CSV file contains the files that fail to be restored.
+	// The name of the CSV file that contains the list of files that failed to be restored.
 	//
 	// example:
 	//
 	// s-000f4wxm8f7gur6g2otm.csv
 	ErrorFile *string `json:"ErrorFile,omitempty" xml:"ErrorFile,omitempty"`
-	// The URL to download the CSV file. The CSV file contains the files that fail to be restored.
+	// The URL used to download the CSV file that contains the failed restoration tasks.
 	//
 	// example:
 	//
 	// ["/home/user"]
 	ErrorFileUrl *string `json:"ErrorFileUrl,omitempty" xml:"ErrorFileUrl,omitempty"`
-	// The error code that is returned for the restoration task.
+	// The error code of the restoration task.
 	//
 	// example:
 	//
 	// NONE
 	ErrorType *string `json:"ErrorType,omitempty" xml:"ErrorType,omitempty"`
-	// The timestamp when the in-progress restoration task is expected to be complete. Unit: seconds.
+	// The estimated completion timestamp of the ongoing restoration task. Unit: seconds.
 	//
 	// example:
 	//
 	// 1583299054
 	Eta *int64 `json:"Eta,omitempty" xml:"Eta,omitempty"`
-	// The directory excluded from the anti-ransomware policy. The value is the directory that you specify to skip protection when you create the anti-ransomware policy.
+	// The directories excluded from the files to be restored. These directories are specified when the anti-ransomware protection policy is created, which are the directories that do not need to be protected.
 	//
 	// example:
 	//
 	// ["/home/user"]
 	Excludes *string `json:"Excludes,omitempty" xml:"Excludes,omitempty"`
-	// The return value of the restoration task.
+	// The exit code of the restoration task.
 	//
 	// example:
 	//
 	// 0
 	ExitCode *string `json:"ExitCode,omitempty" xml:"ExitCode,omitempty"`
-	// The time when the restoration task is created.
+	// The time when the restoration task was created.
 	//
 	// example:
 	//
 	// 2021-04-25T19:11Z
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The time when the restoration task is updated.
+	// The time when the restoration task was updated.
 	//
 	// example:
 	//
 	// 2021-04-25T19:11Z
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The directory in which the restored file is stored. The value is the directory that you specify for protection when you create the anti-ransomware policy
+	// The original directory of the files to be restored. This directory is specified when the anti-ransomware protection policy is created, which is the directory to be protected.
 	//
 	// example:
 	//
 	// ["/root/disk-uuid-test","/root/install.sh"]
 	Includes *string `json:"Includes,omitempty" xml:"Includes,omitempty"`
-	// The ID of the server whose data you want to restore.
+	// The instance ID of the server whose data needs to be restored.
 	//
 	// example:
 	//
 	// i-bp12xnvdax6307gw****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the server whose data you want to restore.
+	// The name of the server whose data needs to be restored.
 	//
 	// example:
 	//
 	// win2012-01
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The public IP address of the server whose data you want to restore.
+	// The public IP address of the server whose data is restored.
 	//
 	// example:
 	//
 	// 1.1.XX.XX
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
-	// The internal IP address of the server whose data you want to restore.
+	// The internal IP address of the server whose data needs to be restored.
 	//
 	// example:
 	//
 	// 2.1.XX.XX
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
-	// The number of files that are restored.
+	// The number of files that are successfully restored.
 	//
 	// example:
 	//
 	// 0
 	ItemsDone *int64 `json:"ItemsDone,omitempty" xml:"ItemsDone,omitempty"`
-	// The total number of files that need to be restored.
+	// The total number of files to be restored.
 	//
 	// example:
 	//
@@ -303,13 +303,13 @@ type DescribeRestoreJobsResponseBodyRestoreJobs struct {
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The progress of the restoration task in percentage.
+	// The progress percentage of the restoration task.
 	//
 	// example:
 	//
 	// 100
 	Percentage *int32 `json:"Percentage,omitempty" xml:"Percentage,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -327,29 +327,29 @@ type DescribeRestoreJobsResponseBodyRestoreJobs struct {
 	//
 	// Restore
 	RestoreName *string `json:"RestoreName,omitempty" xml:"RestoreName,omitempty"`
-	// The type of the file that is restored. Valid values:
+	// The type of the files to be restored. Valid values:
 	//
-	// 	- **ECS_FILE**: files on Elastic Compute Service (ECS) instances
+	// - **ECS_FILE**: files from Elastic Compute Service (ECS) servers.
 	//
-	// 	- **FILE**: files on servers in data centers
+	// - **FILE**: files from on-premises servers.
 	//
 	// example:
 	//
 	// ECS_FILE
 	RestoreType *string `json:"RestoreType,omitempty" xml:"RestoreType,omitempty"`
-	// The hash value of the snapshot that stores backup data when the data is backed up.
+	// The hash value of the snapshot that stores the backup data when the server data is backed up.
 	//
 	// example:
 	//
 	// a3992de83f529b844135fe795d949181735a7d20e0ac8539485c61b7983e618f
 	SnapshotHash *string `json:"SnapshotHash,omitempty" xml:"SnapshotHash,omitempty"`
-	// The hash value ID of the snapshot that stores backup data when the data is backed up.
+	// The ID of the snapshot hash value that stores the backup data when the server data is backed up.
 	//
 	// example:
 	//
 	// s-000gmcypy5dy54e39yny
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
-	// The version of the backup data.
+	// The restoration version of the server data, which is the backup version.
 	//
 	// example:
 	//
@@ -361,69 +361,69 @@ type DescribeRestoreJobsResponseBodyRestoreJobs struct {
 	//
 	// ["/home/admin","\\\\servername\\sharename"]
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The ID of the anti-ransomware agent that is used to back up data.
+	// The ID of the anti-ransomware client that generates the backup data.
 	//
 	// example:
 	//
 	// c-000gmcypy5dyf9ey3uv7
 	SourceClientId *string `json:"SourceClientId,omitempty" xml:"SourceClientId,omitempty"`
-	// The speed at which data is restored. Unit: byte/s.
+	// The data restoration speed. Unit: bytes/s.
 	//
 	// example:
 	//
 	// 25766558
 	Speed *int64 `json:"Speed,omitempty" xml:"Speed,omitempty"`
-	// The status of the restoration task. Valid values:
+	// The status of the data backup. Valid values:
 	//
-	// 	- **RUNNING**: The task is running.
+	// - **RUNNING**: The restoration task is running.
 	//
-	// 	- **COMPLETE**: The task is complete.
+	// - **COMPLETE**: The restoration task is completed.
 	//
-	// 	- **FAILED**: The task fails.
+	// - **FAILED**: The restoration task failed.
 	//
-	// 	- **CANCELING**: The task is being canceled.
+	// - **CANCELING**: The restoration task is being canceled.
 	//
-	// 	- **CANCELED**: The task is canceled.
+	// - **CANCELED**: The restoration task is canceled.
 	//
-	// 	- **PARTIAL_COMPLETE**: The task is partially successful.
+	// - **PARTIAL_COMPLETE**: The restoration task is partially completed.
 	//
-	// 	- **CREATED**: The task was created but is not run.
+	// - **CREATED**: The restoration task is created but has not started.
 	//
-	// 	- **EXPIRED**: The task is not updated.
+	// - **EXPIRED**: The restoration task is not updated.
 	//
-	// 	- **QUEUED**: The task is waiting to be run.
+	// - **QUEUED**: The restoration task is queued.
 	//
-	// 	- **CLIENT_DELETED**: The task fails because the anti-ransomware agent is uninstalled.
+	// - **CLIENT_DELETED**: The anti-ransomware client is deleted, and the task failed.
 	//
 	// example:
 	//
 	// COMPLETE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The folder to which the backup data is restored. After you create the restoration task, the backup data is restored to the specified folder.
+	// The destination folder where the backup data is stored. After the restoration task is created, the backup data is restored to this folder.
 	//
 	// example:
 	//
 	// /home
 	Target *string `json:"Target,omitempty" xml:"Target,omitempty"`
-	// The timestamp when the restoration task was last updated. Unit: milliseconds.
+	// The timestamp when the backup task was last updated. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1583289054000
 	UpdatedTime *int64 `json:"UpdatedTime,omitempty" xml:"UpdatedTime,omitempty"`
-	// The UUID of the server whose data you want to restore.
+	// The UUID of the server whose backup data needs to be restored.
 	//
 	// example:
 	//
 	// 6E3DABB6-3F6A-40DB-9492-2C8B59C****
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
-	// The ID of the backup vault in which the backup data is stored.
+	// The ID of the vault where the backup data is stored.
 	//
 	// example:
 	//
 	// v-000b0v0jqzmse2yz06zw
 	VaultId *string `json:"VaultId,omitempty" xml:"VaultId,omitempty"`
-	// The ID of the region where the backup vault resides.
+	// The region ID of the backup vault.
 	//
 	// example:
 	//

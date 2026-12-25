@@ -17,6 +17,8 @@ type iListAegisContainerPluginRuleRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *ListAegisContainerPluginRuleRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListAegisContainerPluginRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleType(v int32) *ListAegisContainerPluginRuleRequest
 	GetRuleType() *int32
 }
@@ -40,11 +42,11 @@ type ListAegisContainerPluginRuleRequest struct {
 	//
 	// ```
 	//
-	// **- name**: the name of the condition. Valid values:
+	// **- name**: The condition name. Supported conditions:
 	//
-	// - **ruleName**: the name of the rule
+	// - **ruleName**: The rule name.
 	//
-	// **- value**: the value of the condition
+	// **- value**: The condition value.
 	//
 	// example:
 	//
@@ -58,7 +60,7 @@ type ListAegisContainerPluginRuleRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies the language of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language type for requests and responses. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -76,11 +78,15 @@ type ListAegisContainerPluginRuleRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The type of the rule. Valid values:
+	// example:
 	//
-	// - **0**: custom rule
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The rule type. Valid values:
 	//
-	// - **1**: built-in rule
+	// - **0**: custom
+	//
+	// - **1**: built-in
 	//
 	// example:
 	//
@@ -112,6 +118,10 @@ func (s *ListAegisContainerPluginRuleRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListAegisContainerPluginRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListAegisContainerPluginRuleRequest) GetRuleType() *int32 {
 	return s.RuleType
 }
@@ -133,6 +143,11 @@ func (s *ListAegisContainerPluginRuleRequest) SetLang(v string) *ListAegisContai
 
 func (s *ListAegisContainerPluginRuleRequest) SetPageSize(v int32) *ListAegisContainerPluginRuleRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListAegisContainerPluginRuleRequest) SetResourceDirectoryAccountId(v int64) *ListAegisContainerPluginRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

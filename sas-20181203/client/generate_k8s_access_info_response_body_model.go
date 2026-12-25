@@ -75,25 +75,25 @@ func (s *GenerateK8sAccessInfoResponseBody) Validate() error {
 }
 
 type GenerateK8sAccessInfoResponseBodyData struct {
-	// The Alibaba Cloud user ID.
+	// The AliUid of the user.
 	//
 	// example:
 	//
 	// 1766185894104***
 	AliUid *int64 `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The SLS Logstore for the audit log.
+	// The Simple Log Service Logstore for audit logs.
 	//
 	// example:
 	//
 	// audit-cf6baf6afa106eca665296fdf68b65bf
 	AuditLogStore *string `json:"AuditLogStore,omitempty" xml:"AuditLogStore,omitempty"`
-	// The SLS project for the audit log.
+	// The Simple Log Service project for audit logs.
 	//
 	// example:
 	//
 	// k8s-log-custom-your-project-sd89ehaaa
 	AuditProject *string `json:"AuditProject,omitempty" xml:"AuditProject,omitempty"`
-	// The ID of the region where the server is located.
+	// The region ID of the server.
 	//
 	// example:
 	//
@@ -111,7 +111,7 @@ type GenerateK8sAccessInfoResponseBodyData struct {
 	//
 	// test
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The CPU architecture, which can be the ARM architecture or the x86 architecture. Examples:
+	// The CPU architecture, which can be ARM or x86 architecture. Examples:
 	//
 	// - arm64
 	//
@@ -149,19 +149,19 @@ type GenerateK8sAccessInfoResponseBodyData struct {
 	//
 	// KEEP_EXISTING_DEFAULT_FOR_NEW
 	GroupPolicy *string `json:"GroupPolicy,omitempty" xml:"GroupPolicy,omitempty"`
-	// The key used for server installation.
+	// The installation key for the server.
 	//
 	// example:
 	//
 	// BC66185***
 	InstallKey *string `json:"InstallKey,omitempty" xml:"InstallKey,omitempty"`
-	// The installation policy version. If omitted, historical records retain the v1 semantics.
+	// The version of the installation policy. If this parameter is omitted, historical records maintain the v1 semantics.
 	//
 	// example:
 	//
 	// cloud-k8s-install-v2
 	InstallPolicyVersion *string `json:"InstallPolicyVersion,omitempty" xml:"InstallPolicyVersion,omitempty"`
-	// The independent multi-cloud installation record ID. This ID does not replace the ClusterId.
+	// The ID of the independent multi-cloud installation record. This ID does not replace the ClusterId.
 	//
 	// example:
 	//

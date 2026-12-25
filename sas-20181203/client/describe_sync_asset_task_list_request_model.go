@@ -15,6 +15,8 @@ type iDescribeSyncAssetTaskListRequest interface {
 	GetEndTime() *int64
 	SetPageSize(v int32) *DescribeSyncAssetTaskListRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeSyncAssetTaskListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStartTime(v int64) *DescribeSyncAssetTaskListRequest
 	GetStartTime() *int64
 	SetTaskName(v string) *DescribeSyncAssetTaskListRequest
@@ -22,33 +24,35 @@ type iDescribeSyncAssetTaskListRequest interface {
 }
 
 type DescribeSyncAssetTaskListRequest struct {
-	// The page number of the page to return. Default value: 1, which indicates that the first page is returned.
+	// Specifies the page number of the page to return. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The end timestamp of the IDC scan task to query. Unit: milliseconds.
+	// The end timestamp of the IDC scan task to query, in milliseconds.
 	//
 	// example:
 	//
 	// 1662430077000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The maximum number of entries per page in a paged query. Default value: 20. If the PageSize parameter is left empty, 20 entries are returned by default.
-	//
-	// > Do not leave PageSize empty.
+	// Specifies the maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 20. If the PageSize parameter is left empty, 20 entries are returned by default. Specify a value for this parameter.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The start timestamp of the IDC scan task to query. Unit: milliseconds.
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The start timestamp of the IDC scan task to query, in milliseconds.
 	//
 	// example:
 	//
 	// 1652063828796
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The task name.
+	// The name of the task.
 	//
 	// example:
 	//
@@ -76,6 +80,10 @@ func (s *DescribeSyncAssetTaskListRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeSyncAssetTaskListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeSyncAssetTaskListRequest) GetStartTime() *int64 {
 	return s.StartTime
 }
@@ -96,6 +104,11 @@ func (s *DescribeSyncAssetTaskListRequest) SetEndTime(v int64) *DescribeSyncAsse
 
 func (s *DescribeSyncAssetTaskListRequest) SetPageSize(v int32) *DescribeSyncAssetTaskListRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeSyncAssetTaskListRequest) SetResourceDirectoryAccountId(v int64) *DescribeSyncAssetTaskListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

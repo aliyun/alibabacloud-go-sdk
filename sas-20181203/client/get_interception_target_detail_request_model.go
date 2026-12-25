@@ -9,11 +9,14 @@ type iGetInterceptionTargetDetailRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *GetInterceptionTargetDetailRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTargetId(v int64) *GetInterceptionTargetDetailRequest
 	GetTargetId() *int64
 }
 
 type GetInterceptionTargetDetailRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The ID of the network object.
 	//
 	// > You can call the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to query the IDs of network objects.
@@ -34,8 +37,17 @@ func (s GetInterceptionTargetDetailRequest) GoString() string {
 	return s.String()
 }
 
+func (s *GetInterceptionTargetDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetInterceptionTargetDetailRequest) GetTargetId() *int64 {
 	return s.TargetId
+}
+
+func (s *GetInterceptionTargetDetailRequest) SetResourceDirectoryAccountId(v int64) *GetInterceptionTargetDetailRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *GetInterceptionTargetDetailRequest) SetTargetId(v int64) *GetInterceptionTargetDetailRequest {

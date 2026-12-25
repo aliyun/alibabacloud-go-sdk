@@ -17,6 +17,8 @@ type iListUnknownThreatDetectStrategyRequest interface {
 	GetName() *string
 	SetPageSize(v string) *ListUnknownThreatDetectStrategyRequest
 	GetPageSize() *string
+	SetResourceDirectoryAccountId(v int64) *ListUnknownThreatDetectStrategyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStudyMode(v string) *ListUnknownThreatDetectStrategyRequest
 	GetStudyMode() *string
 }
@@ -49,7 +51,8 @@ type ListUnknownThreatDetectStrategyRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The whitelist mode. Valid values:
 	//
 	// - **hash**: process hash
@@ -86,6 +89,10 @@ func (s *ListUnknownThreatDetectStrategyRequest) GetPageSize() *string {
 	return s.PageSize
 }
 
+func (s *ListUnknownThreatDetectStrategyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListUnknownThreatDetectStrategyRequest) GetStudyMode() *string {
 	return s.StudyMode
 }
@@ -107,6 +114,11 @@ func (s *ListUnknownThreatDetectStrategyRequest) SetName(v string) *ListUnknownT
 
 func (s *ListUnknownThreatDetectStrategyRequest) SetPageSize(v string) *ListUnknownThreatDetectStrategyRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListUnknownThreatDetectStrategyRequest) SetResourceDirectoryAccountId(v int64) *ListUnknownThreatDetectStrategyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

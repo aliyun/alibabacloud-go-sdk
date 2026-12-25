@@ -20,13 +20,13 @@ type iDescribeInstanceAntiBruteForceRulesResponseBody interface {
 type DescribeInstanceAntiBruteForceRulesResponseBody struct {
 	// The pagination information.
 	PageInfo *DescribeInstanceAntiBruteForceRulesResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// The ID of the request. The ID is a unique identifier that Alibaba Cloud generates for the request and can be used to troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 97286A-4A6B-4A4-95FA-EC7E3E2451
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of servers on which brute-force attacks defense rules take effect.
+	// The list of servers to which defense rules against brute-force attacks are applied.
 	Rules []*DescribeInstanceAntiBruteForceRulesResponseBodyRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
 }
 
@@ -84,25 +84,25 @@ func (s *DescribeInstanceAntiBruteForceRulesResponseBody) Validate() error {
 }
 
 type DescribeInstanceAntiBruteForceRulesResponseBodyPageInfo struct {
-	// The number of servers on which brute-force attacks defense rules take effect on the current page.
+	// The number of servers to which defense rules against brute-force attacks are applied on the current page.
 	//
 	// example:
 	//
 	// 4
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page in a paging query.
+	// The current page number during paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page in a paging query.
+	// The maximum number of entries returned per page during paging in a paged query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of servers on which brute-force attacks defense rules take effect.
+	// The total number of servers to which defense rules against brute-force attacks are applied.
 	//
 	// example:
 	//
@@ -159,19 +159,19 @@ func (s *DescribeInstanceAntiBruteForceRulesResponseBodyPageInfo) Validate() err
 }
 
 type DescribeInstanceAntiBruteForceRulesResponseBodyRules struct {
-	// The ID of the brute-force attacks defense rule.
+	// The ID of the defense rule against brute-force attacks.
 	//
 	// example:
 	//
 	// 215779601
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the brute-force attacks defense rule.
+	// The name of the defense rule against brute-force attacks.
 	//
 	// example:
 	//
 	// TestRule
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The UUID of the server on which the brute-force attacks defense rule takes effect.
+	// The UUID of the server to which the defense rule against brute-force attacks is applied.
 	//
 	// example:
 	//

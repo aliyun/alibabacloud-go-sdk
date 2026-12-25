@@ -42,7 +42,7 @@ type CreateBinarySecurityPolicyRequest struct {
 	//
 	// mv-test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The policy content in JSON format. Valid keys:
+	// The content of the policy. The value is in JSON format. Valid keys:
 	//
 	// - **policyMode**: the policy type. Default value: requireAttestor.
 	//
@@ -54,7 +54,7 @@ type CreateBinarySecurityPolicyRequest struct {
 	//
 	// {\"PolicyMode\":\"requireAttestor\",\"RequiredAttestors\":[\"test-xcs-04-12-heyuan\"]}
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
-	// The remark.
+	// The remarks.
 	//
 	// > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter Remark should not be empty.
 	//
@@ -62,6 +62,10 @@ type CreateBinarySecurityPolicyRequest struct {
 	//
 	// remark test
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member account in the resource folder (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
@@ -73,11 +77,11 @@ type CreateBinarySecurityPolicyRequest struct {
 	//
 	// 59.82.XXX.XXX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The policy status. Valid values:
+	// The status of the policy. Valid values:
 	//
-	// - **enabled**: Enables the policy.
+	// - **enabled**: enables the policy.
 	//
-	// - **disabled**: Disables the policy.
+	// - **disabled**: disables the policy.
 	//
 	// example:
 	//

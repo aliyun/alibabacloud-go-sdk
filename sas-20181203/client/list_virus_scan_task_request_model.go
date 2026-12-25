@@ -23,6 +23,8 @@ type iListVirusScanTaskRequest interface {
 	GetMachineName() *string
 	SetPageSize(v int32) *ListVirusScanTaskRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListVirusScanTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRootTask(v bool) *ListVirusScanTaskRequest
 	GetRootTask() *bool
 	SetRootTaskId(v string) *ListVirusScanTaskRequest
@@ -40,13 +42,13 @@ type iListVirusScanTaskRequest interface {
 }
 
 type ListVirusScanTaskRequest struct {
-	// The page number of the page to return. Default value: **1**.
+	// Specifies the number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The end time of the queried task. The value is a UNIX timestamp in milliseconds.
+	// The end time of the task to query. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -58,13 +60,15 @@ type ListVirusScanTaskRequest struct {
 	//
 	// 120.27.XX.XX
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
-	// The private IP address.
+	// The internal IP address.
 	//
 	// example:
 	//
 	// 172.26.XX.XX
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
-	// The language of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**.
+	//
+	// Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -80,13 +84,17 @@ type ListVirusScanTaskRequest struct {
 	//
 	// oracle-win-001****
 	MachineName *string `json:"MachineName,omitempty" xml:"MachineName,omitempty"`
-	// The paging Settings for the number of nodes per page in a paged query. Default value: **20**, which indicates 20 nodes per page.
+	// The Settings for paging in a paged query. Specifies the number of nodes to return on each page. Default value: **20**, which indicates that each page contains 20 nodes.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Specifies whether the queried task is the main virus scan task.
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// Specifies whether the task to query is the main virus scan task.
 	//
 	// example:
 	//
@@ -94,15 +102,17 @@ type ListVirusScanTaskRequest struct {
 	RootTask *bool `json:"RootTask,omitempty" xml:"RootTask,omitempty"`
 	// The ID of the root task.
 	//
-	// > You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain the value of this parameter.
+	// > You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 89f5d7813bd59dd237580a8664b3xxxx
 	RootTaskId *string `json:"RootTaskId,omitempty" xml:"RootTaskId,omitempty"`
-	// The scan type of the virus scan task to query. Valid values:
+	// Specifies the scan type of the virus scan task to query.
 	//
-	// - **system**: automatic scan
+	// Valid values:
+	//
+	// - **system**: automatic system scan
 	//
 	// - **user**: custom scan
 	//
@@ -110,13 +120,15 @@ type ListVirusScanTaskRequest struct {
 	//
 	// user
 	ScanType *string `json:"ScanType,omitempty" xml:"ScanType,omitempty"`
-	// The start time of the queried task. The value is a UNIX timestamp in milliseconds.
+	// The start time of the task to query. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1680919232000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The execution status of the virus scan task. Valid values:
+	// The execution status of the virus scan task.
+	//
+	// Valid values:
 	//
 	// - **1**: scanning
 	//
@@ -130,11 +142,11 @@ type ListVirusScanTaskRequest struct {
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The list of statuses used to filter the query results.
+	// The list of statuses used for filtering.
 	StatusList []*int32 `json:"StatusList,omitempty" xml:"StatusList,omitempty" type:"Repeated"`
-	// The ID of the virus scan task to query.
+	// Specifies the ID of the virus scan task to query.
 	//
-	// > You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain the value of this parameter.
+	// > You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -176,6 +188,10 @@ func (s *ListVirusScanTaskRequest) GetMachineName() *string {
 
 func (s *ListVirusScanTaskRequest) GetPageSize() *int32 {
 	return s.PageSize
+}
+
+func (s *ListVirusScanTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ListVirusScanTaskRequest) GetRootTask() *bool {
@@ -238,6 +254,11 @@ func (s *ListVirusScanTaskRequest) SetMachineName(v string) *ListVirusScanTaskRe
 
 func (s *ListVirusScanTaskRequest) SetPageSize(v int32) *ListVirusScanTaskRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListVirusScanTaskRequest) SetResourceDirectoryAccountId(v int64) *ListVirusScanTaskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

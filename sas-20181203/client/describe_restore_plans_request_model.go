@@ -15,6 +15,8 @@ type iDescribeRestorePlansRequest interface {
 	GetInstanceName() *string
 	SetPageSize(v int32) *DescribeRestorePlansRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeRestorePlansRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v string) *DescribeRestorePlansRequest
 	GetStatus() *string
 }
@@ -39,7 +41,8 @@ type DescribeRestorePlansRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The status of the restoration task. Valid values:
 	//
 	// 	- **init**: initializing
@@ -80,6 +83,10 @@ func (s *DescribeRestorePlansRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeRestorePlansRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeRestorePlansRequest) GetStatus() *string {
 	return s.Status
 }
@@ -96,6 +103,11 @@ func (s *DescribeRestorePlansRequest) SetInstanceName(v string) *DescribeRestore
 
 func (s *DescribeRestorePlansRequest) SetPageSize(v int32) *DescribeRestorePlansRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeRestorePlansRequest) SetResourceDirectoryAccountId(v int64) *DescribeRestorePlansRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

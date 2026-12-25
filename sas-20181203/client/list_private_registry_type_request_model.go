@@ -11,19 +11,25 @@ type iListPrivateRegistryTypeRequest interface {
 	GoString() string
 	SetLang(v string) *ListPrivateRegistryTypeRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *ListPrivateRegistryTypeRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListPrivateRegistryTypeRequest struct {
-	// The language of the request and response messages. Valid values:
+	// The language of the request and response. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListPrivateRegistryTypeRequest) String() string {
@@ -38,8 +44,17 @@ func (s *ListPrivateRegistryTypeRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *ListPrivateRegistryTypeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListPrivateRegistryTypeRequest) SetLang(v string) *ListPrivateRegistryTypeRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *ListPrivateRegistryTypeRequest) SetResourceDirectoryAccountId(v int64) *ListPrivateRegistryTypeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -27,6 +27,8 @@ type iDescribeWarningMachinesRequest interface {
 	GetMachineName() *string
 	SetPageSize(v int32) *DescribeWarningMachinesRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeWarningMachinesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskId(v int64) *DescribeWarningMachinesRequest
 	GetRiskId() *int64
 	SetSourceIp(v string) *DescribeWarningMachinesRequest
@@ -119,7 +121,8 @@ type DescribeWarningMachinesRequest struct {
 	// example:
 	//
 	// 10
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The ID of the risk item.
 	//
 	// > You can call the [DescribeCheckWarningSummary](~~DescribeCheckWarningSummary~~) operation to query the IDs of risk items.
@@ -204,6 +207,10 @@ func (s *DescribeWarningMachinesRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeWarningMachinesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeWarningMachinesRequest) GetRiskId() *int64 {
 	return s.RiskId
 }
@@ -266,6 +273,11 @@ func (s *DescribeWarningMachinesRequest) SetMachineName(v string) *DescribeWarni
 
 func (s *DescribeWarningMachinesRequest) SetPageSize(v int32) *DescribeWarningMachinesRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeWarningMachinesRequest) SetResourceDirectoryAccountId(v int64) *DescribeWarningMachinesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

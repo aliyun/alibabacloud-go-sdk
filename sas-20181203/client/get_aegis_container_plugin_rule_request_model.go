@@ -13,6 +13,8 @@ type iGetAegisContainerPluginRuleRequest interface {
 	GetId() *string
 	SetLang(v string) *GetAegisContainerPluginRuleRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetAegisContainerPluginRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleType(v int32) *GetAegisContainerPluginRuleRequest
 	GetRuleType() *int32
 }
@@ -26,7 +28,6 @@ type GetAegisContainerPluginRuleRequest struct {
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	//
 	// - **zh**: Chinese
 	//
 	// - **en**: English
@@ -34,7 +35,8 @@ type GetAegisContainerPluginRuleRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule type. Valid values:
 	//
 	// - **0**: Custom
@@ -63,6 +65,10 @@ func (s *GetAegisContainerPluginRuleRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetAegisContainerPluginRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetAegisContainerPluginRuleRequest) GetRuleType() *int32 {
 	return s.RuleType
 }
@@ -74,6 +80,11 @@ func (s *GetAegisContainerPluginRuleRequest) SetId(v string) *GetAegisContainerP
 
 func (s *GetAegisContainerPluginRuleRequest) SetLang(v string) *GetAegisContainerPluginRuleRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetAegisContainerPluginRuleRequest) SetResourceDirectoryAccountId(v int64) *GetAegisContainerPluginRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

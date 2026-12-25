@@ -13,6 +13,8 @@ type iDescribeQuaraFileDownloadInfoRequest interface {
 	GetFrom() *string
 	SetQuaraFileId(v int32) *DescribeQuaraFileDownloadInfoRequest
 	GetQuaraFileId() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeQuaraFileDownloadInfoRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeQuaraFileDownloadInfoRequest struct {
@@ -27,7 +29,8 @@ type DescribeQuaraFileDownloadInfoRequest struct {
 	// example:
 	//
 	// 123
-	QuaraFileId *int32 `json:"QuaraFileId,omitempty" xml:"QuaraFileId,omitempty"`
+	QuaraFileId                *int32 `json:"QuaraFileId,omitempty" xml:"QuaraFileId,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeQuaraFileDownloadInfoRequest) String() string {
@@ -46,6 +49,10 @@ func (s *DescribeQuaraFileDownloadInfoRequest) GetQuaraFileId() *int32 {
 	return s.QuaraFileId
 }
 
+func (s *DescribeQuaraFileDownloadInfoRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeQuaraFileDownloadInfoRequest) SetFrom(v string) *DescribeQuaraFileDownloadInfoRequest {
 	s.From = &v
 	return s
@@ -53,6 +60,11 @@ func (s *DescribeQuaraFileDownloadInfoRequest) SetFrom(v string) *DescribeQuaraF
 
 func (s *DescribeQuaraFileDownloadInfoRequest) SetQuaraFileId(v int32) *DescribeQuaraFileDownloadInfoRequest {
 	s.QuaraFileId = &v
+	return s
+}
+
+func (s *DescribeQuaraFileDownloadInfoRequest) SetResourceDirectoryAccountId(v int64) *DescribeQuaraFileDownloadInfoRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

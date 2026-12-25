@@ -17,6 +17,8 @@ type iDescribeImageBuildRiskByKeyRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribeImageBuildRiskByKeyRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeImageBuildRiskByKeyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskKey(v string) *DescribeImageBuildRiskByKeyRequest
 	GetRiskKey() *string
 	SetStatus(v int32) *DescribeImageBuildRiskByKeyRequest
@@ -24,7 +26,7 @@ type iDescribeImageBuildRiskByKeyRequest interface {
 }
 
 type DescribeImageBuildRiskByKeyRequest struct {
-	// The page number of the current page in a paged query. Default value: **1**.
+	// The page number of the current page in a paging query. Default value: **1**.
 	//
 	// example:
 	//
@@ -36,9 +38,9 @@ type DescribeImageBuildRiskByKeyRequest struct {
 	//
 	// a910053dd4710173ecc9e9d8931f****
 	ImageUuid *string `json:"ImageUuid,omitempty" xml:"ImageUuid,omitempty"`
-	// The language of the content in the request and response. Valid values:
+	// The language of the request and response. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
@@ -46,29 +48,37 @@ type DescribeImageBuildRiskByKeyRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
+	// The maximum number of entries to return per page in a paging query. Default value: 20. If you do not specify this parameter, 20 entries are returned by default.
 	//
-	// > Do not leave PageSize empty.
+	// > Specify a value for this parameter.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The key of the build risk rule.
 	//
-	// >You can call the [DescribeImageBuildRiskList](~~DescribeImageBuildRiskList~~) operation to obtain this parameter.
+	// > You can obtain this parameter by calling the [DescribeImageBuildRiskList](~~DescribeImageBuildRiskList~~) operation.
 	//
 	// example:
 	//
 	// no_user
 	RiskKey *string `json:"RiskKey,omitempty" xml:"RiskKey,omitempty"`
-	// The status of the alert event to query. Valid values:
+	// The status of the alert events to query. Valid values:
 	//
-	// - **0**: unhandled.
+	// - **0**: Unhandled.
 	//
-	// - **1**: ignored.
+	// - **1**: Ignored.
 	//
-	// - **2**: false positive.
+	// - **2**: False positive.
 	//
 	// example:
 	//
@@ -100,6 +110,10 @@ func (s *DescribeImageBuildRiskByKeyRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeImageBuildRiskByKeyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeImageBuildRiskByKeyRequest) GetRiskKey() *string {
 	return s.RiskKey
 }
@@ -125,6 +139,11 @@ func (s *DescribeImageBuildRiskByKeyRequest) SetLang(v string) *DescribeImageBui
 
 func (s *DescribeImageBuildRiskByKeyRequest) SetPageSize(v int32) *DescribeImageBuildRiskByKeyRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeImageBuildRiskByKeyRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageBuildRiskByKeyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

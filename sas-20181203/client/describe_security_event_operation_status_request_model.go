@@ -9,6 +9,8 @@ type iDescribeSecurityEventOperationStatusRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeSecurityEventOperationStatusRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeSecurityEventOperationStatusRequest
 	GetResourceOwnerId() *int64
 	SetSecurityEventIds(v []*string) *DescribeSecurityEventOperationStatusRequest
@@ -20,10 +22,11 @@ type iDescribeSecurityEventOperationStatusRequest interface {
 }
 
 type DescribeSecurityEventOperationStatusRequest struct {
-	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The IDs of the alert events.
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The list of security alert event IDs.
 	//
-	// >  You must specify at least one of the TaskId and SecurityEventIds parameters.
+	// > Both TaskId and SecurityEventIds.N are required. If you specify only one of them, the service returns an HTTP 400 error (MissingTaskId or MissingSecurityEventIds).
 	//
 	// This parameter is required.
 	//
@@ -31,15 +34,15 @@ type DescribeSecurityEventOperationStatusRequest struct {
 	//
 	// ["909361"]
 	SecurityEventIds []*string `json:"SecurityEventIds,omitempty" xml:"SecurityEventIds,omitempty" type:"Repeated"`
-	// The source IP address of the request.
+	// The IP address of the access source.
 	//
 	// example:
 	//
 	// 192.168.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The ID of the task that handles the alert events.
+	// The ID of the task that handles the security alert event. You can obtain the value by calling the [HandleSecurityEvents](~~HandleSecurityEvents~~) operation. The TaskId returned in the response is the value of this parameter.
 	//
-	// >  You must specify at least one of the TaskId and SecurityEventIds parameters.
+	// > Both TaskId and SecurityEventIds are required. If you specify only one of them, the service returns an HTTP 400 error (MissingTaskId or MissingSecurityEventIds).
 	//
 	// This parameter is required.
 	//
@@ -57,6 +60,10 @@ func (s DescribeSecurityEventOperationStatusRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeSecurityEventOperationStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeSecurityEventOperationStatusRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -71,6 +78,11 @@ func (s *DescribeSecurityEventOperationStatusRequest) GetSourceIp() *string {
 
 func (s *DescribeSecurityEventOperationStatusRequest) GetTaskId() *int64 {
 	return s.TaskId
+}
+
+func (s *DescribeSecurityEventOperationStatusRequest) SetResourceDirectoryAccountId(v int64) *DescribeSecurityEventOperationStatusRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeSecurityEventOperationStatusRequest) SetResourceOwnerId(v int64) *DescribeSecurityEventOperationStatusRequest {

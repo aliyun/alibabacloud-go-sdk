@@ -20,12 +20,18 @@ type iDeleteAttestorRequest interface {
 }
 
 type DeleteAttestorRequest struct {
-	// The name of the attester. This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400), and the fault message is "The parameter Name should not be empty."
+	// The name of the attester.
+	//
+	// This parameter is required. If it is not provided, the service returns InvalidParam (HTTP 400) with the error message The parameter Name should not be empty.
 	//
 	// example:
 	//
 	// attestor
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

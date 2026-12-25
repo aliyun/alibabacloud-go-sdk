@@ -11,11 +11,17 @@ type iListInstanceRiskNumRequest interface {
 	GoString() string
 	SetInstanceList(v []*ListInstanceRiskNumRequestInstanceList) *ListInstanceRiskNumRequest
 	GetInstanceList() []*ListInstanceRiskNumRequestInstanceList
+	SetResourceDirectoryAccountId(v int64) *ListInstanceRiskNumRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListInstanceRiskNumRequest struct {
 	// The instance list.
 	InstanceList []*ListInstanceRiskNumRequestInstanceList `json:"InstanceList,omitempty" xml:"InstanceList,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListInstanceRiskNumRequest) String() string {
@@ -30,8 +36,17 @@ func (s *ListInstanceRiskNumRequest) GetInstanceList() []*ListInstanceRiskNumReq
 	return s.InstanceList
 }
 
+func (s *ListInstanceRiskNumRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListInstanceRiskNumRequest) SetInstanceList(v []*ListInstanceRiskNumRequestInstanceList) *ListInstanceRiskNumRequest {
 	s.InstanceList = v
+	return s
+}
+
+func (s *ListInstanceRiskNumRequest) SetResourceDirectoryAccountId(v int64) *ListInstanceRiskNumRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

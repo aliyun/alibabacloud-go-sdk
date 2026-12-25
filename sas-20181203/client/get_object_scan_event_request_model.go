@@ -13,6 +13,8 @@ type iGetObjectScanEventRequest interface {
 	GetEventId() *string
 	SetLang(v string) *GetObjectScanEventRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetObjectScanEventRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetObjectScanEventRequest struct {
@@ -31,7 +33,8 @@ type GetObjectScanEventRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetObjectScanEventRequest) String() string {
@@ -50,6 +53,10 @@ func (s *GetObjectScanEventRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetObjectScanEventRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetObjectScanEventRequest) SetEventId(v string) *GetObjectScanEventRequest {
 	s.EventId = &v
 	return s
@@ -57,6 +64,11 @@ func (s *GetObjectScanEventRequest) SetEventId(v string) *GetObjectScanEventRequ
 
 func (s *GetObjectScanEventRequest) SetLang(v string) *GetObjectScanEventRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetObjectScanEventRequest) SetResourceDirectoryAccountId(v int64) *GetObjectScanEventRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

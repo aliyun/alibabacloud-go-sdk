@@ -11,19 +11,22 @@ type iListImageRegistryRegionRequest interface {
 	GoString() string
 	SetLang(v string) *ListImageRegistryRegionRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *ListImageRegistryRegionRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListImageRegistryRegionRequest struct {
-	// The language type for requesting and receiving messages. Default value: zh. Valid values:
+	// The language of the request and response. Default value: zh. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListImageRegistryRegionRequest) String() string {
@@ -38,8 +41,17 @@ func (s *ListImageRegistryRegionRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *ListImageRegistryRegionRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListImageRegistryRegionRequest) SetLang(v string) *ListImageRegistryRegionRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *ListImageRegistryRegionRequest) SetResourceDirectoryAccountId(v int64) *ListImageRegistryRegionRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

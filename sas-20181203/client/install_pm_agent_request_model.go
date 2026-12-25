@@ -11,6 +11,8 @@ type iInstallPmAgentRequest interface {
 	GoString() string
 	SetLang(v string) *InstallPmAgentRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *InstallPmAgentRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *InstallPmAgentRequest
 	GetSourceIp() *string
 	SetType(v string) *InstallPmAgentRequest
@@ -29,7 +31,8 @@ type InstallPmAgentRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -68,6 +71,10 @@ func (s *InstallPmAgentRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *InstallPmAgentRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *InstallPmAgentRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -82,6 +89,11 @@ func (s *InstallPmAgentRequest) GetUuids() *string {
 
 func (s *InstallPmAgentRequest) SetLang(v string) *InstallPmAgentRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *InstallPmAgentRequest) SetResourceDirectoryAccountId(v int64) *InstallPmAgentRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

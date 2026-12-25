@@ -15,6 +15,8 @@ type iDescribeTraceInfoDetailRequest interface {
 	GetIncidentTime() *int64
 	SetLang(v string) *DescribeTraceInfoDetailRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeTraceInfoDetailRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeTraceInfoDetailRequest
 	GetSourceIp() *string
 	SetType(v string) *DescribeTraceInfoDetailRequest
@@ -49,7 +51,8 @@ type DescribeTraceInfoDetailRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
 	//
 	// example:
@@ -102,6 +105,10 @@ func (s *DescribeTraceInfoDetailRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeTraceInfoDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeTraceInfoDetailRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -130,6 +137,11 @@ func (s *DescribeTraceInfoDetailRequest) SetIncidentTime(v int64) *DescribeTrace
 
 func (s *DescribeTraceInfoDetailRequest) SetLang(v string) *DescribeTraceInfoDetailRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeTraceInfoDetailRequest) SetResourceDirectoryAccountId(v int64) *DescribeTraceInfoDetailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

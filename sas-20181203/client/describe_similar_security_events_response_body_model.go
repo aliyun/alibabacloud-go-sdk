@@ -20,13 +20,13 @@ type iDescribeSimilarSecurityEventsResponseBody interface {
 type DescribeSimilarSecurityEventsResponseBody struct {
 	// The pagination information.
 	PageInfo *DescribeSimilarSecurityEventsResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// The ID of the request, which is used to locate and troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 9F4217C8-763F-51EF-84D4-5535E072B2D8
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The information about the alert events that are triggered by the same rule or of the same alert type.
+	// The list of similar alert events.
 	SecurityEventsResponse []*DescribeSimilarSecurityEventsResponseBodySecurityEventsResponse `json:"SecurityEventsResponse,omitempty" xml:"SecurityEventsResponse,omitempty" type:"Repeated"`
 }
 
@@ -84,25 +84,25 @@ func (s *DescribeSimilarSecurityEventsResponseBody) Validate() error {
 }
 
 type DescribeSimilarSecurityEventsResponseBodyPageInfo struct {
-	// The number of entries returned on the current page.
+	// The number of entries on the current page during a paged query.
 	//
 	// example:
 	//
 	// 5
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the returned page.
+	// The current page number during a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries returned per page. Default value: **20**.
+	// The number of alert events to return on each page during a paged query. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of alert events returned.
 	//
 	// example:
 	//
@@ -165,61 +165,112 @@ type DescribeSimilarSecurityEventsResponseBodySecurityEventsResponse struct {
 	//
 	// Trojan
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// The type of the alert event. Valid values:
+	// The alert type. Valid values:
 	//
-	// 	- Suspicious Process
+	// <props="china">
 	//
-	// 	- Webshell
+	// - Suspicious process
 	//
-	// 	- Unusual Logon
+	// - Web shell
 	//
-	// 	- Malicious Software
+	// - Unusual logon
 	//
-	// 	- Sensitive File Tampering
+	// - Suspicious event
 	//
-	// 	- Unusual Network Connection
+	// - Sensitive file tampering
 	//
-	// 	- Other
+	// - Malicious process (cloud scan)
 	//
-	// 	- Suspicious Account
+	// - Suspicious network connection
 	//
-	// 	- Cloud threat detection
+	// - Other
 	//
-	// 	- Precision defense
+	// - Suspicious account
 	//
-	// 	- Application Whitelist
+	// - Application intrusion event
 	//
-	// 	- Persistence
+	// - Cloud service threat detection
 	//
-	// 	- Web Application Threat Detection
+	// - Precision defense
 	//
-	// 	- Malicious scripts
+	// - Application whitelist
 	//
-	// 	- Malicious Network Activity
+	// - Persistence
 	//
-	// 	- K8s Abnormal Behavior
+	// - Web application threat detection
 	//
-	// 	- Website backdoor (local engine)
+	// - Malicious script
 	//
-	// 	- Exploit
+	// - Threat intelligence
 	//
-	// 	- Image Scan
+	// - Malicious network activity
 	//
-	// 	- Trusted exception
+	// - Container cluster anomaly
 	//
-	// For more information about alert types, see [Overview](https://help.aliyun.com/document_detail/68388.html).
+	// - Web shell (local scan)
+	//
+	// - Vulnerability exploits
+	//
+	// - Malicious process (local scan)
+	//
+	// - Trusted exception
+	//
+	// <props="intl">
+	//
+	// - Suspicious Process
+	//
+	// - Webshell
+	//
+	// - Unusual Logon
+	//
+	// - Malicious Software
+	//
+	// - Sensitive File Tampering
+	//
+	// - Suspicious Network Connection
+	//
+	// - Other
+	//
+	// - Suspicious Account
+	//
+	// - Cloud threat detection
+	//
+	// - Precision defense
+	//
+	// - Application Whitelist
+	//
+	// - Persistence
+	//
+	// - Web Application Threat Detection
+	//
+	// - Malicious scripts
+	//
+	// - Malicious Network Activity
+	//
+	// - K8s Abnormal Behavior
+	//
+	// - Website backdoor (local engine)
+	//
+	// - Vulnerability exploits
+	//
+	// - Image Scan
+	//
+	// - Trusted exception
+	//
+	//
+	// For more information about alert types, see [Security alert check items](https://help.aliyun.com/document_detail/68388.html).
 	//
 	// example:
 	//
 	// Malicious Software
 	EventType *string `json:"EventType,omitempty" xml:"EventType,omitempty"`
-	// The timestamp generated when the alert event was last detected. Unit: milliseconds.
+	// The timestamp when the alert was last triggered. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1648544361480
 	LastTime *int64 `json:"LastTime,omitempty" xml:"LastTime,omitempty"`
-	// The timestamp generated when the alert event was first detected. Unit: milliseconds.
+	// The timestamp when the alert event was first triggered. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -231,7 +282,7 @@ type DescribeSimilarSecurityEventsResponseBodySecurityEventsResponse struct {
 	//
 	// 158661
 	SecurityEventId *int64 `json:"SecurityEventId,omitempty" xml:"SecurityEventId,omitempty"`
-	// The UUID of the server that was affected by the alert event.
+	// The UUID of the server affected by the alert event.
 	//
 	// example:
 	//

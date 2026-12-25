@@ -102,7 +102,7 @@ type ListClusterCheckResultResponseBodyChecks struct {
 	//
 	// 5
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The standard, regulation, and section information associated with the check result.
+	// The standards, requirements, and sections associated with the check result.
 	CheckPolicies []*ListClusterCheckResultResponseBodyChecksCheckPolicies `json:"CheckPolicies,omitempty" xml:"CheckPolicies,omitempty" type:"Repeated"`
 	// The name of the check item.
 	//
@@ -112,7 +112,7 @@ type ListClusterCheckResultResponseBodyChecks struct {
 	CheckShowName *string `json:"CheckShowName,omitempty" xml:"CheckShowName,omitempty"`
 	// The source type of the Threat Detection Service check item. Valid values:
 	//
-	//  - **CUSTOM**: Custom.
+	//  - **CUSTOM**: User-defined.
 	//
 	//  - **SYSTEM**: Predefined by the Threat Detection Service platform.
 	//
@@ -164,7 +164,7 @@ type ListClusterCheckResultResponseBodyChecks struct {
 	//
 	// Workload
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The timestamp of the last check. Unit: milliseconds.
+	// The timestamp of the latest check. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -204,11 +204,11 @@ type ListClusterCheckResultResponseBodyChecks struct {
 	//
 	// true
 	TrialPermission *bool `json:"TrialPermission,omitempty" xml:"TrialPermission,omitempty"`
-	// Specifies whether the check item requires enabling data delivery for ActionTrail for more than 30 days to build a behavior baseline. Valid values:
+	// Specifies whether the check item requires ActionTrail data delivery to be enabled for more than 30 days to build a behavior baseline. Valid values:
 	//
-	// - **1**: Yes.
+	// - **1**: Required.
 	//
-	// - **0**: No.
+	// - **0**: Not required.
 	//
 	// example:
 	//
@@ -216,15 +216,15 @@ type ListClusterCheckResultResponseBodyChecks struct {
 	TrialPermissionType *int32 `json:"TrialPermissionType,omitempty" xml:"TrialPermissionType,omitempty"`
 	// The vendor of the asset. Valid values:
 	//
-	// 0: Alibaba Cloud
+	// 0: Alibaba Cloud.
 	//
-	// 3: Third-party cloud
+	// 3: Other cloud provider.
 	//
-	// 4: Third-party cloud
+	// 4: Other cloud provider.
 	//
-	// 5: Third-party cloud
+	// 5: Other cloud provider.
 	//
-	// 7: Third-party cloud
+	// 7: Other cloud provider.
 	//
 	// example:
 	//
@@ -380,13 +380,13 @@ func (s *ListClusterCheckResultResponseBodyChecks) Validate() error {
 }
 
 type ListClusterCheckResultResponseBodyChecksCheckPolicies struct {
-	// The regulation ID of the check item.
+	// The requirement ID of the check item.
 	//
 	// example:
 	//
 	// 2
 	RequirementId *int64 `json:"RequirementId,omitempty" xml:"RequirementId,omitempty"`
-	// The display name of the regulation for the check item.
+	// The display name of the requirement for the check item.
 	//
 	// example:
 	//
@@ -485,19 +485,19 @@ func (s *ListClusterCheckResultResponseBodyChecksCheckPolicies) Validate() error
 }
 
 type ListClusterCheckResultResponseBodyPageInfo struct {
-	// The number of data entries returned on the current page during paging in a paged query.
+	// The number of data entries returned on the current page for paging in a paged query.
 	//
 	// example:
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page during paging in a paged query.
+	// The page number of the current page for paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of alerting events to return on each page during paging in a paged query. Default value: **20**, which indicates that 20 alerting events are displayed on each page.
+	// The number of alerting events to return on each page for paging in a paged query. Default value: **20**, which indicates that 20 alerting events are displayed on each page.
 	//
 	// example:
 	//

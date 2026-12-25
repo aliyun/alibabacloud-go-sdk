@@ -13,6 +13,8 @@ type iDescribeReportRecipientStatusRequest interface {
 	GetLang() *string
 	SetRecipients(v string) *DescribeReportRecipientStatusRequest
 	GetRecipients() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeReportRecipientStatusRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeReportRecipientStatusRequest
 	GetSourceIp() *string
 }
@@ -36,6 +38,10 @@ type DescribeReportRecipientStatusRequest struct {
 	//
 	// username@example.com,username@example.com
 	Recipients *string `json:"Recipients,omitempty" xml:"Recipients,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -60,6 +66,10 @@ func (s *DescribeReportRecipientStatusRequest) GetRecipients() *string {
 	return s.Recipients
 }
 
+func (s *DescribeReportRecipientStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeReportRecipientStatusRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -71,6 +81,11 @@ func (s *DescribeReportRecipientStatusRequest) SetLang(v string) *DescribeReport
 
 func (s *DescribeReportRecipientStatusRequest) SetRecipients(v string) *DescribeReportRecipientStatusRequest {
 	s.Recipients = &v
+	return s
+}
+
+func (s *DescribeReportRecipientStatusRequest) SetResourceDirectoryAccountId(v int64) *DescribeReportRecipientStatusRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

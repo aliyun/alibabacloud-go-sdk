@@ -118,11 +118,11 @@ type ListMultiUserInstancesResponseBodyDaInstance struct {
 	//
 	// {"Count":0,"Used":0,"Assigned":0}
 	CspmInstanceCapacity *ListMultiUserInstancesResponseBodyDaInstanceCspmInstanceCapacity `json:"CspmInstanceCapacity,omitempty" xml:"CspmInstanceCapacity,omitempty" type:"Struct"`
-	// The usage and allocation of cloud honeypot authorizations for the administrator account.
+	// The usage and allocation of honeypot authorizations for the administrator account.
 	HoneypotCapacity *ListMultiUserInstancesResponseBodyDaInstanceHoneypotCapacity `json:"HoneypotCapacity,omitempty" xml:"HoneypotCapacity,omitempty" type:"Struct"`
 	// The usage and allocation of image scan authorizations for the administrator account.
 	ImageScanCapacity *ListMultiUserInstancesResponseBodyDaInstanceImageScanCapacity `json:"ImageScanCapacity,omitempty" xml:"ImageScanCapacity,omitempty" type:"Struct"`
-	// The Security Center instance ID purchased by the administrator account.
+	// The instance ID of the Security Center purchased by the administrator account.
 	//
 	// example:
 	//
@@ -154,15 +154,15 @@ type ListMultiUserInstancesResponseBodyDaInstance struct {
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The usage and allocation of the threat analysis capacity for the administrator account.
+	// The usage and allocation of threat analysis capacity for the administrator account.
 	ThreatAnalysisCapacity *ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisCapacity `json:"ThreatAnalysisCapacity,omitempty" xml:"ThreatAnalysisCapacity,omitempty" type:"Struct"`
-	// The usage and allocation of Cloud Threat Detection and Response log ingestion traffic for the administrator account.
+	// The usage and allocation of threat analysis and response log ingestion traffic for the administrator account.
 	ThreatAnalysisFlow *ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisFlow `json:"ThreatAnalysisFlow,omitempty" xml:"ThreatAnalysisFlow,omitempty" type:"Struct"`
 	// The user type. Valid values:
 	//
-	// - **1**: Administrator.
+	// - **Administrator user**: 1.
 	//
-	// - **2**: Regular user.
+	// - **Regular user**: 2.
 	//
 	// example:
 	//
@@ -190,7 +190,7 @@ type ListMultiUserInstancesResponseBodyDaInstance struct {
 	Version *int32 `json:"Version,omitempty" xml:"Version,omitempty"`
 	// The authorization usage statistics information for the administrator account.
 	VersionSummary []*ListMultiUserInstancesResponseBodyDaInstanceVersionSummary `json:"VersionSummary,omitempty" xml:"VersionSummary,omitempty" type:"Repeated"`
-	// The usage and allocation of web tamper-proofing authorizations for the administrator account.
+	// The usage and allocation of tamper-proofing authorizations for the administrator account.
 	WebLockCapacity *ListMultiUserInstancesResponseBodyDaInstanceWebLockCapacity `json:"WebLockCapacity,omitempty" xml:"WebLockCapacity,omitempty" type:"Struct"`
 }
 
@@ -493,19 +493,19 @@ func (s *ListMultiUserInstancesResponseBodyDaInstanceAntiRansomwareCapacity) Val
 }
 
 type ListMultiUserInstancesResponseBodyDaInstanceCspmCapacity struct {
-	// The number of assigned cloud platform configuration check scans. Unit: scans/month.
+	// The number of allocated Cloud Security Posture Management (CSPM) scans. Unit: scans per month.
 	//
 	// example:
 	//
 	// 0
 	Assigned *int64 `json:"Assigned,omitempty" xml:"Assigned,omitempty"`
-	// The purchased cloud platform configuration check scan quota. Unit: scans per month.
+	// The purchased number of cloud platform configuration check scans. Unit: scans per month.
 	//
 	// example:
 	//
 	// 180000
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used cloud platform configuration check scan quota. Unit: scans per month.
+	// The used number of cloud platform configuration check scans. Unit: scans per month.
 	//
 	// example:
 	//
@@ -553,19 +553,19 @@ func (s *ListMultiUserInstancesResponseBodyDaInstanceCspmCapacity) Validate() er
 }
 
 type ListMultiUserInstancesResponseBodyDaInstanceCspmInstanceCapacity struct {
-	// The number of assigned cloud platform configuration check instance authorizations.
+	// The number of allocated Cloud Security Posture Management (CSPM) instance authorizations.
 	//
 	// example:
 	//
 	// 0
 	Assigned *int64 `json:"Assigned,omitempty" xml:"Assigned,omitempty"`
-	// The number of purchased cloud platform configuration check instance authorizations.
+	// The number of purchased Cloud Security Posture Management (CSPM) instance authorizations.
 	//
 	// example:
 	//
 	// 0
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used number of authorized instances for cloud platform configuration checks.
+	// The number of used authorized instances for cloud platform configuration checks.
 	//
 	// example:
 	//
@@ -613,19 +613,19 @@ func (s *ListMultiUserInstancesResponseBodyDaInstanceCspmInstanceCapacity) Valid
 }
 
 type ListMultiUserInstancesResponseBodyDaInstanceHoneypotCapacity struct {
-	// The number of assigned cloud honeypot authorizations.
+	// The number of allocated honeypot authorizations.
 	//
 	// example:
 	//
 	// 0
 	Assigned *int64 `json:"Assigned,omitempty" xml:"Assigned,omitempty"`
-	// The number of purchased cloud honeypot authorizations.
+	// The number of purchased honeypot authorizations.
 	//
 	// example:
 	//
 	// 45
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used honeypot authorization quota.
+	// The used number of cloud honeypot authorizations.
 	//
 	// example:
 	//
@@ -673,7 +673,7 @@ func (s *ListMultiUserInstancesResponseBodyDaInstanceHoneypotCapacity) Validate(
 }
 
 type ListMultiUserInstancesResponseBodyDaInstanceImageScanCapacity struct {
-	// The number of assigned image scan authorizations.
+	// The number of allocated image scan authorizations.
 	//
 	// example:
 	//
@@ -733,19 +733,19 @@ func (s *ListMultiUserInstancesResponseBodyDaInstanceImageScanCapacity) Validate
 }
 
 type ListMultiUserInstancesResponseBodyDaInstanceRaspCapacity struct {
-	// The allocated application protection quota. Unit: quotas per month.
+	// The allocated number of application protection instances. Unit: instances per month.
 	//
 	// example:
 	//
 	// 0
 	Assigned *int64 `json:"Assigned,omitempty" xml:"Assigned,omitempty"`
-	// The purchased application protection quota. Unit: quotas per month.
+	// The purchased number of application protection instances. Unit: instances per month.
 	//
 	// example:
 	//
 	// 7
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used application protection quota. Unit: quotas per month.
+	// The used number of application protection instances. Unit: instances per month.
 	//
 	// example:
 	//
@@ -793,7 +793,7 @@ func (s *ListMultiUserInstancesResponseBodyDaInstanceRaspCapacity) Validate() er
 }
 
 type ListMultiUserInstancesResponseBodyDaInstanceSdkCapacity struct {
-	// The number of assigned malicious file detection SDK authorizations.
+	// The number of allocated malicious file detection SDK authorizations.
 	//
 	// example:
 	//
@@ -805,7 +805,7 @@ type ListMultiUserInstancesResponseBodyDaInstanceSdkCapacity struct {
 	//
 	// 50
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used malicious file detection SDK authorization quota.
+	// The used number of malicious file detection SDK authorizations.
 	//
 	// example:
 	//
@@ -913,7 +913,7 @@ func (s *ListMultiUserInstancesResponseBodyDaInstanceSlsCapacity) Validate() err
 }
 
 type ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisCapacity struct {
-	// The assigned threat analysis capacity. Unit: GB.
+	// The allocated threat analysis capacity. Unit: GB.
 	//
 	// example:
 	//
@@ -973,19 +973,19 @@ func (s *ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisCapacity) Val
 }
 
 type ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisFlow struct {
-	// The assigned Cloud Threat Detection and Response log ingestion traffic. Unit: GB/day.
+	// The allocated threat analysis and response log ingestion traffic. Unit: GB per day.
 	//
 	// example:
 	//
 	// 0
 	Assigned *int64 `json:"Assigned,omitempty" xml:"Assigned,omitempty"`
-	// The purchased Cloud Threat Detection and Response log ingestion traffic. Unit: GB/day.
+	// The purchased threat analysis and response log ingestion traffic. Unit: GB per day.
 	//
 	// example:
 	//
 	// 300
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used log ingestion traffic for CTDR. Unit: GB/day.
+	// The used log ingestion traffic for CTDR. Unit: GB per day.
 	//
 	// example:
 	//
@@ -1047,7 +1047,7 @@ type ListMultiUserInstancesResponseBodyDaInstanceVersionSummary struct {
 	AuthBindType *string `json:"AuthBindType,omitempty" xml:"AuthBindType,omitempty"`
 	// The usage and allocation of core authorizations for the administrator account.
 	CoreCount *ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryCoreCount `json:"CoreCount,omitempty" xml:"CoreCount,omitempty" type:"Struct"`
-	// The usage and allocation of instance authorizations for the administrator account.
+	// The usage and allocation of ECS instance authorizations for the administrator account.
 	EcsCount *ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryEcsCount `json:"EcsCount,omitempty" xml:"EcsCount,omitempty" type:"Struct"`
 	// The purchased Security Center edition. Valid values:
 	//
@@ -1130,7 +1130,7 @@ func (s *ListMultiUserInstancesResponseBodyDaInstanceVersionSummary) Validate() 
 }
 
 type ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryCoreCount struct {
-	// The assigned authorized core quota.
+	// The allocated number of authorized cores.
 	//
 	// example:
 	//
@@ -1142,7 +1142,7 @@ type ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryCoreCount struct 
 	//
 	// 150
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used authorized core quota.
+	// The used number of authorized cores.
 	//
 	// example:
 	//
@@ -1190,19 +1190,19 @@ func (s *ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryCoreCount) Va
 }
 
 type ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryEcsCount struct {
-	// The allocated purchased instance quota.
+	// The allocated number of purchased authorized servers.
 	//
 	// example:
 	//
 	// 3
 	Assigned *int64 `json:"Assigned,omitempty" xml:"Assigned,omitempty"`
-	// The number of purchased instance authorizations.
+	// The number of purchased ECS instance authorizations.
 	//
 	// example:
 	//
 	// 20
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The number of used instance authorizations.
+	// The number of used ECS instance authorizations.
 	//
 	// example:
 	//
@@ -1250,19 +1250,19 @@ func (s *ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryEcsCount) Val
 }
 
 type ListMultiUserInstancesResponseBodyDaInstanceWebLockCapacity struct {
-	// The number of assigned web tamper-proofing authorizations.
+	// The number of allocated tamper-proofing authorizations.
 	//
 	// example:
 	//
 	// 0
 	Assigned *int64 `json:"Assigned,omitempty" xml:"Assigned,omitempty"`
-	// The number of purchased web tamper-proofing authorizations.
+	// The number of purchased tamper-proofing authorizations.
 	//
 	// example:
 	//
 	// 5
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The number of used web tamper-proofing authorizations.
+	// The number of used tamper-proofing authorizations.
 	//
 	// example:
 	//
@@ -1310,7 +1310,7 @@ func (s *ListMultiUserInstancesResponseBodyDaInstanceWebLockCapacity) Validate()
 }
 
 type ListMultiUserInstancesResponseBodyPageInfo struct {
-	// The current page number in a paging query.
+	// The current page number for paged query and paging.
 	//
 	// example:
 	//
@@ -1322,13 +1322,13 @@ type ListMultiUserInstancesResponseBodyPageInfo struct {
 	//
 	// 1000
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The NextToken value returned when the NextToken pagination method is used.
+	// The NextToken value returned for pagination.
 	//
 	// example:
 	//
 	// B604532DEF982B875E8360A6EFA3B***
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The maximum number of entries per page in a paging query.
+	// The maximum number of entries per page for paged query and paging.
 	//
 	// example:
 	//
@@ -1406,9 +1406,9 @@ type ListMultiUserInstancesResponseBodySaleInstanceList struct {
 	//
 	// 103784262032
 	AliUid *int64 `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The usage of the anti-ransomware capacity for the member accounts.
+	// The anti-ransomware capacity usage of the member accounts.
 	AntiRansomwareCapacity *ListMultiUserInstancesResponseBodySaleInstanceListAntiRansomwareCapacity `json:"AntiRansomwareCapacity,omitempty" xml:"AntiRansomwareCapacity,omitempty" type:"Struct"`
-	// The usage of the cloud platform configuration check scan quota for the member accounts.
+	// The cloud platform configuration check scan usage of the member accounts.
 	CspmCapacity *ListMultiUserInstancesResponseBodySaleInstanceListCspmCapacity `json:"CspmCapacity,omitempty" xml:"CspmCapacity,omitempty" type:"Struct"`
 	// The authorized instance capacity for cloud platform configuration checks.
 	//
@@ -1416,11 +1416,11 @@ type ListMultiUserInstancesResponseBodySaleInstanceList struct {
 	//
 	// {"Count":0,"Used":0}
 	CspmInstanceCapacity *ListMultiUserInstancesResponseBodySaleInstanceListCspmInstanceCapacity `json:"CspmInstanceCapacity,omitempty" xml:"CspmInstanceCapacity,omitempty" type:"Struct"`
-	// The usage of the honeypot authorization quota for the member accounts.
+	// The cloud honeypot authorization usage of the member accounts.
 	HoneypotCapacity *ListMultiUserInstancesResponseBodySaleInstanceListHoneypotCapacity `json:"HoneypotCapacity,omitempty" xml:"HoneypotCapacity,omitempty" type:"Struct"`
-	// The usage of the image scan authorization quota for the member accounts.
+	// The image scan authorization usage of the member accounts.
 	ImageScanCapacity *ListMultiUserInstancesResponseBodySaleInstanceListImageScanCapacity `json:"ImageScanCapacity,omitempty" xml:"ImageScanCapacity,omitempty" type:"Struct"`
-	// The Security Center instance ID purchased by the member accounts.
+	// The instance ID of the Security Center purchased by the member accounts.
 	//
 	// example:
 	//
@@ -1436,11 +1436,11 @@ type ListMultiUserInstancesResponseBodySaleInstanceList struct {
 	//
 	// 1
 	InstancePurchaseType *int32 `json:"InstancePurchaseType,omitempty" xml:"InstancePurchaseType,omitempty"`
-	// The usage of the application protection quota for the member accounts.
+	// The application protection usage of the member accounts.
 	RaspCapacity *ListMultiUserInstancesResponseBodySaleInstanceListRaspCapacity `json:"RaspCapacity,omitempty" xml:"RaspCapacity,omitempty" type:"Struct"`
-	// The usage of the malicious file detection SDK authorization quota for the member accounts.
+	// The malicious file detection SDK authorization usage of the member accounts.
 	SdkCapacity *ListMultiUserInstancesResponseBodySaleInstanceListSdkCapacity `json:"SdkCapacity,omitempty" xml:"SdkCapacity,omitempty" type:"Struct"`
-	// The usage of the log storage capacity for the member accounts.
+	// The log storage capacity usage of the member accounts.
 	SlsCapacity *ListMultiUserInstancesResponseBodySaleInstanceListSlsCapacity `json:"SlsCapacity,omitempty" xml:"SlsCapacity,omitempty" type:"Struct"`
 	// The instance status of the member accounts. Valid values:
 	//
@@ -1452,15 +1452,15 @@ type ListMultiUserInstancesResponseBodySaleInstanceList struct {
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The usage of the threat analysis capacity for the member accounts.
+	// The threat analysis capacity usage of the member accounts.
 	ThreatAnalysisCapacity *ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisCapacity `json:"ThreatAnalysisCapacity,omitempty" xml:"ThreatAnalysisCapacity,omitempty" type:"Struct"`
-	// The usage of the log ingestion traffic for Cloud Threat Detection and Response (CTDR) for the member accounts.
+	// The Cloud Threat Detection and Response (CTDR) log ingestion traffic usage of the member accounts.
 	ThreatAnalysisFlow *ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisFlow `json:"ThreatAnalysisFlow,omitempty" xml:"ThreatAnalysisFlow,omitempty" type:"Struct"`
 	// The user type. Valid values:
 	//
-	// - **1**: Administrator.
+	// - **Administrator user**: 1.
 	//
-	// - **2**: Regular user.
+	// - **Regular user**: 2.
 	//
 	// example:
 	//
@@ -1486,9 +1486,9 @@ type ListMultiUserInstancesResponseBodySaleInstanceList struct {
 	//
 	// 3
 	Version *int32 `json:"Version,omitempty" xml:"Version,omitempty"`
-	// The statistics information of authorization usage for the member accounts.
+	// The authorization usage statistics information of the member accounts.
 	VersionSummary []*ListMultiUserInstancesResponseBodySaleInstanceListVersionSummary `json:"VersionSummary,omitempty" xml:"VersionSummary,omitempty" type:"Repeated"`
-	// The usage of the web tamper-proofing authorization quota for the member accounts.
+	// The web tamper proofing authorization usage of the member accounts.
 	WebLockCapacity *ListMultiUserInstancesResponseBodySaleInstanceListWebLockCapacity `json:"WebLockCapacity,omitempty" xml:"WebLockCapacity,omitempty" type:"Struct"`
 }
 
@@ -1776,13 +1776,13 @@ func (s *ListMultiUserInstancesResponseBodySaleInstanceListAntiRansomwareCapacit
 }
 
 type ListMultiUserInstancesResponseBodySaleInstanceListCspmCapacity struct {
-	// The allocated cloud platform configuration check scan quota. Unit: scans per month.
+	// The allocated number of cloud platform configuration check scans. Unit: scans per month.
 	//
 	// example:
 	//
 	// 0
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used cloud platform configuration check scan quota. Unit: scans per month.
+	// The used number of cloud platform configuration check scans. Unit: scans per month.
 	//
 	// example:
 	//
@@ -1821,13 +1821,13 @@ func (s *ListMultiUserInstancesResponseBodySaleInstanceListCspmCapacity) Validat
 }
 
 type ListMultiUserInstancesResponseBodySaleInstanceListCspmInstanceCapacity struct {
-	// The authorized number of instances for cloud platform configuration checks.
+	// The number of authorized instances for cloud platform configuration checks.
 	//
 	// example:
 	//
 	// 0
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used number of authorized instances for cloud platform configuration checks.
+	// The number of used authorized instances for cloud platform configuration checks.
 	//
 	// example:
 	//
@@ -1866,13 +1866,13 @@ func (s *ListMultiUserInstancesResponseBodySaleInstanceListCspmInstanceCapacity)
 }
 
 type ListMultiUserInstancesResponseBodySaleInstanceListHoneypotCapacity struct {
-	// The allocated honeypot authorization quota.
+	// The allocated number of cloud honeypot authorizations.
 	//
 	// example:
 	//
 	// 0
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used honeypot authorization quota.
+	// The used number of cloud honeypot authorizations.
 	//
 	// example:
 	//
@@ -1911,13 +1911,13 @@ func (s *ListMultiUserInstancesResponseBodySaleInstanceListHoneypotCapacity) Val
 }
 
 type ListMultiUserInstancesResponseBodySaleInstanceListImageScanCapacity struct {
-	// The allocated image scan authorization quota.
+	// The allocated number of image scan authorizations.
 	//
 	// example:
 	//
 	// 0
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used image scan authorization quota.
+	// The used number of image scan authorizations.
 	//
 	// example:
 	//
@@ -1956,13 +1956,13 @@ func (s *ListMultiUserInstancesResponseBodySaleInstanceListImageScanCapacity) Va
 }
 
 type ListMultiUserInstancesResponseBodySaleInstanceListRaspCapacity struct {
-	// The allocated application protection quota. Unit: quotas per month.
+	// The allocated number of application protection instances. Unit: instances per month.
 	//
 	// example:
 	//
 	// 0
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used application protection quota. Unit: quotas per month.
+	// The used number of application protection instances. Unit: instances per month.
 	//
 	// example:
 	//
@@ -2001,13 +2001,13 @@ func (s *ListMultiUserInstancesResponseBodySaleInstanceListRaspCapacity) Validat
 }
 
 type ListMultiUserInstancesResponseBodySaleInstanceListSdkCapacity struct {
-	// The allocated malicious file detection SDK authorization quota.
+	// The allocated number of malicious file detection SDK authorizations.
 	//
 	// example:
 	//
 	// 0
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used malicious file detection SDK authorization quota.
+	// The used number of malicious file detection SDK authorizations.
 	//
 	// example:
 	//
@@ -2136,13 +2136,13 @@ func (s *ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisCapacit
 }
 
 type ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisFlow struct {
-	// The allocated log ingestion traffic for CTDR. Unit: GB/day.
+	// The allocated log ingestion traffic for CTDR. Unit: GB per day.
 	//
 	// example:
 	//
 	// 0
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used log ingestion traffic for CTDR. Unit: GB/day.
+	// The used log ingestion traffic for CTDR. Unit: GB per day.
 	//
 	// example:
 	//
@@ -2183,19 +2183,19 @@ func (s *ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisFlow) V
 type ListMultiUserInstancesResponseBodySaleInstanceListVersionSummary struct {
 	// The authorization type consumed during binding. Valid values:
 	//
-	// - **ASSET**: Consumes the authorized instance quota.
+	// - **ASSET**: Consumes the authorized server quota.
 	//
 	// - **CORE**: Consumes the authorized core quota.
 	//
-	// - **ASSET_AND_CORE**: Consumes both the authorized instance quota and the authorized core quota.
+	// - **ASSET_AND_CORE**: Consumes both the authorized server and core quotas.
 	//
 	// example:
 	//
 	// ASSET_AND_CORE
 	AuthBindType *string `json:"AuthBindType,omitempty" xml:"AuthBindType,omitempty"`
-	// The usage of the core authorization quota for the member accounts.
+	// The authorization usage of the authorized cores for the member accounts.
 	CoreCount *ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryCoreCount `json:"CoreCount,omitempty" xml:"CoreCount,omitempty" type:"Struct"`
-	// The usage of the authorization quota for the member accounts.
+	// The authorization usage of the authorized servers for the member accounts.
 	EcsCount *ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryEcsCount `json:"EcsCount,omitempty" xml:"EcsCount,omitempty" type:"Struct"`
 	// The Security Center edition of the member accounts. Valid values:
 	//
@@ -2278,19 +2278,19 @@ func (s *ListMultiUserInstancesResponseBodySaleInstanceListVersionSummary) Valid
 }
 
 type ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryCoreCount struct {
-	// The assigned authorized core quota.
+	// The allocated number of authorized cores.
 	//
 	// example:
 	//
 	// 0
 	Assigned *int64 `json:"Assigned,omitempty" xml:"Assigned,omitempty"`
-	// The allocated authorized core quota.
+	// The allocated number of authorized cores.
 	//
 	// example:
 	//
 	// 4
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used authorized core quota.
+	// The used number of authorized cores.
 	//
 	// example:
 	//
@@ -2338,19 +2338,19 @@ func (s *ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryCoreCou
 }
 
 type ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryEcsCount struct {
-	// The allocated purchased instance quota.
+	// The allocated number of purchased authorized servers.
 	//
 	// example:
 	//
 	// 0
 	Assigned *int64 `json:"Assigned,omitempty" xml:"Assigned,omitempty"`
-	// The allocated authorized instance quota.
+	// The allocated number of authorized servers.
 	//
 	// example:
 	//
 	// 0
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used authorized instance quota.
+	// The used number of authorized servers.
 	//
 	// example:
 	//
@@ -2398,13 +2398,13 @@ func (s *ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryEcsCoun
 }
 
 type ListMultiUserInstancesResponseBodySaleInstanceListWebLockCapacity struct {
-	// The allocated web tamper-proofing authorization quota.
+	// The allocated number of web tamper proofing authorizations.
 	//
 	// example:
 	//
 	// 0
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The used web tamper-proofing authorization quota.
+	// The used number of web tamper proofing authorizations.
 	//
 	// example:
 	//

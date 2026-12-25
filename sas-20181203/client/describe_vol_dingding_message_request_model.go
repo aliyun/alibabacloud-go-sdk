@@ -11,21 +11,24 @@ type iDescribeVolDingdingMessageRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeVolDingdingMessageRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeVolDingdingMessageRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeVolDingdingMessageRequest
 	GetSourceIp() *string
 }
 
 type DescribeVolDingdingMessageRequest struct {
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// Specifies the language type for requests and message reception. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -46,12 +49,21 @@ func (s *DescribeVolDingdingMessageRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeVolDingdingMessageRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeVolDingdingMessageRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
 
 func (s *DescribeVolDingdingMessageRequest) SetLang(v string) *DescribeVolDingdingMessageRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeVolDingdingMessageRequest) SetResourceDirectoryAccountId(v int64) *DescribeVolDingdingMessageRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

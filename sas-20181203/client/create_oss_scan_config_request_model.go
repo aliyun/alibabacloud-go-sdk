@@ -56,7 +56,7 @@ type CreateOssScanConfigRequest struct {
 	//
 	// true
 	AllKeyPrefix *bool `json:"AllKeyPrefix,omitempty" xml:"AllKeyPrefix,omitempty"`
-	// Specifies whether to add new OSS buckets to this policy by default. Valid values:
+	// Specifies whether to add OSS buckets to this policy by default. Valid values:
 	//
 	// - **true**: yes.
 	//
@@ -74,13 +74,13 @@ type CreateOssScanConfigRequest struct {
 	//
 	// 123e4567-e89b-12d3-a456-426655440000
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds this value, decompression stops, but the scan of already decompressed files is not affected.
+	// The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds the maximum value, the decompression operation stops immediately. The scanning of already decompressed files is not affected.
 	//
 	// example:
 	//
 	// 100
 	DecompressMaxFileCount *int32 `json:"DecompressMaxFileCount,omitempty" xml:"DecompressMaxFileCount,omitempty"`
-	// The maximum number of decompression layers for nested archives. Minimum value: 1. Maximum value: 5. If the nesting depth exceeds this value, decompression stops, but the scan of already decompressed files is not affected.
+	// The maximum number of decompression layers for nested compressed files. Minimum value: 1. Maximum value: 5. If the number of layers exceeds the maximum value, the decompression operation stops immediately. The scanning of already decompressed files is not affected.
 	//
 	// example:
 	//
@@ -90,23 +90,23 @@ type CreateOssScanConfigRequest struct {
 	DecryptionList []*string `json:"DecryptionList,omitempty" xml:"DecryptionList,omitempty" type:"Repeated"`
 	// Specifies whether to perform a dry run. Valid values:
 	//
-	// - **true**: performs a dry run without executing the actual operation.
+	// - **true**: performs a dry run only. The request is checked but no actual operation is performed.
 	//
-	// - **false**: executes the actual operation.
+	// - **false**: performs the actual operation.
 	//
 	// Default value: false.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// Specifies whether to enable the policy. Valid values:
 	//
-	// - **1**: enabled.
+	// - **1**: Enabled.
 	//
-	// - **0**: disabled.
+	// - **0**: Disabled.
 	//
 	// example:
 	//
 	// 1
 	Enable *int32 `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The end time of the scan, in the HH:mm:ss format.
+	// The end time of the scan. The time is in the HH:mm:ss format.
 	//
 	// example:
 	//
@@ -114,9 +114,9 @@ type CreateOssScanConfigRequest struct {
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// The file prefix list.
 	KeyPrefixList []*string `json:"KeyPrefixList,omitempty" xml:"KeyPrefixList,omitempty" type:"Repeated"`
-	// The list of file name extensions to scan.
+	// The list of file name extensions to be scanned.
 	KeySuffixList []*string `json:"KeySuffixList,omitempty" xml:"KeySuffixList,omitempty" type:"Repeated"`
-	// The timestamp after which the files to be scanned were last modified. Unit: milliseconds.
+	// The start timestamp for the last modification time of the files to be scanned. Only files modified after the specified timestamp are scanned. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -134,13 +134,17 @@ type CreateOssScanConfigRequest struct {
 	//
 	// true
 	RealTimeIncr *bool `json:"RealTimeIncr,omitempty" xml:"RealTimeIncr,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource directory.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The days of the week when the scan is performed, represented by numbers.
+	// The scan days of the week. The numbers represent the days of the week.
 	ScanDayList []*int32 `json:"ScanDayList,omitempty" xml:"ScanDayList,omitempty" type:"Repeated"`
-	// The source service. Valid values:
+	// The business source. Valid values:
 	//
 	// - **OSS**: OSS.
 	//
@@ -150,7 +154,7 @@ type CreateOssScanConfigRequest struct {
 	//
 	// OSS
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The start time of the scan, in the HH:mm:ss format.
+	// The start time of the scan. The time is in the HH:mm:ss format.
 	//
 	// example:
 	//

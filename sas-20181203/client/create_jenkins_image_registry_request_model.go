@@ -52,11 +52,11 @@ type CreateJenkinsImageRegistryRequest struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The additional parameters for the image repository. Parameters include:
+	// The additional parameters for the image repository. Parameters:
 	//
 	// - **namespace**: The namespace.
 	//
-	// - **authToken**: The authorization token.
+	// - **authToken**: The authentication token.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type CreateJenkinsImageRegistryRequest struct {
 	//
 	// Harbor********
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The validity period of the asset in days.
+	// The validity period of the asset, in days.
 	//
 	// example:
 	//
@@ -120,7 +120,7 @@ type CreateJenkinsImageRegistryRequest struct {
 	//
 	// CI/CD
 	RegistryType *string `json:"RegistryType,omitempty" xml:"RegistryType,omitempty"`
-	// The version of the image repository. Default value: **-**. Valid values:
+	// The version of the image repository. Default value: -. Valid values:
 	//
 	// - **-**: Default.
 	//
@@ -132,6 +132,10 @@ type CreateJenkinsImageRegistryRequest struct {
 	//
 	// V1
 	RegistryVersion *string `json:"RegistryVersion,omitempty" xml:"RegistryVersion,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

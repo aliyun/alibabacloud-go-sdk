@@ -20,9 +20,16 @@ type DeleteUnknownThreatDetectStrategyRequest struct {
 	//
 	// example:
 	//
-	// 123
-	IdList                     []*int64 `json:"IdList,omitempty" xml:"IdList,omitempty" type:"Repeated"`
-	ResourceDirectoryAccountId *int64   `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// [123]
+	IdList []*int64 `json:"IdList,omitempty" xml:"IdList,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteUnknownThreatDetectStrategyRequest) String() string {

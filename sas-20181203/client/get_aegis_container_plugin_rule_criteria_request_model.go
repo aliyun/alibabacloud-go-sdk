@@ -11,6 +11,8 @@ type iGetAegisContainerPluginRuleCriteriaRequest interface {
 	GoString() string
 	SetLang(v string) *GetAegisContainerPluginRuleCriteriaRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetAegisContainerPluginRuleCriteriaRequest
+	GetResourceDirectoryAccountId() *int64
 	SetValue(v string) *GetAegisContainerPluginRuleCriteriaRequest
 	GetValue() *string
 }
@@ -25,7 +27,8 @@ type GetAegisContainerPluginRuleCriteriaRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The matching condition value of the plugin.
 	//
 	// example:
@@ -46,12 +49,21 @@ func (s *GetAegisContainerPluginRuleCriteriaRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetAegisContainerPluginRuleCriteriaRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetAegisContainerPluginRuleCriteriaRequest) GetValue() *string {
 	return s.Value
 }
 
 func (s *GetAegisContainerPluginRuleCriteriaRequest) SetLang(v string) *GetAegisContainerPluginRuleCriteriaRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetAegisContainerPluginRuleCriteriaRequest) SetResourceDirectoryAccountId(v int64) *GetAegisContainerPluginRuleCriteriaRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

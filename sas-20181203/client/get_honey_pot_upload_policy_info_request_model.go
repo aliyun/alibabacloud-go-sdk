@@ -11,6 +11,8 @@ type iGetHoneyPotUploadPolicyInfoRequest interface {
 	GoString() string
 	SetLang(v string) *GetHoneyPotUploadPolicyInfoRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetHoneyPotUploadPolicyInfoRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetHoneyPotUploadPolicyInfoRequest struct {
@@ -24,6 +26,10 @@ type GetHoneyPotUploadPolicyInfoRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetHoneyPotUploadPolicyInfoRequest) String() string {
@@ -38,8 +44,17 @@ func (s *GetHoneyPotUploadPolicyInfoRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetHoneyPotUploadPolicyInfoRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetHoneyPotUploadPolicyInfoRequest) SetLang(v string) *GetHoneyPotUploadPolicyInfoRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetHoneyPotUploadPolicyInfoRequest) SetResourceDirectoryAccountId(v int64) *GetHoneyPotUploadPolicyInfoRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -72,20 +72,27 @@ type AddIdcProbeRequest struct {
 	LinuxPort *string `json:"LinuxPort,omitempty" xml:"LinuxPort,omitempty"`
 	// The unit of the scan interval. Valid values:
 	//
-	// - **day**: Day.
+	// - **day**: days
 	//
-	// - **hour**: Hour.
+	// - **hour**: hours
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// day
-	PeriodUnit                 *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	PeriodUnit *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The UUIDs of the servers. Separate multiple UUIDs with commas (,).
 	//
-	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs.
 	//
 	// This parameter is required.
 	//

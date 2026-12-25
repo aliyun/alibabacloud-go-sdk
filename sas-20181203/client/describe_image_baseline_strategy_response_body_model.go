@@ -88,7 +88,7 @@ type DescribeImageBaselineStrategyResponseBodyStrategy struct {
 	//
 	// 8257
 	StrategyId *int64 `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
-	// The policy name.
+	// The Policy Name.
 	//
 	// example:
 	//
@@ -102,11 +102,11 @@ type DescribeImageBaselineStrategyResponseBodyStrategy struct {
 	TotalItemCount *int32 `json:"TotalItemCount,omitempty" xml:"TotalItemCount,omitempty"`
 	// The type of the baseline check policy. Valid values:
 	//
-	// - **default**: Default policy
+	// - **default**: default policy
 	//
-	// - **full**: Full baseline item policy
+	// - **full**: full baseline item policy
 	//
-	// - **normal**: Standard baseline item policy
+	// - **normal**: standard baseline item policy
 	//
 	// example:
 	//

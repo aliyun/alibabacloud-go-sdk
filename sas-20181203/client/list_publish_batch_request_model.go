@@ -15,6 +15,8 @@ type iListPublishBatchRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *ListPublishBatchRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListPublishBatchRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUpgradeVersion(v string) *ListPublishBatchRequest
 	GetUpgradeVersion() *string
 }
@@ -34,14 +36,15 @@ type ListPublishBatchRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries to return per page in a paging query.
+	// The maximum number of entries to return on each page in a paging query.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The target version to upgrade to.
 	//
 	// This parameter is required.
@@ -72,6 +75,10 @@ func (s *ListPublishBatchRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListPublishBatchRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListPublishBatchRequest) GetUpgradeVersion() *string {
 	return s.UpgradeVersion
 }
@@ -88,6 +95,11 @@ func (s *ListPublishBatchRequest) SetCurrentPage(v int32) *ListPublishBatchReque
 
 func (s *ListPublishBatchRequest) SetPageSize(v int32) *ListPublishBatchRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListPublishBatchRequest) SetResourceDirectoryAccountId(v int64) *ListPublishBatchRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

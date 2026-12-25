@@ -22,7 +22,7 @@ type iGetImageEventOperationResponseBody interface {
 }
 
 type GetImageEventOperationResponseBody struct {
-	// The HTTP status code.
+	// The status code returned by the API request.
 	//
 	// example:
 	//
@@ -30,23 +30,23 @@ type GetImageEventOperationResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *GetImageEventOperationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message.
+	// The message returned by the API request.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// 5861EE3E-F0B3-48B8-A5DC-A5080BFB****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// The status of the query result. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Success.
 	//
-	// 	- **false**
+	// - **false**: Failure.
 	//
 	// example:
 	//
@@ -117,33 +117,33 @@ func (s *GetImageEventOperationResponseBody) Validate() error {
 }
 
 type GetImageEventOperationResponseBodyData struct {
-	// The rule conditions. The value is in the JSON format. Valid values of keys:
+	// The rule conditions in JSON format. Valid keys:
 	//
-	// 	- **condition**: the matching condition.
+	// - **condition**: The matching condition.
 	//
-	// 	- **type**: the matching type.
+	// - **type**: The matching type.
 	//
-	// 	- **value**: the matching value.
+	// - **value**: The matching value.
 	//
 	// example:
 	//
 	// [{\"condition\": \"MD5\", \"type\": \"equals\", \"value\": \"0083a31cc0083a31ccf7c10367a6e783e\"}]
 	Conditions *string `json:"Conditions,omitempty" xml:"Conditions,omitempty"`
-	// The keyword of the alert item.
+	// The keyword of the alert metric.
 	//
 	// example:
 	//
 	// PEM
 	EventKey *string `json:"EventKey,omitempty" xml:"EventKey,omitempty"`
-	// The name of the alert item.
+	// The name of the alert metric.
 	//
 	// example:
 	//
 	// PEM
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// The alert type. Valid values:
+	// The alerting type. Valid values:
 	//
-	// 	- **sensitiveFile**
+	// - **sensitiveFile**: Sensitive file.
 	//
 	// example:
 	//
@@ -163,27 +163,27 @@ type GetImageEventOperationResponseBodyData struct {
 	Note *string `json:"Note,omitempty" xml:"Note,omitempty"`
 	// The operation code. Valid values:
 	//
-	// 	- **whitelist**: added to the whitelist.
+	// - **whitelist**: Whitelist.
 	//
 	// example:
 	//
 	// whitelist
 	OperationCode *string `json:"OperationCode,omitempty" xml:"OperationCode,omitempty"`
-	// The application scope of the rule. The value is in the JSON format. Valid values of keys:
+	// The rule scope in JSON format. Valid keys:
 	//
-	// 	- **type**
+	// - **type**: The scope type.
 	//
-	// 	- **value**
+	// - **value**: The scope value.
 	//
 	// example:
 	//
 	// {\"type\": \"repo\", \"value\": \"test-aaa/shenzhen-repo-01\"}
 	Scenarios *string `json:"Scenarios,omitempty" xml:"Scenarios,omitempty"`
-	// The source of the whitelist. Valid values:
+	// The source of the alert handling rule. Valid values:
 	//
-	// 	- **default**: image
+	// - **default**: Image.
 	//
-	// 	- **agentless**: agentless detection
+	// - **agentless**: Agentless detection.
 	//
 	// example:
 	//

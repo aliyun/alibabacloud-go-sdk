@@ -32,15 +32,15 @@ type ConfirmVirusEventsRequest struct {
 	//
 	// 0
 	OperationAll *int32 `json:"OperationAll,omitempty" xml:"OperationAll,omitempty"`
-	// The method to handle the alert event. Valid values:
+	// The handling method for the alert event. Valid values:
 	//
-	// - **default**: deep scan and removal
+	// - **default**: Deep scan and removal.
 	//
-	// - **ignore**: ignore
+	// - **ignore**: Ignore.
 	//
-	// - **advance_mark_mis_info**: add to whitelist
+	// - **advance_mark_mis_info**: Add to the whitelist.
 	//
-	// - **manual_handled**: manually handled
+	// - **manual_handled**: Manually handled.
 	//
 	// This parameter is required.
 	//
@@ -48,13 +48,20 @@ type ConfirmVirusEventsRequest struct {
 	//
 	// default
 	OperationCode *string `json:"OperationCode,omitempty" xml:"OperationCode,omitempty"`
-	// The scope of the trojan scan alert handling. This parameter is required when OperationAll is set to 0. This parameter is ignored when OperationAll is set to 1.
+	// The handling scope of virus defense alerts. This parameter is required when OperationAll is set to 0 and ignored when OperationAll is set to 1.
 	//
 	// example:
 	//
 	// [{\"type\":\"machine\",\"list\":[\"3aedba3d-bd4d-4dfb-bb0d-xxxxxxxxxxxx\"]}]
-	OperationRange             *string `json:"OperationRange,omitempty" xml:"OperationRange,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	OperationRange *string `json:"OperationRange,omitempty" xml:"OperationRange,omitempty"`
+	// The ID of the member account in the resource folder (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ConfirmVirusEventsRequest) String() string {

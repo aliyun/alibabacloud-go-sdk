@@ -31,6 +31,8 @@ type iListFileProtectClientEventRequest interface {
 	GetPageSize() *int32
 	SetProcPath(v string) *ListFileProtectClientEventRequest
 	GetProcPath() *string
+	SetResourceDirectoryAccountId(v int64) *ListFileProtectClientEventRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleName(v string) *ListFileProtectClientEventRequest
 	GetRuleName() *string
 	SetStartTime(v int64) *ListFileProtectClientEventRequest
@@ -113,7 +115,8 @@ type ListFileProtectClientEventRequest struct {
 	// example:
 	//
 	// c:/windows/system32/i****
-	ProcPath *string `json:"ProcPath,omitempty" xml:"ProcPath,omitempty"`
+	ProcPath                   *string `json:"ProcPath,omitempty" xml:"ProcPath,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The name of the configured rule.
 	//
 	// example:
@@ -200,6 +203,10 @@ func (s *ListFileProtectClientEventRequest) GetProcPath() *string {
 	return s.ProcPath
 }
 
+func (s *ListFileProtectClientEventRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListFileProtectClientEventRequest) GetRuleName() *string {
 	return s.RuleName
 }
@@ -268,6 +275,11 @@ func (s *ListFileProtectClientEventRequest) SetPageSize(v int32) *ListFileProtec
 
 func (s *ListFileProtectClientEventRequest) SetProcPath(v string) *ListFileProtectClientEventRequest {
 	s.ProcPath = &v
+	return s
+}
+
+func (s *ListFileProtectClientEventRequest) SetResourceDirectoryAccountId(v int64) *ListFileProtectClientEventRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

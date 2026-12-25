@@ -13,6 +13,8 @@ type iDescribeWebLockStatusRequest interface {
 	GetFrom() *string
 	SetLang(v string) *DescribeWebLockStatusRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeWebLockStatusRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeWebLockStatusRequest
 	GetSourceIp() *string
 }
@@ -33,7 +35,8 @@ type DescribeWebLockStatusRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -58,6 +61,10 @@ func (s *DescribeWebLockStatusRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeWebLockStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeWebLockStatusRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -69,6 +76,11 @@ func (s *DescribeWebLockStatusRequest) SetFrom(v string) *DescribeWebLockStatusR
 
 func (s *DescribeWebLockStatusRequest) SetLang(v string) *DescribeWebLockStatusRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeWebLockStatusRequest) SetResourceDirectoryAccountId(v int64) *DescribeWebLockStatusRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

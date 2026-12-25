@@ -30,7 +30,7 @@ type iCreateRestoreJobRequest interface {
 }
 
 type CreateRestoreJobRequest struct {
-	// The directories included in the restored files. These directories are specified when the anti-ransomware protection policy is created and indicate the directories to be protected.
+	// The directories included in the recovered files. These directories are specified when the anti-ransomware protection policy is created and are the directories to be protected.
 	//
 	// This parameter is required.
 	//
@@ -38,13 +38,17 @@ type CreateRestoreJobRequest struct {
 	//
 	// ["root"]
 	Includes *string `json:"Includes,omitempty" xml:"Includes,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The hash value of the snapshot.
 	//
-	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+	// >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +58,7 @@ type CreateRestoreJobRequest struct {
 	SnapshotHash *string `json:"SnapshotHash,omitempty" xml:"SnapshotHash,omitempty"`
 	// The ID of the snapshot to be restored.
 	//
-	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+	// >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +68,7 @@ type CreateRestoreJobRequest struct {
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
 	// The restoration version of the server data, which is the backup version.
 	//
-	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+	// >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -72,11 +76,11 @@ type CreateRestoreJobRequest struct {
 	//
 	// 165570544****
 	SnapshotVersion *string `json:"SnapshotVersion,omitempty" xml:"SnapshotVersion,omitempty"`
-	// The data source type. Valid values:
+	// The type of the data source. Valid values:
 	//
-	// 	- **ECS_FILE**: Backup snapshots of ECS files.
+	// 	- **ECS_FILE**: backup snapshots of ECS files
 	//
-	// 	- **File**: Backup snapshots of on-premises servers.
+	// 	- **File**: backup snapshots of local servers
 	//
 	// example:
 	//
@@ -100,7 +104,7 @@ type CreateRestoreJobRequest struct {
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
 	// The ID of the backup vault for the restoration task.
 	//
-	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+	// >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//

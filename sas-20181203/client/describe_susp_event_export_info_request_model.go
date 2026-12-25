@@ -11,6 +11,8 @@ type iDescribeSuspEventExportInfoRequest interface {
 	GoString() string
 	SetExportId(v int32) *DescribeSuspEventExportInfoRequest
 	GetExportId() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeSuspEventExportInfoRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeSuspEventExportInfoRequest struct {
@@ -23,7 +25,8 @@ type DescribeSuspEventExportInfoRequest struct {
 	// example:
 	//
 	// 123
-	ExportId *int32 `json:"ExportId,omitempty" xml:"ExportId,omitempty"`
+	ExportId                   *int32 `json:"ExportId,omitempty" xml:"ExportId,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeSuspEventExportInfoRequest) String() string {
@@ -38,8 +41,17 @@ func (s *DescribeSuspEventExportInfoRequest) GetExportId() *int32 {
 	return s.ExportId
 }
 
+func (s *DescribeSuspEventExportInfoRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeSuspEventExportInfoRequest) SetExportId(v int32) *DescribeSuspEventExportInfoRequest {
 	s.ExportId = &v
+	return s
+}
+
+func (s *DescribeSuspEventExportInfoRequest) SetResourceDirectoryAccountId(v int64) *DescribeSuspEventExportInfoRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

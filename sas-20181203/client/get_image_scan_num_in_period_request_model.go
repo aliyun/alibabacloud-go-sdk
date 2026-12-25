@@ -11,6 +11,8 @@ type iGetImageScanNumInPeriodRequest interface {
 	GoString() string
 	SetPastDay(v string) *GetImageScanNumInPeriodRequest
 	GetPastDay() *string
+	SetResourceDirectoryAccountId(v int64) *GetImageScanNumInPeriodRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetImageScanNumInPeriodRequest struct {
@@ -21,7 +23,8 @@ type GetImageScanNumInPeriodRequest struct {
 	// example:
 	//
 	// 7
-	PastDay *string `json:"PastDay,omitempty" xml:"PastDay,omitempty"`
+	PastDay                    *string `json:"PastDay,omitempty" xml:"PastDay,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetImageScanNumInPeriodRequest) String() string {
@@ -36,8 +39,17 @@ func (s *GetImageScanNumInPeriodRequest) GetPastDay() *string {
 	return s.PastDay
 }
 
+func (s *GetImageScanNumInPeriodRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetImageScanNumInPeriodRequest) SetPastDay(v string) *GetImageScanNumInPeriodRequest {
 	s.PastDay = &v
+	return s
+}
+
+func (s *GetImageScanNumInPeriodRequest) SetResourceDirectoryAccountId(v int64) *GetImageScanNumInPeriodRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

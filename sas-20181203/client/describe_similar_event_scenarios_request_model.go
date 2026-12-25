@@ -9,6 +9,8 @@ type iDescribeSimilarEventScenariosRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeSimilarEventScenariosRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *DescribeSimilarEventScenariosRequest
 	GetResourceOwnerId() *int64
 	SetSecurityEventId(v int64) *DescribeSimilarEventScenariosRequest
@@ -18,10 +20,11 @@ type iDescribeSimilarEventScenariosRequest interface {
 }
 
 type DescribeSimilarEventScenariosRequest struct {
-	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The ID of the alert event.
 	//
-	// >You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain this parameter.
+	// > You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -45,6 +48,10 @@ func (s DescribeSimilarEventScenariosRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeSimilarEventScenariosRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeSimilarEventScenariosRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -55,6 +62,11 @@ func (s *DescribeSimilarEventScenariosRequest) GetSecurityEventId() *int64 {
 
 func (s *DescribeSimilarEventScenariosRequest) GetSourceIp() *string {
 	return s.SourceIp
+}
+
+func (s *DescribeSimilarEventScenariosRequest) SetResourceDirectoryAccountId(v int64) *DescribeSimilarEventScenariosRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeSimilarEventScenariosRequest) SetResourceOwnerId(v int64) *DescribeSimilarEventScenariosRequest {

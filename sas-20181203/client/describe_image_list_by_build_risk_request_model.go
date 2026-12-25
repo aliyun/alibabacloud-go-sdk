@@ -19,6 +19,8 @@ type iDescribeImageListByBuildRiskRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribeImageListByBuildRiskRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeImageListByBuildRiskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskKey(v string) *DescribeImageListByBuildRiskRequest
 	GetRiskKey() *string
 	SetRiskLevel(v string) *DescribeImageListByBuildRiskRequest
@@ -28,47 +30,55 @@ type iDescribeImageListByBuildRiskRequest interface {
 }
 
 type DescribeImageListByBuildRiskRequest struct {
-	// The value of the condition parameter.
+	// The attribute value of the condition parameter.
 	//
 	// example:
 	//
 	// sas
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
-	// The name of the condition parameter. Valid values:
+	// The attribute name of the condition parameter. Valid values:
 	//
-	// - **RepoNamespace**: namespace.
+	// - **RepoNamespace**: namespace
 	//
-	// - **RepoName**: repository name.
+	// - **RepoName**: repository name
 	//
 	// example:
 	//
 	// RepoNamespace
 	CriteriaType *string `json:"CriteriaType,omitempty" xml:"CriteriaType,omitempty"`
-	// The page number of the current page in paging query. Default value: **1**.
+	// The page number Settings for the current page during a paged query with paging. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The language of the content within the request and response. Valid values:
+	// The language of the request and response. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries per page in paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned.
+	// The maximum number of entries to return on each page during a paged query with paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
 	//
-	// > Do not leave PageSize empty.
+	// > Specify a value for this parameter.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The key of the build risk rule. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the RiskKey.
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The key of the build risk rule. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the risk key.
 	//
 	// example:
 	//
@@ -76,11 +86,11 @@ type DescribeImageListByBuildRiskRequest struct {
 	RiskKey *string `json:"RiskKey,omitempty" xml:"RiskKey,omitempty"`
 	// The risk level. Valid values:
 	//
-	// - **high**
+	// - **high**: high risk
 	//
-	// - **medium**
+	// - **medium**: medium risk
 	//
-	// - **low**.
+	// - **low**: low risk
 	//
 	// example:
 	//
@@ -88,11 +98,11 @@ type DescribeImageListByBuildRiskRequest struct {
 	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
 	// The status of the alert event to query. Valid values:
 	//
-	// - **0**: Unhandled.
+	// - **0**: unhandled
 	//
-	// - **1**: Ignored.
+	// - **1**: ignored
 	//
-	// - **2**: False positive.
+	// - **2**: false positive
 	//
 	// example:
 	//
@@ -126,6 +136,10 @@ func (s *DescribeImageListByBuildRiskRequest) GetLang() *string {
 
 func (s *DescribeImageListByBuildRiskRequest) GetPageSize() *int32 {
 	return s.PageSize
+}
+
+func (s *DescribeImageListByBuildRiskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *DescribeImageListByBuildRiskRequest) GetRiskKey() *string {
@@ -162,6 +176,11 @@ func (s *DescribeImageListByBuildRiskRequest) SetLang(v string) *DescribeImageLi
 
 func (s *DescribeImageListByBuildRiskRequest) SetPageSize(v int32) *DescribeImageListByBuildRiskRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeImageListByBuildRiskRequest) SetResourceDirectoryAccountId(v int64) *DescribeImageListByBuildRiskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

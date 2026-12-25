@@ -19,6 +19,8 @@ type iListContainerDefenseRuleRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *ListContainerDefenseRuleRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListContainerDefenseRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleType(v int32) *ListContainerDefenseRuleRequest
 	GetRuleType() *int32
 }
@@ -26,7 +28,7 @@ type iListContainerDefenseRuleRequest interface {
 type ListContainerDefenseRuleRequest struct {
 	// The list of conditions.
 	Conditions []*ListContainerDefenseRuleRequestConditions `json:"Conditions,omitempty" xml:"Conditions,omitempty" type:"Repeated"`
-	// The page number of the page to return. Default value: **1**.
+	// Specifies the page number of the returned results. Default value: **1**.
 	//
 	// example:
 	//
@@ -34,7 +36,7 @@ type ListContainerDefenseRuleRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// Deprecated
 	//
-	// Specifies whether the rule is a default system rule. 	Notice: This parameter is deprecated.
+	// Specifies whether the rule is a default system rule. <notice>**[Deprecated]**</notice>
 	//
 	// example:
 	//
@@ -42,25 +44,35 @@ type ListContainerDefenseRuleRequest struct {
 	IsDefaultRule *int32 `json:"IsDefaultRule,omitempty" xml:"IsDefaultRule,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging. We recommend that you do not leave this parameter empty.
+	// Specifies the maximum number of entries to return on each page during a paged query. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default for paging.
+	//
+	// > Specify a value for PageSize.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule type. Valid values:
 	//
-	// - 1: system rule
+	// - 1: System rule.
 	//
-	// - 2: user rule
+	// - 2: User rule.
 	//
 	// example:
 	//
@@ -96,6 +108,10 @@ func (s *ListContainerDefenseRuleRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListContainerDefenseRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListContainerDefenseRuleRequest) GetRuleType() *int32 {
 	return s.RuleType
 }
@@ -125,6 +141,11 @@ func (s *ListContainerDefenseRuleRequest) SetPageSize(v int32) *ListContainerDef
 	return s
 }
 
+func (s *ListContainerDefenseRuleRequest) SetResourceDirectoryAccountId(v int64) *ListContainerDefenseRuleRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
+}
+
 func (s *ListContainerDefenseRuleRequest) SetRuleType(v int32) *ListContainerDefenseRuleRequest {
 	s.RuleType = &v
 	return s
@@ -144,9 +165,9 @@ func (s *ListContainerDefenseRuleRequest) Validate() error {
 }
 
 type ListContainerDefenseRuleRequestConditions struct {
-	// The condition type. The following types are supported:
+	// The condition type. Valid values:
 	//
-	// - **ruleName**: rule name
+	// - **ruleName**: The rule name.
 	//
 	// example:
 	//

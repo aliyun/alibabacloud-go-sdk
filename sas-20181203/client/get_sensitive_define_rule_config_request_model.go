@@ -11,6 +11,8 @@ type iGetSensitiveDefineRuleConfigRequest interface {
 	GoString() string
 	SetLang(v string) *GetSensitiveDefineRuleConfigRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetSensitiveDefineRuleConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *GetSensitiveDefineRuleConfigRequest
 	GetSource() *string
 }
@@ -25,7 +27,8 @@ type GetSensitiveDefineRuleConfigRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source of the sensitive file check items. Valid values:
 	//
 	// - **image**: Image.
@@ -52,12 +55,21 @@ func (s *GetSensitiveDefineRuleConfigRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetSensitiveDefineRuleConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetSensitiveDefineRuleConfigRequest) GetSource() *string {
 	return s.Source
 }
 
 func (s *GetSensitiveDefineRuleConfigRequest) SetLang(v string) *GetSensitiveDefineRuleConfigRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetSensitiveDefineRuleConfigRequest) SetResourceDirectoryAccountId(v int64) *GetSensitiveDefineRuleConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
