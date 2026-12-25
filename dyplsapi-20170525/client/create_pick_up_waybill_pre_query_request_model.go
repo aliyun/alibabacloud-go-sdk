@@ -42,7 +42,7 @@ type CreatePickUpWaybillPreQueryRequest struct {
 	//
 	// Test
 	OrderChannels *string `json:"OrderChannels,omitempty" xml:"OrderChannels,omitempty"`
-	// The order number in the caller\\"s system.
+	// The order number in the caller\"s system.
 	//
 	// example:
 	//
@@ -214,13 +214,13 @@ type CreatePickUpWaybillPreQueryRequestConsigneeInfoAddressInfo struct {
 	//
 	// example:
 	//
-	// Chang\\"an District
+	// Chang\"an District
 	AreaName *string `json:"AreaName,omitempty" xml:"AreaName,omitempty"`
 	// The city where the recipient is located.
 	//
 	// example:
 	//
-	// Xi\\"an
+	// Xi\"an
 	CityName *string `json:"CityName,omitempty" xml:"CityName,omitempty"`
 	// The province where the recipient is located.
 	//

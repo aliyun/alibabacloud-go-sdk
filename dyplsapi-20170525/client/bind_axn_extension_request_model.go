@@ -52,11 +52,11 @@ type iBindAxnExtensionRequest interface {
 type BindAxnExtensionRequest struct {
 	// The ASR model ID. Valid values:
 	//
-	// - General-Telephone-Mandarin Chinese model ID: 7ee372834d2f4cc7ac0d0ab2d0ae1aac
+	// - 7ee372834d2f4cc7ac0d0ab2d0ae1aac: General-Telephone-Mandarin Chinese model.
 	//
-	// - General-Telephone-Cantonese model ID: 9b4afe3d224e4fa3bf963697113e2f77
+	// - 9b4afe3d224e4fa3bf963697113e2f77: General-Telephone-Cantonese model.
 	//
-	// - General-Telephone-Regional accent model ID: 3655a6cb94764145a1f9a38a3c3b3b4b
+	// - 3655a6cb94764145a1f9a38a3c3b3b4b: General-Telephone-Regional accent model.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type BindAxnExtensionRequest struct {
 	//
 	// true
 	ASRStatus *bool `json:"ASRStatus,omitempty" xml:"ASRStatus,omitempty"`
-	// Resets the number display logic in the binding relationship. Set the value to **1**, which indicates that the intermediate number X is displayed for both the caller and the callee.
+	// Resets the number display logic in the binding relationship. Fixed value: **1**, which indicates that the intermediate X number is displayed for both the caller and the callee.
 	//
 	// > Due to carrier regulatory restrictions, the setting to display the real number during a call does not take effect.
 	//
@@ -82,19 +82,19 @@ type BindAxnExtensionRequest struct {
 	CallDisplayType *int32 `json:"CallDisplayType,omitempty" xml:"CallDisplayType,omitempty"`
 	// The call restriction status. Valid values:
 	//
-	// - **CONTROL_AX_DISABLE**: Number A cannot call number X.
+	// - **CONTROL_AX_DISABLE**: The A number cannot call the X number.
 	//
-	// - **CONTROL_BX_DISABLE**: Number B cannot call number X.
+	// - **CONTROL_BX_DISABLE**: The B number cannot call the X number.
 	//
 	// example:
 	//
 	// CONTROL_AX_DISABLE
 	CallRestrict *string `json:"CallRestrict,omitempty" xml:"CallRestrict,omitempty"`
-	// The city where you want to select number X.
+	// The city where you want to select the X number.
 	//
-	// > - If no available numbers exist in the specified city in the current number pool, or if this parameter is not specified, the system randomly assigns a number from another city in the current number pool as number X.
+	// > - If no available numbers exist in the specified city in the current number pool, or if this parameter is not specified, the system randomly assigns a number from another city in the current number pool as the X number.
 	//
-	// > - If the **number X allocation mode*	- is set to **strict match mode**, the system returns an allocation error when no eligible numbers are available.
+	// > - If the **X number allocation mode*	- is set to **Strict match mode**, the system returns an allocation error when no eligible numbers are available.
 	//
 	// example:
 	//
@@ -110,10 +110,15 @@ type BindAxnExtensionRequest struct {
 	//
 	// 2019-09-05 12:00:00
 	Expiration *string `json:"Expiration,omitempty" xml:"Expiration,omitempty"`
-	Extend     *string `json:"Extend,omitempty" xml:"Extend,omitempty"`
-	// The extension number of number X. The extension number must be 1 to 3 digits in length.
+	// The extension field.
 	//
-	// > If you specify an extension number, you must also specify number X. This means that both the Extension and PhoneNoX parameters must be specified.
+	// example:
+	//
+	// {}
+	Extend *string `json:"Extend,omitempty" xml:"Extend,omitempty"`
+	// The extension number of the X number. The extension number must be 1 to 3 digits in length.
+	//
+	// > If you specify the extension number, you must also specify the X number. This means that both the Extension and PhoneNoX parameters must be specified.
 	//
 	// example:
 	//
@@ -142,9 +147,9 @@ type BindAxnExtensionRequest struct {
 	// abcdef
 	OutOrderId *string `json:"OutOrderId,omitempty" xml:"OutOrderId,omitempty"`
 	OwnerId    *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The number A of the AXN extension number.
+	// The A number of the AXN extension number.
 	//
-	// Number A can be a mobile phone number or a landline number. For a landline number, you must add the area code. Do not add a hyphen between the area code and the phone number.
+	// The A number can be a mobile phone number or a landline number. If you use a landline number, you must add the area code. Do not add a hyphen between the area code and the phone number.
 	//
 	// This parameter is required.
 	//
@@ -152,27 +157,27 @@ type BindAxnExtensionRequest struct {
 	//
 	// 139****0000
 	PhoneNoA *string `json:"PhoneNoA,omitempty" xml:"PhoneNoA,omitempty"`
-	// The number B of the AXN extension number.
+	// The B number of the AXN extension number.
 	//
-	// Number B can be a mobile phone number or a landline number. For a landline number, you must add the area code. Do not add a hyphen between the area code and the phone number.
+	// The B number can be a mobile phone number or a landline number. If you use a landline number, you must add the area code. Do not add a hyphen between the area code and the phone number.
 	//
-	// > - When number A calls number X, the call is forwarded to number B by default. If number B is not specified, the call cannot be connected.
+	// > - When the A number calls the X number, the call is forwarded to the B number by default. If the B number is not specified, the call cannot be connected.
 	//
-	// > - When number A calls number X, the call is forwarded to number B only when the **callback mode for number A*	- is set to **default mode**. If it is not set to **default mode**, the call cannot be connected.
+	// > - When the A number calls the X number, the call is forwarded to the B number only when the **A number callback mode*	- is set to **Default mode**. Otherwise, the call cannot be connected.
 	//
-	// > - To modify the **callback mode for number A**, go to [Number Pool Management](https://dyplsnext.console.aliyun.com/number-pool?resType=1) > filter by **AXN Extension Number*	- > **Number Pool Management*	- > **Callback Mode for Number A*	- > **Adjust Configuration**.
+	// > - To modify the **A number callback mode**, go to [Number Pool Management](https://dyplsnext.console.aliyun.com/number-pool?resType=1) > filter by **AXN extension number*	- > **Number pool management*	- > **A number callback mode*	- > **Adjust configuration**.
 	//
-	// > - To update number B, call the [UpdateSubscription](https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-updatesubscription) operation.
+	// > - To update the B number, call the [UpdateSubscription](https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-updatesubscription) operation.
 	//
 	// example:
 	//
 	// 138****0000
 	PhoneNoB *string `json:"PhoneNoB,omitempty" xml:"PhoneNoB,omitempty"`
-	// The number X of the AXN extension number.
+	// The X number of the AXN extension number.
 	//
-	// Number X is a privacy number that you have [purchased](https://dyplsnext.console.aliyun.com/numberbuy?spm=a2c4g.11186623.0.0.7e6449bbtiHP8m) in the console.
+	// The X number is a privacy number that you have [purchased](https://dyplsnext.console.aliyun.com/numberbuy?spm=a2c4g.11186623.0.0.7e6449bbtiHP8m) in the console.
 	//
-	// > If you do not specify number X, the system randomly assigns a number from the specified number pool as number X based on the ExpectCity parameter.
+	// > If you do not specify the X number, the system randomly assigns a number from the specified number pool as the X number based on the ExpectCity parameter.
 	//
 	// example:
 	//
@@ -188,29 +193,31 @@ type BindAxnExtensionRequest struct {
 	PoolKey              *string `json:"PoolKey,omitempty" xml:"PoolKey,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// Set the corporate ringback tone for dial-up to number X after the AXN extension number is bound.
+	// Settings for the corporate color ringtone when making a dial-up call to the X number after you attach the AXN extension number.
 	//
-	// Specify the **ringtone field*	- and **ringback tone encoding*	- for this parameter.
+	// Specify the **ringtone field*	- and **color ringtone encoding*	- for this parameter.
 	//
-	// Valid values for the **ringtone field**:
+	// Valid values of the **ringtone field**:
 	//
-	// - AXNRing_AB: The ringtone settings before number A calls number X and the call is connected (with a callback number) in the AXN extension number scenario.
+	// - AXNRing_AB: The ringtone played before the call is connected when the A number makes a dial-up call to the X number and a dial-up number is available.
 	//
-	// - AXNRing_A: The ringtone settings before number A calls number X and the call is connected (without a callback number) in the AXN extension number scenario.
+	// - AXNRing_A: The ringtone played before the call is connected when the A number makes a dial-up call to the X number and no dial-up number is available.
 	//
-	// - AXNRing_N: The ringtone settings before the number on side N calls number X and the call is connected in the AXN extension number scenario.
+	// - AXNRing_N: The ringtone played before the call is connected when the N number makes a dial-up call to the X number.
 	//
-	// - AXNRing_A_PICKUP: The ringtone settings after number A calls number X and the call is connected in the AXN extension number scenario.
+	// - AXNRing_A_PICKUP: The ringtone played after the call is connected when the A number makes a dial-up call to the X number.
 	//
-	// - AXNRing_N_PICKUP: The ringtone settings after the number on side N calls number X and the call is connected in the AXN extension number scenario.
+	// - AXNRing_N_PICKUP: The ringtone played after the call is connected when the N number makes a dial-up call to the X number.
 	//
-	// **Ringback tone encoding**:
+	// - CALLED_PLAY_CODE: The ringtone played after the callee answers the call, regardless of whether the call is initiated from the A or N number.
 	//
-	// You can obtain the corporate ringback tone encoding on the [Corporate Ringback Tone Management](https://dyplsnext.console.aliyun.com/number-pool/ringtone?resType=1) page in the Privacy Protection console.
+	// **Color ringtone encoding**:
+	//
+	// You can obtain the corporate color ringtone encoding on the [Corporate Color Ringtone Management](https://dyplsnext.console.aliyun.com/number-pool/ringtone?resType=1) page in the Privacy Protection console.
 	//
 	// **Example**:
 	//
-	// To set the ringtone before number A calls number X and the call is connected (without a callback number), enter "AXNRing_A": "1000****1".
+	// To set the ringtone played before the call is connected when the A number makes a dial-up call to the X number and no dial-up number is available, specify "AXNRing_A": "1000****1".
 	//
 	// example:
 	//

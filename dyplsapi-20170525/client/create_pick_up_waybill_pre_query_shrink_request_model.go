@@ -42,7 +42,7 @@ type CreatePickUpWaybillPreQueryShrinkRequest struct {
 	//
 	// Test
 	OrderChannels *string `json:"OrderChannels,omitempty" xml:"OrderChannels,omitempty"`
-	// The order number in the caller\\"s system.
+	// The order number in the caller\"s system.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iGetSecretAsrDetailResponseBody interface {
 }
 
 type GetSecretAsrDetailResponseBody struct {
-	// The response code.
+	// The error code.
 	//
 	// example:
 	//
@@ -30,9 +30,9 @@ type GetSecretAsrDetailResponseBody struct {
 	//
 	// example:
 	//
-	// {"bizDuration":10944,"businessId":"435ee78c7a019650@!FC100000074672458@!20200615225802","businessKey":"JCGTncltuNaolegJ","code":"21050000","msg":"SUCCESS","requestId":"8d2329d407a83447a83be441681f4872ac74nE","sentences":[{"beginTime":1020,"channelId":0,"emotionValue":"5.7","endTime":1770,"silenceDuration":"0","speechRate":"80","text":"喂"}],"success":true,"type":"asrResult"}
+	// {"bizDuration":10944,"businessId":"435ee78c7a019650@!FC100000074672458@!20200615225802","businessKey":"JCGTncltuNaolegJ","code":"21050000","msg":"SUCCESS","requestId":"8d2329d407a83447a83be441681f4872ac74nE","sentences":[{"beginTime":1020,"channelId":0,"emotionValue":"5.7","endTime":1770,"silenceDuration":"0","speechRate":"80","text":"Hello"}],"success":true,"type":"asrResult"}
 	Data *GetSecretAsrDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message.
+	// The description of the error code.
 	//
 	// example:
 	//
@@ -100,13 +100,13 @@ func (s *GetSecretAsrDetailResponseBody) Validate() error {
 }
 
 type GetSecretAsrDetailResponseBodyData struct {
-	// The total duration of the audio file that was recognized. Unit: milliseconds.
+	// The total duration of the recognized audio file, in milliseconds.
 	//
 	// example:
 	//
 	// 10944
 	BizDuration *int64 `json:"BizDuration,omitempty" xml:"BizDuration,omitempty"`
-	// The ID of the business process.
+	// The ID of the business flow.
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type GetSecretAsrDetailResponseBodyData struct {
 	//
 	// JCGTncltuNao****
 	BusinessKey *string `json:"BusinessKey,omitempty" xml:"BusinessKey,omitempty"`
-	// The status code. The status code 21050000 indicates that the request was successful.
+	// The status code. A value of 21050000 indicates that the request is successful.
 	//
 	// example:
 	//
@@ -136,7 +136,7 @@ type GetSecretAsrDetailResponseBodyData struct {
 	//
 	// 8d2329d407a83447a83be441681f4872ac74nE
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ASR result.
+	// The ASR recognition results.
 	Sentences []*GetSecretAsrDetailResponseBodyDataSentences `json:"Sentences,omitempty" xml:"Sentences,omitempty" type:"Repeated"`
 	// The type.
 	//
@@ -240,7 +240,7 @@ func (s *GetSecretAsrDetailResponseBodyData) Validate() error {
 }
 
 type GetSecretAsrDetailResponseBodyDataSentences struct {
-	// The start time offset of the sentence. Unit: milliseconds.
+	// The start time offset of the sentence, in milliseconds.
 	//
 	// example:
 	//
@@ -252,35 +252,35 @@ type GetSecretAsrDetailResponseBodyDataSentences struct {
 	//
 	// 0
 	ChannelId *int32 `json:"ChannelId,omitempty" xml:"ChannelId,omitempty"`
-	// The emotion value. Value range: 1 to 10. The higher the value, the stronger the emotion.
+	// The emotion energy value. Valid values: **1 to 10**. A larger value indicates a stronger emotion.
 	//
 	// example:
 	//
 	// 5.7
 	EmotionValue *string `json:"EmotionValue,omitempty" xml:"EmotionValue,omitempty"`
-	// The end time offset of the sentence. Unit: milliseconds.
+	// The end time offset of the sentence, in milliseconds.
 	//
 	// example:
 	//
 	// 1770
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The silence duration between the current sentence and the previous sentence. Unit: seconds.
+	// The silence duration between the current sentence and the previous sentence, in seconds.
 	//
 	// example:
 	//
 	// 0
 	SilenceDuration *int64 `json:"SilenceDuration,omitempty" xml:"SilenceDuration,omitempty"`
-	// The average speech rate of the sentence. Unit: number of words per minute.
+	// The average speech rate of the sentence, in words per minute.
 	//
 	// example:
 	//
 	// 80
 	SpeechRate *int32 `json:"SpeechRate,omitempty" xml:"SpeechRate,omitempty"`
-	// The recognition result of the sentence.
+	// The recognized text of the sentence.
 	//
 	// example:
 	//
-	// 您好
+	// Hello
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 

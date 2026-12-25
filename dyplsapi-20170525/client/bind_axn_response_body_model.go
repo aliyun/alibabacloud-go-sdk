@@ -20,11 +20,11 @@ type iBindAxnResponseBody interface {
 }
 
 type BindAxnResponseBody struct {
-	// The status code of the request.
+	// The request status code. Valid values:
 	//
-	// 	- A value of OK indicates that the request is successful.
+	// 	- OK: The request is successful.
 	//
-	// 	- For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+	// 	- Other error codes: For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
 	//
 	// example:
 	//
@@ -108,7 +108,7 @@ type BindAxnResponseBodySecretBindDTO struct {
 	//
 	// 130
 	Extension *string `json:"Extension,omitempty" xml:"Extension,omitempty"`
-	// The privacy number, which is Number X.
+	// The private number, which is Number X.
 	//
 	// example:
 	//

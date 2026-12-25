@@ -20,25 +20,25 @@ type iGetTotalPublicUrlResponseBody interface {
 }
 
 type GetTotalPublicUrlResponseBody struct {
-	// The response code.
+	// The status code of the request.
 	//
-	// 	- The value OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
-	// 	- Other status codes indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The download URLs of the recording files.
+	// The download URL of the recording file.
 	Data *GetTotalPublicUrlResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -100,17 +100,17 @@ func (s *GetTotalPublicUrlResponseBody) Validate() error {
 }
 
 type GetTotalPublicUrlResponseBodyData struct {
-	// The download URL of the recorded call.
+	// The download URL of the call recording.
 	//
-	// >  The download URL of the recorded call is valid for 30 days.
+	// > The URL is valid for 30 days.
 	//
 	// example:
 	//
 	// http://secret-ab-reco****cn-shanghai.aliyuncs.com/10000008********_66647243838006067***************.mp3?Expires=1551******&OSSAccessKeyId=yourAccessKeyID&Signature=tK6Yq9KusU4n***************EA%3D
 	PhonePublicUrl *string `json:"PhonePublicUrl,omitempty" xml:"PhonePublicUrl,omitempty"`
-	// The download URL of the recorded ringing tone.
+	// The download URL of the ringback tone recording.
 	//
-	// >  The download URL of the recorded ringing tone is valid for 30 days.
+	// > The URL is valid for 30 days.
 	//
 	// example:
 	//

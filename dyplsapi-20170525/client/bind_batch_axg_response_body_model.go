@@ -41,8 +41,7 @@ type BindBatchAxgResponseBody struct {
 	// example:
 	//
 	// 5DCCA8CD-6C0A-50B4-A496-B1D2AB48A1C3
-	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned data.
+	RequestId      *string                                 `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	SecretBindList *BindBatchAxgResponseBodySecretBindList `json:"SecretBindList,omitempty" xml:"SecretBindList,omitempty" type:"Struct"`
 }
 

@@ -18,15 +18,19 @@ type iQuerySecretTransferDetailsRequest interface {
 }
 
 type QuerySecretTransferDetailsRequest struct {
+	// The current page number.
+	//
 	// example:
 	//
 	// 1
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
+	// The number of entries per page.
+	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// 迁移记录的id
+	// The ID of the migration record.
 	//
 	// This parameter is required.
 	//

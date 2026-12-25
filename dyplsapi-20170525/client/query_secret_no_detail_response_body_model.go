@@ -114,7 +114,7 @@ type QuerySecretNoDetailResponseBodySecretNoInfoDTO struct {
 	//
 	// example:
 	//
-	// Xi\\"an
+	// Xi\"an
 	City *string `json:"City,omitempty" xml:"City,omitempty"`
 	// The province.
 	//

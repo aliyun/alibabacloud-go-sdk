@@ -20,29 +20,29 @@ type iBuySecretNoResponseBody interface {
 }
 
 type BuySecretNoResponseBody struct {
-	// The response code.
+	// The status code of the request.
 	//
-	// 	- The value OK indicates that the request was successful.
+	// 	- A value of OK indicates that the request is successful.
 	//
-	// 	- Other values indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+	// 	- For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 2D1AEB96-96D0-454E-B0DC-AE2A8DF08020
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The information returned after the operation was called.
+	// The struct returned after the operation is successfully called.
 	SecretBuyInfoDTO *BuySecretNoResponseBodySecretBuyInfoDTO `json:"SecretBuyInfoDTO,omitempty" xml:"SecretBuyInfoDTO,omitempty" type:"Struct"`
 }
 
@@ -100,7 +100,7 @@ func (s *BuySecretNoResponseBody) Validate() error {
 }
 
 type BuySecretNoResponseBodySecretBuyInfoDTO struct {
-	// The private number, that is, phone number X.
+	// The private number, which is the X number.
 	//
 	// example:
 	//

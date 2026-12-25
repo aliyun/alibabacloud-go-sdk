@@ -17,8 +17,12 @@ type iUpdateSubscriptionRequest interface {
 	GetCallDisplayType() *int32
 	SetCallRestrict(v string) *UpdateSubscriptionRequest
 	GetCallRestrict() *string
+	SetCallTimeout(v int32) *UpdateSubscriptionRequest
+	GetCallTimeout() *int32
 	SetExpiration(v string) *UpdateSubscriptionRequest
 	GetExpiration() *string
+	SetExtend(v string) *UpdateSubscriptionRequest
+	GetExtend() *string
 	SetGroupId(v string) *UpdateSubscriptionRequest
 	GetGroupId() *string
 	SetIsRecordingEnabled(v bool) *UpdateSubscriptionRequest
@@ -88,6 +92,7 @@ type UpdateSubscriptionRequest struct {
 	//
 	// CONTROL_BX_DISABLE
 	CallRestrict *string `json:"CallRestrict,omitempty" xml:"CallRestrict,omitempty"`
+	CallTimeout  *int32  `json:"CallTimeout,omitempty" xml:"CallTimeout,omitempty"`
 	// Re-sets the expiration time of the phone number binding.
 	//
 	// >
@@ -100,6 +105,7 @@ type UpdateSubscriptionRequest struct {
 	//
 	// 2019-09-05 12:00:00
 	Expiration *string `json:"Expiration,omitempty" xml:"Expiration,omitempty"`
+	Extend     *string `json:"Extend,omitempty" xml:"Extend,omitempty"`
 	// The ID of number group G in the phone number binding.
 	//
 	// >  This parameter is required when **OperateType*	- is set to **updateAxgGroup**.
@@ -271,8 +277,16 @@ func (s *UpdateSubscriptionRequest) GetCallRestrict() *string {
 	return s.CallRestrict
 }
 
+func (s *UpdateSubscriptionRequest) GetCallTimeout() *int32 {
+	return s.CallTimeout
+}
+
 func (s *UpdateSubscriptionRequest) GetExpiration() *string {
 	return s.Expiration
+}
+
+func (s *UpdateSubscriptionRequest) GetExtend() *string {
+	return s.Extend
 }
 
 func (s *UpdateSubscriptionRequest) GetGroupId() *string {
@@ -351,8 +365,18 @@ func (s *UpdateSubscriptionRequest) SetCallRestrict(v string) *UpdateSubscriptio
 	return s
 }
 
+func (s *UpdateSubscriptionRequest) SetCallTimeout(v int32) *UpdateSubscriptionRequest {
+	s.CallTimeout = &v
+	return s
+}
+
 func (s *UpdateSubscriptionRequest) SetExpiration(v string) *UpdateSubscriptionRequest {
 	s.Expiration = &v
+	return s
+}
+
+func (s *UpdateSubscriptionRequest) SetExtend(v string) *UpdateSubscriptionRequest {
+	s.Extend = &v
 	return s
 }
 

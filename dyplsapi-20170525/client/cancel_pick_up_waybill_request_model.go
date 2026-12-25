@@ -22,15 +22,15 @@ type iCancelPickUpWaybillRequest interface {
 }
 
 type CancelPickUpWaybillRequest struct {
-	// The cancellation reason.
+	// The reason for cancellation.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 不想退货了
+	// I no longer want to return the item
 	CancelDesc *string `json:"CancelDesc,omitempty" xml:"CancelDesc,omitempty"`
-	// The ID of the external order.
+	// The external order ID.
 	//
 	// This parameter is required.
 	//

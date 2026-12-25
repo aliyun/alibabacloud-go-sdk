@@ -24,26 +24,46 @@ type iCreateSecretTransferRecordResponseBody interface {
 }
 
 type CreateSecretTransferRecordResponseBody struct {
+	// The details of the access denial.
+	//
 	// example:
 	//
 	// 0
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
+	// The status code of the request.
+	//
+	// 	- A value of OK indicates that the request is successful.
+	//
+	// 	- For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The ID of the migration record.
+	//
 	// example:
 	//
 	// 38
 	Data *int64 `json:"Data,omitempty" xml:"Data,omitempty"`
+	// The returned message.
+	//
 	// example:
 	//
 	// ok
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 123456
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful. Valid values:
+	//
+	// - true: Successful.
+	//
+	// - false: Failed.
+	//
 	// example:
 	//
 	// true

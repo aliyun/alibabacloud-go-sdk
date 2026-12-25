@@ -24,23 +24,42 @@ type iQuerySecretTransferDetailsResponseBody interface {
 }
 
 type QuerySecretTransferDetailsResponseBody struct {
+	// The details of the access denial.
+	//
 	// example:
 	//
 	// {}
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
+	// The status code of the request.
+	//
+	// - A value of OK indicates that the request is successful.
+	//
+	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+	//
 	// example:
 	//
 	// OK
-	Code *string                                     `json:"Code,omitempty" xml:"Code,omitempty"`
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The struct returned after a successful query.
 	Data *QuerySecretTransferDetailsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The message returned in the response.
+	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 123456
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful. Valid values:
+	//
+	// - true: The request is successful.
+	//
+	// - false: The request fails.
+	//
 	// example:
 	//
 	// true
@@ -119,15 +138,22 @@ func (s *QuerySecretTransferDetailsResponseBody) Validate() error {
 }
 
 type QuerySecretTransferDetailsResponseBodyData struct {
+	// The key-value pairs of each data item.
 	List []*QuerySecretTransferDetailsResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
+	// The current page number.
+	//
 	// example:
 	//
 	// 1
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
+	// The number of entries per page.
+	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The total number of entries.
+	//
 	// example:
 	//
 	// 87
@@ -192,34 +218,54 @@ func (s *QuerySecretTransferDetailsResponseBodyData) Validate() error {
 }
 
 type QuerySecretTransferDetailsResponseBodyDataList struct {
+	// The city.
+	//
 	// example:
 	//
-	// 杭州
+	// Hangzhou
 	City *string `json:"City,omitempty" xml:"City,omitempty"`
+	// The reason for the failure.
+	//
 	// example:
 	//
-	// 号码不存在
+	// The number does not exist
 	FailReason *string `json:"FailReason,omitempty" xml:"FailReason,omitempty"`
+	// The creation time of the number migration record.
+	//
 	// example:
 	//
 	// "2026-11-20 00:00:00"
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
+	// The last modification time of the number migration record.
+	//
 	// example:
 	//
 	// "2026-11-20 00:00:00"
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
+	// id
+	//
 	// example:
 	//
 	// 90
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+	// The ID of the migration record.
+	//
 	// example:
 	//
 	// 46
 	RecordId *int64 `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
+	// The privacy number.
+	//
 	// example:
 	//
 	// 138XXXXXX
 	SecretNo *string `json:"SecretNo,omitempty" xml:"SecretNo,omitempty"`
+	// The status of the number migration. Valid values:
+	//
+	// - **0**: The migration failed.
+	//
+	// - **1**: The migration succeeded.
+	//
 	// example:
 	//
 	// 1

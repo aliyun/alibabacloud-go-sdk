@@ -26,7 +26,9 @@ type iOperateBlackNoRequest interface {
 }
 
 type OperateBlackNoRequest struct {
-	// The phone number to be added to or deleted from the blacklist.
+	// The blacklist number to manage.
+	//
+	// > Only numbers of the **number pool blacklist*	- type are supported.
 	//
 	// This parameter is required.
 	//
@@ -34,11 +36,11 @@ type OperateBlackNoRequest struct {
 	//
 	// 150****0000
 	BlackNo *string `json:"BlackNo,omitempty" xml:"BlackNo,omitempty"`
-	// The type of the operation on the phone number. Valid values:
+	// The type of operation to perform on the blacklist. Valid values:
 	//
-	// 	- **AddBlack**: adds the phone number to the blacklist.
+	// - **AddBlack**: adds a number to the blacklist.
 	//
-	// 	- **DeleteBlack**: deletes the phone number from the blacklist.
+	// - **DeleteBlack**: deletes a number from the blacklist.
 	//
 	// This parameter is required.
 	//
@@ -47,7 +49,9 @@ type OperateBlackNoRequest struct {
 	// AddBlack
 	OperateType *string `json:"OperateType,omitempty" xml:"OperateType,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The key of the phone number pool. Log on to the [Phone Number Protection console](https://dypls.console.aliyun.com/dypls.htm#/account) and view the key of the phone number pool on the **Number Pool Management*	- page.
+	// The key of the number pool.
+	//
+	// You can obtain the **number pool key*	- on the [Number Pool Management](https://dyplsnext.console.aliyun.com/number-pool) page in the Number Privacy Protection console.
 	//
 	// This parameter is required.
 	//
@@ -57,7 +61,7 @@ type OperateBlackNoRequest struct {
 	PoolKey              *string `json:"PoolKey,omitempty" xml:"PoolKey,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The description.
+	// The remarks.
 	//
 	// example:
 	//

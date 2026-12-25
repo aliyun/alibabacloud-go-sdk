@@ -162,7 +162,7 @@ type QuerySecretAPhoneNoToCustResponseBodyData struct {
 	//
 	// 130*****1234
 	PhoneNoA *string `json:"PhoneNoA,omitempty" xml:"PhoneNoA,omitempty"`
-	// Remarks (user\\"s own business notes).
+	// Remarks (user\"s own business notes).
 	//
 	// example:
 	//

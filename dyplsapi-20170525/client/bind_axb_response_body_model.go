@@ -20,17 +20,17 @@ type iBindAxbResponseBody interface {
 }
 
 type BindAxbResponseBody struct {
-	// The response code.
+	// The request status code.
 	//
-	// 	- The value OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
-	// 	- Other status codes indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type BindAxbResponseBody struct {
 	//
 	// 9297B722-A016-43FB-B51A-E54050******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The information returned after the phone numbers were bound.
+	// The struct returned after the number is successfully bound.
 	SecretBindDTO *BindAxbResponseBodySecretBindDTO `json:"SecretBindDTO,omitempty" xml:"SecretBindDTO,omitempty" type:"Struct"`
 }
 
@@ -100,21 +100,21 @@ func (s *BindAxbResponseBody) Validate() error {
 }
 
 type BindAxbResponseBodySecretBindDTO struct {
-	// The extension of the phone number.
-	//
-	// >  The BindAxb operation does not involve an extension. Ignore this parameter.
+	// This parameter is not applicable to the BindAxb operation. Ignore this response parameter.
 	//
 	// example:
 	//
 	// 130
 	Extension *string `json:"Extension,omitempty" xml:"Extension,omitempty"`
-	// The private number, that is, phone number X.
+	// The purchased private number, which is Number X.
 	//
 	// example:
 	//
 	// 171****1893
 	SecretNo *string `json:"SecretNo,omitempty" xml:"SecretNo,omitempty"`
-	// The binding ID.
+	// The number binding ID.
+	//
+	// > You can use the returned **number binding ID*	- to call the [QuerySubscriptionDetail](https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-querysubscriptiondetail) operation to query the details of the number binding.
 	//
 	// example:
 	//

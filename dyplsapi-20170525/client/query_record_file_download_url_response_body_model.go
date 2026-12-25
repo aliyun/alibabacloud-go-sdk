@@ -20,23 +20,23 @@ type iQueryRecordFileDownloadUrlResponseBody interface {
 }
 
 type QueryRecordFileDownloadUrlResponseBody struct {
-	// The response code.
+	// The request status code.
 	//
-	// 	- The value OK indicates that the request was successful.
+	// 	- A value of OK indicates that the request is successful.
 	//
-	// 	- Other status codes indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+	// 	- For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The download URL of the recording file. The download URL is valid for 2 hours.
+	// The download URL of the recording file. The URL is valid for 2 hours.
 	//
 	// example:
 	//
 	// http://secret-axb-reco****cn-shanghai.aliyuncs.com/1000000820******_66647243838006067251************.mp3?Expires=1551******&OSSAccessKeyId=yourAccessKeyID&Signature=tK6Yq9KusU4n********7lg4/WmEA%3D
 	DownloadUrl *string `json:"DownloadUrl,omitempty" xml:"DownloadUrl,omitempty"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//

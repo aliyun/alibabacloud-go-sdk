@@ -28,7 +28,7 @@ type AddSecretBlacklistRequest struct {
 	//
 	// - **Number pool blacklist**: A single number.
 	//
-	// >(\\*) is not a wildcard.
+	// >(\*) is not a wildcard.
 	//
 	// This parameter is required.
 	//

@@ -514,7 +514,7 @@ type CreatePickUpWaybillRequestSendAddress struct {
 	//
 	// example:
 	//
-	// Xi\\"an
+	// Xi\"an
 	CityName *string `json:"CityName,omitempty" xml:"CityName,omitempty"`
 	// The province.
 	//
