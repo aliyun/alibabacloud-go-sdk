@@ -66,6 +66,76 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
+// Adds user accounts to the endpoint whitelist of a pool.
+//
+// @param request - AddPoolEndpointServiceWhitelistUidsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AddPoolEndpointServiceWhitelistUidsResponse
+func (client *Client) AddPoolEndpointServiceWhitelistUidsWithOptions(request *AddPoolEndpointServiceWhitelistUidsRequest, runtime *dara.RuntimeOptions) (_result *AddPoolEndpointServiceWhitelistUidsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndpointServiceWhitelistUids) {
+		query["EndpointServiceWhitelistUids"] = request.EndpointServiceWhitelistUids
+	}
+
+	if !dara.IsNil(request.PoolId) {
+		query["PoolId"] = request.PoolId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AddPoolEndpointServiceWhitelistUids"),
+		Version:     dara.String("2026-06-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AddPoolEndpointServiceWhitelistUidsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Adds user accounts to the endpoint whitelist of a pool.
+//
+// @param request - AddPoolEndpointServiceWhitelistUidsRequest
+//
+// @return AddPoolEndpointServiceWhitelistUidsResponse
+func (client *Client) AddPoolEndpointServiceWhitelistUids(request *AddPoolEndpointServiceWhitelistUidsRequest) (_result *AddPoolEndpointServiceWhitelistUidsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &AddPoolEndpointServiceWhitelistUidsResponse{}
+	_body, _err := client.AddPoolEndpointServiceWhitelistUidsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Mounts multiple KVCache instances to the virtualization side in batches.
 //
 // Description:
@@ -147,6 +217,92 @@ func (client *Client) AttachKVCacheStore(request *AttachKVCacheStoreRequest) (_r
 	runtime := &dara.RuntimeOptions{}
 	_result = &AttachKVCacheStoreResponse{}
 	_body, _err := client.AttachKVCacheStoreWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a G3 pool access point.
+//
+// @param request - CreateEndpointRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateEndpointResponse
+func (client *Client) CreateEndpointWithOptions(request *CreateEndpointRequest, runtime *dara.RuntimeOptions) (_result *CreateEndpointResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Arns) {
+		query["Arns"] = request.Arns
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.PoolId) {
+		query["PoolId"] = request.PoolId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.SecurityGroupIds) {
+		query["SecurityGroupIds"] = request.SecurityGroupIds
+	}
+
+	if !dara.IsNil(request.VSwitchId) {
+		query["VSwitchId"] = request.VSwitchId
+	}
+
+	if !dara.IsNil(request.VpcId) {
+		query["VpcId"] = request.VpcId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateEndpoint"),
+		Version:     dara.String("2026-06-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateEndpointResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a G3 pool access point.
+//
+// @param request - CreateEndpointRequest
+//
+// @return CreateEndpointResponse
+func (client *Client) CreateEndpoint(request *CreateEndpointRequest) (_result *CreateEndpointResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateEndpointResponse{}
+	_body, _err := client.CreateEndpointWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -270,6 +426,166 @@ func (client *Client) CreateKVCacheStore(request *CreateKVCacheStoreRequest) (_r
 
 // Summary:
 //
+// Creates a G3 distributed cache pool.
+//
+// @param request - CreatePoolRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreatePoolResponse
+func (client *Client) CreatePoolWithOptions(request *CreatePoolRequest, runtime *dara.RuntimeOptions) (_result *CreatePoolResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.Description) {
+		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.EndpointServiceWhitelistUids) {
+		query["EndpointServiceWhitelistUids"] = request.EndpointServiceWhitelistUids
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceGroupId) {
+		query["ResourceGroupId"] = request.ResourceGroupId
+	}
+
+	if !dara.IsNil(request.Tag) {
+		query["Tag"] = request.Tag
+	}
+
+	if !dara.IsNil(request.ZoneId) {
+		query["ZoneId"] = request.ZoneId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreatePool"),
+		Version:     dara.String("2026-06-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreatePoolResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a G3 distributed cache pool.
+//
+// @param request - CreatePoolRequest
+//
+// @return CreatePoolResponse
+func (client *Client) CreatePool(request *CreatePoolRequest) (_result *CreatePoolResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreatePoolResponse{}
+	_body, _err := client.CreatePoolWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a G3 pool endpoint.
+//
+// @param request - DeleteEndpointRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteEndpointResponse
+func (client *Client) DeleteEndpointWithOptions(request *DeleteEndpointRequest, runtime *dara.RuntimeOptions) (_result *DeleteEndpointResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PoolId) {
+		query["PoolId"] = request.PoolId
+	}
+
+	if !dara.IsNil(request.PrivatelinkEndpointId) {
+		query["PrivatelinkEndpointId"] = request.PrivatelinkEndpointId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteEndpoint"),
+		Version:     dara.String("2026-06-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteEndpointResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a G3 pool endpoint.
+//
+// @param request - DeleteEndpointRequest
+//
+// @return DeleteEndpointResponse
+func (client *Client) DeleteEndpoint(request *DeleteEndpointRequest) (_result *DeleteEndpointResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteEndpointResponse{}
+	_body, _err := client.DeleteEndpointWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes a KVCacheInstance instance.
 //
 // Description:
@@ -347,6 +663,72 @@ func (client *Client) DeleteKVCacheStore(request *DeleteKVCacheStoreRequest) (_r
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteKVCacheStoreResponse{}
 	_body, _err := client.DeleteKVCacheStoreWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Delete G3 Pool.
+//
+// @param request - DeletePoolRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeletePoolResponse
+func (client *Client) DeletePoolWithOptions(request *DeletePoolRequest, runtime *dara.RuntimeOptions) (_result *DeletePoolResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PoolId) {
+		query["PoolId"] = request.PoolId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeletePool"),
+		Version:     dara.String("2026-06-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeletePoolResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Delete G3 Pool.
+//
+// @param request - DeletePoolRequest
+//
+// @return DeletePoolResponse
+func (client *Client) DeletePool(request *DeletePoolRequest) (_result *DeletePoolResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeletePoolResponse{}
+	_body, _err := client.DeletePoolWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -623,6 +1005,138 @@ func (client *Client) GetKVCacheStore(request *GetKVCacheStoreRequest) (_result 
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetKVCacheStoreResponse{}
 	_body, _err := client.GetKVCacheStoreWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询用户的可观测配置
+//
+// @param request - GetObservabilityConfigRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetObservabilityConfigResponse
+func (client *Client) GetObservabilityConfigWithOptions(request *GetObservabilityConfigRequest, runtime *dara.RuntimeOptions) (_result *GetObservabilityConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetObservabilityConfig"),
+		Version:     dara.String("2026-06-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetObservabilityConfigResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询用户的可观测配置
+//
+// @param request - GetObservabilityConfigRequest
+//
+// @return GetObservabilityConfigResponse
+func (client *Client) GetObservabilityConfig(request *GetObservabilityConfigRequest) (_result *GetObservabilityConfigResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetObservabilityConfigResponse{}
+	_body, _err := client.GetObservabilityConfigWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a G3 pool.
+//
+// @param request - GetPoolRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetPoolResponse
+func (client *Client) GetPoolWithOptions(request *GetPoolRequest, runtime *dara.RuntimeOptions) (_result *GetPoolResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PoolId) {
+		query["PoolId"] = request.PoolId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetPool"),
+		Version:     dara.String("2026-06-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetPoolResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a G3 pool.
+//
+// @param request - GetPoolRequest
+//
+// @return GetPoolResponse
+func (client *Client) GetPool(request *GetPoolRequest) (_result *GetPoolResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetPoolResponse{}
+	_body, _err := client.GetPoolWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -996,6 +1510,92 @@ func (client *Client) ListKVCacheStores(request *ListKVCacheStoresRequest) (_res
 
 // Summary:
 //
+// Queries the list of G3 pools.
+//
+// @param request - ListPoolsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListPoolsResponse
+func (client *Client) ListPoolsWithOptions(request *ListPoolsRequest, runtime *dara.RuntimeOptions) (_result *ListPoolsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["Status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListPools"),
+		Version:     dara.String("2026-06-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListPoolsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the list of G3 pools.
+//
+// @param request - ListPoolsRequest
+//
+// @return ListPoolsResponse
+func (client *Client) ListPools(request *ListPoolsRequest) (_result *ListPoolsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListPoolsResponse{}
+	_body, _err := client.ListPoolsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Modifies the attributes of a KVCacheStore.
 //
 // Description:
@@ -1085,6 +1685,80 @@ func (client *Client) UpdateKVCacheStore(request *UpdateKVCacheStoreRequest) (_r
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateKVCacheStoreResponse{}
 	_body, _err := client.UpdateKVCacheStoreWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the attributes of a G3 pool.
+//
+// @param request - UpdatePoolRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdatePoolResponse
+func (client *Client) UpdatePoolWithOptions(request *UpdatePoolRequest, runtime *dara.RuntimeOptions) (_result *UpdatePoolResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.PoolId) {
+		query["PoolId"] = request.PoolId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdatePool"),
+		Version:     dara.String("2026-06-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdatePoolResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the attributes of a G3 pool.
+//
+// @param request - UpdatePoolRequest
+//
+// @return UpdatePoolResponse
+func (client *Client) UpdatePool(request *UpdatePoolRequest) (_result *UpdatePoolResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &UpdatePoolResponse{}
+	_body, _err := client.UpdatePoolWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
