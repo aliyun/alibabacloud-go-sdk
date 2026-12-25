@@ -32,7 +32,21 @@ type GeneralImageGenerationResponseBody struct {
 	//
 	// example:
 	//
-	// []
+	// "Data": {
+	//
+	//     "Status": "COMPLETED",
+	//
+	//     "UsageMap": {
+	//
+	//       "OutputProcessedImageCount": 1,
+	//
+	//       "InputProcessedImageCount": 1,
+	//
+	//       "Mode": "lite",
+	//
+	//       "Resolution": "1K"
+	//
+	//     },
 	Data *GeneralImageGenerationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message. This parameter is not returned for normal calls.
 	//

@@ -22,19 +22,39 @@ type iAiTryOnResponseBody interface {
 }
 
 type AiTryOnResponseBody struct {
-	// The error code. This parameter is not returned when the call is successful.
+	// The error code. This parameter is not returned if the call is successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned result struct.
-	Data *AiTryOnResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The error message. This parameter is not returned when the call is successful.
 	//
 	// example:
 	//
-	// OK
+	// "Data": {
+	//
+	//     "ImageUrl": "https://dashscope-a717.oss-accelerate.aliyuncs.com/1d/7a/20261109/2f0f/06ca433e-c997-9332-bfe1-2153b49dbca6_qwen_image3_serving_output_0.png?Expires=17942978&OSSAccessKeyId=LTAI5tPxpi****jmWrFXrym1&Signature=J2iuXQNt5dA0PR***%2FSTJyo3fEK58%3D",
+	//
+	//     "UsageMap": {
+	//
+	//       "ProcessedImageCount": 1,
+	//
+	//       "Resolution": "1K"
+	//
+	//     },
+	//
+	//     "ImageHeight": "1536",
+	//
+	//     "ImageWidth": "1024"
+	//
+	//   },
+	Data *AiTryOnResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The status message. If the call is successful, success is returned. If the call fails, the error message is returned.
+	//
+	// example:
+	//
+	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID, which is used to identify a unique request.
 	//
@@ -113,19 +133,19 @@ func (s *AiTryOnResponseBody) Validate() error {
 }
 
 type AiTryOnResponseBodyData struct {
-	// The actual height of the generated image.
+	// The actual height of the generated image in pixels.
 	//
 	// example:
 	//
 	// 1360
 	ImageHeight *string `json:"ImageHeight,omitempty" xml:"ImageHeight,omitempty"`
-	// The recognition result of a single image.
+	// The URL of the generated result image.
 	//
 	// example:
 	//
 	// https://example.com/virtual-try-on-result.png
 	ImageUrl *string `json:"ImageUrl,omitempty" xml:"ImageUrl,omitempty"`
-	// The actual width of the generated image.
+	// The actual width of the generated image in pixels.
 	//
 	// example:
 	//
@@ -199,7 +219,7 @@ type AiTryOnResponseBodyDataUsageMap struct {
 	//
 	// 1
 	ProcessedImageCount *int64 `json:"ProcessedImageCount,omitempty" xml:"ProcessedImageCount,omitempty"`
-	// The image resolution.
+	// The resolution of the processed image.
 	//
 	// example:
 	//

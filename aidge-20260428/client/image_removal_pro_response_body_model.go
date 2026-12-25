@@ -22,13 +22,13 @@ type iImageRemovalProResponseBody interface {
 }
 
 type ImageRemovalProResponseBody struct {
-	// The error code. This parameter is not returned when the call is successful.
+	// The status code, such as "success".
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The result of Intelligent removal Pro.
+	// The Smart Erasure Pro result.
 	Data *ImageRemovalProResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message. This parameter is not returned when the call is successful.
 	//
@@ -36,7 +36,7 @@ type ImageRemovalProResponseBody struct {
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Id of the request
+	// The request ID, which is used to identify a unique API call.
 	//
 	// example:
 	//
@@ -117,24 +117,24 @@ func (s *ImageRemovalProResponseBody) Validate() error {
 }
 
 type ImageRemovalProResponseBodyData struct {
-	// The URL of the processed image. This parameter is returned in synchronous mode.
+	// The URL of the processed result image.
 	//
 	// example:
 	//
 	// https://aib-image.oss-ap-southeast-1.aliyuncs.com/ai_desc%2F250cc947-9cd5-4df0-9c23-44eba5d0dfc30.jpg?OSSAccessKeyId=LTAI5tSEGj****ixZgHLc3bV&Expires=4999655814&Signature=shvGNDmkyv9MLT*****OxYglJCpAE%3D
 	ImageUrl *string `json:"ImageUrl,omitempty" xml:"ImageUrl,omitempty"`
-	// The ID of the asynchronous task. This parameter is returned in asynchronous mode and is used to query the task result.
+	// The asynchronous task ID, which is returned in asynchronous mode and used to query the task result.
 	//
 	// example:
 	//
 	// ed9d8504-6141-9fbb-8345-4fa36433483f
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The usage details. This parameter is returned in synchronous mode.
+	// The usage details, which are returned in synchronous mode.
 	//
 	// example:
 	//
 	// {"ProcessedImageCount":1}
-	UsageMap map[string]*int64 `json:"UsageMap,omitempty" xml:"UsageMap,omitempty"`
+	UsageMap map[string]interface{} `json:"UsageMap,omitempty" xml:"UsageMap,omitempty"`
 }
 
 func (s ImageRemovalProResponseBodyData) String() string {
@@ -153,7 +153,7 @@ func (s *ImageRemovalProResponseBodyData) GetTaskId() *string {
 	return s.TaskId
 }
 
-func (s *ImageRemovalProResponseBodyData) GetUsageMap() map[string]*int64 {
+func (s *ImageRemovalProResponseBodyData) GetUsageMap() map[string]interface{} {
 	return s.UsageMap
 }
 
@@ -167,7 +167,7 @@ func (s *ImageRemovalProResponseBodyData) SetTaskId(v string) *ImageRemovalProRe
 	return s
 }
 
-func (s *ImageRemovalProResponseBodyData) SetUsageMap(v map[string]*int64) *ImageRemovalProResponseBodyData {
+func (s *ImageRemovalProResponseBodyData) SetUsageMap(v map[string]interface{}) *ImageRemovalProResponseBodyData {
 	s.UsageMap = v
 	return s
 }

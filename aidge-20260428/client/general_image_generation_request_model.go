@@ -34,11 +34,11 @@ type iGeneralImageGenerationRequest interface {
 }
 
 type GeneralImageGenerationRequest struct {
-	// The task type. Select the generation method. Valid values:
+	// The task type. Select the generation method.
 	//
-	// - text_to_image: Generates an image using only text descriptions.
+	// text_to_image: Generate images using only text descriptions.
 	//
-	// - image_to_image: Generates or edits an image based on an existing image.
+	// image_to_image: Generate or edit images based on existing images.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type GeneralImageGenerationRequest struct {
 	//
 	// text_to_image
 	JobType *string `json:"JobType,omitempty" xml:"JobType,omitempty"`
-	// The generation mode. The lite mode is faster and more cost-effective. The plus mode produces finer image effects and supports more reference images.
+	// The generation mode. The lite mode is faster and more cost-effective. The plus mode provides finer image effects and supports more reference images.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type GeneralImageGenerationRequest struct {
 	//
 	// lite
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The number of images generated per call. Valid values: 1 to 4. Default value: 1.
+	// The number of images generated per request. Valid values: 1 to 4. Default value: 1.
 	//
 	// example:
 	//
@@ -62,33 +62,57 @@ type GeneralImageGenerationRequest struct {
 	N *int32 `json:"N,omitempty" xml:"N,omitempty"`
 	// The specific operation for image generation or editing. Only one operation can be selected. Valid values:
 	//
-	// - For the general scenario:
+	// [general] scenario
 	//
-	//   - general_generate: General generation.
+	// 	- general_generate (General generation)
 	//
-	//   - outpaint: AI outpainting.
 	//
-	// - For the product_ecommerce scenario:
 	//
-	//   - scene_generate: Scene image generation.
+	// 	- outpaint (AI outpainting)
 	//
-	//   - product_replace: Product replacement.
 	//
-	// - For the cloth_ecommerce scenario:
 	//
-	//   - model_generate: Model image generation.
+	// [product_ecommerce] scenario
 	//
-	// - For both the product_ecommerce and cloth_ecommerce scenarios:
 	//
-	//   - detail_generate: Detail image generation.
 	//
-	//   - selling_point_generate: Selling point image generation.
+	// 	- scene_generate (Scene image generation)
 	//
-	//   - scene_variation: Scene variation.
 	//
-	//   - subject_extract: Subject extraction.
 	//
-	//   - recolor: Recolor.
+	// 	- product_replace (Product replacement)
+	//
+	//
+	//
+	// [cloth_ecommerce] scenario
+	//
+	//
+	//
+	// 	- model_generate (Model image generation)
+	//
+	//
+	//
+	// [product_ecommerce] and [cloth_ecommerce] scenarios
+	//
+	//
+	//
+	// 	- detail_generate (Detail image generation)
+	//
+	//
+	//
+	// 	- selling_point_generate (Selling point image generation)
+	//
+	//
+	//
+	// 	- scene_variation (Scene variation)
+	//
+	//
+	//
+	// 	- subject_extract (Subject extraction)
+	//
+	//
+	//
+	// 	- recolor (Recolor)
 	//
 	// This parameter is required.
 	//
@@ -96,7 +120,7 @@ type GeneralImageGenerationRequest struct {
 	//
 	// generate_generate
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	// The content of the image you want to generate. Enter only one prompt, up to 5,000 characters in length.
+	// The content of the image you want to generate. Enter only one prompt, up to 5,000 characters.
 	//
 	// This parameter is required.
 	//
@@ -104,7 +128,7 @@ type GeneralImageGenerationRequest struct {
 	//
 	// A white ceramic cup placed in a simple studio background
 	Prompt *string `json:"Prompt,omitempty" xml:"Prompt,omitempty"`
-	// Specifies whether automatic optimization is enabled for the entered prompt. When enabled, image details are completed to make the generation effect closer to the description. Default value: true.
+	// Specifies whether automatic optimization is applied to the entered prompt. When enabled, image details are completed to make the generated effect closer to the description. Default value: true.
 	//
 	// example:
 	//
@@ -116,11 +140,11 @@ type GeneralImageGenerationRequest struct {
 	//
 	// 1:1
 	Ratio *string `json:"Ratio,omitempty" xml:"Ratio,omitempty"`
-	// The URLs of the reference images. Enter publicly accessible URLs.
+	// The URLs of the reference images. Enter publicly accessible links.
 	//
-	// This parameter is used only when generating images from images. It is not supported for generating images from text.
+	// Used only for image-to-image generation. Not supported for text-to-image generation.
 	//
-	// The number of images that can be uploaded varies by mode: up to 3 images in lite mode, and up to 9 images in plus mode.
+	// The number of images that can be uploaded varies by mode: up to 3 images in lite mode and up to 9 images in plus mode.
 	//
 	// example:
 	//
@@ -132,19 +156,13 @@ type GeneralImageGenerationRequest struct {
 	//
 	// 1K
 	Resolution *string `json:"Resolution,omitempty" xml:"Resolution,omitempty"`
-	// The scenario. Valid values:
+	// The scenario. Scenarios are divided into general (general scenario), product_ecommerce (general product scenario), and cloth_ecommerce (apparel and accessories scenario). Only one scenario can be selected.
 	//
-	// - general: General scenario.
+	// 	- If the task type is text_to_image, only general is supported.
 	//
-	// - product_ecommerce: General product scenario.
 	//
-	// - cloth_ecommerce: Apparel and accessories scenario.
 	//
-	// Only one scenario can be selected.
-	//
-	// - If the task type is text_to_image, only general is supported.
-	//
-	// - If the task type is image_to_image, general, product_ecommerce, and cloth_ecommerce are supported.
+	// 	- If the task type is image_to_image, general, product_ecommerce, and cloth_ecommerce are supported.
 	//
 	// This parameter is required.
 	//

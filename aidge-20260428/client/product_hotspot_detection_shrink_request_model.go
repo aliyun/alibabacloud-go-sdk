@@ -28,7 +28,7 @@ type ProductHotspotDetectionShrinkRequest struct {
 	//
 	// hotspot-request-001
 	ReqId *string `json:"ReqId,omitempty" xml:"ReqId,omitempty"`
-	// The HTTPS OSS or CDN URL of the target image to be annotated with bounding boxes.
+	// The HTTPS OSS or CDN URL of the target image for bounding box detection.
 	//
 	// This parameter is required.
 	//

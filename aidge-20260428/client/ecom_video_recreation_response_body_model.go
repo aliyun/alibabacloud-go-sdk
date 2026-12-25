@@ -22,27 +22,33 @@ type iEcomVideoRecreationResponseBody interface {
 }
 
 type EcomVideoRecreationResponseBody struct {
-  // The result code. A value of `success` indicates success. If the call fails, the corresponding error code is returned.
+  // The result code. success indicates success. If the request fails, the corresponding error code is returned.
   // 
   // example:
   // 
   // success
   Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-  // The submission result of the asynchronous task.
+  // The asynchronous task submission result.
+  // 
+  // example:
+  // 
+  // "Data": {
+  // 
+  //     "TaskId": "task_778fa8bd2180e30edac"
   Data *EcomVideoRecreationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-  // The return message. If the call fails, an error description is returned.
+  // The return message. If the request fails, an error description is returned.
   // 
   // example:
   // 
   // Task submitted
   Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-  // The request ID, which is used to identify a unique call.
+  // The request ID, used to identify a unique call.
   // 
   // example:
   // 
   // 70CBEFDF-BB17-1EB3-8A21-569F3124738F
   RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-  // Indicates whether the submission was successful.
+  // Specifies whether the submission is successful.
   // 
   // example:
   // 
@@ -113,7 +119,7 @@ func (s *EcomVideoRecreationResponseBody) Validate() error {
 }
 
 type EcomVideoRecreationResponseBodyData struct {
-  // The ID of the asynchronous task, which is used to query the task result by calling QueryAsyncTaskResult.
+  // The asynchronous task ID used for querying with QueryAsyncTaskResult.
   // 
   // example:
   // 

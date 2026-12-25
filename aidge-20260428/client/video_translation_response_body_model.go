@@ -28,7 +28,7 @@ type VideoTranslationResponseBody struct {
 	//
 	// Processing
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The submission result of the asynchronous task.
+	// The result of the asynchronous task submission.
 	Data *VideoTranslationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The description message.
 	//
@@ -44,9 +44,9 @@ type VideoTranslationResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the call is successful. Valid values:
 	//
-	// - `true`: The call is successful.
+	// - true: The call is successful.
 	//
-	// - `false`: The call fails.
+	// - false: The call fails.
 	//
 	// example:
 	//

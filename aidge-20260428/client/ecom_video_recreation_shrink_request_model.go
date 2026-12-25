@@ -16,11 +16,11 @@ type iEcomVideoRecreationShrinkRequest interface {
 }
 
 type EcomVideoRecreationShrinkRequest struct {
-  // The input parameters for video variation generation.
+  // The input parameters for video recreation.
   // 
   // This parameter is required.
   InputShrink *string `json:"Input,omitempty" xml:"Input,omitempty"`
-  // The output specifications for the final video.
+  // The output specifications and subtitle configuration for the final video.
   OutputShrink *string `json:"Output,omitempty" xml:"Output,omitempty"`
 }
 

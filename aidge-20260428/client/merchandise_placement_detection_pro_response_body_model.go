@@ -178,20 +178,17 @@ func (s *MerchandisePlacementDetectionProResponseBodyData) Validate() error {
 }
 
 type MerchandisePlacementDetectionProResponseBodyDataData struct {
-	// The normalized bounding box coordinates in the [x1,y1,x2,y2] format. Valid values: 0 to 1000.
-	Bbox2d []*int32 `json:"Bbox2d,omitempty" xml:"Bbox2d,omitempty" type:"Repeated"`
-	// The recognized product name. If the name cannot be determined, the value is unknown.
-	//
-	// example:
-	//
-	// unknown
-	DetectedSkuName *string `json:"DetectedSkuName,omitempty" xml:"DetectedSkuName,omitempty"`
+	Bbox []*float64 `json:"Bbox,omitempty" xml:"Bbox,omitempty" type:"Repeated"`
 	// The index of the bounding box, starting from 1.
 	//
 	// example:
 	//
 	// 1
 	Idx *int32 `json:"Idx,omitempty" xml:"Idx,omitempty"`
+	// if can be null:
+	// true
+	Top1 *MerchandisePlacementDetectionProResponseBodyDataDataTop1   `json:"Top1,omitempty" xml:"Top1,omitempty" type:"Struct"`
+	Topk []*MerchandisePlacementDetectionProResponseBodyDataDataTopk `json:"Topk,omitempty" xml:"Topk,omitempty" type:"Repeated"`
 }
 
 func (s MerchandisePlacementDetectionProResponseBodyDataData) String() string {
@@ -202,25 +199,24 @@ func (s MerchandisePlacementDetectionProResponseBodyDataData) GoString() string 
 	return s.String()
 }
 
-func (s *MerchandisePlacementDetectionProResponseBodyDataData) GetBbox2d() []*int32 {
-	return s.Bbox2d
-}
-
-func (s *MerchandisePlacementDetectionProResponseBodyDataData) GetDetectedSkuName() *string {
-	return s.DetectedSkuName
+func (s *MerchandisePlacementDetectionProResponseBodyDataData) GetBbox() []*float64 {
+	return s.Bbox
 }
 
 func (s *MerchandisePlacementDetectionProResponseBodyDataData) GetIdx() *int32 {
 	return s.Idx
 }
 
-func (s *MerchandisePlacementDetectionProResponseBodyDataData) SetBbox2d(v []*int32) *MerchandisePlacementDetectionProResponseBodyDataData {
-	s.Bbox2d = v
-	return s
+func (s *MerchandisePlacementDetectionProResponseBodyDataData) GetTop1() *MerchandisePlacementDetectionProResponseBodyDataDataTop1 {
+	return s.Top1
 }
 
-func (s *MerchandisePlacementDetectionProResponseBodyDataData) SetDetectedSkuName(v string) *MerchandisePlacementDetectionProResponseBodyDataData {
-	s.DetectedSkuName = &v
+func (s *MerchandisePlacementDetectionProResponseBodyDataData) GetTopk() []*MerchandisePlacementDetectionProResponseBodyDataDataTopk {
+	return s.Topk
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataData) SetBbox(v []*float64) *MerchandisePlacementDetectionProResponseBodyDataData {
+	s.Bbox = v
 	return s
 }
 
@@ -229,6 +225,151 @@ func (s *MerchandisePlacementDetectionProResponseBodyDataData) SetIdx(v int32) *
 	return s
 }
 
+func (s *MerchandisePlacementDetectionProResponseBodyDataData) SetTop1(v *MerchandisePlacementDetectionProResponseBodyDataDataTop1) *MerchandisePlacementDetectionProResponseBodyDataData {
+	s.Top1 = v
+	return s
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataData) SetTopk(v []*MerchandisePlacementDetectionProResponseBodyDataDataTopk) *MerchandisePlacementDetectionProResponseBodyDataData {
+	s.Topk = v
+	return s
+}
+
 func (s *MerchandisePlacementDetectionProResponseBodyDataData) Validate() error {
+	if s.Top1 != nil {
+		if err := s.Top1.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Topk != nil {
+		for _, item := range s.Topk {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type MerchandisePlacementDetectionProResponseBodyDataDataTop1 struct {
+	// example:
+	//
+	// 0.89
+	Score *float64 `json:"Score,omitempty" xml:"Score,omitempty"`
+	// example:
+	//
+	// 176079
+	SkuId *string `json:"SkuId,omitempty" xml:"SkuId,omitempty"`
+	// example:
+	//
+	// 光明牛奶500ml
+	SkuName *string `json:"SkuName,omitempty" xml:"SkuName,omitempty"`
+}
+
+func (s MerchandisePlacementDetectionProResponseBodyDataDataTop1) String() string {
+	return dara.Prettify(s)
+}
+
+func (s MerchandisePlacementDetectionProResponseBodyDataDataTop1) GoString() string {
+	return s.String()
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTop1) GetScore() *float64 {
+	return s.Score
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTop1) GetSkuId() *string {
+	return s.SkuId
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTop1) GetSkuName() *string {
+	return s.SkuName
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTop1) SetScore(v float64) *MerchandisePlacementDetectionProResponseBodyDataDataTop1 {
+	s.Score = &v
+	return s
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTop1) SetSkuId(v string) *MerchandisePlacementDetectionProResponseBodyDataDataTop1 {
+	s.SkuId = &v
+	return s
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTop1) SetSkuName(v string) *MerchandisePlacementDetectionProResponseBodyDataDataTop1 {
+	s.SkuName = &v
+	return s
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTop1) Validate() error {
+	return dara.Validate(s)
+}
+
+type MerchandisePlacementDetectionProResponseBodyDataDataTopk struct {
+	// example:
+	//
+	// 2
+	Rank *int32 `json:"Rank,omitempty" xml:"Rank,omitempty"`
+	// example:
+	//
+	// 0.82
+	Score *float64 `json:"Score,omitempty" xml:"Score,omitempty"`
+	// example:
+	//
+	// 50032804
+	SkuId *string `json:"SkuId,omitempty" xml:"SkuId,omitempty"`
+	// example:
+	//
+	// 王饺子
+	SkuName *string `json:"SkuName,omitempty" xml:"SkuName,omitempty"`
+}
+
+func (s MerchandisePlacementDetectionProResponseBodyDataDataTopk) String() string {
+	return dara.Prettify(s)
+}
+
+func (s MerchandisePlacementDetectionProResponseBodyDataDataTopk) GoString() string {
+	return s.String()
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTopk) GetRank() *int32 {
+	return s.Rank
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTopk) GetScore() *float64 {
+	return s.Score
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTopk) GetSkuId() *string {
+	return s.SkuId
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTopk) GetSkuName() *string {
+	return s.SkuName
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTopk) SetRank(v int32) *MerchandisePlacementDetectionProResponseBodyDataDataTopk {
+	s.Rank = &v
+	return s
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTopk) SetScore(v float64) *MerchandisePlacementDetectionProResponseBodyDataDataTopk {
+	s.Score = &v
+	return s
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTopk) SetSkuId(v string) *MerchandisePlacementDetectionProResponseBodyDataDataTopk {
+	s.SkuId = &v
+	return s
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTopk) SetSkuName(v string) *MerchandisePlacementDetectionProResponseBodyDataDataTopk {
+	s.SkuName = &v
+	return s
+}
+
+func (s *MerchandisePlacementDetectionProResponseBodyDataDataTopk) Validate() error {
 	return dara.Validate(s)
 }

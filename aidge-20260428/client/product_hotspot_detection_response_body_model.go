@@ -28,7 +28,7 @@ type ProductHotspotDetectionResponseBody struct {
 	//
 	// success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The product hot zone recognition results.
+	// The product hot zone recognition result.
 	Data *ProductHotspotDetectionResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -42,7 +42,7 @@ type ProductHotspotDetectionResponseBody struct {
 	//
 	// E1AD60F1-BAC7-546B-9533-E7AD02B16E3F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call is successful.
 	//
 	// example:
 	//
@@ -163,7 +163,7 @@ func (s *ProductHotspotDetectionResponseBodyData) Validate() error {
 }
 
 type ProductHotspotDetectionResponseBodyDataProducts struct {
-	// The detection boxes for product instances.
+	// The detection boxes of product instances.
 	Boxes []*ProductHotspotDetectionResponseBodyDataProductsBoxes `json:"Boxes,omitempty" xml:"Boxes,omitempty" type:"Repeated"`
 	// The product name.
 	//

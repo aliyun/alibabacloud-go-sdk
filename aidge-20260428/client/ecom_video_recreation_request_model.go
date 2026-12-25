@@ -16,11 +16,11 @@ type iEcomVideoRecreationRequest interface {
 }
 
 type EcomVideoRecreationRequest struct {
-  // The input parameters for video variation generation.
+  // The input parameters for video recreation.
   // 
   // This parameter is required.
   Input *EcomVideoRecreationRequestInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
-  // The output specifications for the final video.
+  // The output specifications and subtitle configuration for the final video.
   Output *EcomVideoRecreationRequestOutput `json:"Output,omitempty" xml:"Output,omitempty" type:"Struct"`
 }
 
@@ -65,31 +65,41 @@ func (s *EcomVideoRecreationRequest) Validate() error {
 }
 
 type EcomVideoRecreationRequestInput struct {
-  // The description or supplementary constraints for the target character during character replacement. The length is 1 to 500 characters. This parameter is required if PersonReferenceImageUrls is not provided. Example: The target character is an adult male, retaining the original clothing and actions.
+  // The description or supplementary constraints for the target person during person replacement. Length: 1 to 500 characters. Required when PersonReferenceImageUrls is not provided.   
+  // 
+  // Example: The target person is an adult male, retaining the original clothing and actions.
   // 
   // example:
   // 
   // The target character is an adult male, with the original costume and movements preserved.
   ChangeDescription *string `json:"ChangeDescription,omitempty" xml:"ChangeDescription,omitempty"`
-  // The replacement mode. Valid values: `product_replacement` (default) and `person_replacement`.
+  // The replacement mode. Valid values: product_replacement (default) and person_replacement.
   // 
   // example:
   // 
   // product_replacement
   Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-  // The URLs of the reference images for the target character during character replacement. You can provide 1 to 5 images, which must be of the same character. Arrange them in the order of facial close-up, front, 45-degree angle, side, and back. Example: `["https://example.com/person.jpg"]`.
+  // The URLs of the reference images for the target person during person replacement. You can provide 1 to 5 images, which must be of the same person. We recommend arranging them in the order of facial close-up, front, 45-degree angle, side, and back.
+  // 
+  // example:
+  // 
+  // ["https://example.com/person.jpg"]
   PersonReferenceImageUrls []*string `json:"PersonReferenceImageUrls,omitempty" xml:"PersonReferenceImageUrls,omitempty" type:"Repeated"`
-  // Required for product replacement. The URLs of the target product images. You can upload 1 to 8 images for the same SKU. Provide images with clear main subjects, no occlusions, and clean backgrounds. Example: `["https://example.com/product.png"]`.
+  // Required for product replacement. The URL of the target product image. You can upload 1 to 8 images for the same SKU. If more than 8 images are passed, only the first 8 images are used. We recommend that the subject is clear, unoccluded, and has a clean background.
+  // 
+  // example:
+  // 
+  // ["https://example.com/product.png"]
   ProductImageUrls []*string `json:"ProductImageUrls,omitempty" xml:"ProductImageUrls,omitempty" type:"Repeated"`
-  // The target product information. Providing this parameter is recommended to improve voiceover accuracy.
+  // The target product information. We recommend that you fill in this field to improve voiceover accuracy.
   ProductInfo *EcomVideoRecreationRequestInputProductInfo `json:"ProductInfo,omitempty" xml:"ProductInfo,omitempty" type:"Struct"`
-  // The generation method. Default value: `reference`. Valid values: `reference` (directly references the original video) and `rebuild` (breaks down the original video before regenerating).
+  // The generation mode. Default value: reference. Valid values: reference (directly references the original video) and rebuild (deconstructs the original video before regenerating). The reference mode only supports input videos up to 60 seconds.
   // 
   // example:
   // 
   // reference
   RecreateMode *string `json:"RecreateMode,omitempty" xml:"RecreateMode,omitempty"`
-  // The HTTP(S) URL of the reference video. The duration ranges from 2 to 360 seconds. The URL must remain accessible during task execution. A validity period of at least 24 hours is recommended.
+  // The HTTP(S) URL of the reference video. The duration ranges from 2 to 360 seconds. The URL must remain accessible during task execution. We recommend a validity period of no less than 24 hours.
   // 
   // This parameter is required.
   // 
@@ -180,19 +190,25 @@ func (s *EcomVideoRecreationRequestInput) Validate() error {
 }
 
 type EcomVideoRecreationRequestInputProductInfo struct {
-  // The product category. Example: Women\"s clothing/Sun-protective clothing.
+  // The product category.  
+  // 
+  // Example: Women\"s clothing/Sun protection clothing
   // 
   // example:
   // 
   // Women\"s clothing/sun protection clothing
   Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-  // The actual product information, such as SKU, brand, color, material, size, specifications, logo, and usage instructions. This is used to constrain voiceover facts. Example: Pale yellow, cooling fabric, sun protection down to the back of the hand, UPF50+.
+  // The actual product information (such as SKU, brand, color, material, size, specifications, logo, and usage instructions), used to constrain voiceover facts.  
+  // 
+  // Example: Pale yellow, cooling fabric, sun protection down to the back of the hand, UPF50+
   // 
   // example:
   // 
   // Light moon yellow, cool-touch fabric, sun protection extending to the back of the hand, UPF50+
   Detail *string `json:"Detail,omitempty" xml:"Detail,omitempty"`
-  // Required for product replacement. The name of the target product to be replaced. Maximum length: 200 characters. Example: Pale yellow cooling sun-protective clothing.
+  // Required for product replacement. The name of the target product to be replaced. Maximum length: 200 characters.  
+  // 
+  // Example: Pale yellow cooling sun protection clothing
   // 
   // example:
   // 
@@ -240,24 +256,26 @@ func (s *EcomVideoRecreationRequestInputProductInfo) Validate() error {
 }
 
 type EcomVideoRecreationRequestOutput struct {
-  // The target duration in seconds. In `reference` mode, the input value is ignored and forced to -1, following the original video duration. In `rebuild` mode, you can pass an integer from 5 to 60, or -1 for automatic duration.
+  // The target duration in seconds. In reference mode, the input value is ignored and forced to -1, following the original video duration. In rebuild mode, you can pass an integer from 5 to 60 seconds, or pass -1 for automatic duration.
   // 
   // example:
   // 
   // -1
   Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-  // The output resolution. Default value: `720p`.
+  // The output resolution. Default value: 720p.
   // 
   // example:
   // 
   // 720p、1080p
   Quality *string `json:"Quality,omitempty" xml:"Quality,omitempty"`
-  // The output aspect ratio. Default value: `auto` (automatically matches the original video).
+  // The output aspect ratio. Default value: auto (automatically matches the original video).
   // 
   // example:
   // 
   // auto、9:16、3:4、1:1、4:3、16:9
   Ratio *string `json:"Ratio,omitempty" xml:"Ratio,omitempty"`
+  // The subtitle settings.
+  Subtitles *EcomVideoRecreationRequestOutputSubtitles `json:"Subtitles,omitempty" xml:"Subtitles,omitempty" type:"Struct"`
 }
 
 func (s EcomVideoRecreationRequestOutput) String() string {
@@ -280,6 +298,10 @@ func (s *EcomVideoRecreationRequestOutput) GetRatio() *string  {
   return s.Ratio
 }
 
+func (s *EcomVideoRecreationRequestOutput) GetSubtitles() *EcomVideoRecreationRequestOutputSubtitles  {
+  return s.Subtitles
+}
+
 func (s *EcomVideoRecreationRequestOutput) SetDuration(v int32) *EcomVideoRecreationRequestOutput {
   s.Duration = &v
   return s
@@ -295,7 +317,43 @@ func (s *EcomVideoRecreationRequestOutput) SetRatio(v string) *EcomVideoRecreati
   return s
 }
 
+func (s *EcomVideoRecreationRequestOutput) SetSubtitles(v *EcomVideoRecreationRequestOutputSubtitles) *EcomVideoRecreationRequestOutput {
+  s.Subtitles = v
+  return s
+}
+
 func (s *EcomVideoRecreationRequestOutput) Validate() error {
+  if s.Subtitles != nil {
+    if err := s.Subtitles.Validate(); err != nil {
+      return err
+    }
+  }
+  return nil
+}
+
+type EcomVideoRecreationRequestOutputSubtitles struct {
+  // Specifies whether to enable subtitles.
+  Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
+}
+
+func (s EcomVideoRecreationRequestOutputSubtitles) String() string {
+  return dara.Prettify(s)
+}
+
+func (s EcomVideoRecreationRequestOutputSubtitles) GoString() string {
+  return s.String()
+}
+
+func (s *EcomVideoRecreationRequestOutputSubtitles) GetEnabled() *bool  {
+  return s.Enabled
+}
+
+func (s *EcomVideoRecreationRequestOutputSubtitles) SetEnabled(v bool) *EcomVideoRecreationRequestOutputSubtitles {
+  s.Enabled = &v
+  return s
+}
+
+func (s *EcomVideoRecreationRequestOutputSubtitles) Validate() error {
   return dara.Validate(s)
 }
 

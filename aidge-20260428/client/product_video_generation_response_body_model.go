@@ -22,28 +22,19 @@ type iProductVideoGenerationResponseBody interface {
 }
 
 type ProductVideoGenerationResponseBody struct {
-	// The error code.
-	//
 	// example:
 	//
 	// success
-	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The task acceptance result.
+	Code *string                                 `json:"Code,omitempty" xml:"Code,omitempty"`
 	Data *ProductVideoGenerationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message or failure description.
-	//
 	// example:
 	//
 	// Task submitted
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Id of the request
-	//
 	// example:
 	//
 	// 70CBEFDF-BB17-1EB3-8A21-569F3124738F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful.
-	//
 	// example:
 	//
 	// True
@@ -113,20 +104,14 @@ func (s *ProductVideoGenerationResponseBody) Validate() error {
 }
 
 type ProductVideoGenerationResponseBodyData struct {
-	// The planning path written upon acceptance. Valid values: DIRECT (with script) and AUTO_PLAN (automatic planning).
-	//
 	// example:
 	//
 	// AUTO_PLAN
 	Route *string `json:"route,omitempty" xml:"route,omitempty"`
-	// The current status.
-	//
 	// example:
 	//
 	// PENDING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The task ID of this service.
-	//
 	// example:
 	//
 	// task_778fa8bd21804828a5d147050e30edac

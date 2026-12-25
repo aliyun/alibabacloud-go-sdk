@@ -9,6 +9,8 @@ type iImageTranslationPlusRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetDomainHint(v string) *ImageTranslationPlusRequest
+	GetDomainHint() *string
 	SetGlossary(v string) *ImageTranslationPlusRequest
 	GetGlossary() *string
 	SetImageUrl(v string) *ImageTranslationPlusRequest
@@ -26,13 +28,25 @@ type iImageTranslationPlusRequest interface {
 }
 
 type ImageTranslationPlusRequest struct {
-	// The ID of the intervention glossary. This parameter is optional.
+	// The custom translation style prompt, which includes the translation domain, tone, expression style, and terminology preferences. The prompt must not exceed 200 words.
+	//
+	// example:
+	//
+	// DomainHint
+	DomainHint *string `json:"DomainHint,omitempty" xml:"DomainHint,omitempty"`
+	// The ID of the intervention glossary. You must create the glossary in the console and provide its ID. If this parameter is left empty, the translation results are not modified.
 	//
 	// example:
 	//
 	// glossary-001
 	Glossary *string `json:"Glossary,omitempty" xml:"Glossary,omitempty"`
-	// The URL of the original image. This parameter is required.
+	// 	- Image URL: The image must be accessible over the Internet.
+	//
+	// 	- Format: PNG, JPEG, JPG, BMP, or WebP.
+	//
+	// 	- Pixels: The aspect ratio must be less than or equal to 10, and the length of a single side must be between 15 pixels and 8,000 pixels.
+	//
+	// 	- File size: The original file size must be less than or equal to 10 MB.
 	//
 	// This parameter is required.
 	//
@@ -40,13 +54,13 @@ type ImageTranslationPlusRequest struct {
 	//
 	// https://img.alicdn.com/example.png
 	ImageUrl *string `json:"ImageUrl,omitempty" xml:"ImageUrl,omitempty"`
-	// Specifies whether to translate the text on the product subject. This parameter is optional. Default value: false.
+	// Specifies whether to translate the text on the image subject. Default value: false. If you set this parameter to false, the subject information such as the product name is not translated.
 	//
 	// example:
 	//
 	// false
 	IncludingProductArea *bool `json:"IncludingProductArea,omitempty" xml:"IncludingProductArea,omitempty"`
-	// The source language. This parameter is required.
+	// The source language code. Automatic detection is supported when this parameter is set to auto. For supported language pairs, see the following sections.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +68,7 @@ type ImageTranslationPlusRequest struct {
 	//
 	// zh
 	SourceLanguage *string `json:"SourceLanguage,omitempty" xml:"SourceLanguage,omitempty"`
-	// The target language. This parameter is required.
+	// The target language code. For supported language pairs, see the following section.
 	//
 	// This parameter is required.
 	//
@@ -62,17 +76,21 @@ type ImageTranslationPlusRequest struct {
 	//
 	// en
 	TargetLanguage *string `json:"TargetLanguage,omitempty" xml:"TargetLanguage,omitempty"`
-	// Specifies whether to translate the text on the brand. This parameter is optional. Default value: false.
+	// Specifies whether to translate brand names in the image. Default value: false, which indicates that brand names are not translated.
 	//
 	// example:
 	//
 	// false
 	TranslatingBrandInTheProduct *bool `json:"TranslatingBrandInTheProduct,omitempty" xml:"TranslatingBrandInTheProduct,omitempty"`
-	// Specifies whether to use the image translation editor protocol. This parameter is optional.
+	// Specifies whether to return layout information such as the position, font, and color of the text.
+	//
+	// If you set this parameter to true, layer information is returned, and you can connect to an image editor for secondary editing. Default value: false.
+	//
+	// If you set this parameter to true, the response additionally returns the editor protocol Data.GenFiles, which includes the original image SrcImage, editor details EditInfo, and translation results ResultList. For complete field descriptions, see the image translation editor protocol.
 	//
 	// example:
 	//
-	// true
+	// false
 	UseImageEditor *bool `json:"UseImageEditor,omitempty" xml:"UseImageEditor,omitempty"`
 }
 
@@ -82,6 +100,10 @@ func (s ImageTranslationPlusRequest) String() string {
 
 func (s ImageTranslationPlusRequest) GoString() string {
 	return s.String()
+}
+
+func (s *ImageTranslationPlusRequest) GetDomainHint() *string {
+	return s.DomainHint
 }
 
 func (s *ImageTranslationPlusRequest) GetGlossary() *string {
@@ -110,6 +132,11 @@ func (s *ImageTranslationPlusRequest) GetTranslatingBrandInTheProduct() *bool {
 
 func (s *ImageTranslationPlusRequest) GetUseImageEditor() *bool {
 	return s.UseImageEditor
+}
+
+func (s *ImageTranslationPlusRequest) SetDomainHint(v string) *ImageTranslationPlusRequest {
+	s.DomainHint = &v
+	return s
 }
 
 func (s *ImageTranslationPlusRequest) SetGlossary(v string) *ImageTranslationPlusRequest {

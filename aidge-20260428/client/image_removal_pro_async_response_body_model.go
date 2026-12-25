@@ -22,7 +22,7 @@ type iImageRemovalProAsyncResponseBody interface {
 }
 
 type ImageRemovalProAsyncResponseBody struct {
-	// The error code. This parameter is not returned for successful calls.
+	// The error code. This parameter is not returned for normal calls.
 	//
 	// example:
 	//
@@ -30,13 +30,13 @@ type ImageRemovalProAsyncResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The submission result of the Intelligent Erasure Pro asynchronous task.
 	Data *ImageRemovalProAsyncResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The error message. This parameter is not returned for successful calls. Example: "The parameters contain sensitive information. Try other inputs."
+	// The error message. This parameter is not returned for normal calls. Example: "The parameters contain sensitive information. Try another input."
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID, which is used to identify a unique request call.
+	// The request ID. It is used to identify a unique request.
 	//
 	// example:
 	//

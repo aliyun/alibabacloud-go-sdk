@@ -9,10 +9,16 @@ type iVideoTranslationRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetBizCode(v string) *VideoTranslationRequest
+	GetBizCode() *string
 	SetCapabilities(v []*string) *VideoTranslationRequest
 	GetCapabilities() []*string
+	SetEnableLipSync(v bool) *VideoTranslationRequest
+	GetEnableLipSync() *bool
 	SetEnableQualityCheck(v bool) *VideoTranslationRequest
 	GetEnableQualityCheck() *bool
+	SetEnhanceSpeechClarity(v bool) *VideoTranslationRequest
+	GetEnhanceSpeechClarity() *bool
 	SetEraseOnly(v bool) *VideoTranslationRequest
 	GetEraseOnly() *bool
 	SetRemoveLogo(v bool) *VideoTranslationRequest
@@ -28,65 +34,79 @@ type iVideoTranslationRequest interface {
 }
 
 type VideoTranslationRequest struct {
-	// The list of translation features. Valid values: `speech` and `visual`. You can select both. At least one feature must be specified. Duplicate values are not accepted.
+	// The font business code.
+	//
+	// example:
+	//
+	// BizCode
+	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
+	// The list of translation capabilities. Valid values: speech and visual. You can select both. At least one capability must be specified. Duplicate values are not accepted.
 	//
 	// This parameter is required.
 	Capabilities []*string `json:"Capabilities,omitempty" xml:"Capabilities,omitempty" type:"Repeated"`
-	// Specifies whether to enable the quality check for on-screen text processing. This parameter takes effect only when `visual` is included and explicitly set to `true`. If only `speech` is selected, this parameter is ignored, no quality check is performed, no quality check fields are returned, and no error is reported due to this parameter. Enabling the quality check may increase the processing time. Do not enable it unless necessary. Default value: `false`.
+	// Specifies whether to enable lip sync. Default value: false.
+	//
+	// example:
+	//
+	// false
+	EnableLipSync *bool `json:"EnableLipSync,omitempty" xml:"EnableLipSync,omitempty"`
+	// Specifies whether to enable the quality check for on-screen text processing. This parameter takes effect only when the Capabilities parameter includes visual and is explicitly set to true. If only speech is selected, this parameter is ignored. The system does not perform quality checks, return quality check fields, or report errors due to this parameter. Enabling the quality check may increase the waiting time. Do not enable it unless necessary. Default value: false.
 	//
 	// example:
 	//
 	// false
 	EnableQualityCheck *bool `json:"EnableQualityCheck,omitempty" xml:"EnableQualityCheck,omitempty"`
-	// Specifies whether to only erase on-screen text without translation. This parameter is valid only when `visual` is included. Valid values:
+	// Specifies whether to enable speech clarity enhancement. Default value: false. This parameter takes effect only when Capabilities includes speech.
+	EnhanceSpeechClarity *bool `json:"EnhanceSpeechClarity,omitempty" xml:"EnhanceSpeechClarity,omitempty"`
+	// Specifies whether to only erase on-screen text without translation. This parameter is valid only when the Capabilities parameter includes visual. Valid values:
 	//
-	// - `true`: Erases the on-screen text without translation.
+	// - true: Erases only the on-screen text without translation.
 	//
-	// - `false`: Translates the on-screen text.
+	// - false: Translates the on-screen text.
 	//
-	// Default value: `false`.
+	// Default value: false.
 	//
 	// example:
 	//
 	// false
 	EraseOnly *bool `json:"EraseOnly,omitempty" xml:"EraseOnly,omitempty"`
-	// Specifies whether to erase brand logos. This parameter is valid only when `visual` is included. Valid values:
+	// Specifies whether to erase brand logos. This parameter is valid only when the Capabilities parameter includes visual. Valid values:
 	//
-	// - `true`: Erases brand logos.
+	// - true: Erases brand logos.
 	//
-	// - `false`: Retains brand logos.
+	// - false: Retains brand logos.
 	//
-	// Default value: `false`. This parameter is independent of `EraseOnly`.
+	// Default value: false. This parameter is independent of the EraseOnly parameter.
 	//
 	// example:
 	//
 	// false
 	RemoveLogo *bool `json:"RemoveLogo,omitempty" xml:"RemoveLogo,omitempty"`
-	// The original language of the video (source language). For supported languages, see Language support.
+	// The language of the original video (source language). For supported languages, see Language support.
 	//
 	// example:
 	//
 	// zh
 	SourceLanguage *string `json:"SourceLanguage,omitempty" xml:"SourceLanguage,omitempty"`
-	// The subtitle processing mode. This parameter is valid only when `speech` is included. Valid values:
+	// Specifies the subtitle processing mode. This parameter is valid only when the Capabilities parameter includes speech. Valid values:
 	//
-	// - `erase`: Erases only the original subtitles.
+	// - erase: Erases only the original subtitles.
 	//
-	// - `replace`: Replaces the original subtitles with translated subtitles. This erases the original subtitles and adds subtitles synchronized with the translated speech.
+	// - replace: Replaces the original subtitles with translated subtitles. The original subtitles are erased and subtitles synchronized with the translated speech are added.
 	//
-	// - If this parameter is not specified, the original subtitles are not processed. This means the original subtitles are not erased and no new subtitles are added.
+	// - If this parameter is not specified, the original subtitles are not processed. The original subtitles are not erased and no new subtitles are added.
 	//
 	// example:
 	//
 	// replace
 	SubtitleMode *string `json:"SubtitleMode,omitempty" xml:"SubtitleMode,omitempty"`
-	// The target language. This parameter is required when `speech` is included. If only `visual` is included and `EraseOnly` is set to true, this parameter is optional and will be ignored if provided. In other cases, this parameter is required.
+	// Required when the Capabilities parameter includes speech. If only visual is included and EraseOnly is set to true, this parameter is optional and is ignored if provided. Required in all other cases.
 	//
 	// example:
 	//
 	// en
 	TargetLanguage *string `json:"TargetLanguage,omitempty" xml:"TargetLanguage,omitempty"`
-	// The URL of the video. Supported formats: MP4 and MOV. Maximum size: 200 MB.
+	// The URL of the video (MP4/MOV, ≤ 200 MB).
 	//
 	// This parameter is required.
 	//
@@ -104,12 +124,24 @@ func (s VideoTranslationRequest) GoString() string {
 	return s.String()
 }
 
+func (s *VideoTranslationRequest) GetBizCode() *string {
+	return s.BizCode
+}
+
 func (s *VideoTranslationRequest) GetCapabilities() []*string {
 	return s.Capabilities
 }
 
+func (s *VideoTranslationRequest) GetEnableLipSync() *bool {
+	return s.EnableLipSync
+}
+
 func (s *VideoTranslationRequest) GetEnableQualityCheck() *bool {
 	return s.EnableQualityCheck
+}
+
+func (s *VideoTranslationRequest) GetEnhanceSpeechClarity() *bool {
+	return s.EnhanceSpeechClarity
 }
 
 func (s *VideoTranslationRequest) GetEraseOnly() *bool {
@@ -136,13 +168,28 @@ func (s *VideoTranslationRequest) GetVideoUrl() *string {
 	return s.VideoUrl
 }
 
+func (s *VideoTranslationRequest) SetBizCode(v string) *VideoTranslationRequest {
+	s.BizCode = &v
+	return s
+}
+
 func (s *VideoTranslationRequest) SetCapabilities(v []*string) *VideoTranslationRequest {
 	s.Capabilities = v
 	return s
 }
 
+func (s *VideoTranslationRequest) SetEnableLipSync(v bool) *VideoTranslationRequest {
+	s.EnableLipSync = &v
+	return s
+}
+
 func (s *VideoTranslationRequest) SetEnableQualityCheck(v bool) *VideoTranslationRequest {
 	s.EnableQualityCheck = &v
+	return s
+}
+
+func (s *VideoTranslationRequest) SetEnhanceSpeechClarity(v bool) *VideoTranslationRequest {
+	s.EnhanceSpeechClarity = &v
 	return s
 }
 
