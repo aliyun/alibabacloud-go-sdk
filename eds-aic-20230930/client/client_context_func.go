@@ -3663,7 +3663,7 @@ func (client *Client) DescribeEdgeMobileAgentPackagesWithContext(ctx context.Con
 
 // Summary:
 //
-// Queries images.
+// Queries the list of images.
 //
 // @param request - DescribeImageListRequest
 //

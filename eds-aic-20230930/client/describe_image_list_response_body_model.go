@@ -138,10 +138,20 @@ type DescribeImageListResponseBodyData struct {
 	//
 	// IMAGE
 	ImageName *string `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
-	// The image distribution information by region. The key is the region, and the value is the distribution information.
+	// The image distribution region information. The key is the region and the value is the distribution information.
+	//
+	// example:
+	//
+	// {"cn-hangzhou":{"DistributeStatus":"AVAILABLE","Progress":"100%"}}
 	ImageRegionDistributeMap map[string]*DataImageRegionDistributeMapValue `json:"ImageRegionDistributeMap,omitempty" xml:"ImageRegionDistributeMap,omitempty"`
 	// The list of available regions.
 	ImageRegionList []*string `json:"ImageRegionList,omitempty" xml:"ImageRegionList,omitempty" type:"Repeated"`
+	// The image source: user creation, import, or push.
+	//
+	// example:
+	//
+	// User creation
+	ImageSource *string `json:"ImageSource,omitempty" xml:"ImageSource,omitempty"`
 	// The image type.
 	//
 	// example:
@@ -172,6 +182,24 @@ type DescribeImageListResponseBodyData struct {
 	//
 	// CPU
 	RenderingType *string `json:"RenderingType,omitempty" xml:"RenderingType,omitempty"`
+	// Indicates whether an available data cloud disk snapshot is associated.
+	//
+	// example:
+	//
+	// false
+	SnapshotAssociated *bool `json:"SnapshotAssociated,omitempty" xml:"SnapshotAssociated,omitempty"`
+	// The centralized ID of the associated data cloud disk snapshot. This parameter is empty if no snapshot is associated.
+	//
+	// example:
+	//
+	// s-bp1iw2kvmy0u63yaqq10
+	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
+	// The snapshot size (GB).
+	//
+	// example:
+	//
+	// 10
+	SnapshotSizeGb *int32 `json:"SnapshotSizeGb,omitempty" xml:"SnapshotSizeGb,omitempty"`
 	// The image status.
 	//
 	// example:
@@ -230,6 +258,10 @@ func (s *DescribeImageListResponseBodyData) GetImageRegionList() []*string {
 	return s.ImageRegionList
 }
 
+func (s *DescribeImageListResponseBodyData) GetImageSource() *string {
+	return s.ImageSource
+}
+
 func (s *DescribeImageListResponseBodyData) GetImageType() *string {
 	return s.ImageType
 }
@@ -248,6 +280,18 @@ func (s *DescribeImageListResponseBodyData) GetReleaseTime() *string {
 
 func (s *DescribeImageListResponseBodyData) GetRenderingType() *string {
 	return s.RenderingType
+}
+
+func (s *DescribeImageListResponseBodyData) GetSnapshotAssociated() *bool {
+	return s.SnapshotAssociated
+}
+
+func (s *DescribeImageListResponseBodyData) GetSnapshotId() *string {
+	return s.SnapshotId
+}
+
+func (s *DescribeImageListResponseBodyData) GetSnapshotSizeGb() *int32 {
+	return s.SnapshotSizeGb
 }
 
 func (s *DescribeImageListResponseBodyData) GetStatus() *string {
@@ -303,6 +347,11 @@ func (s *DescribeImageListResponseBodyData) SetImageRegionList(v []*string) *Des
 	return s
 }
 
+func (s *DescribeImageListResponseBodyData) SetImageSource(v string) *DescribeImageListResponseBodyData {
+	s.ImageSource = &v
+	return s
+}
+
 func (s *DescribeImageListResponseBodyData) SetImageType(v string) *DescribeImageListResponseBodyData {
 	s.ImageType = &v
 	return s
@@ -325,6 +374,21 @@ func (s *DescribeImageListResponseBodyData) SetReleaseTime(v string) *DescribeIm
 
 func (s *DescribeImageListResponseBodyData) SetRenderingType(v string) *DescribeImageListResponseBodyData {
 	s.RenderingType = &v
+	return s
+}
+
+func (s *DescribeImageListResponseBodyData) SetSnapshotAssociated(v bool) *DescribeImageListResponseBodyData {
+	s.SnapshotAssociated = &v
+	return s
+}
+
+func (s *DescribeImageListResponseBodyData) SetSnapshotId(v string) *DescribeImageListResponseBodyData {
+	s.SnapshotId = &v
+	return s
+}
+
+func (s *DescribeImageListResponseBodyData) SetSnapshotSizeGb(v int32) *DescribeImageListResponseBodyData {
+	s.SnapshotSizeGb = &v
 	return s
 }
 

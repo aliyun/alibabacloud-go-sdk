@@ -4774,7 +4774,7 @@ func (client *Client) DescribeEdgeMobileAgentPackages(request *DescribeEdgeMobil
 
 // Summary:
 //
-// Queries images.
+// Queries the list of images.
 //
 // @param request - DescribeImageListRequest
 //
@@ -4856,7 +4856,7 @@ func (client *Client) DescribeImageListWithOptions(request *DescribeImageListReq
 
 // Summary:
 //
-// Queries images.
+// Queries the list of images.
 //
 // @param request - DescribeImageListRequest
 //
