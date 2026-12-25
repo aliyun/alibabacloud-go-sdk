@@ -24,7 +24,7 @@ type DescribeLoadBalancerUDPListenerAttributeRequest struct {
 	//
 	// 80
 	ListenerPort *int32 `json:"ListenerPort,omitempty" xml:"ListenerPort,omitempty"`
-	// The ID of the load balancer.
+	// The ID of the load balancing instance.
 	//
 	// This parameter is required.
 	//

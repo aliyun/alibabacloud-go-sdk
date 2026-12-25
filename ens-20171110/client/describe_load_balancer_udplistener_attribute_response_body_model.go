@@ -9,6 +9,14 @@ type iDescribeLoadBalancerUDPListenerAttributeResponseBody interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAclIds(v []*string) *DescribeLoadBalancerUDPListenerAttributeResponseBody
+	GetAclIds() []*string
+	SetAclOpStatus(v string) *DescribeLoadBalancerUDPListenerAttributeResponseBody
+	GetAclOpStatus() *string
+	SetAclStatus(v string) *DescribeLoadBalancerUDPListenerAttributeResponseBody
+	GetAclStatus() *string
+	SetAclType(v string) *DescribeLoadBalancerUDPListenerAttributeResponseBody
+	GetAclType() *string
 	SetBackendServerPort(v int32) *DescribeLoadBalancerUDPListenerAttributeResponseBody
 	GetBackendServerPort() *int32
 	SetBandwidth(v int32) *DescribeLoadBalancerUDPListenerAttributeResponseBody
@@ -46,29 +54,53 @@ type iDescribeLoadBalancerUDPListenerAttributeResponseBody interface {
 }
 
 type DescribeLoadBalancerUDPListenerAttributeResponseBody struct {
-	// The port used by the backend servers. Valid values: **1*	- to **65535**.
+	// The list of access control policy group IDs associated with the listener. Each element is a policy group ID that starts with `lbacl-`.
+	//
+	// example:
+	//
+	// ["lbacl-5l6z7htcvy5hjrrfap2gt9vxb"]
+	AclIds []*string `json:"AclIds,omitempty" xml:"AclIds,omitempty" type:"Repeated"`
+	// The synchronization status of the ACL entries associated with the listener. `success`: synchronized. `pending`: pending synchronization. `failed`: synchronization failed. This field does not indicate the result of starting or stopping the listener, or enabling or disabling access control.
+	//
+	// example:
+	//
+	// success
+	AclOpStatus *string `json:"AclOpStatus,omitempty" xml:"AclOpStatus,omitempty"`
+	// Specifies whether access control is enabled for the listener. `on`: enabled. `off`: disabled.
+	//
+	// example:
+	//
+	// on
+	AclStatus *string `json:"AclStatus,omitempty" xml:"AclStatus,omitempty"`
+	// The access control type. `white`: whitelist, which allows only access from sources that match the ACL entries. `black`: blacklist, which denies access from sources that match the ACL entries. This parameter is empty if access control is not configured.
+	//
+	// example:
+	//
+	// white
+	AclType *string `json:"AclType,omitempty" xml:"AclType,omitempty"`
+	// The port used by the backend server of the load balancing instance. Valid values: **1*	- to **65535**.
 	//
 	// example:
 	//
 	// 8080
 	BackendServerPort *int32 `json:"BackendServerPort,omitempty" xml:"BackendServerPort,omitempty"`
-	// The peak bandwidth of the load balancer. A value of -1 indicates that no rate limit is applied.
+	// The peak bandwidth of the load balancing instance. Default value: -1, which indicates that no bandwidth limit is applied.
 	//
 	// example:
 	//
 	// 5
 	Bandwidth *int32 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
-	// The listener name.
+	// The name of the listener.
 	//
 	// example:
 	//
 	// example
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to enable EIP passthrough. Valid values:
+	// Specifies whether to enable EIP pass-through. Valid values:
 	//
-	// - **on**: Enabled.
+	// - **on**: enabled.
 	//
-	// - **off*	- (default): Disabled.
+	// - **off*	- (default): disabled.
 	//
 	// example:
 	//
@@ -80,23 +112,23 @@ type DescribeLoadBalancerUDPListenerAttributeResponseBody struct {
 	//
 	// 500
 	EstablishedTimeout *int32 `json:"EstablishedTimeout,omitempty" xml:"EstablishedTimeout,omitempty"`
-	// Specifies whether to enable health checks. Valid values:
+	// Specifies whether to enable the health check. Valid values:
 	//
-	// - **on**: Enabled.
+	// - **on**: enabled.
 	//
-	// - **off**: Disabled.
+	// - **off**: disabled.
 	//
 	// example:
 	//
 	// on
 	HealthCheck *string `json:"HealthCheck,omitempty" xml:"HealthCheck,omitempty"`
-	// The port used for health checks. Valid values: **1*	- to **65535**. If you do not specify this parameter, the value of `BackendServerPort` is used.
+	// The port used for health checks. Valid values: **1*	- to **65535**. If this parameter is not specified in Settings, the backend service port (BackendServerPort) is used.
 	//
 	// example:
 	//
 	// 8000
 	HealthCheckConnectPort *int32 `json:"HealthCheckConnectPort,omitempty" xml:"HealthCheckConnectPort,omitempty"`
-	// The timeout period for a health check response. If a backend ENS instance does not respond within the specified timeout period, the health check fails.
+	// The timeout period for a health check response. If a backend server does not respond within the specified timeout period, the health check fails.
 	//
 	// - Default value: 5.
 	//
@@ -104,39 +136,37 @@ type DescribeLoadBalancerUDPListenerAttributeResponseBody struct {
 	//
 	// - Unit: seconds.
 	//
-	// > 	- This parameter takes effect only when `HealthCheck` is set to `on`.
+	// > - This parameter takes effect only when HealthCheck is set to on.
 	//
-	// >
-	//
-	// > 	- If the value of `HealthCheckConnectTimeout` is less than the value of `HealthCheckInterval`, the value of `HealthCheckInterval` is used as the timeout period.
+	// > - If the value of HealthCheckConnectTimeout is less than the value of HealthCheckInterval, HealthCheckConnectTimeout is ignored and the timeout period is the value of HealthCheckInterval.
 	//
 	// example:
 	//
 	// 100
 	HealthCheckConnectTimeout *int32 `json:"HealthCheckConnectTimeout,omitempty" xml:"HealthCheckConnectTimeout,omitempty"`
-	// The response string for UDP health checks. The string can contain only letters and digits and can be up to 64 characters in length.
+	// The response string for UDP listener health checks. The string can contain only letters and digits, and can be up to 64 characters in length.
 	//
 	// example:
 	//
 	// ok
 	HealthCheckExp *string `json:"HealthCheckExp,omitempty" xml:"HealthCheckExp,omitempty"`
-	// The interval between health checks. Valid values: **1*	- to **50**. Unit: seconds.
+	// The interval between two consecutive health checks. Valid values: **1*	- to **50**. Unit: seconds.
 	//
-	// > This parameter takes effect only when `HealthCheck` is set to `on`.
+	// > This parameter takes effect only when HealthCheck is set to on.
 	//
 	// example:
 	//
 	// 5
 	HealthCheckInterval *int32 `json:"HealthCheckInterval,omitempty" xml:"HealthCheckInterval,omitempty"`
-	// The request string for UDP health checks. The string can contain only letters and digits and can be up to 64 characters in length.
+	// The request string for UDP listener health checks. The string can contain only letters and digits, and can be up to 64 characters in length.
 	//
 	// example:
 	//
 	// hello
 	HealthCheckReq *string `json:"HealthCheckReq,omitempty" xml:"HealthCheckReq,omitempty"`
-	// The number of consecutive successful health checks that must occur before a backend server can be declared healthy. Valid values: **2*	- to **10**.
+	// The number of consecutive successful health checks that must occur before the health check status of a backend server changes from fail to success. Valid values: **2*	- to **10**.
 	//
-	// > This parameter takes effect only when `HealthCheck` is set to `on`.
+	// > This parameter takes effect only when HealthCheck is set to on.
 	//
 	// example:
 	//
@@ -156,19 +186,19 @@ type DescribeLoadBalancerUDPListenerAttributeResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The scheduling algorithm. Valid values:
 	//
-	// - **wrr*	- (Weighted Round Robin): Backend servers with higher weights receive a larger proportion of requests.
+	// - **wrr**: Backend servers with higher weights receive more requests.
 	//
-	// - **wlc*	- (Weighted Least Connections): Requests are distributed based on both the weight and the current connection count of each backend server. If backend servers have the same weight, the server with the fewest connections receives more new requests.
+	// - **wlc**: Requests are distributed based on the weights and actual loads (connections) of backend servers. If the weights are the same, backend servers with fewer connections receive more requests.
 	//
-	// - **rr*	- (Round Robin): Requests are distributed to backend servers sequentially.
+	// - **rr**: Requests are evenly and sequentially distributed to backend servers.
 	//
-	// - **sch*	- (Source IP Hash): Routes requests from the same source IP address to the same backend server by using a consistent hash of the source IP address.
+	// - **sch**: Consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.
 	//
-	// - **tch*	- (4-tuple Hash): Routes packets from the same flow to the same backend server by using a consistent hash of the 4-tuple (source IP address, destination IP address, source port, and destination port).
+	// - **tch**: Consistent hashing based on a 4-tuple (source IP address, destination IP address, source port, and destination port). Requests from the same stream are distributed to the same backend server.
 	//
-	// - **qch*	- (QUIC Connection ID Hash): Uses a consistent hashing algorithm on the QUIC Connection ID to ensure that requests with the same connection ID are always routed to the same backend server.
+	// - **qch**: Consistent hashing based on QUIC connection IDs. Requests with the same QUIC connection ID are distributed to the same backend server.
 	//
-	// - **iqch*	- (iQUIC CID Hash): Uses a consistent hashing algorithm on bytes 2, 3, and 4 of the iQUIC CID. Requests where these three bytes are the same are routed to the same backend server.
+	// - **iqch**: Consistent hashing based on specific three bytes of the iQUIC connection ID. Requests with the same second to fourth bytes are distributed to the same backend server.
 	//
 	// example:
 	//
@@ -190,9 +220,9 @@ type DescribeLoadBalancerUDPListenerAttributeResponseBody struct {
 	//
 	// Stopped
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The number of consecutive failed health checks that must occur before a backend server can be declared unhealthy. Valid values: **2*	- to **10**.
+	// The number of consecutive failed health checks that must occur before the health check status of a backend server changes from success to fail. Valid values: **2*	- to **10**.
 	//
-	// > This parameter takes effect only when `HealthCheck` is set to `on`.
+	// > This parameter takes effect only when HealthCheck is set to on.
 	//
 	// example:
 	//
@@ -206,6 +236,22 @@ func (s DescribeLoadBalancerUDPListenerAttributeResponseBody) String() string {
 
 func (s DescribeLoadBalancerUDPListenerAttributeResponseBody) GoString() string {
 	return s.String()
+}
+
+func (s *DescribeLoadBalancerUDPListenerAttributeResponseBody) GetAclIds() []*string {
+	return s.AclIds
+}
+
+func (s *DescribeLoadBalancerUDPListenerAttributeResponseBody) GetAclOpStatus() *string {
+	return s.AclOpStatus
+}
+
+func (s *DescribeLoadBalancerUDPListenerAttributeResponseBody) GetAclStatus() *string {
+	return s.AclStatus
+}
+
+func (s *DescribeLoadBalancerUDPListenerAttributeResponseBody) GetAclType() *string {
+	return s.AclType
 }
 
 func (s *DescribeLoadBalancerUDPListenerAttributeResponseBody) GetBackendServerPort() *int32 {
@@ -274,6 +320,26 @@ func (s *DescribeLoadBalancerUDPListenerAttributeResponseBody) GetStatus() *stri
 
 func (s *DescribeLoadBalancerUDPListenerAttributeResponseBody) GetUnhealthyThreshold() *int32 {
 	return s.UnhealthyThreshold
+}
+
+func (s *DescribeLoadBalancerUDPListenerAttributeResponseBody) SetAclIds(v []*string) *DescribeLoadBalancerUDPListenerAttributeResponseBody {
+	s.AclIds = v
+	return s
+}
+
+func (s *DescribeLoadBalancerUDPListenerAttributeResponseBody) SetAclOpStatus(v string) *DescribeLoadBalancerUDPListenerAttributeResponseBody {
+	s.AclOpStatus = &v
+	return s
+}
+
+func (s *DescribeLoadBalancerUDPListenerAttributeResponseBody) SetAclStatus(v string) *DescribeLoadBalancerUDPListenerAttributeResponseBody {
+	s.AclStatus = &v
+	return s
+}
+
+func (s *DescribeLoadBalancerUDPListenerAttributeResponseBody) SetAclType(v string) *DescribeLoadBalancerUDPListenerAttributeResponseBody {
+	s.AclType = &v
+	return s
 }
 
 func (s *DescribeLoadBalancerUDPListenerAttributeResponseBody) SetBackendServerPort(v int32) *DescribeLoadBalancerUDPListenerAttributeResponseBody {

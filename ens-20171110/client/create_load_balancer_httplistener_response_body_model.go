@@ -14,7 +14,7 @@ type iCreateLoadBalancerHTTPListenerResponseBody interface {
 }
 
 type CreateLoadBalancerHTTPListenerResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

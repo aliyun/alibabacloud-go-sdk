@@ -9,6 +9,12 @@ type iCreateLoadBalancerHTTPSListenerRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAclIds(v []*string) *CreateLoadBalancerHTTPSListenerRequest
+	GetAclIds() []*string
+	SetAclStatus(v string) *CreateLoadBalancerHTTPSListenerRequest
+	GetAclStatus() *string
+	SetAclType(v string) *CreateLoadBalancerHTTPSListenerRequest
+	GetAclType() *string
 	SetBackendServerPort(v int32) *CreateLoadBalancerHTTPSListenerRequest
 	GetBackendServerPort() *int32
 	SetCookie(v string) *CreateLoadBalancerHTTPSListenerRequest
@@ -58,23 +64,41 @@ type iCreateLoadBalancerHTTPSListenerRequest interface {
 }
 
 type CreateLoadBalancerHTTPSListenerRequest struct {
-	// The backend port that is used by the ELB instance. Valid values: **1*	- to **65535**.
+	// The IDs of the access control policy groups to be associated. This parameter is required when AclStatus is set to on. You must specify 1 to 3 different policy group IDs.
+	//
+	// example:
+	//
+	// ["lbacl-5l6z7htcvy5hjrrfap2gt9vxb"]
+	AclIds []*string `json:"AclIds,omitempty" xml:"AclIds,omitempty" type:"Repeated"`
+	// Specifies whether to enable access control. Valid values: on: enables access control. You must also specify AclType and AclIds. off: disables access control. This is the default value.
+	//
+	// example:
+	//
+	// on
+	AclStatus *string `json:"AclStatus,omitempty" xml:"AclStatus,omitempty"`
+	// The type of access control. Valid values: white: whitelist. Only requests from sources that match the entries in the policy group are allowed. black: blacklist. Requests from sources that match the entries in the policy group are denied. This parameter is required when AclStatus is set to on.
+	//
+	// example:
+	//
+	// white
+	AclType *string `json:"AclType,omitempty" xml:"AclType,omitempty"`
+	// The backend port used by the load balancing instance. Valid values: **1*	- to **65535**.
 	//
 	// example:
 	//
 	// 8080
 	BackendServerPort *int32 `json:"BackendServerPort,omitempty" xml:"BackendServerPort,omitempty"`
-	// The cookie that is configured on the server. The cookie must be **1*	- to **200*	- characters in length and contain only ASCII characters and digits.
+	// The cookie configured on the server. The cookie must be **1*	- to **200*	- characters in length and can contain only ASCII letters and digits.
 	//
-	// > This parameter is required if you set StickySession to on and StickySessionType to server.
+	// > This parameter is required when StickySession is set to on and StickySessionType is set to server.
 	//
 	// example:
 	//
 	// example
 	Cookie *string `json:"Cookie,omitempty" xml:"Cookie,omitempty"`
-	// The timeout period of a cookie. Valid values: **1*	- to **86400**. Unit: seconds.
+	// The timeout period of the cookie. Valid values: **1*	- to **86400**. Unit: seconds.
 	//
-	// > This parameter is required if you set StickySession to on and StickySessionType to insert.
+	// > This parameter is required when StickySession is set to on and StickySessionType is set to insert.
 	//
 	// example:
 	//
@@ -82,23 +106,23 @@ type CreateLoadBalancerHTTPSListenerRequest struct {
 	CookieTimeout *int32 `json:"CookieTimeout,omitempty" xml:"CookieTimeout,omitempty"`
 	// The description of the listener. The description must be **1*	- to **80*	- characters in length.
 	//
-	// > The value cannot start with `http://` or `https://`.
+	// > The description cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
 	// Listener description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The listener port that is used to redirect HTTP requests to HTTPS.
+	// The redirection port used to forward HTTP requests to HTTPS.
 	//
 	// example:
 	//
 	// 443
 	ForwardPort *int32 `json:"ForwardPort,omitempty" xml:"ForwardPort,omitempty"`
-	// Indicates whether the health check feature is enabled. Valid values:
+	// Specifies whether to enable the health check. Valid values:
 	//
-	// - **on**
+	// - **on**: enables the health check.
 	//
-	// - **off**
+	// - **off**: disables the health check.
 	//
 	// This parameter is required.
 	//
@@ -106,113 +130,111 @@ type CreateLoadBalancerHTTPSListenerRequest struct {
 	//
 	// on
 	HealthCheck *string `json:"HealthCheck,omitempty" xml:"HealthCheck,omitempty"`
-	// The port that is used for health checks. Valid values: **1*	- to **65535**. If you leave this parameter empty, the port specified by BackendServerPort is used for health checks.
+	// The port used for the health check. Valid values: **1*	- to **65535**. If you do not set this parameter, the backend service port (BackendServerPort) is used.
 	//
-	// > This parameter takes effect only if you set HealthCheck to on.
+	// > This parameter takes effect only when HealthCheck is set to on.
 	//
 	// example:
 	//
 	// 11
 	HealthCheckConnectPort *int32 `json:"HealthCheckConnectPort,omitempty" xml:"HealthCheckConnectPort,omitempty"`
-	// The domain name that you want to use for health checks.
+	// The domain name used for the health check.
 	//
-	// > This parameter takes effect only if you set HealthCheck to on.
+	// > This parameter takes effect only when HealthCheck is set to on.
 	//
 	// example:
 	//
 	// example.com
 	HealthCheckDomain *string `json:"HealthCheckDomain,omitempty" xml:"HealthCheckDomain,omitempty"`
-	// The HTTP status code for a successful health check. Valid values:
+	// The HTTP status codes that indicate a successful health check. Valid values:
 	//
-	// - **http_2xx*	- (default)
+	// - **http_2xx*	- (default).
 	//
-	// - **http_3xx**
+	// - **http_3xx**.
 	//
-	// - **http_4xx**
+	// - **http_4xx**.
 	//
-	// - **http_5xx**
+	// - **http_5xx**.
 	//
-	// > This parameter takes effect only if you set HealthCheck to on.
+	// > This parameter takes effect only when HealthCheck is set to on.
 	//
 	// example:
 	//
 	// http_2xx
 	HealthCheckHttpCode *string `json:"HealthCheckHttpCode,omitempty" xml:"HealthCheckHttpCode,omitempty"`
-	// The interval at which health checks are performed. Valid values: **1*	- to **50**. Default value: **2**. Unit: seconds.
+	// The interval between two consecutive health checks. Valid values: **1*	- to **50**. Default value: **2**. Unit: seconds.
 	//
-	// > This parameter takes effect only if you set HealthCheck to on.
+	// > This parameter takes effect only when HealthCheck is set to on.
 	//
 	// example:
 	//
 	// 2
 	HealthCheckInterval *int32 `json:"HealthCheckInterval,omitempty" xml:"HealthCheckInterval,omitempty"`
-	// The HTTP request method for health checks. Valid values:
+	// The health check method used for HTTP health checks. Valid values:
 	//
-	// - **head*	- (default): requests the head of the page.
+	// - **head**: requests only the header of the page. This is the default value.
 	//
-	// - **get**: requests the specified part of the page and returns the entity body.
+	// - **get**: requests the specified page information and returns the entity body.
 	//
-	// > This parameter takes effect only if the HealthCheck parameter is set to on.
+	// > This parameter takes effect only when HealthCheck is set to on.
 	//
 	// example:
 	//
 	// head
 	HealthCheckMethod *string `json:"HealthCheckMethod,omitempty" xml:"HealthCheckMethod,omitempty"`
-	// The timeout period of a health check response. If a backend server does not respond within the specified timeout period, the server fails to pass the health check.
+	// The timeout period for receiving a response from a health check. If a backend ENS instance does not respond within the specified timeout period, the health check fails.
 	//
-	// - Default value: 5.
+	// - Default value: 5 seconds.
 	//
 	// - Valid values: **1*	- to **300**.
 	//
 	// - Unit: seconds.
 	//
-	// >
+	// > - This parameter takes effect only when HealthCheck is set to on.
 	//
-	// - This parameter takes effect only if the HealthCheck parameter is set to on.
-	//
-	// - If the value of HealthCheckTimeout is smaller than the value of HealthCheckInterval, the timeout period specified by HealthCheckTimeout becomes invalid, and the value of HealthCheckInterval is used as the timeout period.
+	// > - If the value of HealthCheckTimeout is less than the value of HealthCheckInterval, HealthCheckTimeout is invalid and the timeout period is the value of HealthCheckInterval.
 	//
 	// example:
 	//
 	// 5
 	HealthCheckTimeout *int32 `json:"HealthCheckTimeout,omitempty" xml:"HealthCheckTimeout,omitempty"`
-	// The URI used for health checks. The URI must be **1*	- to **80*	- characters in length.
+	// The URI used for the health check. The URI must be **1*	- to **80*	- characters in length.
 	//
-	// > A URL must start with a forward slash (`/`) but cannot contain only forward slashes (`/`).
+	// > The URI cannot be only `/`, but must start with `/`.
 	//
 	// example:
 	//
 	// /checkpreload.htm
 	HealthCheckURI *string `json:"HealthCheckURI,omitempty" xml:"HealthCheckURI,omitempty"`
-	// The number of consecutive successful health checks that must occur before an unhealthy and inaccessible backend server is declared healthy and accessible. Valid values: **2*	- to **10**. Default value: **3**.
+	// The number of consecutive successful health checks required to change the health check status of a backend server from fail (unreachable) to success (reachable). Valid values: **2*	- to **10**. Default value: **3**.
 	//
-	// > This parameter takes effect only if you set HealthCheck to on.
+	// > This parameter takes effect only when HealthCheck is set to on.
 	//
 	// example:
 	//
 	// 3
 	HealthyThreshold *int32 `json:"HealthyThreshold,omitempty" xml:"HealthyThreshold,omitempty"`
-	// The timeout period for idle connections. Default value: 15. Valid values: **1*	- to **60**. Unit: seconds.
+	// The idle connection timeout period. Default value: 15 seconds. Valid values: **1*	- to **60**. Unit: seconds.
 	//
-	// > If no request is received within the specified timeout period, ELB closes the connection. When another request is received, ELB establishes a new connection.
+	// > If there is no access request within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request arrives.
 	//
 	// example:
 	//
 	// 15
 	IdleTimeout *int32 `json:"IdleTimeout,omitempty" xml:"IdleTimeout,omitempty"`
-	// Specifies whether to enable redirection from HTTP to HTTPS. Valid values:
+	// Specifies whether to enable HTTP-to-HTTPS forwarding. Valid values:
 	//
-	// - **on**
+	// - **on**: enables HTTP-to-HTTPS forwarding.
 	//
-	// - **off*	- (default)
+	// - **off**: disables HTTP-to-HTTPS forwarding. This is the default value.
 	//
 	// example:
 	//
 	// off
 	ListenerForward *string `json:"ListenerForward,omitempty" xml:"ListenerForward,omitempty"`
-	// The listening port that is used by Edge Load Balancer (ELB) to receive requests and forward the requests to backend servers. Valid values: **1*	- to **65535**.
+	// The listening port that receives requests and forwards them to backend servers. Valid values: **1*	- to **65535**.
 	//
-	// > We recommend that you use port 443 for HTTPS.
+	// > Port 443 is recommended for HTTPS.
 	//
 	// This parameter is required.
 	//
@@ -220,7 +242,7 @@ type CreateLoadBalancerHTTPSListenerRequest struct {
 	//
 	// 8080
 	ListenerPort *int32 `json:"ListenerPort,omitempty" xml:"ListenerPort,omitempty"`
-	// The ID of the Edge Load Balancer (ELB) instance.
+	// The ID of the load balancing instance.
 	//
 	// This parameter is required.
 	//
@@ -228,9 +250,9 @@ type CreateLoadBalancerHTTPSListenerRequest struct {
 	//
 	// lb-5s8w63yydi59w7klaikam****
 	LoadBalancerId *string `json:"LoadBalancerId,omitempty" xml:"LoadBalancerId,omitempty"`
-	// The timeout period of requests. Default value: 60. Valid values: **1*	- to **180**. Unit: seconds.
+	// The request timeout period. Default value: 60 seconds. Valid values: **1*	- to **180**. Unit: seconds.
 	//
-	// > If no response is received from the backend server within the specified timeout period, ELB returns an HTTP 504 error code to the client.
+	// > If there is no response from the backend server within the timeout period, load balancing stops waiting and returns an HTTP 504 error code to the client.
 	//
 	// example:
 	//
@@ -238,17 +260,17 @@ type CreateLoadBalancerHTTPSListenerRequest struct {
 	RequestTimeout *int32 `json:"RequestTimeout,omitempty" xml:"RequestTimeout,omitempty"`
 	// The scheduling algorithm. Valid values:
 	//
-	// - **wrr*	- (default): Backend servers with higher weights receive more requests than backend servers with lower weights.
+	// - **wrr*	- (default): Backend servers with higher weights receive more requests.
 	//
-	// - **wlc**: Requests are distributed based on the weight and load of each backend server. The load refers to the number of connections on a backend server. If two backend servers have the same weight, the backend server that has fewer connections receives more requests.
+	// - **wlc**: Requests are distributed based on the weights and actual loads (connections) of backend servers. If weights are the same, backend servers with fewer connections receive more requests.
 	//
-	// - **rr**: Requests are distributed to backend servers in sequence.
+	// - **rr**: Requests are evenly and sequentially distributed to backend servers.
 	//
-	// - **sch**: consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.
+	// - **sch**: Consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.
 	//
-	// - **qch**: consistent hashing based on QUIC connection IDs (CIDs). Requests that contain the same QUIC CID are distributed to the same backend server.
+	// - **qch**: Consistent hashing based on QUIC Connection IDs. Requests with the same QUIC Connection ID are distributed to the same backend server.
 	//
-	// - **iqch**: consistent hashing based on three specific bytes of iQUIC CIDs. Requests with the same second, third, and fourth bytes are distributed to the same backend server.
+	// - **iqch**: Consistent hashing based on specific three bytes of the iQUIC CID. Requests with the same second to fourth bytes are distributed to the same backend server.
 	//
 	// example:
 	//
@@ -256,27 +278,29 @@ type CreateLoadBalancerHTTPSListenerRequest struct {
 	Scheduler *string `json:"Scheduler,omitempty" xml:"Scheduler,omitempty"`
 	// The ID of the server certificate.
 	//
+	// The certificate must be uploaded to a service that supports certificate management to obtain the ID. You can upload the server certificate by calling UploadServerCertificate in the load balancing (SLB) console, or upload the certificate in Certificate Management Service (CAS) to obtain the CertId. ENS does not provide certificate management operations.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 60276**
 	ServerCertificateId *string `json:"ServerCertificateId,omitempty" xml:"ServerCertificateId,omitempty"`
-	// The method that is used to handle cookies. Valid values:
+	// The method used to handle cookies. Valid values:
 	//
-	// - **insert**: inserts a cookie. ELB inserts a session cookie (SERVERID) into the first HTTP or HTTPS response that is sent to a client. Subsequent requests to ELB carry this cookie, and ELB determines the destination servers of the requests based on the cookies.
+	// - **insert**: inserts a cookie. When a client accesses load balancing for the first time, load balancing inserts a cookie (SERVERID) into the HTTP or HTTPS response. When the client accesses load balancing again with this cookie, load balancing forwards the request to the previously recorded backend server.
 	//
-	// - **server**: rewrites the original cookie. SLB rewrites the custom cookies in requests from a client. Subsequent requests from the client that carry the new cookie are forwarded to the same backend server as the first request.
+	// - **server**: rewrites a cookie. When load balancing detects a user-defined cookie, it rewrites the original cookie. When the client accesses load balancing again with the new cookie, load balancing forwards the request to the previously recorded backend server.
 	//
-	// > This parameter is required when the StickySession parameter is set to on.
+	// > This parameter is required when StickySession is set to on.
 	//
 	// example:
 	//
 	// insert
 	StickySessionType *string `json:"StickySessionType,omitempty" xml:"StickySessionType,omitempty"`
-	// The number of consecutive failed health checks that must occur before a healthy and accessible backend server is declared unhealthy and inaccessible. Valid values: **2*	- to **10**. Default value: **3**.
+	// The number of consecutive failed health checks required to change the health check status of a backend server from success (reachable) to fail (unreachable). Valid values: **2*	- to **10**. Default value: **3**.
 	//
-	// > This parameter takes effect only if you set HealthCheck to on.
+	// > This parameter takes effect only when HealthCheck is set to on.
 	//
 	// example:
 	//
@@ -290,6 +314,18 @@ func (s CreateLoadBalancerHTTPSListenerRequest) String() string {
 
 func (s CreateLoadBalancerHTTPSListenerRequest) GoString() string {
 	return s.String()
+}
+
+func (s *CreateLoadBalancerHTTPSListenerRequest) GetAclIds() []*string {
+	return s.AclIds
+}
+
+func (s *CreateLoadBalancerHTTPSListenerRequest) GetAclStatus() *string {
+	return s.AclStatus
+}
+
+func (s *CreateLoadBalancerHTTPSListenerRequest) GetAclType() *string {
+	return s.AclType
 }
 
 func (s *CreateLoadBalancerHTTPSListenerRequest) GetBackendServerPort() *int32 {
@@ -382,6 +418,21 @@ func (s *CreateLoadBalancerHTTPSListenerRequest) GetStickySessionType() *string 
 
 func (s *CreateLoadBalancerHTTPSListenerRequest) GetUnhealthyThreshold() *int32 {
 	return s.UnhealthyThreshold
+}
+
+func (s *CreateLoadBalancerHTTPSListenerRequest) SetAclIds(v []*string) *CreateLoadBalancerHTTPSListenerRequest {
+	s.AclIds = v
+	return s
+}
+
+func (s *CreateLoadBalancerHTTPSListenerRequest) SetAclStatus(v string) *CreateLoadBalancerHTTPSListenerRequest {
+	s.AclStatus = &v
+	return s
+}
+
+func (s *CreateLoadBalancerHTTPSListenerRequest) SetAclType(v string) *CreateLoadBalancerHTTPSListenerRequest {
+	s.AclType = &v
+	return s
 }
 
 func (s *CreateLoadBalancerHTTPSListenerRequest) SetBackendServerPort(v int32) *CreateLoadBalancerHTTPSListenerRequest {

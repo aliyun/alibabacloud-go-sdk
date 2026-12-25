@@ -9,6 +9,14 @@ type iDescribeLoadBalancerTCPListenerAttributeResponseBody interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAclIds(v []*string) *DescribeLoadBalancerTCPListenerAttributeResponseBody
+	GetAclIds() []*string
+	SetAclOpStatus(v string) *DescribeLoadBalancerTCPListenerAttributeResponseBody
+	GetAclOpStatus() *string
+	SetAclStatus(v string) *DescribeLoadBalancerTCPListenerAttributeResponseBody
+	GetAclStatus() *string
+	SetAclType(v string) *DescribeLoadBalancerTCPListenerAttributeResponseBody
+	GetAclType() *string
 	SetBackendServerPort(v int32) *DescribeLoadBalancerTCPListenerAttributeResponseBody
 	GetBackendServerPort() *int32
 	SetBandwidth(v int32) *DescribeLoadBalancerTCPListenerAttributeResponseBody
@@ -52,6 +60,30 @@ type iDescribeLoadBalancerTCPListenerAttributeResponseBody interface {
 }
 
 type DescribeLoadBalancerTCPListenerAttributeResponseBody struct {
+	// The list of access control policy group IDs associated with the listener. Each element is a policy group ID that starts with `lbacl-`.
+	//
+	// example:
+	//
+	// ["lbacl-5l6z7htcvy5hjrrfap2gt9vxb"]
+	AclIds []*string `json:"AclIds,omitempty" xml:"AclIds,omitempty" type:"Repeated"`
+	// The synchronization status of the ACL entries associated with the listener. Valid values: `success`: synchronized; `pending`: pending synchronization; `failed`: synchronization failed. This field does not indicate the result of starting or stopping the listener, or enabling or disabling access control.
+	//
+	// example:
+	//
+	// success
+	AclOpStatus *string `json:"AclOpStatus,omitempty" xml:"AclOpStatus,omitempty"`
+	// Specifies whether access control is enabled for the listener. Valid values: `on`: enabled; `off`: disabled.
+	//
+	// example:
+	//
+	// on
+	AclStatus *string `json:"AclStatus,omitempty" xml:"AclStatus,omitempty"`
+	// The access control type. Valid values: `white`: whitelist, which allows only access from sources that match the policy group entries; `black`: blacklist, which denies access from sources that match the policy group entries. This field is empty if not configured.
+	//
+	// example:
+	//
+	// white
+	AclType *string `json:"AclType,omitempty" xml:"AclType,omitempty"`
 	// The port used by the backend server of the load balancing instance. Valid values: **1*	- to **65535**.
 	//
 	// example:
@@ -252,6 +284,22 @@ func (s DescribeLoadBalancerTCPListenerAttributeResponseBody) GoString() string 
 	return s.String()
 }
 
+func (s *DescribeLoadBalancerTCPListenerAttributeResponseBody) GetAclIds() []*string {
+	return s.AclIds
+}
+
+func (s *DescribeLoadBalancerTCPListenerAttributeResponseBody) GetAclOpStatus() *string {
+	return s.AclOpStatus
+}
+
+func (s *DescribeLoadBalancerTCPListenerAttributeResponseBody) GetAclStatus() *string {
+	return s.AclStatus
+}
+
+func (s *DescribeLoadBalancerTCPListenerAttributeResponseBody) GetAclType() *string {
+	return s.AclType
+}
+
 func (s *DescribeLoadBalancerTCPListenerAttributeResponseBody) GetBackendServerPort() *int32 {
 	return s.BackendServerPort
 }
@@ -330,6 +378,26 @@ func (s *DescribeLoadBalancerTCPListenerAttributeResponseBody) GetStatus() *stri
 
 func (s *DescribeLoadBalancerTCPListenerAttributeResponseBody) GetUnhealthyThreshold() *int32 {
 	return s.UnhealthyThreshold
+}
+
+func (s *DescribeLoadBalancerTCPListenerAttributeResponseBody) SetAclIds(v []*string) *DescribeLoadBalancerTCPListenerAttributeResponseBody {
+	s.AclIds = v
+	return s
+}
+
+func (s *DescribeLoadBalancerTCPListenerAttributeResponseBody) SetAclOpStatus(v string) *DescribeLoadBalancerTCPListenerAttributeResponseBody {
+	s.AclOpStatus = &v
+	return s
+}
+
+func (s *DescribeLoadBalancerTCPListenerAttributeResponseBody) SetAclStatus(v string) *DescribeLoadBalancerTCPListenerAttributeResponseBody {
+	s.AclStatus = &v
+	return s
+}
+
+func (s *DescribeLoadBalancerTCPListenerAttributeResponseBody) SetAclType(v string) *DescribeLoadBalancerTCPListenerAttributeResponseBody {
+	s.AclType = &v
+	return s
 }
 
 func (s *DescribeLoadBalancerTCPListenerAttributeResponseBody) SetBackendServerPort(v int32) *DescribeLoadBalancerTCPListenerAttributeResponseBody {

@@ -2697,23 +2697,41 @@ func (client *Client) CreateLoadBalancerWithContext(ctx context.Context, request
 //
 // Description:
 //
-// - up to 100 times per second per account.
+// - API call rate: 100 calls per second.
 //
-// - up to 10 times per second per user.
+// - API call rate per user: 10 calls per second.
 //
-// @param request - CreateLoadBalancerHTTPListenerRequest
+// @param tmpReq - CreateLoadBalancerHTTPListenerRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateLoadBalancerHTTPListenerResponse
-func (client *Client) CreateLoadBalancerHTTPListenerWithContext(ctx context.Context, request *CreateLoadBalancerHTTPListenerRequest, runtime *dara.RuntimeOptions) (_result *CreateLoadBalancerHTTPListenerResponse, _err error) {
+func (client *Client) CreateLoadBalancerHTTPListenerWithContext(ctx context.Context, tmpReq *CreateLoadBalancerHTTPListenerRequest, runtime *dara.RuntimeOptions) (_result *CreateLoadBalancerHTTPListenerResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &CreateLoadBalancerHTTPListenerShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AclIds) {
+		request.AclIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, dara.String("AclIds"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.AclIdsShrink) {
+		query["AclIds"] = request.AclIdsShrink
+	}
+
+	if !dara.IsNil(request.AclStatus) {
+		query["AclStatus"] = request.AclStatus
+	}
+
+	if !dara.IsNil(request.AclType) {
+		query["AclType"] = request.AclType
+	}
+
 	if !dara.IsNil(request.BackendServerPort) {
 		query["BackendServerPort"] = request.BackendServerPort
 	}
@@ -2823,23 +2841,41 @@ func (client *Client) CreateLoadBalancerHTTPListenerWithContext(ctx context.Cont
 //
 // Description:
 //
-// - up to 100 times per second per account.
+// - API call frequency: 100 calls per second.
 //
-// - up to 10 times per second per user.
+// - Call frequency per user: 10 calls per second.
 //
-// @param request - CreateLoadBalancerHTTPSListenerRequest
+// @param tmpReq - CreateLoadBalancerHTTPSListenerRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateLoadBalancerHTTPSListenerResponse
-func (client *Client) CreateLoadBalancerHTTPSListenerWithContext(ctx context.Context, request *CreateLoadBalancerHTTPSListenerRequest, runtime *dara.RuntimeOptions) (_result *CreateLoadBalancerHTTPSListenerResponse, _err error) {
+func (client *Client) CreateLoadBalancerHTTPSListenerWithContext(ctx context.Context, tmpReq *CreateLoadBalancerHTTPSListenerRequest, runtime *dara.RuntimeOptions) (_result *CreateLoadBalancerHTTPSListenerResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &CreateLoadBalancerHTTPSListenerShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AclIds) {
+		request.AclIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, dara.String("AclIds"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.AclIdsShrink) {
+		query["AclIds"] = request.AclIdsShrink
+	}
+
+	if !dara.IsNil(request.AclStatus) {
+		query["AclStatus"] = request.AclStatus
+	}
+
+	if !dara.IsNil(request.AclType) {
+		query["AclType"] = request.AclType
+	}
+
 	if !dara.IsNil(request.BackendServerPort) {
 		query["BackendServerPort"] = request.BackendServerPort
 	}
@@ -2957,27 +2993,45 @@ func (client *Client) CreateLoadBalancerHTTPSListenerWithContext(ctx context.Con
 
 // Summary:
 //
-// To create a TCP listener, call `CreateLoadBalancerTCPListener`.
+// Creates a TCP listener.
 //
 // Description:
 //
-// - API call rate: 100 requests per second.
+// - API call rate: 100 calls per second.
 //
-// - Per-user call rate: 10 requests per second.
+// - Call rate per user: 10 calls per second.
 //
-// @param request - CreateLoadBalancerTCPListenerRequest
+// @param tmpReq - CreateLoadBalancerTCPListenerRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateLoadBalancerTCPListenerResponse
-func (client *Client) CreateLoadBalancerTCPListenerWithContext(ctx context.Context, request *CreateLoadBalancerTCPListenerRequest, runtime *dara.RuntimeOptions) (_result *CreateLoadBalancerTCPListenerResponse, _err error) {
+func (client *Client) CreateLoadBalancerTCPListenerWithContext(ctx context.Context, tmpReq *CreateLoadBalancerTCPListenerRequest, runtime *dara.RuntimeOptions) (_result *CreateLoadBalancerTCPListenerResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &CreateLoadBalancerTCPListenerShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AclIds) {
+		request.AclIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, dara.String("AclIds"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.AclIdsShrink) {
+		query["AclIds"] = request.AclIdsShrink
+	}
+
+	if !dara.IsNil(request.AclStatus) {
+		query["AclStatus"] = request.AclStatus
+	}
+
+	if !dara.IsNil(request.AclType) {
+		query["AclType"] = request.AclType
+	}
+
 	if !dara.IsNil(request.BackendServerPort) {
 		query["BackendServerPort"] = request.BackendServerPort
 	}
@@ -3079,19 +3133,37 @@ func (client *Client) CreateLoadBalancerTCPListenerWithContext(ctx context.Conte
 //
 // - Per-user call rate: 10 calls per second.
 //
-// @param request - CreateLoadBalancerUDPListenerRequest
+// @param tmpReq - CreateLoadBalancerUDPListenerRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateLoadBalancerUDPListenerResponse
-func (client *Client) CreateLoadBalancerUDPListenerWithContext(ctx context.Context, request *CreateLoadBalancerUDPListenerRequest, runtime *dara.RuntimeOptions) (_result *CreateLoadBalancerUDPListenerResponse, _err error) {
+func (client *Client) CreateLoadBalancerUDPListenerWithContext(ctx context.Context, tmpReq *CreateLoadBalancerUDPListenerRequest, runtime *dara.RuntimeOptions) (_result *CreateLoadBalancerUDPListenerResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &CreateLoadBalancerUDPListenerShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AclIds) {
+		request.AclIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, dara.String("AclIds"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.AclIdsShrink) {
+		query["AclIds"] = request.AclIdsShrink
+	}
+
+	if !dara.IsNil(request.AclStatus) {
+		query["AclStatus"] = request.AclStatus
+	}
+
+	if !dara.IsNil(request.AclType) {
+		query["AclType"] = request.AclType
+	}
+
 	if !dara.IsNil(request.BackendServerPort) {
 		query["BackendServerPort"] = request.BackendServerPort
 	}
@@ -9727,13 +9799,13 @@ func (client *Client) DescribeLoadBalancerTCPListenerAttributeWithContext(ctx co
 
 // Summary:
 //
-// Call `DescribeLoadBalancerUDPListenerAttribute` to get a UDP listener\\"s configuration.
+// Queries the configuration of a UDP listener.
 //
 // Description:
 //
-// - API rate limit: 100 requests per second (RPS).
+// - API call rate limit: 100 calls per second.
 //
-// - Per-user rate limit: 10 RPS.
+// - Rate limit per user: 10 calls per second.
 //
 // @param request - DescribeLoadBalancerUDPListenerAttributeRequest
 //
@@ -17481,19 +17553,37 @@ func (client *Client) SetBackendServersWithContext(ctx context.Context, tmpReq *
 //
 // - Per-user call frequency: 10 calls per second.
 //
-// @param request - SetLoadBalancerHTTPListenerAttributeRequest
+// @param tmpReq - SetLoadBalancerHTTPListenerAttributeRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return SetLoadBalancerHTTPListenerAttributeResponse
-func (client *Client) SetLoadBalancerHTTPListenerAttributeWithContext(ctx context.Context, request *SetLoadBalancerHTTPListenerAttributeRequest, runtime *dara.RuntimeOptions) (_result *SetLoadBalancerHTTPListenerAttributeResponse, _err error) {
+func (client *Client) SetLoadBalancerHTTPListenerAttributeWithContext(ctx context.Context, tmpReq *SetLoadBalancerHTTPListenerAttributeRequest, runtime *dara.RuntimeOptions) (_result *SetLoadBalancerHTTPListenerAttributeResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &SetLoadBalancerHTTPListenerAttributeShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AclIds) {
+		request.AclIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, dara.String("AclIds"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.AclIdsShrink) {
+		query["AclIds"] = request.AclIdsShrink
+	}
+
+	if !dara.IsNil(request.AclStatus) {
+		query["AclStatus"] = request.AclStatus
+	}
+
+	if !dara.IsNil(request.AclType) {
+		query["AclType"] = request.AclType
+	}
+
 	if !dara.IsNil(request.Description) {
 		query["Description"] = request.Description
 	}
@@ -17595,19 +17685,37 @@ func (client *Client) SetLoadBalancerHTTPListenerAttributeWithContext(ctx contex
 //
 // - Rate limit per user: 10 calls per second.
 //
-// @param request - SetLoadBalancerHTTPSListenerAttributeRequest
+// @param tmpReq - SetLoadBalancerHTTPSListenerAttributeRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return SetLoadBalancerHTTPSListenerAttributeResponse
-func (client *Client) SetLoadBalancerHTTPSListenerAttributeWithContext(ctx context.Context, request *SetLoadBalancerHTTPSListenerAttributeRequest, runtime *dara.RuntimeOptions) (_result *SetLoadBalancerHTTPSListenerAttributeResponse, _err error) {
+func (client *Client) SetLoadBalancerHTTPSListenerAttributeWithContext(ctx context.Context, tmpReq *SetLoadBalancerHTTPSListenerAttributeRequest, runtime *dara.RuntimeOptions) (_result *SetLoadBalancerHTTPSListenerAttributeResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &SetLoadBalancerHTTPSListenerAttributeShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AclIds) {
+		request.AclIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, dara.String("AclIds"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.AclIdsShrink) {
+		query["AclIds"] = request.AclIdsShrink
+	}
+
+	if !dara.IsNil(request.AclStatus) {
+		query["AclStatus"] = request.AclStatus
+	}
+
+	if !dara.IsNil(request.AclType) {
+		query["AclType"] = request.AclType
+	}
+
 	if !dara.IsNil(request.Description) {
 		query["Description"] = request.Description
 	}
@@ -17763,19 +17871,37 @@ func (client *Client) SetLoadBalancerStatusWithContext(ctx context.Context, requ
 //
 // - Rate limit per user: 10 calls per second.
 //
-// @param request - SetLoadBalancerTCPListenerAttributeRequest
+// @param tmpReq - SetLoadBalancerTCPListenerAttributeRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return SetLoadBalancerTCPListenerAttributeResponse
-func (client *Client) SetLoadBalancerTCPListenerAttributeWithContext(ctx context.Context, request *SetLoadBalancerTCPListenerAttributeRequest, runtime *dara.RuntimeOptions) (_result *SetLoadBalancerTCPListenerAttributeResponse, _err error) {
+func (client *Client) SetLoadBalancerTCPListenerAttributeWithContext(ctx context.Context, tmpReq *SetLoadBalancerTCPListenerAttributeRequest, runtime *dara.RuntimeOptions) (_result *SetLoadBalancerTCPListenerAttributeResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &SetLoadBalancerTCPListenerAttributeShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AclIds) {
+		request.AclIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, dara.String("AclIds"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.AclIdsShrink) {
+		query["AclIds"] = request.AclIdsShrink
+	}
+
+	if !dara.IsNil(request.AclStatus) {
+		query["AclStatus"] = request.AclStatus
+	}
+
+	if !dara.IsNil(request.AclType) {
+		query["AclType"] = request.AclType
+	}
+
 	if !dara.IsNil(request.BackendServerPort) {
 		query["BackendServerPort"] = request.BackendServerPort
 	}
@@ -17877,19 +18003,37 @@ func (client *Client) SetLoadBalancerTCPListenerAttributeWithContext(ctx context
 //
 // - Call rate per user: 10 calls per second.
 //
-// @param request - SetLoadBalancerUDPListenerAttributeRequest
+// @param tmpReq - SetLoadBalancerUDPListenerAttributeRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return SetLoadBalancerUDPListenerAttributeResponse
-func (client *Client) SetLoadBalancerUDPListenerAttributeWithContext(ctx context.Context, request *SetLoadBalancerUDPListenerAttributeRequest, runtime *dara.RuntimeOptions) (_result *SetLoadBalancerUDPListenerAttributeResponse, _err error) {
+func (client *Client) SetLoadBalancerUDPListenerAttributeWithContext(ctx context.Context, tmpReq *SetLoadBalancerUDPListenerAttributeRequest, runtime *dara.RuntimeOptions) (_result *SetLoadBalancerUDPListenerAttributeResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &SetLoadBalancerUDPListenerAttributeShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AclIds) {
+		request.AclIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AclIds, dara.String("AclIds"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.AclIdsShrink) {
+		query["AclIds"] = request.AclIdsShrink
+	}
+
+	if !dara.IsNil(request.AclStatus) {
+		query["AclStatus"] = request.AclStatus
+	}
+
+	if !dara.IsNil(request.AclType) {
+		query["AclType"] = request.AclType
+	}
+
 	if !dara.IsNil(request.BackendServerPort) {
 		query["BackendServerPort"] = request.BackendServerPort
 	}

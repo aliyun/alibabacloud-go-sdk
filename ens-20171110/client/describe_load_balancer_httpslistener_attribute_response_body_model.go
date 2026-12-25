@@ -9,6 +9,14 @@ type iDescribeLoadBalancerHTTPSListenerAttributeResponseBody interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAclIds(v []*string) *DescribeLoadBalancerHTTPSListenerAttributeResponseBody
+	GetAclIds() []*string
+	SetAclOpStatus(v string) *DescribeLoadBalancerHTTPSListenerAttributeResponseBody
+	GetAclOpStatus() *string
+	SetAclStatus(v string) *DescribeLoadBalancerHTTPSListenerAttributeResponseBody
+	GetAclStatus() *string
+	SetAclType(v string) *DescribeLoadBalancerHTTPSListenerAttributeResponseBody
+	GetAclType() *string
 	SetBackendServerPort(v int32) *DescribeLoadBalancerHTTPSListenerAttributeResponseBody
 	GetBackendServerPort() *int32
 	SetBandwidth(v int32) *DescribeLoadBalancerHTTPSListenerAttributeResponseBody
@@ -56,6 +64,30 @@ type iDescribeLoadBalancerHTTPSListenerAttributeResponseBody interface {
 }
 
 type DescribeLoadBalancerHTTPSListenerAttributeResponseBody struct {
+	// The list of access control policy group IDs associated with the listener. Each element is a policy group ID that starts with `lbacl-`.
+	//
+	// example:
+	//
+	// ["lbacl-5l6z7htcvy5hjrrfap2gt9vxb"]
+	AclIds []*string `json:"AclIds,omitempty" xml:"AclIds,omitempty" type:"Repeated"`
+	// The synchronization status of the ACL entries associated with the listener. Valid values: `success`: synchronized. `pending`: pending synchronization. `failed`: synchronization failed. This field does not indicate the result of starting or stopping the listener or enabling or disabling access control.
+	//
+	// example:
+	//
+	// success
+	AclOpStatus *string `json:"AclOpStatus,omitempty" xml:"AclOpStatus,omitempty"`
+	// Indicates whether access control is enabled for the listener. Valid values: `on`: enabled. `off`: disabled.
+	//
+	// example:
+	//
+	// on
+	AclStatus *string `json:"AclStatus,omitempty" xml:"AclStatus,omitempty"`
+	// The access control type. Valid values: `white`: whitelist. Only access from sources that match the policy group entries is allowed. `black`: blacklist. Access from sources that match the policy group entries is denied. This field is empty if not configured.
+	//
+	// example:
+	//
+	// white
+	AclType *string `json:"AclType,omitempty" xml:"AclType,omitempty"`
 	// The port used by the backend server of the load balancer instance. Valid values: **1*	- to **65535**.
 	//
 	// example:
@@ -272,6 +304,22 @@ func (s DescribeLoadBalancerHTTPSListenerAttributeResponseBody) GoString() strin
 	return s.String()
 }
 
+func (s *DescribeLoadBalancerHTTPSListenerAttributeResponseBody) GetAclIds() []*string {
+	return s.AclIds
+}
+
+func (s *DescribeLoadBalancerHTTPSListenerAttributeResponseBody) GetAclOpStatus() *string {
+	return s.AclOpStatus
+}
+
+func (s *DescribeLoadBalancerHTTPSListenerAttributeResponseBody) GetAclStatus() *string {
+	return s.AclStatus
+}
+
+func (s *DescribeLoadBalancerHTTPSListenerAttributeResponseBody) GetAclType() *string {
+	return s.AclType
+}
+
 func (s *DescribeLoadBalancerHTTPSListenerAttributeResponseBody) GetBackendServerPort() *int32 {
 	return s.BackendServerPort
 }
@@ -358,6 +406,26 @@ func (s *DescribeLoadBalancerHTTPSListenerAttributeResponseBody) GetStatus() *st
 
 func (s *DescribeLoadBalancerHTTPSListenerAttributeResponseBody) GetUnhealthyThreshold() *int32 {
 	return s.UnhealthyThreshold
+}
+
+func (s *DescribeLoadBalancerHTTPSListenerAttributeResponseBody) SetAclIds(v []*string) *DescribeLoadBalancerHTTPSListenerAttributeResponseBody {
+	s.AclIds = v
+	return s
+}
+
+func (s *DescribeLoadBalancerHTTPSListenerAttributeResponseBody) SetAclOpStatus(v string) *DescribeLoadBalancerHTTPSListenerAttributeResponseBody {
+	s.AclOpStatus = &v
+	return s
+}
+
+func (s *DescribeLoadBalancerHTTPSListenerAttributeResponseBody) SetAclStatus(v string) *DescribeLoadBalancerHTTPSListenerAttributeResponseBody {
+	s.AclStatus = &v
+	return s
+}
+
+func (s *DescribeLoadBalancerHTTPSListenerAttributeResponseBody) SetAclType(v string) *DescribeLoadBalancerHTTPSListenerAttributeResponseBody {
+	s.AclType = &v
+	return s
 }
 
 func (s *DescribeLoadBalancerHTTPSListenerAttributeResponseBody) SetBackendServerPort(v int32) *DescribeLoadBalancerHTTPSListenerAttributeResponseBody {

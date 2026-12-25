@@ -9,6 +9,12 @@ type iCreateLoadBalancerUDPListenerRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAclIds(v []*string) *CreateLoadBalancerUDPListenerRequest
+	GetAclIds() []*string
+	SetAclStatus(v string) *CreateLoadBalancerUDPListenerRequest
+	GetAclStatus() *string
+	SetAclType(v string) *CreateLoadBalancerUDPListenerRequest
+	GetAclType() *string
 	SetBackendServerPort(v int32) *CreateLoadBalancerUDPListenerRequest
 	GetBackendServerPort() *int32
 	SetDescription(v string) *CreateLoadBalancerUDPListenerRequest
@@ -40,6 +46,18 @@ type iCreateLoadBalancerUDPListenerRequest interface {
 }
 
 type CreateLoadBalancerUDPListenerRequest struct {
+	// example:
+	//
+	// ["lbacl-5l6z7htcvy5hjrrfap2gt9vxb"]
+	AclIds []*string `json:"AclIds,omitempty" xml:"AclIds,omitempty" type:"Repeated"`
+	// example:
+	//
+	// on
+	AclStatus *string `json:"AclStatus,omitempty" xml:"AclStatus,omitempty"`
+	// example:
+	//
+	// white
+	AclType *string `json:"AclType,omitempty" xml:"AclType,omitempty"`
 	// The port used by the backend servers. Valid values: **1*	- to **65535**.
 	//
 	// example:
@@ -168,6 +186,18 @@ func (s CreateLoadBalancerUDPListenerRequest) GoString() string {
 	return s.String()
 }
 
+func (s *CreateLoadBalancerUDPListenerRequest) GetAclIds() []*string {
+	return s.AclIds
+}
+
+func (s *CreateLoadBalancerUDPListenerRequest) GetAclStatus() *string {
+	return s.AclStatus
+}
+
+func (s *CreateLoadBalancerUDPListenerRequest) GetAclType() *string {
+	return s.AclType
+}
+
 func (s *CreateLoadBalancerUDPListenerRequest) GetBackendServerPort() *int32 {
 	return s.BackendServerPort
 }
@@ -222,6 +252,21 @@ func (s *CreateLoadBalancerUDPListenerRequest) GetScheduler() *string {
 
 func (s *CreateLoadBalancerUDPListenerRequest) GetUnhealthyThreshold() *int32 {
 	return s.UnhealthyThreshold
+}
+
+func (s *CreateLoadBalancerUDPListenerRequest) SetAclIds(v []*string) *CreateLoadBalancerUDPListenerRequest {
+	s.AclIds = v
+	return s
+}
+
+func (s *CreateLoadBalancerUDPListenerRequest) SetAclStatus(v string) *CreateLoadBalancerUDPListenerRequest {
+	s.AclStatus = &v
+	return s
+}
+
+func (s *CreateLoadBalancerUDPListenerRequest) SetAclType(v string) *CreateLoadBalancerUDPListenerRequest {
+	s.AclType = &v
+	return s
 }
 
 func (s *CreateLoadBalancerUDPListenerRequest) SetBackendServerPort(v int32) *CreateLoadBalancerUDPListenerRequest {

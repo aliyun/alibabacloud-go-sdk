@@ -146,6 +146,22 @@ func (s *DescribeLoadBalancerListenersResponseBodyListeners) Validate() error {
 }
 
 type DescribeLoadBalancerListenersResponseBodyListenersListener struct {
+	// example:
+	//
+	// ["lbacl-5l6z7htcvy5hjrrfap2gt9vxb"]
+	AclIds *DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds `json:"AclIds,omitempty" xml:"AclIds,omitempty" type:"Struct"`
+	// example:
+	//
+	// success
+	AclOpStatus *string `json:"AclOpStatus,omitempty" xml:"AclOpStatus,omitempty"`
+	// example:
+	//
+	// on
+	AclStatus *string `json:"AclStatus,omitempty" xml:"AclStatus,omitempty"`
+	// example:
+	//
+	// white
+	AclType           *string `json:"AclType,omitempty" xml:"AclType,omitempty"`
 	BackendServerPort *int32  `json:"BackendServerPort,omitempty" xml:"BackendServerPort,omitempty"`
 	CreateTime        *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	Description       *string `json:"Description,omitempty" xml:"Description,omitempty"`
@@ -163,6 +179,22 @@ func (s DescribeLoadBalancerListenersResponseBodyListenersListener) String() str
 
 func (s DescribeLoadBalancerListenersResponseBodyListenersListener) GoString() string {
 	return s.String()
+}
+
+func (s *DescribeLoadBalancerListenersResponseBodyListenersListener) GetAclIds() *DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds {
+	return s.AclIds
+}
+
+func (s *DescribeLoadBalancerListenersResponseBodyListenersListener) GetAclOpStatus() *string {
+	return s.AclOpStatus
+}
+
+func (s *DescribeLoadBalancerListenersResponseBodyListenersListener) GetAclStatus() *string {
+	return s.AclStatus
+}
+
+func (s *DescribeLoadBalancerListenersResponseBodyListenersListener) GetAclType() *string {
+	return s.AclType
 }
 
 func (s *DescribeLoadBalancerListenersResponseBodyListenersListener) GetBackendServerPort() *int32 {
@@ -199,6 +231,26 @@ func (s *DescribeLoadBalancerListenersResponseBodyListenersListener) GetProtocol
 
 func (s *DescribeLoadBalancerListenersResponseBodyListenersListener) GetStatus() *string {
 	return s.Status
+}
+
+func (s *DescribeLoadBalancerListenersResponseBodyListenersListener) SetAclIds(v *DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds) *DescribeLoadBalancerListenersResponseBodyListenersListener {
+	s.AclIds = v
+	return s
+}
+
+func (s *DescribeLoadBalancerListenersResponseBodyListenersListener) SetAclOpStatus(v string) *DescribeLoadBalancerListenersResponseBodyListenersListener {
+	s.AclOpStatus = &v
+	return s
+}
+
+func (s *DescribeLoadBalancerListenersResponseBodyListenersListener) SetAclStatus(v string) *DescribeLoadBalancerListenersResponseBodyListenersListener {
+	s.AclStatus = &v
+	return s
+}
+
+func (s *DescribeLoadBalancerListenersResponseBodyListenersListener) SetAclType(v string) *DescribeLoadBalancerListenersResponseBodyListenersListener {
+	s.AclType = &v
+	return s
 }
 
 func (s *DescribeLoadBalancerListenersResponseBodyListenersListener) SetBackendServerPort(v int32) *DescribeLoadBalancerListenersResponseBodyListenersListener {
@@ -247,5 +299,35 @@ func (s *DescribeLoadBalancerListenersResponseBodyListenersListener) SetStatus(v
 }
 
 func (s *DescribeLoadBalancerListenersResponseBodyListenersListener) Validate() error {
+	if s.AclIds != nil {
+		if err := s.AclIds.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds struct {
+	AclId []*string `json:"AclId,omitempty" xml:"AclId,omitempty" type:"Repeated"`
+}
+
+func (s DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds) GetAclId() []*string {
+	return s.AclId
+}
+
+func (s *DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds) SetAclId(v []*string) *DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds {
+	s.AclId = v
+	return s
+}
+
+func (s *DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds) Validate() error {
 	return dara.Validate(s)
 }

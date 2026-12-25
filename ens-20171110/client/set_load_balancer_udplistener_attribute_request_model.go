@@ -9,6 +9,12 @@ type iSetLoadBalancerUDPListenerAttributeRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAclIds(v []*string) *SetLoadBalancerUDPListenerAttributeRequest
+	GetAclIds() []*string
+	SetAclStatus(v string) *SetLoadBalancerUDPListenerAttributeRequest
+	GetAclStatus() *string
+	SetAclType(v string) *SetLoadBalancerUDPListenerAttributeRequest
+	GetAclType() *string
 	SetBackendServerPort(v int32) *SetLoadBalancerUDPListenerAttributeRequest
 	GetBackendServerPort() *int32
 	SetDescription(v string) *SetLoadBalancerUDPListenerAttributeRequest
@@ -40,6 +46,24 @@ type iSetLoadBalancerUDPListenerAttributeRequest interface {
 }
 
 type SetLoadBalancerUDPListenerAttributeRequest struct {
+	// The list of access control policy group IDs to associate. Specify this parameter only when `AclStatus` is set to `on`. You must specify 1 to 3 different policy group IDs. The specified list completely replaces the original associations instead of appending to them.
+	//
+	// example:
+	//
+	// ["lbacl-5l6z7htcvy5hjrrfap2gt9vxb"]
+	AclIds []*string `json:"AclIds,omitempty" xml:"AclIds,omitempty" type:"Repeated"`
+	// The access control status. Valid values: `on`: Enables or updates access control. You must also specify `AclType` and `AclIds`. `off`: Disables access control and disassociates all policy groups. Do not specify `AclType` or `AclIds`. If none of the three parameters are specified, the original access control configuration remains unchanged.
+	//
+	// example:
+	//
+	// on
+	AclStatus *string `json:"AclStatus,omitempty" xml:"AclStatus,omitempty"`
+	// The access control type. Valid values: `white`: Whitelist. Only access from sources that match the policy group entries is allowed. `black`: Blacklist. Access from sources that match the policy group entries is denied. Specify this parameter only when `AclStatus` is set to `on`. This parameter is required when `AclStatus` is set to `on`.
+	//
+	// example:
+	//
+	// white
+	AclType *string `json:"AclType,omitempty" xml:"AclType,omitempty"`
 	// The port used by the backend server of the load balancing instance. Valid values: 1 to 65535.
 	//
 	// example:
@@ -166,6 +190,18 @@ func (s SetLoadBalancerUDPListenerAttributeRequest) GoString() string {
 	return s.String()
 }
 
+func (s *SetLoadBalancerUDPListenerAttributeRequest) GetAclIds() []*string {
+	return s.AclIds
+}
+
+func (s *SetLoadBalancerUDPListenerAttributeRequest) GetAclStatus() *string {
+	return s.AclStatus
+}
+
+func (s *SetLoadBalancerUDPListenerAttributeRequest) GetAclType() *string {
+	return s.AclType
+}
+
 func (s *SetLoadBalancerUDPListenerAttributeRequest) GetBackendServerPort() *int32 {
 	return s.BackendServerPort
 }
@@ -220,6 +256,21 @@ func (s *SetLoadBalancerUDPListenerAttributeRequest) GetScheduler() *string {
 
 func (s *SetLoadBalancerUDPListenerAttributeRequest) GetUnhealthyThreshold() *int32 {
 	return s.UnhealthyThreshold
+}
+
+func (s *SetLoadBalancerUDPListenerAttributeRequest) SetAclIds(v []*string) *SetLoadBalancerUDPListenerAttributeRequest {
+	s.AclIds = v
+	return s
+}
+
+func (s *SetLoadBalancerUDPListenerAttributeRequest) SetAclStatus(v string) *SetLoadBalancerUDPListenerAttributeRequest {
+	s.AclStatus = &v
+	return s
+}
+
+func (s *SetLoadBalancerUDPListenerAttributeRequest) SetAclType(v string) *SetLoadBalancerUDPListenerAttributeRequest {
+	s.AclType = &v
+	return s
 }
 
 func (s *SetLoadBalancerUDPListenerAttributeRequest) SetBackendServerPort(v int32) *SetLoadBalancerUDPListenerAttributeRequest {

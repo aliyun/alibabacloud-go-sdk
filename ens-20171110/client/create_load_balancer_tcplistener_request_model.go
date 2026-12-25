@@ -9,6 +9,12 @@ type iCreateLoadBalancerTCPListenerRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAclIds(v []*string) *CreateLoadBalancerTCPListenerRequest
+	GetAclIds() []*string
+	SetAclStatus(v string) *CreateLoadBalancerTCPListenerRequest
+	GetAclStatus() *string
+	SetAclType(v string) *CreateLoadBalancerTCPListenerRequest
+	GetAclType() *string
 	SetBackendServerPort(v int32) *CreateLoadBalancerTCPListenerRequest
 	GetBackendServerPort() *int32
 	SetDescription(v string) *CreateLoadBalancerTCPListenerRequest
@@ -46,43 +52,61 @@ type iCreateLoadBalancerTCPListenerRequest interface {
 }
 
 type CreateLoadBalancerTCPListenerRequest struct {
-	// The port used by backend servers. Valid values: **1*	- to **65535**.
+	// The IDs of the access control policy groups to be associated. This parameter is required when `AclStatus` is set to `on`. You must specify 1 to 3 different policy group IDs.
+	//
+	// example:
+	//
+	// ["lbacl-5l6z7htcvy5hjrrfap2gt9vxb"]
+	AclIds []*string `json:"AclIds,omitempty" xml:"AclIds,omitempty" type:"Repeated"`
+	// Specifies whether to enable access control. `on`: enables access control. You must also specify `AclType` and `AclIds`. `off`: disables access control. This is the default value.
+	//
+	// example:
+	//
+	// on
+	AclStatus *string `json:"AclStatus,omitempty" xml:"AclStatus,omitempty"`
+	// The access control type. `white`: whitelist. Only requests from sources that match the policy group entries are allowed. `black`: blacklist. Requests from sources that match the policy group entries are denied. This parameter is required when `AclStatus` is set to `on`.
+	//
+	// example:
+	//
+	// white
+	AclType *string `json:"AclType,omitempty" xml:"AclType,omitempty"`
+	// The port used by the backend servers of the load balancing instance. Valid values: **1*	- to **65535**.
 	//
 	// example:
 	//
 	// 8080
 	BackendServerPort *int32 `json:"BackendServerPort,omitempty" xml:"BackendServerPort,omitempty"`
-	// The description of the listener. The description must be **1*	- to **80*	- characters in length.
+	// The name of the listener. The name must be **1*	- to **80*	- characters in length.
 	//
-	// > The description cannot start with `http://` or `https://`.
+	// > It cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
 	// example
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to enable EIP passthrough. Valid values:
+	// Specifies whether to enable EIP pass-through. Valid values:
 	//
-	// - **on**: Enables EIP passthrough.
+	// - **on**: enables EIP pass-through.
 	//
-	// - **off*	- (default): Disables EIP passthrough.
+	// - **off*	- (default): disables EIP pass-through.
 	//
 	// example:
 	//
 	// on
 	EipTransmit *string `json:"EipTransmit,omitempty" xml:"EipTransmit,omitempty"`
-	// The timeout period for established connections, in seconds. Valid values: **10*	- to **900**. Default value: **900**.
+	// The connection timeout period. Valid values: **10*	- to **900**. Default value: **900**. Unit: seconds.
 	//
 	// example:
 	//
 	// 500
 	EstablishedTimeout *int32 `json:"EstablishedTimeout,omitempty" xml:"EstablishedTimeout,omitempty"`
-	// The port used for health checks. Valid values: **1*	- to **65535**. If you do not specify this parameter, the port specified by `BackendServerPort` is used by default.
+	// The port used for health checks. Valid values: **1*	- to **65535**. If Settings for this parameter are not specified, the backend service port (BackendServerPort) is used.
 	//
 	// example:
 	//
 	// 8080
 	HealthCheckConnectPort *int32 `json:"HealthCheckConnectPort,omitempty" xml:"HealthCheckConnectPort,omitempty"`
-	// The maximum time to wait for a health check response. If a backend ENS instance does not respond within this timeout period, the health check fails.
+	// The maximum timeout period for a health check response. If a backend ENS instance does not respond within the specified time, the health check fails.
 	//
 	// - Default value: 5.
 	//
@@ -90,7 +114,7 @@ type CreateLoadBalancerTCPListenerRequest struct {
 	//
 	// - Unit: seconds.
 	//
-	// > If the value of this parameter is less than the value of `HealthCheckInterval`, this parameter is ignored and the value of `HealthCheckInterval` is used as the timeout period.
+	// > If the value of HealthCheckConnectTimeout is less than the value of HealthCheckInterval, HealthCheckConnectTimeout becomes invalid and the timeout period equals the value of HealthCheckInterval.
 	//
 	// example:
 	//
@@ -104,19 +128,19 @@ type CreateLoadBalancerTCPListenerRequest struct {
 	HealthCheckDomain *string `json:"HealthCheckDomain,omitempty" xml:"HealthCheckDomain,omitempty"`
 	// The HTTP status codes that indicate a successful health check. Valid values:
 	//
-	// - **http_2xx*	- (default)
+	// - **http_2xx*	- (default).
 	//
-	// - **http_3xx**
+	// - **http_3xx**.
 	//
-	// - **http_4xx**
+	// - **http_4xx**.
 	//
-	// - **http_5xx**
+	// - **http_5xx**.
 	//
 	// example:
 	//
 	// http_2xx
 	HealthCheckHttpCode *string `json:"HealthCheckHttpCode,omitempty" xml:"HealthCheckHttpCode,omitempty"`
-	// The interval between health checks, in seconds. Valid values: **1*	- to **50**. Default value: **2**.
+	// The interval between two consecutive health checks. Valid values: **1*	- to **50**. Default value: **2**. Unit: seconds.
 	//
 	// example:
 	//
@@ -124,29 +148,29 @@ type CreateLoadBalancerTCPListenerRequest struct {
 	HealthCheckInterval *int32 `json:"HealthCheckInterval,omitempty" xml:"HealthCheckInterval,omitempty"`
 	// The health check type. Valid values:
 	//
-	// - **tcp*	- (default)
+	// - **tcp*	- (default).
 	//
-	// - **http**
+	// - **http**.
 	//
 	// example:
 	//
 	// tcp
 	HealthCheckType *string `json:"HealthCheckType,omitempty" xml:"HealthCheckType,omitempty"`
-	// The URI for health checks. The URI must be **1*	- to **80*	- characters in length.
+	// The URI used for health checks. The URI must be **1*	- to **80*	- characters in length.
 	//
-	// > The URI must start with a forward slash (/) but cannot be only a forward slash (/).
+	// > The URI must start with a forward slash (`/`) but cannot be only a forward slash (`/`).
 	//
 	// example:
 	//
 	// /checkpreload.htm
 	HealthCheckURI *string `json:"HealthCheckURI,omitempty" xml:"HealthCheckURI,omitempty"`
-	// The number of consecutive successful health checks required for a backend server to be considered healthy (from a `fail` to `success` state). Valid values: **2*	- to **10**. Default value: **3**.
+	// The number of consecutive successful health checks required to change the health status of a backend server from fail (unreachable) to success (reachable). Valid values: **2*	- to **10**. Default value: **3**.
 	//
 	// example:
 	//
 	// 4
 	HealthyThreshold *int32 `json:"HealthyThreshold,omitempty" xml:"HealthyThreshold,omitempty"`
-	// The listener port that receives and forwards requests to backend servers. Valid values: **1*	- to **65535**.
+	// The frontend port used by the load balancing instance to accept requests and forward them to backend servers. Valid values: **1*	- to **65535**.
 	//
 	// This parameter is required.
 	//
@@ -154,7 +178,7 @@ type CreateLoadBalancerTCPListenerRequest struct {
 	//
 	// 80
 	ListenerPort *int32 `json:"ListenerPort,omitempty" xml:"ListenerPort,omitempty"`
-	// The ID of the load balancer instance.
+	// The ID of the load balancing instance.
 	//
 	// This parameter is required.
 	//
@@ -164,7 +188,7 @@ type CreateLoadBalancerTCPListenerRequest struct {
 	LoadBalancerId *string `json:"LoadBalancerId,omitempty" xml:"LoadBalancerId,omitempty"`
 	// The timeout period for session persistence.
 	//
-	// - Default value: **0**, which indicates that session persistence is disabled.
+	// - Default value: 0, which indicates that session persistence is disabled.
 	//
 	// - Valid values: **0*	- to **3600**.
 	//
@@ -176,21 +200,21 @@ type CreateLoadBalancerTCPListenerRequest struct {
 	PersistenceTimeout *int32 `json:"PersistenceTimeout,omitempty" xml:"PersistenceTimeout,omitempty"`
 	// The scheduling algorithm. Valid values:
 	//
-	// - **wrr*	- (default): Weighted Round Robin. Requests are distributed to backend servers based on their weights. Backend servers with higher weights receive more requests.
+	// - **wrr*	- (default): Backend servers with higher weights receive more requests.
 	//
-	// - **wlc**: Weighted Least Connections. Requests are distributed to backend servers based on both their weights and the number of connections. If multiple backend servers have the same weight, the one with the fewest connections receives more requests.
+	// - **wlc**: Requests are distributed based on the weights and actual loads (number of connections) of backend servers. If the weights are the same, backend servers with fewer connections receive more requests.
 	//
-	// - **rr**: Round Robin. Requests are distributed to backend servers in sequential order.
+	// - **rr**: Requests are distributed to backend servers in sequence.
 	//
-	// - **sch**: Source IP Hash. Requests are routed based on a consistent hash of the source IP address, ensuring that requests from the same source IP address are sent to the same backend server.
+	// - **sch**: Consistent hashing based on source IP addresses. Requests from the same source IP address are scheduled to the same backend server.
 	//
-	// - **tch**: Four-tuple Hash. Requests are routed based on a consistent hash of a four-tuple (source IP address, destination IP address, source port, and destination port), ensuring that requests from the same flow are sent to the same backend server.
+	// - **tch**: Consistent hashing based on 4-tuples (source IP address + destination IP address + source port + destination port). Requests from the same flow are scheduled to the same backend server.
 	//
 	// example:
 	//
 	// wrr
 	Scheduler *string `json:"Scheduler,omitempty" xml:"Scheduler,omitempty"`
-	// The number of consecutive failed health checks required for a backend server to be considered unhealthy (from a `success` to `fail` state). Valid values: **2*	- to **10**. Default value: **3**.
+	// The number of consecutive failed health checks required to change the health status of a backend server from success (reachable) to fail (unreachable). Valid values: **2*	- to **10**. Default value: **3**.
 	//
 	// example:
 	//
@@ -204,6 +228,18 @@ func (s CreateLoadBalancerTCPListenerRequest) String() string {
 
 func (s CreateLoadBalancerTCPListenerRequest) GoString() string {
 	return s.String()
+}
+
+func (s *CreateLoadBalancerTCPListenerRequest) GetAclIds() []*string {
+	return s.AclIds
+}
+
+func (s *CreateLoadBalancerTCPListenerRequest) GetAclStatus() *string {
+	return s.AclStatus
+}
+
+func (s *CreateLoadBalancerTCPListenerRequest) GetAclType() *string {
+	return s.AclType
 }
 
 func (s *CreateLoadBalancerTCPListenerRequest) GetBackendServerPort() *int32 {
@@ -272,6 +308,21 @@ func (s *CreateLoadBalancerTCPListenerRequest) GetScheduler() *string {
 
 func (s *CreateLoadBalancerTCPListenerRequest) GetUnhealthyThreshold() *int32 {
 	return s.UnhealthyThreshold
+}
+
+func (s *CreateLoadBalancerTCPListenerRequest) SetAclIds(v []*string) *CreateLoadBalancerTCPListenerRequest {
+	s.AclIds = v
+	return s
+}
+
+func (s *CreateLoadBalancerTCPListenerRequest) SetAclStatus(v string) *CreateLoadBalancerTCPListenerRequest {
+	s.AclStatus = &v
+	return s
+}
+
+func (s *CreateLoadBalancerTCPListenerRequest) SetAclType(v string) *CreateLoadBalancerTCPListenerRequest {
+	s.AclType = &v
+	return s
 }
 
 func (s *CreateLoadBalancerTCPListenerRequest) SetBackendServerPort(v int32) *CreateLoadBalancerTCPListenerRequest {

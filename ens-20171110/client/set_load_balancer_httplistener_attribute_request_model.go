@@ -9,6 +9,12 @@ type iSetLoadBalancerHTTPListenerAttributeRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAclIds(v []*string) *SetLoadBalancerHTTPListenerAttributeRequest
+	GetAclIds() []*string
+	SetAclStatus(v string) *SetLoadBalancerHTTPListenerAttributeRequest
+	GetAclStatus() *string
+	SetAclType(v string) *SetLoadBalancerHTTPListenerAttributeRequest
+	GetAclType() *string
 	SetDescription(v string) *SetLoadBalancerHTTPListenerAttributeRequest
 	GetDescription() *string
 	SetHealthCheck(v string) *SetLoadBalancerHTTPListenerAttributeRequest
@@ -46,6 +52,24 @@ type iSetLoadBalancerHTTPListenerAttributeRequest interface {
 }
 
 type SetLoadBalancerHTTPListenerAttributeRequest struct {
+	// The complete list of access control policy group IDs to associate. Specify this parameter only when `AclStatus` is set to `on`. You must specify 1 to 3 different policy group IDs. This list replaces the original associations instead of appending to them.
+	//
+	// example:
+	//
+	// ["lbacl-5l6z7htcvy5hjrrfap2gt9vxb"]
+	AclIds []*string `json:"AclIds,omitempty" xml:"AclIds,omitempty" type:"Repeated"`
+	// The access control status. `on`: enables or updates access control. You must specify both `AclType` and `AclIds`. `off`: disables access control and dissociates all policy groups. Do not specify `AclType` or `AclIds`. If none of the three parameters are specified, the original access control configuration remains unchanged.
+	//
+	// example:
+	//
+	// on
+	AclStatus *string `json:"AclStatus,omitempty" xml:"AclStatus,omitempty"`
+	// The access control type. `white`: whitelist, which allows only access from sources that match the policy group entries. `black`: blacklist, which denies access from sources that match the policy group entries. Specify this parameter only when `AclStatus` is set to `on`. This parameter is required when `AclStatus` is set to `on`.
+	//
+	// example:
+	//
+	// white
+	AclType *string `json:"AclType,omitempty" xml:"AclType,omitempty"`
 	// The listener name. The name must be **1*	- to **80*	- characters in length.
 	//
 	// > The name cannot start with `http://` or `https://`.
@@ -228,6 +252,18 @@ func (s SetLoadBalancerHTTPListenerAttributeRequest) GoString() string {
 	return s.String()
 }
 
+func (s *SetLoadBalancerHTTPListenerAttributeRequest) GetAclIds() []*string {
+	return s.AclIds
+}
+
+func (s *SetLoadBalancerHTTPListenerAttributeRequest) GetAclStatus() *string {
+	return s.AclStatus
+}
+
+func (s *SetLoadBalancerHTTPListenerAttributeRequest) GetAclType() *string {
+	return s.AclType
+}
+
 func (s *SetLoadBalancerHTTPListenerAttributeRequest) GetDescription() *string {
 	return s.Description
 }
@@ -294,6 +330,21 @@ func (s *SetLoadBalancerHTTPListenerAttributeRequest) GetUnhealthyThreshold() *i
 
 func (s *SetLoadBalancerHTTPListenerAttributeRequest) GetXForwardedFor() *string {
 	return s.XForwardedFor
+}
+
+func (s *SetLoadBalancerHTTPListenerAttributeRequest) SetAclIds(v []*string) *SetLoadBalancerHTTPListenerAttributeRequest {
+	s.AclIds = v
+	return s
+}
+
+func (s *SetLoadBalancerHTTPListenerAttributeRequest) SetAclStatus(v string) *SetLoadBalancerHTTPListenerAttributeRequest {
+	s.AclStatus = &v
+	return s
+}
+
+func (s *SetLoadBalancerHTTPListenerAttributeRequest) SetAclType(v string) *SetLoadBalancerHTTPListenerAttributeRequest {
+	s.AclType = &v
+	return s
 }
 
 func (s *SetLoadBalancerHTTPListenerAttributeRequest) SetDescription(v string) *SetLoadBalancerHTTPListenerAttributeRequest {
