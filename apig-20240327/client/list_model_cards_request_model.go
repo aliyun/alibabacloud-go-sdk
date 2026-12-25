@@ -9,12 +9,20 @@ type iListModelCardsRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetGatewayId(v string) *ListModelCardsRequest
+	GetGatewayId() *string
 	SetProvider(v string) *ListModelCardsRequest
 	GetProvider() *string
 }
 
 type ListModelCardsRequest struct {
-	// The model provider identifier, used to filter model cards by model provider.
+	// The ID of the target gateway.
+	//
+	// example:
+	//
+	// gw-example01
+	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
+	// The model provider identifier used to filter model cards by provider.
 	//
 	// example:
 	//
@@ -30,8 +38,17 @@ func (s ListModelCardsRequest) GoString() string {
 	return s.String()
 }
 
+func (s *ListModelCardsRequest) GetGatewayId() *string {
+	return s.GatewayId
+}
+
 func (s *ListModelCardsRequest) GetProvider() *string {
 	return s.Provider
+}
+
+func (s *ListModelCardsRequest) SetGatewayId(v string) *ListModelCardsRequest {
+	s.GatewayId = &v
+	return s
 }
 
 func (s *ListModelCardsRequest) SetProvider(v string) *ListModelCardsRequest {

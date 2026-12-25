@@ -176,7 +176,7 @@ func (s *QueryConsumerAuthorizationRulesResponseBodyData) Validate() error {
 }
 
 type QueryConsumerAuthorizationRulesResponseBodyDataItems struct {
-	// The API information details.
+	// The API details.
 	ApiInfo *HttpApiApiInfo `json:"apiInfo,omitempty" xml:"apiInfo,omitempty"`
 	// The ID of the consumer authorization rule.
 	//
@@ -198,7 +198,7 @@ type QueryConsumerAuthorizationRulesResponseBodyDataItems struct {
 	//
 	// cs-csheiftlhtgmp0j0hp4g
 	ConsumerId *string `json:"consumerId,omitempty" xml:"consumerId,omitempty"`
-	// The consumer information details.
+	// The consumer details.
 	ConsumerInfo *ConsumerInfo `json:"consumerInfo,omitempty" xml:"consumerInfo,omitempty"`
 	// The creation timestamp. Unit: milliseconds.
 	//
@@ -206,7 +206,7 @@ type QueryConsumerAuthorizationRulesResponseBodyDataItems struct {
 	//
 	// 1719386834548
 	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
-	// The publish status of the API in the current environment.
+	// The publication status of the API in the current environment.
 	//
 	// example:
 	//
@@ -214,7 +214,7 @@ type QueryConsumerAuthorizationRulesResponseBodyDataItems struct {
 	DeployStatus *string `json:"deployStatus,omitempty" xml:"deployStatus,omitempty"`
 	// The environment context.
 	EnvironmentInfo *EnvironmentInfo `json:"environmentInfo,omitempty" xml:"environmentInfo,omitempty"`
-	// The expiration mode. Valid values: LongTerm, ShortTerm.
+	// The expiration mode. Valid values: LongTerm and ShortTerm.
 	//
 	// example:
 	//
@@ -234,7 +234,7 @@ type QueryConsumerAuthorizationRulesResponseBodyDataItems struct {
 	ExpireTimestamp *int64 `json:"expireTimestamp,omitempty" xml:"expireTimestamp,omitempty"`
 	// The gateway information.
 	GatewayInfo *GatewayInfo `json:"gatewayInfo,omitempty" xml:"gatewayInfo,omitempty"`
-	// The type of the authorized principal. Valid values: Consumer, ConsumerGroup.
+	// The principal type. Valid values: Consumer and ConsumerGroup.
 	//
 	// example:
 	//
@@ -246,7 +246,7 @@ type QueryConsumerAuthorizationRulesResponseBodyDataItems struct {
 	//
 	// 2351944
 	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
-	// The resource information details.
+	// The resource details.
 	ResourceInfo *QueryConsumerAuthorizationRulesResponseBodyDataItemsResourceInfo `json:"resourceInfo,omitempty" xml:"resourceInfo,omitempty" type:"Struct"`
 	// The resource type.
 	//

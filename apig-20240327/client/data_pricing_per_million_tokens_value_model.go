@@ -18,19 +18,19 @@ type iDataPricingPerMillionTokensValue interface {
 }
 
 type DataPricingPerMillionTokensValue struct {
-	// The input pricing for cache misses.
+	// The input (cache miss).
 	//
 	// example:
 	//
 	// 10
 	Input *float64 `json:"input,omitempty" xml:"input,omitempty"`
-	// The output pricing.
+	// The output.
 	//
 	// example:
 	//
 	// 30
 	Output *float64 `json:"output,omitempty" xml:"output,omitempty"`
-	// The input pricing for cache hits.
+	// The input (cache hit).
 	//
 	// example:
 	//

@@ -22,13 +22,13 @@ type iListConsumerGroupQuotaRulesRequest interface {
 }
 
 type ListConsumerGroupQuotaRulesRequest struct {
-	// The gateway ID. This parameter is optional. If specified, the results are filtered by the exact gateway ID.
+	// The ID of the gateway. This parameter is optional. If specified, the results are filtered by the exact gateway ID.
 	//
 	// example:
 	//
 	// gw-123456
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The keyword for the rule name. This parameter is optional. If specified, the results are filtered by a fuzzy match on the rule name.
+	// The keyword for the rule name. This parameter is optional. If specified, the results are filtered by fuzzy match on the rule name.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListConsumerGroupQuotaRulesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The rule status. This parameter is optional. Valid values: enabled and disabled. If not specified, all rules are queried.
+	// The status of the rule. This parameter is optional. Valid values: enabled and disabled. If not specified, all statuses are queried.
 	//
 	// example:
 	//

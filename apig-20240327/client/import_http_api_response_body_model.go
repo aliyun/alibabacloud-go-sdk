@@ -179,7 +179,7 @@ type ImportHttpApiResponseBodyDataDryRunInfo struct {
 	SuccessOperations []*ImportHttpApiResponseBodyDataDryRunInfoSuccessOperations `json:"successOperations,omitempty" xml:"successOperations,omitempty" type:"Repeated"`
 	// The list of successfully imported routes.
 	SuccessRoutes []*ImportHttpApiResponseBodyDataDryRunInfoSuccessRoutes `json:"successRoutes,omitempty" xml:"successRoutes,omitempty" type:"Repeated"`
-	// The warning messages. If the warning messages are not empty, some operations or data structures may fail to be imported.
+	// The warning messages. If the warning messages are not empty, some operations or data structures may fail to import.
 	WarningMessages []*string `json:"warningMessages,omitempty" xml:"warningMessages,omitempty" type:"Repeated"`
 }
 

@@ -26,11 +26,11 @@ type iUpdateAndAttachPolicyRequest interface {
 }
 
 type UpdateAndAttachPolicyRequest struct {
-	// The IDs of the attachment points.
+	// The list of mount point IDs.
 	//
 	// This parameter is required.
 	AttachResourceIds []*string `json:"attachResourceIds,omitempty" xml:"attachResourceIds,omitempty" type:"Repeated"`
-	// The types of attachment points supported by the policy. Valid values:
+	// The types of mount points supported by the policy. Valid values:
 	//
 	// - HttpApi: HTTP API.
 	//
@@ -52,7 +52,7 @@ type UpdateAndAttachPolicyRequest struct {
 	//
 	// HttpApi
 	AttachResourceType *string `json:"attachResourceType,omitempty" xml:"attachResourceType,omitempty"`
-	// The configuration information. The value is a JSON string.
+	// The configuration information in JSON string format.
 	//
 	// This parameter is required.
 	//
@@ -68,13 +68,13 @@ type UpdateAndAttachPolicyRequest struct {
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// Deprecated
 	//
-	// The ID of the environment to which the attachment point belongs.
+	// The ID of the environment to which the mount point belongs.
 	//
 	// example:
 	//
 	// env-cq2avtllhtgja4dk5djg
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
-	// The ID of the gateway to which the attachment point belongs.
+	// The ID of the gateway to which the mount point belongs.
 	//
 	// example:
 	//

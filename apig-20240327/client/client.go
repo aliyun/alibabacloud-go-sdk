@@ -2668,29 +2668,29 @@ func (client *Client) CreateGateway(request *CreateGatewayRequest) (_result *Cre
 //
 // Description:
 //
-// ## Call procedure
+// ## Procedure
 //
-// This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported content is derived from gateway access logs.
+// This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported data is sourced from gateway access logs.
 //
-// 1. Call this operation to obtain the taskId. A new task returns Pending, indicating that the task is submitted and the file is not yet generated.
+// 1. Call this operation to obtain the taskId. A new task returns Pending, which indicates that the task is submitted and the file is not yet generated.
 //
-// 2. Use the same gatewayId, ruleId, subjectId, and the returned taskId to call GetGatewayQuotaRuleSubjectUsageExportTask and poll the task status.
+// 2. Call GetGatewayQuotaRuleSubjectUsageExportTask with the same gatewayId, ruleId, subjectId, and the returned taskId to poll the task status.
 //
 // 3. When the polled status is Success and the file has not expired, download the csv.gz file by using GetGatewayQuotaRuleSubjectUsageExportTask. If the status is Failed, troubleshoot the issue based on the errorMessage and recreate the task.
 //
-// ## Prerequisites and limits
+// ## Limits
 //
-// - When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use the consumer ID for consumer rules and the consumer group ID for consumer group rules.
+// - When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use a consumer ID for a consumer rule and a consumer group ID for a consumer group rule.
 //
 // - The details within the valid export time range depend on the delivery of gateway access logs. Enable log delivery first and ensure that the logs for the required time period are queryable.
 //
-// - The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed the limit, the task fails. Narrow the time range and try again.
+// - The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed this limit, the task fails. Narrow the time range and try again.
 //
-// - If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches 3. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and identical parameters can reuse existing tasks.
+// - If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches three. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and parameters can reuse existing tasks.
 //
-// - The processing timeout for a task is 10 minutes from the time of creation. After the timeout, the task is processed as Failed. This is not a guarantee that the task will definitely complete successfully within this time limit.
+// - The processing timeout for a task is 10 minutes from creation. If the task times out, it is processed as Failed. This is not a guarantee that the task will successfully complete within the time limit.
 //
-// - The export time range, metering dimension, and subject name are determined at creation time, and subsequent queries do not recalculate these conditions. After the file is successfully generated, the download link can be obtained within 24 hours. The signed link generated for each query is valid for 10 minutes, subject to the actual query result.
+// - The export time range, metering dimension, and subject name are determined at creation. Subsequent queries do not recalculate these conditions. After a file is successfully generated, you can obtain the download link within 24 hours. The signed link generated for each query is valid for 10 minutes. The exact validity period is subject to the query result.
 //
 // @param request - CreateGatewayQuotaRuleSubjectUsageExportTaskRequest
 //
@@ -2757,29 +2757,29 @@ func (client *Client) CreateGatewayQuotaRuleSubjectUsageExportTaskWithOptions(ga
 //
 // Description:
 //
-// ## Call procedure
+// ## Procedure
 //
-// This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported content is derived from gateway access logs.
+// This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported data is sourced from gateway access logs.
 //
-// 1. Call this operation to obtain the taskId. A new task returns Pending, indicating that the task is submitted and the file is not yet generated.
+// 1. Call this operation to obtain the taskId. A new task returns Pending, which indicates that the task is submitted and the file is not yet generated.
 //
-// 2. Use the same gatewayId, ruleId, subjectId, and the returned taskId to call GetGatewayQuotaRuleSubjectUsageExportTask and poll the task status.
+// 2. Call GetGatewayQuotaRuleSubjectUsageExportTask with the same gatewayId, ruleId, subjectId, and the returned taskId to poll the task status.
 //
 // 3. When the polled status is Success and the file has not expired, download the csv.gz file by using GetGatewayQuotaRuleSubjectUsageExportTask. If the status is Failed, troubleshoot the issue based on the errorMessage and recreate the task.
 //
-// ## Prerequisites and limits
+// ## Limits
 //
-// - When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use the consumer ID for consumer rules and the consumer group ID for consumer group rules.
+// - When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use a consumer ID for a consumer rule and a consumer group ID for a consumer group rule.
 //
 // - The details within the valid export time range depend on the delivery of gateway access logs. Enable log delivery first and ensure that the logs for the required time period are queryable.
 //
-// - The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed the limit, the task fails. Narrow the time range and try again.
+// - The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed this limit, the task fails. Narrow the time range and try again.
 //
-// - If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches 3. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and identical parameters can reuse existing tasks.
+// - If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches three. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and parameters can reuse existing tasks.
 //
-// - The processing timeout for a task is 10 minutes from the time of creation. After the timeout, the task is processed as Failed. This is not a guarantee that the task will definitely complete successfully within this time limit.
+// - The processing timeout for a task is 10 minutes from creation. If the task times out, it is processed as Failed. This is not a guarantee that the task will successfully complete within the time limit.
 //
-// - The export time range, metering dimension, and subject name are determined at creation time, and subsequent queries do not recalculate these conditions. After the file is successfully generated, the download link can be obtained within 24 hours. The signed link generated for each query is valid for 10 minutes, subject to the actual query result.
+// - The export time range, metering dimension, and subject name are determined at creation. Subsequent queries do not recalculate these conditions. After a file is successfully generated, you can obtain the download link within 24 hours. The signed link generated for each query is valid for 10 minutes. The exact validity period is subject to the query result.
 //
 // @param request - CreateGatewayQuotaRuleSubjectUsageExportTaskRequest
 //
@@ -7980,7 +7980,7 @@ func (client *Client) GetConsumerAccessOverview(consumerId *string, request *Get
 //
 // Description:
 //
-// *[Deprecated]*	- This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.
+// This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
 //
 // @param headers - map
 //
@@ -8019,7 +8019,7 @@ func (client *Client) GetConsumerAuthorizationRuleWithOptions(consumerAuthorizat
 //
 // Description:
 //
-// *[Deprecated]*	- This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.
+// This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
 //
 // @return GetConsumerAuthorizationRuleResponse
 // Deprecated
@@ -8500,7 +8500,7 @@ func (client *Client) GetEnvironment(environmentId *string, request *GetEnvironm
 
 // Summary:
 //
-// Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.
+// Retrieves the basic information of a gateway, such as the associated VPC, vSwitch, and gateway endpoint.
 //
 // @param headers - map
 //
@@ -8533,7 +8533,7 @@ func (client *Client) GetGatewayWithOptions(gatewayId *string, headers map[strin
 
 // Summary:
 //
-// Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.
+// Retrieves the basic information of a gateway, such as the associated VPC, vSwitch, and gateway endpoint.
 //
 // @return GetGatewayResponse
 func (client *Client) GetGateway(gatewayId *string) (_result *GetGatewayResponse, _err error) {
@@ -8858,7 +8858,7 @@ func (client *Client) GetGatewayQuotaRuleSubjectUsage(gatewayId *string, ruleId 
 
 // Summary:
 //
-// Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject consumption details.
+// Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject usage details.
 //
 // Description:
 //
@@ -8866,23 +8866,23 @@ func (client *Client) GetGatewayQuotaRuleSubjectUsage(gatewayId *string, ruleId 
 //
 // First, call CreateGatewayQuotaRuleSubjectUsageExportTask to create a task. Then, use the returned taskId along with the same gatewayId, ruleId, and subjectId to call this operation in the same region.
 //
-// - Pending or Running: The task is not completed. You can query the task again after a period of time.
+// - Pending or Running: The task is not yet complete. You can query again after a period of time.
 //
-// - Success: Check result.fileExpired and result.downloadUrl. If the file is not expired and a link is returned, you can download the file.
+// - Success: Check result.fileExpired and result.downloadUrl. If the file has not expired and a link is returned, you can download the file.
 //
-// - Failed: Troubleshoot the issue based on errorMessage. To export the data again, call the create operation with a new clientToken.
+// - Failed: Troubleshoot the issue based on errorMessage. To re-export, call the create operation with a new clientToken.
 //
 // ## Download link and file validity period
 //
-// For each successful query where the file is not expired, a signed link with a validity period of 10 minutes is generated. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query the task again to obtain a new link. Querying the task again does not regenerate the file or extend the 24-hour validity period of the file.
+// Each successful query for a task whose file has not expired generates a signed link valid for 10 minutes. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query again to obtain a new link. Re-querying does not regenerate the file or extend its 24-hour validity period.
 //
-// After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export the data again, create a new task.
+// After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export again, create a new task.
 //
 // ## Query scope and task progress
 //
-// This operation returns only the export tasks of the current user in the current region that match the gateway, rule, and subject paths. If the paths do not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
+// This operation returns only export tasks that match the current user, region, gateway, rule, and subject path. If the path does not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
 //
-// If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine whether the task is completed based on the status, not only on totalCount or processedCount.
+// If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine completion based on the status field, not just totalCount or processedCount.
 //
 // @param request - GetGatewayQuotaRuleSubjectUsageExportTaskRequest
 //
@@ -8923,7 +8923,7 @@ func (client *Client) GetGatewayQuotaRuleSubjectUsageExportTaskWithOptions(gatew
 
 // Summary:
 //
-// Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject consumption details.
+// Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject usage details.
 //
 // Description:
 //
@@ -8931,23 +8931,23 @@ func (client *Client) GetGatewayQuotaRuleSubjectUsageExportTaskWithOptions(gatew
 //
 // First, call CreateGatewayQuotaRuleSubjectUsageExportTask to create a task. Then, use the returned taskId along with the same gatewayId, ruleId, and subjectId to call this operation in the same region.
 //
-// - Pending or Running: The task is not completed. You can query the task again after a period of time.
+// - Pending or Running: The task is not yet complete. You can query again after a period of time.
 //
-// - Success: Check result.fileExpired and result.downloadUrl. If the file is not expired and a link is returned, you can download the file.
+// - Success: Check result.fileExpired and result.downloadUrl. If the file has not expired and a link is returned, you can download the file.
 //
-// - Failed: Troubleshoot the issue based on errorMessage. To export the data again, call the create operation with a new clientToken.
+// - Failed: Troubleshoot the issue based on errorMessage. To re-export, call the create operation with a new clientToken.
 //
 // ## Download link and file validity period
 //
-// For each successful query where the file is not expired, a signed link with a validity period of 10 minutes is generated. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query the task again to obtain a new link. Querying the task again does not regenerate the file or extend the 24-hour validity period of the file.
+// Each successful query for a task whose file has not expired generates a signed link valid for 10 minutes. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query again to obtain a new link. Re-querying does not regenerate the file or extend its 24-hour validity period.
 //
-// After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export the data again, create a new task.
+// After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export again, create a new task.
 //
 // ## Query scope and task progress
 //
-// This operation returns only the export tasks of the current user in the current region that match the gateway, rule, and subject paths. If the paths do not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
+// This operation returns only export tasks that match the current user, region, gateway, rule, and subject path. If the path does not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
 //
-// If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine whether the task is completed based on the status, not only on totalCount or processedCount.
+// If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine completion based on the status field, not just totalCount or processedCount.
 //
 // @param request - GetGatewayQuotaRuleSubjectUsageExportTaskRequest
 //
@@ -9222,7 +9222,7 @@ func (client *Client) GetHiMarketConsumerCredential(consumerId *string, request 
 
 // Summary:
 //
-// Retrieves the HTTP API information.
+// Retrieves HTTP API information.
 //
 // Description:
 //
@@ -9273,7 +9273,7 @@ func (client *Client) GetHttpApiWithOptions(httpApiId *string, request *GetHttpA
 
 // Summary:
 //
-// Retrieves the HTTP API information.
+// Retrieves HTTP API information.
 //
 // Description:
 //
@@ -9296,7 +9296,7 @@ func (client *Client) GetHttpApi(httpApiId *string, request *GetHttpApiRequest) 
 
 // Summary:
 //
-// Retrieves the API operation information.
+// Retrieves API operation information.
 //
 // @param headers - map
 //
@@ -9329,7 +9329,7 @@ func (client *Client) GetHttpApiOperationWithOptions(httpApiId *string, operatio
 
 // Summary:
 //
-// Retrieves the API operation information.
+// Retrieves API operation information.
 //
 // @return GetHttpApiOperationResponse
 func (client *Client) GetHttpApiOperation(httpApiId *string, operationId *string) (_result *GetHttpApiOperationResponse, _err error) {
@@ -9694,11 +9694,11 @@ func (client *Client) GetMigrationTask(taskId *string, request *GetMigrationTask
 
 // Summary:
 //
-// # Query Model API Details
+// Queries the details of a model API.
 //
 // Description:
 //
-// During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.
+// During deletion, check the deleteStatus for Deleting or DeleteFailed and review the deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission errors, or storage errors do not indicate that the deletion is complete.
 //
 // @param request - GetModelApiRequest
 //
@@ -9739,11 +9739,11 @@ func (client *Client) GetModelApiWithOptions(httpApiId *string, request *GetMode
 
 // Summary:
 //
-// # Query Model API Details
+// Queries the details of a model API.
 //
 // Description:
 //
-// During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.
+// During deletion, check the deleteStatus for Deleting or DeleteFailed and review the deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission errors, or storage errors do not indicate that the deletion is complete.
 //
 // @param request - GetModelApiRequest
 //
@@ -12601,6 +12601,10 @@ func (client *Client) ListConsumersWithOptions(request *ListConsumersRequest, he
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.DescriptionLike) {
+		query["descriptionLike"] = request.DescriptionLike
+	}
+
 	if !dara.IsNil(request.ExpireStatus) {
 		query["expireStatus"] = request.ExpireStatus
 	}
@@ -14001,7 +14005,7 @@ func (client *Client) ListHiMarketConsumers(request *ListHiMarketConsumersReques
 //
 // Description:
 //
-// Queries a list of API operations for a specified HTTP API. You can filter the results by request method, path prefix, or API operation name. Pagination information is also returned.
+// Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
 //
 // @param request - ListHttpApiOperationsRequest
 //
@@ -14100,7 +14104,7 @@ func (client *Client) ListHttpApiOperationsWithOptions(httpApiId *string, reques
 //
 // Description:
 //
-// Queries a list of API operations for a specified HTTP API. You can filter the results by request method, path prefix, or API operation name. Pagination information is also returned.
+// Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
 //
 // @param request - ListHttpApiOperationsRequest
 //
@@ -14924,6 +14928,10 @@ func (client *Client) ListModelCardsWithOptions(request *ListModelCardsRequest, 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.GatewayId) {
+		query["gatewayId"] = request.GatewayId
+	}
+
 	if !dara.IsNil(request.Provider) {
 		query["provider"] = request.Provider
 	}
@@ -15111,7 +15119,7 @@ func (client *Client) ListMseNacosSources(gatewayId *string, request *ListMseNac
 
 // Summary:
 //
-// Retrieves the list of plugin mounts.
+// Retrieves the plugin mount list.
 //
 // @param request - ListPluginAttachmentsRequest
 //
@@ -15190,7 +15198,7 @@ func (client *Client) ListPluginAttachmentsWithOptions(request *ListPluginAttach
 
 // Summary:
 //
-// Retrieves the list of plugin mounts.
+// Retrieves the plugin mount list.
 //
 // @param request - ListPluginAttachmentsRequest
 //
@@ -15563,7 +15571,7 @@ func (client *Client) ListPlugins(request *ListPluginsRequest) (_result *ListPlu
 //
 // Description:
 //
-// Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. The response includes pagination information.
+// Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. Pagination information is returned.
 //
 // @param request - ListPoliciesRequest
 //
@@ -15642,7 +15650,7 @@ func (client *Client) ListPoliciesWithOptions(request *ListPoliciesRequest, head
 //
 // Description:
 //
-// Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. The response includes pagination information.
+// Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. Pagination information is returned.
 //
 // @param request - ListPoliciesRequest
 //
@@ -17401,7 +17409,7 @@ func (client *Client) PublishProduct(productId *string, request *PublishProductR
 
 // Summary:
 //
-// Queries the list of consumer authorization rules.
+// Queries consumer authorization rules.
 //
 // @param request - QueryConsumerAuthorizationRulesRequest
 //
@@ -17504,7 +17512,7 @@ func (client *Client) QueryConsumerAuthorizationRulesWithOptions(request *QueryC
 
 // Summary:
 //
-// Queries the list of consumer authorization rules.
+// Queries consumer authorization rules.
 //
 // @param request - QueryConsumerAuthorizationRulesRequest
 //
@@ -18995,11 +19003,11 @@ func (client *Client) UpdateAiModelSourceModel(modelCardId *string, request *Upd
 
 // Summary:
 //
-// Updates and attaches a policy.
+// Updates and mounts a policy.
 //
 // Description:
 //
-// Updates the name, description, and configuration of a specified policy, and attaches the policy to specified resources.
+// Updates the name, description, and configuration of a specified policy, and mounts the policy to specified resources.
 //
 // @param request - UpdateAndAttachPolicyRequest
 //
@@ -19070,11 +19078,11 @@ func (client *Client) UpdateAndAttachPolicyWithOptions(policyId *string, request
 
 // Summary:
 //
-// Updates and attaches a policy.
+// Updates and mounts a policy.
 //
 // Description:
 //
-// Updates the name, description, and configuration of a specified policy, and attaches the policy to specified resources.
+// Updates the name, description, and configuration of a specified policy, and mounts the policy to specified resources.
 //
 // @param request - UpdateAndAttachPolicyRequest
 //
@@ -21344,7 +21352,7 @@ func (client *Client) UpdateModelTokenRateLimit(gatewayId *string, modelId *stri
 
 // Summary:
 //
-// Modifies the network access type of a gateway.
+// Changes the network access type of a gateway.
 //
 // @param request - UpdateNetworkAccessRequest
 //
@@ -21399,7 +21407,7 @@ func (client *Client) UpdateNetworkAccessWithOptions(gatewayId *string, request 
 
 // Summary:
 //
-// Modifies the network access type of a gateway.
+// Changes the network access type of a gateway.
 //
 // @param request - UpdateNetworkAccessRequest
 //

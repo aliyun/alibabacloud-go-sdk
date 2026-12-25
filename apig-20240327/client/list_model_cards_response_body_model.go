@@ -102,7 +102,7 @@ func (s *ListModelCardsResponseBody) Validate() error {
 type ListModelCardsResponseBodyData struct {
 	// The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.
 	AvailablePaths []*ListModelCardsResponseBodyDataAvailablePaths `json:"availablePaths,omitempty" xml:"availablePaths,omitempty" type:"Repeated"`
-	// The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.
+	// The feature configuration of the model card. This is a key-value pair map structure. The set of keys is not declared in the API definition.
 	//
 	// example:
 	//
@@ -118,13 +118,13 @@ type ListModelCardsResponseBodyData struct {
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
 	// Deprecated
 	//
-	// The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.
+	// The pricing information of the model card. This is a key-value pair map structure. The set of keys and billing criteria are not declared in the API definition.
 	//
 	// example:
 	//
 	// {"input":0.004,"output":0.012}
 	Pricing map[string]interface{} `json:"pricing,omitempty" xml:"pricing,omitempty"`
-	// The default credits pricing per million tokens, grouped by CNY and USD. The pricing for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is specified. Unquoted items are omitted, and 0 indicates free of charge.
+	// The default credits unit price per million tokens, grouped by CNY and USD. The unit price for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is present. Unquoted items are omitted, and 0 indicates free of charge.
 	PricingPerMillionTokens map[string]*DataPricingPerMillionTokensValue `json:"pricingPerMillionTokens,omitempty" xml:"pricingPerMillionTokens,omitempty"`
 	// The model provider identifier corresponding to the model card.
 	//
@@ -132,7 +132,7 @@ type ListModelCardsResponseBodyData struct {
 	//
 	// provider-xxxxxxxx
 	Provider *string `json:"provider,omitempty" xml:"provider,omitempty"`
-	// The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content or generation rules.
+	// The list of snapshots for the model card. Array items are map structures with undeclared members. The API definition does not specify the snapshot content or generation rules.
 	Snapshots []map[string]interface{} `json:"snapshots,omitempty" xml:"snapshots,omitempty" type:"Repeated"`
 	// The source identifier of the model card. The set of valid values is not declared in the API definition.
 	//

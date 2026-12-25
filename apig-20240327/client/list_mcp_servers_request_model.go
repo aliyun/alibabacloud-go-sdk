@@ -26,13 +26,13 @@ type iListMcpServersRequest interface {
 }
 
 type ListMcpServersRequest struct {
-	// The creation source type.
+	// The creation source types.
 	//
 	// example:
 	//
 	// ApiGatewayHttpToMCP
 	CreateFromTypes *string `json:"createFromTypes,omitempty" xml:"createFromTypes,omitempty"`
-	// The deployment status of the MCP server.
+	// The deployment statuses of the MCP servers.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListMcpServersRequest struct {
 	//
 	// gw-co370icmjeu****
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The keyword used to perform a fuzzy search for MCP servers by name.
+	// The keyword used to perform a fuzzy search for MCP servers by API name.
 	//
 	// example:
 	//

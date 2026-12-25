@@ -32,7 +32,7 @@ type GetModelConcurrencyLimitResponseBody struct {
 	//
 	// {"gatewayId":"gw-example01","modelId":"msc-example01","revision":1,"appliedRevision":1,"globalConcurrency":1800,"consumers":[{"consumerId":"cs-example01","concurrency":300}],"globalRuleId":"model-concurrency/gw-example01/msc-example01/global","consumerRuleIds":{"cs-example01":"model-concurrency/gw-example01/msc-example01/consumer/cs-example01"}}
 	Data *GetModelConcurrencyLimitResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The cause of the error. This field may be omitted if the request is successful.
+	// The cause of the error. This field can be omitted if the request is successful.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ func (s *GetModelConcurrencyLimitResponseBody) Validate() error {
 }
 
 type GetModelConcurrencyLimitResponseBodyData struct {
-	// The most recent configuration version successfully delivered to the control plane.
+	// The configuration version that was most recently delivered to the control plane successfully.
 	//
 	// example:
 	//
@@ -142,19 +142,19 @@ type GetModelConcurrencyLimitResponseBodyData struct {
 	//
 	// 1800
 	GlobalConcurrency *int64 `json:"globalConcurrency,omitempty" xml:"globalConcurrency,omitempty"`
-	// The rule ID for the global model quota, which can be matched with the rule hits in the gateway throttling logs. This field is returned only when the global quota is configured.
+	// The rule ID for the global quota of the model, which can be matched with the rule hits in the gateway throttling logs. This field is returned only when the global quota is configured.
 	//
 	// example:
 	//
 	// model-concurrency/gw-example01/msc-example01/global
 	GlobalRuleId *string `json:"globalRuleId,omitempty" xml:"globalRuleId,omitempty"`
-	// The physical model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).
+	// The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).
 	//
 	// example:
 	//
 	// msc-example01
 	ModelId *string `json:"modelId,omitempty" xml:"modelId,omitempty"`
-	// The saved version shared by the model TPM, RPM, and concurrency configurations. Pass this value as expectedRevision in subsequent modifications.
+	// The saved version shared by the TPM, RPM, and concurrency configurations of the model. Pass this value as expectedRevision for subsequent modifications.
 	//
 	// example:
 	//

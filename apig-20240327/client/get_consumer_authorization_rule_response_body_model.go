@@ -66,7 +66,7 @@ type GetConsumerAuthorizationRuleResponseBody struct {
 	DeployStatus *string `json:"deployStatus,omitempty" xml:"deployStatus,omitempty"`
 	// The environment context.
 	EnvironmentInfo *EnvironmentInfo `json:"environmentInfo,omitempty" xml:"environmentInfo,omitempty"`
-	// The expiration mode. Valid values: LongTerm, ShortTerm.
+	// The expiration mode. Valid values: LongTerm and ShortTerm.
 	//
 	// example:
 	//

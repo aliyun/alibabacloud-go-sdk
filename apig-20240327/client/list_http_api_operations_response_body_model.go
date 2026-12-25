@@ -20,21 +20,21 @@ type iListHttpApiOperationsResponseBody interface {
 }
 
 type ListHttpApiOperationsResponseBody struct {
-	// The response status code. Ok is returned if the request is successful.
+	// The response status code. Ok indicates a successful request.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The API operation list data, which includes pagination information and API operation entries.
+	// The API operation list data, including pagination information and API operation entries.
 	Data *ListHttpApiOperationsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The response message, which describes the request processing result.
+	// The response message that describes the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID, which is used to trace the call.
+	// The request ID used to track the call.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type ListHttpApiOperationsResponseBodyData struct {
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The total number of API operations that meet the filter conditions.
+	// The total number of API operations that meet the conditions.
 	//
 	// example:
 	//

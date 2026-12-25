@@ -52,23 +52,19 @@ type ListHttpApisRequest struct {
 	//
 	// gw-cq2avtllh****
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The type of the gateway associated with the HTTP API. Valid values:
-	//
-	// - API: cloud-native API gateway.
-	//
-	// - AI: AI gateway.
+	// The type of the gateway associated with the HTTP API. Valid values: API (cloud-native API gateway) and AI (AI gateway).
 	//
 	// example:
 	//
 	// API
 	GatewayType *string `json:"gatewayType,omitempty" xml:"gatewayType,omitempty"`
-	// The search keyword. Fuzzy match by API name and exact match by API ID are supported.
+	// The search keyword. Supports fuzzy match by API name or exact match by API ID.
 	//
 	// example:
 	//
 	// test-
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The name for exact search.
+	// The name used for exact match.
 	//
 	// example:
 	//
@@ -80,19 +76,19 @@ type ListHttpApisRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The page size. Valid values: 1 to 500. Default value: 10.
+	// The number of entries per page. Valid values: 1 to 500. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-ahr5uil8raz0rq3b
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The type of the HTTP API. You can specify multiple types separated by commas (,). Valid values:
+	// The types of the HTTP APIs. You can specify multiple types separated by commas (,). Valid values:
 	//
 	// - Http
 	//
@@ -106,7 +102,7 @@ type ListHttpApisRequest struct {
 	//
 	// Http,Rest
 	Types *string `json:"types,omitempty" xml:"types,omitempty"`
-	// Specifies whether to return the APIs published to the specified environment.
+	// Specifies whether to return the API information published to the specified environment.
 	//
 	// example:
 	//
@@ -114,7 +110,7 @@ type ListHttpApisRequest struct {
 	WithAPIsPublishedToEnvironment *bool `json:"withAPIsPublishedToEnvironment,omitempty" xml:"withAPIsPublishedToEnvironment,omitempty"`
 	// Deprecated
 	//
-	// The environment ID. If specified, the response includes the consumer authentication policy information for the specified environment ID in each API detail.
+	// Specifies whether to include consumer authentication policy information in the specified environment ID for each API in the response.
 	//
 	// example:
 	//
@@ -126,13 +122,13 @@ type ListHttpApisRequest struct {
 	//
 	// true
 	WithAuthPolicyList *bool `json:"withAuthPolicyList,omitempty" xml:"withAuthPolicyList,omitempty"`
-	// The consumer ID. If specified, the response includes the list of authorization rules for the specified consumer ID in each API detail.
+	// Specifies whether to include the list of authorization rules for the specified consumer ID for each API in the response.
 	//
 	// example:
 	//
 	// cs-xxx
 	WithConsumerInfoById *string `json:"withConsumerInfoById,omitempty" xml:"withConsumerInfoById,omitempty"`
-	// The environment context.
+	// Specifies whether to include the environment context.
 	//
 	// example:
 	//
@@ -146,13 +142,13 @@ type ListHttpApisRequest struct {
 	//
 	// env-ctovu5mm1hksb4q8ln40
 	WithEnvironmentInfoById *string `json:"withEnvironmentInfoById,omitempty" xml:"withEnvironmentInfoById,omitempty"`
-	// Specifies whether to include ingress information.
+	// Specifies whether to include Ingress information.
 	//
 	// example:
 	//
 	// false
 	WithIngressInfo *bool `json:"withIngressInfo,omitempty" xml:"withIngressInfo,omitempty"`
-	// The plugin ID. Used to retrieve the plugin release information based on this plugin ID.
+	// The ID of the plug-in used to retrieve the plug-in publication information.
 	//
 	// example:
 	//

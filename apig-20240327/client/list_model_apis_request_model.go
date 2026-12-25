@@ -26,13 +26,13 @@ type iListModelApisRequest interface {
 }
 
 type ListModelApisRequest struct {
-	// The gateway instance ID used to filter results.
+	// The gateway instance ID used to filter the results.
 	//
 	// example:
 	//
 	// gw-d00000000000000000000
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// Specifies whether to return legacy model APIs created by scenario at the same time. If this parameter is omitted or set to false, only APIs created by selecting a model are returned. If this parameter is set to true, APIs created by both methods are returned in the same page, excluding common HTTP, MCP, or Agent APIs.
+	// Specifies whether to return legacy model APIs created by scenario. If this parameter is omitted or set to false, only APIs created by selecting a model are returned. If this parameter is set to true, APIs created by both methods are returned on the same page, excluding common HTTP, MCP, or Agent APIs.
 	IncludeLegacy *bool `json:"includeLegacy,omitempty" xml:"includeLegacy,omitempty"`
 	// The search keyword. Fuzzy search by API name or exact search by API ID is supported.
 	//
@@ -40,7 +40,7 @@ type ListModelApisRequest struct {
 	//
 	// beta
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The name for exact search.
+	// The API name for an exact search.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type ListModelApisRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The ID of the resource group used to filter results.
+	// The ID of the resource group used to filter the results.
 	//
 	// example:
 	//

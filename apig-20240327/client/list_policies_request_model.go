@@ -28,17 +28,17 @@ type iListPoliciesRequest interface {
 }
 
 type ListPoliciesRequest struct {
-	// The ID of the mount point. This parameter filters policies by the mounted resource.
+	// The ID of the mount point. Filters policies by the mounted resource.
 	//
 	// example:
 	//
 	// api-cq7l5s5lhtgi6qasrdc0
 	AttachResourceId *string `json:"attachResourceId,omitempty" xml:"attachResourceId,omitempty"`
-	// The type of the mount point supported by the policy. Valid values:
+	// The type of mount point supported by the policy. Valid values:
 	//
-	// - HttpApi: HttpApi.
+	// - HttpApi: HTTP API.
 	//
-	// - Operation: The operation of the HTTP API.
+	// - Operation: Operation of an HTTP API.
 	//
 	// - GatewayRoute: Gateway route.
 	//
@@ -56,19 +56,19 @@ type ListPoliciesRequest struct {
 	AttachResourceType *string `json:"attachResourceType,omitempty" xml:"attachResourceType,omitempty"`
 	// Deprecated
 	//
-	// The ID of the environment. This parameter filters policies by environment.
+	// The ID of the environment. Filters policies by the environment to which they belong.
 	//
 	// example:
 	//
 	// env-cq7l5s5lhtgi6qasrdc0
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
-	// The ID of the gateway. This parameter filters policies by gateway.
+	// The ID of the gateway. Filters policies by the gateway to which they belong.
 	//
 	// example:
 	//
 	// gw-cq2fm65lhtgm9nrrl7ag
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The page number. Pages start from 1.
+	// The page number, starting from 1.
 	//
 	// example:
 	//

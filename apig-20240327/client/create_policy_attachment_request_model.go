@@ -22,7 +22,7 @@ type iCreatePolicyAttachmentRequest interface {
 }
 
 type CreatePolicyAttachmentRequest struct {
-	// The attached resource ID.
+	// The ID of the attached resource.
 	//
 	// This parameter is required.
 	//

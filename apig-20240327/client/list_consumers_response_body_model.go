@@ -96,9 +96,9 @@ func (s *ListConsumersResponseBody) Validate() error {
 }
 
 type ListConsumersResponseBodyData struct {
-	// The count of expiration reminders for all consumers under the same account and gateway type. This count is not affected by name, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.
+	// The count of expiration reminders for all consumers under the same account and gateway type. This count is not affected by the name, description, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.
 	ExpirationSummary *ListConsumersResponseBodyDataExpirationSummary `json:"expirationSummary,omitempty" xml:"expirationSummary,omitempty" type:"Struct"`
-	// The list of consumer information.
+	// The list of consumers.
 	Items []*ListConsumersResponseBodyDataItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -192,7 +192,7 @@ func (s *ListConsumersResponseBodyData) Validate() error {
 }
 
 type ListConsumersResponseBodyDataExpirationSummary struct {
-	// The number of unexpired consumers with a remaining validity period of seven days or less, including those that are manually disabled.
+	// The number of unexpired consumers with a remaining validity period of no more than seven days, including those that are manually disabled.
 	//
 	// example:
 	//
@@ -267,13 +267,13 @@ type ListConsumersResponseBodyDataItems struct {
 	//
 	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The expiration time of the consumer, in UTC UNIX seconds. A null value indicates that the consumer is permanently valid.
+	// The expiration time of the consumer. The value is a UNIX timestamp in seconds in UTC. A null value indicates that the consumer is permanently valid.
 	//
 	// example:
 	//
 	// 1893456000
 	ExpireAt *int64 `json:"expireAt,omitempty" xml:"expireAt,omitempty"`
-	// The expiration status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining validity period of exactly seven days is classified as AboutToExpire, and an expired status is classified as Expired.
+	// The expiration status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining validity period of exactly seven days is considered AboutToExpire, and an expired period is considered Expired.
 	//
 	// example:
 	//

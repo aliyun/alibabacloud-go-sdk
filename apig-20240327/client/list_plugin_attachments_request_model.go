@@ -30,7 +30,7 @@ type iListPluginAttachmentsRequest interface {
 }
 
 type ListPluginAttachmentsRequest struct {
-	// The ID of the attached resource.
+	// The ID of the mount resource.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ListPluginAttachmentsRequest struct {
 	//
 	// pl-ct8181um1hkiqns9f6e0
 	PluginId *string `json:"pluginId,omitempty" xml:"pluginId,omitempty"`
-	// Specifies whether to return parent resource mounts. <notice>If you set this parameter to true, you must specify a single value for attachResourceTypes. Valid values: GatewayRoute and Operation.</notice>
+	// Specifies whether to return parent resource mounts.	Notice: When this parameter is set to true, it must be used together with a single value of attachResourceTypes. Valid values: GatewayRoute and Operation.</notice>
 	//
 	// example:
 	//

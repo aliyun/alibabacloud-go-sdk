@@ -20,21 +20,21 @@ type iListPoliciesResponseBody interface {
 }
 
 type ListPoliciesResponseBody struct {
-	// The response code. A value of Ok indicates that the request is successful.
+	// The response code. Ok is returned if the request is successful.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data that includes pagination information and the list of policies.
+	// The response data, which includes pagination information and the policy list.
 	Data *ListPoliciesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The response message that describes the result of the request.
+	// The response message, which describes the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID used to trace the API call chain.
+	// The request ID, which is used to trace the API call chain.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ func (s *ListPoliciesResponseBody) Validate() error {
 type ListPoliciesResponseBodyData struct {
 	// The list of policies on the current page.
 	Items []*PolicyInfo `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The current page number. Pages start from 1.
+	// The current page number, starting from 1.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type ListPoliciesResponseBodyData struct {
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The total number of policies that meet the specified conditions.
+	// The total number of policies that meet the filter conditions.
 	//
 	// example:
 	//

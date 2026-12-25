@@ -18,19 +18,19 @@ type iUpdateAndAttachPolicyResponseBody interface {
 }
 
 type UpdateAndAttachPolicyResponseBody struct {
-	// The response code. Ok is returned if the request succeeds.
+	// The response code. A value of Ok indicates that the request is successful.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response message, which describes the request processing result.
+	// The response message. It describes the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID used to trace the API call chain.
+	// The request ID. It is used to trace the API call chain.
 	//
 	// example:
 	//

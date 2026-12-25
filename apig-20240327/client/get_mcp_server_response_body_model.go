@@ -106,17 +106,17 @@ type GetMcpServerResponseBodyData struct {
 	AssembledSources []*GetMcpServerResponseBodyDataAssembledSources `json:"assembledSources,omitempty" xml:"assembledSources,omitempty" type:"Repeated"`
 	// The backend service of the route.
 	Backend *Backend `json:"backend,omitempty" xml:"backend,omitempty"`
-	// The creation source type. Valid values:
+	// The creation source type.
 	//
-	// - ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.
+	// ApiGatewayHttpToMCP Gateway-hosted HTTP-to-MCP
 	//
-	// - ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.
+	// ApiGatewayMcpHosting Gateway-hosted direct MCP proxy
 	//
-	// - ApiGatewayAssembly: Gateway MCP assembly.
+	// ApiGatewayAssembly Gateway MCP assembly
 	//
-	// - NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.
+	// NacosHttpToMCP Gateway-hosted Nacos-synchronized HTTP-to-MCP
 	//
-	// - NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.
+	// NacosMcpHosting Gateway-hosted Nacos-synchronized direct MCP proxy.
 	//
 	// example:
 	//
@@ -132,7 +132,7 @@ type GetMcpServerResponseBodyData struct {
 	//
 	// example:
 	//
-	// MCP server dedicated for testing
+	// Test MCP server
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The list of domain name IDs.
 	DomainIds []*string `json:"domainIds,omitempty" xml:"domainIds,omitempty" type:"Repeated"`
@@ -150,7 +150,7 @@ type GetMcpServerResponseBodyData struct {
 	//
 	// /sse
 	ExposedUriPath *string `json:"exposedUriPath,omitempty" xml:"exposedUriPath,omitempty"`
-	// The instance ID of the gateway.
+	// The gateway instance ID.
 	//
 	// example:
 	//
@@ -162,9 +162,9 @@ type GetMcpServerResponseBodyData struct {
 	//
 	// example:
 	//
-	// Used to query order status. An order number is required for the query
+	// Used to query order status. The order number is required for queries
 	Instructions *string `json:"instructions,omitempty" xml:"instructions,omitempty"`
-	// The match rules for the route.
+	// The match rules of the route.
 	//
 	// example:
 	//
@@ -174,9 +174,9 @@ type GetMcpServerResponseBodyData struct {
 	//
 	// example:
 	//
-	// Base64-encoded MCP server configuration
+	// MCP server configuration in Base64
 	McpServerConfig *string `json:"mcpServerConfig,omitempty" xml:"mcpServerConfig,omitempty"`
-	// The attachment ID of the MCP server plug-in configuration.
+	// The mount ID of the MCP server plugin configuration.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ type GetMcpServerResponseBodyData struct {
 	//
 	// false
 	McpStatisticsEnable *bool `json:"mcpStatisticsEnable,omitempty" xml:"mcpStatisticsEnable,omitempty"`
-	// The information about the Nacos-synchronized managed MCP.
+	// The Nacos-synchronized managed MCP information.
 	NacosMcpSyncInfo *GetMcpServerResponseBodyDataNacosMcpSyncInfo `json:"nacosMcpSyncInfo,omitempty" xml:"nacosMcpSyncInfo,omitempty" type:"Struct"`
 	// The name of the MCP server.
 	//
@@ -208,7 +208,7 @@ type GetMcpServerResponseBodyData struct {
 	//
 	// test-mcp
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The service protocol.
+	// The protocol.
 	//
 	// example:
 	//
@@ -737,7 +737,7 @@ type GetMcpServerResponseBodyDataGrayMcpServerConfigsBackendConfigServices struc
 	//
 	// 8080
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The service protocol.
+	// The protocol.
 	//
 	// example:
 	//

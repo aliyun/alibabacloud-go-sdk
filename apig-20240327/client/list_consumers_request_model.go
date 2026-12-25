@@ -9,6 +9,8 @@ type iListConsumersRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetDescriptionLike(v string) *ListConsumersRequest
+	GetDescriptionLike() *string
 	SetExpireStatus(v string) *ListConsumersRequest
 	GetExpireStatus() *string
 	SetGatewayType(v string) *ListConsumersRequest
@@ -26,25 +28,31 @@ type iListConsumersRequest interface {
 }
 
 type ListConsumersRequest struct {
-	// The expiration status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If this parameter is not specified, all statuses are included, and the result is intersected with the name and display status filters.
+	// Searches for continuous text in the consumer description. Leading and trailing spaces and letter cases are ignored. If this parameter is not specified or is empty, the description is not filtered. This condition is intersected with the name, display status, and expiration status filters.
+	//
+	// example:
+	//
+	// Order service
+	DescriptionLike *string `json:"descriptionLike,omitempty" xml:"descriptionLike,omitempty"`
+	// The expiration status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If you do not specify this parameter, all consumers are queried. This condition is intersected with the name, description, and display status filters.
 	//
 	// example:
 	//
 	// Expired,AboutToExpire
 	ExpireStatus *string `json:"expireStatus,omitempty" xml:"expireStatus,omitempty"`
-	// The gateway type filter. Currently, **AI*	- and **API*	- gateway types are supported.
+	// The gateway type filter. Valid values: **AI*	- and **API**.
 	//
 	// example:
 	//
 	// AI
 	GatewayType *string `json:"gatewayType,omitempty" xml:"gatewayType,omitempty"`
-	// Specifies whether to return the total count of expiration reminders. Default value: false. The statistical scope is limited only by the current account and gatewayType.
+	// Specifies whether to return the total count of expiration reminders. Default value: false. The statistics scope is limited only by the current account and the gatewayType parameter.
 	//
 	// example:
 	//
 	// true
 	IncludeExpirationSummary *bool `json:"includeExpirationSummary,omitempty" xml:"includeExpirationSummary,omitempty"`
-	// The keyword used to perform a fuzzy search by API name.
+	// Performs a fuzzy search by name.
 	//
 	// example:
 	//
@@ -66,11 +74,11 @@ type ListConsumersRequest struct {
 	//
 	// - Enabled: Enabled and not expired.
 	//
-	// - Disabled: Disabled, regardless of whether it has expired.
+	// - Disabled: Disabled regardless of expiration.
 	//
 	// - Expired: Enabled and expired.
 	//
-	// If this parameter is not specified, all statuses are included, and the result is intersected with other filter conditions.
+	// If you do not specify this parameter, all consumers are queried. This condition is intersected with other filter conditions.
 	//
 	// example:
 	//
@@ -84,6 +92,10 @@ func (s ListConsumersRequest) String() string {
 
 func (s ListConsumersRequest) GoString() string {
 	return s.String()
+}
+
+func (s *ListConsumersRequest) GetDescriptionLike() *string {
+	return s.DescriptionLike
 }
 
 func (s *ListConsumersRequest) GetExpireStatus() *string {
@@ -112,6 +124,11 @@ func (s *ListConsumersRequest) GetPageSize() *int32 {
 
 func (s *ListConsumersRequest) GetStatus() *string {
 	return s.Status
+}
+
+func (s *ListConsumersRequest) SetDescriptionLike(v string) *ListConsumersRequest {
+	s.DescriptionLike = &v
+	return s
 }
 
 func (s *ListConsumersRequest) SetExpireStatus(v string) *ListConsumersRequest {

@@ -96,7 +96,7 @@ func (s *ListMcpServersResponseBody) Validate() error {
 }
 
 type ListMcpServersResponseBodyData struct {
-	// The list of MCP servers.
+	// The MCP server list information.
 	Items []*ListMcpServersResponseBodyDataItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -186,23 +186,23 @@ type ListMcpServersResponseBodyDataItems struct {
 	AssembledSources []*ListMcpServersResponseBodyDataItemsAssembledSources `json:"assembledSources,omitempty" xml:"assembledSources,omitempty" type:"Repeated"`
 	// The backend service of the route.
 	Backend *Backend `json:"backend,omitempty" xml:"backend,omitempty"`
-	// The creation source type.
+	// The creation source type. Valid values:
 	//
-	// ApiGatewayHttpToMCP: HTTP-to-MCP hosted by the gateway
+	// - ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.
 	//
-	// ApiGatewayMcpHosting: Direct MCP proxy hosted by the gateway
+	// - ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.
 	//
-	// ApiGatewayAssembly: MCP assembly by the gateway
+	// - ApiGatewayAssembly: Gateway MCP assembly.
 	//
-	// NacosHttpToMCP: HTTP-to-MCP synchronized from Nacos and hosted by the gateway
+	// - NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.
 	//
-	// NacosMcpHosting: Direct MCP proxy synchronized from Nacos and hosted by the gateway
+	// - NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.
 	//
 	// example:
 	//
 	// ApiGatewayHttpToMCP
 	CreateFromType *string `json:"createFromType,omitempty" xml:"createFromType,omitempty"`
-	// The deployment status of the API in the current environment.
+	// The publish status of the API in the current environment.
 	//
 	// example:
 	//
@@ -240,7 +240,7 @@ type ListMcpServersResponseBodyDataItems struct {
 	//
 	// example:
 	//
-	// Used to query the order status. An order number is required for the query
+	// Used to query the order status. The order number is required for the query
 	Instructions *string `json:"instructions,omitempty" xml:"instructions,omitempty"`
 	// The route match rule.
 	Match *HttpRouteMatch `json:"match,omitempty" xml:"match,omitempty"`
@@ -248,7 +248,7 @@ type ListMcpServersResponseBodyDataItems struct {
 	//
 	// example:
 	//
-	// The Base64-encoded value of the HTTP-to-MCP configuration
+	// Base64-encoded value of the HTTP-to-MCP configuration
 	McpServerConfig *string `json:"mcpServerConfig,omitempty" xml:"mcpServerConfig,omitempty"`
 	// MCP Server ID
 	//
@@ -256,27 +256,27 @@ type ListMcpServersResponseBodyDataItems struct {
 	//
 	// mcp-feaff34va
 	McpServerId *string `json:"mcpServerId,omitempty" xml:"mcpServerId,omitempty"`
-	// The MCP server access path provided by the gateway.
+	// The access path of the MCP server provided by the gateway.
 	//
 	// example:
 	//
 	// /mcp-servers/test-mcp
 	McpServerPath *string `json:"mcpServerPath,omitempty" xml:"mcpServerPath,omitempty"`
-	// Specifies whether MCP observability is enabled. Default value: false.
+	// Specifies whether to enable MCP observability. Default value: false.
 	//
 	// example:
 	//
 	// false
 	McpStatisticsEnable *bool `json:"mcpStatisticsEnable,omitempty" xml:"mcpStatisticsEnable,omitempty"`
-	// The Nacos-synchronized and hosted MCP information.
+	// The Nacos-synchronized hosted MCP information.
 	NacosMcpSyncInfo *ListMcpServersResponseBodyDataItemsNacosMcpSyncInfo `json:"nacosMcpSyncInfo,omitempty" xml:"nacosMcpSyncInfo,omitempty" type:"Struct"`
-	// The MCP server name.
+	// The name of the MCP server.
 	//
 	// example:
 	//
 	// itemcenter-dev-cluster
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The protocol.
+	// The service protocol.
 	//
 	// example:
 	//
@@ -292,7 +292,7 @@ type ListMcpServersResponseBodyDataItems struct {
 	//
 	// example:
 	//
-	// Valid values: RealMCP, AssemblyMCP
+	// Valid values: RealMCP and AssemblyMCP
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
 }
 
@@ -546,7 +546,7 @@ type ListMcpServersResponseBodyDataItemsAssembledSources struct {
 	//
 	// mcp-adfef2334fa
 	McpServerId *string `json:"mcpServerId,omitempty" xml:"mcpServerId,omitempty"`
-	// The MCP server name.
+	// The name of the MCP server.
 	//
 	// example:
 	//
