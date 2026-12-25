@@ -26,7 +26,7 @@ type iIntelligenceProcessRecordsResponseBody interface {
 }
 
 type IntelligenceProcessRecordsResponseBody struct {
-	// The detailed access denial information returned when the RAM user lacks permissions.
+	// The details of the access denial when RAM permissions are insufficient.
 	//
 	// example:
 	//
@@ -150,12 +150,6 @@ func (s *IntelligenceProcessRecordsResponseBody) Validate() error {
 }
 
 type IntelligenceProcessRecordsResponseBodyData struct {
-	// The outbound call summary.
-	//
-	// example:
-	//
-	// {"Conversation script":"Opening greeting, stating partner identity, and ending with an apology","Customer interest":{"Interest":"None","Explicitly rejected":"No"},"Cloud resource status":"Not mentioned","Contact information":{"Provided":"No","Contact information":"None"},"Next action":{"Mentioned":"No","Follow-up measures":"None"}}
-	CallSummary *string `json:"CallSummary,omitempty" xml:"CallSummary,omitempty"`
 	// The feedback information.
 	//
 	// example:
@@ -168,11 +162,11 @@ type IntelligenceProcessRecordsResponseBodyData struct {
 	//
 	// 2026-05-07 10:27:46
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The reason for no interest.
+	// The reason for no intention.
 	NoIntentionReason *string `json:"NoIntentionReason,omitempty" xml:"NoIntentionReason,omitempty"`
 	// The operator.
 	//
-	// - If the operation is performed by the Alibaba Cloud account, the value is the UID of the Alibaba Cloud account.
+	// - If the operation is performed by the primary account, the value is the UID of the primary account.
 	//
 	// - If the operation is performed by an employee account, the value is the UID of the employee account.
 	//
@@ -182,7 +176,7 @@ type IntelligenceProcessRecordsResponseBodyData struct {
 	OperatorEmpId *string `json:"OperatorEmpId,omitempty" xml:"OperatorEmpId,omitempty"`
 	// The name of the operator.
 	//
-	// - If the operation is performed by the Alibaba Cloud account, the value is the logon name of the Alibaba Cloud account.
+	// - If the operation is performed by the primary account, the value is the logon name of the primary account.
 	//
 	// - If the operation is performed by an employee account, the value is the logon name of the employee account.
 	//
@@ -192,9 +186,9 @@ type IntelligenceProcessRecordsResponseBodyData struct {
 	OperatorName *string `json:"OperatorName,omitempty" xml:"OperatorName,omitempty"`
 	// The record type. Valid values:
 	//
-	// - create: Creation.
+	// - create: creation
 	//
-	// - update: Update.
+	// - update: update
 	//
 	// example:
 	//
@@ -220,10 +214,6 @@ func (s IntelligenceProcessRecordsResponseBodyData) String() string {
 
 func (s IntelligenceProcessRecordsResponseBodyData) GoString() string {
 	return s.String()
-}
-
-func (s *IntelligenceProcessRecordsResponseBodyData) GetCallSummary() *string {
-	return s.CallSummary
 }
 
 func (s *IntelligenceProcessRecordsResponseBodyData) GetFeedbackInfo() *string {
@@ -256,11 +246,6 @@ func (s *IntelligenceProcessRecordsResponseBodyData) GetStatusAfter() *int32 {
 
 func (s *IntelligenceProcessRecordsResponseBodyData) GetStatusBefore() *int32 {
 	return s.StatusBefore
-}
-
-func (s *IntelligenceProcessRecordsResponseBodyData) SetCallSummary(v string) *IntelligenceProcessRecordsResponseBodyData {
-	s.CallSummary = &v
-	return s
 }
 
 func (s *IntelligenceProcessRecordsResponseBodyData) SetFeedbackInfo(v string) *IntelligenceProcessRecordsResponseBodyData {

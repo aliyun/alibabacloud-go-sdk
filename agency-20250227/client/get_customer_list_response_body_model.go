@@ -26,7 +26,7 @@ type iGetCustomerListResponseBody interface {
 }
 
 type GetCustomerListResponseBody struct {
-	// The details of the RAM access denial.
+	// The details of the RAM permission denial.
 	//
 	// example:
 	//
@@ -244,7 +244,13 @@ type GetCustomerListResponseBodyDataList struct {
 	//
 	// 1727789348000
 	AssociationTime *int64 `json:"AssociationTime,omitempty" xml:"AssociationTime,omitempty"`
-	// The account association type. Valid values: 1 (cloud association) and 2 (MaaS association). For customers with both associations, two rows with the same UID may be returned.
+	// The account association type. Valid values:
+	//
+	// - 1: Cloud association.
+	//
+	// - 2: MaaS association.
+	//
+	// For customers with both associations, two rows with the same UID may be returned.
 	//
 	// example:
 	//
@@ -274,7 +280,7 @@ type GetCustomerListResponseBodyDataList struct {
 	//
 	// - 2: Partner customer.
 	//
-	// - 3: Customer associated after public pool open report.
+	// - 3: Customer associated after public pool open reporting.
 	//
 	// - 4: International customer.
 	//
@@ -306,13 +312,13 @@ type GetCustomerListResponseBodyDataList struct {
 	//
 	// 1
 	CustomerRebateType *int32 `json:"CustomerRebateType,omitempty" xml:"CustomerRebateType,omitempty"`
-	// The accounts of the follow-up staff. Multiple accounts are separated by commas.
+	// The accounts of the staff members who follow up with the customer. Multiple accounts are separated by commas.
 	//
 	// example:
 	//
 	// 12345678,87654321
 	FollowUpAccountNames *string `json:"FollowUpAccountNames,omitempty" xml:"FollowUpAccountNames,omitempty"`
-	// The global consumption tag, such as top customer, key customer, mid-tier customer, or other customer. This parameter is empty for non-cloud associations.
+	// The global consumption tag. Valid values: top customer, key customer, mid-tier customer, and other customer. This parameter is empty for non-cloud associations.
 	//
 	// example:
 	//
@@ -328,19 +334,33 @@ type GetCustomerListResponseBodyDataList struct {
 	//
 	// 1
 	IsNewCustomer *int32 `json:"IsNewCustomer,omitempty" xml:"IsNewCustomer,omitempty"`
-	// The MaaS consumption tag, such as MaaS key customer or MaaS other customer. This parameter has a value only for MaaS associations.
+	// The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter has a value only for MaaS associations.
 	//
 	// example:
 	//
 	// MaaS重点客户
 	MaasConsumptionTag *string `json:"MaasConsumptionTag,omitempty" xml:"MaasConsumptionTag,omitempty"`
-	// The pool type. Valid values: 1 (dynamic pool: occupies a job personnel pool quota. If the consumption reaches the target within 30 days after you associate the customer, the customer is transferred to the locked pool and the quota is released) and 2 (locked pool: has no quota limit. If the consumption fails to reach the target for 60 consecutive days, Automatic deactivation is triggered to dissociate the customer).
+	// The pool type. Valid values:
+	//
+	// - 1: Dynamic pool. Occupies a quota slot for the job. If the consumption target is met within 30 days after the partner and the customer associate, the customer is transferred to the locked pool and the quota slot is released.
+	//
+	// - 2: Locked pool. Has no quota limit. If the consumption target is not met for 60 consecutive days, the system will dissociate the customer through Automatic deactivation.
 	//
 	// example:
 	//
 	// 1
 	MaasLibraryType *int32 `json:"MaasLibraryType,omitempty" xml:"MaasLibraryType,omitempty"`
-	// The payment notification status. Valid values: 0 (not pushed), 1 (pending), 2 (in effect), and 3 (voided). This parameter is empty for MaaS associations.
+	// The payment-on-behalf notification status. Valid values:
+	//
+	// - 0: Not pushed.
+	//
+	// - 1: Pending to take effect.
+	//
+	// - 2: In effect.
+	//
+	// - 3: Voided.
+	//
+	// This parameter is empty for MaaS associations.
 	//
 	// example:
 	//
@@ -358,7 +378,7 @@ type GetCustomerListResponseBodyDataList struct {
 	//
 	// 1741008566000
 	PlanReleaseDate *int64 `json:"PlanReleaseDate,omitempty" xml:"PlanReleaseDate,omitempty"`
-	// The planned release reason. Valid values:
+	// The reason for the planned release. Valid values:
 	//
 	// - 2: No consumption for 60 days.
 	//
@@ -386,7 +406,7 @@ type GetCustomerListResponseBodyDataList struct {
 	//
 	// 1000.00
 	PreviousMonthConsumptionAmount *string `json:"PreviousMonthConsumptionAmount,omitempty" xml:"PreviousMonthConsumptionAmount,omitempty"`
-	// The real-name authentication name.
+	// The real name used for identity verification.
 	//
 	// example:
 	//
@@ -402,7 +422,7 @@ type GetCustomerListResponseBodyDataList struct {
 	//
 	// - 4: Public pool with consumption.
 	//
-	// For MaaS associations, the valid values are:
+	// For MaaS associations, valid values are:
 	//
 	// - 1: Purely new.
 	//

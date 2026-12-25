@@ -50,13 +50,13 @@ type CustomerNoteCreateResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The message returned for the request.
+	// The message returned in the response.
 	//
 	// example:
 	//
 	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The message. Same as Message.
+	// The message.
 	//
 	// example:
 	//

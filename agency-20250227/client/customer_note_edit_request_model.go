@@ -32,7 +32,7 @@ type CustomerNoteEditRequest struct {
 	//
 	// example:
 	//
-	// John Smith
+	// John Doe
 	ContactName *string `json:"ContactName,omitempty" xml:"ContactName,omitempty"`
 	// The content of the note.
 	//
@@ -40,7 +40,7 @@ type CustomerNoteEditRequest struct {
 	//
 	// Routine customer visit to discuss the agent development plan for the customer
 	NoteContent *string `json:"NoteContent,omitempty" xml:"NoteContent,omitempty"`
-	// The ID of the note. This parameter is required.
+	// The ID of the note.
 	//
 	// example:
 	//

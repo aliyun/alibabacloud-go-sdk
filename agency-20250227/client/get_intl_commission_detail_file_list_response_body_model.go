@@ -178,7 +178,7 @@ func (s *GetIntlCommissionDetailFileListResponseBodyData) Validate() error {
 }
 
 type GetIntlCommissionDetailFileListResponseBodyDataFileList struct {
-	// The push status of the file to OSS. Valid values: Initialized, Processing, Succeeded, Failed.
+	// The push status of the OSS file. Valid values: Initialized, Processing, Succeeded, and Failed.
 	//
 	// example:
 	//

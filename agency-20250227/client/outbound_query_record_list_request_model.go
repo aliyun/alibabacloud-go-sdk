@@ -96,7 +96,7 @@ type OutboundQueryRecordListRequest struct {
 	//
 	// Cloud server purchase intention
 	LeadName *string `json:"LeadName,omitempty" xml:"LeadName,omitempty"`
-	// The page number. Pages start from 1.
+	// The page number, starting from 1.
 	//
 	// This parameter is required.
 	//
@@ -104,7 +104,7 @@ type OutboundQueryRecordListRequest struct {
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// The number of entries per page. Minimum value: 1. Maximum value: 100. Default value: 50.
+	// The number of entries per page. Valid values: 1 to 100. Default value: 50.
 	//
 	// This parameter is required.
 	//
@@ -118,25 +118,29 @@ type OutboundQueryRecordListRequest struct {
 	//
 	// 8000
 	PhoneLast4 *string `json:"PhoneLast4,omitempty" xml:"PhoneLast4,omitempty"`
-	// The field used for sorting. Valid value: callStartTime.
+	// The field by which to sort. Valid value: callStartTime.
 	//
 	// example:
 	//
 	// callStartTime
 	SortField *string `json:"SortField,omitempty" xml:"SortField,omitempty"`
-	// The sort order. Valid values: asc, desc.
+	// The sort order. Valid values:
+	//
+	// - asc: Ascending order.
+	//
+	// - desc: Descending order.
 	//
 	// example:
 	//
 	// desc
 	SortOrder *string `json:"SortOrder,omitempty" xml:"SortOrder,omitempty"`
-	// The UID of the partner whose records you want to view. This parameter takes effect only when called by a primary account and must be consistent with the partner to which the caller belongs. Otherwise, the query is performed based on the caller identity.
+	// The UID of the partner to view. This parameter takes effect only when called by a primary account and must match the partner to which the caller belongs. Otherwise, the query is performed based on the caller\"s own identity.
 	//
 	// example:
 	//
 	// 1234567890123456
 	ViewPartnerUid *int64 `json:"ViewPartnerUid,omitempty" xml:"ViewPartnerUid,omitempty"`
-	// The UID of the RAM user whose records you want to view. This parameter takes effect only when called by a RAM user and must be consistent with the caller. Otherwise, the query is performed based on the caller identity.
+	// The UID of the RAM user to view. This parameter takes effect only when called by a RAM user and must match the caller\"s own UID. Otherwise, the query is performed based on the caller\"s own identity.
 	//
 	// example:
 	//

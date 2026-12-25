@@ -26,7 +26,7 @@ type iGetSubPartnerListResponseBody interface {
 }
 
 type GetSubPartnerListResponseBody struct {
-	// The message returned.
+	// The returned message.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type GetSubPartnerListResponseBody struct {
 	//
 	// 1
 	PageNo *string `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of secondary distributors returned per page. Maximum value: 100.
+	// The number of sub-partners returned on each page. Maximum value: 100.
 	//
 	// This parameter is required.
 	//
@@ -46,13 +46,13 @@ type GetSubPartnerListResponseBody struct {
 	//
 	// 100
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 9C14ADFE-DF0A-54D4-8BD5-45D0839246B4
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of secondary distributors.
+	// The list of sub-partners.
 	SubPartnerList []*GetSubPartnerListResponseBodySubPartnerList `json:"SubPartnerList,omitempty" xml:"SubPartnerList,omitempty" type:"Repeated"`
 	// Indicates whether the call was successful.
 	//
@@ -60,7 +60,7 @@ type GetSubPartnerListResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of entries that match the query conditions.
+	// The total number of entries that meet the query conditions.
 	//
 	// example:
 	//
@@ -153,13 +153,13 @@ func (s *GetSubPartnerListResponseBody) Validate() error {
 }
 
 type GetSubPartnerListResponseBodySubPartnerList struct {
-	// The detailed registered address.
+	// The detailed address where the sub-partner is registered.
 	//
 	// example:
 	//
-	// xxx Street, No. xxx
+	// No. xxx, xxx Street
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
-	// The agreement status code.
+	// The code of the agreement status.
 	//
 	// example:
 	//
@@ -169,19 +169,19 @@ type GetSubPartnerListResponseBodySubPartnerList struct {
 	//
 	// example:
 	//
-	// Effective period
+	// Active period
 	AgreementStatusDesc *string `json:"AgreementStatusDesc,omitempty" xml:"AgreementStatusDesc,omitempty"`
-	// The city of the registered address.
+	// The city where the sub-partner is registered.
 	//
 	// example:
 	//
 	// Hangzhou
 	City *string `json:"City,omitempty" xml:"City,omitempty"`
-	// The name of the secondary distributor.
+	// The name of the sub-partner.
 	//
 	// example:
 	//
-	// xxx Co., Ltd.
+	// xxx Co., Ltd
 	CompanyName *string `json:"CompanyName,omitempty" xml:"CompanyName,omitempty"`
 	// The name of the contact.
 	//
@@ -189,37 +189,37 @@ type GetSubPartnerListResponseBodySubPartnerList struct {
 	//
 	// Zhang San
 	Contact *string `json:"Contact,omitempty" xml:"Contact,omitempty"`
-	// The district or county of the registered address.
+	// The district where the sub-partner is registered.
 	//
 	// example:
 	//
 	// Xihu District
 	District *string `json:"District,omitempty" xml:"District,omitempty"`
-	// The time when the secondary distributor first joined.
+	// The time when the sub-partner was initially onboarded.
 	//
 	// example:
 	//
 	// 2000-01-01
 	JoinTime *string `json:"JoinTime,omitempty" xml:"JoinTime,omitempty"`
-	// The name of the primary account of the secondary distributor.
+	// The name of the main account of the sub-partner.
 	//
 	// example:
 	//
-	// Primary account of xxxxxx Co., Ltd.
+	// xxxxxx Co., Ltd. main account
 	MasterAccount *string `json:"MasterAccount,omitempty" xml:"MasterAccount,omitempty"`
-	// The UID of the primary account of the secondary distributor.
+	// The UID of the main account of the sub-partner.
 	//
 	// example:
 	//
 	// 123456
 	MasterUid *string `json:"MasterUid,omitempty" xml:"MasterUid,omitempty"`
-	// The PID of the secondary distributor.
+	// The PID of the sub-partner.
 	//
 	// example:
 	//
 	// P123456
 	Pid *string `json:"Pid,omitempty" xml:"Pid,omitempty"`
-	// The province of the registered address.
+	// The province where the sub-partner is registered.
 	//
 	// example:
 	//

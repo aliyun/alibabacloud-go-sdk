@@ -90,7 +90,7 @@ type GetCustomerListRequest struct {
 	//
 	// - 2: Partner customer.
 	//
-	// - 3: Customer associated after public pool open report.
+	// - 3: Customer associated after public pool open reporting.
 	//
 	// - 4: International customer.
 	//
@@ -106,7 +106,7 @@ type GetCustomerListRequest struct {
 	//
 	// 2
 	CustomerClassification *string `json:"CustomerClassification,omitempty" xml:"CustomerClassification,omitempty"`
-	// The account ID of the customer.
+	// The account ID, which is the customer UID.
 	//
 	// example:
 	//
@@ -122,7 +122,7 @@ type GetCustomerListRequest struct {
 	//
 	// 1
 	CustomerRebateType *int32 `json:"CustomerRebateType,omitempty" xml:"CustomerRebateType,omitempty"`
-	// The global consumption tags. Multiple values are supported. Pass the Chinese tags. Valid values: 头部客户, 重点客户, 腰部客户, and 其他客户.
+	// The global consumption tags. Multiple values are supported. Pass the Chinese tags: 头部客户, 重点客户, 腰部客户, or 其他客户.
 	GlobalConsumptionTag []*string `json:"GlobalConsumptionTag,omitempty" xml:"GlobalConsumptionTag,omitempty" type:"Repeated"`
 	// Specifies whether the customer is a new customer. Valid values:
 	//
@@ -134,13 +134,13 @@ type GetCustomerListRequest struct {
 	//
 	// 1
 	IsNewCustomer *int32 `json:"IsNewCustomer,omitempty" xml:"IsNewCustomer,omitempty"`
-	// The MaaS consumption tags. Multiple values are supported. Pass the Chinese tags. Valid values: MaaS重点 and MaaS其他.
+	// The MaaS consumption tags. Multiple values are supported. Pass the Chinese tags: MaaS重点 or MaaS其他.
 	MaasConsumptionTag []*string `json:"MaasConsumptionTag,omitempty" xml:"MaasConsumptionTag,omitempty" type:"Repeated"`
-	// The library to which you associate the MaaS customer. Valid values:
+	// The library to which the MaaS association belongs. Valid values:
 	//
 	// - 1: Dynamic library. Occupies a capacity slot for job personnel. If the consumption reaches the standard within 30 days after you associate the customer, the customer is transferred to the locked library and the capacity slot is released.
 	//
-	// - 2: Locked library. Has no capacity limit. If the consumption fails to reach the standard for 60 consecutive days, the customer is automatically dissociated.
+	// - 2: Locked library. Has no capacity limit. If the consumption fails to reach the standard for 60 consecutive days, the association is automatically dissociated.
 	//
 	// example:
 	//
@@ -198,7 +198,7 @@ type GetCustomerListRequest struct {
 	//
 	// 1727789348000
 	PlanReleaseDateStart *int64 `json:"PlanReleaseDateStart,omitempty" xml:"PlanReleaseDateStart,omitempty"`
-	// The planned release reason. Valid values:
+	// The reason for the planned release. Valid values:
 	//
 	// - 2: No consumption for 60 days.
 	//
@@ -220,7 +220,7 @@ type GetCustomerListRequest struct {
 	//
 	// 2
 	PlanReleaseReason *int32 `json:"PlanReleaseReason,omitempty" xml:"PlanReleaseReason,omitempty"`
-	// The real-name authentication name.
+	// The real name used for identity verification.
 	//
 	// example:
 	//
@@ -236,7 +236,7 @@ type GetCustomerListRequest struct {
 	//
 	// - 4: Public pool with consumption.
 	//
-	// For MaaS associations, the valid values are:
+	// For MaaS associations, valid values are:
 	//
 	// - 1: Purely new.
 	//

@@ -26,7 +26,7 @@ type iOutboundQueryRecordListResponseBody interface {
 }
 
 type OutboundQueryRecordListResponseBody struct {
-	// The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
+	// The detailed information about access denial returned in the POP API response when the RAM user lacks permissions.
 	//
 	// example:
 	//
@@ -38,9 +38,9 @@ type OutboundQueryRecordListResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The paginated result of outbound call records.
+	// The paginated results of outbound call records.
 	Data *OutboundQueryRecordListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The HTTP status code used in the response of the POP API.
+	// The HTTP status code used in the POP API response.
 	//
 	// example:
 	//
@@ -147,7 +147,7 @@ func (s *OutboundQueryRecordListResponseBody) Validate() error {
 }
 
 type OutboundQueryRecordListResponseBodyData struct {
-	// The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
+	// The detailed information about access denial returned in the POP API response when the RAM user lacks permissions.
 	//
 	// example:
 	//
@@ -161,7 +161,7 @@ type OutboundQueryRecordListResponseBodyData struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The list of outbound call records.
 	Data []*OutboundQueryRecordListResponseBodyDataData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The HTTP status code used in the response of the POP API.
+	// The HTTP status code used in the POP API response.
 	//
 	// example:
 	//
@@ -333,18 +333,6 @@ func (s *OutboundQueryRecordListResponseBodyData) Validate() error {
 }
 
 type OutboundQueryRecordListResponseBodyDataData struct {
-	// The content of the ASR transcript.
-	//
-	// example:
-	//
-	// The customer expressed a purchase intention recently..
-	AsrText *string `json:"AsrText,omitempty" xml:"AsrText,omitempty"`
-	// The display content of the ASR transcript. It is a JSON array string concatenated sentence by sentence according to the speaker, such as ["Partner: xxx", "Customer: yyy"].
-	//
-	// example:
-	//
-	// ["Partner: Hello, is this Example Technology Co., Ltd.?", "Customer: Yes, please go ahead."]
-	AsrTextShow *string `json:"AsrTextShow,omitempty" xml:"AsrTextShow,omitempty"`
 	// The duration of the call, in seconds.
 	//
 	// example:
@@ -395,13 +383,13 @@ type OutboundQueryRecordListResponseBodyDataData struct {
 	//
 	// Li Si
 	CallerName *string `json:"CallerName,omitempty" xml:"CallerName,omitempty"`
-	// The name of the contact. The name is masked by retaining the first character and replacing the remaining characters with asterisks (*).
+	// The name of the contact. The name is desensitized by retaining the first character and replacing the remaining characters with asterisks (*).
 	//
 	// example:
 	//
 	// Z*
 	ContactName *string `json:"ContactName,omitempty" xml:"ContactName,omitempty"`
-	// The contact phone number. The phone number is masked by retaining only the last four digits.
+	// The contact phone number. The number is desensitized by retaining only the last four digits.
 	//
 	// example:
 	//
@@ -413,7 +401,7 @@ type OutboundQueryRecordListResponseBodyDataData struct {
 	//
 	// cti-20261118-0001
 	CtiId *string `json:"CtiId,omitempty" xml:"CtiId,omitempty"`
-	// The name of the customer account. The name is masked by retaining only the last four characters.
+	// The name of the customer account. The name is desensitized by retaining only the last four characters.
 	//
 	// example:
 	//
@@ -425,7 +413,7 @@ type OutboundQueryRecordListResponseBodyDataData struct {
 	//
 	// Example Technology Co., Ltd
 	CustomerName *string `json:"CustomerName,omitempty" xml:"CustomerName,omitempty"`
-	// The UID of the customer. The UID is masked by retaining only the last four digits.
+	// The UID of the customer. The UID is desensitized by retaining only the last four digits.
 	//
 	// example:
 	//
@@ -437,28 +425,12 @@ type OutboundQueryRecordListResponseBodyDataData struct {
 	//
 	// 2026-11-18 10:20:30
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// Indicates whether an ASR transcript is available.
-	HasAsrText *bool `json:"HasAsrText,omitempty" xml:"HasAsrText,omitempty"`
-	// Indicates whether a recording is available.
-	HasRecording *bool `json:"HasRecording,omitempty" xml:"HasRecording,omitempty"`
 	// The name of the lead.
 	//
 	// example:
 	//
 	// Cloud server purchase intention, database upgrade requirement
 	LeadName *string `json:"LeadName,omitempty" xml:"LeadName,omitempty"`
-	// The signed URL for recording playback. The URL is valid for 2 hours.
-	//
-	// example:
-	//
-	// https://oss.example.com/record/cti-20261118-0001.wav?sign=xxx
-	RecordingUrl *string `json:"RecordingUrl,omitempty" xml:"RecordingUrl,omitempty"`
-	// The summary of the call.
-	//
-	// example:
-	//
-	// The customer has an intention to purchase cloud servers and agreed to further communicate next week
-	Summary *string `json:"Summary,omitempty" xml:"Summary,omitempty"`
 }
 
 func (s OutboundQueryRecordListResponseBodyDataData) String() string {
@@ -467,14 +439,6 @@ func (s OutboundQueryRecordListResponseBodyDataData) String() string {
 
 func (s OutboundQueryRecordListResponseBodyDataData) GoString() string {
 	return s.String()
-}
-
-func (s *OutboundQueryRecordListResponseBodyDataData) GetAsrText() *string {
-	return s.AsrText
-}
-
-func (s *OutboundQueryRecordListResponseBodyDataData) GetAsrTextShow() *string {
-	return s.AsrTextShow
 }
 
 func (s *OutboundQueryRecordListResponseBodyDataData) GetCallDuration() *int64 {
@@ -529,34 +493,8 @@ func (s *OutboundQueryRecordListResponseBodyDataData) GetGmtCreate() *string {
 	return s.GmtCreate
 }
 
-func (s *OutboundQueryRecordListResponseBodyDataData) GetHasAsrText() *bool {
-	return s.HasAsrText
-}
-
-func (s *OutboundQueryRecordListResponseBodyDataData) GetHasRecording() *bool {
-	return s.HasRecording
-}
-
 func (s *OutboundQueryRecordListResponseBodyDataData) GetLeadName() *string {
 	return s.LeadName
-}
-
-func (s *OutboundQueryRecordListResponseBodyDataData) GetRecordingUrl() *string {
-	return s.RecordingUrl
-}
-
-func (s *OutboundQueryRecordListResponseBodyDataData) GetSummary() *string {
-	return s.Summary
-}
-
-func (s *OutboundQueryRecordListResponseBodyDataData) SetAsrText(v string) *OutboundQueryRecordListResponseBodyDataData {
-	s.AsrText = &v
-	return s
-}
-
-func (s *OutboundQueryRecordListResponseBodyDataData) SetAsrTextShow(v string) *OutboundQueryRecordListResponseBodyDataData {
-	s.AsrTextShow = &v
-	return s
 }
 
 func (s *OutboundQueryRecordListResponseBodyDataData) SetCallDuration(v int64) *OutboundQueryRecordListResponseBodyDataData {
@@ -624,28 +562,8 @@ func (s *OutboundQueryRecordListResponseBodyDataData) SetGmtCreate(v string) *Ou
 	return s
 }
 
-func (s *OutboundQueryRecordListResponseBodyDataData) SetHasAsrText(v bool) *OutboundQueryRecordListResponseBodyDataData {
-	s.HasAsrText = &v
-	return s
-}
-
-func (s *OutboundQueryRecordListResponseBodyDataData) SetHasRecording(v bool) *OutboundQueryRecordListResponseBodyDataData {
-	s.HasRecording = &v
-	return s
-}
-
 func (s *OutboundQueryRecordListResponseBodyDataData) SetLeadName(v string) *OutboundQueryRecordListResponseBodyDataData {
 	s.LeadName = &v
-	return s
-}
-
-func (s *OutboundQueryRecordListResponseBodyDataData) SetRecordingUrl(v string) *OutboundQueryRecordListResponseBodyDataData {
-	s.RecordingUrl = &v
-	return s
-}
-
-func (s *OutboundQueryRecordListResponseBodyDataData) SetSummary(v string) *OutboundQueryRecordListResponseBodyDataData {
-	s.Summary = &v
 	return s
 }
 

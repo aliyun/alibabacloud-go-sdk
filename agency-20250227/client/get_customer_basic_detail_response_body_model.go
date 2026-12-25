@@ -143,7 +143,7 @@ func (s *GetCustomerBasicDetailResponseBody) Validate() error {
 }
 
 type GetCustomerBasicDetailResponseBodyData struct {
-	// The association date. The value is a millisecond timestamp. This parameter has a value only for strong associations.
+	// The association date. The value is a millisecond timestamp and is returned only for strong associations.
 	//
 	// example:
 	//
@@ -161,7 +161,7 @@ type GetCustomerBasicDetailResponseBodyData struct {
 	//
 	// test_123
 	CustomerAccount *string `json:"CustomerAccount,omitempty" xml:"CustomerAccount,omitempty"`
-	// The customer classification. Valid values: 1: Domestic channel. 2: Partner customer. 3: Associated customer after public pool open reporting. 4: International customer. 5: Domestic direct sales. 6: Telesales. 7: Other. 8: Public pool.
+	// The customer classification. Valid values: 1: Domestic channel. 2: Partner customer. 3: Customer associated after public pool open reporting. 4: International customer. 5: Domestic direct sales. 6: Telesales. 7: Other. 8: Public pool.
 	//
 	// example:
 	//
@@ -173,7 +173,7 @@ type GetCustomerBasicDetailResponseBodyData struct {
 	//
 	// 123456
 	CustomerPk *int64 `json:"CustomerPk,omitempty" xml:"CustomerPk,omitempty"`
-	// The transaction mode. Valid values: 1: Domestic agency. 2: Domestic payment delegation. This parameter has a value only for strong associations.
+	// The transaction mode. Valid values: 1: Domestic agency. 2: Domestic payment delegation. This parameter is returned only for strong associations.
 	//
 	// example:
 	//
@@ -185,19 +185,19 @@ type GetCustomerBasicDetailResponseBodyData struct {
 	//
 	// test****@example.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// The global consumption tag. Valid values: Top customer, Key customer, Mid-tier customer, and Other customer. This parameter has a value only for cloud associations.
+	// The global consumption tag. Valid values: Top customer, Key customer, Mid-tier customer, and Other customer. This parameter is returned only for cloud associations.
 	//
 	// example:
 	//
 	// Top customer
 	GlobalConsumptionTag *string `json:"GlobalConsumptionTag,omitempty" xml:"GlobalConsumptionTag,omitempty"`
-	// The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter has a value only for MaaS associations.
+	// The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter is returned only for MaaS associations.
 	//
 	// example:
 	//
 	// MaaS key customer
 	MaasConsumptionTag *string `json:"MaasConsumptionTag,omitempty" xml:"MaasConsumptionTag,omitempty"`
-	// The payment delegation notification status. Valid values: 0: Not pushed. 1: Pending to take effect. 2: In effect. 3: Voided. This parameter has a value only for cloud associations.
+	// The payment delegation notification status. Valid values: 0: Not pushed. 1: Pending effectiveness. 2: Effective. 3: Voided. This parameter is returned only for cloud associations.
 	//
 	// example:
 	//
@@ -215,13 +215,13 @@ type GetCustomerBasicDetailResponseBodyData struct {
 	//
 	// Zhang San
 	RealName *string `json:"RealName,omitempty" xml:"RealName,omitempty"`
-	// The remark.
+	// The remark. This field is not exposed externally.
 	//
 	// example:
 	//
 	// Key follow-up customer
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The report type. For cloud associations, valid values: 1: Purely new. 2: Public pool without consumption. 3: Opportunity report. 4: Public pool with consumption. For MaaS associations, valid values: 1: Purely new. 2: Existing account customer.
+	// The report type. Valid values for cloud association: 1: Purely new. 2: Public pool without consumption. 3: Opportunity report. 4: Public pool with consumption. Valid values for MaaS association: 1: Purely new. 2: Existing account customer.
 	//
 	// example:
 	//

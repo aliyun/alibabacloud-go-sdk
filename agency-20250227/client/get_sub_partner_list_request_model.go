@@ -20,7 +20,7 @@ type iGetSubPartnerListRequest interface {
 }
 
 type GetSubPartnerListRequest struct {
-	// The page number, starting from 1.
+	// The page number. Pages start from 1.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type GetSubPartnerListRequest struct {
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Maximum value: 100.
+	// The number of entries to return on each page. Maximum value: 100.
 	//
 	// This parameter is required.
 	//
@@ -36,13 +36,13 @@ type GetSubPartnerListRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The company name of the secondary partner.
+	// The company name of the sub-partner.
 	//
 	// example:
 	//
-	// xxx Co., Ltd.
+	// xxx Co., Ltd
 	SubPartnerCompanyName *string `json:"SubPartnerCompanyName,omitempty" xml:"SubPartnerCompanyName,omitempty"`
-	// The PID of the secondary partner.
+	// The PID of the sub-partner.
 	//
 	// example:
 	//

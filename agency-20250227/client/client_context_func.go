@@ -469,7 +469,7 @@ func (client *Client) GetCustomerInvitationListWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Performs a paging query to retrieve the customers associated with a partner.
+// Queries the list of customers associated with a partner by using paging.
 //
 // @param tmpReq - GetCustomerListRequest
 //
@@ -823,15 +823,15 @@ func (client *Client) GetCustomerReportListWithContext(ctx context.Context, requ
 	return _result, _err
 }
 
+// Deprecated: OpenAPI GetIntlCommissionDetailFileList is deprecated, please use Agency::2022-12-16::GetIntlCommissionDetailFileList instead.
+//
 // Summary:
 //
-// Downloads the commission details of international partners.
+// Downloads the commission details for international partners.
 //
 // Description:
 //
-// Ensure that the current caller account is a T1 distribution partner.
-//
-// <notice>Available only on the international site.</notice>
+// Make sure that the current calling account is a T1 distribution partner. <notice>Available only on the international site.</notice>
 //
 // @param request - GetIntlCommissionDetailFileListRequest
 //
@@ -1051,7 +1051,7 @@ func (client *Client) GetRenewalRateListWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the list of secondary distributors.
+// Queries the list of sub-partners.
 //
 // @param request - GetSubPartnerListRequest
 //
@@ -1431,7 +1431,7 @@ func (client *Client) IntelligenceListWithContext(ctx context.Context, tmpReq *I
 
 // Summary:
 //
-// Queries the processing records of a lead group by group ID. The records are sorted in descending order of feedback time.
+// Queries the processing records of an intelligence group by group ID. The records are sorted in descending order of feedback time.
 //
 // @param request - IntelligenceProcessRecordsRequest
 //
@@ -1475,303 +1475,7 @@ func (client *Client) IntelligenceProcessRecordsWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the details of a lead based on the lead ID.
-//
-// @param request - LeadsDetailRequest
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return LeadsDetailResponse
-func (client *Client) LeadsDetailWithContext(ctx context.Context, request *LeadsDetailRequest, runtime *dara.RuntimeOptions) (_result *LeadsDetailResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.LeadsId) {
-		body["LeadsId"] = request.LeadsId
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Body: openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("LeadsDetail"),
-		Version:     dara.String("2025-02-27"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("RPC"),
-		ReqBodyType: dara.String("formData"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &LeadsDetailResponse{}
-	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// Queries the leads list with pagination. A master account can query all leads under the partner, while an employee account can only query leads assigned to that employee.
-//
-// @param request - LeadsListRequest
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return LeadsListResponse
-func (client *Client) LeadsListWithContext(ctx context.Context, request *LeadsListRequest, runtime *dara.RuntimeOptions) (_result *LeadsListResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.AssignedEmpId) {
-		body["AssignedEmpId"] = request.AssignedEmpId
-	}
-
-	if !dara.IsNil(request.BusinessRelationType) {
-		body["BusinessRelationType"] = request.BusinessRelationType
-	}
-
-	if !dara.IsNil(request.CustomerName) {
-		body["CustomerName"] = request.CustomerName
-	}
-
-	if !dara.IsNil(request.GmtCreateEnd) {
-		body["GmtCreateEnd"] = request.GmtCreateEnd
-	}
-
-	if !dara.IsNil(request.GmtCreateStart) {
-		body["GmtCreateStart"] = request.GmtCreateStart
-	}
-
-	if !dara.IsNil(request.GmtProtectionEndEnd) {
-		body["GmtProtectionEndEnd"] = request.GmtProtectionEndEnd
-	}
-
-	if !dara.IsNil(request.GmtProtectionEndStart) {
-		body["GmtProtectionEndStart"] = request.GmtProtectionEndStart
-	}
-
-	if !dara.IsNil(request.LeadsName) {
-		body["LeadsName"] = request.LeadsName
-	}
-
-	if !dara.IsNil(request.LeadsStatus) {
-		body["LeadsStatus"] = request.LeadsStatus
-	}
-
-	if !dara.IsNil(request.LeadsTag) {
-		body["LeadsTag"] = request.LeadsTag
-	}
-
-	if !dara.IsNil(request.OrderDirection) {
-		body["OrderDirection"] = request.OrderDirection
-	}
-
-	if !dara.IsNil(request.OrderField) {
-		body["OrderField"] = request.OrderField
-	}
-
-	if !dara.IsNil(request.PageNo) {
-		body["PageNo"] = request.PageNo
-	}
-
-	if !dara.IsNil(request.PageSize) {
-		body["PageSize"] = request.PageSize
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Body: openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("LeadsList"),
-		Version:     dara.String("2025-02-27"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("RPC"),
-		ReqBodyType: dara.String("formData"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &LeadsListResponse{}
-	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// Queries the feedback records for a lead by lead ID, sorted in descending order by time.
-//
-// @param request - LeadsProcessRecordsRequest
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return LeadsProcessRecordsResponse
-func (client *Client) LeadsProcessRecordsWithContext(ctx context.Context, request *LeadsProcessRecordsRequest, runtime *dara.RuntimeOptions) (_result *LeadsProcessRecordsResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.LeadsId) {
-		body["LeadsId"] = request.LeadsId
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Body: openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("LeadsProcessRecords"),
-		Version:     dara.String("2025-02-27"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("RPC"),
-		ReqBodyType: dara.String("formData"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &LeadsProcessRecordsResponse{}
-	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// Queries the registration records of a lead customer based on the lead ID.
-//
-// @param request - LeadsReportRecordsRequest
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return LeadsReportRecordsResponse
-func (client *Client) LeadsReportRecordsWithContext(ctx context.Context, request *LeadsReportRecordsRequest, runtime *dara.RuntimeOptions) (_result *LeadsReportRecordsResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.LeadsId) {
-		body["LeadsId"] = request.LeadsId
-	}
-
-	if !dara.IsNil(request.PageNo) {
-		body["PageNo"] = request.PageNo
-	}
-
-	if !dara.IsNil(request.PageSize) {
-		body["PageSize"] = request.PageSize
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Body: openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("LeadsReportRecords"),
-		Version:     dara.String("2025-02-27"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("RPC"),
-		ReqBodyType: dara.String("formData"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &LeadsReportRecordsResponse{}
-	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// Submits lead feedback information.
-//
-// @param request - LeadsSubmitFeedbackRequest
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return LeadsSubmitFeedbackResponse
-func (client *Client) LeadsSubmitFeedbackWithContext(ctx context.Context, request *LeadsSubmitFeedbackRequest, runtime *dara.RuntimeOptions) (_result *LeadsSubmitFeedbackResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.FeedbackInfo) {
-		body["FeedbackInfo"] = request.FeedbackInfo
-	}
-
-	if !dara.IsNil(request.FeedbackJson) {
-		body["FeedbackJson"] = request.FeedbackJson
-	}
-
-	if !dara.IsNil(request.LeadsId) {
-		body["LeadsId"] = request.LeadsId
-	}
-
-	if !dara.IsNil(request.LeadsStatus) {
-		body["LeadsStatus"] = request.LeadsStatus
-	}
-
-	if !dara.IsNil(request.NoIntentionReason) {
-		body["NoIntentionReason"] = request.NoIntentionReason
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Body: openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("LeadsSubmitFeedback"),
-		Version:     dara.String("2025-02-27"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("RPC"),
-		ReqBodyType: dara.String("formData"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &LeadsSubmitFeedbackResponse{}
-	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// Performs a paging query on outbound call records and returns information such as call records, call statuses, recording playback URLs, and automatic speech recognition (ASR) transcriptions. Data visibility is controlled based on the caller identity: the primary account can view all partner records, department administrators can view records of their department and sub-departments, and regular employees can view only their own records.
+// Queries the outbound call record list by using paging and returns outbound call records, call statuses, recording playback URLs, and ASR transcriptions. Data visibility is controlled by the invoker\\"s identity: primary accounts can view all partner records, department administrators can view records for their department and sub-departments, and regular employees can view only their own records.
 //
 // @param request - OutboundQueryRecordListRequest
 //

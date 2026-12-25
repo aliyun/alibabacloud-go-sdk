@@ -24,7 +24,7 @@ type iCustomerNoteEditResponseBody interface {
 }
 
 type CustomerNoteEditResponseBody struct {
-	// The details about the access denial. This parameter is returned by the POP API operation when the RAM user does not have the required permissions.
+	// The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.
 	//
 	// example:
 	//
@@ -36,19 +36,19 @@ type CustomerNoteEditResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The HTTP status code returned by the POP API operation.
+	// The HTTP status code returned by the POP API.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The message returned by the API operation.
+	// The message returned by the API.
 	//
 	// example:
 	//
 	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The message. This parameter is the same as Message.
+	// The message.
 	//
 	// example:
 	//

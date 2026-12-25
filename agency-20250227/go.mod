@@ -1,4 +1,4 @@
-module github.com/alibabacloud-go/agency-20250227
+module github.com/alibabacloud-go/agency-20250227/v2
 
 go 1.14
 

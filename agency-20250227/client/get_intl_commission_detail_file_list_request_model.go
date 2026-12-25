@@ -58,7 +58,7 @@ type GetIntlCommissionDetailFileListRequest struct {
 	//
 	// yourBucketName
 	OssBucketName *string `json:"OssBucketName,omitempty" xml:"OssBucketName,omitempty"`
-	// The endpoint of the OSS bucket used for file sharing.
+	// The endpoint of the Object Storage Service (OSS) bucket for file sharing.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type GetIntlCommissionDetailFileListRequest struct {
 	//
 	// http://oss-cn-beijing.aliyuncs.com
 	OssEndpoint *string `json:"OssEndpoint,omitempty" xml:"OssEndpoint,omitempty"`
-	// The region where the current OSS bucket is located.
+	// The region of the current OSS bucket.
 	//
 	// This parameter is required.
 	//
@@ -74,7 +74,7 @@ type GetIntlCommissionDetailFileListRequest struct {
 	//
 	// cn-beijing
 	OssRegion *string `json:"OssRegion,omitempty" xml:"OssRegion,omitempty"`
-	// The STS token used to upload files to OSS.
+	// The Security Token Service (STS) token used to upload files to OSS.
 	//
 	// This parameter is required.
 	//

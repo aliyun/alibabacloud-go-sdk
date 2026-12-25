@@ -14,7 +14,7 @@ type iIntelligenceProcessRecordsRequest interface {
 }
 
 type IntelligenceProcessRecordsRequest struct {
-	// The ID of the lead group.
+	// The intelligence group ID.
 	//
 	// example:
 	//
