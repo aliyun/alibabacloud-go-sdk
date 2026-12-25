@@ -108,7 +108,7 @@ type GetExtensionResponseBodyExtension struct {
 	//
 	// extension.project.disabled=123458
 	ParameterSetting *string `json:"ParameterSetting,omitempty" xml:"ParameterSetting,omitempty"`
-	// The ID of the test workspace specified when the extension is registered. To query the actual effective status, use the ID of the target workspace that you want to check.
+	// The ID of the test workspace specified during extension registration. To check whether the extension applies in a workspace, use the ID of the target workspace.
 	//
 	// example:
 	//
@@ -116,21 +116,21 @@ type GetExtensionResponseBodyExtension struct {
 	ProjectTesting *int64 `json:"ProjectTesting,omitempty" xml:"ProjectTesting,omitempty"`
 	// The status of the extension. Valid values:
 	//
-	// - 0: Testing.
+	// - 0: testing.
 	//
-	// - 1: Online.
+	// - 1: online.
 	//
-	// - 2: Disabled.
+	// - 2: disabled.
 	//
-	// - 3: Invalid.
+	// - 3: invalid.
 	//
-	// - 4: Pending approval.
+	// - 4: pending approval.
 	//
-	// - 5: Approved.
+	// - 5: approved.
 	//
-	// - 6: Rejected.
+	// - 6: rejected.
 	//
-	// To check the effective status of the extension in a workspace, call ListEnabledExtensionsForProject.
+	// To check whether the extension is enabled in a workspace, call the ListEnabledExtensionsForProject operation.
 	//
 	// example:
 	//
@@ -278,7 +278,7 @@ type GetExtensionResponseBodyExtensionBindEventList struct {
 	//
 	// example:
 	//
-	// Pre-event for file submission
+	// Pre-submission event for a file
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
 }
 

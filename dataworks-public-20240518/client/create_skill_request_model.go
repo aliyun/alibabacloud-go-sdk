@@ -193,6 +193,8 @@ func (s *CreateSkillRequest) Validate() error {
 }
 
 type CreateSkillRequestVisibilityScope struct {
+	// Deprecated
+	//
 	// The list of visible project IDs. This parameter takes effect when Visibility is set to PROJECT.
 	ProjectIds []*string `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
 	// The list of visible user IDs. This parameter takes effect when Visibility is set to USER.

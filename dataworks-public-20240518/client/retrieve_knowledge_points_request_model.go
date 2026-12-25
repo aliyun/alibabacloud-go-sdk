@@ -24,7 +24,7 @@ type iRetrieveKnowledgePointsRequest interface {
 type RetrieveKnowledgePointsRequest struct {
 	// The graph objects to focus the search on. You can specify up to 2 unique objects. The objects must be within the current authorized search scope and do not expand permissions.
 	FocusObjects []*RetrieveKnowledgePointsRequestFocusObjects `json:"FocusObjects,omitempty" xml:"FocusObjects,omitempty" type:"Repeated"`
-	// The list of knowledge base IDs to restrict the search. You can specify 1 to 50 unique IDs. If this parameter is omitted, knowledge bases are discovered within the authorization scope of the current caller. If knowledge bases are explicitly specified, each is authenticated individually. If the caller lacks permissions for any specified knowledge base, the entire request fails.
+	// The list of knowledge base IDs to restrict the search. You can specify 1 to 50 unique IDs. If this parameter is omitted, knowledge bases are discovered within the authorization scope of the current caller. If knowledge bases are explicitly specified, access permissions are checked for each one. If the caller lacks permissions for any specified knowledge base, the entire request fails.
 	KnowledgeBaseIds []*string `json:"KnowledgeBaseIds,omitempty" xml:"KnowledgeBaseIds,omitempty" type:"Repeated"`
 	// The knowledge point types to restrict the search. You can specify 1 to 3 unique types: GRAPH (knowledge graph), WIKI (wiki page), and KNOWLEDGE_CONTENT (knowledge content). If this parameter is omitted, no type filtering is applied. If FocusObjects is specified, the type list must include GRAPH. If no relevant hits are found for a specified type, no results of that type are returned.
 	KnowledgePointTypes []*string `json:"KnowledgePointTypes,omitempty" xml:"KnowledgePointTypes,omitempty" type:"Repeated"`
@@ -34,7 +34,7 @@ type RetrieveKnowledgePointsRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The natural language question. The value cannot be empty after leading and trailing whitespaces are removed, and can contain up to 256 Unicode code points.
+	// The natural language question. The value cannot be empty after leading and trailing whitespace is removed and can contain up to 256 Unicode code points.
 	//
 	// This parameter is required.
 	//
@@ -111,7 +111,7 @@ func (s *RetrieveKnowledgePointsRequest) Validate() error {
 }
 
 type RetrieveKnowledgePointsRequestFocusObjects struct {
-	// The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
+	// The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
 	//
 	// This parameter is required.
 	//
@@ -127,7 +127,7 @@ type RetrieveKnowledgePointsRequestFocusObjects struct {
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.
+	// The category used to retrieve the knowledge point. Use GRAPH for the current focus objects and graph nodes.
 	//
 	// This parameter is required.
 	//

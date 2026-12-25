@@ -30,11 +30,11 @@ type CreateBusinessResponseBody struct {
 	//
 	// 100001
 	BusinessId *int64 `json:"BusinessId,omitempty" xml:"BusinessId,omitempty"`
-	// The error code. Valid values:
+	// The error code.
 	//
-	// - If the request is successful, the ErrorCode parameter is not returned.
+	// - If the request succeeds, the ErrorCode field is omitted.
 	//
-	// - If the request fails, the ErrorCode parameter is returned.
+	// - If the request fails, the ErrorCode field is returned.
 	//
 	// For more information, see the error code list in this topic.
 	//
@@ -60,7 +60,7 @@ type CreateBusinessResponseBody struct {
 	//
 	// 0000-ABCD-EFG****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Specifies whether the call was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
 	// - true: The call was successful.
 	//

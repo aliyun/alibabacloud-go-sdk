@@ -18,11 +18,7 @@ type iLineageTask interface {
 }
 
 type LineageTask struct {
-	// The task properties.
-	//
-	// example:
-	//
-	// {"key1": "value"}
+	// The properties of the task.
 	Attributes map[string]*string `json:"Attributes,omitempty" xml:"Attributes,omitempty"`
 	// The task ID.
 	//
@@ -30,7 +26,7 @@ type LineageTask struct {
 	//
 	// 12345
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The task type.
+	// The type of the task.
 	//
 	// example:
 	//

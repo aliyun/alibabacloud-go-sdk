@@ -129,6 +129,12 @@ type GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult struct {
 	//
 	// This is md content
 	ArtifactContent *string `json:"ArtifactContent,omitempty" xml:"ArtifactContent,omitempty"`
+	// The artifact ID, which is consistent with the artifact ID returned by ListAgentSessionArtifacts.
+	//
+	// example:
+	//
+	// artifact-example-id
+	ArtifactId *string `json:"ArtifactId,omitempty" xml:"ArtifactId,omitempty"`
 	// The artifact name.
 	//
 	// example:
@@ -141,6 +147,30 @@ type GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult struct {
 	//
 	// mock/mock_report.md
 	ArtifactPath *string `json:"ArtifactPath,omitempty" xml:"ArtifactPath,omitempty"`
+	// The artifact type, which is usually the file name extension.
+	//
+	// example:
+	//
+	// csv
+	ArtifactType *string `json:"ArtifactType,omitempty" xml:"ArtifactType,omitempty"`
+	// The temporary HTTPS download URL issued only when IncludeDownloadUrl is set to true. The URL is valid for 10 minutes. Request a new URL after it expires. Use the URL as is. Do not log or forward it.
+	//
+	// example:
+	//
+	// https://example-bucket.oss-cn-hangzhou.aliyuncs.com/example.csv?signature=example
+	DownloadUrl *string `json:"DownloadUrl,omitempty" xml:"DownloadUrl,omitempty"`
+	// The expiration time of the download URL in ISO 8601 format in UTC. This parameter is provided only when a download URL is returned.
+	//
+	// example:
+	//
+	// 2026-12-22T02:30:00Z
+	DownloadUrlExpireTime *string `json:"DownloadUrlExpireTime,omitempty" xml:"DownloadUrlExpireTime,omitempty"`
+	// The size of the original file, in bytes.
+	//
+	// example:
+	//
+	// 71
+	FileSize *int64 `json:"FileSize,omitempty" xml:"FileSize,omitempty"`
 }
 
 func (s GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) String() string {
@@ -155,6 +185,10 @@ func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) GetArtifa
 	return s.ArtifactContent
 }
 
+func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) GetArtifactId() *string {
+	return s.ArtifactId
+}
+
 func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) GetArtifactName() *string {
 	return s.ArtifactName
 }
@@ -163,8 +197,29 @@ func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) GetArtifa
 	return s.ArtifactPath
 }
 
+func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) GetArtifactType() *string {
+	return s.ArtifactType
+}
+
+func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) GetDownloadUrl() *string {
+	return s.DownloadUrl
+}
+
+func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) GetDownloadUrlExpireTime() *string {
+	return s.DownloadUrlExpireTime
+}
+
+func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) GetFileSize() *int64 {
+	return s.FileSize
+}
+
 func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) SetArtifactContent(v string) *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult {
 	s.ArtifactContent = &v
+	return s
+}
+
+func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) SetArtifactId(v string) *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult {
+	s.ArtifactId = &v
 	return s
 }
 
@@ -175,6 +230,26 @@ func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) SetArtifa
 
 func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) SetArtifactPath(v string) *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult {
 	s.ArtifactPath = &v
+	return s
+}
+
+func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) SetArtifactType(v string) *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult {
+	s.ArtifactType = &v
+	return s
+}
+
+func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) SetDownloadUrl(v string) *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult {
+	s.DownloadUrl = &v
+	return s
+}
+
+func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) SetDownloadUrlExpireTime(v string) *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult {
+	s.DownloadUrlExpireTime = &v
+	return s
+}
+
+func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult) SetFileSize(v int64) *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult {
+	s.FileSize = &v
 	return s
 }
 

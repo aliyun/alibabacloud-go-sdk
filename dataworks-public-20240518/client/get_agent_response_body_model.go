@@ -699,7 +699,7 @@ type GetAgentResponseBodyAgentModel struct {
 	//
 	// qwen3-max
 	ModelName *string `json:"ModelName,omitempty" xml:"ModelName,omitempty"`
-	// Specifies whether to use streaming output.
+	// Indicates whether streaming output is enabled.
 	//
 	// example:
 	//
@@ -962,9 +962,9 @@ func (s *GetAgentResponseBodyAgentTools) Validate() error {
 }
 
 type GetAgentResponseBodyAgentVisibilityScope struct {
-	// The list of visible project IDs.
+	// The list of IDs of projects to which the agent is visible.
 	ProjectIds []*string `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
-	// The list of visible user IDs.
+	// The list of IDs of users to whom the agent is visible.
 	UserIds []*string `json:"UserIds,omitempty" xml:"UserIds,omitempty" type:"Repeated"`
 }
 

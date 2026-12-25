@@ -102,7 +102,7 @@ type ListEnabledExtensionsForProjectResponseBodyExtensions struct {
 	//
 	// 21323672****5500
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The parameter settings of the extension. This field may not be returned when querying the list of effective extensions. To view the settings, call GetExtension.
+	// The parameter settings of the extension. This field may be absent when querying extensions that apply to an event. To view the settings, call the GetExtension operation.
 	//
 	// example:
 	//

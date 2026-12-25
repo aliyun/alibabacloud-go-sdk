@@ -22,15 +22,15 @@ type iRetrieveKnowledgePointsResponseBody interface {
 }
 
 type RetrieveKnowledgePointsResponseBody struct {
-	// The business error code. This parameter is omitted if the request is successful. If the request fails, the common error response protocol is followed.
+	// The business error code. This field may be omitted if the request is successful. If the request fails, the common error response protocol is followed.
 	//
 	// example:
 	//
 	// InvalidParameter
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The knowledge point summaries, relationship paths, ambiguity candidates, and warnings for the current search.
+	// The knowledge point summaries, relationship paths, candidates for ambiguous matches, and warnings for the current search.
 	Data *RetrieveKnowledgePointsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The human-readable explanation of the business error. This parameter is omitted if the request is successful. When troubleshooting a failure, provide the RequestId as well.
+	// The human-readable explanation of the business error. This field may be omitted if the request is successful. When troubleshooting a failure, provide RequestId as well.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ type RetrieveKnowledgePointsResponseBodyData struct {
 	Ambiguities []*RetrieveKnowledgePointsResponseBodyDataAmbiguities `json:"Ambiguities,omitempty" xml:"Ambiguities,omitempty" type:"Repeated"`
 	// The object relationship paths matched in the current search. These paths do not correspond to the Results array by index, and the system does not guarantee that all relationships are exhaustively listed.
 	Paths []*RetrieveKnowledgePointsResponseBodyDataPaths `json:"Paths,omitempty" xml:"Paths,omitempty" type:"Repeated"`
-	// The knowledge point summaries returned by unified relevance, with the total count across knowledge bases not exceeding MaxResults. The results can include GRAPH, WIKI, and KNOWLEDGE_CONTENT.
+	// Knowledge point summaries ranked using a common relevance measure. The total number of results across knowledge bases does not exceed MaxResults. The results can include GRAPH, WIKI, and KNOWLEDGE_CONTENT.
 	Results []*RetrieveKnowledgePointsResponseBodyDataResults `json:"Results,omitempty" xml:"Results,omitempty" type:"Repeated"`
 	// The truncation, scope limitation, or degradation warnings for the current call. Use Code for programmatic judgment, and use Message only for human-readable explanations.
 	Warnings []*RetrieveKnowledgePointsResponseBodyDataWarnings `json:"Warnings,omitempty" xml:"Warnings,omitempty" type:"Repeated"`
@@ -258,7 +258,7 @@ func (s *RetrieveKnowledgePointsResponseBodyDataAmbiguities) Validate() error {
 }
 
 type RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates struct {
-	// The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
+	// The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
 	//
 	// example:
 	//
@@ -276,7 +276,7 @@ type RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates struct {
 	//
 	// Sales revenue
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.
+	// The category used to retrieve the knowledge point. Use GRAPH for the current focus objects and graph nodes.
 	//
 	// example:
 	//
@@ -448,7 +448,7 @@ func (s *RetrieveKnowledgePointsResponseBodyDataPathsEdges) Validate() error {
 }
 
 type RetrieveKnowledgePointsResponseBodyDataPathsNodes struct {
-	// The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
+	// The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
 	//
 	// example:
 	//
@@ -466,7 +466,7 @@ type RetrieveKnowledgePointsResponseBodyDataPathsNodes struct {
 	//
 	// Sales revenue
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.
+	// The category used to retrieve the knowledge point. Use GRAPH for the current focus objects and graph nodes.
 	//
 	// example:
 	//
@@ -541,7 +541,7 @@ type RetrieveKnowledgePointsResponseBodyDataResults struct {
 	//
 	// sql
 	ExpressionDialect *string `json:"ExpressionDialect,omitempty" xml:"ExpressionDialect,omitempty"`
-	// The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
+	// The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
 	//
 	// example:
 	//
@@ -553,7 +553,7 @@ type RetrieveKnowledgePointsResponseBodyDataResults struct {
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The semantics context returned when a metric in the knowledge graph is hit. The object can contain the following character string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation specifications, such as deduplicate rules and filter conditions). Only fields with values are returned. This object is omitted if no semantics information is active. The retrieved summary may be incomplete. To view details, invoke GetKnowledgePoint by using the KnowledgeBaseId, Type, and Id from the result.
+	// The semantic context returned when a metric in the knowledge graph matches the query. The object can contain the following string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation rules, such as deduplication rules and filter conditions). Only fields with values are returned. This object is omitted if no semantic information is available. The search summary may be incomplete. To view details, call GetKnowledgePoint by using the KnowledgeBaseId, Type, and Id from the result.
 	//
 	// example:
 	//
@@ -573,7 +573,7 @@ type RetrieveKnowledgePointsResponseBodyDataResults struct {
 	//
 	// Sales revenue
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.
+	// The category used to retrieve the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.
 	//
 	// example:
 	//

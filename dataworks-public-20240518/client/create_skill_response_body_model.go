@@ -118,7 +118,7 @@ type CreateSkillResponseBodySkill struct {
 	//
 	// my-skill
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The integer version number of the currently published skill. This field is empty if the skill has not been published. If `PublishImmediately` is `true` and publishing succeeds, this field contains the version saved by this request.
+	// The integer version pointed to by the current publish pointer. This value is empty if the skill has not been published. If PublishImmediately is set to true and the publication succeeds, this value points to the version saved in this request.
 	//
 	// example:
 	//
@@ -287,9 +287,11 @@ func (s *CreateSkillResponseBodySkill) Validate() error {
 }
 
 type CreateSkillResponseBodySkillVisibilityScope struct {
+	// Deprecated
+	//
 	// The list of visible project IDs.
 	ProjectIds []*string `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
-	// The list of visible user IDs. This field applies when `Visibility` is set to `USER`.
+	// The list of visible user IDs. This field is returned when Visibility is set to USER.
 	UserIds []*string `json:"UserIds,omitempty" xml:"UserIds,omitempty" type:"Repeated"`
 }
 

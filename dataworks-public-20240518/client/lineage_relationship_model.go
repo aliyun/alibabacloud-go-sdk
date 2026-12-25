@@ -28,13 +28,13 @@ type LineageRelationship struct {
 	//
 	// 1743040581000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The target entity.
+	// The destination entity.
 	DstEntity *LineageEntity `json:"DstEntity,omitempty" xml:"DstEntity,omitempty"`
-	// ID
+	// The ID.
 	//
 	// example:
 	//
-	// as78d756asd
+	// maxcompute-table.p.table:custom-table.xxx:custom-sql.123
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The source entity.
 	SrcEntity *LineageEntity `json:"SrcEntity,omitempty" xml:"SrcEntity,omitempty"`

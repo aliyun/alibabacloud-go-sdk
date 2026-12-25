@@ -24,7 +24,7 @@ type DisableProjectExtensionRequest struct {
 	//
 	// a12bc3456789426e9f013ab456789def
 	ExtensionCode *string `json:"ExtensionCode,omitempty" xml:"ExtensionCode,omitempty"`
-	// The ID of the target workspace. The value is a positive integer. You can view the ID in the workspace list of the DataWorks console.
+	// The ID of the target workspace. The value must be a positive integer. You can view the ID in the workspace list of the DataWorks console.
 	//
 	// This parameter is required.
 	//

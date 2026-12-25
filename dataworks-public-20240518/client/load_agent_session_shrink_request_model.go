@@ -24,7 +24,7 @@ type LoadAgentSessionShrinkRequest struct {
 	//
 	// 4as3dasf654a
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The JSON-RPC version. The value is always `2.0`.
+	// The JSON-RPC version. Set the value to 2.0.
 	//
 	// example:
 	//

@@ -114,7 +114,7 @@ type GetSkillResponseBodySkill struct {
 	//
 	// my-skill
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The version number of the currently published skill. This field is empty if the skill has not been published. When you query a historical version, this field contains the version number only if that version is currently published. An empty field can also occur for a version that was published in the past.
+	// The current publish pointer. This field is empty if the skill is not published. When querying a historical version, the version number is returned only if the version is still the current publish pointer. This does not mean that the historical version was never published.
 	//
 	// example:
 	//
@@ -292,6 +292,8 @@ func (s *GetSkillResponseBodySkill) Validate() error {
 }
 
 type GetSkillResponseBodySkillVisibilityScope struct {
+	// Deprecated
+	//
 	// **The list of visible project IDs.**
 	ProjectIds []*string `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
 	// The list of visible user IDs.

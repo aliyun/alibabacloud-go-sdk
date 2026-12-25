@@ -188,6 +188,12 @@ func (s *ListAgentSessionArtifactsResponseBodyJsonRpcResponseResult) Validate() 
 }
 
 type ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts struct {
+	// The stable artifact identifier, which remains unchanged for the same session and path. To download an artifact, pass SessionId and ArtifactPath to GetAgentSessionArtifactMeta and set IncludeDownloadUrl to true.
+	//
+	// example:
+	//
+	// artifact-example-id
+	ArtifactId *string `json:"ArtifactId,omitempty" xml:"ArtifactId,omitempty"`
 	// The name of the model artifact.
 	//
 	// example:
@@ -206,6 +212,12 @@ type ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts struct 
 	//
 	// md
 	ArtifactType *string `json:"ArtifactType,omitempty" xml:"ArtifactType,omitempty"`
+	// The size of the original file in bytes.
+	//
+	// example:
+	//
+	// 71
+	FileSize *int64 `json:"FileSize,omitempty" xml:"FileSize,omitempty"`
 }
 
 func (s ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts) String() string {
@@ -214,6 +226,10 @@ func (s ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts) Str
 
 func (s ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts) GoString() string {
 	return s.String()
+}
+
+func (s *ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts) GetArtifactId() *string {
+	return s.ArtifactId
 }
 
 func (s *ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts) GetArtifactName() *string {
@@ -228,6 +244,15 @@ func (s *ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts) Ge
 	return s.ArtifactType
 }
 
+func (s *ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts) GetFileSize() *int64 {
+	return s.FileSize
+}
+
+func (s *ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts) SetArtifactId(v string) *ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts {
+	s.ArtifactId = &v
+	return s
+}
+
 func (s *ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts) SetArtifactName(v string) *ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts {
 	s.ArtifactName = &v
 	return s
@@ -240,6 +265,11 @@ func (s *ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts) Se
 
 func (s *ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts) SetArtifactType(v string) *ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts {
 	s.ArtifactType = &v
+	return s
+}
+
+func (s *ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts) SetFileSize(v int64) *ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts {
+	s.FileSize = &v
 	return s
 }
 

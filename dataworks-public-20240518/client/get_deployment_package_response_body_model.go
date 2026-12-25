@@ -317,7 +317,7 @@ type GetDeploymentPackageResponseBodyDataDeployment struct {
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The target environment for publishing the file information. Valid values: 1 (Development environment) and 2 (Production environment).
+	// The target environment for file deployment. Valid values: 1 (Development environment) and 2 (Production environment).
 	//
 	// example:
 	//

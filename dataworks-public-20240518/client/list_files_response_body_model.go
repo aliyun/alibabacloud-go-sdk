@@ -220,13 +220,13 @@ type ListFilesResponseBodyDataFiles struct {
 	//
 	// Business_process/my_first_business_process/MaxCompute/ods_layer
 	AbsoluteFolderPath *string `json:"AbsoluteFolderPath,omitempty" xml:"AbsoluteFolderPath,omitempty"`
-	// Specifies whether the automatic parsing feature is enabled for the file. Valid values:
+	// Indicates whether the automatic parsing feature is enabled for the file. Valid values:
 	//
-	// - true: The file automatically parses code.
+	// - true: The system automatically parses the code in the file.
 	//
-	// - false: The file does not automatically parse code.
+	// - false: The system does not automatically parse the code in the file.
 	//
-	// This parameter corresponds to the Code Parsing setting when you select Same Cycle for Schedule Dependencies in the Schedule section of the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
+	// This parameter corresponds to the Code Parsing setting when you select Same Cycle for Scheduling Dependencies in the Scheduling Configuration section of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
@@ -264,7 +264,7 @@ type ListFilesResponseBodyDataFiles struct {
 	ConnectionName *string `json:"ConnectionName,omitempty" xml:"ConnectionName,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- This parameter is deprecated. You can call the [GetFile](https://help.aliyun.com/document_detail/173954.html) operation to query the file content.
+	// **[Deprecated]*	- You can call the [GetFile](https://help.aliyun.com/document_detail/173954.html) operation to query the file content.
 	//
 	// example:
 	//
@@ -358,13 +358,13 @@ type ListFilesResponseBodyDataFiles struct {
 	ParentId *int64 `json:"ParentId,omitempty" xml:"ParentId,omitempty"`
 	// The functional module to which the file belongs. Valid values:
 	//
-	// - NORMAL: Data Studio.
+	// - NORMAL: Data development.
 	//
 	// - MANUAL: Manual task.
 	//
 	// - MANUAL_BIZ: Manual workflow.
 	//
-	// - SKIP: Dry run in Data Studio.
+	// - SKIP: Dry-run scheduling in data development.
 	//
 	// - ADHOCQUERY: Ad hoc query.
 	//

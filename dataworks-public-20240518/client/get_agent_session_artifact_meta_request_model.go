@@ -85,6 +85,18 @@ type GetAgentSessionArtifactMetaRequestParams struct {
 	//
 	// mock/mock_report.md
 	ArtifactPath *string `json:"ArtifactPath,omitempty" xml:"ArtifactPath,omitempty"`
+	// Specifies whether to include the content. Default value: true. If both optional parameters are omitted, the original content reading method is retained. Set this parameter to false and omit IncludeDownloadUrl when only metadata is required.
+	//
+	// example:
+	//
+	// false
+	IncludeContent *bool `json:"IncludeContent,omitempty" xml:"IncludeContent,omitempty"`
+	// Specifies whether to issue a temporary download URL for the current file. Default value: false. Set this parameter to true and set IncludeContent to false when downloading binary files.
+	//
+	// example:
+	//
+	// true
+	IncludeDownloadUrl *bool `json:"IncludeDownloadUrl,omitempty" xml:"IncludeDownloadUrl,omitempty"`
 	// The session ID. This parameter is required.
 	//
 	// example:
@@ -105,12 +117,30 @@ func (s *GetAgentSessionArtifactMetaRequestParams) GetArtifactPath() *string {
 	return s.ArtifactPath
 }
 
+func (s *GetAgentSessionArtifactMetaRequestParams) GetIncludeContent() *bool {
+	return s.IncludeContent
+}
+
+func (s *GetAgentSessionArtifactMetaRequestParams) GetIncludeDownloadUrl() *bool {
+	return s.IncludeDownloadUrl
+}
+
 func (s *GetAgentSessionArtifactMetaRequestParams) GetSessionId() *string {
 	return s.SessionId
 }
 
 func (s *GetAgentSessionArtifactMetaRequestParams) SetArtifactPath(v string) *GetAgentSessionArtifactMetaRequestParams {
 	s.ArtifactPath = &v
+	return s
+}
+
+func (s *GetAgentSessionArtifactMetaRequestParams) SetIncludeContent(v bool) *GetAgentSessionArtifactMetaRequestParams {
+	s.IncludeContent = &v
+	return s
+}
+
+func (s *GetAgentSessionArtifactMetaRequestParams) SetIncludeDownloadUrl(v bool) *GetAgentSessionArtifactMetaRequestParams {
+	s.IncludeDownloadUrl = &v
 	return s
 }
 

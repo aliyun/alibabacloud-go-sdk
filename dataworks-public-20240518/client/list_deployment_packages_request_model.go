@@ -56,7 +56,7 @@ type ListDeploymentPackagesRequest struct {
 	//
 	// 2003****
 	Executor *string `json:"Executor,omitempty" xml:"Executor,omitempty"`
-	// The keyword in the name of the deployment package. DataWorks supports fuzzy match. You can enter a keyword to query deployment packages whose names contain the keyword.
+	// The keyword in the name of the deployment package. DataWorks supports fuzzy matching. You can enter a keyword to query deployment packages whose names contain the keyword.
 	//
 	// example:
 	//

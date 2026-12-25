@@ -18,7 +18,7 @@ type iDeleteBusinessRequest interface {
 }
 
 type DeleteBusinessRequest struct {
-	// The ID of the business flow. You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to query the ID of the business flow based on its name.
+	// The ID of the workflow. You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to query the workflow ID by name.
 	//
 	// This parameter is required.
 	//

@@ -14,7 +14,7 @@ type iEnableProjectExtensionResponseBody interface {
 }
 
 type EnableProjectExtensionResponseBody struct {
-  // The request ID of the operation. This operation does not return the extension list. You can call ListEnabledExtensionsForProject to query the list.
+  // The request ID of the operation. This operation does not return the extension list. You can call ListEnabledExtensionsForProject to verify the result.
   // 
   // example:
   // 

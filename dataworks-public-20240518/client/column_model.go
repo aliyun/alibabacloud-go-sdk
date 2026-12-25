@@ -36,29 +36,29 @@ type iColumn interface {
 }
 
 type Column struct {
-	// The business metadata.
+	// Business metadata.
 	BusinessMetadata *ColumnBusinessMetadata `json:"BusinessMetadata,omitempty" xml:"BusinessMetadata,omitempty" type:"Struct"`
 	// The comment.
 	//
 	// example:
 	//
-	// Column 1
+	// 字段1
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// Specifies whether the column is a foreign key. This parameter is supported only by MaxCompute.
+	// Specifies whether the column is a foreign key (only supported by MaxCompute).
 	//
 	// example:
 	//
 	// false
 	ForeignKey *bool `json:"ForeignKey,omitempty" xml:"ForeignKey,omitempty"`
-	// The ID. For more information, see [Metadata entity concepts](https://help.aliyun.com/document_detail/2880092.html).
+	// The ID. For more information, see [Description of concepts related to metadata entities](https://help.aliyun.com/document_detail/2880092.html).
 	//
-	// The format is `${EntityType}:${Instance ID or URL-encoded JDBC URL}:${Catalog identifier}:${Database name}:${Schema name}:${Table name}:${Column name}`. Use an empty string as a placeholder for non-existent levels.
+	// The format is: `${EntityType}:${Instance ID or encoded URL}:${Catalog Identifier}:${Database name}:${Schema name}:${Table Name}:${Column name}`. Use empty strings as placeholders for non-existent hierarchy levels.
 	//
-	// > For MaxCompute and DLF, use an empty string as a placeholder for the instance ID. For MaxCompute, the database name is the MaxCompute project name. If the three-level model is enabled for the project, the schema name is required. Otherwise, use an empty string as a placeholder for the schema name.
+	// >  For the MaxCompute and DLF types, use an empty string as the placeholder for the instance ID. For MaxCompute, the database name refers to the MaxCompute project name. If the project has schema enabled, you must specify the schema name. Otherwise, use an empty string as the placeholder for the schema name.
 	//
-	// > For StarRocks, the catalog identifier is the catalog name. For DLF, the catalog identifier is the catalog ID. Other types do not support the catalog level, so use an empty string as a placeholder.
+	// >  For StarRocks, the catalog identifier is the catalog name. For DLF, it is the catalog ID. Other types do not support the catalog level and you can use an empty string as a placeholder.
 	//
-	// The following are the ID formats for several common types:
+	// Examples of ID formats for common types are as follows:
 	//
 	// `maxcompute-column:::project_name:[schema_name]:table_name:column_name`
 	//
@@ -70,33 +70,33 @@ type Column struct {
 	//
 	// `mysql-column:(instance_id|encoded_jdbc_url)::database_name::table_name:column_name`
 	//
-	// > Where:
+	// > \
 	//
-	// `instance_id`: The instance ID, which is required when the data source is registered in instance mode.
+	// `instance_id`: The instance ID, required when the data source is registered in instance mode.\
 	//
-	// `encoded_jdbc_url`: The URL-encoded JDBC connection string, which is required when the data source is registered in connection string mode.
+	// `encoded_jdbc_url`: The URL-encoded JDBC connection string, which is required when the data source is registered via a connection string.\
 	//
-	// `catalog_id`: The DLF catalog ID.
+	// `catalog_id`: The DLF catalog ID.\
 	//
-	// `project_name`: The MaxCompute project name.
+	// `project_name`: The MaxCompute project name.\
 	//
-	// `database_name`: The database name.
+	// `database_name`: The database name.\
 	//
-	// `schema_name`: The schema name. For MaxCompute, this is required only if the three-level model is enabled for the project. Otherwise, use an empty string as a placeholder.
+	// `schema_name`: The schema name. For the MaxCompute type, this is required only if the project has enabled schema; otherwise, use an empty string as a placeholder.\
 	//
-	// `table_name`: The table name.
+	// `table_name`: The table name.\
 	//
-	// `column_name`: The column name.
+	// `column_name`: The field name.
 	//
 	// example:
 	//
-	// maxcompute-column:::project_name:[schema_name]:table_name:column_name
+	// maxcompute-column:123456::test_project:default:test_tbl:col1
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The name.
 	//
 	// example:
 	//
-	// column_name
+	// col1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// Specifies whether the column is a partition key.
 	//
@@ -104,31 +104,25 @@ type Column struct {
 	//
 	// false
 	PartitionKey *bool `json:"PartitionKey,omitempty" xml:"PartitionKey,omitempty"`
-	// The position.
+	// The position of the field.
 	//
 	// example:
 	//
 	// 1
 	Position *int32 `json:"Position,omitempty" xml:"Position,omitempty"`
-	// Specifies whether the column is a primary key. This parameter is supported only by MaxCompute.
+	// Specifies whether the column is a primary key (only supported by MaxCompute).
 	//
 	// example:
 	//
 	// false
-	PrimaryKey *bool `json:"PrimaryKey,omitempty" xml:"PrimaryKey,omitempty"`
-	// The statistical metrics of the column. The key is the metric name and the value is the statistical value in string format. Current metrics include the number of production runs in the last 30 days (prodRunCount30d) and the number of downstream tasks that depend on the column (downstreamTaskCount30d). Metrics without statistical values are not returned.
-	//
-	// example:
-	//
-	// {"prodRunCount30d": "96"}
+	PrimaryKey      *bool              `json:"PrimaryKey,omitempty" xml:"PrimaryKey,omitempty"`
 	StatisticsInfos map[string]*string `json:"StatisticsInfos,omitempty" xml:"StatisticsInfos,omitempty"`
-	// The ID of the table. For more information, see the `Table` object.
+	// The table ID. You can refer to the `Table` object.
 	//
 	// example:
 	//
-	// maxcompute-table:::project_name:[schema_name]:table_name
-	TableId *string `json:"TableId,omitempty" xml:"TableId,omitempty"`
-	// The technical metadata.
+	// maxcompute-table:123456::test_project:default:test_tbl
+	TableId           *string                  `json:"TableId,omitempty" xml:"TableId,omitempty"`
 	TechnicalMetadata *ColumnTechnicalMetadata `json:"TechnicalMetadata,omitempty" xml:"TechnicalMetadata,omitempty" type:"Struct"`
 	// The type.
 	//
@@ -269,17 +263,12 @@ func (s *Column) Validate() error {
 }
 
 type ColumnBusinessMetadata struct {
-	// The custom attribute values, where the key is the custom attribute identifier and the value is a list of attribute values.
-	//
-	// example:
-	//
-	// {"owner_name":["Zhang San"]}
 	CustomAttributes map[string][]*string `json:"CustomAttributes,omitempty" xml:"CustomAttributes,omitempty"`
-	// The business description of the column. This parameter is supported only by MaxCompute, HMS (EMR clusters), and DLF.
+	// A business-level description of the field (supported only by MaxCompute, HMS (EMR clusters) and DLF.
 	//
 	// example:
 	//
-	// Business description of column 1
+	// 字段1的业务描述
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 }
 
@@ -314,11 +303,6 @@ func (s *ColumnBusinessMetadata) Validate() error {
 }
 
 type ColumnTechnicalMetadata struct {
-	// The technical parameters of the column. The key is the parameter name and the value is a string. Objects or arrays are represented as JSON strings.
-	//
-	// example:
-	//
-	// {"type":"keyword"}
 	Parameters map[string]*string `json:"Parameters,omitempty" xml:"Parameters,omitempty"`
 }
 

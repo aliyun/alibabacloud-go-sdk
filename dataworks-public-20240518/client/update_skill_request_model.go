@@ -183,6 +183,8 @@ func (s *UpdateSkillRequest) Validate() error {
 }
 
 type UpdateSkillRequestVisibilityScope struct {
+	// Deprecated
+	//
 	// The list of visible project IDs.
 	ProjectIds []*string `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
 	// The list of visible user IDs.

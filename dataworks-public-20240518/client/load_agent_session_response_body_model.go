@@ -40,7 +40,7 @@ type LoadAgentSessionResponseBody struct {
 	//
 	// 676303114031776
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The JSON-RPC version. The value is always `2.0`.
+	// The JSON-RPC version. Set the value to 2.0.
 	//
 	// example:
 	//

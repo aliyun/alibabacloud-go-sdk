@@ -80,7 +80,7 @@ type ListFilesRequest struct {
 	//
 	// 10,23
 	FileTypes *string `json:"FileTypes,omitempty" xml:"FileTypes,omitempty"`
-	// The keyword in the file name. Fuzzy match is supported. You can enter a keyword to query all files that contain the keyword.
+	// The keyword in the file name. Fuzzy matching is supported. You can enter a keyword to query all files whose names contain the keyword.
 	//
 	// example:
 	//
@@ -146,13 +146,13 @@ type ListFilesRequest struct {
 	ProjectIdentifier *string `json:"ProjectIdentifier,omitempty" xml:"ProjectIdentifier,omitempty"`
 	// The functional module to which the file belongs. Valid values:
 	//
-	// - NORMAL: Data Studio.
+	// - NORMAL: Data development.
 	//
 	// - MANUAL: Manual task.
 	//
 	// - MANUAL_BIZ: Manual workflow.
 	//
-	// - SKIP: Dry run in Data Studio.
+	// - SKIP: Dry-run scheduling in data development.
 	//
 	// - ADHOCQUERY: Ad hoc query.
 	//

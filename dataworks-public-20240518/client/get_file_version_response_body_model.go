@@ -164,13 +164,13 @@ type GetFileVersionResponseBodyData struct {
 	//
 	// SHOW TABLES;
 	FileContent *string `json:"FileContent,omitempty" xml:"FileContent,omitempty"`
-	// The name of the file that generated this file version.
+	// The name of the file for this version.
 	//
 	// example:
 	//
 	// ods_user_info_d
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The basic information of the file that generated this file version.
+	// The basic information about the file for this version.
 	//
 	// example:
 	//
@@ -216,7 +216,7 @@ type GetFileVersionResponseBodyData struct {
 	//
 	// - DEPLOYED: deployed
 	//
-	// - CANCELLED: canceled
+	// - CANCELLED: deployment canceled
 	//
 	// example:
 	//

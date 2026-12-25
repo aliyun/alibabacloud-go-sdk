@@ -46,11 +46,11 @@ type ListDataAssetsShrinkRequest struct {
 	CategoryUuid *string `json:"CategoryUuid,omitempty" xml:"CategoryUuid,omitempty"`
 	// The list of unique IDs of the data assets.
 	DataAssetIdsShrink *string `json:"DataAssetIds,omitempty" xml:"DataAssetIds,omitempty"`
-	// The type of the data asset.
+	// The data asset type.
 	//
-	// - Data table (ACS::DataWorks::Table)
+	// - DataWorks table (`ACS::DataWorks::Table`)
 	//
-	// - Scheduling node (ACS::DataWorks::Task)
+	// - DataWorks scheduled task (`ACS::DataWorks::Task`)
 	//
 	// example:
 	//
@@ -58,9 +58,9 @@ type ListDataAssetsShrinkRequest struct {
 	DataAssetType *string `json:"DataAssetType,omitempty" xml:"DataAssetType,omitempty"`
 	// The workspace environment to which the data asset belongs. Valid values:
 	//
-	// - Dev: Development environment.
+	// - Dev: development environment.
 	//
-	// - Prod: Production environment.
+	// - Prod: production environment.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type ListDataAssetsShrinkRequest struct {
 	//
 	// Asset domain name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The page number. Pages start from 1. Default value: 1.
+	// The page number. Page numbers start at 1. The default value is 1.
 	//
 	// example:
 	//
@@ -90,11 +90,11 @@ type ListDataAssetsShrinkRequest struct {
 	//
 	// 10000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The list of tags associated with the data assets. This parameter is used to filter query results based on tags:
+	// The tags used to filter data assets.
 	//
-	// - Multiple values are evaluated with an OR logical operator. For example, `["key1:v1", "key2:v1", "key3:v1"]` queries data assets that contain any of the specified tags.
+	// - If you specify multiple tags, a data asset is returned if it has any of them. For example, `["key1:v1", "key2:v1", "key3:v1"]` matches assets that have at least one of these three tags.
 	//
-	// - If this parameter is not specified or is left empty, no tag-based filtering is performed.
+	// - If you omit this parameter or leave it empty, the results are not filtered by tag.
 	TagsShrink *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
 }
 

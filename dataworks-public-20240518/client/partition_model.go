@@ -24,25 +24,25 @@ type iPartition interface {
 }
 
 type Partition struct {
-	// The creation time (millisecond timestamp).
+	// The creation time. This value is a UNIX timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1700192563000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The storage size of the partition, in bytes.
+	// The storage size of the partition. Unit: bytes.
 	//
 	// example:
 	//
 	// 4096
 	DataSize *int64 `json:"DataSize,omitempty" xml:"DataSize,omitempty"`
-	// The modification time (millisecond timestamp).
+	// The modification time. This value is a UNIX timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1700192563000
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The name.
+	// The partition name.
 	//
 	// example:
 	//
@@ -54,11 +54,11 @@ type Partition struct {
 	//
 	// 1000000
 	RecordCount *int64 `json:"RecordCount,omitempty" xml:"RecordCount,omitempty"`
-	// The ID of the parent data table. Refer to the `Table` object.
+	// The ID of the table to which the partition belongs. You can configure this parameter by referring to the `Table` topic.
 	//
 	// example:
 	//
-	// maxcompute-table:::project_name:[schema_name]:table_name
+	// maxcompute-table:accountId::project::table
 	TableId *string `json:"TableId,omitempty" xml:"TableId,omitempty"`
 }
 

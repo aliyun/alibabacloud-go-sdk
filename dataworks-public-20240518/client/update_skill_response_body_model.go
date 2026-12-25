@@ -80,7 +80,7 @@ type UpdateSkillResponseBodySkill struct {
 	//
 	// Data analytics skill
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The creation time as a timestamp in milliseconds.
+	// The creation time in milliseconds.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -88,7 +88,7 @@ type UpdateSkillResponseBodySkill struct {
 	//
 	// 1780555634000
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The last modification time as a timestamp in milliseconds.
+	// The last modification time in milliseconds.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -108,7 +108,7 @@ type UpdateSkillResponseBodySkill struct {
 	//
 	// my-skill
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The integer version number of the currently published skill. This field is empty if the skill has not been published. If `PublishImmediately` is `true` and publishing succeeds, this field contains the version saved by this request.
+	// The integer version pointed to by the current publish pointer. This parameter is empty if the skill has not been published. If PublishImmediately is set to true and the operation succeeds, this parameter points to the version saved in this request.
 	//
 	// example:
 	//
@@ -277,6 +277,8 @@ func (s *UpdateSkillResponseBodySkill) Validate() error {
 }
 
 type UpdateSkillResponseBodySkillVisibilityScope struct {
+	// Deprecated
+	//
 	// The list of visible project IDs.
 	ProjectIds []*string `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
 	// The list of visible user IDs.

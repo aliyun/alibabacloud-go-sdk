@@ -24,7 +24,7 @@ type LoadAgentSessionRequest struct {
 	//
 	// 4as3dasf654a
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The JSON-RPC version. The value is always `2.0`.
+	// The JSON-RPC version. Set the value to 2.0.
 	//
 	// example:
 	//
@@ -125,13 +125,19 @@ func (s *LoadAgentSessionRequestParams) Validate() error {
 }
 
 type LoadAgentSessionRequestParamsMeta struct {
-	// The offset from which to retrieve subsequent SSE output when resuming an interrupted stream.
+	// In a resumable transfer scenario, pulls subsequent SSE output from the specified position.
 	//
 	// example:
 	//
 	// 10000
 	BeginLogOffset *int64 `json:"BeginLogOffset,omitempty" xml:"BeginLogOffset,omitempty"`
-	// Specifies whether to resume an interrupted SSE stream. For example, if an unstable network connection interrupts the stream, use this flag to retrieve the remaining data from the saved offset.
+	// Specifies whether to query the pending interaction status. If you set this parameter to true, the system attempts to return hasActivePrompt and pendingInteractions in the Result._meta of the final history frame to verify unanswered questions or pending approval requests when resuming a session. If this parameter is omitted or set to false, the original loading behavior applies. The history can still be returned when the status query is unavailable. The absence of status fields indicates that the status is unknown. An empty list in an archived snapshot does not indicate that there are no pending interaction requests.
+	//
+	// example:
+	//
+	// true
+	IncludePendingInteractions *bool `json:"IncludePendingInteractions,omitempty" xml:"IncludePendingInteractions,omitempty"`
+	// Specifies whether the scenario is a resumable transfer. In scenarios where the SSE stream is unstable, such as network instability causing the SSE stream to be interrupted, you can use this flag to indicate that SSE return data should be repulled from the breakpoint position.
 	//
 	// example:
 	//
@@ -151,12 +157,21 @@ func (s *LoadAgentSessionRequestParamsMeta) GetBeginLogOffset() *int64 {
 	return s.BeginLogOffset
 }
 
+func (s *LoadAgentSessionRequestParamsMeta) GetIncludePendingInteractions() *bool {
+	return s.IncludePendingInteractions
+}
+
 func (s *LoadAgentSessionRequestParamsMeta) GetIsReload() *bool {
 	return s.IsReload
 }
 
 func (s *LoadAgentSessionRequestParamsMeta) SetBeginLogOffset(v int64) *LoadAgentSessionRequestParamsMeta {
 	s.BeginLogOffset = &v
+	return s
+}
+
+func (s *LoadAgentSessionRequestParamsMeta) SetIncludePendingInteractions(v bool) *LoadAgentSessionRequestParamsMeta {
+	s.IncludePendingInteractions = &v
 	return s
 }
 

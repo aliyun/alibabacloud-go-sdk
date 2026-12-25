@@ -34,29 +34,29 @@ type iTable interface {
 }
 
 type Table struct {
-	// The business metadata related to DataWorks, including the instructions, tags, categories, upstream tasks that produce the table, and extension information.
+	// The information about the business metadata that is related to DataWorks, including the usage notes, tags, categories, ancestor tasks, and extended information.
 	BusinessMetadata *TableBusinessMetadata `json:"BusinessMetadata,omitempty" xml:"BusinessMetadata,omitempty" type:"Struct"`
-	// The comment.
+	// The comments.
 	//
 	// example:
 	//
-	// Test table
+	// 测试表
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The creation time (millisecond timestamp).
+	// The creation time. This value is a UNIX timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1736852168000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The ID. For more information, see [Metadata entity concepts](https://help.aliyun.com/document_detail/2880092.html).
+	// The table ID. For more information, see [Concepts related to metadata entities](https://help.aliyun.com/document_detail/2880092.html).
 	//
-	// The format is `${EntityType}:${Instance ID or URL-encoded JDBC URL}:${Data catalog identifier}:${Database name}:${Schema name}:${Table name}`. Use an empty string as a placeholder for non-existent levels.
+	// The common format of this parameter is `${Entity type}:${Instance ID or escaped URL}:${Catalog identifier}:${Database name}:${Schema name}:${Table name}`. If a level does not exist, specify an empty string as a placeholder.
 	//
-	// > For MaxCompute and DLF types, use an empty string as a placeholder for the instance ID. For the MaxCompute type, the database name is the MaxCompute project name. If the three-tier model is enabled for the project, the schema name must be provided. Otherwise, use an empty string as a placeholder for the schema name.
+	// >  For MaxCompute and DLF tables, specify an empty string at the Instance ID level as a placeholder. For MaxCompute tables, specify a MaxCompute project name at the Database name level. If the three-layer model is enabled for your MaxCompute project, you must specify a schema name at the Schema name level. Otherwise, you can specify an empty string at the Schema name level as a placeholder.
 	//
-	// > For the StarRocks type, the data catalog identifier is the catalog name. For the DLF type, the data catalog identifier is the catalog ID. Other types do not support the catalog level, so you can use an empty string as a placeholder.
+	// >  For StarRocks tables, specify a catalog name at the Catalog identifier level. For DLF tables, specify a catalog ID at the Catalog identifier level. Other types of tables do not support the Catalog identifier level, and you can specify an empty string as a placeholder.
 	//
-	// The ID formats for several common types are as follows:
+	// You can configure this parameter in one of the following formats based on your table type:
 	//
 	// `maxcompute-table:::project_name:[schema_name]:table_name`
 	//
@@ -68,55 +68,59 @@ type Table struct {
 	//
 	// `mysql-table:(instance_id|encoded_jdbc_url)::database_name::table_name`
 	//
-	// > Where:
+	// > \
 	//
-	// `instance_id`: the instance ID, which is required when the data source is registered in instance mode.
+	// `instance_id`: the ID of an instance. If the related data source is added to DataWorks in Alibaba Cloud instance mode, you must configure this parameter.\
 	//
-	// `encoded_jdbc_url`: the URL-encoded JDBC connection string, which is required when the data source is registered in connection string mode.
+	// `encoded_jdbc_url`: the JDBC connection string that is URL-encoded. If the related data source is added to DataWorks in connection string mode, you must configure this parameter.\
 	//
-	// `catalog_id`: the DLF catalog ID.
+	// `catalog_id`: the ID of a DLF catalog.\
 	//
-	// `project_name`: the MaxCompute project name.
+	// `project_name`: the name of a MaxCompute project.\
 	//
-	// `database_name`: the database name.
+	// `database_name`: the name of a database.\
 	//
-	// `schema_name`: the schema name. For the MaxCompute type, this is required only when the three-tier model is enabled for the project. Otherwise, use an empty string as a placeholder.
+	// `schema_name`: the name of a schema. For a MaxCompute table, this parameter is required only if the three-layer model is enabled for the MaxCompute project to which the table belongs. If the schema feature is not enabled for the MaxCompute project, specify an empty string for this parameter as a placeholder.\
 	//
-	// `table_name`: the table name.
+	// `table_name`: the name of a table.
 	//
 	// example:
 	//
-	// dlf-table::catalog_id:database_name::table_name
+	// maxcompute-table:123456XXX::test_project::test_tbl
+	//
+	// dlf-table:123456XXX:test_catalog:test_db::test_tbl
+	//
+	// hms-table:c-abc123xxx::test_db::test_tbl
+	//
+	// holo-table:h-abc123xxx::test_db:test_schema:test_tbl
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The modification time (millisecond timestamp).
+	// The modification time. This value is a UNIX timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1736852168000
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The name.
+	// The table name.
 	//
 	// example:
 	//
-	// table_name
+	// test_tbl
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the parent metadata entity. For more information, see [Metadata entity concepts](https://help.aliyun.com/document_detail/2880092.html).
+	// The ID of a parent metadata entity. For more information, see [Concepts related to metadata entities](https://help.aliyun.com/document_detail/2880092.html).
 	//
-	// - For types that support schemas (`maxcompute/holo/postgresql/sqlserver/hybriddb_for_postgresql/oracle`, where the MaxCompute type requires the three-tier model to be enabled for the project), `ParentMetaEntityId` is the database schema to which the table belongs. The format is `${EntityType}:${Instance ID or URL-encoded JDBC URL}:${Data catalog identifier}:${Database name}:${Schema name}`. Use an empty string as a placeholder for non-existent levels.
+	// 	- For data source types that support schemas, such as `MaxCompute, Hologres, PostgreSQL, SQL Server, HybridDB for PostgreSQL, and Oracle`, the `ParentMetaEntityId` parameter specifies the schema of the database to which the table belongs. In this case, the common format of this parameter is `${Entity type}:${Instance ID or escaped URL}:${Catalog identifier}:${Database name}:${Schema name}`. If a level does not exist, leave the level empty. For a MaxCompute data table, you must make sure that the three-layer model is enabled for the MaxCompute project to which the table belongs.
 	//
-	// - For other types, `ParentMetaEntityId` is the database to which the table belongs. The format is `${EntityType}:${Instance ID or URL-encoded JDBC URL}:${Data catalog identifier}:${Database name}`. Use an empty string as a placeholder for non-existent levels.
+	// 	- For other data source types that do not support schemas, the `ParentMetaEntityId` parameter specifies the database to which the table belongs. In this case, the common format of this parameter is `${Entity type}:${Instance ID or escaped URL}:${Catalog identifier}:${Database name}`. If a level does not exist, leave the level empty.
 	//
-	// > For MaxCompute and DLF types, use an empty string as a placeholder for the instance ID. For the MaxCompute type, the database name is the MaxCompute project name.
+	// >  For MaxCompute and DLF tables, specify an empty string at the Instance ID level as a placeholder. For MaxCompute tables, specify a MaxCompute project name at the Database name level.
 	//
-	// > For the StarRocks type, the data catalog identifier is the catalog name. For the DLF type, the data catalog identifier is the catalog ID. Other types do not support the catalog level, so you can use an empty string as a placeholder.
+	// >  For StarRocks tables, specify a catalog name at the Catalog identifier level. For DLF tables, specify a catalog ID at the Catalog identifier level. Other types of tables do not support the Catalog identifier level, and you can specify an empty string as a placeholder.
 	//
-	// The `ParentMetaEntityId` formats for several common types are as follows:
-	//
-	//
+	// You can configure this parameter in one of the following formats based on your table type:
 	//
 	// `maxcompute-project:::project_name`
 	//
-	// `maxcompute-schema:::project_name:schema_name` (only when the three-tier model is enabled for the project)
+	// `maxcompute-schema:::project_name:schema_name` (Three-layer model enabled for the MaxCompute project)
 	//
 	// `dlf-database::catalog_id:database_name`
 	//
@@ -126,33 +130,36 @@ type Table struct {
 	//
 	// `mysql-database:(instance_id|encoded_jdbc_url)::database_name`
 	//
-	// > Where:
+	// > \
 	//
-	// `instance_id`: the instance ID, which is required when the data source is registered in instance mode.
+	// `instance_id`: the ID of an instance. If the related data source is added to DataWorks in Alibaba Cloud instance mode, you must configure this parameter.\
 	//
-	// `encoded_jdbc_url`: the URL-encoded JDBC connection string, which is required when the data source is registered in connection string mode.
+	// `encoded_jdbc_url`: the JDBC connection string that is URL-encoded. If the related data source is added to DataWorks in connection string mode, you must configure this parameter.\
 	//
-	// `catalog_id`: the DLF catalog ID.
+	// `catalog_id`: the ID of a DLF catalog.\
 	//
-	// `project_name`: the MaxCompute project name.
+	// `project_name`: the name of a MaxCompute project.\
 	//
-	// `database_name`: the database name.
+	// `database_name`: the name of a database.\
 	//
-	// `schema_name`: the schema name.
+	// `schema_name`: the name of a schema.
 	//
 	// example:
 	//
-	// dlf-database::catalog_id:database_name
+	// maxcompute-schema:123456XXX::test_project_with_schema:default
+	//
+	// maxcompute-project:123456XXX::test_project_without_schema
+	//
+	// dlf-database:123456XXX:test_catalog:test_db
+	//
+	// hms-database:c-abc123xxx::test_db
+	//
+	// holo-schema:h-abc123xxx::test_db:test_schema
 	ParentMetaEntityId *string `json:"ParentMetaEntityId,omitempty" xml:"ParentMetaEntityId,omitempty"`
-	// The list of partition keys. This parameter is empty for non-partitioned tables.
-	PartitionKeys []*string `json:"PartitionKeys,omitempty" xml:"PartitionKeys,omitempty" type:"Repeated"`
-	// The statistical metrics of the table. The key is the metric name, and the value is the statistical value in string format. Currently, the metrics include the number of production runs in the last 30 days (prodRunCount30d), the number of ad hoc queries in the last 30 days (adhocQueryCount30d), the number of downstream tasks that depended on the table in the last 30 days (downstreamTaskCount30d), and the number of downstream tables that depended on it in the last 30 days (downstreamTableCount30d). Metrics without statistical values are not returned.
-	//
-	// example:
-	//
-	// {"prodRunCount30d": "128"}
+	// The partition keys. If the table is a non-partitioned table, leave this parameter empty.
+	PartitionKeys   []*string          `json:"PartitionKeys,omitempty" xml:"PartitionKeys,omitempty" type:"Repeated"`
 	StatisticsInfos map[string]*string `json:"StatisticsInfos,omitempty" xml:"StatisticsInfos,omitempty"`
-	// The table type. The valid values depend on the metadata collector type.
+	// The table type. The value of this parameter is related to the type of metadata crawler.
 	//
 	// example:
 	//
@@ -284,25 +291,20 @@ func (s *Table) Validate() error {
 }
 
 type TableBusinessMetadata struct {
-	// The list of categories.
-	Categories [][]*TableBusinessMetadataCategories `json:"Categories,omitempty" xml:"Categories,omitempty" type:"Repeated"`
-	// The custom attribute values. The key is the custom attribute identifier, and the value is the list of attribute values.
-	//
-	// example:
-	//
-	// {"owner_name":["Zhang San"]}
-	CustomAttributes map[string][]*string `json:"CustomAttributes,omitempty" xml:"CustomAttributes,omitempty"`
-	// The extension information. Currently, only the MaxCompute type is supported.
+	// The categories.
+	Categories       [][]*TableBusinessMetadataCategories `json:"Categories,omitempty" xml:"Categories,omitempty" type:"Repeated"`
+	CustomAttributes map[string][]*string                 `json:"CustomAttributes,omitempty" xml:"CustomAttributes,omitempty"`
+	// The extended information. Only MaxCompute tables supports this parameter.
 	Extension *TableBusinessMetadataExtension `json:"Extension,omitempty" xml:"Extension,omitempty" type:"Struct"`
-	// The instructions.
+	// The usage notes.
 	//
 	// example:
 	//
-	// ## Instructions
+	// ## 使用说明
 	Readme *string `json:"Readme,omitempty" xml:"Readme,omitempty"`
-	// The list of tags.
+	// The tags.
 	Tags []*TableBusinessMetadataTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The list of upstream tasks that produce the table.
+	// The ancestor tasks.
 	UpstreamTasks []*TableBusinessMetadataUpstreamTasks `json:"UpstreamTasks,omitempty" xml:"UpstreamTasks,omitempty" type:"Repeated"`
 }
 
@@ -402,13 +404,13 @@ type TableBusinessMetadataCategories struct {
 	//
 	// CATEGORY.456
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name.
+	// The category name.
 	//
 	// example:
 	//
-	// Test category
+	// 测试类目
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The parent category ID, which can be empty.
+	// The parent category ID. You can leave this parameter empty.
 	//
 	// example:
 	//
@@ -456,35 +458,35 @@ func (s *TableBusinessMetadataCategories) Validate() error {
 }
 
 type TableBusinessMetadataExtension struct {
-	// The environment type. Valid values:
+	// The type of the environment. Valid values:
 	//
-	// - Prod: production environment.
+	// 	- Prod
 	//
-	// - Dev: development environment.
+	// 	- Dev
 	//
 	// example:
 	//
 	// Dev
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The favorite count.
+	// The number of times the table is added to favorites.
 	//
 	// example:
 	//
 	// 0
 	FavorCount *int64 `json:"FavorCount,omitempty" xml:"FavorCount,omitempty"`
-	// The workspace ID.
+	// The DataWorks workspace ID.
 	//
 	// example:
 	//
 	// 234
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The read count.
+	// The number of times the table is read.
 	//
 	// example:
 	//
 	// 0
 	ReadCount *int64 `json:"ReadCount,omitempty" xml:"ReadCount,omitempty"`
-	// The view count.
+	// The number of times the table is viewed.
 	//
 	// example:
 	//
@@ -550,13 +552,13 @@ func (s *TableBusinessMetadataExtension) Validate() error {
 }
 
 type TableBusinessMetadataTags struct {
-	// The tag key. This parameter cannot be empty.
+	// The tag key. You cannot leave this parameter empty.
 	//
 	// example:
 	//
 	// tag_key
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. This parameter can be empty.
+	// The tag value. You can leave this parameter empty.
 	//
 	// if can be null:
 	// true
@@ -598,13 +600,13 @@ func (s *TableBusinessMetadataTags) Validate() error {
 }
 
 type TableBusinessMetadataUpstreamTasks struct {
-	// The task ID.
+	// The ancestor task ID.
 	//
 	// example:
 	//
 	// 123456
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The task name.
+	// The ancestor task name.
 	//
 	// example:
 	//
@@ -643,7 +645,7 @@ func (s *TableBusinessMetadataUpstreamTasks) Validate() error {
 }
 
 type TableTechnicalMetadata struct {
-	// Specifies whether the table is compressed.
+	// Specifies whether the table is a compressed table. Valid values: true and false.
 	//
 	// example:
 	//
@@ -655,7 +657,7 @@ type TableTechnicalMetadata struct {
 	//
 	// org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
 	InputFormat *string `json:"InputFormat,omitempty" xml:"InputFormat,omitempty"`
-	// The storage location.
+	// The storage location of the table.
 	//
 	// example:
 	//
@@ -667,19 +669,15 @@ type TableTechnicalMetadata struct {
 	//
 	// org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
 	OutputFormat *string `json:"OutputFormat,omitempty" xml:"OutputFormat,omitempty"`
-	// The owner.
+	// The table owner.
 	//
 	// example:
 	//
 	// test_user
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The parameter information.
-	//
-	// example:
-	//
-	// {"key1":"value"}
+	// The information about parameters.
 	Parameters map[string]*string `json:"Parameters,omitempty" xml:"Parameters,omitempty"`
-	// The SerDe class.
+	// The implementation class of SerDe.
 	//
 	// example:
 	//

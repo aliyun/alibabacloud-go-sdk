@@ -36,62 +36,38 @@ type iDataQualityRule interface {
 }
 
 type DataQualityRule struct {
-	// The sample verification settings.
 	CheckingConfig *DataQualityRuleCheckingConfig `json:"CheckingConfig,omitempty" xml:"CheckingConfig,omitempty" type:"Struct"`
-	// The rule description. The description can be up to 500 characters in length.
-	//
 	// example:
 	//
 	// this is a odps _sql task
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether the rule is enabled.
-	//
 	// example:
 	//
 	// true
-	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The quality rule check issue handlers.
+	Enabled       *bool                           `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
 	ErrorHandlers []*DataQualityRuleErrorHandlers `json:"ErrorHandlers,omitempty" xml:"ErrorHandlers,omitempty" type:"Repeated"`
-	// The rule ID.
-	//
 	// example:
 	//
 	// 1
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The rule name. The name can contain digits, English letters, Chinese characters, and half-width or full-width punctuation marks. The name can be up to 255 characters in length.
-	//
 	// example:
 	//
-	// Table cannot be empty
+	// 表不能为空
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The DataWorks workspace ID.
-	//
 	// example:
 	//
 	// 100
-	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The settings required for sample collection.
+	ProjectId      *int64                         `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
 	SamplingConfig *DataQualityRuleSamplingConfig `json:"SamplingConfig,omitempty" xml:"SamplingConfig,omitempty" type:"Struct"`
-	// The severity level of the rule for business, which corresponds to strong and weak rules on the page. Valid values:
-	//
-	// - Normal
-	//
-	// - High
-	//
 	// example:
 	//
 	// High
-	Severity *string `json:"Severity,omitempty" xml:"Severity,omitempty"`
-	// The object monitored by the rule.
-	Target *DataQualityRuleTarget `json:"Target,omitempty" xml:"Target,omitempty" type:"Struct"`
-	// The rule template referenced when creating the rule.
-	//
+	Severity *string                `json:"Severity,omitempty" xml:"Severity,omitempty"`
+	Target   *DataQualityRuleTarget `json:"Target,omitempty" xml:"Target,omitempty" type:"Struct"`
 	// example:
 	//
 	// SYSTEM:user_defined_sql
 	TemplateCode *string `json:"TemplateCode,omitempty" xml:"TemplateCode,omitempty"`
-	// The DataWorks tenant ID.
-	//
 	// example:
 	//
 	// 1
@@ -243,28 +219,11 @@ func (s *DataQualityRule) Validate() error {
 }
 
 type DataQualityRuleCheckingConfig struct {
-	// Some threshold types require querying reference samples and then aggregating the values of these samples to derive the comparison threshold. This parameter uses an expression to specify how to query the reference samples.
-	//
 	// example:
 	//
 	// { "bizdate": [ "-1", "-7", "-1m" ] }
-	ReferencedSamplesFilter *string `json:"ReferencedSamplesFilter,omitempty" xml:"ReferencedSamplesFilter,omitempty"`
-	// The threshold settings.
-	Thresholds *DataQualityRuleCheckingConfigThresholds `json:"Thresholds,omitempty" xml:"Thresholds,omitempty" type:"Struct"`
-	// The threshold calculation method. Valid values:
-	//
-	// - Fixed
-	//
-	// - Fluctation
-	//
-	// - FluctationDiscreate
-	//
-	// - Auto
-	//
-	// - Average
-	//
-	// - Variance
-	//
+	ReferencedSamplesFilter *string                                  `json:"ReferencedSamplesFilter,omitempty" xml:"ReferencedSamplesFilter,omitempty"`
+	Thresholds              *DataQualityRuleCheckingConfigThresholds `json:"Thresholds,omitempty" xml:"Thresholds,omitempty" type:"Struct"`
 	// example:
 	//
 	// Fixed
@@ -316,12 +275,9 @@ func (s *DataQualityRuleCheckingConfig) Validate() error {
 }
 
 type DataQualityRuleCheckingConfigThresholds struct {
-	// The critical warning threshold settings.
 	Critical *DataQualityRuleCheckingConfigThresholdsCritical `json:"Critical,omitempty" xml:"Critical,omitempty" type:"Struct"`
-	// The expected threshold settings.
 	Expected *DataQualityRuleCheckingConfigThresholdsExpected `json:"Expected,omitempty" xml:"Expected,omitempty" type:"Struct"`
-	// The warning threshold settings.
-	Warned *DataQualityRuleCheckingConfigThresholdsWarned `json:"Warned,omitempty" xml:"Warned,omitempty" type:"Struct"`
+	Warned   *DataQualityRuleCheckingConfigThresholdsWarned   `json:"Warned,omitempty" xml:"Warned,omitempty" type:"Struct"`
 }
 
 func (s DataQualityRuleCheckingConfigThresholds) String() string {
@@ -379,32 +335,14 @@ func (s *DataQualityRuleCheckingConfigThresholds) Validate() error {
 }
 
 type DataQualityRuleCheckingConfigThresholdsCritical struct {
-	// The verification expression.
-	//
 	// example:
 	//
-	// Used for fluctuation-type rules. The threshold is expressed through an expression. For example, fluctuation increase greater than 0.01: $checkValue > 0.01. Fluctuation decrease greater than 0.01: $checkValue < -0.01. Absolute value of fluctuation rate: abs($checkValue) > 0.01
+	// 波动率类型规则使用，通过表达式来表示波动阈值。如：波动上升大于0.01： $checkValue > 0.01  波动下降大于0.01：$checkValue < -0.01   波动率绝对值：abs($checkValue) > 0.01
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
-	// The comparison operator. Valid values:
-	//
-	// - />
-	//
-	// - />=
-	//
-	// - <
-	//
-	// - <=
-	//
-	// - !=
-	//
-	// - =
-	//
 	// example:
 	//
 	// >
 	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
-	// The threshold value.
-	//
 	// example:
 	//
 	// 100.0
@@ -451,32 +389,14 @@ func (s *DataQualityRuleCheckingConfigThresholdsCritical) Validate() error {
 }
 
 type DataQualityRuleCheckingConfigThresholdsExpected struct {
-	// The threshold expression.
-	//
 	// example:
 	//
-	// Used for fluctuation-type rules. The threshold is expressed through an expression. For example, fluctuation increase greater than 0.01: $checkValue > 0.01. Fluctuation decrease greater than 0.01: $checkValue < -0.01. Absolute value of fluctuation rate: abs($checkValue) > 0.01
+	// 波动率类型规则使用，通过表达式来表示波动阈值。如：波动上升大于0.01： $checkValue > 0.01  波动下降大于0.01：$checkValue < -0.01   波动率绝对值：abs($checkValue) > 0.01
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
-	// The comparison operator. Valid values:
-	//
-	// - />
-	//
-	// - />=
-	//
-	// - <
-	//
-	// - <=
-	//
-	// - !=
-	//
-	// - =
-	//
 	// example:
 	//
 	// >
 	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
-	// The threshold value.
-	//
 	// example:
 	//
 	// 100.0
@@ -523,32 +443,14 @@ func (s *DataQualityRuleCheckingConfigThresholdsExpected) Validate() error {
 }
 
 type DataQualityRuleCheckingConfigThresholdsWarned struct {
-	// The threshold expression.
-	//
 	// example:
 	//
-	// Used for fluctuation-type rules. The threshold is expressed through an expression. For example, fluctuation increase greater than 0.01: $checkValue > 0.01. Fluctuation decrease greater than 0.01: $checkValue < -0.01. Absolute value of fluctuation rate: abs($checkValue) > 0.01
+	// 波动率类型规则使用，通过表达式来表示波动阈值。如：波动上升大于0.01： $checkValue > 0.01  波动下降大于0.01：$checkValue < -0.01   波动率绝对值：abs($checkValue) > 0.01
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
-	// The comparison operator. Valid values:
-	//
-	// - />
-	//
-	// - />=
-	//
-	// - <
-	//
-	// - <=
-	//
-	// - !=
-	//
-	// - =
-	//
 	// example:
 	//
 	// >
 	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
-	// The threshold value.
-	//
 	// example:
 	//
 	// 100.0
@@ -595,16 +497,10 @@ func (s *DataQualityRuleCheckingConfigThresholdsWarned) Validate() error {
 }
 
 type DataQualityRuleErrorHandlers struct {
-	// The SQL statement specified by the user to filter problematic data. This parameter is required for custom SQL rules.
-	//
 	// example:
 	//
 	// SELECT 	- FROM tb_api_log WHERE id IS NULL
 	ErrorDataFilter *string `json:"ErrorDataFilter,omitempty" xml:"ErrorDataFilter,omitempty"`
-	// The handler type. Valid values:
-	//
-	// - SaveErrorData
-	//
 	// example:
 	//
 	// SaveErrorData
@@ -642,56 +538,18 @@ func (s *DataQualityRuleErrorHandlers) Validate() error {
 }
 
 type DataQualityRuleSamplingConfig struct {
-	// The sampling metric name. Valid values:
-	//
-	// - Count: the number of table rows.
-	//
-	// - Min: the minimum value of the field.
-	//
-	// - Max: the maximum value of the field.
-	//
-	// - Avg: the average value of the field.
-	//
-	// - DistinctCount: the number of unique values in the field.
-	//
-	// - DistinctPercent: the ratio of unique values to the total number of rows.
-	//
-	// - DuplicatedCount: the number of duplicate values in the field.
-	//
-	// - DuplicatedPercent: the ratio of duplicate values to the total number of rows.
-	//
-	// - TableSize: the table size.
-	//
-	// - NullValueCount: the number of rows where the field is null.
-	//
-	// - NullValuePercent: the percentage of rows where the field is null.
-	//
-	// - GroupCount: the number of rows for each value after aggregation by field value.
-	//
-	// - CountNotIn: the number of rows that do not match the enumerated values.
-	//
-	// - CountDistinctNotIn: the number of unique values that do not match the enumerated values.
-	//
-	// - UserDefinedSql: sample collection through a custom SQL statement.
-	//
 	// example:
 	//
 	// Min
 	Metric *string `json:"Metric,omitempty" xml:"Metric,omitempty"`
-	// The parameters required for sample collection.
-	//
 	// example:
 	//
 	// { "Columns": [ "id", "name" ] }
 	MetricParameters *string `json:"MetricParameters,omitempty" xml:"MetricParameters,omitempty"`
-	// The filter condition for secondary filtering of irrelevant data during sampling. The value can be up to 16,777,215 characters in length.
-	//
 	// example:
 	//
 	// id IS NULL
 	SamplingFilter *string `json:"SamplingFilter,omitempty" xml:"SamplingFilter,omitempty"`
-	// The runtime parameter setting statements to be executed before the sampling statement. The value can be up to 1000 characters in length. Currently, only MaxCompute is supported.
-	//
 	// example:
 	//
 	// SET odps.sql.udf.timeout=600s;
@@ -747,42 +605,18 @@ func (s *DataQualityRuleSamplingConfig) Validate() error {
 }
 
 type DataQualityRuleTarget struct {
-	// The database type of the table for a table-type dataset. Valid values:
-	//
-	// - maxcompute
-	//
-	// - emr
-	//
-	// - cdh
-	//
-	// - hologres
-	//
-	// - analyticdb_for_postgresql
-	//
-	// - analyticdb_for_mysql
-	//
-	// - starrocks
-	//
 	// example:
 	//
 	// maxcompute
 	DatabaseType *string `json:"DatabaseType,omitempty" xml:"DatabaseType,omitempty"`
-	// The partition settings of the partitioned table.
-	//
 	// example:
 	//
 	// ds=$[yyyymmdd-1]
 	PartitionSpec *string `json:"PartitionSpec,omitempty" xml:"PartitionSpec,omitempty"`
-	// The unique ID of the table in Data Map.
-	//
 	// example:
 	//
 	// odps.unit_test.tb_unit_test
 	TableGuid *string `json:"TableGuid,omitempty" xml:"TableGuid,omitempty"`
-	// The monitored object type. Valid values:
-	//
-	// - Table
-	//
 	// example:
 	//
 	// Table
