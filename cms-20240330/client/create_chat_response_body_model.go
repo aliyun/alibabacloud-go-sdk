@@ -115,7 +115,7 @@ type CreateChatResponseBodyMessages struct {
 	//
 	// tool
 	Role *string `json:"role,omitempty" xml:"role,omitempty"`
-	// The event sequence number. The value increments to ensure the order of events.
+	// The event sequence number. It increments to ensure the order of events.
 	//
 	// example:
 	//

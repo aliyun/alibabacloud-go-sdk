@@ -20,9 +20,14 @@ type iIncidentEscalationPolicyForModify interface {
 }
 
 type IncidentEscalationPolicyForModify struct {
-	Description         *string                           `json:"description,omitempty" xml:"description,omitempty"`
-	Enable              *bool                             `json:"enable,omitempty" xml:"enable,omitempty"`
+	// The description.
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// Indicates whether the policy is enabled.
+	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
+	// The list of escalation stages. This list defines multiple progressive escalation steps. Each stage contains trigger conditions and notification targets.
 	EscalationStageList []*IncidentEscalationStageForView `json:"escalationStageList,omitempty" xml:"escalationStageList,omitempty" type:"Repeated"`
+	// The name.
+	//
 	// This parameter is required.
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 }

@@ -2673,6 +2673,120 @@ func (client *Client) CreateDeliveryTask(request *CreateDeliveryTaskRequest) (_r
 
 // Summary:
 //
+// Creates a digital employee.
+//
+// Description:
+//
+// Creates a digital employee.
+//
+// @param request - CreateDigitalEmployeeRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateDigitalEmployeeResponse
+func (client *Client) CreateDigitalEmployeeWithOptions(request *CreateDigitalEmployeeRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateDigitalEmployeeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Attributes) {
+		body["attributes"] = request.Attributes
+	}
+
+	if !dara.IsNil(request.DefaultRule) {
+		body["defaultRule"] = request.DefaultRule
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !dara.IsNil(request.Knowledges) {
+		body["knowledges"] = request.Knowledges
+	}
+
+	if !dara.IsNil(request.Name) {
+		body["name"] = request.Name
+	}
+
+	if !dara.IsNil(request.ResourceGroupId) {
+		body["resourceGroupId"] = request.ResourceGroupId
+	}
+
+	if !dara.IsNil(request.RoleArn) {
+		body["roleArn"] = request.RoleArn
+	}
+
+	if !dara.IsNil(request.SandboxNetworkPolicy) {
+		body["sandboxNetworkPolicy"] = request.SandboxNetworkPolicy
+	}
+
+	if !dara.IsNil(request.Tags) {
+		body["tags"] = request.Tags
+	}
+
+	if !dara.IsNil(request.ToolPolicy) {
+		body["toolPolicy"] = request.ToolPolicy
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateDigitalEmployee"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digital-employee"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateDigitalEmployeeResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a digital employee.
+//
+// Description:
+//
+// Creates a digital employee.
+//
+// @param request - CreateDigitalEmployeeRequest
+//
+// @return CreateDigitalEmployeeResponse
+func (client *Client) CreateDigitalEmployee(request *CreateDigitalEmployeeRequest) (_result *CreateDigitalEmployeeResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateDigitalEmployeeResponse{}
+	_body, _err := client.CreateDigitalEmployeeWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a skill.
 //
 // Description:
@@ -2824,6 +2938,73 @@ func (client *Client) CreateEntityStore(workspaceName *string, request *CreateEn
 	headers := make(map[string]*string)
 	_result = &CreateEntityStoreResponse{}
 	_body, _err := client.CreateEntityStoreWithOptions(workspaceName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 创建升级策略
+//
+// @param request - CreateEscalationPolicyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateEscalationPolicyResponse
+func (client *Client) CreateEscalationPolicyWithOptions(request *CreateEscalationPolicyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateEscalationPolicyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(request.Body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateEscalationPolicy"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/escalationPolicies"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateEscalationPolicyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 创建升级策略
+//
+// @param request - CreateEscalationPolicyRequest
+//
+// @return CreateEscalationPolicyResponse
+func (client *Client) CreateEscalationPolicy(request *CreateEscalationPolicyRequest) (_result *CreateEscalationPolicyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateEscalationPolicyResponse{}
+	_body, _err := client.CreateEscalationPolicyWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4260,6 +4441,120 @@ func (client *Client) CreateServiceTask(workspace *string, serviceId *string, re
 
 // Summary:
 //
+// Creates a site monitoring task. You can configure the monitored object, task type, and polling interval.
+//
+// @param request - CreateSiteMonitorRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateSiteMonitorResponse
+func (client *Client) CreateSiteMonitorWithOptions(request *CreateSiteMonitorRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateSiteMonitorResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Address) {
+		body["address"] = request.Address
+	}
+
+	if !dara.IsNil(request.AgentGroup) {
+		body["agentGroup"] = request.AgentGroup
+	}
+
+	if !dara.IsNil(request.CustomSchedule) {
+		body["customSchedule"] = request.CustomSchedule
+	}
+
+	if !dara.IsNil(request.Interval) {
+		body["interval"] = request.Interval
+	}
+
+	if !dara.IsNil(request.IntervalUnit) {
+		body["intervalUnit"] = request.IntervalUnit
+	}
+
+	if !dara.IsNil(request.IspCities) {
+		body["ispCities"] = request.IspCities
+	}
+
+	if !dara.IsNil(request.Option) {
+		body["option"] = request.Option
+	}
+
+	if !dara.IsNil(request.ResourceGroupId) {
+		body["resourceGroupId"] = request.ResourceGroupId
+	}
+
+	if !dara.IsNil(request.Tags) {
+		body["tags"] = request.Tags
+	}
+
+	if !dara.IsNil(request.TaskLabels) {
+		body["taskLabels"] = request.TaskLabels
+	}
+
+	if !dara.IsNil(request.TaskName) {
+		body["taskName"] = request.TaskName
+	}
+
+	if !dara.IsNil(request.TaskType) {
+		body["taskType"] = request.TaskType
+	}
+
+	if !dara.IsNil(request.VpcConfig) {
+		body["vpcConfig"] = request.VpcConfig
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateSiteMonitor"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/sitemonitor"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateSiteMonitorResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a site monitoring task. You can configure the monitored object, task type, and polling interval.
+//
+// @param request - CreateSiteMonitorRequest
+//
+// @return CreateSiteMonitorResponse
+func (client *Client) CreateSiteMonitor(request *CreateSiteMonitorRequest) (_result *CreateSiteMonitorResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateSiteMonitorResponse{}
+	_body, _err := client.CreateSiteMonitorWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a subscription.
 //
 // @param request - CreateSubscriptionRequest
@@ -4318,6 +4613,73 @@ func (client *Client) CreateSubscription(request *CreateSubscriptionRequest) (_r
 	headers := make(map[string]*string)
 	_result = &CreateSubscriptionResponse{}
 	_body, _err := client.CreateSubscriptionWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a subscription and notification policy in a specified workspace and returns the created policy.
+//
+// @param request - CreateSubscriptionAndNotifyStrategyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateSubscriptionAndNotifyStrategyResponse
+func (client *Client) CreateSubscriptionAndNotifyStrategyWithOptions(request *CreateSubscriptionAndNotifyStrategyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateSubscriptionAndNotifyStrategyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(request.Body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateSubscriptionAndNotifyStrategy"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/eventbase/strategy/subscription-and-notify/create"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateSubscriptionAndNotifyStrategyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a subscription and notification policy in a specified workspace and returns the created policy.
+//
+// @param request - CreateSubscriptionAndNotifyStrategyRequest
+//
+// @return CreateSubscriptionAndNotifyStrategyResponse
+func (client *Client) CreateSubscriptionAndNotifyStrategy(request *CreateSubscriptionAndNotifyStrategyRequest) (_result *CreateSubscriptionAndNotifyStrategyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateSubscriptionAndNotifyStrategyResponse{}
+	_body, _err := client.CreateSubscriptionAndNotifyStrategyWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7538,6 +7900,66 @@ func (client *Client) DeleteServiceTask(workspace *string, serviceId *string, ta
 
 // Summary:
 //
+// Deletes a specified site monitoring task by task ID.
+//
+// @param request - DeleteSiteMonitorRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteSiteMonitorResponse
+func (client *Client) DeleteSiteMonitorWithOptions(taskId *string, request *DeleteSiteMonitorRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteSiteMonitorResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteSiteMonitor"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/sitemonitor/" + dara.PercentEncode(dara.StringValue(taskId))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteSiteMonitorResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a specified site monitoring task by task ID.
+//
+// @param request - DeleteSiteMonitorRequest
+//
+// @return DeleteSiteMonitorResponse
+func (client *Client) DeleteSiteMonitor(taskId *string, request *DeleteSiteMonitorRequest) (_result *DeleteSiteMonitorResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteSiteMonitorResponse{}
+	_body, _err := client.DeleteSiteMonitorWithOptions(taskId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes a subscription.
 //
 // @param request - DeleteSubscriptionRequest
@@ -9024,6 +9446,66 @@ func (client *Client) DisableNotifyStrategy(notifyStrategyId *string, request *D
 
 // Summary:
 //
+// 停止站点监控任务
+//
+// @param request - DisableSiteMonitorRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DisableSiteMonitorResponse
+func (client *Client) DisableSiteMonitorWithOptions(taskId *string, request *DisableSiteMonitorRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DisableSiteMonitorResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DisableSiteMonitor"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/disableSiteMonitor/" + dara.PercentEncode(dara.StringValue(taskId))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DisableSiteMonitorResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 停止站点监控任务
+//
+// @param request - DisableSiteMonitorRequest
+//
+// @return DisableSiteMonitorResponse
+func (client *Client) DisableSiteMonitor(taskId *string, request *DisableSiteMonitorRequest) (_result *DisableSiteMonitorResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DisableSiteMonitorResponse{}
+	_body, _err := client.DisableSiteMonitorWithOptions(taskId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Disables a subscription.
 //
 // @param request - DisableSubscriptionRequest
@@ -9643,6 +10125,66 @@ func (client *Client) EnableNotifyStrategy(notifyStrategyId *string, request *En
 	headers := make(map[string]*string)
 	_result = &EnableNotifyStrategyResponse{}
 	_body, _err := client.EnableNotifyStrategyWithOptions(notifyStrategyId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Starts the site monitoring task specified by taskId.
+//
+// @param request - EnableSiteMonitorRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return EnableSiteMonitorResponse
+func (client *Client) EnableSiteMonitorWithOptions(taskId *string, request *EnableSiteMonitorRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *EnableSiteMonitorResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("EnableSiteMonitor"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/enableSiteMonitor/" + dara.PercentEncode(dara.StringValue(taskId))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &EnableSiteMonitorResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Starts the site monitoring task specified by taskId.
+//
+// @param request - EnableSiteMonitorRequest
+//
+// @return EnableSiteMonitorResponse
+func (client *Client) EnableSiteMonitor(taskId *string, request *EnableSiteMonitorRequest) (_result *EnableSiteMonitorResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &EnableSiteMonitorResponse{}
+	_body, _err := client.EnableSiteMonitorWithOptions(taskId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11505,6 +12047,74 @@ func (client *Client) GetDeliveryTask(taskId *string, request *GetDeliveryTaskRe
 	headers := make(map[string]*string)
 	_result = &GetDeliveryTaskResponse{}
 	_body, _err := client.GetDeliveryTaskWithOptions(taskId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a digital employee.
+//
+// Description:
+//
+// Retrieves a digital employee.
+//
+// @param request - GetDigitalEmployeeRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetDigitalEmployeeResponse
+func (client *Client) GetDigitalEmployeeWithOptions(name *string, request *GetDigitalEmployeeRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetDigitalEmployeeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetDigitalEmployee"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digital-employee/" + dara.PercentEncode(dara.StringValue(name))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetDigitalEmployeeResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a digital employee.
+//
+// Description:
+//
+// Retrieves a digital employee.
+//
+// @param request - GetDigitalEmployeeRequest
+//
+// @return GetDigitalEmployeeResponse
+func (client *Client) GetDigitalEmployee(name *string, request *GetDigitalEmployeeRequest) (_result *GetDigitalEmployeeResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetDigitalEmployeeResponse{}
+	_body, _err := client.GetDigitalEmployeeWithOptions(name, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15695,7 +16305,7 @@ func (client *Client) ListAlertRuleTemplates(request *ListAlertRuleTemplatesRequ
 
 // Summary:
 //
-// 查询云监控2.0告警规则
+// Queries alert rules in CloudMonitor 2.0.
 //
 // @param tmpReq - ListAlertRulesRequest
 //
@@ -15824,7 +16434,7 @@ func (client *Client) ListAlertRulesWithOptions(tmpReq *ListAlertRulesRequest, h
 
 // Summary:
 //
-// 查询云监控2.0告警规则
+// Queries alert rules in CloudMonitor 2.0.
 //
 // @param request - ListAlertRulesRequest
 //
@@ -17230,6 +17840,96 @@ func (client *Client) ListEventMetaCacheAllKeys(request *ListEventMetaCacheAllKe
 	headers := make(map[string]*string)
 	_result = &ListEventMetaCacheAllKeysResponse{}
 	_body, _err := client.ListEventMetaCacheAllKeysWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the key names in the event metadata cache by field type, with support for workspace filtering, keyword fuzzy matching, and pagination.
+//
+// Description:
+//
+// Queries the key list of user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.
+//
+// @param request - ListEventMetaCacheKeysRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListEventMetaCacheKeysResponse
+func (client *Client) ListEventMetaCacheKeysWithOptions(request *ListEventMetaCacheKeysRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListEventMetaCacheKeysResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.FieldType) {
+		query["fieldType"] = request.FieldType
+	}
+
+	if !dara.IsNil(request.Keyword) {
+		query["keyword"] = request.Keyword
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListEventMetaCacheKeys"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/eventMetaCacheKey"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListEventMetaCacheKeysResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the key names in the event metadata cache by field type, with support for workspace filtering, keyword fuzzy matching, and pagination.
+//
+// Description:
+//
+// Queries the key list of user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.
+//
+// @param request - ListEventMetaCacheKeysRequest
+//
+// @return ListEventMetaCacheKeysResponse
+func (client *Client) ListEventMetaCacheKeys(request *ListEventMetaCacheKeysRequest) (_result *ListEventMetaCacheKeysResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListEventMetaCacheKeysResponse{}
+	_body, _err := client.ListEventMetaCacheKeysWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22801,6 +23501,72 @@ func (client *Client) SyncAlertRulesByGroup(request *SyncAlertRulesByGroupReques
 
 // Summary:
 //
+// Synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0.
+//
+// @param request - SyncNotifyTargetFromV1Request
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SyncNotifyTargetFromV1Response
+func (client *Client) SyncNotifyTargetFromV1WithOptions(request *SyncNotifyTargetFromV1Request, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *SyncNotifyTargetFromV1Response, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MergeStrategy) {
+		query["mergeStrategy"] = request.MergeStrategy
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SyncNotifyTargetFromV1"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/notifyTarget"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SyncNotifyTargetFromV1Response{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0.
+//
+// @param request - SyncNotifyTargetFromV1Request
+//
+// @return SyncNotifyTargetFromV1Response
+func (client *Client) SyncNotifyTargetFromV1(request *SyncNotifyTargetFromV1Request) (_result *SyncNotifyTargetFromV1Response, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SyncNotifyTargetFromV1Response{}
+	_body, _err := client.SyncNotifyTargetFromV1WithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Manually synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0 and returns the merged recipients and detected conflicts.
 //
 // @param request - SyncNotifyTargetFromV1ManuallyRequest
@@ -24558,6 +25324,108 @@ func (client *Client) UpdateDeliveryTask(taskId *string, request *UpdateDelivery
 
 // Summary:
 //
+// Updates a digital employee.
+//
+// Description:
+//
+// Updates a digital employee.
+//
+// @param request - UpdateDigitalEmployeeRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateDigitalEmployeeResponse
+func (client *Client) UpdateDigitalEmployeeWithOptions(name *string, request *UpdateDigitalEmployeeRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateDigitalEmployeeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Attributes) {
+		body["attributes"] = request.Attributes
+	}
+
+	if !dara.IsNil(request.DefaultRule) {
+		body["defaultRule"] = request.DefaultRule
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !dara.IsNil(request.Knowledges) {
+		body["knowledges"] = request.Knowledges
+	}
+
+	if !dara.IsNil(request.RoleArn) {
+		body["roleArn"] = request.RoleArn
+	}
+
+	if !dara.IsNil(request.SandboxNetworkPolicy) {
+		body["sandboxNetworkPolicy"] = request.SandboxNetworkPolicy
+	}
+
+	if !dara.IsNil(request.ToolPolicy) {
+		body["toolPolicy"] = request.ToolPolicy
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateDigitalEmployee"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digital-employee/" + dara.PercentEncode(dara.StringValue(name))),
+		Method:      dara.String("PATCH"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateDigitalEmployeeResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a digital employee.
+//
+// Description:
+//
+// Updates a digital employee.
+//
+// @param request - UpdateDigitalEmployeeRequest
+//
+// @return UpdateDigitalEmployeeResponse
+func (client *Client) UpdateDigitalEmployee(name *string, request *UpdateDigitalEmployeeRequest) (_result *UpdateDigitalEmployeeResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateDigitalEmployeeResponse{}
+	_body, _err := client.UpdateDigitalEmployeeWithOptions(name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates a skill.
 //
 // Description:
@@ -24639,6 +25507,73 @@ func (client *Client) UpdateDigitalEmployeeSkill(name *string, skillName *string
 	headers := make(map[string]*string)
 	_result = &UpdateDigitalEmployeeSkillResponse{}
 	_body, _err := client.UpdateDigitalEmployeeSkillWithOptions(name, skillName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 更新升级策略
+//
+// @param request - UpdateEscalationPolicyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateEscalationPolicyResponse
+func (client *Client) UpdateEscalationPolicyWithOptions(uuid *string, request *UpdateEscalationPolicyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateEscalationPolicyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(request.Body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateEscalationPolicy"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/escalationPolicies/" + dara.PercentEncode(dara.StringValue(uuid))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateEscalationPolicyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 更新升级策略
+//
+// @param request - UpdateEscalationPolicyRequest
+//
+// @return UpdateEscalationPolicyResponse
+func (client *Client) UpdateEscalationPolicy(uuid *string, request *UpdateEscalationPolicyRequest) (_result *UpdateEscalationPolicyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateEscalationPolicyResponse{}
+	_body, _err := client.UpdateEscalationPolicyWithOptions(uuid, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25915,6 +26850,96 @@ func (client *Client) UpdateServiceRecord(workspace *string, serviceId *string, 
 
 // Summary:
 //
+// Updates the configuration of an existing site monitoring task based on the task ID.
+//
+// @param request - UpdateSiteMonitorRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateSiteMonitorResponse
+func (client *Client) UpdateSiteMonitorWithOptions(taskId *string, request *UpdateSiteMonitorRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateSiteMonitorResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Address) {
+		body["address"] = request.Address
+	}
+
+	if !dara.IsNil(request.CustomSchedule) {
+		body["customSchedule"] = request.CustomSchedule
+	}
+
+	if !dara.IsNil(request.Interval) {
+		body["interval"] = request.Interval
+	}
+
+	if !dara.IsNil(request.IntervalUnit) {
+		body["intervalUnit"] = request.IntervalUnit
+	}
+
+	if !dara.IsNil(request.IspCities) {
+		body["ispCities"] = request.IspCities
+	}
+
+	if !dara.IsNil(request.Option) {
+		body["option"] = request.Option
+	}
+
+	if !dara.IsNil(request.TaskName) {
+		body["taskName"] = request.TaskName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateSiteMonitor"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/sitemonitor/" + dara.PercentEncode(dara.StringValue(taskId))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateSiteMonitorResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the configuration of an existing site monitoring task based on the task ID.
+//
+// @param request - UpdateSiteMonitorRequest
+//
+// @return UpdateSiteMonitorResponse
+func (client *Client) UpdateSiteMonitor(taskId *string, request *UpdateSiteMonitorRequest) (_result *UpdateSiteMonitorResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateSiteMonitorResponse{}
+	_body, _err := client.UpdateSiteMonitorWithOptions(taskId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates a subscription.
 //
 // @param request - UpdateSubscriptionRequest
@@ -25973,6 +26998,73 @@ func (client *Client) UpdateSubscription(subscriptionId *string, request *Update
 	headers := make(map[string]*string)
 	_result = &UpdateSubscriptionResponse{}
 	_body, _err := client.UpdateSubscriptionWithOptions(subscriptionId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the subscription and notification policy in a specified workspace and returns the updated policy.
+//
+// @param request - UpdateSubscriptionAndNotifyStrategyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateSubscriptionAndNotifyStrategyResponse
+func (client *Client) UpdateSubscriptionAndNotifyStrategyWithOptions(request *UpdateSubscriptionAndNotifyStrategyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateSubscriptionAndNotifyStrategyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(request.Body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateSubscriptionAndNotifyStrategy"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/eventbase/strategy/subscription-and-notify/update"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateSubscriptionAndNotifyStrategyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the subscription and notification policy in a specified workspace and returns the updated policy.
+//
+// @param request - UpdateSubscriptionAndNotifyStrategyRequest
+//
+// @return UpdateSubscriptionAndNotifyStrategyResponse
+func (client *Client) UpdateSubscriptionAndNotifyStrategy(request *UpdateSubscriptionAndNotifyStrategyRequest) (_result *UpdateSubscriptionAndNotifyStrategyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateSubscriptionAndNotifyStrategyResponse{}
+	_body, _err := client.UpdateSubscriptionAndNotifyStrategyWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26416,6 +27508,88 @@ func (client *Client) UpsertUmodelData(workspace *string, request *UpsertUmodelD
 	headers := make(map[string]*string)
 	_result = &UpsertUmodelDataResponse{}
 	_body, _err := client.UpsertUmodelDataWithOptions(workspace, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 验证手机号码验证码
+//
+// @param request - VerifyItsmOperatorRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return VerifyItsmOperatorResponse
+func (client *Client) VerifyItsmOperatorWithOptions(request *VerifyItsmOperatorRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *VerifyItsmOperatorResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ContactId) {
+		query["contactId"] = request.ContactId
+	}
+
+	if !dara.IsNil(request.Phone) {
+		query["phone"] = request.Phone
+	}
+
+	if !dara.IsNil(request.PhoneCode) {
+		query["phoneCode"] = request.PhoneCode
+	}
+
+	if !dara.IsNil(request.Session) {
+		query["session"] = request.Session
+	}
+
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("VerifyItsmOperator"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/auth/verify"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &VerifyItsmOperatorResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 验证手机号码验证码
+//
+// @param request - VerifyItsmOperatorRequest
+//
+// @return VerifyItsmOperatorResponse
+func (client *Client) VerifyItsmOperator(request *VerifyItsmOperatorRequest) (_result *VerifyItsmOperatorResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &VerifyItsmOperatorResponse{}
+	_body, _err := client.VerifyItsmOperatorWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

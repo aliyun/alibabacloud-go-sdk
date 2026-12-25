@@ -50,69 +50,104 @@ type iListAlertRulesRequest interface {
 }
 
 type ListAlertRulesRequest struct {
+	// The UUID of the alert rule.
+	//
 	// example:
 	//
 	// ac36a3f3-25b7-470a-82ba-01278bb6ede0
 	AlertRuleId *string `json:"alertRuleId,omitempty" xml:"alertRuleId,omitempty"`
+	// The business source, which indicates the monitoring type.
+	//
 	// example:
 	//
 	// application_insights
 	BizSource *string `json:"bizSource,omitempty" xml:"bizSource,omitempty"`
+	// The data source type of the alert rule used for filtering. Examples: CMS_BASIC_DS (CloudMonitor basic monitoring data source) and PROMETHEUS_DS (Prometheus data source).
+	//
 	// example:
 	//
 	// CMS_BASIC_DS
 	DatasourceType *string `json:"datasourceType,omitempty" xml:"datasourceType,omitempty"`
+	// The keyword contained in the display name of the alert rule.
+	//
 	// example:
 	//
 	// demo
 	DisplayNameKeyWord *string `json:"displayNameKeyWord,omitempty" xml:"displayNameKeyWord,omitempty"`
+	// Specifies whether the alert rule is enabled.
+	//
 	// example:
 	//
 	// true
-	Enabled     *bool                 `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	// The labels used to filter alert rules.
 	LabelFilter *AlertRuleLabelFilter `json:"labelFilter,omitempty" xml:"labelFilter,omitempty"`
+	// The maximum number of entries to return.
+	//
 	// example:
 	//
 	// 2
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	// The pagination token.
+	//
 	// example:
 	//
 	// 2-2f28-415d-ac79-73b40694bc71
-	NextToken          *string                      `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	// The notification recipients used to filter alert rules.
 	NotificationFilter *AlertRuleNotificationFilter `json:"notificationFilter,omitempty" xml:"notificationFilter,omitempty"`
+	// The ID of the associated notification policy used to filter alert rules. This matches the ID of the first notification policy in the send.notifyStrategies configuration of the alert rule.
+	//
 	// example:
 	//
 	// old-strategy
-	NotifyStrategyId           *string `json:"notifyStrategyId,omitempty" xml:"notifyStrategyId,omitempty"`
-	ObserveResourceGlobalScope *bool   `json:"observeResourceGlobalScope,omitempty" xml:"observeResourceGlobalScope,omitempty"`
+	NotifyStrategyId *string `json:"notifyStrategyId,omitempty" xml:"notifyStrategyId,omitempty"`
+	// Specifies whether to filter by the global scope of monitored resources. A value of true indicates that the alert rule applies to all resources of the specified type in the account and region. A value of false indicates that the alert rule does not apply to all resources. If observeResourceInstanceId is specified, the API queries rules with a non-global scope, and this parameter is overridden to false even if true is passed.
+	ObserveResourceGlobalScope *bool `json:"observeResourceGlobalScope,omitempty" xml:"observeResourceGlobalScope,omitempty"`
+	// The monitored resource instance or observation group ID used to filter alert rules. Only non-global rules are returned, and the resource ID list of the rule must contain this ID. For observation groups synchronized from CloudMonitor 1.0, the original group ID is also matched.
+	//
 	// example:
 	//
 	// og-61fd2e3d2ef140db
 	ObserveResourceInstanceId *string `json:"observeResourceInstanceId,omitempty" xml:"observeResourceInstanceId,omitempty"`
+	// The monitored resource or entity type associated with the alert rule used for filtering. Examples: acs.ecs.instance (ECS instance) and apm.service (APM service).
+	//
 	// example:
 	//
 	// apm.service
 	ObserveResourceType *string `json:"observeResourceType,omitempty" xml:"observeResourceType,omitempty"`
+	// The page number. Pages start from page 1.
+	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
+	// The number of entries per page. Default value: 10.
+	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
+	// The tenant partition key used to filter alert rules. The partition key is the QwenCloud UID, which is different from the workspace identifier.
+	//
 	// example:
 	//
 	// partition-1
 	PartitionKey *string `json:"partitionKey,omitempty" xml:"partitionKey,omitempty"`
+	// The alert severity levels configured for the rule used for filtering. Separate multiple levels with commas (,). The values are case-insensitive, and rules matching any specified level are returned. Valid values: CRITICAL, ERROR, WARNING, and INFO. If this parameter is not specified or is left empty, rules are not filtered by severity level. Unrecognized levels return a parameter error.
+	//
 	// example:
 	//
 	// CRITICAL,ERROR
 	SeverityLevels *string `json:"severityLevels,omitempty" xml:"severityLevels,omitempty"`
+	// The status used to filter alert rules.
+	//
 	// example:
 	//
 	// Alarm
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The workspace used to filter alert rules.
+	//
 	// example:
 	//
 	// default-cms-<userId>-cn-hangzhou
