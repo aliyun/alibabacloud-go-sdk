@@ -11,8 +11,12 @@ type iProductVideoGenerationShrinkRequest interface {
 	GoString() string
 	SetAspectRatio(v string) *ProductVideoGenerationShrinkRequest
 	GetAspectRatio() *string
+	SetAudioMode(v string) *ProductVideoGenerationShrinkRequest
+	GetAudioMode() *string
 	SetDuration(v int64) *ProductVideoGenerationShrinkRequest
 	GetDuration() *int64
+	SetModel(v string) *ProductVideoGenerationShrinkRequest
+	GetModel() *string
 	SetProductImagesShrink(v string) *ProductVideoGenerationShrinkRequest
 	GetProductImagesShrink() *string
 	SetProductTitle(v string) *ProductVideoGenerationShrinkRequest
@@ -30,8 +34,16 @@ type ProductVideoGenerationShrinkRequest struct {
 	AspectRatio *string `json:"aspect_ratio,omitempty" xml:"aspect_ratio,omitempty"`
 	// example:
 	//
+	// auto
+	AudioMode *string `json:"audio_mode,omitempty" xml:"audio_mode,omitempty"`
+	// example:
+	//
 	// 15
 	Duration *int64 `json:"duration,omitempty" xml:"duration,omitempty"`
+	// example:
+	//
+	// standard
+	Model *string `json:"model,omitempty" xml:"model,omitempty"`
 	// This parameter is required.
 	ProductImagesShrink *string `json:"product_images,omitempty" xml:"product_images,omitempty"`
 	// This parameter is required.
@@ -62,8 +74,16 @@ func (s *ProductVideoGenerationShrinkRequest) GetAspectRatio() *string {
 	return s.AspectRatio
 }
 
+func (s *ProductVideoGenerationShrinkRequest) GetAudioMode() *string {
+	return s.AudioMode
+}
+
 func (s *ProductVideoGenerationShrinkRequest) GetDuration() *int64 {
 	return s.Duration
+}
+
+func (s *ProductVideoGenerationShrinkRequest) GetModel() *string {
+	return s.Model
 }
 
 func (s *ProductVideoGenerationShrinkRequest) GetProductImagesShrink() *string {
@@ -87,8 +107,18 @@ func (s *ProductVideoGenerationShrinkRequest) SetAspectRatio(v string) *ProductV
 	return s
 }
 
+func (s *ProductVideoGenerationShrinkRequest) SetAudioMode(v string) *ProductVideoGenerationShrinkRequest {
+	s.AudioMode = &v
+	return s
+}
+
 func (s *ProductVideoGenerationShrinkRequest) SetDuration(v int64) *ProductVideoGenerationShrinkRequest {
 	s.Duration = &v
+	return s
+}
+
+func (s *ProductVideoGenerationShrinkRequest) SetModel(v string) *ProductVideoGenerationShrinkRequest {
+	s.Model = &v
 	return s
 }
 

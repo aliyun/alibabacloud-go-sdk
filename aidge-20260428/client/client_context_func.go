@@ -4921,8 +4921,16 @@ func (client *Client) ProductVideoGenerationWithContext(ctx context.Context, tmp
 		query["aspect_ratio"] = request.AspectRatio
 	}
 
+	if !dara.IsNil(request.AudioMode) {
+		query["audio_mode"] = request.AudioMode
+	}
+
 	if !dara.IsNil(request.Duration) {
 		query["duration"] = request.Duration
+	}
+
+	if !dara.IsNil(request.Model) {
+		query["model"] = request.Model
 	}
 
 	if !dara.IsNil(request.ProductImagesShrink) {
