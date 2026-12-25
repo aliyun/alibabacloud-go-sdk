@@ -28,19 +28,19 @@ type GetGlobalConfigRequest struct {
 	//
 	// observability_config
 	GlobalConfigName *string `json:"GlobalConfigName,omitempty" xml:"GlobalConfigName,omitempty"`
-	// The language of the returned message. Set this parameter to zh for Chinese or en for English. Explicitly specify this parameter.
+	// The language of the returned message. Set the value to zh for Chinese and en for English. Explicitly specify this parameter.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Set this parameter to cn-hangzhou for the Chinese mainland or ap-southeast-1 for regions outside the Chinese mainland.
+	// The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside the Chinese mainland.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The UID of the member accounts specified when the administrator switches to the member accounts perspective.
+	// The UID of the member accounts specified when the administrator switches to the member accounts view.
 	//
 	// example:
 	//

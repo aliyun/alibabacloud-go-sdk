@@ -20,13 +20,13 @@ type iUpdateTagsResponseBody interface {
 }
 
 type UpdateTagsResponseBody struct {
-	// The reserved field for the number of entries per page. Pagination is not required for tag updates, so this field may be empty.
+	// The reserved field for the number of entries per page. Pagination is not required for updating tags, so this field may be empty.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The reserved token for the next page. Pagination is not required for tag updates, so this field may be empty.
+	// The reserved token for the next page. Pagination is not required for updating tags, so this field may be empty.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type UpdateTagsResponseBody struct {
 	//
 	// 4A15D31E-B38B-5F7F-8DC0-1C74408875AA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The response object for the tag update. This operation does not return the updated tag list. Call ListTags to query the tags.
+	// The response object for the tag update. The current API operation does not return the updated tag list. Use ListTags to query the tags.
 	Tag *UpdateTagsResponseBodyTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Struct"`
 }
 
@@ -96,7 +96,7 @@ func (s *UpdateTagsResponseBody) Validate() error {
 }
 
 type UpdateTagsResponseBodyTag struct {
-	// The reserved field for the tag name. This field may be empty if the update is successful.
+	// The reserved field for the tag name. This field may be empty if the current update is successful.
 	//
 	// example:
 	//

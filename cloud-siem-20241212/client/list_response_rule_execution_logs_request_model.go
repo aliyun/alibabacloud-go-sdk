@@ -134,13 +134,13 @@ type ListResponseRuleExecutionLogsRequest struct {
 	//
 	// - **0**: The current Alibaba Cloud account.
 	//
-	// - **1**: All accounts in the enterprise.
+	// - **1**: All accounts under the enterprise.
 	//
 	// example:
 	//
 	// 1
 	RoleType *int32 `json:"RoleType,omitempty" xml:"RoleType,omitempty"`
-	// The alert ID or event ID. The maximum length is 256 characters.
+	// The alert ID or event ID. Maximum length: 256 characters.
 	//
 	// example:
 	//

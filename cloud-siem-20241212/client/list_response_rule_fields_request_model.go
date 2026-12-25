@@ -17,6 +17,8 @@ type iListResponseRuleFieldsRequest interface {
 	GetNextToken() *string
 	SetRegionId(v string) *ListResponseRuleFieldsRequest
 	GetRegionId() *string
+	SetResponseTriggerType(v string) *ListResponseRuleFieldsRequest
+	GetResponseTriggerType() *string
 	SetRoleFor(v int64) *ListResponseRuleFieldsRequest
 	GetRoleFor() *int64
 	SetRoleType(v int32) *ListResponseRuleFieldsRequest
@@ -24,41 +26,55 @@ type iListResponseRuleFieldsRequest interface {
 }
 
 type ListResponseRuleFieldsRequest struct {
-	// The language of the response. Valid values:
+	// The language of the response message. Valid values:
 	//
 	// - **zh*	- (default): Chinese.
 	//
 	// - **en**: English.
 	//
-	// > This parameter is required. If you do not specify this parameter, the API returns a 400 error.
+	// Note: This parameter is actually required. If it is not provided, the API returns a 400 error.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return in this request.
+	// The maximum number of entries to return for this request.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that marks the current position for reading. Leave this parameter empty to read from the beginning.
+	// The token that specifies the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.
 	//
 	// example:
 	//
 	// AAAAAUqcj6VO4E3ECWIrFczs****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The region in which the data management center of the threat analysis feature resides. Specify this parameter based on the region where your assets reside. Valid values:
+	// The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
 	//
-	// - cn-hangzhou: Your assets reside in the Chinese mainland.
+	// - cn-hangzhou: The assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: Your assets reside outside China.
+	// - ap-southeast-1: The assets are located outside the Chinese mainland.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the member to which the administrator switches the view.
+	// The trigger type of the response rule. If this parameter is not specified, common fields are returned.
+	//
+	// - **alert**: An alert is triggered.
+	//
+	// - **event**: An event occurs.
+	//
+	// - **event_update**: An alert is associated when an event is updated.
+	//
+	// - **incident_info_changed**: Event information is changed. The event fields and the change fields of the event severity, status, and AI analysis conclusion are returned.
+	//
+	// example:
+	//
+	// incident_info_changed
+	ResponseTriggerType *string `json:"ResponseTriggerType,omitempty" xml:"ResponseTriggerType,omitempty"`
+	// The ID of the user whose view the administrator switches to.
 	//
 	// example:
 	//
@@ -100,6 +116,10 @@ func (s *ListResponseRuleFieldsRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *ListResponseRuleFieldsRequest) GetResponseTriggerType() *string {
+	return s.ResponseTriggerType
+}
+
 func (s *ListResponseRuleFieldsRequest) GetRoleFor() *int64 {
 	return s.RoleFor
 }
@@ -125,6 +145,11 @@ func (s *ListResponseRuleFieldsRequest) SetNextToken(v string) *ListResponseRule
 
 func (s *ListResponseRuleFieldsRequest) SetRegionId(v string) *ListResponseRuleFieldsRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *ListResponseRuleFieldsRequest) SetResponseTriggerType(v string) *ListResponseRuleFieldsRequest {
+	s.ResponseTriggerType = &v
 	return s
 }
 

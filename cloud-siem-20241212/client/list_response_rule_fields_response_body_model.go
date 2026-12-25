@@ -22,13 +22,13 @@ type iListResponseRuleFieldsResponseBody interface {
 type ListResponseRuleFieldsResponseBody struct {
 	// The list of response rule fields.
 	ListResponseRuleFields []*ListResponseRuleFieldsResponseBodyListResponseRuleFields `json:"ListResponseRuleFields,omitempty" xml:"ListResponseRuleFields,omitempty" type:"Repeated"`
-	// The maximum number of entries to return in this request.
+	// The maximum number of entries to return for this request.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query. You do not need to specify this parameter for the first query or if no more results exist. If a next query exists, set this parameter to the NextToken value returned by the previous API call.
+	// The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
 	//
 	// example:
 	//
@@ -100,13 +100,13 @@ func (s *ListResponseRuleFieldsResponseBody) Validate() error {
 }
 
 type ListResponseRuleFieldsResponseBodyListResponseRuleFields struct {
-	// The data type of the automated response rule condition field.
+	// The data type of the condition field for the automated response rule.
 	//
 	// example:
 	//
 	// ip
 	DataType *string `json:"DataType,omitempty" xml:"DataType,omitempty"`
-	// The whitelisted field.
+	// The allowlisted field.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type ListResponseRuleFieldsResponseBodyListResponseRuleFields struct {
 	FieldNormalization *string `json:"FieldNormalization,omitempty" xml:"FieldNormalization,omitempty"`
 	// The list of optional enumeration values for the field. This parameter is not returned if no enumeration values exist.
 	RightValue []*ListResponseRuleFieldsResponseBodyListResponseRuleFieldsRightValue `json:"RightValue,omitempty" xml:"RightValue,omitempty" type:"Repeated"`
-	// The English descriptions of the operators.
+	// The English description of the operators.
 	SupportOperators []*ListResponseRuleFieldsResponseBodyListResponseRuleFieldsSupportOperators `json:"SupportOperators,omitempty" xml:"SupportOperators,omitempty" type:"Repeated"`
 }
 
@@ -215,7 +215,7 @@ func (s *ListResponseRuleFieldsResponseBodyListResponseRuleFields) Validate() er
 }
 
 type ListResponseRuleFieldsResponseBodyListResponseRuleFieldsRightValue struct {
-	// The right-side value.
+	// The right value.
 	//
 	// example:
 	//
@@ -260,7 +260,7 @@ func (s *ListResponseRuleFieldsResponseBodyListResponseRuleFieldsRightValue) Val
 }
 
 type ListResponseRuleFieldsResponseBodyListResponseRuleFieldsSupportOperators struct {
-	// Indicates whether a right-side value is required. Valid values:
+	// Specifies whether a right value is required. Valid values:
 	//
 	// - true: Required.
 	//
@@ -276,19 +276,19 @@ type ListResponseRuleFieldsResponseBodyListResponseRuleFieldsSupportOperators st
 	//
 	// 1
 	Index *int32 `json:"Index,omitempty" xml:"Index,omitempty"`
-	// The aggregation method for the dispatch rule condition. Valid values:
+	// The aggregation method for the dispatch rule condition.
 	//
-	// - `=`: Equal to.
+	// - `=`: Equal to
 	//
-	// - `<>`: Not equal to.
+	// - `<>`: Not equal to
 	//
-	// - `in`: Contains.
+	// - `in`: Contains
 	//
-	// - `not in`: Does not contain.
+	// - `not in`: Does not contain
 	//
-	// - `REGEXP`: Matches the regular expression.
+	// - `REGEXP`: Matches the regular expression
 	//
-	// - `NOT REGEXP`: Does not match the regular expression.
+	// - `NOT REGEXP`: Does not match the regular expression
 	//
 	// example:
 	//

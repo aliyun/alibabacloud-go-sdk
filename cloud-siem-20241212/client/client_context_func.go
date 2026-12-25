@@ -1503,7 +1503,7 @@ func (client *Client) CreateProductWithContext(ctx context.Context, request *Cre
 //
 // Description:
 //
-// The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+// The JsonConfig request parameter is a complex JSON configuration. To help you configure it, a utility class with specific configuration examples is provided. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
 //
 // @param request - CreateResponseRuleRequest
 //
@@ -3460,11 +3460,11 @@ func (client *Client) GetExportTaskWithContext(ctx context.Context, request *Get
 
 // Summary:
 //
-// Queries the global configuration values of the current account by configuration item name.
+// Queries the global configuration value of the current account by configuration item name.
 //
 // Description:
 //
-// To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.
+// To modify a configuration, first read the current configuration value, confirm the fields to modify, and then call UpdateGlobalConfig.
 //
 // @param request - GetGlobalConfigRequest
 //
@@ -3912,11 +3912,11 @@ func (client *Client) GetNormalizationSchemaWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.
+// Retrieves the list of resources required to configure data ingestion based on the resource type and query conditions.
 //
 // Description:
 //
-// For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
+// For example, set RemoteConfigType to oss_regions to retrieve the list of OSS regions, and then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
 //
 // @param request - GetRemoteConfigRequest
 //
@@ -5284,7 +5284,7 @@ func (client *Client) ListDetectionRulesWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
-// Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.
+// Queries the successfully completed AI investigation records for a specified incident, including the investigation time, evaluation category, summary, and conclusion.
 //
 // Description:
 //
@@ -6432,7 +6432,7 @@ func (client *Client) ListQueryViewsWithContext(ctx context.Context, request *Li
 
 // Summary:
 //
-// Queries the match status and condition details of automatic response rules within a specified time range.
+// Queries the hit records and condition details of automatic response rules within a specified time period.
 //
 // Description:
 //
@@ -6536,13 +6536,13 @@ func (client *Client) ListResponseRuleExecutionLogsWithContext(ctx context.Conte
 
 // Summary:
 //
-// Retrieves the field list of automated response rules.
+// Retrieves the list of fields for automated response rules.
 //
 // Description:
 //
-// Notifications are subject to frequency and time restrictions.
+// Notifications are subject to frequency and time limits.
 //
-// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
+// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
 //
 // @param request - ListResponseRuleFieldsRequest
 //
@@ -6571,6 +6571,10 @@ func (client *Client) ListResponseRuleFieldsWithContext(ctx context.Context, req
 
 	if !dara.IsNil(request.RegionId) {
 		body["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResponseTriggerType) {
+		body["ResponseTriggerType"] = request.ResponseTriggerType
 	}
 
 	if !dara.IsNil(request.RoleFor) {
@@ -8581,7 +8585,7 @@ func (client *Client) UpdateDetectionRuleWithContext(ctx context.Context, reques
 //
 // Description:
 //
-// When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.
+// When updating the observability configuration, first call GetGlobalConfig to retrieve the original values and retain the fields that do not require modification. You cannot change a configured storage region by using this operation. After the update, query the configuration again to verify the changes.
 //
 // @param request - UpdateGlobalConfigRequest
 //
@@ -8915,7 +8919,7 @@ func (client *Client) UpdateProductWithContext(ctx context.Context, request *Upd
 //
 // Description:
 //
-// The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help you with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+// The JsonConfig request parameter is a complex JSON configuration. A supporting utility class with specific configuration examples is provided to help you configure it. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
 //
 // @param request - UpdateResponseRuleRequest
 //
@@ -9325,13 +9329,13 @@ func (client *Client) ValidateNormalizationRuleWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Simulates an automatic response rule using samples to check whether each sample matches.
+// Simulates an automatic response rule by using samples to check whether each sample matches.
 //
 // Description:
 //
 // You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
 //
-// When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
+// When you simulate by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
 //
 // @param request - ValidateResponseRuleRequest
 //

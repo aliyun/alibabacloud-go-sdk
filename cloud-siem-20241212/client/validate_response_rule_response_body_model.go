@@ -16,7 +16,7 @@ type iValidateResponseRuleResponseBody interface {
 }
 
 type ValidateResponseRuleResponseBody struct {
-	// The simulation statistics and itemized results.
+	// The simulation statistics and individual results.
 	Data *ValidateResponseRuleResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,19 +62,19 @@ func (s *ValidateResponseRuleResponseBody) Validate() error {
 }
 
 type ValidateResponseRuleResponseBodyData struct {
-	// The hash of the rule configuration before temporary adjustments. This field can be empty when simulating a new rule.
+	// The hash of the rule configuration before temporary adjustments. This parameter can be empty when you simulate a new rule.
 	//
 	// example:
 	//
 	// 67cccd8f5393d70e534061284e053768da9fd87b8d4cd8797a518695e449096f
 	BaseContentHash *string `json:"BaseContentHash,omitempty" xml:"BaseContentHash,omitempty"`
-	// The time when the source snapshot was read. The value is a UNIX timestamp in milliseconds.
+	// The time when the source snapshot is read. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1767225600000
 	CapturedAt *int64 `json:"CapturedAt,omitempty" xml:"CapturedAt,omitempty"`
-	// The hash of the rule configuration used for this simulation.
+	// The hash of the rule configuration used in this simulation.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type ValidateResponseRuleResponseBodyData struct {
 	//
 	// backend
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// Specifies whether any samples were excluded from the simulation due to quantity limits.
+	// Specifies whether any samples are excluded from the simulation due to quantity limits.
 	//
 	// - **true**: Yes.
 	//
@@ -108,9 +108,9 @@ type ValidateResponseRuleResponseBodyData struct {
 	HasMore *bool `json:"HasMore,omitempty" xml:"HasMore,omitempty"`
 	// The sample field parsing mode.
 	//
-	// - **PRESERVE_EXPLICIT_KEYS**: Retain the original field names.
+	// - **PRESERVE_EXPLICIT_KEYS**: Retains the original field names.
 	//
-	// - **LEGACY_JSONPATH**: Parse fields by using JSONPath.
+	// - **LEGACY_JSONPATH**: Parses fields by using JSONPath.
 	//
 	// example:
 	//
@@ -134,9 +134,9 @@ type ValidateResponseRuleResponseBodyData struct {
 	//
 	// 1
 	NotMatchedCount *int64 `json:"NotMatchedCount,omitempty" xml:"NotMatchedCount,omitempty"`
-	// The itemized simulation results. An UNKNOWN record is also returned for sources with no available samples.
+	// The individual simulation results. An UNKNOWN record is also returned for sources without available samples.
 	Results []*ValidateResponseRuleResponseBodyDataResults `json:"Results,omitempty" xml:"Results,omitempty" type:"Repeated"`
-	// The ID of the saved rule. This field can be empty when simulating a new rule.
+	// The ID of the saved rule. This parameter can be empty when you simulate a new rule.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type ValidateResponseRuleResponseBodyData struct {
 	//
 	// 2
 	SampleCount *int64 `json:"SampleCount,omitempty" xml:"SampleCount,omitempty"`
-	// The list of normalized samples. This field is returned only when ReturnSamples is set to true.
+	// The list of normalized samples. This parameter is returned only when ReturnSamples is set to true.
 	Samples []interface{} `json:"Samples,omitempty" xml:"Samples,omitempty" type:"Repeated"`
 	// The sample source.
 	//
@@ -162,7 +162,7 @@ type ValidateResponseRuleResponseBodyData struct {
 	SourceState *string `json:"SourceState,omitempty" xml:"SourceState,omitempty"`
 	// The list of results for retrieving samples by source ID.
 	Sources []*ValidateResponseRuleResponseBodyDataSources `json:"Sources,omitempty" xml:"Sources,omitempty" type:"Repeated"`
-	// The number of unknown results, including sources that failed to provide samples.
+	// The number of results that cannot be determined, including sources that failed to provide samples.
 	//
 	// example:
 	//
@@ -362,9 +362,9 @@ type ValidateResponseRuleResponseBodyDataResults struct {
 	//
 	// - **RULE_DISABLED**: The rule is disabled.
 	//
-	// - **WATCH_ONLY**: The rule is in monitor mode.
+	// - **WATCH_ONLY**: The rule is in the monitor pattern.
 	//
-	// - **EXECUTION_NOT_VERIFIED**: The rule is matched, but the action execution is not verified.
+	// - **EXECUTION_NOT_VERIFIED**: Matched, but the action execution is not authenticated.
 	//
 	// - **CONDITION_NOT_MATCHED**: The condition is not matched.
 	//
@@ -374,7 +374,7 @@ type ValidateResponseRuleResponseBodyDataResults struct {
 	//
 	// DRAFT_NOT_SAVED
 	Eligibility *string `json:"Eligibility,omitempty" xml:"Eligibility,omitempty"`
-	// The list of action types configured for the rule. This field may also be returned when the condition is not matched.
+	// The list of action types configured in the rule. This parameter may also be returned when the rule is not matched.
 	IntendedActions []*string `json:"IntendedActions,omitempty" xml:"IntendedActions,omitempty" type:"Repeated"`
 	// The reason code for the simulation.
 	//
@@ -416,7 +416,7 @@ type ValidateResponseRuleResponseBodyDataResults struct {
 	//
 	// 0
 	SampleIndex *int64 `json:"SampleIndex,omitempty" xml:"SampleIndex,omitempty"`
-	// The source index in Sources, starting from 0. This field is returned only when simulating by source ID.
+	// The source index in Sources, starting from 0. This parameter is returned only when you simulate by source ID.
 	//
 	// example:
 	//
@@ -585,7 +585,7 @@ func (s *ValidateResponseRuleResponseBodyDataResultsConditionResults) Validate()
 type ValidateResponseRuleResponseBodyDataSources struct {
 	// The reason code for sample retrieval.
 	//
-	// - **PRODUCTION_INPUT_PREPARATION**: The sample is prepared in the same way as during rule execution.
+	// - **PRODUCTION_INPUT_PREPARATION**: Prepares samples in the same way as during rule execution.
 	//
 	// - **BOUNDED_SAMPLE_LIMIT**: The maximum number of samples is reached.
 	//
@@ -595,7 +595,7 @@ type ValidateResponseRuleResponseBodyDataSources struct {
 	//
 	// PRODUCTION_INPUT_PREPARATION
 	ReasonCode *string `json:"ReasonCode,omitempty" xml:"ReasonCode,omitempty"`
-	// The number of samples provided by this source.
+	// The number of samples provided by the source.
 	//
 	// example:
 	//

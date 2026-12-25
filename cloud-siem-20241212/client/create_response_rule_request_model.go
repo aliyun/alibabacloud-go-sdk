@@ -50,29 +50,29 @@ type CreateResponseRuleRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of data records to return in the current request.
+	// The maximum number of entries to return in the current request.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that marks the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.
+	// The pagination token that specifies the position from which to start reading data. If this parameter is left empty, the reading starts from the beginning.
 	//
 	// example:
 	//
 	// AAAAAUqcj6VO4E3ECWIrFczs****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:
 	//
-	// - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
+	// - cn-hangzhou: Assets are deployed in the Chinese mainland and Hong Kong (China).
 	//
-	// - ap-southeast-1: Assets are located outside China.
+	// - ap-southeast-1: Assets are deployed outside China.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The action configuration of the automated response rule.
+	// The action configuration of the automated response rule. For the changeOwner action, the owner is the numeric user ID of the RAM user. For the addEventTag and deleteEventTag actions, the eventTag is a JSON array string.
 	//
 	// example:
 	//
@@ -92,6 +92,8 @@ type CreateResponseRuleRequest struct {
 	//
 	// - alertWhitelist: Adds an alert to the whitelist.
 	//
+	// - changeOwner: Changes the owner of the event.
+	//
 	// example:
 	//
 	// doPlaybook
@@ -102,7 +104,11 @@ type CreateResponseRuleRequest struct {
 	//
 	// [{"left":{"value":"threat_level"},"operator":"equals","right":{"value":"suspicious"}}]
 	ResponseExecutionCondition *string `json:"ResponseExecutionCondition,omitempty" xml:"ResponseExecutionCondition,omitempty"`
-	// The execution mode of the response rule. EXECUTE (default) indicates formal execution, where the configured action is performed when a match occurs after the rule is enabled. WATCH indicates observation only, where match results are recorded without performing any action.
+	// The execution mode of the response rule. Valid values:
+	//
+	// - EXECUTE (default): Formal execution. After the rule is enabled, the configured actions are executed when the rule is matched.
+	//
+	// - WATCH: Observation only. Matching results are recorded, but no actions are executed.
 	//
 	// example:
 	//
@@ -120,7 +126,7 @@ type CreateResponseRuleRequest struct {
 	//
 	// 1
 	ResponseRulePriority *string `json:"ResponseRulePriority,omitempty" xml:"ResponseRulePriority,omitempty"`
-	// The remarks of the response rule.
+	// The remark of the response rule.
 	//
 	// example:
 	//

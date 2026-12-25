@@ -28,19 +28,19 @@ type iListIncidentInvestigationsRequest interface {
 }
 
 type ListIncidentInvestigationsRequest struct {
-	// The unique identifier of the incident. You can obtain the value from the response of ListIncidents.
+	// The unique identifier of the incident. You can obtain this value from the response of the ListIncidents operation.
 	//
 	// example:
 	//
 	// 85ea4241-798f-4684-a876-65d4f0c3****
 	IncidentUuid *string `json:"IncidentUuid,omitempty" xml:"IncidentUuid,omitempty"`
-	// The language of the response message. Valid values: zh: Chinese. en: English. Explicitly specify this parameter.
+	// The language of the returned message. Valid values: zh: Chinese. en: English. Explicitly specify this parameter.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The reserved maximum number of entries to return for a single query. The current query returns a maximum of 100 entries. You can omit this parameter.
+	// The reserved maximum number of records to return in a single query. The current query returns a maximum of 100 records. You can omit this parameter.
 	//
 	// if can be null:
 	// true
@@ -61,7 +61,7 @@ type ListIncidentInvestigationsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The reserved number of entries per page. Default value: 100. Maximum value: 100. The current query does not adjust the number of returned entries based on this parameter. You can omit this parameter.
+	// The reserved number of records per page. Default value: 100. Maximum value: 100. The current query does not adjust the number of returned records based on this parameter. You can omit this parameter.
 	//
 	// example:
 	//
@@ -73,7 +73,7 @@ type ListIncidentInvestigationsRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The UID of the member accounts specified when the administrator switches to the member accounts perspective.
+	// The UID of the member accounts specified when the administrator switches to the member accounts view.
 	//
 	// example:
 	//

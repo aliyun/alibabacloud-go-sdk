@@ -56,7 +56,7 @@ type UpdateResponseRuleRequest struct {
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that indicates the position from which to start reading. An empty value indicates that the reading starts from the beginning.
+	// The position from which to start reading. An empty value indicates that the reading starts from the beginning.
 	//
 	// example:
 	//
@@ -66,13 +66,13 @@ type UpdateResponseRuleRequest struct {
 	//
 	// - cn-hangzhou: The assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: The assets are located outside the Chinese mainland.
+	// - ap-southeast-1: The assets are located outside China.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The action configuration of the automated response rule.
+	// The action configuration of the automated response rule. For changeOwner, the owner is the numeric user ID of the RAM user. For addEventTag and deleteEventTag, the eventTag is a JSON array string.
 	//
 	// example:
 	//
@@ -92,6 +92,8 @@ type UpdateResponseRuleRequest struct {
 	//
 	// - alertWhitelist: Adds an alert to the whitelist.
 	//
+	// - changeOwner: Changes the owner of the event.
+	//
 	// example:
 	//
 	// alertWhitelist
@@ -102,7 +104,7 @@ type UpdateResponseRuleRequest struct {
 	//
 	// [{"left":{"value":"threat_level"},"operator":"equals","right":{"value":"suspicious"}}]
 	ResponseExecutionCondition *string `json:"ResponseExecutionCondition,omitempty" xml:"ResponseExecutionCondition,omitempty"`
-	// The execution mode of the response rule. EXECUTE indicates that the rule is executed. WATCH indicates that only matching results are recorded and no actions are executed. If this parameter is not specified, the original execution mode is retained. Disable the rule before you modify the rule content.
+	// The execution mode of the response rule. EXECUTE indicates formal execution. WATCH indicates that only matching results are recorded and no actions are executed. If this parameter is not specified, the original execution mode is retained. You must disable the rule before modifying its content.
 	//
 	// example:
 	//
@@ -126,7 +128,7 @@ type UpdateResponseRuleRequest struct {
 	//
 	// 1
 	ResponseRulePriority *int32 `json:"ResponseRulePriority,omitempty" xml:"ResponseRulePriority,omitempty"`
-	// The remarks for the response rule.
+	// The remark of the response rule.
 	//
 	// example:
 	//
@@ -148,7 +150,7 @@ type UpdateResponseRuleRequest struct {
 	//
 	// - event_update: An event is updated.
 	//
-	// - alert: An alert is triggered.
+	// - alert: An alert occurs.
 	//
 	// example:
 	//

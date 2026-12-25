@@ -30,13 +30,13 @@ type iUpdateTagsRequest interface {
 }
 
 type UpdateTagsRequest struct {
-	// The language of the returned message. Set the value to zh for Chinese or en for English. Explicitly specify this parameter.
+	// The language of the returned message. Valid values: zh: Chinese. en: English. Specify this parameter explicitly.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside China.
+	// The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside the Chinese mainland.
 	//
 	// example:
 	//
@@ -48,13 +48,13 @@ type UpdateTagsRequest struct {
 	//
 	// Alert review completed
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The UID of the member accounts specified when the administrator switches to the member accounts perspective.
+	// The UID of the member accounts specified when an administrator switches to the member accounts perspective.
 	//
 	// example:
 	//
 	// 113091674488****
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
-	// The operation perspective. A value of 0 indicates the current account, and a value of 1 indicates all accounts in the enterprise.
+	// The operation perspective. Valid values: 0: the current account. 1: all accounts in the enterprise.
 	//
 	// example:
 	//
@@ -68,13 +68,13 @@ type UpdateTagsRequest struct {
 	//
 	// {"incident_uuid":"85ea4241-798f-4684-a876-65d4f0c3****"}
 	TargetRelation *string `json:"TargetRelation,omitempty" xml:"TargetRelation,omitempty"`
-	// The object type associated with the label. alert indicates alerting, incident indicates an event, and entity indicates an entity.
+	// The object type associated with the label. Valid values: alert: alerting. incident: event. entity: entity.
 	//
 	// example:
 	//
 	// entity
 	TargetType *string `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
-	// The UUID of the object whose tags are to be updated. Specify the UUID of the alert, incident, or entity based on TargetType.
+	// The unique identifier of the object whose tags are to be updated. Specify the UUID of the alert, incident, or entity based on TargetType.
 	//
 	// example:
 	//

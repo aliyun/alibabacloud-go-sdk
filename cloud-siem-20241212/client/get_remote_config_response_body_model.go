@@ -68,13 +68,13 @@ type GetRemoteConfigResponseBodyRemoteConfig struct {
 	//
 	// {"regionId":"cn-hangzhou"}
 	RemoteConfigParameter *string `json:"RemoteConfigParameter,omitempty" xml:"RemoteConfigParameter,omitempty"`
-	// The JSON string of the query results. The content depends on the resource type. For example, when querying oss_buckets, an array of bucket names is returned.
+	// The JSON string of the query result. The content depends on the resource type. For example, when you query oss_buckets, an array of bucket names is returned.
 	//
 	// example:
 	//
 	// ["example-bucket-a","example-bucket-b"]
 	RemoteConfigResult *string `json:"RemoteConfigResult,omitempty" xml:"RemoteConfigResult,omitempty"`
-	// The resource type queried in this request.
+	// The type of resource queried in this request.
 	//
 	// example:
 	//

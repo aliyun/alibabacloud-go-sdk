@@ -22,13 +22,13 @@ type iListIncidentInvestigationsResponseBody interface {
 type ListIncidentInvestigationsResponseBody struct {
 	// The list of AI investigation records for the current incident.
 	IncidentInvestigations []*ListIncidentInvestigationsResponseBodyIncidentInvestigations `json:"IncidentInvestigations,omitempty" xml:"IncidentInvestigations,omitempty" type:"Repeated"`
-	// The reserved field for the number of entries per page. The current operation does not paginate based on this field, and the returned value may be empty.
+	// The reserved field for the number of records per page. The current operation does not paginate based on this field, and the return value may be empty.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The reserved token for the next page. The current operation does not support pagination based on this token, and the returned value may be empty.
+	// The reserved token for the next page. The current operation does not support pagination based on this token, and the return value may be empty.
 	//
 	// example:
 	//
@@ -136,7 +136,7 @@ type ListIncidentInvestigationsResponseBodyIncidentInvestigations struct {
 	//
 	// 1786195533
 	IncidentInvestigationStartTime *int64 `json:"IncidentInvestigationStartTime,omitempty" xml:"IncidentInvestigationStartTime,omitempty"`
-	// The evaluation category of the investigation report. Valid values: real_attack: real attack. blocked: blocked risk. false_positive: suspected false positive. insufficient_information_to_evaluate: insufficient information to evaluate.
+	// The evaluation category of the investigation report. Valid values: real_attack: Real attack. blocked: Risk blocked. false_positive: Suspected false positive. insufficient_information_to_evaluate: Insufficient information to evaluate.
 	//
 	// example:
 	//

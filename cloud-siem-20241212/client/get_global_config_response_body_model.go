@@ -68,7 +68,7 @@ type GetGlobalConfigResponseBodyGlobalConfig struct {
 	//
 	// observability_config
 	GlobalConfigName *string `json:"GlobalConfigName,omitempty" xml:"GlobalConfigName,omitempty"`
-	// The value of the configuration item. The observability configuration is returned as a JSON object string. This value may be empty if the configuration item has no corresponding value.
+	// The value of the configuration item. The observability configuration is returned as a JSON object string. This value may be empty if the configuration item does not have a corresponding value.
 	//
 	// example:
 	//
