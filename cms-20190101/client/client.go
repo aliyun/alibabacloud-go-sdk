@@ -2099,6 +2099,92 @@ func (client *Client) CreateSiteMonitor(request *CreateSiteMonitorRequest) (_res
 
 // Summary:
 //
+// 用户在云监控注册其他云的AK信息
+//
+// @param request - CreateUserCloudAccessRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateUserCloudAccessResponse
+func (client *Client) CreateUserCloudAccessWithOptions(request *CreateUserCloudAccessRequest, runtime *dara.RuntimeOptions) (_result *CreateUserCloudAccessResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CloudAccessDesc) {
+		query["CloudAccessDesc"] = request.CloudAccessDesc
+	}
+
+	if !dara.IsNil(request.CloudAccessKey) {
+		query["CloudAccessKey"] = request.CloudAccessKey
+	}
+
+	if !dara.IsNil(request.CloudAccessSecret) {
+		query["CloudAccessSecret"] = request.CloudAccessSecret
+	}
+
+	if !dara.IsNil(request.CloudType) {
+		query["CloudType"] = request.CloudType
+	}
+
+	if !dara.IsNil(request.CloudUserId) {
+		query["CloudUserId"] = request.CloudUserId
+	}
+
+	if !dara.IsNil(request.KmsKeyRegion) {
+		query["KmsKeyRegion"] = request.KmsKeyRegion
+	}
+
+	if !dara.IsNil(request.KmsMainKeyId) {
+		query["KmsMainKeyId"] = request.KmsMainKeyId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateUserCloudAccess"),
+		Version:     dara.String("2019-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateUserCloudAccessResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 用户在云监控注册其他云的AK信息
+//
+// @param request - CreateUserCloudAccessRequest
+//
+// @return CreateUserCloudAccessResponse
+func (client *Client) CreateUserCloudAccess(request *CreateUserCloudAccessRequest) (_result *CreateUserCloudAccessResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateUserCloudAccessResponse{}
+	_body, _err := client.CreateUserCloudAccessWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.
 //
 // Description:
@@ -2676,7 +2762,7 @@ func (client *Client) DeleteExporterOutput(request *DeleteExporterOutputRequest)
 //
 // Summary:
 //
-// Invokes the DeleteExporterRule API operation to delete export rules.
+// Invokes the DeleteExporterRule operation to delete data export rules.
 //
 // @param request - DeleteExporterRuleRequest
 //
@@ -2722,7 +2808,7 @@ func (client *Client) DeleteExporterRuleWithOptions(request *DeleteExporterRuleR
 //
 // Summary:
 //
-// Invokes the DeleteExporterRule API operation to delete export rules.
+// Invokes the DeleteExporterRule operation to delete data export rules.
 //
 // @param request - DeleteExporterRuleRequest
 //
@@ -3837,6 +3923,68 @@ func (client *Client) DeleteMonitoringAgentProcess(request *DeleteMonitoringAgen
 
 // Summary:
 //
+// Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+//
+// @param request - DeleteResourceReportTaskRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteResourceReportTaskResponse
+func (client *Client) DeleteResourceReportTaskWithOptions(request *DeleteResourceReportTaskRequest, runtime *dara.RuntimeOptions) (_result *DeleteResourceReportTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ReportTaskUuid) {
+		query["ReportTaskUuid"] = request.ReportTaskUuid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteResourceReportTask"),
+		Version:     dara.String("2019-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteResourceReportTaskResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+//
+// @param request - DeleteResourceReportTaskRequest
+//
+// @return DeleteResourceReportTaskResponse
+func (client *Client) DeleteResourceReportTask(request *DeleteResourceReportTaskRequest) (_result *DeleteResourceReportTaskResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteResourceReportTaskResponse{}
+	_body, _err := client.DeleteResourceReportTaskWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes site monitoring tasks.
 //
 // Description:
@@ -3902,6 +4050,68 @@ func (client *Client) DeleteSiteMonitors(request *DeleteSiteMonitorsRequest) (_r
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteSiteMonitorsResponse{}
 	_body, _err := client.DeleteSiteMonitorsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.
+//
+// @param request - DeleteUserCloudAccessRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteUserCloudAccessResponse
+func (client *Client) DeleteUserCloudAccessWithOptions(request *DeleteUserCloudAccessRequest, runtime *dara.RuntimeOptions) (_result *DeleteUserCloudAccessResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CloudAccessId) {
+		query["CloudAccessId"] = request.CloudAccessId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteUserCloudAccess"),
+		Version:     dara.String("2019-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteUserCloudAccessResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.
+//
+// @param request - DeleteUserCloudAccessRequest
+//
+// @return DeleteUserCloudAccessResponse
+func (client *Client) DeleteUserCloudAccess(request *DeleteUserCloudAccessRequest) (_result *DeleteUserCloudAccessResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteUserCloudAccessResponse{}
+	_body, _err := client.DeleteUserCloudAccessWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8809,6 +9019,84 @@ func (client *Client) DescribeSiteMonitorData(request *DescribeSiteMonitorDataRe
 
 // Summary:
 //
+// Retrieves the packet capture data generated during the execution of a site monitoring task.
+//
+// @param request - DescribeSiteMonitorExecutionPackageRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeSiteMonitorExecutionPackageResponse
+func (client *Client) DescribeSiteMonitorExecutionPackageWithOptions(request *DescribeSiteMonitorExecutionPackageRequest, runtime *dara.RuntimeOptions) (_result *DescribeSiteMonitorExecutionPackageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.ProbeIp) {
+		query["ProbeIp"] = request.ProbeIp
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.TaskId) {
+		query["TaskId"] = request.TaskId
+	}
+
+	if !dara.IsNil(request.TransactionId) {
+		query["TransactionId"] = request.TransactionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeSiteMonitorExecutionPackage"),
+		Version:     dara.String("2019-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeSiteMonitorExecutionPackageResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the packet capture data generated during the execution of a site monitoring task.
+//
+// @param request - DescribeSiteMonitorExecutionPackageRequest
+//
+// @return DescribeSiteMonitorExecutionPackageResponse
+func (client *Client) DescribeSiteMonitorExecutionPackage(request *DescribeSiteMonitorExecutionPackageRequest) (_result *DescribeSiteMonitorExecutionPackageResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeSiteMonitorExecutionPackageResponse{}
+	_body, _err := client.DescribeSiteMonitorExecutionPackageWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the details of all carrier detection points by calling the DescribeSiteMonitorISPCityList operation.
 //
 // Description:
@@ -10631,6 +10919,72 @@ func (client *Client) EnableSiteMonitors(request *EnableSiteMonitorsRequest) (_r
 
 // Summary:
 //
+// 获取拨测使用的文件的上传URL
+//
+// @param request - GetSyntheticFileUploadURLRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetSyntheticFileUploadURLResponse
+func (client *Client) GetSyntheticFileUploadURLWithOptions(request *GetSyntheticFileUploadURLRequest, runtime *dara.RuntimeOptions) (_result *GetSyntheticFileUploadURLResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.FileName) {
+		query["FileName"] = request.FileName
+	}
+
+	if !dara.IsNil(request.FileType) {
+		query["FileType"] = request.FileType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetSyntheticFileUploadURL"),
+		Version:     dara.String("2019-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetSyntheticFileUploadURLResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取拨测使用的文件的上传URL
+//
+// @param request - GetSyntheticFileUploadURLRequest
+//
+// @return GetSyntheticFileUploadURLResponse
+func (client *Client) GetSyntheticFileUploadURL(request *GetSyntheticFileUploadURLRequest) (_result *GetSyntheticFileUploadURLResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetSyntheticFileUploadURLResponse{}
+	_body, _err := client.GetSyntheticFileUploadURLWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Installs the CloudMonitor agent on a specified Alibaba Cloud host.
 //
 // Description:
@@ -11665,6 +12019,66 @@ func (client *Client) ModifySiteMonitor(request *ModifySiteMonitorRequest) (_res
 	return _result, _err
 }
 
+// Deprecated: OpenAPI OpenCmsService is deprecated
+//
+// Summary:
+//
+// Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.
+//
+// @param request - OpenCmsServiceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return OpenCmsServiceResponse
+func (client *Client) OpenCmsServiceWithOptions(request *OpenCmsServiceRequest, runtime *dara.RuntimeOptions) (_result *OpenCmsServiceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{}
+	params := &openapiutil.Params{
+		Action:      dara.String("OpenCmsService"),
+		Version:     dara.String("2019-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &OpenCmsServiceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Deprecated: OpenAPI OpenCmsService is deprecated
+//
+// Summary:
+//
+// Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.
+//
+// @param request - OpenCmsServiceRequest
+//
+// @return OpenCmsServiceResponse
+// Deprecated
+func (client *Client) OpenCmsService(request *OpenCmsServiceRequest) (_result *OpenCmsServiceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &OpenCmsServiceResponse{}
+	_body, _err := client.OpenCmsServiceWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
 // Summary:
 //
 // Creates or modifies an alert contact.
@@ -12385,7 +12799,7 @@ func (client *Client) PutEventRuleTargets(request *PutEventRuleTargetsRequest) (
 //
 // Description:
 //
-// > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
+// > Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.
 //
 // @param request - PutExporterOutputRequest
 //
@@ -12447,7 +12861,7 @@ func (client *Client) PutExporterOutputWithOptions(request *PutExporterOutputReq
 //
 // Description:
 //
-// > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
+// > Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.
 //
 // @param request - PutExporterOutputRequest
 //
@@ -13460,6 +13874,72 @@ func (client *Client) RemoveTags(request *RemoveTagsRequest) (_result *RemoveTag
 	runtime := &dara.RuntimeOptions{}
 	_result = &RemoveTagsResponse{}
 	_body, _err := client.RemoveTagsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+//
+// @param request - ReportSyntheticFileUploadedRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ReportSyntheticFileUploadedResponse
+func (client *Client) ReportSyntheticFileUploadedWithOptions(request *ReportSyntheticFileUploadedRequest, runtime *dara.RuntimeOptions) (_result *ReportSyntheticFileUploadedResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.FileName) {
+		query["FileName"] = request.FileName
+	}
+
+	if !dara.IsNil(request.FileType) {
+		query["FileType"] = request.FileType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ReportSyntheticFileUploaded"),
+		Version:     dara.String("2019-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ReportSyntheticFileUploadedResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+//
+// @param request - ReportSyntheticFileUploadedRequest
+//
+// @return ReportSyntheticFileUploadedResponse
+func (client *Client) ReportSyntheticFileUploaded(request *ReportSyntheticFileUploadedRequest) (_result *ReportSyntheticFileUploadedResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ReportSyntheticFileUploadedResponse{}
+	_body, _err := client.ReportSyntheticFileUploadedWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}

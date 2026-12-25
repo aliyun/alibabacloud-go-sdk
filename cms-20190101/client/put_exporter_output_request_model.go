@@ -22,9 +22,9 @@ type iPutExporterOutputRequest interface {
 }
 
 type PutExporterOutputRequest struct {
-	// The data export configuration. It is a JSON object string that must contain the following fields:
+	// The data export configuration. The value is a JSON object string and must contain the following fields:
 	//
-	// - endpoint: the domain name for Simple Log Service (SLS) data.
+	// - endpoint: the domain name corresponding to the Simple Log Service (SLS) data.
 	//
 	// - project: the project.
 	//
@@ -54,7 +54,7 @@ type PutExporterOutputRequest struct {
 	//
 	// exporterConfig
 	DestName *string `json:"DestName,omitempty" xml:"DestName,omitempty"`
-	// The destination service for the export.
+	// The destination service for data export.
 	//
 	// example:
 	//

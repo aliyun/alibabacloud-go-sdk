@@ -22,7 +22,7 @@ type iPutExporterOutputResponseBody interface {
 type PutExporterOutputResponseBody struct {
 	// The status code.
 	//
-	// > 200 indicates success.
+	// > A value of 200 indicates success.
 	//
 	// example:
 	//

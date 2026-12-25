@@ -22,7 +22,7 @@ type iDeleteExporterRuleResponseBody interface {
 type DeleteExporterRuleResponseBody struct {
 	// The status code.
 	//
-	// > A status code of 200 indicates success, and other values indicate failure.
+	// > A status code of 200 indicates success. Other values indicate failure.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type DeleteExporterRuleResponseBody struct {
 	//
 	// 6A5F022D-AC7C-460E-94AE-B9E75083D023
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// - `true`: The request is successful.
+	// - `true`: The request was successful.
 	//
 	// - `false`: The request failed.
 	//
