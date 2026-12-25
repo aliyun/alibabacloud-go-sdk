@@ -16,9 +16,9 @@ type iGetUserDeviceRequest interface {
 type GetUserDeviceRequest struct {
 	// The ID of the terminal device. Valid values:
 	//
-	// - [GetUserDevice](~~GetUserDevice~~): Queries the details of user terminal devices.
+	// - [GetUserDevice](~~GetUserDevice~~): Queries the details of a user terminal device.
 	//
-	// - [ListUserDevices](~~ListUserDevices~~): Queries multiple user terminal devices.
+	// - [ListUserDevices](~~ListUserDevices~~): Queries user terminal devices in batches.
 	//
 	// This parameter is required.
 	//

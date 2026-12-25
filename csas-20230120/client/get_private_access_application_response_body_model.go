@@ -72,11 +72,11 @@ type GetPrivateAccessApplicationResponseBodyApplication struct {
 	//
 	// pa-application-e12860ef6c48****
 	ApplicationId *string `json:"ApplicationId,omitempty" xml:"ApplicationId,omitempty"`
-	// Specifies whether the application is automatically created. Valid values:
+	// Specifies whether the application is an automatic creation. Valid values:
 	//
-	// 	- 0: Manually created.
+	// 	- 0: Manual creation.
 	//
-	// 	- 1: Automatically created.
+	// 	- 1: Automatic creation.
 	//
 	// example:
 	//
@@ -94,9 +94,9 @@ type GetPrivateAccessApplicationResponseBodyApplication struct {
 	BrowserAccessStatus *string `json:"BrowserAccessStatus,omitempty" xml:"BrowserAccessStatus,omitempty"`
 	// The configuration mode. Valid values:
 	//
-	// 	- Empty string: default mode.
+	// 	- Empty string: Default mode.
 	//
-	// 	- Precise: precise mode.
+	// 	- Precise: Precise mode.
 	//
 	// example:
 	//
@@ -116,27 +116,29 @@ type GetPrivateAccessApplicationResponseBodyApplication struct {
 	//
 	// This is a private access application
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The health check configuration. This parameter contains a valid configuration only when the health check mode is set to Continuous.
+	// The list of download control policy IDs associated with the application.
+	DownloadControlPolicyIds []*string `json:"DownloadControlPolicyIds,omitempty" xml:"DownloadControlPolicyIds,omitempty" type:"Repeated"`
+	// The health check configuration. This parameter contains a valid configuration only when the health check mode is Continuous.
 	HealthCheckConfig *HealthCheckConfig `json:"HealthCheckConfig,omitempty" xml:"HealthCheckConfig,omitempty"`
 	// The health check mode. Valid values:
 	//
-	// 	- OnAccess: Check on access.
+	// 	- OnAccess: Checks upon access.
 	//
-	// 	- Continuous: Continuous check.
+	// 	- Continuous: Checks continuously.
 	//
 	// example:
 	//
 	// OnAccess
 	HealthCheckMode *string `json:"HealthCheckMode,omitempty" xml:"HealthCheckMode,omitempty"`
-	// The application configuration for the browser access mode.
+	// The application configuration in browser access mode.
 	L7Config *PAL7Config `json:"L7Config,omitempty" xml:"L7Config,omitempty"`
-	// The mapped proxy domain name for the browser access mode.
+	// The mapped proxy domain name in browser access mode.
 	//
 	// example:
 	//
 	// app.example.com
 	L7ProxyDomainAutomatic *string `json:"L7ProxyDomainAutomatic,omitempty" xml:"L7ProxyDomainAutomatic,omitempty"`
-	// The custom proxy domain name for the browser access mode.
+	// The custom proxy domain name in browser access mode.
 	//
 	// example:
 	//
@@ -150,7 +152,7 @@ type GetPrivateAccessApplicationResponseBodyApplication struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The IDs of the private access policies.
 	PolicyIds []*string `json:"PolicyIds,omitempty" xml:"PolicyIds,omitempty" type:"Repeated"`
-	// The port ranges of the private access application. Multiple port ranges cannot overlap or be duplicated.
+	// The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.
 	PortRanges []*GetPrivateAccessApplicationResponseBodyApplicationPortRanges `json:"PortRanges,omitempty" xml:"PortRanges,omitempty" type:"Repeated"`
 	// The application portal display flag.
 	PortalDisplay *GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay `json:"PortalDisplay,omitempty" xml:"PortalDisplay,omitempty" type:"Struct"`
@@ -158,9 +160,9 @@ type GetPrivateAccessApplicationResponseBodyApplication struct {
 	//
 	// - **All**: All protocols.
 	//
-	// - **TCP**.
+	// - **TCP**: TCP.
 	//
-	// - **UDP**.
+	// - **UDP**: UDP.
 	//
 	// example:
 	//
@@ -178,7 +180,7 @@ type GetPrivateAccessApplicationResponseBodyApplication struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The IDs of the private access tags.
 	TagIds []*string `json:"TagIds,omitempty" xml:"TagIds,omitempty" type:"Repeated"`
-	// The unauthorized application access request configuration.
+	// The configuration for unauthorized application access requests.
 	UnauthorizedAccessConfig *PAApplicationUnauthorizedAccessConfig `json:"UnauthorizedAccessConfig,omitempty" xml:"UnauthorizedAccessConfig,omitempty"`
 }
 
@@ -224,6 +226,10 @@ func (s *GetPrivateAccessApplicationResponseBodyApplication) GetCreateTime() *st
 
 func (s *GetPrivateAccessApplicationResponseBodyApplication) GetDescription() *string {
 	return s.Description
+}
+
+func (s *GetPrivateAccessApplicationResponseBodyApplication) GetDownloadControlPolicyIds() []*string {
+	return s.DownloadControlPolicyIds
 }
 
 func (s *GetPrivateAccessApplicationResponseBodyApplication) GetHealthCheckConfig() *HealthCheckConfig {
@@ -320,6 +326,11 @@ func (s *GetPrivateAccessApplicationResponseBodyApplication) SetCreateTime(v str
 
 func (s *GetPrivateAccessApplicationResponseBodyApplication) SetDescription(v string) *GetPrivateAccessApplicationResponseBodyApplication {
 	s.Description = &v
+	return s
+}
+
+func (s *GetPrivateAccessApplicationResponseBodyApplication) SetDownloadControlPolicyIds(v []*string) *GetPrivateAccessApplicationResponseBodyApplication {
+	s.DownloadControlPolicyIds = v
 	return s
 }
 
@@ -480,7 +491,7 @@ type GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay struct {
 	Client *bool `json:"Client,omitempty" xml:"Client,omitempty"`
 	// Specifies whether to display the application on the mobile client portal.
 	Mobile *bool `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
-	// Specifies whether to display the application on the web portal.
+	// Specifies whether to display the application on the portal website.
 	Web *bool `json:"Web,omitempty" xml:"Web,omitempty"`
 }
 

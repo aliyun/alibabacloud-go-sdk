@@ -20,36 +20,10 @@ type iProcessItem interface {
 }
 
 type ProcessItem struct {
-	// The bundle identifier of the application to which the process belongs. For example, com.apple.Terminal is the bundle identifier of the macOS Terminal application.
-	//
-	// example:
-	//
-	// com.apple.Terminal
-	BundleId *string `json:"BundleId,omitempty" xml:"BundleId,omitempty"`
-	// The operating system type of the user terminal device to which the process belongs. Valid values:
-	//
-	// - windows: Windows.
-	//
-	// - macOS: macOS.
-	//
-	// - linux: Linux.
-	//
-	// example:
-	//
-	// macOS
-	DevType *string `json:"DevType,omitempty" xml:"DevType,omitempty"`
-	// The process directory path.
-	//
-	// example:
-	//
-	// /System/Applications/Utilities/Terminal.app/Contents/MacOS
+	BundleId  *string `json:"BundleId,omitempty" xml:"BundleId,omitempty"`
+	DevType   *string `json:"DevType,omitempty" xml:"DevType,omitempty"`
 	Directory *string `json:"Directory,omitempty" xml:"Directory,omitempty"`
-	// The process name.
-	//
-	// example:
-	//
-	// Terminal
-	Process *string `json:"Process,omitempty" xml:"Process,omitempty"`
+	Process   *string `json:"Process,omitempty" xml:"Process,omitempty"`
 }
 
 func (s ProcessItem) String() string {

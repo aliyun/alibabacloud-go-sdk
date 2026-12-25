@@ -52,13 +52,13 @@ type ListPrivateAccessApplicationsRequest struct {
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
 	// The IDs of the private access applications. You can specify up to 100 application IDs.
 	ApplicationIds []*string `json:"ApplicationIds,omitempty" xml:"ApplicationIds,omitempty" type:"Repeated"`
-	// The ID of the connector. You can obtain the value from the [ListConnectors](~~ListConnectors~~) operation, which queries connectors.
+	// The ID of the connector. You can obtain the value from the [ListConnectors](~~ListConnectors~~) operation.
 	//
 	// example:
 	//
 	// connector-94db94e06b98****
 	ConnectorId *string `json:"ConnectorId,omitempty" xml:"ConnectorId,omitempty"`
-	// The page number for a paging query. Valid values: 1 to 10000.
+	// The page number of the current page for paging in a paged query. Valid values: 1 to 10000.
 	//
 	// This parameter is required.
 	//
@@ -66,13 +66,13 @@ type ListPrivateAccessApplicationsRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Filters applications by health check status. Valid values:
+	// Filters the applications by health check status. Valid values:
 	//
-	// 	- normal: The success rate of the most recent check is greater than or equal to 95%.
+	// 	- normal: The success rate of the last check is greater than or equal to 95%.
 	//
-	// 	- partialError: The success rate of the most recent check is greater than 0 and less than 95%.
+	// 	- partialError: The success rate of the last check is greater than 0 and less than 95%.
 	//
-	// 	- error: The success rate of the most recent check is 0.
+	// 	- error: The success rate of the last check is 0.
 	//
 	// 	- uncompleted: No check results are available.
 	//
@@ -86,7 +86,7 @@ type ListPrivateAccessApplicationsRequest struct {
 	//
 	// private_access_application_name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The Settings for the number of entries per page in a paging query. Valid values: 1 to 1000.
+	// The settings for the number of entries to return on each page for paging in a paged query. Valid values: 1 to 1000.
 	//
 	// This parameter is required.
 	//
@@ -106,9 +106,9 @@ type ListPrivateAccessApplicationsRequest struct {
 	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
 	// The status of the private access application. Valid values:
 	//
-	// - **Enabled**: enabled
+	// - **Enabled**: Enabled.
 	//
-	// - **Disabled**: disabled
+	// - **Disabled**: Disabled.
 	//
 	// example:
 	//

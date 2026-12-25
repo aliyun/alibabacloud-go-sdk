@@ -78,200 +78,134 @@ type iTypedAIAsset interface {
 }
 
 type TypedAIAsset struct {
-	// The MCP access type. Valid values: local_process for local processes, remote_service for remote services, and unknown for undetermined.
-	//
 	// example:
 	//
 	// local_process
 	AccessType *string `json:"AccessType,omitempty" xml:"AccessType,omitempty"`
-	// The database primary key of the agent instance associated with the leaf asset, returned as a decimal string. This value can be 0 when not associated, and can also be 0 in the agent\"s own details. This field is not returned in aggregation lists.
-	//
 	// example:
 	//
 	// 1234567890123456789
 	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
-	// The configuration path where the LLM, MCP, or tool declaration is located. This is not a skill package identifier. This field may be returned in instance details but is not returned in aggregated lists.
-	//
 	// example:
 	//
 	// /home/example/.config/example-agent/config.json
 	ConfigPath *string `json:"ConfigPath,omitempty" xml:"ConfigPath,omitempty"`
-	// The description text collected for the MCP, tool, or skill. This field is not returned if missing, and aggregated lists only return descriptions that are consistent within the group.
-	//
 	// example:
 	//
-	// Read and organize documents in the specified directory
+	// 读取并整理指定目录中的文档。
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The configured service endpoint for the LLM model service or remote MCP. This field may be absent for local stdio MCP and does not indicate a successful connection or actual invocation.
-	//
 	// example:
 	//
 	// https://api.example.com/v1
 	Endpoint *string `json:"Endpoint,omitempty" xml:"Endpoint,omitempty"`
-	// The classification of the LLM service endpoint. Valid values: official for official services, third_party for third-party services, and unknown for undetermined. This classification does not represent a security detection conclusion.
-	//
 	// example:
 	//
 	// official
 	EndpointType *string `json:"EndpointType,omitempty" xml:"EndpointType,omitempty"`
-	// The time when the asset instance was first observed. The value is a database datetime string that may include six decimal places for seconds. The returned value does not include a unified time zone indicator. This field is not returned in aggregated lists.
-	//
 	// example:
 	//
 	// 2026-10-16 10:30:00.000000
 	FirstSeen *string `json:"FirstSeen,omitempty" xml:"FirstSeen,omitempty"`
-	// The installation form of the agent, such as desktop_app, ide_extension, cli, or sdk. This does not refer to endpoint operating systems like Windows or macOS. The specific value depends on the instance identification result.
-	//
 	// example:
 	//
 	// cli
 	Form *string `json:"Form,omitempty" xml:"Form,omitempty"`
-	// The database primary key of the table where the asset instance is located, returned as a decimal string to prevent precision loss for large integers. This is not the asset aggregation key AssetKey, and this instance field is not returned in aggregation lists.
-	//
 	// example:
 	//
 	// 1234567890123456789
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The collected product identity clues, grouped by identifier type. These are used to assist identification and do not authenticate signatures, publishers, or file contents for security.
-	//
 	// example:
 	//
 	// {"macos_bundle_id":["com.example.agent"],"npm_package":["@example/agent-cli"]}
 	IdentityIdentifiers *TypedAIAssetIdentityIdentifiers `json:"IdentityIdentifiers,omitempty" xml:"IdentityIdentifiers,omitempty" type:"Struct"`
-	// The installation path of the agent instance. This field is used only for instance details, is not returned in aggregation lists, and is not applicable to other asset types.
-	//
 	// example:
 	//
 	// /opt/example-agent
 	InstallPath *string `json:"InstallPath,omitempty" xml:"InstallPath,omitempty"`
-	// The instance identity installed or declared within the endpoint, calculated by the script based on asset type, ownership, and location. The identity scope must still include the tenant and endpoint, and it cannot serve as a globally unique ID across endpoints. This field is not returned in aggregation lists.
-	//
 	// example:
 	//
 	// sha256:70e28ce51d55863f2ac5bb81efcee54026ff9fdde9b52346c659f4e24017e7f6
 	InstanceLocalId *string `json:"InstanceLocalId,omitempty" xml:"InstanceLocalId,omitempty"`
-	// The latest successful inspection time of the current skill content. This field is empty or not returned when there are no saved successful inspection records. The value is a database datetime string without a unified time zone indicator. This field is not returned in aggregated lists.
-	//
 	// example:
 	//
 	// 2026-10-16 10:30:00.000000
 	LastCheckTime *string `json:"LastCheckTime,omitempty" xml:"LastCheckTime,omitempty"`
-	// The database ID of the latest inspection task associated with the current skill content, returned as a decimal numeric string. This can be 0 if no task is associated. The presence of a task ID does not indicate that the inspection is complete. This field is not returned in aggregated lists.
-	//
 	// example:
 	//
 	// 1234567890123456791
 	LastDetectTaskId *string `json:"LastDetectTaskId,omitempty" xml:"LastDetectTaskId,omitempty"`
-	// The time when the asset instance was most recently observed. The value is a database datetime string that may include six decimal places for seconds. This is not the page query time. This field is not returned in aggregated lists.
-	//
 	// example:
 	//
 	// 2026-10-16 11:30:00.000000
 	LastSeen *string `json:"LastSeen,omitempty" xml:"LastSeen,omitempty"`
-	// The array of static identification evidence tags matched by the agent, which may include model_call, tool_call, autonomous_execution, state_management, and agent_declaration. This does not indicate actual execution or security certification.
-	//
 	// example:
 	//
 	// ["model_call","tool_call"]
 	MatchedRules []*string `json:"MatchedRules,omitempty" xml:"MatchedRules,omitempty" type:"Repeated"`
-	// The database primary key of the MCP instance associated with the tool, returned as a decimal string. This value can be 0 when not associated with an MCP, and is not applicable to other asset types. This field is not returned in aggregation lists.
-	//
 	// example:
 	//
 	// 1234567890123456790
 	McpId *string `json:"McpId,omitempty" xml:"McpId,omitempty"`
-	// The agent product code. Refer to the identification rule product catalog for specific values. This field is not returned when not applicable, unidentified, or when aggregation properties are inconsistent.
-	//
 	// example:
 	//
 	// example_agent
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
-	// The provider identifier matched by the service endpoint and provider directory. This may not be returned if no match is found and is not the product code of the associated agent.
-	//
 	// example:
 	//
 	// example_provider
 	ProviderId *string `json:"ProviderId,omitempty" xml:"ProviderId,omitempty"`
-	// The provider display name of the tool, which is generated from the associated MCP, agent, or declaration source. This is not a proof of security or trust.
-	//
 	// example:
 	//
 	// Example MCP
 	ProviderName *string `json:"ProviderName,omitempty" xml:"ProviderName,omitempty"`
-	// The Chinese display name of the service provider. The directory name is preferred, but a name parsed from the service endpoint may be used if no match is found. The presence of this field does not indicate that the service provider is identified.
-	//
 	// example:
 	//
-	// Sample model service provider
+	// 示例模型服务商
 	ProviderNameCn *string `json:"ProviderNameCn,omitempty" xml:"ProviderNameCn,omitempty"`
-	// The English display name of the service provider. The directory name is preferred, but a name parsed from the service endpoint may be used if no match is found. The presence of this field does not indicate that the service provider is identified.
-	//
 	// example:
 	//
 	// Example Model Provider
 	ProviderNameEn *string `json:"ProviderNameEn,omitempty" xml:"ProviderNameEn,omitempty"`
-	// The declared provider type of the tool. Valid values: mcp, agent, software, file, or unknown. This describes the declaration source and does not represent the actual caller, authorization status, or vendor identity.
-	//
 	// example:
 	//
 	// mcp
 	ProviderType *string `json:"ProviderType,omitempty" xml:"ProviderType,omitempty"`
-	// The static identification evidence for the agent, listing source locations and evidence text grouped by identification tags. This is not a runtime audit record, and instance-level evidence is not returned in aggregation lists.
-	//
 	// example:
 	//
 	// {"model_call":[{"source_path":"/opt/example-agent/model.py"}]}
 	RecognitionEvidence *TypedAIAssetRecognitionEvidence `json:"RecognitionEvidence,omitempty" xml:"RecognitionEvidence,omitempty" type:"Struct"`
-	// The product recognition status of the agent: identified means recognized, unidentified means pending recognition, and conflict means recognition conflict. This does not indicate whether the asset is secure.
-	//
 	// example:
 	//
 	// identified
 	RecognitionStatus *string `json:"RecognitionStatus,omitempty" xml:"RecognitionStatus,omitempty"`
-	// The saved counts of high, medium, and low risk items for the current skill content. This field may be empty or not returned when there are no detection results. The absence of this field cannot be interpreted as a zero risk count or a secure status.
-	//
 	// example:
 	//
 	// {"highRiskCnt":1,"mediumRiskCnt":0,"lowRiskCnt":0}
 	RiskInfo *TypedAIAssetRiskInfo `json:"RiskInfo,omitempty" xml:"RiskInfo,omitempty" type:"Struct"`
-	// The saved final risk level of the current skill content. This field is not returned when there is no detection conclusion. The value high is provided only as a format example and does not serve as a new enumeration constraint.
-	//
 	// example:
 	//
 	// high
 	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
-	// The scan batch identifier when this instance was last actually observed. This is not a database primary key or asset content hash. This field is not returned in aggregation lists.
-	//
 	// example:
 	//
 	// scan-0123456789abcdef0123456789abcdef
 	ScanId *string `json:"ScanId,omitempty" xml:"ScanId,omitempty"`
-	// The source channel classification of the skill. The default value for current collection and storage is unknown. The unknown value cannot be inferred as an official or community source.
-	//
 	// example:
 	//
 	// unknown
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The SHA-256 hash of the complete skill package bytes, formatted as a 64-character lowercase hexadecimal string without the sha256: prefix. The current script uses the skill-canonical-zip-v1 specification for compression. This is not equivalent to the installation instance ID and does not indicate that the package has been inspected or is secure.
-	//
 	// example:
 	//
 	// 60d3292dd23fe7d2760d6a228123d1e4eb3d91bdb511089015e854d68ea9e460
 	StandardSha256 *string `json:"StandardSha256,omitempty" xml:"StandardSha256,omitempty"`
-	// The transport protocol declared in the MCP configuration. The collected value is preserved as-is, such as stdio, sse, or streamable_http. This cannot be used to determine whether the service is running or has been invoked.
-	//
 	// example:
 	//
 	// stdio
 	Transport *string `json:"Transport,omitempty" xml:"Transport,omitempty"`
-	// The vendor code for skill collection and storage. The current default value is 1000. This cannot be used to infer a specific vendor or security status.
-	//
 	// example:
 	//
 	// 1000
 	Vendor *int32 `json:"Vendor,omitempty" xml:"Vendor,omitempty"`
-	// The collected installation version of the agent. This field is not returned if not collected. In aggregation lists, it is only returned when all instances in the group have the same non-empty version.
-	//
 	// example:
 	//
 	// 1.2.3
@@ -603,56 +537,38 @@ func (s *TypedAIAsset) Validate() error {
 }
 
 type TypedAIAssetIdentityIdentifiers struct {
-	// The array of application names declared in the desktop application manifest.
-	//
 	// example:
 	//
 	// ["Example Agent"]
 	DesktopManifestName []*string `json:"desktop_manifest_name,omitempty" xml:"desktop_manifest_name,omitempty" type:"Repeated"`
-	// The array of plugin IDs declared in the JetBrains plugin manifest.
-	//
 	// example:
 	//
 	// ["com.example.agent.plugin"]
 	JetbrainsPluginId []*string `json:"jetbrains_plugin_id,omitempty" xml:"jetbrains_plugin_id,omitempty" type:"Repeated"`
-	// The array of macOS application bundle identifiers. This describes the collected product identity clues and does not indicate that the signature has been verified.
-	//
 	// example:
 	//
 	// ["com.example.agent"]
 	MacosBundleId []*string `json:"macos_bundle_id,omitempty" xml:"macos_bundle_id,omitempty" type:"Repeated"`
-	// The array of npm package names. Scoped packages retain the @scope/name format.
-	//
 	// example:
 	//
 	// ["@example/agent-cli"]
 	NpmPackage []*string `json:"npm_package,omitempty" xml:"npm_package,omitempty" type:"Repeated"`
-	// The array of product name and company name combinations in Windows PE version resources. This is not a file hash or a verified signature identity.
-	//
 	// example:
 	//
 	// [{"product_name":"Example Agent","company_name":"Example Corp"}]
 	PeProductIdentity []*TypedAIAssetIdentityIdentifiersPeProductIdentity `json:"pe_product_identity,omitempty" xml:"pe_product_identity,omitempty" type:"Repeated"`
-	// The array of Python package distribution names. This is used for product identity recognition and is not a list of imported module names.
-	//
 	// example:
 	//
 	// ["example-agent-sdk"]
 	PypiPackage []*string `json:"pypi_package,omitempty" xml:"pypi_package,omitempty" type:"Repeated"`
-	// The array of VS Code extension identifiers, typically the publisher name and extension name connected by a dot.
-	//
 	// example:
 	//
 	// ["example.agent-assistant"]
 	VscodeExtensionId []*string `json:"vscode_extension_id,omitempty" xml:"vscode_extension_id,omitempty" type:"Repeated"`
-	// The array of Windows AppX/MSIX manifest identities, where each item provides both the package name and publisher. This does not indicate that the publisher signature is verified.
-	//
 	// example:
 	//
 	// [{"name":"Example.Agent","publisher":"CN=Example Corp, O=Example Corp, C=US"}]
 	WindowsAppxIdentity []*TypedAIAssetIdentityIdentifiersWindowsAppxIdentity `json:"windows_appx_identity,omitempty" xml:"windows_appx_identity,omitempty" type:"Repeated"`
-	// The array of Windows app package family names, which includes the package name and publisher ID suffix. This is not the application installation path.
-	//
 	// example:
 	//
 	// ["Example.Agent_123456789abcd"]
@@ -771,14 +687,10 @@ func (s *TypedAIAssetIdentityIdentifiers) Validate() error {
 }
 
 type TypedAIAssetIdentityIdentifiersPeProductIdentity struct {
-	// The CompanyName field of the Windows PE version resource. This is not a certified vendor identity.
-	//
 	// example:
 	//
 	// Example Corp
 	CompanyName *string `json:"company_name,omitempty" xml:"company_name,omitempty"`
-	// The ProductName field of the Windows PE version resource.
-	//
 	// example:
 	//
 	// Example Agent
@@ -816,14 +728,10 @@ func (s *TypedAIAssetIdentityIdentifiersPeProductIdentity) Validate() error {
 }
 
 type TypedAIAssetIdentityIdentifiersWindowsAppxIdentity struct {
-	// The original package name of the Windows AppX/MSIX manifest Identity.Name.
-	//
 	// example:
 	//
 	// Example.Agent
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The publisher string of the Windows AppX/MSIX manifest Identity.Publisher. This is not equivalent to the signature verification result.
-	//
 	// example:
 	//
 	// CN=Example Corp, O=Example Corp, C=US
@@ -861,32 +769,22 @@ func (s *TypedAIAssetIdentityIdentifiersWindowsAppxIdentity) Validate() error {
 }
 
 type TypedAIAssetRecognitionEvidence struct {
-	// The array of evidence for explicit declarations of agent roles, capabilities, or usage methods. The declaration content itself does not constitute security certification.
-	//
 	// example:
 	//
 	// [{"source_path":"/opt/example-agent/package.json","content":"An AI agent that plans tasks and uses configured tools."}]
 	AgentDeclaration []*TypedAIAssetRecognitionEvidenceAgentDeclaration `json:"agent_declaration,omitempty" xml:"agent_declaration,omitempty" type:"Repeated"`
-	// The array of static evidence related to autonomous task execution or agent loops. This does not indicate that actual execution was observed during this scan.
-	//
 	// example:
 	//
 	// [{"source_path":"/opt/example-agent/agent.py"}]
 	AutonomousExecution []*TypedAIAssetRecognitionEvidenceAutonomousExecution `json:"autonomous_execution,omitempty" xml:"autonomous_execution,omitempty" type:"Repeated"`
-	// The array of static evidence related to model clients, requests, or configurations. This does not indicate that model requests were actually sent.
-	//
 	// example:
 	//
 	// [{"source_path":"/opt/example-agent/model.py"}]
 	ModelCall []*TypedAIAssetRecognitionEvidenceModelCall `json:"model_call,omitempty" xml:"model_call,omitempty" type:"Repeated"`
-	// The array of static evidence related to sessions, memory, or state management. This does not prove actual data persistence or runtime behavior.
-	//
 	// example:
 	//
 	// [{"source_path":"/opt/example-agent/session.py"}]
 	StateManagement []*TypedAIAssetRecognitionEvidenceStateManagement `json:"state_management,omitempty" xml:"state_management,omitempty" type:"Repeated"`
-	// The array of static evidence related to tool declarations or code to invoke tools. This does not indicate that the tool was actually executed.
-	//
 	// example:
 	//
 	// [{"source_path":"/opt/example-agent/tools.py"}]
@@ -996,14 +894,10 @@ func (s *TypedAIAssetRecognitionEvidence) Validate() error {
 }
 
 type TypedAIAssetRecognitionEvidenceAgentDeclaration struct {
-	// The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.
-	//
 	// example:
 	//
 	// An AI agent that plans tasks and uses configured tools.
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.
-	//
 	// example:
 	//
 	// /opt/example-agent/package.json
@@ -1041,14 +935,10 @@ func (s *TypedAIAssetRecognitionEvidenceAgentDeclaration) Validate() error {
 }
 
 type TypedAIAssetRecognitionEvidenceAutonomousExecution struct {
-	// The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.
-	//
 	// example:
 	//
 	// An AI agent that plans tasks and uses configured tools.
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.
-	//
 	// example:
 	//
 	// /opt/example-agent/package.json
@@ -1086,14 +976,10 @@ func (s *TypedAIAssetRecognitionEvidenceAutonomousExecution) Validate() error {
 }
 
 type TypedAIAssetRecognitionEvidenceModelCall struct {
-	// The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.
-	//
 	// example:
 	//
 	// An AI agent that plans tasks and uses configured tools.
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.
-	//
 	// example:
 	//
 	// /opt/example-agent/package.json
@@ -1131,14 +1017,10 @@ func (s *TypedAIAssetRecognitionEvidenceModelCall) Validate() error {
 }
 
 type TypedAIAssetRecognitionEvidenceStateManagement struct {
-	// The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.
-	//
 	// example:
 	//
 	// An AI agent that plans tasks and uses configured tools.
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.
-	//
 	// example:
 	//
 	// /opt/example-agent/package.json
@@ -1176,14 +1058,10 @@ func (s *TypedAIAssetRecognitionEvidenceStateManagement) Validate() error {
 }
 
 type TypedAIAssetRecognitionEvidenceToolCall struct {
-	// The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.
-	//
 	// example:
 	//
 	// An AI agent that plans tasks and uses configured tools.
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.
-	//
 	// example:
 	//
 	// /opt/example-agent/package.json
@@ -1221,20 +1099,14 @@ func (s *TypedAIAssetRecognitionEvidenceToolCall) Validate() error {
 }
 
 type TypedAIAssetRiskInfo struct {
-	// The number of high-risk items in the current saved detection results. This is interpreted as an actual count only when detection results are available.
-	//
 	// example:
 	//
 	// 1
 	HighRiskCnt *int64 `json:"highRiskCnt,omitempty" xml:"highRiskCnt,omitempty"`
-	// The number of low-risk items in the current saved detection results. A value of zero indicates no low-risk items in the results, but does not indicate overall security.
-	//
 	// example:
 	//
 	// 0
 	LowRiskCnt *int64 `json:"lowRiskCnt,omitempty" xml:"lowRiskCnt,omitempty"`
-	// The number of medium-risk items in the current saved detection results. A value of zero indicates no medium-risk items in the results, but does not indicate the absence of other risks.
-	//
 	// example:
 	//
 	// 0

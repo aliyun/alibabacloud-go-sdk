@@ -63,16 +63,8 @@ func (s *AddressGroup) Validate() error {
 
 type AddressGroupPorts struct {
 	// Start port. Must be less than or equal to the end port.
-	//
-	// example:
-	//
-	// 123
 	Begin *int32 `json:"Begin,omitempty" xml:"Begin,omitempty"`
 	// End port. Must be greater than or equal to the start port.
-	//
-	// example:
-	//
-	// 1234
 	End *int32 `json:"End,omitempty" xml:"End,omitempty"`
 }
 

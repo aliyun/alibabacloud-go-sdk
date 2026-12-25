@@ -64,9 +64,9 @@ func (s *GetUserDeviceResponseBody) Validate() error {
 type GetUserDeviceResponseBodyDevice struct {
 	// The client status. Valid values:
 	//
-	// - **Online**: online
+	// - **Online**: Online.
 	//
-	// - **Offline**: offline
+	// - **Offline**: Offline.
 	//
 	// example:
 	//
@@ -78,19 +78,19 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// 2.2.0
 	AppVersion *string `json:"AppVersion,omitempty" xml:"AppVersion,omitempty"`
-	// The passwordless login status of the device. Valid values:
+	// The passwordless logon status of the device. Valid values:
 	//
-	// - **Enabled**: enabled
+	// - Enabled: Active.
 	//
-	// - **Disabled**: disabled
+	// - Disabled: Inactive.
 	//
-	// - **Unprovisioned**: unprovisioned
+	// - Unprovisioned: Not enabled.
 	//
 	// example:
 	//
 	// Enabled
 	AutoLoginStatus *string `json:"AutoLoginStatus,omitempty" xml:"AutoLoginStatus,omitempty"`
-	// The battery health.
+	// The battery health percentage.
 	//
 	// example:
 	//
@@ -162,7 +162,7 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// 中国
 	CountryZh *string `json:"CountryZh,omitempty" xml:"CountryZh,omitempty"`
-	// The registration time of the endpoint device. The format is YYYY-MM-DD HH:mm:ss.
+	// The registration time of the endpoint device. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -176,9 +176,9 @@ type GetUserDeviceResponseBodyDevice struct {
 	Department *string `json:"Department,omitempty" xml:"Department,omitempty"`
 	// The ownership of the endpoint device. Valid values:
 	//
-	// - **Personal**: personal device
+	// - **Personal**: Personal device.
 	//
-	// - **Company**: company device
+	// - **Company**: Corporate device.
 	//
 	// example:
 	//
@@ -192,17 +192,17 @@ type GetUserDeviceResponseBodyDevice struct {
 	DeviceModel *string `json:"DeviceModel,omitempty" xml:"DeviceModel,omitempty"`
 	// The status of the endpoint device. Valid values:
 	//
-	// - **Online**: online
+	// - **Online**: Online.
 	//
-	// - **Offline**: offline
+	// - **Offline**: Offline.
 	//
-	// - **LongTermOffline**: long-term offline
+	// - **LongTermOffline**: Long-term offline.
 	//
-	// - **Locked**: locked
+	// - **Locked**: Locked.
 	//
-	// - **Lost**: lost
+	// - **Lost**: Reported as lost.
 	//
-	// - **Unbound**: unbound
+	// - **Unbound**: Unbound.
 	//
 	// example:
 	//
@@ -216,17 +216,17 @@ type GetUserDeviceResponseBodyDevice struct {
 	DeviceTag *string `json:"DeviceTag,omitempty" xml:"DeviceTag,omitempty"`
 	// The operating system type of the endpoint device. Valid values:
 	//
-	// - **Windows**: Windows
+	// - **Windows**: Windows.
 	//
-	// - **macOS**: macOS
+	// - **macOS**: macOS.
 	//
-	// - **Linux**: Linux
+	// - **Linux**: Linux.
 	//
-	// - **Android**: Android
+	// - **Android**: Android.
 	//
-	// - **iOS**: iOS
+	// - **iOS**: iOS.
 	//
-	// - **Windows_Wuying**: WUYING Workspace
+	// - **Windows_Wuying**: WUYING Workspace.
 	//
 	// example:
 	//
@@ -250,13 +250,13 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// 200
 	DiskAvailable *int32 `json:"DiskAvailable,omitempty" xml:"DiskAvailable,omitempty"`
-	// The disk encryption status of the user endpoint device. Valid values: Unsupported (encryption not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.
+	// The disk encryption status of the endpoint device. Valid values: Unsupported (encryption not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, null, or unknown, Unencrypted is returned.
 	//
 	// example:
 	//
 	// Unsupported
 	DiskEncryptStatus *string `json:"DiskEncryptStatus,omitempty" xml:"DiskEncryptStatus,omitempty"`
-	// The reason why disk encryption failed or is not supported on the user endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
+	// The reason why disk encryption failed or is not supported on the endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
 	//
 	// example:
 	//
@@ -270,13 +270,13 @@ type GetUserDeviceResponseBodyDevice struct {
 	DiskUsed *int32 `json:"DiskUsed,omitempty" xml:"DiskUsed,omitempty"`
 	// The office data protection status. Valid values:
 	//
-	// - **Enabled**: enabled
+	// - **Enabled**: Enabled.
 	//
-	// - **Disabled**: disabled
+	// - **Disabled**: Shutdown.
 	//
-	// - **Unprovisioned**: unprovisioned
+	// - **Unprovisioned**: Unprovisioned.
 	//
-	// - **Unauthorized**: unauthorized
+	// - **Unauthorized**: No authorization.
 	//
 	// example:
 	//
@@ -284,9 +284,9 @@ type GetUserDeviceResponseBodyDevice struct {
 	DlpStatus *string `json:"DlpStatus,omitempty" xml:"DlpStatus,omitempty"`
 	// The anti-intrusion status. Valid values:
 	//
-	// - **Enabled**: enabled
+	// - **Enabled**: Enabled.
 	//
-	// - **Disabled**: disabled
+	// - **Disabled**: Disabled.
 	//
 	// example:
 	//
@@ -294,7 +294,7 @@ type GetUserDeviceResponseBodyDevice struct {
 	EdrStatus *string `json:"EdrStatus,omitempty" xml:"EdrStatus,omitempty"`
 	// The collection of historical users of the endpoint device.
 	HistoryUsers []*GetUserDeviceResponseBodyDeviceHistoryUsers `json:"HistoryUsers,omitempty" xml:"HistoryUsers,omitempty" type:"Repeated"`
-	// The name of the endpoint device.
+	// The hostname of the endpoint device.
 	//
 	// example:
 	//
@@ -302,11 +302,11 @@ type GetUserDeviceResponseBodyDevice struct {
 	Hostname *string `json:"Hostname,omitempty" xml:"Hostname,omitempty"`
 	// The Internet access status. Valid values:
 	//
-	// - **Enabled**: enabled
+	// - **Enabled**: Enabled.
 	//
-	// - **Disabled**: disabled
+	// - **Disabled**: Disabled.
 	//
-	// - **Unprovisioned**: unprovisioned
+	// - **Unprovisioned**: Unprovisioned.
 	//
 	// example:
 	//
@@ -318,7 +318,7 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// 172.16.XX.XX
 	InnerIP *string `json:"InnerIP,omitempty" xml:"InnerIP,omitempty"`
-	// Indicates whether the endpoint has joined an Active Directory (AD) domain.
+	// Specifies whether the endpoint is joined to an Active Directory (AD) domain.
 	//
 	// example:
 	//
@@ -332,7 +332,7 @@ type GetUserDeviceResponseBodyDevice struct {
 	Mac *string `json:"Mac,omitempty" xml:"Mac,omitempty"`
 	// The collection of matched device group IDs.
 	MatchDeviceGroupIds []*string `json:"MatchDeviceGroupIds,omitempty" xml:"MatchDeviceGroupIds,omitempty" type:"Repeated"`
-	// The memory capacity of the terminal device. Unit: GB.
+	// The memory capacity of the endpoint. Unit: GB.
 	//
 	// example:
 	//
@@ -350,7 +350,7 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// Unprovisioned
 	NacStatus *string `json:"NacStatus,omitempty" xml:"NacStatus,omitempty"`
-	// The list of network interface controllers (NICs) of the terminal device.
+	// The list of network interfaces on the endpoint.
 	NetInterfaceInfo []*GetUserDeviceResponseBodyDeviceNetInterfaceInfo `json:"NetInterfaceInfo,omitempty" xml:"NetInterfaceInfo,omitempty" type:"Repeated"`
 	// The internal network access status. Valid values:
 	//
@@ -364,7 +364,7 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// Enabled
 	PaStatus *string `json:"PaStatus,omitempty" xml:"PaStatus,omitempty"`
-	// The list of running processes on the terminal device.
+	// The list of running processes on the endpoint.
 	Processes []*GetUserDeviceResponseBodyDeviceProcesses `json:"Processes,omitempty" xml:"Processes,omitempty" type:"Repeated"`
 	// The province to which the public IP address belongs.
 	//
@@ -390,7 +390,7 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// su_e8f218fb171edd167c2ad917d21f53148bdefc510ca1f3c3cc0249d3643d****
 	SaseUserId *string `json:"SaseUserId,omitempty" xml:"SaseUserId,omitempty"`
-	// Indicates whether sharing is enabled for the device. Valid values:
+	// Specifies whether sharing is enabled for the device. Valid values:
 	//
 	// - **true**: Sharing is enabled.
 	//
@@ -430,19 +430,19 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// KVN9C9****
 	SnSystem *string `json:"SnSystem,omitempty" xml:"SnSystem,omitempty"`
-	// The logon IP address of the terminal device.
+	// The logon IP address of the endpoint.
 	//
 	// example:
 	//
 	// 106.14.XX.XX
 	SrcIP *string `json:"SrcIP,omitempty" xml:"SrcIP,omitempty"`
-	// The timestamp when the terminal process information was collected.
+	// The timestamp when the endpoint process information was collected.
 	//
 	// example:
 	//
 	// 1775096714
 	TerminalInfoCollectTime *int64 `json:"TerminalInfoCollectTime,omitempty" xml:"TerminalInfoCollectTime,omitempty"`
-	// The last online time of the terminal device. Format: YYYY-MM-DD HH:mm:ss.
+	// The last online time of the endpoint. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -1060,13 +1060,13 @@ func (s *GetUserDeviceResponseBodyDeviceHistoryUsers) Validate() error {
 }
 
 type GetUserDeviceResponseBodyDeviceNetInterfaceInfo struct {
-	// The MAC address of the NIC.
+	// The MAC address of the network interface.
 	//
 	// example:
 	//
 	// 00:16:XX:XX:7c:46
 	Mac *string `json:"Mac,omitempty" xml:"Mac,omitempty"`
-	// The name of the NIC.
+	// The name of the network interface. Windows returns the device description of the network interface, while macOS and Linux return the network interface name.
 	//
 	// example:
 	//
@@ -1105,7 +1105,7 @@ func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) Validate() error {
 }
 
 type GetUserDeviceResponseBodyDeviceProcesses struct {
-	// The percentage of CPU usage by the process.
+	// The CPU usage percentage of the process.
 	//
 	// example:
 	//

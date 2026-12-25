@@ -26,7 +26,7 @@ type ListUserDevicesResponseBody struct {
 	//
 	// 5FEF5CFA-14CC-5DE5-BD1F-AFFE0996E71D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of terminal devices.
+	// The total number of endpoints.
 	//
 	// example:
 	//
@@ -177,7 +177,7 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// Test Department
 	Department *string `json:"Department,omitempty" xml:"Department,omitempty"`
-	// The ownership of the terminal device. Valid values:
+	// The ownership of the endpoint device. Valid values:
 	//
 	// - **Personal**: Personal device.
 	//
@@ -217,7 +217,7 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// 36efa42d-2c32-c4dc-e3fc-8541e33a****
 	DeviceTag *string `json:"DeviceTag,omitempty" xml:"DeviceTag,omitempty"`
-	// The terminal device operating system type. Valid values:
+	// The operating system type of the endpoint device. Valid values:
 	//
 	// - **Windows**: Windows.
 	//
@@ -229,7 +229,7 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// - **iOS**: iOS.
 	//
-	// - **Windows_Wuying**: Wuying cloud desktop.
+	// - **Windows_Wuying**: WUYING Workspace.
 	//
 	// example:
 	//
@@ -247,7 +247,7 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// APPLE SSD AP0512Q Media
 	Disk *string `json:"Disk,omitempty" xml:"Disk,omitempty"`
-	// The disk encryption status of the user endpoint device. Valid values: Unsupported (encryption is not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, null, or unknown, Unencrypted is returned.
+	// The disk encryption status of the user endpoint device. Valid values: Unsupported (not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.
 	//
 	// example:
 	//
@@ -257,7 +257,7 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// example:
 	//
-	// The current operating system version does not support BitLocker.
+	// The current operating system version does not support BitLocker
 	DiskEncryptStatusReason *string `json:"DiskEncryptStatusReason,omitempty" xml:"DiskEncryptStatusReason,omitempty"`
 	// The office data protection status. Valid values:
 	//
@@ -303,19 +303,19 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// Enabled
 	IaStatus *string `json:"IaStatus,omitempty" xml:"IaStatus,omitempty"`
-	// The internal IP address of the terminal device.
+	// The internal IP address of the endpoint device.
 	//
 	// example:
 	//
 	// 192.168.XX.XX
 	InnerIP *string `json:"InnerIP,omitempty" xml:"InnerIP,omitempty"`
-	// Indicates whether the device is joined to an AD domain.
+	// Indicates whether the device is added to an Active Directory (AD) domain.
 	//
 	// example:
 	//
 	// true
 	JoinAdDomain *bool `json:"JoinAdDomain,omitempty" xml:"JoinAdDomain,omitempty"`
-	// The MAC address of the terminal device.
+	// The MAC address of the endpoint device.
 	//
 	// example:
 	//
@@ -341,7 +341,7 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// Enabled
 	NacStatus *string `json:"NacStatus,omitempty" xml:"NacStatus,omitempty"`
-	// The list of network interfaces.
+	// The list of network interface cards (NICs) on the endpoint.
 	NetInterfaceInfo []*ListUserDevicesResponseBodyDevicesNetInterfaceInfo `json:"NetInterfaceInfo,omitempty" xml:"NetInterfaceInfo,omitempty" type:"Repeated"`
 	// The internal network access status. Valid values:
 	//
@@ -381,9 +381,9 @@ type ListUserDevicesResponseBodyDevices struct {
 	SaseUserId *string `json:"SaseUserId,omitempty" xml:"SaseUserId,omitempty"`
 	// Specifies whether sharing is enabled for the device. Valid values:
 	//
-	// - **true**: Sharing is enabled.
+	// - **true**: Enabled.
 	//
-	// - **false**: Sharing is disabled.
+	// - **false**: Disabled.
 	//
 	// example:
 	//
@@ -419,13 +419,13 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// KVN9C9****
 	SnSystem *string `json:"SnSystem,omitempty" xml:"SnSystem,omitempty"`
-	// The logon IP address of the terminal device.
+	// The logon IP address of the endpoint.
 	//
 	// example:
 	//
 	// 11.49.XX.XX
 	SrcIP *string `json:"SrcIP,omitempty" xml:"SrcIP,omitempty"`
-	// The last online time of the terminal device, in the YYYY-MM-DD HH:mm:ss format.
+	// The last time the endpoint was online, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -437,11 +437,11 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// Mr. Wang
 	Username *string `json:"Username,omitempty" xml:"Username,omitempty"`
-	// The name of the office area.
+	// The name of the office zone.
 	//
 	// example:
 	//
-	// Test office area
+	// Test Office Zone
 	Workshop *string `json:"Workshop,omitempty" xml:"Workshop,omitempty"`
 }
 
@@ -926,13 +926,13 @@ func (s *ListUserDevicesResponseBodyDevices) Validate() error {
 }
 
 type ListUserDevicesResponseBodyDevicesNetInterfaceInfo struct {
-	// The MAC address of the network interface.
+	// The MAC address of the NIC.
 	//
 	// example:
 	//
 	// 00:16:XX:XX:7c:46
 	Mac *string `json:"Mac,omitempty" xml:"Mac,omitempty"`
-	// The name of the network interface.
+	// The name of the NIC. Windows returns the device description of the NIC, while macOS and Linux return the network interface name.
 	//
 	// example:
 	//

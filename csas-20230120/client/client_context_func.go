@@ -5348,7 +5348,7 @@ func (client *Client) GetPADiagnosisTaskWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the details of a private access application under the current Alibaba Cloud account.
+// Queries the details of a private access application within the current Alibaba Cloud account.
 //
 // @param request - GetPrivateAccessApplicationRequest
 //
@@ -5598,7 +5598,7 @@ func (client *Client) GetSaseUserTagWithContext(ctx context.Context, request *Ge
 
 // Summary:
 //
-// Queries the details of user terminal devices in the current Alibaba Cloud account.
+// Queries the details of user terminal devices under the current Alibaba Cloud account.
 //
 // @param request - GetUserDeviceRequest
 //
@@ -7699,7 +7699,7 @@ func (client *Client) ListPrivateAccessApplicationL7SwitchesWithContext(ctx cont
 
 // Summary:
 //
-// Queries the details of all private access applications within the current Alibaba Cloud account.
+// Queries the details of all private access applications in the current Alibaba Cloud account.
 //
 // @param request - ListPrivateAccessApplicationsRequest
 //
@@ -7863,7 +7863,7 @@ func (client *Client) ListPrivateAccessPolicesWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the information about all internal access tags within the current Alibaba Cloud account.
+// Queries the information about all private access tags under the current Alibaba Cloud account.
 //
 // @param request - ListPrivateAccessTagsRequest
 //
@@ -8623,7 +8623,7 @@ func (client *Client) ListUserApplicationsWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the list of user terminal devices under the current Alibaba Cloud account.
+// Queries the list of user endpoint devices under the current Alibaba Cloud account.
 //
 // @param request - ListUserDevicesRequest
 //

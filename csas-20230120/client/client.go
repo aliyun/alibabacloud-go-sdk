@@ -7222,7 +7222,7 @@ func (client *Client) GetPADiagnosisTask(request *GetPADiagnosisTaskRequest) (_r
 
 // Summary:
 //
-// Queries the details of a private access application under the current Alibaba Cloud account.
+// Queries the details of a private access application within the current Alibaba Cloud account.
 //
 // @param request - GetPrivateAccessApplicationRequest
 //
@@ -7262,7 +7262,7 @@ func (client *Client) GetPrivateAccessApplicationWithOptions(request *GetPrivate
 
 // Summary:
 //
-// Queries the details of a private access application under the current Alibaba Cloud account.
+// Queries the details of a private access application within the current Alibaba Cloud account.
 //
 // @param request - GetPrivateAccessApplicationRequest
 //
@@ -7580,7 +7580,7 @@ func (client *Client) GetSaseUserTag(request *GetSaseUserTagRequest) (_result *G
 
 // Summary:
 //
-// Queries the details of user terminal devices in the current Alibaba Cloud account.
+// Queries the details of user terminal devices under the current Alibaba Cloud account.
 //
 // @param request - GetUserDeviceRequest
 //
@@ -7620,7 +7620,7 @@ func (client *Client) GetUserDeviceWithOptions(request *GetUserDeviceRequest, ru
 
 // Summary:
 //
-// Queries the details of user terminal devices in the current Alibaba Cloud account.
+// Queries the details of user terminal devices under the current Alibaba Cloud account.
 //
 // @param request - GetUserDeviceRequest
 //
@@ -10586,7 +10586,7 @@ func (client *Client) ListPrivateAccessApplicationL7Switches(request *ListPrivat
 
 // Summary:
 //
-// Queries the details of all private access applications within the current Alibaba Cloud account.
+// Queries the details of all private access applications in the current Alibaba Cloud account.
 //
 // @param request - ListPrivateAccessApplicationsRequest
 //
@@ -10670,7 +10670,7 @@ func (client *Client) ListPrivateAccessApplicationsWithOptions(request *ListPriv
 
 // Summary:
 //
-// Queries the details of all private access applications within the current Alibaba Cloud account.
+// Queries the details of all private access applications in the current Alibaba Cloud account.
 //
 // @param request - ListPrivateAccessApplicationsRequest
 //
@@ -10804,7 +10804,7 @@ func (client *Client) ListPrivateAccessPolices(request *ListPrivateAccessPolices
 
 // Summary:
 //
-// Queries the information about all internal access tags within the current Alibaba Cloud account.
+// Queries the information about all private access tags under the current Alibaba Cloud account.
 //
 // @param request - ListPrivateAccessTagsRequest
 //
@@ -10844,7 +10844,7 @@ func (client *Client) ListPrivateAccessTagsWithOptions(request *ListPrivateAcces
 
 // Summary:
 //
-// Queries the information about all internal access tags within the current Alibaba Cloud account.
+// Queries the information about all private access tags under the current Alibaba Cloud account.
 //
 // @param request - ListPrivateAccessTagsRequest
 //
@@ -11858,7 +11858,7 @@ func (client *Client) ListUserApplications(request *ListUserApplicationsRequest)
 
 // Summary:
 //
-// Queries the list of user terminal devices under the current Alibaba Cloud account.
+// Queries the list of user endpoint devices under the current Alibaba Cloud account.
 //
 // @param request - ListUserDevicesRequest
 //
@@ -12002,7 +12002,7 @@ func (client *Client) ListUserDevicesWithOptions(request *ListUserDevicesRequest
 
 // Summary:
 //
-// Queries the list of user terminal devices under the current Alibaba Cloud account.
+// Queries the list of user endpoint devices under the current Alibaba Cloud account.
 //
 // @param request - ListUserDevicesRequest
 //
