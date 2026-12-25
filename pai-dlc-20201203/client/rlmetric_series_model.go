@@ -20,25 +20,25 @@ type iRLMetricSeries interface {
 }
 
 type RLMetricSeries struct {
-	// The effective aggregation policy, returned even if no downsampling is applied.
+	// 生效聚合策略，即使未降采样也返回
 	//
 	// example:
 	//
 	// Last
 	Aggregation *string `json:"Aggregation,omitempty" xml:"Aggregation,omitempty"`
-	// Specifies whether equal-width step bucketing is applied to meet the maximum number of points.
+	// 是否为满足点数上限进行了等宽步数分桶
 	//
 	// example:
 	//
 	// false
 	Downsampled *bool `json:"Downsampled,omitempty" xml:"Downsampled,omitempty"`
-	// The exact metric key for the current query.
+	// 本次查询的精确指标键
 	//
 	// example:
 	//
 	// actor/ppo_kl
 	MetricName *string `json:"MetricName,omitempty" xml:"MetricName,omitempty"`
-	// The finite data points or aggregation buckets sorted by step in ascending order. For the same step, the latest source event is used. Returns [] instead of null when no finite points are available.
+	// 按步数升序排列的有限数据点或聚合桶，同一步数取最新源事件。没有有限点时返回 []，不返回 null
 	//
 	// example:
 	//

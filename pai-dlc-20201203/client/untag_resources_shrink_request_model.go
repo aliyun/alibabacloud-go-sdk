@@ -20,11 +20,11 @@ type iUntagResourcesShrinkRequest interface {
 }
 
 type UntagResourcesShrinkRequest struct {
-	// Specifies whether to remove all tags from the instance. Valid values:
+	// Specifies whether to disassociate all tags from the instance. Valid values:
 	//
-	// - true: Removes all tags from the instance.
+	// - true: Disassociates all tags from the instance.
 	//
-	// - false: Does not remove all tags from the instance.
+	// - false: Does not disassociate all tags from the instance.
 	//
 	// Default value: false.
 	//
@@ -32,7 +32,7 @@ type UntagResourcesShrinkRequest struct {
 	//
 	// false
 	All *string `json:"All,omitempty" xml:"All,omitempty"`
-	// The IDs of the resources. You can specify up to 50 IDs.
+	// The resource IDs. A maximum of 50 items are supported.
 	//
 	// This parameter is required.
 	ResourceIdShrink *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
@@ -44,7 +44,7 @@ type UntagResourcesShrinkRequest struct {
 	//
 	// Job
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tag keys. You can specify up to 20 tag keys.
+	// The tag keys. A maximum of 20 items are supported.
 	TagKeyShrink *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
 }
 

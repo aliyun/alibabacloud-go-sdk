@@ -20,29 +20,9 @@ type iAliyunAccounts interface {
 }
 
 type AliyunAccounts struct {
-	// The UID of the Alibaba Cloud account.
-	//
-	// example:
-	//
-	// 1234567890123456
-	AliyunUid *string `json:"AliyunUid,omitempty" xml:"AliyunUid,omitempty"`
-	// The employee ID of the internal user.
-	//
-	// example:
-	//
-	// 123456
-	EmployeeId *string `json:"EmployeeId,omitempty" xml:"EmployeeId,omitempty"`
-	// The creation time of the record.
-	//
-	// example:
-	//
-	// 2021-01-18T12:52:15Z
+	AliyunUid     *string `json:"AliyunUid,omitempty" xml:"AliyunUid,omitempty"`
+	EmployeeId    *string `json:"EmployeeId,omitempty" xml:"EmployeeId,omitempty"`
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The last modification time of the record.
-	//
-	// example:
-	//
-	// 2021-01-18T12:52:15Z
 	GmtModifyTime *string `json:"GmtModifyTime,omitempty" xml:"GmtModifyTime,omitempty"`
 }
 

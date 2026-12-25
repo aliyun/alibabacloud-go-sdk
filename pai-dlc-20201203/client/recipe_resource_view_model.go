@@ -18,19 +18,19 @@ type iRecipeResourceView interface {
 }
 
 type RecipeResourceView struct {
-	// The resource pool row ID.
+	// 资源池行 ID
 	//
 	// example:
 	//
 	// 1001
 	ResourceId *int64 `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The resource pool type. Valid values: train and eval.
+	// 资源池类型，取值：train / eval
 	//
 	// example:
 	//
 	// train
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The list of resource specifications. It uses the CustomJob resource shape (isomorphic to the open_struct_RecipeSpec input parameter) and returns the stored values.
+	// 资源规格列表，采用 CustomJob 资源形状（与入参 open_struct_RecipeSpec 同构），回显存储值
 	//
 	// example:
 	//

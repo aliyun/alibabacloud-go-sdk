@@ -26,44 +26,30 @@ type iAccessDeniedDetail interface {
 }
 
 type AccessDeniedDetail struct {
-	// The denied RAM action.
-	//
 	// example:
 	//
 	// paidlc:GetPaiDashboard
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The display name of the authentication principal.
-	//
 	// example:
 	//
 	// 201432896739125508
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The Alibaba Cloud account ID of the authentication principal.
-	//
 	// example:
 	//
 	// 1204093482560110
 	AuthPrincipalOwnerId *string `json:"AuthPrincipalOwnerId,omitempty" xml:"AuthPrincipalOwnerId,omitempty"`
-	// The authentication principal type.
-	//
 	// example:
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encoded diagnostic message.
-	//
 	// example:
 	//
 	// AQIBIAAA
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The permission denial type.
-	//
 	// example:
 	//
 	// ImplicitDeny
 	NoPermissionType *string `json:"NoPermissionType,omitempty" xml:"NoPermissionType,omitempty"`
-	// The hit policy type.
-	//
 	// example:
 	//
 	// AccountLevelIdentityBasedPolicy

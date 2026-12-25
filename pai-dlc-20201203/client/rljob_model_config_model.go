@@ -16,7 +16,7 @@ type iRLJobModelConfig interface {
 }
 
 type RLJobModelConfig struct {
-	// The model name, which must be unique within the Models list.
+	// 模型名称，在 Models 列表内唯一
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type RLJobModelConfig struct {
 	//
 	// actor
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The absolute path of the model in the working container. It can be located in a DataSources mount directory or preset in the image.
+	// 工作容器内的模型绝对路径；可位于 DataSources 挂载目录内，也可由镜像预置
 	//
 	// This parameter is required.
 	//

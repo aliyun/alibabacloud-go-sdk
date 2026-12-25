@@ -24,37 +24,37 @@ type iRLJobSettings interface {
 }
 
 type RLJobSettings struct {
-	// The key-value conventions for advanced settings inherited from DLC. Runtime values must be strings and keys cannot be empty. Whether specific options take effect depends on the support of the runtime environment.
+	// 沿用 DLC 的高级设置键值约定；运行时值须为字符串且键不能为空，具体选项是否生效取决于运行环境支持。
 	//
 	// example:
 	//
 	// {"EnableDinD":"true"}
 	AdvancedSettings map[string]interface{} `json:"AdvancedSettings,omitempty" xml:"AdvancedSettings,omitempty"`
-	// The ID of the user associated with the job, which follows the trusted caller rules of DLC.
+	// 作业关联用户 ID，沿用 DLC 的受信调用方规则。
 	//
 	// example:
 	//
 	// 166924
 	BusinessUserId *string `json:"BusinessUserId,omitempty" xml:"BusinessUserId,omitempty"`
-	// The caller identifier, which is consistent with DLC Settings.Caller.
+	// 调用方标识，与 DLC Settings.Caller 一致。
 	//
 	// example:
 	//
 	// pai-cli
 	Caller *string `json:"Caller,omitempty" xml:"Caller,omitempty"`
-	// The RDMA configuration inherited from DLC, where its effectiveness depends on the quota and runtime environment.
+	// 沿用 DLC 的 RDMA 配置，是否生效取决于配额和运行环境。
 	//
 	// example:
 	//
 	// true
 	EnableRDMA *bool `json:"EnableRDMA,omitempty" xml:"EnableRDMA,omitempty"`
-	// The workflow ID, which is consistent with DLC Settings.PipelineId.
+	// 工作流 ID，与 DLC Settings.PipelineId 一致。
 	//
 	// example:
 	//
 	// pid-123456
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The DLC job tags, where the scenario uses rls.scene.
+	// DLC 作业标签，场景使用 rls.scene。
 	//
 	// example:
 	//

@@ -42,7 +42,7 @@ type GetSignalResponseBody struct {
 	//
 	// 2026-03-18T10:02:04+08:00
 	GmtCreated *string `json:"GmtCreated,omitempty" xml:"GmtCreated,omitempty"`
-	// The modification time.
+	// The update time.
 	//
 	// example:
 	//
@@ -54,13 +54,13 @@ type GetSignalResponseBody struct {
 	//
 	// oper***********
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The **status description**, which includes a summary for each Pod (such as the number of successful deliveries and the names of failed or pending Pods).
+	// The **status description**, which includes a summary for each pod, such as the number of successful deliveries and the names of failed or pending pods.
 	//
 	// example:
 	//
 	// signal delivered to 1 pods
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The list of Pod names.
+	// The list of pod names.
 	PodNames []*string `json:"PodNames,omitempty" xml:"PodNames,omitempty" type:"Repeated"`
 	// The **status reason code**, such as `Completed`, `SignalFailed`, or `StoppedByJobEnded`.
 	//

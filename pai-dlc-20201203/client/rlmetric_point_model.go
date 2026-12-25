@@ -22,31 +22,31 @@ type iRLMetricPoint interface {
 }
 
 type RLMetricPoint struct {
-	// The source event time in UTC RFC3339 format with second precision. Aggregation buckets use the time of the last valid source point, which does not indicate when the extreme value occurred.
+	// UTC RFC3339，秒精度；聚合桶使用最后一个有效源点的时间，不表示极值发生时间
 	//
 	// example:
 	//
 	// 2026-09-10T06:00:00Z
 	GmtTime *string `json:"GmtTime,omitempty" xml:"GmtTime,omitempty"`
-	// The number of valid source points after deduplication and the exclusion of non-finite values. The value is a positive integer. This field is returned only for aggregation buckets.
+	// 去重且排除非有限值后的有效源点数，正整数；仅聚合桶返回
 	//
 	// example:
 	//
 	// 3
 	SampleCount *int64 `json:"SampleCount,omitempty" xml:"SampleCount,omitempty"`
-	// The minimum step of valid points within the bucket, inclusive. This field is returned only for aggregation buckets.
+	// 桶内有效点的最小步数，包含；仅聚合桶返回
 	//
 	// example:
 	//
 	// 1
 	StartStep *int64 `json:"StartStep,omitempty" xml:"StartStep,omitempty"`
-	// The non-negative framework step, where 0 is valid. Aggregation buckets use the step of the last valid source point.
+	// 非负框架步数，0 有效；聚合桶使用最后一个有效源点的步数
 	//
 	// example:
 	//
 	// 1
 	Step *int64 `json:"Step,omitempty" xml:"Step,omitempty"`
-	// The raw finite value or bucket aggregation result. Non-finite points are omitted, and missing intervals are not padded with points or filled with zeros.
+	// 原始有限数值或桶聚合结果。非有限点省略；缺失区间不补点或填 0
 	//
 	// example:
 	//

@@ -18,20 +18,14 @@ type iPaiDashboardImportMountSummary interface {
 }
 
 type PaiDashboardImportMountSummary struct {
-	// The read-only mount count.
-	//
 	// example:
 	//
 	// 2
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The publish status of the import configuration.
-	//
 	// example:
 	//
 	// Published
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The mounted storage types.
-	//
 	// example:
 	//
 	// ["nas"]

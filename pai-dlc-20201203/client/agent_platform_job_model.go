@@ -36,26 +36,18 @@ type iAgentPlatformJob interface {
 }
 
 type AgentPlatformJob struct {
-	// The AP task ID.
-	//
 	// example:
 	//
 	// agent-job-example
 	AgentJobId *string `json:"AgentJobId,omitempty" xml:"AgentJobId,omitempty"`
-	// The current task attempt number.
-	//
 	// example:
 	//
 	// 0
 	Attempt *int64 `json:"Attempt,omitempty" xml:"Attempt,omitempty"`
-	// The creation time in UTC RFC3339 format.
-	//
 	// example:
 	//
 	// 2026-10-30T06:00:00Z
 	CreatedAt *string `json:"CreatedAt,omitempty" xml:"CreatedAt,omitempty"`
-	// The execution duration of the current attempt in milliseconds. This value is returned only when the task is in a terminal state and both the completion time and duration are valid. Otherwise, the value is null.
-	//
 	// if can be null:
 	// true
 	//
@@ -63,8 +55,6 @@ type AgentPlatformJob struct {
 	//
 	// 1250
 	DurationMs *int64 `json:"DurationMs,omitempty" xml:"DurationMs,omitempty"`
-	// The completion time in UTC RFC3339 format. Null if the task is not in a terminal state or the completion time is invalid.
-	//
 	// if can be null:
 	// true
 	//
@@ -72,20 +62,14 @@ type AgentPlatformJob struct {
 	//
 	// 2026-10-30T06:00:01.250Z
 	FinishedAt *string `json:"FinishedAt,omitempty" xml:"FinishedAt,omitempty"`
-	// The AP task instance ID.
-	//
 	// example:
 	//
 	// sample-001
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the DLC job to which the task belongs.
-	//
 	// example:
 	//
 	// dlc5yfk7eyg95lac
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The sandbox ID of the current attempt. Null if no matching information is available.
-	//
 	// if can be null:
 	// true
 	//
@@ -93,25 +77,17 @@ type AgentPlatformJob struct {
 	//
 	// sandbox-example
 	SandboxId *string `json:"SandboxId,omitempty" xml:"SandboxId,omitempty"`
-	// The sandbox resource summary of the current attempt. Null if no matching information is available.
-	//
 	// if can be null:
 	// true
 	SandboxInfo *AgentSandboxInfo `json:"SandboxInfo,omitempty" xml:"SandboxInfo,omitempty"`
-	// The AP task status.
-	//
 	// example:
 	//
 	// Succeeded
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The AP task labels, returned in their original content and order. If missing, null, or an empty array, an empty array [] is returned.
-	//
 	// example:
 	//
 	// ["scenario:swe"]
 	Tags []*string `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The AP template name.
-	//
 	// example:
 	//
 	// swe-bench

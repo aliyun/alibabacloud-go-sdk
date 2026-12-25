@@ -46,99 +46,99 @@ type iRLJobItem interface {
 }
 
 type RLJobItem struct {
-	// The algorithm.
+	// 算法
 	//
 	// example:
 	//
 	// grpo
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The display name.
+	// 显示名
 	//
 	// example:
 	//
 	// swebench-lite-grpo-qwen27b
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The creation time in UTC RFC 3339 format.
+	// 创建时间（UTC RFC 3339）
 	//
 	// example:
 	//
 	// 2026-09-08T07:00:00Z
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The completion time in UTC RFC 3339 format. Consistent with DLC GetJob, the job end time is used first. If missing, the stop time is used. If both are missing, this field is not returned. The same value rule is used for sorting.
+	// 结束时间（UTC RFC 3339）。与 DLC GetJob 一致：优先使用作业结束时间，缺失时使用停止时间；两者均缺失时不返回。排序使用同一取值规则。
 	//
 	// example:
 	//
 	// 2026-09-08T09:30:00Z
 	GmtFinishTime *string `json:"GmtFinishTime,omitempty" xml:"GmtFinishTime,omitempty"`
-	// The execution start time in UTC RFC 3339 format.
+	// 开始运行时间（UTC RFC 3339）
 	//
 	// example:
 	//
 	// 2026-09-08T07:05:00Z
 	GmtRunningTime *string `json:"GmtRunningTime,omitempty" xml:"GmtRunningTime,omitempty"`
-	// The RLJob ID. This field is required and always returned.
+	// RLJob ID（必填，恒返回）
 	//
 	// example:
 	//
 	// dlc5yfk7eyg95lac
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The job type. Valid value: Train.
+	// 作业类型：Train
 	//
 	// example:
 	//
 	// Train
 	JobType *string `json:"JobType,omitempty" xml:"JobType,omitempty"`
-	// The model names and container paths associated with the job.
+	// 作业关联的模型名称与容器内路径。
 	Models []*RLJobModelConfig `json:"Models,omitempty" xml:"Models,omitempty" type:"Repeated"`
-	// The reason code. This is an independent field and must not be parsed from the ReasonMessage text.
+	// 原因码；独立字段，不得从 ReasonMessage 文本解析
 	//
 	// example:
 	//
 	// JobStoppedByUser
 	ReasonCode *string `json:"ReasonCode,omitempty" xml:"ReasonCode,omitempty"`
-	// The reason description.
+	// 原因描述
 	//
 	// example:
 	//
 	// Job is stopped by user.
 	ReasonMessage *string `json:"ReasonMessage,omitempty" xml:"ReasonMessage,omitempty"`
-	// The job-level resource group or quota ID persisted in the current job record. This is consistent with DLC GetJob and GetRLJob, and is not the original request value. It is returned from the job record even if the execution snapshot is unreadable.
+	// 当前作业记录中持久化的作业级资源组/配额 ID，与 DLC GetJob 和 GetRLJob 一致，不是原始请求值。即使执行快照不可读，也从作业记录返回。
 	//
 	// example:
 	//
 	// dlc-quota
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The job configuration summary. Uses a supported subset of DLC JobSettings fields. The list returns only the current job tags in Settings.Tags. For the complete configuration, call GetRLJob.
+	// 采用已支持的 DLC JobSettings 字段子集。列表仅返回 Settings.Tags 中的当前作业标签；完整配置请使用 GetRLJob。
 	//
 	// example:
 	//
 	// {"Tags":{"rls.scene":"code-rl"}}
 	Settings *RLJobSettings `json:"Settings,omitempty" xml:"Settings,omitempty"`
-	// The job status. Uses the same vocabulary as DLC ValidJobStatus: Creating, Queuing, Running, Stopping, Succeeded, Failed, or Stopped.
+	// 作业状态；与 DLC ValidJobStatus 同词表：Creating / Queuing / Running / Stopping / Succeeded / Failed / Stopped
 	//
 	// example:
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The substatus. Valid values include Evaluating, WritingResults, EarlyStopped, Validating, Deleting, and Archived.
+	// 子状态，例如 Evaluating / WritingResults / EarlyStopped / Validating / Deleting / Archived
 	//
 	// example:
 	//
 	// Evaluating
 	SubStatus *string `json:"SubStatus,omitempty" xml:"SubStatus,omitempty"`
-	// The training and sampling execution mode that takes effect for the job. Valid values: ColocateSync and DisaggregateAsync.
+	// 作业生效的训练与采样执行模式，ColocateSync 或 DisaggregateAsync。
 	//
 	// example:
 	//
 	// ColocateSync
 	TrainerMode *string `json:"TrainerMode,omitempty" xml:"TrainerMode,omitempty"`
-	// The ID of the user who submitted the job. This is consistent with the UserId in DLC.
+	// 提交作业的用户 ID，与 DLC 的 UserId 含义一致。
 	//
 	// example:
 	//
 	// 123456789
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// The workspace ID.
+	// 工作空间 ID
 	//
 	// example:
 	//

@@ -91,6 +91,8 @@ type iJobItem interface {
 	GetRestartTimes() *string
 	SetRetryCount(v int32) *JobItem
 	GetRetryCount() *int32
+	SetRunningDuration(v float64) *JobItem
+	GetRunningDuration() *float64
 	SetSchedulingStrategy(v string) *JobItem
 	GetSchedulingStrategy() *string
 	SetSettings(v *JobSettings) *JobItem
@@ -374,6 +376,12 @@ type JobItem struct {
 	//
 	// 0
 	RetryCount *int32 `json:"RetryCount,omitempty" xml:"RetryCount,omitempty"`
+	// 按作业状态历史累计运行（Running）和扩缩容（Scaling）时长，单位为秒，可包含小数。排队和环境准备时间不计入。0 表示累计时长为零，-1 表示无法计算或已关闭计算。
+	//
+	// example:
+	//
+	// 473.5
+	RunningDuration *float64 `json:"RunningDuration,omitempty" xml:"RunningDuration,omitempty"`
 	// The scheduling strategy for the job.
 	//
 	// example:
@@ -674,6 +682,10 @@ func (s *JobItem) GetRetryCount() *int32 {
 	return s.RetryCount
 }
 
+func (s *JobItem) GetRunningDuration() *float64 {
+	return s.RunningDuration
+}
+
 func (s *JobItem) GetSchedulingStrategy() *string {
 	return s.SchedulingStrategy
 }
@@ -964,6 +976,11 @@ func (s *JobItem) SetRestartTimes(v string) *JobItem {
 
 func (s *JobItem) SetRetryCount(v int32) *JobItem {
 	s.RetryCount = &v
+	return s
+}
+
+func (s *JobItem) SetRunningDuration(v float64) *JobItem {
+	s.RunningDuration = &v
 	return s
 }
 

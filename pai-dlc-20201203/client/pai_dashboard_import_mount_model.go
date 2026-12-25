@@ -28,50 +28,34 @@ type iPaiDashboardImportMount interface {
 }
 
 type PaiDashboardImportMount struct {
-	// The dataset ID of the current workspace.
-	//
 	// example:
 	//
 	// d-example
 	DataSourceId *string `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-	// The storage type.
-	//
 	// example:
 	//
 	// nas
 	DataSourceType *string `json:"DataSourceType,omitempty" xml:"DataSourceType,omitempty"`
-	// The dataset version.
-	//
 	// example:
 	//
 	// v2
 	DataSourceVersion *string `json:"DataSourceVersion,omitempty" xml:"DataSourceVersion,omitempty"`
-	// The container mount identifier.
-	//
 	// example:
 	//
 	// a1b2c3d4e5f6
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The read-only container path assigned by the platform.
-	//
 	// example:
 	//
 	// /mnt/imports/a1b2c3d4e5f6
 	MountPath *string `json:"MountPath,omitempty" xml:"MountPath,omitempty"`
-	// The RAM role ARN used for OSS mounting.
-	//
 	// example:
 	//
 	// acs:ram::1234567890123456:role/oss-readonly
 	RoleArn *string `json:"RoleArn,omitempty" xml:"RoleArn,omitempty"`
-	// The subdirectory relative to the dataset root directory.
-	//
 	// example:
 	//
 	// experiments/2026
 	SourceSubPath *string `json:"SourceSubPath,omitempty" xml:"SourceSubPath,omitempty"`
-	// The direct mount URI of the read-only import directory.
-	//
 	// example:
 	//
 	// oss://example-bucket.oss-cn-hangzhou-internal.aliyuncs.com/logs/

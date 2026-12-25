@@ -34,43 +34,43 @@ type iRLJobDataSourceConfig interface {
 }
 
 type RLJobDataSourceConfig struct {
-	// The AI computing CPFS access point ID.
+	// 智算 CPFS 接入点 ID
 	//
 	// example:
 	//
 	// ap-example
 	AccessPointId *string `json:"AccessPointId,omitempty" xml:"AccessPointId,omitempty"`
-	// The datasource ID. You must specify one of DataSourceId, Uri, or ModelId.
+	// 数据源 ID，与 Uri、ModelId 三选一
 	//
 	// example:
 	//
 	// d-gx8xxxxx
 	DataSourceId *string `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-	// The datasource version.
+	// 数据源版本
 	//
 	// example:
 	//
 	// v1
 	DataSourceVersion *string `json:"DataSourceVersion,omitempty" xml:"DataSourceVersion,omitempty"`
-	// Specifies whether to enable data caching.
+	// 是否启用数据缓存
 	//
 	// example:
 	//
 	// false
 	EnableCache *bool `json:"EnableCache,omitempty" xml:"EnableCache,omitempty"`
-	// The ModelGallery model ID to mount. The latest version of the model that you have access to is used. You must specify one of DataSourceId, Uri, or ModelId. Model mounting supports read-only access only.
+	// 要挂载的 ModelGallery 模型 ID，使用有权访问的模型最新版本。与 DataSourceId、Uri 三选一；模型挂载仅支持只读访问。
 	//
 	// example:
 	//
 	// model-v63llpfh7u824imbni
 	ModelId *string `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
-	// The mount access mode.
+	// 挂载访问模式
 	//
 	// example:
 	//
 	// RO
 	MountAccess *string `json:"MountAccess,omitempty" xml:"MountAccess,omitempty"`
-	// The absolute mount path in the worker container. This parameter is required for RLJob datasources.
+	// 工作容器内的绝对挂载路径，RLJob 数据源必填
 	//
 	// This parameter is required.
 	//
@@ -78,25 +78,25 @@ type RLJobDataSourceConfig struct {
 	//
 	// /mnt/input
 	MountPath *string `json:"MountPath,omitempty" xml:"MountPath,omitempty"`
-	// The extended datasource configuration.
+	// 数据源扩展配置
 	//
 	// example:
 	//
 	// {}
 	Options *string `json:"Options,omitempty" xml:"Options,omitempty"`
-	// The ARN of the RAM role used to access the datasource.
+	// 访问该数据源使用的 RAM 角色 ARN
 	//
 	// example:
 	//
 	// acs:ram::1872xxxxxxxxx:role/account-pai-prod
 	RoleArn *string `json:"RoleArn,omitempty" xml:"RoleArn,omitempty"`
-	// The JSON string of the role chain used to access the datasource.
+	// 访问数据源使用的角色链 JSON 字符串
 	//
 	// example:
 	//
 	// []
 	RoleChain *string `json:"RoleChain,omitempty" xml:"RoleChain,omitempty"`
-	// The datasource URI. You must specify one of DataSourceId, Uri, or ModelId.
+	// 数据源 URI，与 DataSourceId、ModelId 三选一
 	//
 	// example:
 	//

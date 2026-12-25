@@ -16,7 +16,7 @@ type iRLJobAgentServiceEnvVar interface {
 }
 
 type RLJobAgentServiceEnvVar struct {
-	// The name of the environment variable, which must be non-empty and unique within the list.
+	// 环境变量名，非空且在列表内唯一
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type RLJobAgentServiceEnvVar struct {
 	//
 	// E2B_DOMAIN
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The value of the environment variable.
+	// 环境变量值
 	//
 	// example:
 	//

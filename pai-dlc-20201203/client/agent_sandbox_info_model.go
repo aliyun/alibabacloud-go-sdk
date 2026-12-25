@@ -20,8 +20,6 @@ type iAgentSandboxInfo interface {
 }
 
 type AgentSandboxInfo struct {
-	// The number of CPU cores. This value is null if not collected.
-	//
 	// if can be null:
 	// true
 	//
@@ -29,14 +27,10 @@ type AgentSandboxInfo struct {
 	//
 	// 2
 	CPUCount *int64 `json:"CPUCount,omitempty" xml:"CPUCount,omitempty"`
-	// The collection time in UTC RFC3339 format.
-	//
 	// example:
 	//
 	// 2026-10-30T06:00:00.500Z
 	CollectedAt *string `json:"CollectedAt,omitempty" xml:"CollectedAt,omitempty"`
-	// The total disk capacity in bytes. This value is null if not collected.
-	//
 	// if can be null:
 	// true
 	//
@@ -44,8 +38,6 @@ type AgentSandboxInfo struct {
 	//
 	// 21474836480
 	DiskTotal *int64 `json:"DiskTotal,omitempty" xml:"DiskTotal,omitempty"`
-	// The memory size in MB. This value is null if not collected.
-	//
 	// if can be null:
 	// true
 	//

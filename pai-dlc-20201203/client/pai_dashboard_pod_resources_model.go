@@ -18,19 +18,19 @@ type iPaiDashboardPodResources interface {
 }
 
 type PaiDashboardPodResources struct {
-	// The number of vCPUs for a Dashboard pod.
+	// Dashboard Pod 的 vCPU 数量
 	//
 	// example:
 	//
 	// 2
 	Cpu *int32 `json:"Cpu,omitempty" xml:"Cpu,omitempty"`
-	// The number of GPUs for a Dashboard pod. A value of 0 indicates that no GPU is requested.
+	// Dashboard Pod 的 GPU 卡数，0 表示不申请 GPU
 	//
 	// example:
 	//
 	// 0
 	Gpu *int32 `json:"Gpu,omitempty" xml:"Gpu,omitempty"`
-	// The memory in GiB for a Dashboard pod.
+	// Dashboard Pod 的内存（GiB）
 	//
 	// example:
 	//

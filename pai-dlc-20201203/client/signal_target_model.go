@@ -23,10 +23,6 @@ type SignalTarget struct {
 	// The role information. Required when Scope is set to roles.
 	Roles []*string `json:"Roles,omitempty" xml:"Roles,omitempty" type:"Repeated"`
 	// The send scope.
-	//
-	// example:
-	//
-	// pods
 	Scope *string `json:"Scope,omitempty" xml:"Scope,omitempty"`
 }
 

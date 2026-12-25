@@ -9,6 +9,10 @@ type iPaiDashboard interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetCreationTime(v string) *PaiDashboard
+	GetCreationTime() *string
+	SetCreatorId(v string) *PaiDashboard
+	GetCreatorId() *string
 	SetDashboardId(v string) *PaiDashboard
 	GetDashboardId() *string
 	SetDisplayName(v string) *PaiDashboard
@@ -27,6 +31,8 @@ type iPaiDashboard interface {
 	GetImportMounts() []*PaiDashboardImportMount
 	SetImportStatus(v string) *PaiDashboard
 	GetImportStatus() *string
+	SetModifiedTime(v string) *PaiDashboard
+	GetModifiedTime() *string
 	SetNasDataSourceId(v string) *PaiDashboard
 	GetNasDataSourceId() *string
 	SetNasPath(v string) *PaiDashboard
@@ -86,215 +92,231 @@ type iPaiDashboard interface {
 }
 
 type PaiDashboard struct {
-	// The ID of the managed Dashboard instance.
+	// 实例创建时间，采用 RFC 3339 格式
+	//
+	// example:
+	//
+	// 2026-12-01T00:00:00Z
+	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
+	// 实例创建人的用户 ID
+	//
+	// example:
+	//
+	// 123456789
+	CreatorId *string `json:"CreatorId,omitempty" xml:"CreatorId,omitempty"`
+	// 托管 Dashboard 实例 ID
 	//
 	// example:
 	//
 	// pdb0123456789abc
 	DashboardId *string `json:"DashboardId,omitempty" xml:"DashboardId,omitempty"`
-	// The user-specified name of the instance.
+	// 用户指定的实例名称
 	//
 	// example:
 	//
 	// training-dashboard
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// Specifies whether to request enabling public network write access. This does not mean that the public network endpoint is ready.
+	// 是否申请开启公网写入；不等同于公网入口已就绪
 	//
 	// example:
 	//
 	// false
 	EnablePublicIngest *bool `json:"EnablePublicIngest,omitempty" xml:"EnablePublicIngest,omitempty"`
-	// The reason for the instance operation or resource preparation failure. This is returned only when a failure occurs.
+	// 实例操作或资源准备失败的原因，有失败时返回
 	//
 	// example:
 	//
 	// Insufficient quota
 	FailureReason *string `json:"FailureReason,omitempty" xml:"FailureReason,omitempty"`
-	// The server-side import path whitelist. Whitelist details are returned only by GetPaiDashboard. An empty array disables path import.
+	// 仅 GetPaiDashboard 返回白名单明细。空数组关闭路径导入。
 	//
 	// example:
 	//
 	// ["/mnt/imports/a1b2c3d4e5f6/experiments/2026"]
 	ImportAllowlist []*string `json:"ImportAllowlist,omitempty" xml:"ImportAllowlist,omitempty" type:"Repeated"`
-	// The reason why the import configuration is incomplete or rolled back.
-	//
 	// example:
 	//
 	// The imported dataset version is not published yet.
 	ImportFailureReason *string `json:"ImportFailureReason,omitempty" xml:"ImportFailureReason,omitempty"`
-	// The import mount summary, including the count, storage type, and publish status.
+	// 包含数量、存储类型和发布状态。
 	ImportMountSummary *PaiDashboardImportMountSummary `json:"ImportMountSummary,omitempty" xml:"ImportMountSummary,omitempty"`
-	// The read-only mounts and container paths. Mount details are returned only by GetPaiDashboard.
+	// 仅 GetPaiDashboard 返回挂载明细。
 	ImportMounts []*PaiDashboardImportMount `json:"ImportMounts,omitempty" xml:"ImportMounts,omitempty" type:"Repeated"`
-	// The import configuration status. A value of Published indicates that the configuration has been published to the workload.
+	// Published 表示配置已向工作负载发布。
 	//
 	// example:
 	//
 	// Published
 	ImportStatus *string `json:"ImportStatus,omitempty" xml:"ImportStatus,omitempty"`
-	// The ID of the NAS data source used for persistence in the workspace.
+	// 列表中的实例记录更新时间，采用 RFC 3339 格式
+	//
+	// example:
+	//
+	// 2026-12-21T00:00:00Z
+	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
+	// 工作空间内用于持久化的 NAS 数据源 ID
 	//
 	// example:
 	//
 	// d-nasexample
 	NasDataSourceId *string `json:"NasDataSourceId,omitempty" xml:"NasDataSourceId,omitempty"`
-	// The absolute subdirectory in NAS dedicated to the instance.
+	// NAS 内专供该实例使用的绝对子目录
 	//
 	// example:
 	//
 	// /dashboards/training-dashboard
 	NasPath *string `json:"NasPath,omitempty" xml:"NasPath,omitempty"`
-	// The direct mount URI for the home directory. This is returned by GetPaiDashboard when URI direct mounting is used.
+	// 主目录使用 URI 直挂时，由 GetPaiDashboard 返回。
 	//
 	// example:
 	//
 	// nas://0b7974854d.cn-hangzhou/training/
 	NasUri *string `json:"NasUri,omitempty" xml:"NasUri,omitempty"`
-	// The resource configuration for a single pod.
+	// 单个 Pod 的资源配置
 	//
 	// example:
 	//
 	// {"Cpu":2,"MemoryGiB":4,"Gpu":0}
 	PodResources *PaiDashboardPodResources `json:"PodResources,omitempty" xml:"PodResources,omitempty"`
-	// The quota queue priority of the Dashboard. Valid values: 1 to 9. Default value: 9.
+	// Dashboard 的 Quota 队列优先级，取值 1–9。未设置的实例使用 9。
 	//
 	// example:
 	//
 	// 9
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The private IP address of the current instance in the user VPC. This may change when the pod is rebuilt.
+	// 当前实例用户 VPC 网卡 IP，可随 Pod 重建变化
 	//
 	// example:
 	//
 	// 192.0.2.10
 	PrivateIp *string `json:"PrivateIp,omitempty" xml:"PrivateIp,omitempty"`
-	// The ID of the elastic IP address (EIP) in NAT mode.
+	// NAT 模式下的弹性公网 IP ID
 	//
 	// example:
 	//
 	// eip-bp1example
 	PublicEipId *string `json:"PublicEipId,omitempty" xml:"PublicEipId,omitempty"`
-	// The ID of the configured NAT gateway or public NLB.
+	// 配置的 NAT 网关或公网 NLB ID
 	//
 	// example:
 	//
 	// ngw-bp1example
 	PublicGatewayId *string `json:"PublicGatewayId,omitempty" xml:"PublicGatewayId,omitempty"`
-	// The public network access method, which can be NAT or NLB. Default value: NLB.
+	// 公网接入方式 NAT 或 NLB，未配置时默认为 NLB
 	//
 	// example:
 	//
 	// NAT
 	PublicGatewayType *string `json:"PublicGatewayType,omitempty" xml:"PublicGatewayType,omitempty"`
-	// The verified public network forwarding endpoint, which can be the public IP address of the NAT gateway or the NLB domain name. This is used for troubleshooting.
+	// 已验证的公网转发地址：NAT 公网 IP 或 NLB 域名，供排查使用
 	//
 	// example:
 	//
 	// sdk.example.com
 	PublicIngestEndpoint *string `json:"PublicIngestEndpoint,omitempty" xml:"PublicIngestEndpoint,omitempty"`
-	// The effective public network access port, including the automatically allocated port.
+	// 已生效的实际公网访问端口，包含自动分配结果
 	//
 	// example:
 	//
 	// 32097
 	PublicIngestPort *int32 `json:"PublicIngestPort,omitempty" xml:"PublicIngestPort,omitempty"`
-	// The supplementary description of the public network write status, which can be used to troubleshoot the cause of the not-ready state.
+	// 公网写入状态的补充说明，可用于定位未就绪原因
 	//
 	// example:
 	//
 	// Listener is being prepared
 	PublicIngestReason *string `json:"PublicIngestReason,omitempty" xml:"PublicIngestReason,omitempty"`
-	// The public network write status. Valid values: Disabled, Pending, Invalid, and Ready.
+	// 公网写入状态：Disabled、Pending、Invalid 或 Ready
 	//
 	// example:
 	//
 	// Ready
 	PublicIngestStatus *string `json:"PublicIngestStatus,omitempty" xml:"PublicIngestStatus,omitempty"`
-	// The full HTTPS URL for public network access. This is returned only when the public network listener, certificate, source restrictions, and routing are all ready.
+	// 仅当公网监听、证书、来源限制和路由均就绪时返回完整 HTTPS 地址
 	//
 	// example:
 	//
 	// https://sdk.example.com:32097/
 	PublicIngestUrl *string `json:"PublicIngestUrl,omitempty" xml:"PublicIngestUrl,omitempty"`
-	// The requested public port in the configuration. A value of 0 indicates automatic allocation.
+	// 配置中要求的公网端口，0 表示自动分配
 	//
 	// example:
 	//
 	// 32097
 	PublicPort *int32 `json:"PublicPort,omitempty" xml:"PublicPort,omitempty"`
-	// The ID of the quota used by the instance.
+	// 实例使用的 quota ID
 	//
 	// example:
 	//
 	// quota-example01
 	QuotaId *string `json:"QuotaId,omitempty" xml:"QuotaId,omitempty"`
-	// The configuration version of the instance. Obtain the latest value from the details before writing.
+	// 实例配置版本，写入前从详情获取最新值
 	//
 	// example:
 	//
 	// 3
 	Revision *int64 `json:"Revision,omitempty" xml:"Revision,omitempty"`
-	// The listening port of the Dashboard SDK container. Default value: 8197.
+	// Dashboard SDK 容器监听端口，默认 8197
 	//
 	// example:
 	//
 	// 8197
 	SdkPort *int32 `json:"SdkPort,omitempty" xml:"SdkPort,omitempty"`
-	// The SDK service name. Default value: Dashboard SDK.
+	// SDK 服务名称，默认 Dashboard SDK
 	//
 	// example:
 	//
 	// Dashboard SDK
 	SdkServiceName *string `json:"SdkServiceName,omitempty" xml:"SdkServiceName,omitempty"`
-	// The ID of the security group used by the instance.
+	// 实例使用的安全组 ID
 	//
 	// example:
 	//
 	// sg-bp1example
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The current lifecycle status of the instance.
+	// 实例当前的生命周期状态
 	//
 	// example:
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The ID of the vSwitch used by the instance.
+	// 实例使用的交换机 ID
 	//
 	// example:
 	//
 	// vsw-bp1example
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The private DNS write URL for the Dashboard SDK. This is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.
+	// 实例运行且私网 DNS 就绪时返回，供用户 VPC 内的 SDK 写入数据。
 	//
 	// example:
 	//
 	// http://pdb0123456789abc-sdk.pai.internal:8197
 	VpcDomainIngestUrl *string `json:"VpcDomainIngestUrl,omitempty" xml:"VpcDomainIngestUrl,omitempty"`
-	// The ID of the virtual private cloud (VPC) to which the instance belongs.
+	// 实例所属专有网络 ID
 	//
 	// example:
 	//
 	// vpc-bp1example
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The full HTTPS URL for VPC SDK write access.
+	// VPC SDK 写入的完整 HTTPS 地址
 	//
 	// example:
 	//
 	// https://sdk-internal.example.com/
 	VpcIngestUrl *string `json:"VpcIngestUrl,omitempty" xml:"VpcIngestUrl,omitempty"`
-	// The backend port of the PAI web proxy, which is not exposed to training clients.
+	// PAI 网页代理的后端端口，不对训练客户端暴露
 	//
 	// example:
 	//
 	// 8196
 	WebPort *int32 `json:"WebPort,omitempty" xml:"WebPort,omitempty"`
-	// The web URL that requires PAI logon and workspace authorization.
+	// 需要 PAI 登录和工作空间授权的网页地址
 	//
 	// example:
 	//
 	// https://dashboard.example.com/
 	WebUrl *string `json:"WebUrl,omitempty" xml:"WebUrl,omitempty"`
-	// The ID of the workspace to which the instance belongs.
+	// 实例所属工作空间 ID
 	//
 	// example:
 	//
@@ -308,6 +330,14 @@ func (s PaiDashboard) String() string {
 
 func (s PaiDashboard) GoString() string {
 	return s.String()
+}
+
+func (s *PaiDashboard) GetCreationTime() *string {
+	return s.CreationTime
+}
+
+func (s *PaiDashboard) GetCreatorId() *string {
+	return s.CreatorId
 }
 
 func (s *PaiDashboard) GetDashboardId() *string {
@@ -344,6 +374,10 @@ func (s *PaiDashboard) GetImportMounts() []*PaiDashboardImportMount {
 
 func (s *PaiDashboard) GetImportStatus() *string {
 	return s.ImportStatus
+}
+
+func (s *PaiDashboard) GetModifiedTime() *string {
+	return s.ModifiedTime
 }
 
 func (s *PaiDashboard) GetNasDataSourceId() *string {
@@ -458,6 +492,16 @@ func (s *PaiDashboard) GetWorkspaceId() *string {
 	return s.WorkspaceId
 }
 
+func (s *PaiDashboard) SetCreationTime(v string) *PaiDashboard {
+	s.CreationTime = &v
+	return s
+}
+
+func (s *PaiDashboard) SetCreatorId(v string) *PaiDashboard {
+	s.CreatorId = &v
+	return s
+}
+
 func (s *PaiDashboard) SetDashboardId(v string) *PaiDashboard {
 	s.DashboardId = &v
 	return s
@@ -500,6 +544,11 @@ func (s *PaiDashboard) SetImportMounts(v []*PaiDashboardImportMount) *PaiDashboa
 
 func (s *PaiDashboard) SetImportStatus(v string) *PaiDashboard {
 	s.ImportStatus = &v
+	return s
+}
+
+func (s *PaiDashboard) SetModifiedTime(v string) *PaiDashboard {
+	s.ModifiedTime = &v
 	return s
 }
 
