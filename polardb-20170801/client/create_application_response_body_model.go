@@ -15,6 +15,8 @@ type iCreateApplicationResponseBody interface {
 	GetComponents() []*CreateApplicationResponseBodyComponents
 	SetDescription(v string) *CreateApplicationResponseBody
 	GetDescription() *string
+	SetModelSpaceName(v string) *CreateApplicationResponseBody
+	GetModelSpaceName() *string
 	SetOrderId(v string) *CreateApplicationResponseBody
 	GetOrderId() *string
 	SetRequestId(v string) *CreateApplicationResponseBody
@@ -42,6 +44,12 @@ type CreateApplicationResponseBody struct {
 	//
 	// myapp
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The name of the model space. This parameter is returned when the model space is formally created and used.
+	//
+	// example:
+	//
+	// pms-app01a2b3c4d5e6f7
+	ModelSpaceName *string `json:"ModelSpaceName,omitempty" xml:"ModelSpaceName,omitempty"`
 	// The generated order ID.
 	//
 	// example:
@@ -54,19 +62,19 @@ type CreateApplicationResponseBody struct {
 	//
 	// 3E5CD764-FCCA-5C9C-838E-20E0DE84B2AF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the resources are sufficient. This parameter is returned only when `DryRun` is set to `true`.
+	// Indicates whether the resources are sufficient. This parameter is returned only when DryRun is set to true.
 	//
 	// example:
 	//
 	// true
 	ResourceAvailable *bool `json:"ResourceAvailable,omitempty" xml:"ResourceAvailable,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-********************
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// Indicates whether the model space is used. This parameter is returned when DryRun is set to true.
+	// Indicates whether the model space is used. This parameter is returned during a dry run.
 	//
 	// example:
 	//
@@ -92,6 +100,10 @@ func (s *CreateApplicationResponseBody) GetComponents() []*CreateApplicationResp
 
 func (s *CreateApplicationResponseBody) GetDescription() *string {
 	return s.Description
+}
+
+func (s *CreateApplicationResponseBody) GetModelSpaceName() *string {
+	return s.ModelSpaceName
 }
 
 func (s *CreateApplicationResponseBody) GetOrderId() *string {
@@ -126,6 +138,11 @@ func (s *CreateApplicationResponseBody) SetComponents(v []*CreateApplicationResp
 
 func (s *CreateApplicationResponseBody) SetDescription(v string) *CreateApplicationResponseBody {
 	s.Description = &v
+	return s
+}
+
+func (s *CreateApplicationResponseBody) SetModelSpaceName(v string) *CreateApplicationResponseBody {
+	s.ModelSpaceName = &v
 	return s
 }
 
