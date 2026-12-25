@@ -22,31 +22,31 @@ type iListDataImportSQLTypeResponseBody interface {
 }
 
 type ListDataImportSQLTypeResponseBody struct {
-	// The error code returned if the request failed.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request failed.
+	// The error message returned if the call fails.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The request ID. You can use the ID to locate logs and troubleshoot issues.
+	// The request ID. You can use this ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// E5EE2B9E-2F95-57FA-B284-CB441CEE49D6
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The types of SQL statements.
+	// The list of SQL types.
 	SqlTypeResult []*string `json:"SqlTypeResult,omitempty" xml:"SqlTypeResult,omitempty" type:"Repeated"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The request is successful.
 	//
-	// 	- **false**
+	// - **false**: The request fails.
 	//
 	// example:
 	//

@@ -32,17 +32,17 @@ type SetOwnersResponseBody struct {
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// A99CD576-1E18-4E86-931E-C3CCE56DC030
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- true: The request is successful.
+	// - true: The request was successful.
 	//
-	// 	- false: The request fails.
+	// - false: The request failed.
 	//
 	// example:
 	//

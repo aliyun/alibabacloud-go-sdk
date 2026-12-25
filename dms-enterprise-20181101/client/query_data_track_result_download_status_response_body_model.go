@@ -22,31 +22,31 @@ type iQueryDataTrackResultDownloadStatusResponseBody interface {
 }
 
 type QueryDataTrackResultDownloadStatusResponseBody struct {
-	// The error code returned if the request failed.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request failed.
+	// The error message.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The information about the download progress.
+	// The download progress information.
 	StatusResult *QueryDataTrackResultDownloadStatusResponseBodyStatusResult `json:"StatusResult,omitempty" xml:"StatusResult,omitempty" type:"Struct"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request was successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -119,33 +119,33 @@ func (s *QueryDataTrackResultDownloadStatusResponseBody) Validate() error {
 type QueryDataTrackResultDownloadStatusResponseBodyStatusResult struct {
 	// The status of the download task. Valid values:
 	//
-	// 	- **INIT**: The download task is being initialized.
+	// - **INIT**: The task is initialized.
 	//
-	// 	- **LISTING**: The download task is in a transient intermediate state during the initialization.
+	// - **LISTING**: The task is being initialized. This is a transient intermediate state.
 	//
-	// 	- **DOWNLOADING**: The download task is being processed.
+	// - **DOWNLOADING**: The download is in progress.
 	//
-	// 	- **DOWNLOAD_SUCCESS**: The download task was successfully processed.
+	// - **DOWNLOAD_SUCCESS**: The download succeeded.
 	//
-	// 	- **DOWNLOAD_FAIL**: The download task failed.
+	// - **DOWNLOAD_FAIL**: The download failed.
 	//
 	// example:
 	//
 	// DOWNLOAD_SUCCESS
 	DownloadStatus *string `json:"DownloadStatus,omitempty" xml:"DownloadStatus,omitempty"`
-	// The URL that is used to download data tracking logs. This parameter is returned only when the value of DownloadStatus is DOWNLOAD_SUCCESS.
+	// The download URL. This parameter is returned only when the status of the download task is DOWNLOAD_SUCCESS.
 	//
 	// example:
 	//
 	// https://idbsaasstore.oss-cn-zhangjiakou.aliyuncs.com/****_REDO_31201_207.zip?Expires=1682239593&OSSAccessKeyId=****&Signature=****
 	DownloadUrl *string `json:"DownloadUrl,omitempty" xml:"DownloadUrl,omitempty"`
-	// The description of the state.
+	// The status description.
 	//
 	// example:
 	//
 	// SUCCESS
 	StatusDesc *string `json:"StatusDesc,omitempty" xml:"StatusDesc,omitempty"`
-	// The total number of entries returned.
+	// The total number of records.
 	//
 	// example:
 	//

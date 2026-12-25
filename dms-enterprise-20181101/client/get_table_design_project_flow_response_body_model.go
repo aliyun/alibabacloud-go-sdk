@@ -129,7 +129,7 @@ type GetTableDesignProjectFlowResponseBodyProjectFlow struct {
 	//
 	// example:
 	//
-	// mysq_test
+	// MySQL default rule set
 	RuleComment *string `json:"RuleComment,omitempty" xml:"RuleComment,omitempty"`
 	// The name of the security rule set that is applied to the schema design ticket.
 	//
@@ -232,6 +232,10 @@ type GetTableDesignProjectFlowResponseBodyProjectFlowFlowNodeArray struct {
 	// DESIGN
 	NodeRole *string `json:"NodeRole,omitempty" xml:"NodeRole,omitempty"`
 	// The title of the node.
+	//
+	// example:
+	//
+	// Design phase
 	NodeTitle *string `json:"NodeTitle,omitempty" xml:"NodeTitle,omitempty"`
 	// The position of the node in the process. The value starts from 1.
 	//

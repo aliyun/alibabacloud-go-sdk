@@ -40,11 +40,11 @@ type UpdateScenarioRequest struct {
 	//
 	// example:
 	//
-	// Business scenario - test
+	// Business scenario-test
 	ScenarioName *string `json:"ScenarioName,omitempty" xml:"ScenarioName,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > : To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+	// > You can move the pointer over the profile picture in the upper-right corner of the console and view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

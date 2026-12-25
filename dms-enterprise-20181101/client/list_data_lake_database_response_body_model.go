@@ -28,41 +28,41 @@ type iListDataLakeDatabaseResponseBody interface {
 type ListDataLakeDatabaseResponseBody struct {
 	// The list of databases.
 	DatabaseList []*DLDatabase `json:"DatabaseList,omitempty" xml:"DatabaseList,omitempty" type:"Repeated"`
-	// The error code returned if the call failed.
+	// The error code.
 	//
 	// example:
 	//
 	// 400
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the request failed.
+	// The error message.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The maximum number of entries to be returned in a request. You can use this parameter and NextToken to implement paging.
+	// The maximum number of entries to return per page. You can use this parameter together with NextToken to paginate results.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists. Set this parameter to the value of NextToken obtained from the previous query.
+	// The token for the next query. For the first query or when no next query is available, this parameter is not required. If a next query is available, the value is the NextToken value returned by the previous API call.
 	//
 	// example:
 	//
 	// NesLoKLEdIZrKhDT7I2gSw==
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID. You can use the ID to locate logs and troubleshoot issues.
+	// The ID of the request, which is used to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 4E1D2B4D-3E53-4ABC-999D-1D2520B3471A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request is successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//

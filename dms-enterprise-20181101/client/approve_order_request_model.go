@@ -32,79 +32,79 @@ type iApproveOrderRequest interface {
 }
 
 type ApproveOrderRequest struct {
-	// If ApprovalType is set to ADD_APPROVAL_NODE, you need to specify this parameter. The ID of the user that is added as the new approval node. This node must be a user-defined approval node. You can call the ListUserDefineWorkFlowNodes operation to obtain the value of this parameter.
+	// The ID of the approval node to be added. The node must be a custom approval node. This parameter is required when the ApprovalType parameter is set to ADD_APPROVAL_NODE.
 	//
 	// example:
 	//
 	// 1
 	ApprovalNodeId *int64 `json:"ApprovalNodeId,omitempty" xml:"ApprovalNodeId,omitempty"`
-	// The position of the new approval node. You must specify this parameter if ApprovalType is set to ADD_APPROVAL_NODE. Valid values:
+	// The position where the approval node is added. This parameter is required when the ApprovalType parameter is set to ADD_APPROVAL_NODE. Valid values:
 	//
-	// 	- **PRE_ADD_APPROVAL_NODE**: before the current approval node.
+	// - **PRE_ADD_APPROVAL_NODE**: add the approval node before the current node
 	//
-	// 	- **POST_ADD_APPROVAL_NODE**: after the current approval node.
+	// - **POST_ADD_APPROVAL_NODE**: add the approval node after the current node
 	//
 	// example:
 	//
 	// POST_ADD_APPROVAL_NODE
 	ApprovalNodePos *string `json:"ApprovalNodePos,omitempty" xml:"ApprovalNodePos,omitempty"`
-	// The action that you want to perform on the ticket. Valid values:
+	// The approval action. Valid values:
 	//
-	// 	- **AGREE**
+	// - **AGREE**: agree
 	//
-	// 	- **CANCEL**
+	// - **CANCEL**: cancel
 	//
-	// 	- **REJECT**
+	// - **REJECT**: reject
 	//
-	// 	- **TRANSFER**
+	// - **TRANSFER**: transfer
 	//
-	// 	- **ADD_APPROVAL_NODE**
+	// - **ADD_APPROVAL_NODE**: add an approval node
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// agree
+	// AGREE
 	ApprovalType *string `json:"ApprovalType,omitempty" xml:"ApprovalType,omitempty"`
-	// The description of the ticket.
+	// The comment.
 	//
 	// example:
 	//
 	// test
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The ID of the user to which the ticket is transferred. If ApprovalType is set to TRANSFER, you need to specify this parameter.
+	// The ID of the user to whom the ticket is transferred. This parameter is required when the ApprovalType parameter is set to TRANSFER.
 	//
 	// example:
 	//
 	// 12***
 	NewApprover *int64 `json:"NewApprover,omitempty" xml:"NewApprover,omitempty"`
-	// >  You can specify this parameter if ApprovalType is set to TRANSFER. You need to only specify one of NewApproverList and NewApprover.
+	// > Specify this parameter or the NewApprover parameter when the ApprovalType parameter is set to TRANSFER.
 	//
-	// The IDs of the users to whom the ticket is transferred. Separate multiple IDs with commas (,).
+	// The list of IDs of the users to whom the ticket is transferred. Separate multiple user IDs with commas (,).
 	//
 	// example:
 	//
 	// 154***,155***,156***
 	NewApproverList *string `json:"NewApproverList,omitempty" xml:"NewApproverList,omitempty"`
-	// The ID of the user that transfers the ticket to another user. The default value is the ID of the current user. If the current user is an administrator or a database administrator (DBA), the user can change the value of this parameter to the ID of another user.
+	// The ID of the user who transfers the ticket. Default value: the ID of the current user. If the current user is an administrator or a database administrator (DBA), you can specify the ID of another relevant user.
 	//
 	// example:
 	//
 	// 23***
 	OldApprover *int64 `json:"OldApprover,omitempty" xml:"OldApprover,omitempty"`
-	// The UID of the Alibaba Cloud account that actually calls the API.
+	// The Alibaba Cloud account UID of the user who actually calls the API operation. <props="china">For more information, see [Specify the API caller](https://help.aliyun.com/document_detail/2835451.html).
 	//
 	// example:
 	//
 	// 21400447956867****
 	RealLoginUserUid *string `json:"RealLoginUserUid,omitempty" xml:"RealLoginUserUid,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
-	// -1
+	// 3***
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
-	// The ID of the approval process. You can call the [GetOrderBaseInfo](https://help.aliyun.com/document_detail/144642.html) operation to obtain the ID of the approval process.
+	// The workflow instance ID. You can call the [GetOrderBaseInfo](https://help.aliyun.com/document_detail/144642.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//

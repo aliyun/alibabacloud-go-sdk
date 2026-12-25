@@ -36,7 +36,7 @@ type ListDataLakeTablebaseInfoRequest struct {
 	//
 	// hive
 	CatalogName *string `json:"CatalogName,omitempty" xml:"CatalogName,omitempty"`
-	// The region where the data lake resides.
+	// The region of the data lake.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type ListDataLakeTablebaseInfoRequest struct {
 	//
 	// cn-hangzhou
 	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
-	// The name of the database to which the table belongs.
+	// The name of the database where the table resides.
 	//
 	// This parameter is required.
 	//
@@ -52,25 +52,25 @@ type ListDataLakeTablebaseInfoRequest struct {
 	//
 	// default
 	DbName *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
-	// The page number.
+	// The page number of the list for paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	Page *int32 `json:"Page,omitempty" xml:"Page,omitempty"`
-	// The number of entries per page.
+	// The number of rows per page for paging in a paged query.
 	//
 	// example:
 	//
 	// 10
 	Rows *int32 `json:"Rows,omitempty" xml:"Rows,omitempty"`
-	// The keyword that is used to search for tables.
+	// The keyword used to search for table names.
 	//
 	// example:
 	//
 	// test
 	SearchKey *string `json:"SearchKey,omitempty" xml:"SearchKey,omitempty"`
-	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//

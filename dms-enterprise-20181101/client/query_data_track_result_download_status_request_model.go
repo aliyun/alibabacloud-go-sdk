@@ -18,7 +18,7 @@ type iQueryDataTrackResultDownloadStatusRequest interface {
 }
 
 type QueryDataTrackResultDownloadStatusRequest struct {
-	// The ID of the download key, which is used to identify the parsing progress of data tracking logs. You can call the DownloadDataTrackResult operation to query the ID of the key.
+	// The download key used to locate the download progress of data tracking log parsing results. You can call the [DownloadDataTrackResult](https://help.aliyun.com/document_detail/2261365.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type QueryDataTrackResultDownloadStatusRequest struct {
 	//
 	// e23dd7ec-a19f-4a69-8eb3-8ffd26e6****
 	DownloadKeyId *string `json:"DownloadKeyId,omitempty" xml:"DownloadKeyId,omitempty"`
-	// The ID of the ticket. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to query the ID of the ticket.
+	// The ID of the ticket. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type QueryDataTrackResultDownloadStatusRequest struct {
 	//
 	// 11****
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the ID of the tenant.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//

@@ -173,7 +173,7 @@ type GetMetaTableColumnResponseBodyColumnList struct {
 	//
 	// example:
 	//
-	// Whether discounts are provided
+	// Are there any promotions?
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// Indicates whether the field can be empty. Valid values:
 	//

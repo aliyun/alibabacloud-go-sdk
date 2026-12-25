@@ -22,29 +22,29 @@ type iGetInstanceResponseBody interface {
 }
 
 type GetInstanceResponseBody struct {
-	// The error code that is returned.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned.
+	// The error message.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The details of the database instance.
+	// The instance details.
 	Instance *GetInstanceResponseBodyInstance `json:"Instance,omitempty" xml:"Instance,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// F6C80B69-3203-56AC-8021-18BA72A6F4E1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: The request was successful.
+	// - **true**: The request is successful.
 	//
 	// - **false**: The request failed.
 	//
@@ -117,107 +117,107 @@ func (s *GetInstanceResponseBody) Validate() error {
 }
 
 type GetInstanceResponseBodyInstance struct {
-	// The name of the database link for the database instance.
+	// The data link name of the instance.
 	//
 	// example:
 	//
 	// test
 	DataLinkName *string `json:"DataLinkName,omitempty" xml:"DataLinkName,omitempty"`
-	// The password that is used to log on to the database.
+	// The password of the database user.
 	//
 	// example:
 	//
 	// ******
 	DatabasePassword *string `json:"DatabasePassword,omitempty" xml:"DatabasePassword,omitempty"`
-	// The account that is used to log on to the database instance.
+	// The username used to log on to the instance.
 	//
 	// example:
 	//
 	// dbuser
 	DatabaseUser *string `json:"DatabaseUser,omitempty" xml:"DatabaseUser,omitempty"`
-	// The ID of the database administrator (DBA) for the database instance.
+	// The ID of the DBA for the instance.
 	//
 	// example:
 	//
 	// 29****
 	DbaId *string `json:"DbaId,omitempty" xml:"DbaId,omitempty"`
-	// The nickname of the DBA for the database instance.
+	// The nickname of the DBA for the instance.
 	//
 	// example:
 	//
 	// dbaname
 	DbaNickName *string `json:"DbaNickName,omitempty" xml:"DbaNickName,omitempty"`
-	// Indicates whether the lock-free schema change feature is enabled for the database instance.
+	// The online DDL configuration of the instance.
 	//
 	// example:
 	//
 	// 0
 	DdlOnline *int32 `json:"DdlOnline,omitempty" xml:"DdlOnline,omitempty"`
-	// The ID of the Elastic Compute Service (ECS) instance on which the database instance is deployed.
+	// The ECS instance ID.
 	//
 	// example:
 	//
 	// i-bp124ldpklqz59y3****
 	EcsInstanceId *string `json:"EcsInstanceId,omitempty" xml:"EcsInstanceId,omitempty"`
-	// The ID of the region in which the database instance resides.
+	// The region to which the instance belongs.
 	//
 	// example:
 	//
 	// cn-beijing
 	EcsRegion *string `json:"EcsRegion,omitempty" xml:"EcsRegion,omitempty"`
-	// The type of the environment to which the database instance belongs. Valid values:
+	// The environment type of the instance. Valid values:
 	//
-	// 	- **product**: production environment
+	// - **product**: Production environment.
 	//
-	// 	- **dev**: development environment
+	// - **dev**: Development environment.
 	//
-	// 	- **pre**: staging environment
+	// - **pre**: Staging environment.
 	//
-	// 	- **test**: test environment
+	// - **test**: Testing environment.
 	//
-	// 	- **sit**: system integration testing (SIT) environment
+	// - **sit**: SIT environment.
 	//
-	// 	- **uat**: user acceptance testing (UAT) environment
+	// - **uat**: UAT environment.
 	//
-	// 	- **pet**: stress testing environment
+	// - **pet**: Stress testing environment.
 	//
-	// 	- **stag**: STAG environment
+	// - **stag**: STAG environment.
 	//
 	// example:
 	//
 	// test
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The timeout period for exporting data from the database instance.
+	// The export timeout period of the instance.
 	//
 	// example:
 	//
 	// 86400
 	ExportTimeout *int32 `json:"ExportTimeout,omitempty" xml:"ExportTimeout,omitempty"`
-	// The host address that is used to connect to the database instance.
+	// The endpoint of the instance.
 	//
 	// example:
 	//
 	// 192.168.XXX.XXX
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The alias of the database instance.
+	// The alias of the instance.
 	//
 	// example:
 	//
-	// test
+	// Test
 	InstanceAlias *string `json:"InstanceAlias,omitempty" xml:"InstanceAlias,omitempty"`
-	// The ID of the database instance.
+	// The instance ID.
 	//
 	// example:
 	//
 	// 188****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The source of the database instance.
+	// The source of the instance.
 	//
 	// example:
 	//
 	// ECS_OWN
 	InstanceSource *string `json:"InstanceSource,omitempty" xml:"InstanceSource,omitempty"`
-	// The type of the database instance.
+	// The database type of the instance.
 	//
 	// example:
 	//
@@ -225,64 +225,73 @@ type GetInstanceResponseBodyInstance struct {
 	InstanceType  *string                                       `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
 	OwnerIdList   *GetInstanceResponseBodyInstanceOwnerIdList   `json:"OwnerIdList,omitempty" xml:"OwnerIdList,omitempty" type:"Struct"`
 	OwnerNameList *GetInstanceResponseBodyInstanceOwnerNameList `json:"OwnerNameList,omitempty" xml:"OwnerNameList,omitempty" type:"Struct"`
-	// The port number that is used to connect to the database instance.
+	// The connection port of the instance.
 	//
 	// example:
 	//
 	// 5432
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The timeout period for querying data in the database instance.
+	// The query timeout period of the instance.
 	//
 	// example:
 	//
 	// 7200
 	QueryTimeout *int32 `json:"QueryTimeout,omitempty" xml:"QueryTimeout,omitempty"`
-	// The ID of the security rule set for the database instance.
+	// The ID of the security rule for the instance.
 	//
 	// example:
 	//
 	// 3****
 	SafeRuleId *string `json:"SafeRuleId,omitempty" xml:"SafeRuleId,omitempty"`
-	// Whether sensitive data protection is enabled.  Valid values:
+	// Specifies whether sensitive data protection is enabled. Valid values:
 	//
-	// - **true**: Enable.
+	// - **true**: Enabled.
 	//
-	// - **false**: Close.
+	// - **false**: Disabled.
 	//
 	// example:
 	//
 	// false
-	SellSitd  *string `json:"SellSitd,omitempty" xml:"SellSitd,omitempty"`
+	SellSitd *string `json:"SellSitd,omitempty" xml:"SellSitd,omitempty"`
+	// Specifies whether security hosting is enabled. Valid values:
+	//
+	// - **true**: Enabled.
+	//
+	// - **false**: Disabled.
+	//
+	// example:
+	//
+	// true
 	SellTrust *string `json:"SellTrust,omitempty" xml:"SellTrust,omitempty"`
-	// The SID of the database instance.
+	// The SID of the instance.
 	//
 	// example:
 	//
 	// test
 	Sid *string `json:"Sid,omitempty" xml:"Sid,omitempty"`
-	// The control mode of the database instance.
+	// The control mode information for the instance.
 	StandardGroup *GetInstanceResponseBodyInstanceStandardGroup `json:"StandardGroup,omitempty" xml:"StandardGroup,omitempty" type:"Struct"`
-	// The status of the database instance. Valid values:
+	// The instance status. Valid values:
 	//
-	// 	- **NORMAL**: normal
+	// - **NORMAL**: Normal.
 	//
-	// 	- **DISABLE**: disabled
+	// - **DISABLE**: Disabled.
 	//
 	// example:
 	//
 	// NORMAL
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// Indicates whether the cross-database query feature is enabled for the database instance. Valid values:
+	// Specifies whether cross-database query is enabled for the instance. Valid values:
 	//
-	// 	- **0**: disabled
+	// - **0**: Disabled.
 	//
-	// 	- **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
 	// 0
 	UseDsql *int32 `json:"UseDsql,omitempty" xml:"UseDsql,omitempty"`
-	// The ID of the virtual private cloud (VPC) to which the database instance belongs.
+	// The ID of the VPC to which the instance belongs.
 	//
 	// example:
 	//
@@ -613,21 +622,21 @@ func (s *GetInstanceResponseBodyInstanceOwnerNameList) Validate() error {
 type GetInstanceResponseBodyInstanceStandardGroup struct {
 	// The type of the control mode. Valid values:
 	//
-	// 	- **COMMON**: Security Collaboration
+	// - **COMMON**: Security collaboration mode.
 	//
-	// 	- **NONE_CONTROL**: Flexible Management
+	// - **NONE_CONTROL**: Free operation mode.
 	//
-	// 	- **STABLE**: Stable Change
+	// - **STABLE**: Stable change mode.
 	//
 	// example:
 	//
 	// NONE_CONTROL
 	GroupMode *string `json:"GroupMode,omitempty" xml:"GroupMode,omitempty"`
-	// The name of the security rule set corresponding to the control mode.
+	// The name of the security rule corresponding to the control mode.
 	//
 	// example:
 	//
-	// test group name
+	// Free operation
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
 }
 

@@ -24,26 +24,44 @@ type iListInventoryJobsRequest interface {
 }
 
 type ListInventoryJobsRequest struct {
+	// The pagination offset. Default value: 0.
+	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"Offset,omitempty" xml:"Offset,omitempty"`
+	// The search keyword. Supports fuzzy match by task ID (numeric or with the task_ prefix) or creator name.
+	//
 	// example:
 	//
 	// task_1001
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
+	// The number of entries to return per page. Default value: 20. Maximum value: 100.
+	//
 	// example:
 	//
 	// 20
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
+	// The field used for sorting.
+	//
 	// example:
 	//
 	// confidence
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
+	// The sort order. Valid values:
+	//
+	// - asc: ascending order
+	//
+	// - desc: descending order
+	//
+	// Default value: desc.
+	//
 	// example:
 	//
 	// desc
 	SortOrder *string `json:"SortOrder,omitempty" xml:"SortOrder,omitempty"`
+	// The task status filter.
+	//
 	// example:
 	//
 	// 1

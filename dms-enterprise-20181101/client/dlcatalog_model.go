@@ -18,14 +18,20 @@ type iDLCatalog interface {
 }
 
 type DLCatalog struct {
+	// Data catalog description.
+	//
 	// example:
 	//
 	// init default catalog
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// Data catalog storage path.
+	//
 	// example:
 	//
 	// oss://xxxx
 	Location *string `json:"Location,omitempty" xml:"Location,omitempty"`
+	// Data catalog name.
+	//
 	// example:
 	//
 	// hive

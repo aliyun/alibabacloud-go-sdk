@@ -22,9 +22,9 @@ type iExecuteScriptRequest interface {
 }
 
 type ExecuteScriptRequest struct {
-  // The ID of the database.
+  // The database ID.
   // 
-  // >  This parameter is equivalent to the DatabaseId parameter in the SearchDatabase, ListDatabases, and GetDatabase operations. You can call one of these operations to obtain the required database ID. For more information, see [SearchDatabase](https://help.aliyun.com/document_detail/141876.html), [ListDatabases](https://help.aliyun.com/document_detail/141873.html), and [GetDatabase](https://help.aliyun.com/document_detail/141869.html).
+  // > This parameter corresponds to the DatabaseId parameter in API operations such as [SearchDatabase](https://help.aliyun.com/document_detail/141876.html), [ListDatabases](https://help.aliyun.com/document_detail/141873.html), and [GetDatabase](https://help.aliyun.com/document_detail/141869.html). You can call these API operations to obtain the database ID.
   // 
   // This parameter is required.
   // 
@@ -40,8 +40,13 @@ type ExecuteScriptRequest struct {
   // 
   // false
   Logic *bool `json:"Logic,omitempty" xml:"Logic,omitempty"`
+  // The Alibaba Cloud account UID of the user who actually calls the API operation. <props="china">For more information, see [Specify the API caller](https://help.aliyun.com/document_detail/2835451.html).
+  // 
+  // example:
+  // 
+  // 21400447956867****
   RealLoginUserUid *string `json:"RealLoginUserUid,omitempty" xml:"RealLoginUserUid,omitempty"`
-  // The SQL statements to be executed. Data query language (DQL) statements, data definition language (DDL) statements, and data manipulation language (DML) statements are supported. The control mode of the instance that you want to query determines whether you can execute DDL and DML statements.
+  // The SQL script to be executed. The script can include DQL, DDL, and DML statements. Whether DDL and DML statements are allowed depends on the security control configuration of the instance.
   // 
   // This parameter is required.
   // 
@@ -49,9 +54,9 @@ type ExecuteScriptRequest struct {
   // 
   // select dt from report_daily
   Script *string `json:"Script,omitempty" xml:"Script,omitempty"`
-  // The ID of the tenant.
+  // The tenant ID.
   // 
-  // >  To obtain the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see [Tenant information](https://help.aliyun.com/document_detail/181330.html).
+  // > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
   // 
   // example:
   // 

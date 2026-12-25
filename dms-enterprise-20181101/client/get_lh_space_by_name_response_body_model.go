@@ -22,21 +22,21 @@ type iGetLhSpaceByNameResponseBody interface {
 }
 
 type GetLhSpaceByNameResponseBody struct {
-	// The error code returned if the request fails.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request fails.
+	// The error message.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The workspace for data warehouse development.
+	// The data warehouse development project workspace.
 	LakehouseSpace *GetLhSpaceByNameResponseBodyLakehouseSpace `json:"LakehouseSpace,omitempty" xml:"LakehouseSpace,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -44,9 +44,9 @@ type GetLhSpaceByNameResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**: The request is successful.
+	// - **true**: The request is successful.
 	//
-	// 	- **false**: The request fails.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
@@ -117,83 +117,83 @@ func (s *GetLhSpaceByNameResponseBody) Validate() error {
 }
 
 type GetLhSpaceByNameResponseBodyLakehouseSpace struct {
-	// The ID of the user who creates the workspace.
+	// The user ID of the project workspace creator.
 	//
 	// example:
 	//
 	// 51***
 	CreatorId *string `json:"CreatorId,omitempty" xml:"CreatorId,omitempty"`
-	// The description of the workspace.
+	// The description of the project workspace.
 	//
 	// example:
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the development database.
+	// The database ID of the development database.
 	//
 	// example:
 	//
 	// 2435****
 	DevDbId *int32 `json:"DevDbId,omitempty" xml:"DevDbId,omitempty"`
-	// The type of the database. Valid values:
+	// The database type. Currently, only the following types are supported:
 	//
-	// 	- **14**: AnalyticDB for MySQL
+	// - **14**: AnalyticDB for MySQL
 	//
-	// 	- **18**: AnalyticDB for PostgreSQL
+	// - **18**: AnalyticDB for PostgreSQL
 	//
 	// example:
 	//
 	// 14
 	DwDbType *string `json:"DwDbType,omitempty" xml:"DwDbType,omitempty"`
-	// The ID of the workspace.
+	// The ID of the project workspace.
 	//
 	// example:
 	//
 	// 1
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Indicates whether the workspace is deleted. Valid values:
+	// Indicates whether the project workspace is deleted. Valid values:
 	//
-	// 	- **true**: The workspace is deleted.
+	// - **true**: The project workspace is deleted.
 	//
-	// 	- **false**: The workspace is not deleted.
+	// - **false**: The project workspace is not deleted.
 	//
 	// example:
 	//
 	// false
 	IsDeleted *bool `json:"IsDeleted,omitempty" xml:"IsDeleted,omitempty"`
-	// The mode in which the workspace runs. Valid values:
+	// The mode of the project workspace. Valid values:
 	//
-	// 	- **0**: basic mode
+	// - **0**: simple mode
 	//
-	// 	- **1**: standard mode
+	// - **1**: standard mode
 	//
 	// example:
 	//
 	// 1
 	Mode *int32 `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The ID of the production database.
+	// The database ID of the production database.
 	//
 	// example:
 	//
 	// 2442****
 	ProdDbId *int32 `json:"ProdDbId,omitempty" xml:"ProdDbId,omitempty"`
-	// The configuration of the workspace. Valid values:
+	// The project workspace configuration. The following configuration items are supported:
 	//
-	// 	- **skipManualRunCheck**: No security rule check is required in the trial run phase.
+	// - **skipManualRunCheck**: Skips security rule checks for trial runs.
 	//
-	// 	- **skipPublishApprove**: No approval is required for publishing and O\\&M.
+	// - **skipPublishApprove**: Skips approval for publishing and O&M operations.
 	//
 	// example:
 	//
-	// {\\"skipManualRunCheck\\":true,\\"skipPublishApprove\\":true}
+	// {\"skipManualRunCheck\":true,\"skipPublishApprove\":true}
 	SpaceConfig *string `json:"SpaceConfig,omitempty" xml:"SpaceConfig,omitempty"`
-	// The name of the workspace.
+	// The name of the project workspace.
 	//
 	// example:
 	//
 	// test_space
 	SpaceName *string `json:"SpaceName,omitempty" xml:"SpaceName,omitempty"`
-	// The ID of the tenant to which the workspace belongs.
+	// The tenant ID of the project workspace.
 	//
 	// example:
 	//

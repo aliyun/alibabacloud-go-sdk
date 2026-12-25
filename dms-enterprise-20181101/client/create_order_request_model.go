@@ -13,6 +13,8 @@ type iCreateOrderRequest interface {
 	GetAttachmentKey() *string
 	SetComment(v string) *CreateOrderRequest
 	GetComment() *string
+	SetParentId(v int64) *CreateOrderRequest
+	GetParentId() *int64
 	SetPluginParam(v map[string]interface{}) *CreateOrderRequest
 	GetPluginParam() map[string]interface{}
 	SetPluginType(v string) *CreateOrderRequest
@@ -26,13 +28,13 @@ type iCreateOrderRequest interface {
 }
 
 type CreateOrderRequest struct {
-	// The key of an attachment that is returned after the attachment is uploaded. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to query the key of the attachment.
+	// The key of the attachment returned after the attachment is uploaded. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
 	// test_AttachmentKey
 	AttachmentKey *string `json:"AttachmentKey,omitempty" xml:"AttachmentKey,omitempty"`
-	// The description of the ticket to be created.
+	// The description of the ticket.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +42,13 @@ type CreateOrderRequest struct {
 	//
 	// test
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The ticket creation parameter. The value is a JSON string. The value of this parameter differs based on the type of the ticket. For more information, see the **PluginParam parameter*	- section in this topic.
+	// The ID of the associated parent ticket.
+	//
+	// example:
+	//
+	// 12***
+	ParentId *int64 `json:"ParentId,omitempty" xml:"ParentId,omitempty"`
+	// The parameters for creating the ticket, in JSON format. The parameter settings vary by ticket type. For more information, see **Supplementary description of PluginParam*	- below the table.
 	//
 	// This parameter is required.
 	//
@@ -48,22 +56,27 @@ type CreateOrderRequest struct {
 	//
 	// {PluginParam_test}
 	PluginParam map[string]interface{} `json:"PluginParam,omitempty" xml:"PluginParam,omitempty"`
-	// The type of the ticket. For more information, see [PluginType parameter](https://help.aliyun.com/document_detail/429109.html).
+	// The ticket type. For valid values, see [PluginType parameter description](https://help.aliyun.com/document_detail/429109.html).
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// DATA_EXPORT
-	PluginType       *string `json:"PluginType,omitempty" xml:"PluginType,omitempty"`
+	PluginType *string `json:"PluginType,omitempty" xml:"PluginType,omitempty"`
+	// The UID of the Alibaba Cloud account of the user who actually calls the API operation.
+	//
+	// example:
+	//
+	// 21400447956867****
 	RealLoginUserUid *string `json:"RealLoginUserUid,omitempty" xml:"RealLoginUserUid,omitempty"`
-	// The IDs of the stakeholders that are involved in the ticket. Separate multiple IDs with commas (,).
+	// The list of user IDs of the stakeholders for the ticket. Separate multiple user IDs with commas (,).
 	//
 	// example:
 	//
 	// user1,user2
 	RelatedUserList *string `json:"RelatedUserList,omitempty" xml:"RelatedUserList,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
@@ -85,6 +98,10 @@ func (s *CreateOrderRequest) GetAttachmentKey() *string {
 
 func (s *CreateOrderRequest) GetComment() *string {
 	return s.Comment
+}
+
+func (s *CreateOrderRequest) GetParentId() *int64 {
+	return s.ParentId
 }
 
 func (s *CreateOrderRequest) GetPluginParam() map[string]interface{} {
@@ -114,6 +131,11 @@ func (s *CreateOrderRequest) SetAttachmentKey(v string) *CreateOrderRequest {
 
 func (s *CreateOrderRequest) SetComment(v string) *CreateOrderRequest {
 	s.Comment = &v
+	return s
+}
+
+func (s *CreateOrderRequest) SetParentId(v int64) *CreateOrderRequest {
+	s.ParentId = &v
 	return s
 }
 

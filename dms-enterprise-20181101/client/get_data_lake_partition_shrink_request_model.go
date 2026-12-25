@@ -26,7 +26,7 @@ type iGetDataLakePartitionShrinkRequest interface {
 }
 
 type GetDataLakePartitionShrinkRequest struct {
-	// The name of the data catalog.
+	// Data catalog name.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type GetDataLakePartitionShrinkRequest struct {
 	//
 	// hive
 	CatalogName *string `json:"CatalogName,omitempty" xml:"CatalogName,omitempty"`
-	// The region where the data lake resides.
+	// Region where the data lake resides.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type GetDataLakePartitionShrinkRequest struct {
 	//
 	// cn-hangzhou
 	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
-	// The database name.
+	// Database name.
 	//
 	// This parameter is required.
 	//
@@ -50,11 +50,11 @@ type GetDataLakePartitionShrinkRequest struct {
 	//
 	// default
 	DbName *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
-	// The values in a partition key column.
+	// List of partition values.
 	//
 	// This parameter is required.
 	PartitionValuesShrink *string `json:"PartitionValues,omitempty" xml:"PartitionValues,omitempty"`
-	// The table name.
+	// Table name.
 	//
 	// This parameter is required.
 	//
@@ -62,15 +62,15 @@ type GetDataLakePartitionShrinkRequest struct {
 	//
 	// test_table
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The ID of the tenant.
+	// Tenant ID.
 	//
-	// > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+	// > Get the tenant ID from your profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//
 	// 3***
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
-	// The workspace ID.
+	// Workspace ID.
 	//
 	// example:
 	//

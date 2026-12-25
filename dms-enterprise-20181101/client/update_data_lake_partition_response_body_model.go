@@ -20,29 +20,29 @@ type iUpdateDataLakePartitionResponseBody interface {
 }
 
 type UpdateDataLakePartitionResponseBody struct {
-	// The error code returned if the request failed.
+	// The error code returned when a request exception occurs.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the request failed.
+	// The error message returned when the call fails.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The request ID. You can use the ID to query logs and troubleshoot issues.
+	// The request ID. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 427688B8-ADFB-4C4E-9D45-EF5C1FD6E23D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Specifies whether the request is successful. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The request is successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//

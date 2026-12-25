@@ -22,21 +22,21 @@ type iGetDataCorrectTaskDetailResponseBody interface {
 }
 
 type GetDataCorrectTaskDetailResponseBody struct {
-	// The details of the data change task.
+	// The execution details of the change task.
 	DataCorrectTaskDetail *GetDataCorrectTaskDetailResponseBodyDataCorrectTaskDetail `json:"DataCorrectTaskDetail,omitempty" xml:"DataCorrectTaskDetail,omitempty" type:"Struct"`
-	// The error code returned if the request failed.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request failed.
+	// The error message.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -113,7 +113,7 @@ func (s *GetDataCorrectTaskDetailResponseBody) Validate() error {
 }
 
 type GetDataCorrectTaskDetailResponseBodyDataCorrectTaskDetail struct {
-	// The number of rows affected by the SQL statement.
+	// The number of affected rows.
 	//
 	// example:
 	//
@@ -131,23 +131,23 @@ type GetDataCorrectTaskDetailResponseBodyDataCorrectTaskDetail struct {
 	//
 	// 1234235
 	DBTaskGroupId *int64 `json:"DBTaskGroupId,omitempty" xml:"DBTaskGroupId,omitempty"`
-	// The state of the SQL task. Valid values:
+	// The status of the SQL task. Valid values:
 	//
-	// 	- **INIT**: The SQL task was initialized.
+	// - **INIT**: The task is initialized.
 	//
-	// 	- **PENDING**: The SQL task waited to be run.
+	// - **PENDING**: The task is waiting to be fetched.
 	//
-	// 	- **BE_SCHEDULED**: The SQL task waited to be scheduled.
+	// - **BE_SCHEDULED**: The task is waiting to be scheduled.
 	//
-	// 	- **FAIL**: The SQL task failed.
+	// - **FAIL**: The task failed.
 	//
-	// 	- **SUCCESS**: The SQL task was successful.
+	// - **SUCCESS**: The task succeeded.
 	//
-	// 	- **PAUSE**: The SQL task was paused.
+	// - **PAUSE**: The task is paused.
 	//
-	// 	- **DELETE**: The SQL task was deleted.
+	// - **DELETE**: The task is deleted.
 	//
-	// 	- **RUNNING**: The SQL task was being run.
+	// - **RUNNING**: The task is running.
 	//
 	// example:
 	//

@@ -22,31 +22,31 @@ type iUpdateStandardGroupResponseBody interface {
 }
 
 type UpdateStandardGroupResponseBody struct {
-	// The error code returned if the request failed.
+	// The error code returned if an exception occurred during the request.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request failed.
+	// The error message returned if the call failed.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The request ID. You can use the request ID to locate logs and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 4E1D2B4D-3E53-4ABC-999D-1D2520B3471A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The information about the security rule set.
+	// The security rule set.
 	StandardGroup *UpdateStandardGroupResponseBodyStandardGroup `json:"StandardGroup,omitempty" xml:"StandardGroup,omitempty" type:"Struct"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The request was successful.
 	//
-	// 	- **false**
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *UpdateStandardGroupResponseBody) Validate() error {
 }
 
 type UpdateStandardGroupResponseBodyStandardGroup struct {
-	// The type of the database for which the security rules are used.
+	// The database type of the security rule service.
 	//
 	// example:
 	//
@@ -127,9 +127,9 @@ type UpdateStandardGroupResponseBodyStandardGroup struct {
 	//
 	// example:
 	//
-	// Production Environment test rules
+	// Production environment test rule
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The security rule set ID.
+	// The ID of the security rule set.
 	//
 	// example:
 	//
@@ -137,11 +137,11 @@ type UpdateStandardGroupResponseBodyStandardGroup struct {
 	GroupId *int64 `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// The control mode. Valid values:
 	//
-	// 	- **NONE_CONTROL**: Flexible Management
+	// - **NONE_CONTROL**: flexible management.
 	//
-	// 	- **STABLE**: Stable Change
+	// - **STABLE**: stable change.
 	//
-	// 	- **COMMON**: Security Collaboration
+	// - **COMMON**: security collaboration.
 	//
 	// example:
 	//

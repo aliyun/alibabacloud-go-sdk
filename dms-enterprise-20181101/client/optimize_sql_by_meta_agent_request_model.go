@@ -38,7 +38,7 @@ type OptimizeSqlByMetaAgentRequest struct {
 	//
 	// example:
 	//
-	// 是否为慢SQL
+	// Whether it is a slow SQL query
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
 	// The SQL statement that you want to analyze.
 	//

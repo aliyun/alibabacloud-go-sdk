@@ -24,36 +24,37 @@ type iListTablesResponseBody interface {
 }
 
 type ListTablesResponseBody struct {
-	// The error code returned.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned.
+	// The error message.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// B16FB618-5E96-4FFD-BB0D-490C890A4030
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates if the request was successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request succeeded.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request failed.
 	//
 	// example:
 	//
 	// true
-	Success   *bool                            `json:"Success,omitempty" xml:"Success,omitempty"`
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The details about the tables.
 	TableList *ListTablesResponseBodyTableList `json:"TableList,omitempty" xml:"TableList,omitempty" type:"Struct"`
-	// The total number of tables that meet the query conditions.
+	// The total number of matching tables.
 	//
 	// example:
 	//

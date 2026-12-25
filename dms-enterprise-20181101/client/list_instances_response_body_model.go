@@ -24,13 +24,13 @@ type iListInstancesResponseBody interface {
 }
 
 type ListInstancesResponseBody struct {
-	// The error code that is returned.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned.
+	// The error message.
 	//
 	// example:
 	//
@@ -43,17 +43,17 @@ type ListInstancesResponseBody struct {
 	//
 	// B4B07137-F6AE-4756-8474-7F92BB6C4E04
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The request is successful.
 	//
-	// 	- **false**
+	// - **false**: The request fails.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of database instances that are returned.
+	// The total number of instances that meet the specified conditions.
 	//
 	// example:
 	//
@@ -193,7 +193,10 @@ type ListInstancesResponseBodyInstanceListInstance struct {
 	StandardGroup    *ListInstancesResponseBodyInstanceListInstanceStandardGroup `json:"StandardGroup,omitempty" xml:"StandardGroup,omitempty" type:"Struct"`
 	State            *string                                                     `json:"State,omitempty" xml:"State,omitempty"`
 	UseDsql          *int32                                                      `json:"UseDsql,omitempty" xml:"UseDsql,omitempty"`
-	VpcId            *string                                                     `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
+	// if can be null:
+	// false
+	UseSsl *int32  `json:"UseSsl,omitempty" xml:"UseSsl,omitempty"`
+	VpcId  *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
 }
 
 func (s ListInstancesResponseBodyInstanceListInstance) String() string {
@@ -306,6 +309,10 @@ func (s *ListInstancesResponseBodyInstanceListInstance) GetState() *string {
 
 func (s *ListInstancesResponseBodyInstanceListInstance) GetUseDsql() *int32 {
 	return s.UseDsql
+}
+
+func (s *ListInstancesResponseBodyInstanceListInstance) GetUseSsl() *int32 {
+	return s.UseSsl
 }
 
 func (s *ListInstancesResponseBodyInstanceListInstance) GetVpcId() *string {
@@ -439,6 +446,11 @@ func (s *ListInstancesResponseBodyInstanceListInstance) SetState(v string) *List
 
 func (s *ListInstancesResponseBodyInstanceListInstance) SetUseDsql(v int32) *ListInstancesResponseBodyInstanceListInstance {
 	s.UseDsql = &v
+	return s
+}
+
+func (s *ListInstancesResponseBodyInstanceListInstance) SetUseSsl(v int32) *ListInstancesResponseBodyInstanceListInstance {
+	s.UseSsl = &v
 	return s
 }
 

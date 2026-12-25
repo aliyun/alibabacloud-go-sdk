@@ -36,7 +36,7 @@ type SearchDatabaseResponseBody struct {
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -45,15 +45,15 @@ type SearchDatabaseResponseBody struct {
 	SearchDatabaseList *SearchDatabaseResponseBodySearchDatabaseList `json:"SearchDatabaseList,omitempty" xml:"SearchDatabaseList,omitempty" type:"Struct"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**: The request is successful.
+	// - **true**: The request is successful.
 	//
-	// 	- **false**: The request fails.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries that meet the specified conditions.
 	//
 	// example:
 	//

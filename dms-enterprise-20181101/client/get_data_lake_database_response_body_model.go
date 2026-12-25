@@ -24,13 +24,13 @@ type iGetDataLakeDatabaseResponseBody interface {
 type GetDataLakeDatabaseResponseBody struct {
 	// The database information.
 	Database *DLDatabase `json:"Database,omitempty" xml:"Database,omitempty"`
-	// The error code returned if the request failed.
+	// The error code.
 	//
 	// example:
 	//
 	// 404
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the request failed.
+	// The error message.
 	//
 	// example:
 	//
@@ -44,9 +44,9 @@ type GetDataLakeDatabaseResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request was successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request failed.
 	//
 	// example:
 	//

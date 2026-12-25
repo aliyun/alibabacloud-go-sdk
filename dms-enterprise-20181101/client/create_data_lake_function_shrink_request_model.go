@@ -32,7 +32,7 @@ type CreateDataLakeFunctionShrinkRequest struct {
 	//
 	// hive
 	CatalogName *string `json:"CatalogName,omitempty" xml:"CatalogName,omitempty"`
-	// The region where the data lake resides.
+	// The region of the data lake.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type CreateDataLakeFunctionShrinkRequest struct {
 	//
 	// cn-hangzhou
 	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// This parameter is required.
 	//
@@ -48,13 +48,13 @@ type CreateDataLakeFunctionShrinkRequest struct {
 	//
 	// default
 	DbName *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
-	// The details about the function.
+	// The details of the function.
 	//
 	// This parameter is required.
 	FunctionInputShrink *string `json:"FunctionInput,omitempty" xml:"FunctionInput,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

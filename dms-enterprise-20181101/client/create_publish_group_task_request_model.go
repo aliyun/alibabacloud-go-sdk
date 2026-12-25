@@ -30,7 +30,7 @@ type CreatePublishGroupTaskRequest struct {
 	//
 	// example:
 	//
-	// 12345
+	// 1860****
 	DbId *int32 `json:"DbId,omitempty" xml:"DbId,omitempty"`
 	// Indicates whether the database is a logical database.
 	//
@@ -48,13 +48,13 @@ type CreatePublishGroupTaskRequest struct {
 	//
 	// example:
 	//
-	// 142435
+	// 34****
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
 	// The time to execute the schema design ticket.
 	//
 	// example:
 	//
-	// 2019-10-10 00:00:00
+	// 2023-10-09 15:24:11
 	PlanTime *string `json:"PlanTime,omitempty" xml:"PlanTime,omitempty"`
 	// The policy to execute the schema design ticket. Valid values:
 	//
@@ -74,7 +74,7 @@ type CreatePublishGroupTaskRequest struct {
 	//
 	// example:
 	//
-	// -1
+	// 10****
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
 }
 

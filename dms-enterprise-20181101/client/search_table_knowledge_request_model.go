@@ -18,19 +18,25 @@ type iSearchTableKnowledgeRequest interface {
 }
 
 type SearchTableKnowledgeRequest struct {
+	// The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the database ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1***
 	DbId *string `json:"DbId,omitempty" xml:"DbId,omitempty"`
+	// The name of the selected model. Only Qwen series models are supported.
+	//
 	// example:
 	//
 	// qwen-plus
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
+	// The user query information.
+	//
 	// example:
 	//
-	// 查看当前的灰度情况
+	// Check the current canary release status
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
 }
 

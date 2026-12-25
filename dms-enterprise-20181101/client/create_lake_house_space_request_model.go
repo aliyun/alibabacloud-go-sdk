@@ -44,9 +44,9 @@ type CreateLakeHouseSpaceRequest struct {
 	DevDbId *string `json:"DevDbId,omitempty" xml:"DevDbId,omitempty"`
 	// The type of the database. Valid values:
 	//
-	// 	- **14**: AnalyticDB for MySQL
+	// - **14**: AnalyticDB for MySQL
 	//
-	// 	- **18**: AnalyticDB for PostgreSQL
+	// - **18**: AnalyticDB for PostgreSQL
 	//
 	// This parameter is required.
 	//
@@ -56,9 +56,9 @@ type CreateLakeHouseSpaceRequest struct {
 	DwDbType *string `json:"DwDbType,omitempty" xml:"DwDbType,omitempty"`
 	// The mode in which the workspace runs. Valid values:
 	//
-	// 	- **0**: basic mode. This mode is unavailable.
+	// - **0**: basic mode. This mode is unavailable.
 	//
-	// 	- **1**: standard mode.
+	// - **1**: standard mode.
 	//
 	// This parameter is required.
 	//
@@ -74,15 +74,15 @@ type CreateLakeHouseSpaceRequest struct {
 	ProdDbId *string `json:"ProdDbId,omitempty" xml:"ProdDbId,omitempty"`
 	// The configuration of the workspace. Valid values:
 	//
-	// 	- **skipManualRunCheck**: No security rule check is required in the trial run phase.
+	// - **skipManualRunCheck**: No security rule check is required in the trial run phase.
 	//
-	// 	- **skipPublishApprove**: No approval is required for publishing and O\\&M.
+	// - **skipPublishApprove**: No approval is required for publishing and O\&M.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// {\\"skipManualRunCheck\\":true,\\"skipPublishApprove\\":true}
+	// {\"skipManualRunCheck\":true,\"skipPublishApprove\":true}
 	SpaceConfig *string `json:"SpaceConfig,omitempty" xml:"SpaceConfig,omitempty"`
 	// The name of the workspace.
 	//

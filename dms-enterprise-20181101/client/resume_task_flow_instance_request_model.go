@@ -20,7 +20,7 @@ type iResumeTaskFlowInstanceRequest interface {
 }
 
 type ResumeTaskFlowInstanceRequest struct {
-	// The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+	// The task flow ID. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type ResumeTaskFlowInstanceRequest struct {
 	//
 	// 11****
 	DagId *int64 `json:"DagId,omitempty" xml:"DagId,omitempty"`
-	// The ID of the execution record of the task flow. You can call the [ListTaskFlowInstance](https://help.aliyun.com/document_detail/424689.html) operation to query the execution record ID.
+	// The ID of the task flow instance. You can call the [ListTaskFlowInstance](https://help.aliyun.com/document_detail/424689.html) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -36,13 +36,13 @@ type ResumeTaskFlowInstanceRequest struct {
 	//
 	// 3****
 	DagInstanceId *int64 `json:"DagInstanceId,omitempty" xml:"DagInstanceId,omitempty"`
-	// The version number of the task flow. You can call the [ListDAGVersions](https://help.aliyun.com/document_detail/424682.html) operation to query the version number.
+	// The version number of the task flow. You can call the [ListDAGVersions](https://help.aliyun.com/document_detail/424682.html) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// []
 	DagVersion *string `json:"DagVersion,omitempty" xml:"DagVersion,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
 	//
 	// example:
 	//

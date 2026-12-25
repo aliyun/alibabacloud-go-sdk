@@ -30,64 +30,69 @@ type iSearchDatabaseRequest interface {
 }
 
 type SearchDatabaseRequest struct {
-	// The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+	// The type of the database. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
 	//
 	// example:
 	//
 	// MYSQL
 	DbType *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
-	// The environment type of the database. For more information, see [Change the environment type of an instance](https://help.aliyun.com/document_detail/163309.html).
+	// The environment type of the database. For more information, see [Instance environments](https://help.aliyun.com/document_detail/163309.html).
 	//
 	// example:
 	//
 	// test
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The number of the page to return.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
-	PageSize         *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The Alibaba Cloud account UID of the user who actually calls the API operation.
+	//
+	// example:
+	//
+	// 21400447956867****
 	RealLoginUserUid *string `json:"RealLoginUserUid,omitempty" xml:"RealLoginUserUid,omitempty"`
-	// The keyword that is used to search for databases.
+	// The keyword used to search for database names.
 	//
 	// example:
 	//
 	// testdb
 	SearchKey *string `json:"SearchKey,omitempty" xml:"SearchKey,omitempty"`
-	// The query range based on permissions. Valid values:
+	// The permission scope. Valid values:
 	//
-	// 	- **HAS_PERMSSION**: searches for databases on which the current user has permissions.
+	// - **HAS_PERMSSION**: Databases on which you have permissions.
 	//
-	// 	- **OWNER**: searches for databases owned by the current user.
+	// - **OWNER**: Databases that you own.
 	//
-	// 	- **MY_FOCUS**: searches for databases that the current user follows.
+	// - **MY_FOCUS**: Databases that you follow.
 	//
-	// 	- **UNKNOWN**: searches for all databases.
+	// - **UNKNOWN**: No limit.
 	//
 	// example:
 	//
 	// HAS_PERMSSION
 	SearchRange *string `json:"SearchRange,omitempty" xml:"SearchRange,omitempty"`
-	// The category of the database. Valid values:
+	// The search target. Valid values:
 	//
-	// 	- **DB**: single database or logical database.
+	// - **DB**: No limit. Physical and logical databases are not distinguished.
 	//
-	// 	- **SINGLE_DB**: single database.
+	// - **SINGLE_DB**: Physical databases.
 	//
-	// 	- **LOGIC_DB**: logical database.
+	// - **LOGIC_DB**: Logical databases.
 	//
 	// example:
 	//
 	// SINGLE_DB
 	SearchTarget *string `json:"SearchTarget,omitempty" xml:"SearchTarget,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//

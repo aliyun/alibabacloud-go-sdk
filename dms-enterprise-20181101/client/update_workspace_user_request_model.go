@@ -18,18 +18,26 @@ type iUpdateWorkspaceUserRequest interface {
 }
 
 type UpdateWorkspaceUserRequest struct {
+	// The DMS user ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123***
 	DmsUserId *string `json:"DmsUserId,omitempty" xml:"DmsUserId,omitempty"`
+	// The IDs of multiple workspace roles, separated by commas. If this parameter is specified, it takes precedence.
+	//
+	// 	Notice: roleId and roleIds cannot both be empty.</notice>
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 11,12
 	RoleIds *string `json:"RoleIds,omitempty" xml:"RoleIds,omitempty"`
+	// The workspace ID.
+	//
 	// This parameter is required.
 	//
 	// example:

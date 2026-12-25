@@ -227,7 +227,9 @@ type GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResources struct {
 	DatabaseInfo *GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesDatabaseInfo `json:"DatabaseInfo,omitempty" xml:"DatabaseInfo,omitempty" type:"Struct"`
 	// The information about the instance.
 	InstanceInfo *GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesInstanceInfo `json:"InstanceInfo,omitempty" xml:"InstanceInfo,omitempty" type:"Struct"`
-	RowInfo      *GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowInfo      `json:"RowInfo,omitempty" xml:"RowInfo,omitempty" type:"Struct"`
+	// Row-level permission request, including detailed information about the affected rows.
+	RowInfo *GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowInfo `json:"RowInfo,omitempty" xml:"RowInfo,omitempty" type:"Struct"`
+	// Row-level permission request; row value information.
 	RowValueInfo *GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowValueInfo `json:"RowValueInfo,omitempty" xml:"RowValueInfo,omitempty" type:"Struct"`
 	// The information about the table.
 	TableInfo *GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesTableInfo `json:"TableInfo,omitempty" xml:"TableInfo,omitempty" type:"Struct"`
@@ -648,13 +650,60 @@ func (s *GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesInstanc
 }
 
 type GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowInfo struct {
+	// Field name.
+	//
+	// example:
+	//
+	// xrxs_xid
 	ColumnName *string `json:"ColumnName,omitempty" xml:"ColumnName,omitempty"`
-	DbId       *int64  `json:"DbId,omitempty" xml:"DbId,omitempty"`
-	Logic      *bool   `json:"Logic,omitempty" xml:"Logic,omitempty"`
-	MatchMode  *string `json:"MatchMode,omitempty" xml:"MatchMode,omitempty"`
-	RowGroupId *int64  `json:"RowGroupId,omitempty" xml:"RowGroupId,omitempty"`
+	// Database ID (DatabaseId). Databases are classified into physical databases and logical databases:
+	//
+	// - Physical database ID: You can invoke the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) API to obtain this value.
+	//
+	// - Logical database ID: You can invoke the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) API to obtain this value.
+	//
+	// example:
+	//
+	// 69256456
+	DbId *int64 `json:"DbId,omitempty" xml:"DbId,omitempty"`
+	// Indicates whether the database is a logical database. Valid values:
+	//
+	// - **true**: Yes
+	//
+	// - **false**: No
+	//
+	// example:
+	//
+	// false
+	Logic *bool `json:"Logic,omitempty" xml:"Logic,omitempty"`
+	// Matching mode. Valid values and their descriptions are as follows:
+	//
+	// - EQ: exact match
+	//
+	// - LIKE: fuzzy matching
+	//
+	// example:
+	//
+	// EQ
+	MatchMode *string `json:"MatchMode,omitempty" xml:"MatchMode,omitempty"`
+	// Row control group ID.
+	//
+	// example:
+	//
+	// 123434
+	RowGroupId *int64 `json:"RowGroupId,omitempty" xml:"RowGroupId,omitempty"`
+	// Database name.
+	//
+	// example:
+	//
+	// testdb003
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	TableName  *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
+	// Table name.
+	//
+	// example:
+	//
+	// ods_qr_dms_vehicleorder_df
+	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
 }
 
 func (s GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowInfo) String() string {
@@ -733,6 +782,11 @@ func (s *GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowInfo
 }
 
 type GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowValueInfo struct {
+	// Row value.
+	//
+	// example:
+	//
+	// test_value
 	RowValue *string `json:"RowValue,omitempty" xml:"RowValue,omitempty"`
 }
 

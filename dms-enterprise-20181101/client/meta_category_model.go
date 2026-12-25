@@ -30,7 +30,7 @@ type iMetaCategory interface {
 }
 
 type MetaCategory struct {
-	// The category ID.
+	// The ID of the category.
 	//
 	// example:
 	//
@@ -42,28 +42,42 @@ type MetaCategory struct {
 	//
 	// 2024-08-13 10:02:02
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The level of the category. This parameter is set to 1 for a root category.
+	// The category level. The root category is 1.
 	//
 	// example:
 	//
 	// 1
-	Depth       *int32  `json:"Depth,omitempty" xml:"Depth,omitempty"`
+	Depth *int32 `json:"Depth,omitempty" xml:"Depth,omitempty"`
+	// The description.
+	//
+	// example:
+	//
+	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the category.
+	// The category name.
 	//
 	// example:
 	//
 	// default
-	Name           *string   `json:"Name,omitempty" xml:"Name,omitempty"`
-	OwnerIds       []*int64  `json:"OwnerIds,omitempty" xml:"OwnerIds,omitempty" type:"Repeated"`
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The user IDs of the owners. Multiple user IDs are separated by commas. You can obtain the UserId value by calling the [GetUser](https://help.aliyun.com/document_detail/147098.html) or [ListUsers](https://help.aliyun.com/document_detail/141938.html) operation.
+	//
+	// >The parameter name for the user ID is UserId.
+	OwnerIds []*int64 `json:"OwnerIds,omitempty" xml:"OwnerIds,omitempty" type:"Repeated"`
+	// The nickname of the owner.
 	OwnerNickNames []*string `json:"OwnerNickNames,omitempty" xml:"OwnerNickNames,omitempty" type:"Repeated"`
-	// The ID of the parent category. This parameter is left empty for a root category.
+	// The parent category ID. This value is empty for the root category.
 	//
 	// example:
 	//
 	// 30000322682
-	ParentCategoryId *int64  `json:"ParentCategoryId,omitempty" xml:"ParentCategoryId,omitempty"`
-	Remark           *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	ParentCategoryId *int64 `json:"ParentCategoryId,omitempty" xml:"ParentCategoryId,omitempty"`
+	// The remarks.
+	//
+	// example:
+	//
+	// asdasdasda
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 }
 
 func (s MetaCategory) String() string {

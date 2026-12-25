@@ -116,7 +116,7 @@ type CreateSQLReviewOrderRequestParam struct {
 	//
 	// example:
 	//
-	// SQL review for xxx
+	// xxx business SQL review
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
 }
 

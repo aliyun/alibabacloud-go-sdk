@@ -129,7 +129,7 @@ type ListEffectiveOrdersResponseBodyOrderSummary struct {
 	//
 	// example:
 	//
-	// dms_pre_public_cn
+	// Subscription
 	CommodityCode *string `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
 	// The type of the service.
 	//

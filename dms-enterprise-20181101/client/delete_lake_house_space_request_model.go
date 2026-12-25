@@ -16,7 +16,7 @@ type iDeleteLakeHouseSpaceRequest interface {
 }
 
 type DeleteLakeHouseSpaceRequest struct {
-	// The ID of the workspace. You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to obtain the workspace ID.
+	// The project space ID. You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type DeleteLakeHouseSpaceRequest struct {
 	//
 	// 24
 	SpaceId *int64 `json:"SpaceId,omitempty" xml:"SpaceId,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
 	//
 	// example:
 	//

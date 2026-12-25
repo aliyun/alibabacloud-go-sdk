@@ -172,7 +172,7 @@ type ListSensitiveDataAuditLogResponseBodySensitiveDataAuditLogList struct {
 	//
 	// example:
 	//
-	// Ticket - 1\\*\\*\\*\\*
+	// Ticket-1****
 	TargetName *string `json:"TargetName,omitempty" xml:"TargetName,omitempty"`
 	// The user ID of the requester.
 	//

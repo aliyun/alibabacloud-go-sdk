@@ -27,7 +27,12 @@ type SkipDataCorrectRowCheckRequest struct {
 	// example:
 	//
 	// 420****
-	OrderId          *int64  `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
+	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
+	// The UID of the Alibaba Cloud account of the user who actually invokes the API.<props="china">For more information, see [Specify an API caller](https://help.aliyun.com/document_detail/2835451.html).
+	//
+	// example:
+	//
+	// 21400447956867****
 	RealLoginUserUid *string `json:"RealLoginUserUid,omitempty" xml:"RealLoginUserUid,omitempty"`
 	// The reason for skipping the verification on the number of rows in the precheck for data change.
 	//
@@ -35,7 +40,7 @@ type SkipDataCorrectRowCheckRequest struct {
 	//
 	// example:
 	//
-	// save test time
+	// Save testing time
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
 	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
 	//

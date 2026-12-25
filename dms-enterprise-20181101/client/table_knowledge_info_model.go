@@ -26,18 +26,43 @@ type iTableKnowledgeInfo interface {
 }
 
 type TableKnowledgeInfo struct {
-	// Table usage instructions, which are not editable in OpenAPI.
+	// The usage instructions for the table.
+	//
+	// example:
+	//
+	// Use order_id to locate orders when querying orders
 	AssetDescription *string `json:"AssetDescription,omitempty" xml:"AssetDescription,omitempty"`
-	// Last modified time.
+	// The last modification time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.
+	//
+	// example:
+	//
+	// 2026-10-22 10:30:00
 	AssetModifiedGmt *string `json:"AssetModifiedGmt,omitempty" xml:"AssetModifiedGmt,omitempty"`
-	// The columns of the table.
+	// The column list information.
 	ColumnList []*ColumnKnowledgeInfo `json:"ColumnList,omitempty" xml:"ColumnList,omitempty" type:"Repeated"`
-	// Table description in the CREAT TABLE statement.
+	// The table description in the table creation statement.
+	//
+	// example:
+	//
+	// Order table
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	Level       *int32  `json:"Level,omitempty" xml:"Level,omitempty"`
-	// Table business description, which can be edited via EditMetaKnowledgeAsset.
+	// The knowledge level. It is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.
+	//
+	// example:
+	//
+	// 5
+	Level *int32 `json:"Level,omitempty" xml:"Level,omitempty"`
+	// The business description of the table, which can be edited by calling EditMetaKnowledgeAsset.
+	//
+	// example:
+	//
+	// Stores order business data
 	Summary *string `json:"Summary,omitempty" xml:"Summary,omitempty"`
 	// The table name.
+	//
+	// example:
+	//
+	// orders
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
 }
 

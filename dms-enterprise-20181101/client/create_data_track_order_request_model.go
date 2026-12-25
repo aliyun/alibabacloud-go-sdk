@@ -26,7 +26,7 @@ type CreateDataTrackOrderRequest struct {
 	//
 	// example:
 	//
-	// test
+	// Business test.
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The parameters of the ticket.
 	//

@@ -28,7 +28,7 @@ type GrantTemplateAuthorityResponseBody struct {
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request failed.
+	// The error message.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type GrantTemplateAuthorityResponseBody struct {
 	//
 	// 34E01EDD-6A16-4CF0-9541-C644D1BE01AA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the permissions on resources were granted to the users by using the permission template.
+	// Indicates whether the permissions were granted successfully.
 	//
 	// example:
 	//
@@ -48,9 +48,9 @@ type GrantTemplateAuthorityResponseBody struct {
 	Result *bool `json:"Result,omitempty" xml:"Result,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- true: The request was successful.
+	// - true: The request was successful.
 	//
-	// 	- false: The request failed.
+	// - false: The request failed.
 	//
 	// example:
 	//

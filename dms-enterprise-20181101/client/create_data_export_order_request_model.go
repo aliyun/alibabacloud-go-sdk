@@ -38,7 +38,7 @@ type CreateDataExportOrderRequest struct {
 	//
 	// example:
 	//
-	// business_test
+	// Business test.
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The ID of the parent ticket.
 	//
@@ -163,7 +163,7 @@ type CreateDataExportOrderRequestPluginParam struct {
 	//
 	// example:
 	//
-	// test
+	// Test
 	Classify *string `json:"Classify,omitempty" xml:"Classify,omitempty"`
 	// The database ID.
 	//
@@ -199,7 +199,7 @@ type CreateDataExportOrderRequestPluginParam struct {
 	//
 	// example:
 	//
-	// Test only, does not affect the business, and does not require verification.
+	// For testing only. It does not affect the business and does not need to be verified.
 	IgnoreAffectRowsReason *string `json:"IgnoreAffectRowsReason,omitempty" xml:"IgnoreAffectRowsReason,omitempty"`
 	// The instance ID.
 	//
@@ -336,13 +336,13 @@ type CreateDataExportOrderRequestPluginParamWatermark struct {
 	//
 	// example:
 	//
-	// test
+	// Test
 	DataWatermark *string `json:"DataWatermark,omitempty" xml:"DataWatermark,omitempty"`
 	// The information to be embedded as a watermark into files.
 	//
 	// example:
 	//
-	// test
+	// Test
 	FileWatermark *string `json:"FileWatermark,omitempty" xml:"FileWatermark,omitempty"`
 	// One or more primary keys or unique keys.
 	Keys []*string `json:"Keys,omitempty" xml:"Keys,omitempty" type:"Repeated"`

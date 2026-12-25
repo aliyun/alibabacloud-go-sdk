@@ -18,18 +18,24 @@ type iConfirmInventoryKnowledgeRequest interface {
 }
 
 type ConfirmInventoryKnowledgeRequest struct {
+	// The ID of the knowledge entity.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 2001
 	EntityId *int64 `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
+	// The ID of the inventory task.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1001
 	JobId *int64 `json:"JobId,omitempty" xml:"JobId,omitempty"`
+	// The knowledge type. Valid values: TABLE, COLUMN, DB, DMS_SQL, DMS_SEG, INCLUDE_SQL, ASSET_DOMAIN_TREE, META_LINEAGE, META_TERM, and DATA_STANDARD.
+	//
 	// This parameter is required.
 	//
 	// example:

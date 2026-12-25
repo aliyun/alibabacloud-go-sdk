@@ -22,31 +22,31 @@ type iGetDataLakePartitionResponseBody interface {
 }
 
 type GetDataLakePartitionResponseBody struct {
-	// The error code that is returned if the request failed.
+	// The error code, returned when the request fails.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the request failed.
+	// The error message returned when the call fails.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The queried partition.
+	// Lakehouse table partition information.
 	Partition *DLPartition `json:"Partition,omitempty" xml:"Partition,omitempty"`
-	// The request ID. You can use the request ID to locate logs and troubleshoot issues.
+	// The request ID, used to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// FE8EE2F1-4880-46BC-A704-5CF63EAF9A04
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call succeeded:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The call succeeded.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

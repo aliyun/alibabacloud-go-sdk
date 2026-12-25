@@ -20,13 +20,13 @@ type iDeleteMetaCategoryResponseBody interface {
 }
 
 type DeleteMetaCategoryResponseBody struct {
-	// The error code returned if the request failed.
+	// The error code returned when an exception occurs.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the request failed.
+	// The error message returned when the call fails.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type DeleteMetaCategoryResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request was successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request failed.
 	//
 	// example:
 	//

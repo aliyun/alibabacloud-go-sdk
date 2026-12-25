@@ -22,27 +22,27 @@ type iGetMetaTableDetailInfoResponseBody interface {
 }
 
 type GetMetaTableDetailInfoResponseBody struct {
-	// The details of the table.
+	// The table details.
 	DetailInfo *GetMetaTableDetailInfoResponseBodyDetailInfo `json:"DetailInfo,omitempty" xml:"DetailInfo,omitempty" type:"Struct"`
-	// The error code returned.
+	// The error code that is returned when an error occurs.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned.
+	// The error message that is returned when an error occurs.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// E881CB2F-DE42-42E5-90EB-8B3173DCB9B9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Specifies whether the request was successful.
 	//
 	// example:
 	//
@@ -113,9 +113,9 @@ func (s *GetMetaTableDetailInfoResponseBody) Validate() error {
 }
 
 type GetMetaTableDetailInfoResponseBodyDetailInfo struct {
-	// The columns in the table.
+	// The column list.
 	ColumnList []*GetMetaTableDetailInfoResponseBodyDetailInfoColumnList `json:"ColumnList,omitempty" xml:"ColumnList,omitempty" type:"Repeated"`
-	// The list of indexes.
+	// The index list.
 	IndexList []*GetMetaTableDetailInfoResponseBodyDetailInfoIndexList `json:"IndexList,omitempty" xml:"IndexList,omitempty" type:"Repeated"`
 }
 
@@ -168,69 +168,69 @@ func (s *GetMetaTableDetailInfoResponseBodyDetailInfo) Validate() error {
 }
 
 type GetMetaTableDetailInfoResponseBodyDetailInfoColumnList struct {
-	// Indicates whether the column is an auto-increment column. Valid values:
+	// Specifies whether the column auto-increments. Valid values:
 	//
-	// 	- true: The column is an auto-increment column.
+	// - `true`: The column auto-increments.
 	//
-	// 	- false: The column is not an auto-increment column.
+	// - `false`: The column does not auto-increment.
 	//
 	// example:
 	//
 	// true
 	AutoIncrement *bool `json:"AutoIncrement,omitempty" xml:"AutoIncrement,omitempty"`
-	// The ID of the column.
+	// The column ID.
 	//
 	// example:
 	//
 	// 191234849
 	ColumnId *string `json:"ColumnId,omitempty" xml:"ColumnId,omitempty"`
-	// The name of the column.
+	// The column name.
 	//
 	// example:
 	//
 	// id
 	ColumnName *string `json:"ColumnName,omitempty" xml:"ColumnName,omitempty"`
-	// The data type of the column. Examples: Bigint, Int, and Varchar.
+	// The data type of the column, such as `Bigint`, `Int`, or `Varchar`.
 	//
 	// example:
 	//
 	// bigint(20) unsigned
 	ColumnType *string `json:"ColumnType,omitempty" xml:"ColumnType,omitempty"`
-	// The length of the field.
+	// The length of the data in the column.
 	//
 	// example:
 	//
 	// 0
 	DataLength *int64 `json:"DataLength,omitempty" xml:"DataLength,omitempty"`
-	// The precision of the field.
+	// The precision of the column, which is the total number of digits in a numeric value.
 	//
 	// example:
 	//
 	// 0
 	DataPrecision *int32 `json:"DataPrecision,omitempty" xml:"DataPrecision,omitempty"`
-	// The scale of the column.
+	// The scale of the column, which is the number of digits to the right of the decimal point.
 	//
 	// example:
 	//
 	// 0
 	DataScale *int32 `json:"DataScale,omitempty" xml:"DataScale,omitempty"`
-	// The description of the column.
+	// The column description.
 	//
 	// example:
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether the column is nullable. Valid values:
+	// Specifies whether the column can contain null values. Valid values:
 	//
-	// 	- true: The column is nullable.
+	// - `true`: The column can contain null values.
 	//
-	// 	- false: The column is not nullable.
+	// - `false`: The column cannot contain null values.
 	//
 	// example:
 	//
 	// false
 	Nullable *bool `json:"Nullable,omitempty" xml:"Nullable,omitempty"`
-	// The position of the field in the table.
+	// The position of the column in the table.
 	//
 	// example:
 	//
@@ -341,31 +341,31 @@ func (s *GetMetaTableDetailInfoResponseBodyDetailInfoColumnList) Validate() erro
 }
 
 type GetMetaTableDetailInfoResponseBodyDetailInfoIndexList struct {
-	// The index column.
+	// A list of index columns.
 	IndexColumns []*string `json:"IndexColumns,omitempty" xml:"IndexColumns,omitempty" type:"Repeated"`
-	// The ID of the index.
+	// The index ID.
 	//
 	// example:
 	//
 	// 123
 	IndexId *string `json:"IndexId,omitempty" xml:"IndexId,omitempty"`
-	// The name of the index.
+	// The index name.
 	//
 	// example:
 	//
 	// PRIMARY
 	IndexName *string `json:"IndexName,omitempty" xml:"IndexName,omitempty"`
-	// The type of the index. Examples: Primary, Unique, and Normal.
+	// The type of index, such as `Primary`, `Unique`, or `Normal`.
 	//
 	// example:
 	//
 	// Primary
 	IndexType *string `json:"IndexType,omitempty" xml:"IndexType,omitempty"`
-	// Indicates whether the index is unique. Valid values:
+	// Specifies whether the index is unique. Valid values:
 	//
-	// 	- true: The index is unique.
+	// - `true`: The index is unique.
 	//
-	// 	- false: The index is not unique.
+	// - `false`: The index is not unique.
 	//
 	// example:
 	//

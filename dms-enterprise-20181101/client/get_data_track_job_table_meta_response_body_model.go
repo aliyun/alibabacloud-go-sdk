@@ -22,13 +22,13 @@ type iGetDataTrackJobTableMetaResponseBody interface {
 }
 
 type GetDataTrackJobTableMetaResponseBody struct {
-	// The error code returned if the request failed.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request failed.
+	// The error message.
 	//
 	// example:
 	//
@@ -42,15 +42,15 @@ type GetDataTrackJobTableMetaResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request was successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The metadata of tables.
+	// The list of table metadata.
 	TableMetaList []*GetDataTrackJobTableMetaResponseBodyTableMetaList `json:"TableMetaList,omitempty" xml:"TableMetaList,omitempty" type:"Repeated"`
 }
 
@@ -121,7 +121,7 @@ func (s *GetDataTrackJobTableMetaResponseBody) Validate() error {
 }
 
 type GetDataTrackJobTableMetaResponseBodyTableMetaList struct {
-	// The information about columns.
+	// The list of columns.
 	Columns []*GetDataTrackJobTableMetaResponseBodyTableMetaListColumns `json:"Columns,omitempty" xml:"Columns,omitempty" type:"Repeated"`
 	// The name of the database.
 	//
@@ -212,9 +212,9 @@ type GetDataTrackJobTableMetaResponseBodyTableMetaListColumns struct {
 	ColumnType *string `json:"ColumnType,omitempty" xml:"ColumnType,omitempty"`
 	// Indicates whether the column is a virtual column. Valid values:
 	//
-	// 	- **true**
+	// - **true**
 	//
-	// 	- **false**
+	// - **false**
 	//
 	// example:
 	//

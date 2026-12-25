@@ -22,16 +22,22 @@ type iGetTableInstructionsResponseBody interface {
 }
 
 type GetTableInstructionsResponseBody struct {
+	// The returned data.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1001
 	Data *TableInstructionsVO `json:"Data,omitempty" xml:"Data,omitempty"`
+	// The error code.
+	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
 	// UnknownError
@@ -42,6 +48,12 @@ type GetTableInstructionsResponseBody struct {
 	//
 	// 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Specifies whether the request is successful. Valid values:
+	//
+	// - **true**: The request is successful.
+	//
+	// - **false**: The request failed.
+	//
 	// example:
 	//
 	// true

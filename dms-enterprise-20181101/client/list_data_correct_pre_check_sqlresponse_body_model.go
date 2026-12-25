@@ -22,31 +22,31 @@ type iListDataCorrectPreCheckSQLResponseBody interface {
 }
 
 type ListDataCorrectPreCheckSQLResponseBody struct {
-	// The error code returned.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned.
+	// The error message.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The precheck information about SQL statements.
+	// The list of SQL statements in the precheck phase.
 	PreCheckSQLList []*ListDataCorrectPreCheckSQLResponseBodyPreCheckSQLList `json:"PreCheckSQLList,omitempty" xml:"PreCheckSQLList,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 31853A2B-DC9D-5B39-8492-D2AC8BCF550E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**: The request is successful.
+	// - **true**: The request was successful.
 	//
-	// 	- **false**: The request fails.
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -139,23 +139,23 @@ type ListDataCorrectPreCheckSQLResponseBodyPreCheckSQLList struct {
 	//
 	// 1930****
 	DbId *int64 `json:"DbId,omitempty" xml:"DbId,omitempty"`
-	// The key that is used to query the details of optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/265977.html) operation to query the details of optimization suggestions based on the key.
+	// The query key for the details of SQL review and optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/265977.html) operation based on this key to query the details of the SQL review and optimization suggestions.
 	//
 	// example:
 	//
 	// b9e771fc6ec247dea6d06a32c777****
 	SQLReviewQueryKey *string `json:"SQLReviewQueryKey,omitempty" xml:"SQLReviewQueryKey,omitempty"`
-	// The review status of the SQL statement. Valid values:
+	// The SQL review status. Valid values:
 	//
-	// 	- **WAITING**: The SQL statement is pending for review.
+	// - **WAITING**: Waiting for review.
 	//
-	// 	- **RUNNING**: The SQL statement is being reviewed.
+	// - **RUNNING**: Reviewing.
 	//
-	// 	- **IGNORE**: The SQL statement review is skipped.
+	// - **IGNORE**: Review ignored.
 	//
-	// 	- **PASS**: The SQL statement passed the review.
+	// - **PASS**: Review passed.
 	//
-	// 	- **BLOCK**: The SQL statement failed the review.
+	// - **BLOCK**: Review failed.
 	//
 	// example:
 	//
@@ -167,7 +167,7 @@ type ListDataCorrectPreCheckSQLResponseBodyPreCheckSQLList struct {
 	//
 	// OPTIMIZE
 	SqlType *string `json:"SqlType,omitempty" xml:"SqlType,omitempty"`
-	// The name of the table whose data is changed.
+	// The names of the tables involved in the data change.
 	//
 	// example:
 	//

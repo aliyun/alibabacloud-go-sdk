@@ -131,7 +131,7 @@ type ListStandardGroupsResponseBodyStandardGroupList struct {
 	//
 	// example:
 	//
-	// test_rule
+	// Finance production environment instance rule
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The ID of the security rule set.
 	//
@@ -155,7 +155,7 @@ type ListStandardGroupsResponseBodyStandardGroupList struct {
 	//
 	// example:
 	//
-	// test_group
+	// Finance-production
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
 	// The ID of the user who queries the security sets.
 	//

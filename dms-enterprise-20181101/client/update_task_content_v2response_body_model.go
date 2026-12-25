@@ -20,13 +20,13 @@ type iUpdateTaskContentV2ResponseBody interface {
 }
 
 type UpdateTaskContentV2ResponseBody struct {
-	// The error code returned if the request failed.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request failed.
+	// The error message.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type UpdateTaskContentV2ResponseBody struct {
 	//
 	// B5FD0BC8-2D90-4478-B8EC-A0E92E0B1773
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request is successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//

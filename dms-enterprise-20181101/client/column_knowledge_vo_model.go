@@ -48,23 +48,145 @@ type iColumnKnowledgeVO interface {
 }
 
 type ColumnKnowledgeVO struct {
-	AssetDescription     *string `json:"AssetDescription,omitempty" xml:"AssetDescription,omitempty"`
-	AssetModifiedGmt     *string `json:"AssetModifiedGmt,omitempty" xml:"AssetModifiedGmt,omitempty"`
-	AutoIncrement        *bool   `json:"AutoIncrement,omitempty" xml:"AutoIncrement,omitempty"`
-	ColumnId             *int64  `json:"ColumnId,omitempty" xml:"ColumnId,omitempty"`
-	ColumnKeyType        *string `json:"ColumnKeyType,omitempty" xml:"ColumnKeyType,omitempty"`
-	ColumnName           *string `json:"ColumnName,omitempty" xml:"ColumnName,omitempty"`
-	ColumnType           *string `json:"ColumnType,omitempty" xml:"ColumnType,omitempty"`
-	Description          *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	HotLevel             *int32  `json:"HotLevel,omitempty" xml:"HotLevel,omitempty"`
-	Level                *int32  `json:"Level,omitempty" xml:"Level,omitempty"`
-	LevelType            *string `json:"LevelType,omitempty" xml:"LevelType,omitempty"`
-	Nullable             *bool   `json:"Nullable,omitempty" xml:"Nullable,omitempty"`
-	Plain                *bool   `json:"Plain,omitempty" xml:"Plain,omitempty"`
-	Position             *int32  `json:"Position,omitempty" xml:"Position,omitempty"`
-	SecurityLevel        *string `json:"SecurityLevel,omitempty" xml:"SecurityLevel,omitempty"`
-	TableId              *int64  `json:"TableId,omitempty" xml:"TableId,omitempty"`
-	Title                *string `json:"Title,omitempty" xml:"Title,omitempty"`
+	// The business knowledge content of the column.
+	//
+	// example:
+	//
+	// Uniquely identifies an order
+	AssetDescription *string `json:"AssetDescription,omitempty" xml:"AssetDescription,omitempty"`
+	// The last modification time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.
+	//
+	// example:
+	//
+	// 2026-10-22 10:30:00
+	AssetModifiedGmt *string `json:"AssetModifiedGmt,omitempty" xml:"AssetModifiedGmt,omitempty"`
+	// Specifies whether the column is auto-incremented. Valid values:
+	//
+	// - true: The column is auto-incremented.
+	//
+	// - false: The column is not auto-incremented.
+	AutoIncrement *bool `json:"AutoIncrement,omitempty" xml:"AutoIncrement,omitempty"`
+	// The ID of the column in DMS.
+	//
+	// example:
+	//
+	// 10001
+	ColumnId *int64 `json:"ColumnId,omitempty" xml:"ColumnId,omitempty"`
+	// The key type of the column. Valid values:
+	//
+	// - PRIMARY: Primary key.
+	//
+	// - UNIQUE: Unique key.
+	//
+	// - INDEX: Index column.
+	//
+	// - FOREIGN: Foreign key.
+	//
+	// If the column has multiple key attributes, the value is returned based on the preceding priority order.
+	//
+	// example:
+	//
+	// PRIMARY
+	ColumnKeyType *string `json:"ColumnKeyType,omitempty" xml:"ColumnKeyType,omitempty"`
+	// The name of the column.
+	//
+	// example:
+	//
+	// order_id
+	ColumnName *string `json:"ColumnName,omitempty" xml:"ColumnName,omitempty"`
+	// The data type of the column, including the length or precision of the type.
+	//
+	// example:
+	//
+	// bigint
+	ColumnType *string `json:"ColumnType,omitempty" xml:"ColumnType,omitempty"`
+	// The column comment in the table creation statement.
+	//
+	// example:
+	//
+	// Order number
+	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The knowledge popularity level. A value of 0 indicates no popularity score. Values from 1 to 5 indicate popularity levels from low to high.
+	//
+	// example:
+	//
+	// 3
+	HotLevel *int32 `json:"HotLevel,omitempty" xml:"HotLevel,omitempty"`
+	// The knowledge level. This level is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.
+	//
+	// example:
+	//
+	// 5
+	Level *int32 `json:"Level,omitempty" xml:"Level,omitempty"`
+	// The knowledge status. Valid values:
+	//
+	// - to_completed: Pending completion.
+	//
+	// - to_verify: Pending verification.
+	//
+	// - verified: Verified.
+	//
+	// - verify_failed: Verification failed.
+	//
+	// - is_delete: Deleted.
+	//
+	// - unlocked: Unlocked.
+	//
+	// - locked: Locked.
+	//
+	// example:
+	//
+	// locked
+	LevelType *string `json:"LevelType,omitempty" xml:"LevelType,omitempty"`
+	// Specifies whether the column allows null values. Valid values:
+	//
+	// - true: Null values are allowed.
+	//
+	// - false: Null values are not allowed.
+	Nullable *bool `json:"Nullable,omitempty" xml:"Nullable,omitempty"`
+	// Specifies whether the current user has plaintext access permissions for the column. Valid values:
+	//
+	// - true: Plaintext access is allowed.
+	//
+	// - false: Plaintext access is not allowed.
+	Plain *bool `json:"Plain,omitempty" xml:"Plain,omitempty"`
+	// The ordinal position of the column in the table definition.
+	//
+	// example:
+	//
+	// 1
+	Position *int32 `json:"Position,omitempty" xml:"Position,omitempty"`
+	// The security level of the column. Valid values:
+	//
+	// - UNKNOWN: Unknown.
+	//
+	// - INNER: Internal.
+	//
+	// - SENSITIVE: Sensitive.
+	//
+	// - CONFIDENTIAL: Confidential.
+	//
+	// example:
+	//
+	// INNER
+	SecurityLevel *string `json:"SecurityLevel,omitempty" xml:"SecurityLevel,omitempty"`
+	// The ID of the table in DMS.
+	//
+	// example:
+	//
+	// 1001
+	TableId *int64 `json:"TableId,omitempty" xml:"TableId,omitempty"`
+	// The Chinese business name of the column.
+	//
+	// example:
+	//
+	// Order number
+	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
+	// The sensitivity level identifier of the column configured by the tenant.
+	//
+	// example:
+	//
+	// S1
 	UserSensitivityLevel *string `json:"UserSensitivityLevel,omitempty" xml:"UserSensitivityLevel,omitempty"`
 }
 

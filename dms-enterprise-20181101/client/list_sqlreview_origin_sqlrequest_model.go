@@ -18,21 +18,21 @@ type iListSQLReviewOriginSQLRequest interface {
 }
 
 type ListSQLReviewOriginSQLRequest struct {
-	// The parameters that are used to filter SQL statements involved in the ticket.
+	// The ticket parameters (filter conditions).
 	OrderActionDetail *ListSQLReviewOriginSQLRequestOrderActionDetail `json:"OrderActionDetail,omitempty" xml:"OrderActionDetail,omitempty" type:"Struct"`
-	// The ID of the SQL review ticket. You can call the [CreateSQLReviewOrder](https://help.aliyun.com/document_detail/257777.html) operation to query the ticket ID.
+	// The ID of the SQL review ticket. You can call the [CreateSQLReviewOrder](https://help.aliyun.com/document_detail/257777.html) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 123321
+	// 903****
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
 	//
 	// example:
 	//
-	// 1
+	// 233***
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
 }
 
@@ -81,45 +81,45 @@ func (s *ListSQLReviewOriginSQLRequest) Validate() error {
 }
 
 type ListSQLReviewOriginSQLRequestOrderActionDetail struct {
-	// The review status of the SQL statement. Valid values:
+	// The check result. Valid values:
 	//
-	// 	- **new**: The SQL statement was waiting to be reviewed.
+	// - **new**: waiting for analysis
 	//
-	// 	- **unknown**: The SQL statement cannot be parsed.
+	// - **unknown**: parsing exception
 	//
-	// 	- **check_not_pass**: The SQL statement failed to pass the review.
+	// - **check_not_pass**: check failed
 	//
-	// 	- **check_pass**: The SQL statement passed the review.
+	// - **check_pass**: check passed
 	//
-	// 	- **force_pass**: The SQL statement passed the manual review.
+	// - **force_pass**: manually approved
 	//
-	// 	- **force_not_pass**: The SQL statement failed to pass the manual review.
+	// - **force_not_pass**: manually rejected
 	//
 	// example:
 	//
 	// check_not_pass
 	CheckStatusResult *string `json:"CheckStatusResult,omitempty" xml:"CheckStatusResult,omitempty"`
-	// The ID of the file that contains the SQL statements to be reviewed.
+	// The ID of the reviewed file.
 	//
 	// example:
 	//
-	// 123345
+	// 85****
 	FileId *int64 `json:"FileId,omitempty" xml:"FileId,omitempty"`
-	// The pagination information.
+	// The pagination parameters.
 	Page *ListSQLReviewOriginSQLRequestOrderActionDetailPage `json:"Page,omitempty" xml:"Page,omitempty" type:"Struct"`
-	// The optimization suggestion for the SQL statement. Valid values:
+	// The SQL review optimization suggestions. Valid values:
 	//
-	// 	- **MUST_IMPROVE**: The SQL statement must be optimized.
+	// - **MUST_IMPROVE**: must be improved
 	//
-	// 	- **POTENTIAL_ISSUE**: The SQL statement contains potential issues.
+	// - **POTENTIAL_ISSUE**: potential issue
 	//
-	// 	- **SUGGEST_IMPROVE**: We recommend that you optimize the SQL statement.
+	// - **SUGGEST_IMPROVE**: suggested improvement
 	//
-	// 	- **USE_DMS_TOOLKIT**: We recommend that you change schemas without locking tables.
+	// - **USE_DMS_TOOLKIT**: use lock-free structure change
 	//
-	// 	- **USE_DMS_DML_UNLOCK**: We recommend that you change data without locking tables.
+	// - **USE_DMS_DML_UNLOCK**: use lock-free data change
 	//
-	// 	- **TABLE_INDEX_SUGGEST**: We recommend that you optimize indexes for the SQL statement.
+	// - **TABLE_INDEX_SUGGEST**: index recommendation
 	//
 	// example:
 	//
@@ -181,13 +181,13 @@ func (s *ListSQLReviewOriginSQLRequestOrderActionDetail) Validate() error {
 }
 
 type ListSQLReviewOriginSQLRequestOrderActionDetailPage struct {
-	// The page number.
+	// The number of the page to return.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries to return on each page.
 	//
 	// example:
 	//

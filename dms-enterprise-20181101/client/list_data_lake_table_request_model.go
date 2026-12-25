@@ -38,7 +38,7 @@ type ListDataLakeTableRequest struct {
 	//
 	// hive
 	CatalogName *string `json:"CatalogName,omitempty" xml:"CatalogName,omitempty"`
-	// The region where the data lake resides.
+	// The region of the data lake.
 	//
 	// This parameter is required.
 	//
@@ -49,7 +49,7 @@ type ListDataLakeTableRequest struct {
 	//
 	// cn-hangzhou
 	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// This parameter is required.
 	//
@@ -57,23 +57,23 @@ type ListDataLakeTableRequest struct {
 	//
 	// default
 	DbName *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
-	// The number of records per page. Valid values: 1 to 100.
+	// The number of entries per page. Maximum value: 100.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+	// The token used to retrieve the next page of results. Valid values:
 	//
-	// 	- If **NextToken*	- is empty, there is no next page.
+	// - If **NextToken*	- is empty, no more results are available.
 	//
-	// 	- If a value of **NextToken*	- is returned, it indicates the token that is used for the next query.
+	// - If **NextToken*	- is returned, the value is the token used to start the next query.
 	//
 	// example:
 	//
 	// f056501ada12c1cc
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The regular expression that is used to match the names of metadata tables.
+	// The name of the metadata table. Regular expression matching is supported.
 	//
 	// example:
 	//
@@ -81,23 +81,23 @@ type ListDataLakeTableRequest struct {
 	TableNamePattern *string `json:"TableNamePattern,omitempty" xml:"TableNamePattern,omitempty"`
 	// The type of the data table. Valid values:
 	//
-	// 	- MANAGED_TABLE
+	// - MANAGED_TABLE: internal table.
 	//
-	// 	- EXTERNAL_TABLE
+	// - EXTERNAL_TABLE: external table.
 	//
-	// 	- VIRTUAL_VIEW
+	// - VIRTUAL_VIEW: virtual view.
 	//
-	// 	- INDEX_TABLE
+	// - INDEX_TABLE: index table.
 	//
-	// 	- MATERIALIZED_VIEW
+	// - MATERIALIZED_VIEW: materialized view.
 	//
 	// example:
 	//
 	// MANAGED_TABLE
 	TableType *string `json:"TableType,omitempty" xml:"TableType,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

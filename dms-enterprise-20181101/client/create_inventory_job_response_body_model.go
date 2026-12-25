@@ -22,14 +22,20 @@ type iCreateInventoryJobResponseBody interface {
 }
 
 type CreateInventoryJobResponseBody struct {
+	// The ID of the inventory task.
+	//
 	// example:
 	//
 	// 1001
 	Data *int64 `json:"Data,omitempty" xml:"Data,omitempty"`
+	// The error code.
+	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
 	// UnknownError
@@ -40,6 +46,12 @@ type CreateInventoryJobResponseBody struct {
 	//
 	// 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful. Valid values:
+	//
+	// - **true**: The request is successful.
+	//
+	// - **false**: The request fails.
+	//
 	// example:
 	//
 	// true

@@ -22,13 +22,13 @@ type iPublishAndDeployTaskFlowResponseBody interface {
 }
 
 type PublishAndDeployTaskFlowResponseBody struct {
-	// The ID of the deployment record.
+	// The deployment record ID.
 	//
 	// example:
 	//
-	// 12**
+	// 61***
 	DeployId *int64 `json:"DeployId,omitempty" xml:"DeployId,omitempty"`
-	// The error code returned if the request failed.
+	// The error code.
 	//
 	// example:
 	//
@@ -40,17 +40,17 @@ type PublishAndDeployTaskFlowResponseBody struct {
 	//
 	// Unknown server error
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request. You can use the ID to query logs and troubleshoot issues.
+	// The request ID. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
-	// 64E26249-B61F-51C6-B6DF-47EFF50128CC
+	// A7160423-2A83-592B-97E2-D8AE7B11C520
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request was successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request failed.
 	//
 	// example:
 	//

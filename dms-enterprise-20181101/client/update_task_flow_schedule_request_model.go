@@ -32,13 +32,13 @@ type iUpdateTaskFlowScheduleRequest interface {
 }
 
 type UpdateTaskFlowScheduleRequest struct {
-	// The start of the time range for scheduling.
+	// The start time of timed scheduling. The task flow is not scheduled before this point in time.
 	//
 	// example:
 	//
 	// CronBeginDate_test
 	CronBeginDate *string `json:"CronBeginDate,omitempty" xml:"CronBeginDate,omitempty"`
-	// The end of the time range for scheduling.
+	// The end time of timed scheduling. The task flow is not scheduled after this point in time.
 	//
 	// example:
 	//
@@ -50,23 +50,21 @@ type UpdateTaskFlowScheduleRequest struct {
 	//
 	// CronStr_test
 	CronStr *string `json:"CronStr,omitempty" xml:"CronStr,omitempty"`
-	// The type of the scheduling cycle. Valid values:
+	// The scheduling cycle type. Valid values:
 	//
-	// 	- **MINUTE**: scheduling by minute
+	// - **HOUR**: hourly scheduling
 	//
-	// 	- **HOUR**: scheduling by hour
+	// - **DAY**: daily scheduling
 	//
-	// 	- **DAY**: scheduling by day
+	// - **WEEK**: weekly scheduling
 	//
-	// 	- **WEEK**: scheduling by week
-	//
-	// 	- **MONTH**: scheduling by month
+	// - **MONTH**: monthly scheduling
 	//
 	// example:
 	//
 	// HOUR
 	CronType *string `json:"CronType,omitempty" xml:"CronType,omitempty"`
-	// The ID of the task flow.
+	// The task flow ID, which is the unique identifier of the task flow.
 	//
 	// This parameter is required.
 	//
@@ -74,7 +72,7 @@ type UpdateTaskFlowScheduleRequest struct {
 	//
 	// 7***
 	DagId *int64 `json:"DagId,omitempty" xml:"DagId,omitempty"`
-	// The event scheduling configuration. The value of this parameter is a JSON string.
+	// The event scheduling configuration in JSON string format.
 	//
 	// This parameter is required.
 	//
@@ -82,37 +80,37 @@ type UpdateTaskFlowScheduleRequest struct {
 	//
 	// ScheduleParam_test
 	ScheduleParam *string `json:"ScheduleParam,omitempty" xml:"ScheduleParam,omitempty"`
-	// Specifies whether to enable scheduling. Valid values:
+	// Specifies whether to enable scheduling.
 	//
-	// 	- **Enable**
+	// - **true**
 	//
-	// 	- **Disable**
+	// - **false**
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Disable
+	// false
 	ScheduleSwitch *bool `json:"ScheduleSwitch,omitempty" xml:"ScheduleSwitch,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > : To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+	// > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//
 	// 3***
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
-	// The time zone. The default time zone is UTC+8 (Asia/Shanghai).
+	// The time zone setting. Default value: Asia/Shanghai (UTC+8).
 	//
 	// example:
 	//
 	// Asia/Shanghai
 	TimeZoneId *string `json:"TimeZoneId,omitempty" xml:"TimeZoneId,omitempty"`
-	// The mode in which the task flow is triggered. Valid values:
+	// The trigger type. Valid values:
 	//
-	// 	- **Cron**: The task flow is triggered based on timed scheduling.
+	// - **Cron**: timed scheduling
 	//
-	// 	- **Event**: The task flow is triggered by events.
+	// - **Event**: event-triggered
 	//
 	// This parameter is required.
 	//

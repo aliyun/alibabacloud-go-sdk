@@ -32,7 +32,7 @@ type iMetaCategoryTableEntity interface {
 }
 
 type MetaCategoryTableEntity struct {
-	// For PostgreSQL-compatible databases, specify the database name.
+	// The catalog name. For PostgreSQL databases, this parameter represents the database name.
 	//
 	// example:
 	//
@@ -42,39 +42,39 @@ type MetaCategoryTableEntity struct {
 	//
 	// example:
 	//
-	// FC-1D123DF554A45AAB
+	// 30000254257
 	CategoryId *int64 `json:"CategoryId,omitempty" xml:"CategoryId,omitempty"`
-	// The name that is used to search for the database.
+	// The database search name.
 	//
 	// example:
 	//
 	// xxx@yyy.zzz
 	DatabaseSearchName *string `json:"DatabaseSearchName,omitempty" xml:"DatabaseSearchName,omitempty"`
-	// The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to query the ID of a physical database and the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) operation to query the ID of a logical database.
+	// The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the ID of a physical database, or call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) operation to obtain the ID of a logical database.
 	//
-	// > The value of DatabaseId is that of DbId.
+	// >The value of DatabaseId is the same as the value of DbId.
 	//
 	// example:
 	//
 	// 123***
 	DbId *int32 `json:"DbId,omitempty" xml:"DbId,omitempty"`
-	// The type of the database. Valid values include but are not limited to:
+	// The database type. Valid values include but are not limited to:
 	//
-	// 	- **MySQL**
+	// - **MySQL**
 	//
-	// 	- **SQLServer**
+	// - **SQLServer**
 	//
-	// 	- **PostgreSQL**
+	// - **PostgreSQL**
 	//
-	// 	- **Oracle**
+	// - **Oracle**
 	//
-	// 	- **DRDS**
+	// - **DRDS**
 	//
-	// 	- **OceanBase**
+	// - **OceanBase**
 	//
-	// 	- **Mongo**
+	// - **Mongo**
 	//
-	// 	- **Redis**
+	// - **Redis**
 	//
 	// example:
 	//
@@ -86,27 +86,27 @@ type MetaCategoryTableEntity struct {
 	//
 	// ga_platform_alb
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the instance. You can call the [ListInstances](https://help.aliyun.com/document_detail/141936.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to query the instance ID.
+	// The instance ID. You can call the [ListInstances](https://help.aliyun.com/document_detail/141936.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
 	// 174****
 	InstanceId *int32 `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Database name (for PostgreSQL-compatible databases, specify the schema name). You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to query the name of the database.
+	// The database name. For PostgreSQL databases, this parameter represents the schema name. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the value of this parameter.
 	//
-	// > You can also call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to query the SchemaName of a physical database or call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) operation to query the SchemaName of a logical database.
+	// >You can also call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the SchemaName value of a physical database, or call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) operation to obtain the SchemaName value of a logical database.
 	//
 	// example:
 	//
 	// test_schema
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	// The name of the table.
+	// The table name.
 	//
 	// example:
 	//
 	// test_table
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The schema name of the table, which is required only for SQL Server instances.
+	// The table schema name. This parameter applies only to SQL Server, where it represents the schema name.
 	//
 	// example:
 	//

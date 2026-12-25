@@ -20,13 +20,13 @@ type iAddTableToCategoryResponseBody interface {
 }
 
 type AddTableToCategoryResponseBody struct {
-	// The error code that is returned if the request failed.
+	// The error code returned if the call fails.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the request failed.
+	// The error message returned if the call fails.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type AddTableToCategoryResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request was successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request failed.
 	//
 	// example:
 	//

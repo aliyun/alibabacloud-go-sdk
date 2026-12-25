@@ -22,21 +22,21 @@ type iCreateDataImportOrderResponseBody interface {
 }
 
 type CreateDataImportOrderResponseBody struct {
-	// The ID of the ticket.
+	// The ticket creation result.
 	CreateOrderResult []*int64 `json:"CreateOrderResult,omitempty" xml:"CreateOrderResult,omitempty" type:"Repeated"`
-	// The error code returned if the request fails.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request fails.
+	// The error message.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -44,9 +44,9 @@ type CreateDataImportOrderResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**: The request is successful.
+	// - **true**: The request is successful.
 	//
-	// 	- **false**: The request fails.
+	// - **false**: The request fails.
 	//
 	// example:
 	//

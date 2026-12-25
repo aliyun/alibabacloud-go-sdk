@@ -22,35 +22,35 @@ type iCreateDataLakeTableResponseBody interface {
 }
 
 type CreateDataLakeTableResponseBody struct {
-	// The error code returned if the request failed.
+	// The error code returned when an exception occurs.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the request failed.
+	// The error message returned when the call fails.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request. You can use the request ID to locate logs and troubleshoot issues.
+	// The request ID. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 7FAD400F-7A5C-4193-8F9A-39D86C4F0231
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request is successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The information about the table.
+	// The details of the table.
 	Table *DLTable `json:"Table,omitempty" xml:"Table,omitempty"`
 }
 

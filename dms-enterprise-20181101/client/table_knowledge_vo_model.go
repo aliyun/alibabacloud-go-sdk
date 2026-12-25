@@ -54,27 +54,146 @@ type iTableKnowledgeVO interface {
 }
 
 type TableKnowledgeVO struct {
-	AssetCreatedGmt  *string `json:"AssetCreatedGmt,omitempty" xml:"AssetCreatedGmt,omitempty"`
+	// The creation time of the business knowledge. The format is yyyy-MM-dd HH:mm:ss.
+	//
+	// example:
+	//
+	// 2026-10-22 10:00:00
+	AssetCreatedGmt *string `json:"AssetCreatedGmt,omitempty" xml:"AssetCreatedGmt,omitempty"`
+	// The business knowledge content of the table.
+	//
+	// example:
+	//
+	// Stores orders and their associated business information
 	AssetDescription *string `json:"AssetDescription,omitempty" xml:"AssetDescription,omitempty"`
+	// The last modification time of the business knowledge. The format is yyyy-MM-dd HH:mm:ss.
+	//
+	// example:
+	//
+	// 2026-10-22 10:30:00
 	AssetModifiedGmt *string `json:"AssetModifiedGmt,omitempty" xml:"AssetModifiedGmt,omitempty"`
-	DbId             *int32  `json:"DbId,omitempty" xml:"DbId,omitempty"`
-	DbName           *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
-	DbType           *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
-	Description      *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	EnvType          *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	HotLevel         *int32  `json:"HotLevel,omitempty" xml:"HotLevel,omitempty"`
-	InstanceId       *int32  `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	InstanceName     *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	Level            *int32  `json:"Level,omitempty" xml:"Level,omitempty"`
-	LevelType        *string `json:"LevelType,omitempty" xml:"LevelType,omitempty"`
-	Logic            *bool   `json:"Logic,omitempty" xml:"Logic,omitempty"`
-	NumRows          *int64  `json:"NumRows,omitempty" xml:"NumRows,omitempty"`
-	SchemaName       *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	Size             *int64  `json:"Size,omitempty" xml:"Size,omitempty"`
-	Summary          *string `json:"Summary,omitempty" xml:"Summary,omitempty"`
-	TableId          *int64  `json:"TableId,omitempty" xml:"TableId,omitempty"`
-	TableName        *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	Title            *string `json:"Title,omitempty" xml:"Title,omitempty"`
+	// The database ID in DMS.
+	//
+	// example:
+	//
+	// 101
+	DbId *int32 `json:"DbId,omitempty" xml:"DbId,omitempty"`
+	// The database name.
+	//
+	// example:
+	//
+	// business_db
+	DbName *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
+	// The database type. For example, mysql indicates MySQL.
+	//
+	// example:
+	//
+	// mysql
+	DbType *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
+	// The table comment in the CREATE TABLE statement.
+	//
+	// example:
+	//
+	// Order table
+	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The environment type of the instance.
+	//
+	// example:
+	//
+	// product
+	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
+	// The knowledge popularity level. A value of 0 indicates that no popularity score is available. Values from 1 to 5 indicate popularity levels from low to high.
+	//
+	// example:
+	//
+	// 3
+	HotLevel *int32 `json:"HotLevel,omitempty" xml:"HotLevel,omitempty"`
+	// The instance ID in DMS.
+	//
+	// example:
+	//
+	// 10
+	InstanceId *int32 `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The instance name.
+	//
+	// example:
+	//
+	// Business database instance
+	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
+	// The knowledge level. This parameter is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.
+	//
+	// example:
+	//
+	// 5
+	Level *int32 `json:"Level,omitempty" xml:"Level,omitempty"`
+	// The knowledge status. Valid values:
+	//
+	// - to_completed: To be supplemented.
+	//
+	// - to_verify: To be verified.
+	//
+	// - verified: Verified.
+	//
+	// - verify_failed: Verification failed.
+	//
+	// - is_delete: Deleted.
+	//
+	// - unlocked: Unlocked.
+	//
+	// - locked: Locked.
+	//
+	// example:
+	//
+	// locked
+	LevelType *string `json:"LevelType,omitempty" xml:"LevelType,omitempty"`
+	// Specifies whether the table is a logical table. Valid values:
+	//
+	// - true: The table is a logical table.
+	//
+	// - false: The table is a physical table.
+	Logic *bool `json:"Logic,omitempty" xml:"Logic,omitempty"`
+	// The number of rows in the table.
+	//
+	// example:
+	//
+	// 10000
+	NumRows *int64 `json:"NumRows,omitempty" xml:"NumRows,omitempty"`
+	// The schema name of the database.
+	//
+	// example:
+	//
+	// business_db
+	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
+	// The storage capacity of the table. Unit: MB.
+	//
+	// example:
+	//
+	// 128
+	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
+	// The summary of the business knowledge for the table.
+	//
+	// example:
+	//
+	// Order business data
+	Summary *string `json:"Summary,omitempty" xml:"Summary,omitempty"`
+	// The table ID in DMS.
+	//
+	// example:
+	//
+	// 1001
+	TableId *int64 `json:"TableId,omitempty" xml:"TableId,omitempty"`
+	// The table name.
+	//
+	// example:
+	//
+	// orders
+	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
+	// The business title of the table.
+	//
+	// example:
+	//
+	// Order information
+	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 
 func (s TableKnowledgeVO) String() string {

@@ -26,7 +26,7 @@ type iListTablesRequest interface {
 }
 
 type ListTablesRequest struct {
-	// The ID of the physical database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the ID of the physical database.
+	// The ID of the physical database. You can obtain this ID by calling [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html).
 	//
 	// This parameter is required.
 	//
@@ -40,30 +40,35 @@ type ListTablesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
-	PageSize         *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the user that calls the API.
+	//
+	// example:
+	//
+	// 1234
 	RealLoginUserUid *string `json:"RealLoginUserUid,omitempty" xml:"RealLoginUserUid,omitempty"`
-	// Specifies whether to return the GUID of a table. Valid values:
+	// Specifies whether to return the globally unique identifier (GUID) of the table. Valid values:
 	//
-	// 	- **true**: returns the GUID of a table.
+	// - **true**: Returns the GUID of the table.
 	//
-	// 	- **false**: does not return the GUID of a table.
+	// - **false**: Does not return the GUID of the table.
 	//
 	// example:
 	//
 	// true
 	ReturnGuid *bool `json:"ReturnGuid,omitempty" xml:"ReturnGuid,omitempty"`
-	// The name used to search for tables. Fuzzy search is supported.
+	// The keyword for a fuzzy search on table names.
 	//
 	// example:
 	//
 	// test
 	SearchName *string `json:"SearchName,omitempty" xml:"SearchName,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+	// The tenant ID. You can obtain this ID by calling [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html).
 	//
 	// example:
 	//

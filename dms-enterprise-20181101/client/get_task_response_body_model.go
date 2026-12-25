@@ -127,7 +127,7 @@ type GetTaskResponseBodyTask struct {
 	//
 	// example:
 	//
-	// {"{\\"x\\":0,\\"y\\":0,\\"layoutType\\":\\"Horizontal\\"}",  "id": 51***}
+	// {"{\"x\":0,\"y\":0,\"layoutType\":\"Horizontal\"}",  "id": 51***}
 	GraphParam *string `json:"GraphParam,omitempty" xml:"GraphParam,omitempty"`
 	// The advanced configuration for the node.
 	NodeConfig *string `json:"NodeConfig,omitempty" xml:"NodeConfig,omitempty"`
@@ -135,7 +135,7 @@ type GetTaskResponseBodyTask struct {
 	//
 	// example:
 	//
-	// {\\"dbList\\":[{\\"instanceId\\":177****}"   }
+	// {\"dbList\":[{\"instanceId\":177****}"   }
 	NodeContent *string `json:"NodeContent,omitempty" xml:"NodeContent,omitempty"`
 	// The name of the node.
 	//
@@ -159,7 +159,7 @@ type GetTaskResponseBodyTask struct {
 	//
 	// example:
 	//
-	// {\\"variables\\":[{\\"name\\":\\"Today\\",\\"pattern\\":\\"yyyy-MM-dd|+1d\\"}]}
+	// {\"variables\":[{\"name\":\"Today\",\"pattern\":\"yyyy-MM-dd|+1d\"}]}
 	TimeVariables *string `json:"TimeVariables,omitempty" xml:"TimeVariables,omitempty"`
 }
 

@@ -22,7 +22,7 @@ type iEditMetaKnowledgeAssetRequest interface {
 }
 
 type EditMetaKnowledgeAssetRequest struct {
-  // Business knowledge content edited by users.
+  // The business knowledge content edited by the user.
   // 
   // This parameter is required.
   // 
@@ -30,13 +30,13 @@ type EditMetaKnowledgeAssetRequest struct {
   // 
   // test
   AssetDescription *string `json:"AssetDescription,omitempty" xml:"AssetDescription,omitempty"`
-  // The name of the field. This parameter is used when the edited content is a field.
+  // The column name. This parameter is used when the content to be edited is a column.
   // 
   // example:
   // 
   // test_column
   ColumnName *string `json:"ColumnName,omitempty" xml:"ColumnName,omitempty"`
-  // The ID of the physical database. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the ID.
+  // The physical database ID. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain this value.
   // 
   // This parameter is required.
   // 
@@ -44,7 +44,7 @@ type EditMetaKnowledgeAssetRequest struct {
   // 
   // 1930****
   DbId *int32 `json:"DbId,omitempty" xml:"DbId,omitempty"`
-  // The name of the table.
+  // The table name.
   // 
   // This parameter is required.
   // 
@@ -52,7 +52,7 @@ type EditMetaKnowledgeAssetRequest struct {
   // 
   // table_name
   TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-  // The schema name of the table, which is required only for SQL Server instances.
+  // The table schema name. This parameter is passed as the schema name only for SQL Server.
   // 
   // example:
   // 

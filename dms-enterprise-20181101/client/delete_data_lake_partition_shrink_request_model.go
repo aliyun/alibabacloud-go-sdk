@@ -44,7 +44,7 @@ type DeleteDataLakePartitionShrinkRequest struct {
 	//
 	// cn-hangzhou
 	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
-	// The name of the database that you want to query.
+	// The name of the database.
 	//
 	// This parameter is required.
 	//
@@ -52,17 +52,17 @@ type DeleteDataLakePartitionShrinkRequest struct {
 	//
 	// default
 	DbName *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
-	// Specifies whether to ignore the exception if the partition that you want to delete does not exist.
+	// Specifies whether to ignore the exception if the partition to be deleted does not exist.
 	//
 	// example:
 	//
 	// true
 	IfExists *bool `json:"IfExists,omitempty" xml:"IfExists,omitempty"`
-	// The values in a partition key column.
+	// The list of partition values.
 	//
 	// This parameter is required.
 	PartitionValuesShrink *string `json:"PartitionValues,omitempty" xml:"PartitionValues,omitempty"`
-	// The table name.
+	// The name of the table.
 	//
 	// This parameter is required.
 	//
@@ -70,9 +70,9 @@ type DeleteDataLakePartitionShrinkRequest struct {
 	//
 	// table_name
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

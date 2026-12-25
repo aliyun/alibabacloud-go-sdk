@@ -24,11 +24,11 @@ type iListAuthorizedUsersForDatabaseRequest interface {
 }
 
 type ListAuthorizedUsersForDatabaseRequest struct {
-	// The database ID. The database can be a physical database or a logical database.
+	// The database ID. Databases are classified into physical and logical databases:
 	//
-	// 	- To query the ID of a physical database, call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation.
+	// - Physical database ID: Call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the value of this parameter.
 	//
-	// 	- To query the ID of a logical database, call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation.
+	// - Logical database ID: Call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -38,9 +38,9 @@ type ListAuthorizedUsersForDatabaseRequest struct {
 	DbId *string `json:"DbId,omitempty" xml:"DbId,omitempty"`
 	// Specifies whether the database is a logical database. Valid values:
 	//
-	// 	- **true.**: The database is a logical database
+	// - **true**: The database is a logical database.
 	//
-	// 	- **false**: The database is a physical database.
+	// - **false**: The database is a physical database.
 	//
 	// example:
 	//
@@ -52,21 +52,21 @@ type ListAuthorizedUsersForDatabaseRequest struct {
 	//
 	// 1
 	PageNumber *string `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 20
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The keyword that is used for the search.
+	// The search keyword.
 	//
 	// example:
 	//
 	// poc_test
 	SearchKey *string `json:"SearchKey,omitempty" xml:"SearchKey,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

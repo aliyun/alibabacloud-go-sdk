@@ -26,34 +26,51 @@ type iSimplyAddInstanceRequest interface {
 }
 
 type SimplyAddInstanceRequest struct {
+	// The database password.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// test***
 	DatabasePassword *string `json:"DatabasePassword,omitempty" xml:"DatabasePassword,omitempty"`
+	// The database username.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// abc
 	DatabaseUser *string `json:"DatabaseUser,omitempty" xml:"DatabaseUser,omitempty"`
+	// The database endpoint.
+	//
 	// example:
 	//
 	// 192.XXX.0.56
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
+	// The ID of the Alibaba Cloud instance resource.
+	//
 	// example:
 	//
 	// rm****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The region where the instance is located.
+	//
 	// example:
 	//
 	// cn-hangzhou
 	InstanceRegion *string `json:"InstanceRegion,omitempty" xml:"InstanceRegion,omitempty"`
+	// The connection port of the instance.
+	//
 	// example:
 	//
 	// 5432
-	Port             *int32  `json:"Port,omitempty" xml:"Port,omitempty"`
+	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
+	// The UID of the Alibaba Cloud account of the user who actually calls the API operation.
+	//
+	// example:
+	//
+	// 21400447956867****
 	RealLoginUserUid *string `json:"RealLoginUserUid,omitempty" xml:"RealLoginUserUid,omitempty"`
 }
 

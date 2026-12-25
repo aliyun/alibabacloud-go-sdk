@@ -121,7 +121,7 @@ type GetDatabaseExportOrderDetailResponseBodyDatabaseExportOrderDetail struct {
 	//
 	// example:
 	//
-	// test
+	// Test
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The user who submitted the ticket.
 	//
@@ -167,7 +167,7 @@ type GetDatabaseExportOrderDetailResponseBodyDatabaseExportOrderDetail struct {
 	//
 	// example:
 	//
-	// ticket approval
+	// Ticket approval in progress.
 	WorkflowStatusDesc *string `json:"WorkflowStatusDesc,omitempty" xml:"WorkflowStatusDesc,omitempty"`
 }
 

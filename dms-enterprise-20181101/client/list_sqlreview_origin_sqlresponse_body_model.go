@@ -24,41 +24,41 @@ type iListSQLReviewOriginSQLResponseBody interface {
 }
 
 type ListSQLReviewOriginSQLResponseBody struct {
-	// The error code that is returned.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the request failed.
+	// The error message returned if the API call fails.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The information about the parsed SQL statements.
+	// The list of parsed SQL statements.
 	OriginSQLList []*ListSQLReviewOriginSQLResponseBodyOriginSQLList `json:"OriginSQLList,omitempty" xml:"OriginSQLList,omitempty" type:"Repeated"`
-	// The request ID.
+	// The request ID, which is used to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
-	// 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
+	// 0A00863F-6366-5583-9B96-891DC8D8F88A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values: Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- true
+	// - true: The request is successful.
 	//
-	// 	- false
+	// - false: The request fails.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The number of SQL statements in the file.
+	// The number of SQL statements contained in the file.
 	//
 	// example:
 	//
-	// 10
+	// 1
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
 }
 
@@ -138,35 +138,35 @@ func (s *ListSQLReviewOriginSQLResponseBody) Validate() error {
 }
 
 type ListSQLReviewOriginSQLResponseBodyOriginSQLList struct {
-	// The review status of the SQL statement. Valid values:
+	// The check result. Valid values:
 	//
-	// 	- **new**: The SQL statement was waiting to be reviewed.
+	// - **new**: waiting for analysis
 	//
-	// 	- **unknown**: The SQL statement cannot be parsed.
+	// - **unknown**: parsing exception
 	//
-	// 	- **check_not_pass**: The SQL statement failed to pass the review.
+	// - **check_not_pass**: check failed
 	//
-	// 	- **check_pass**: The SQL statement passed the review.
+	// - **check_pass**: check passed
 	//
-	// 	- **force_pass**: The SQL statement passed the manual review.
+	// - **force_pass**: manually approved
 	//
-	// 	- **force_not_pass**: The SQL statement failed to pass the manual review.
+	// - **force_not_pass**: manually rejected
 	//
 	// example:
 	//
 	// check_pass
 	CheckStatus *string `json:"CheckStatus,omitempty" xml:"CheckStatus,omitempty"`
-	// The time when the SQL statement was reviewed.
+	// The time when the SQL statement was checked.
 	//
 	// example:
 	//
 	// 2021-06-09 21:07:00
 	CheckedTime *string `json:"CheckedTime,omitempty" xml:"CheckedTime,omitempty"`
-	// The file ID.
+	// The ID of the file.
 	//
 	// example:
 	//
-	// 123321
+	// 858***
 	FileId *int64 `json:"FileId,omitempty" xml:"FileId,omitempty"`
 	// The name of the file.
 	//
@@ -174,29 +174,37 @@ type ListSQLReviewOriginSQLResponseBodyOriginSQLList struct {
 	//
 	// test.sql
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The statistics on the optimization suggestions for SQL statements. The value is a JSON string. Valid values:
+	// The statistics on SQL review optimization suggestions (JSON character string). Valid values:
 	//
-	// 	- **MUST_IMPROVE**: The SQL statements must be optimized.
+	// - **MUST_IMPROVE**: must be improved
 	//
-	// 	- **POTENTIAL_ISSUE**: The SQL statements contain potential issues.
+	// - **POTENTIAL_ISSUE**: potential issue
 	//
-	// 	- **SUGGEST_IMPROVE**: We recommend that you optimize the SQL statements.
+	// - **SUGGEST_IMPROVE**: suggested improvement
 	//
-	// 	- **USEDMSTOOLKIT**: We recommend that you change schemas without locking tables.
+	// - **USEDMSTOOLKIT**: use lock-free structure change
 	//
-	// 	- **USEDMSDML_UNLOCK**: We recommend that you change data without locking tables.
+	// - **USEDMSDML_UNLOCK**: use lock-free data change
 	//
-	// 	- **TABLEINDEXSUGGEST**: We recommend that you optimize indexes for the SQL statements.
+	// - **TABLEINDEXSUGGEST**: index recommendation
 	//
 	// example:
 	//
-	// {"POTENTIAL_ISSUE":1,"SUGGEST_IMPROVE":1}
+	// {\"SUGGEST_IMPROVE\":2,\"POTENTIAL_ISSUE\":1}
 	ReviewSummary *string `json:"ReviewSummary,omitempty" xml:"ReviewSummary,omitempty"`
-	// The SQL statement in the file.
+	// The SQL content in the file.
 	//
 	// example:
 	//
-	// select id from table_name
+	// CREATE TABLE `test_sql_review_table` (
+	//
+	//   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+	//
+	//   `gmt_create` datetime NOT NULL,
+	//
+	//   `name` varchar(256) DEFAULT NULL
+	//
+	// ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 	SQLContent *string `json:"SQLContent,omitempty" xml:"SQLContent,omitempty"`
 	// The ID of the SQL statement.
 	//
@@ -210,23 +218,23 @@ type ListSQLReviewOriginSQLResponseBodyOriginSQLList struct {
 	//
 	// getByPk
 	SQLName *string `json:"SQLName,omitempty" xml:"SQLName,omitempty"`
-	// The key that is used to query the information about optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/465919.html) operation to query the details based on this key.
+	// The key used to query the information about SQL review optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/465919.html) operation based on this key to obtain the details.
 	//
 	// example:
 	//
-	// a57e54ec5433475ea3082d882fdb89c5
+	// 6e9a4bc6867a4174a96b23c8b48b****
 	SQLReviewQueryKey *string `json:"SQLReviewQueryKey,omitempty" xml:"SQLReviewQueryKey,omitempty"`
-	// The MD5 hash value that is obtained after the SQL statement is calculated by using a hash algorithm.
+	// The value obtained by applying the MD5 hash algorithm to the SQL content.
 	//
 	// example:
 	//
-	// 95adb6e77a0884d9e50232cb8c5c969d
+	// c7992dc1b681c6733894aded7834f423
 	SqlHash *string `json:"SqlHash,omitempty" xml:"SqlHash,omitempty"`
-	// The description of the review status.
+	// The description of the check result.
 	//
 	// example:
 	//
-	// passed the test
+	// Check passed
 	StatusDesc *string `json:"StatusDesc,omitempty" xml:"StatusDesc,omitempty"`
 }
 

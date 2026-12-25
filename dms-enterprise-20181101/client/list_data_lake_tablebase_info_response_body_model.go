@@ -24,13 +24,13 @@ type iListDataLakeTablebaseInfoResponseBody interface {
 }
 
 type ListDataLakeTablebaseInfoResponseBody struct {
-	// The error code returned if the request fails.
+	// The error code.
 	//
 	// example:
 	//
 	// 400
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request failed.
+	// The error message.
 	//
 	// example:
 	//
@@ -42,19 +42,19 @@ type ListDataLakeTablebaseInfoResponseBody struct {
 	//
 	// B43AD641-49C2-5299-9E06-1B37EC1B****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request is successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The list of tables in the data lake.
+	// The list of data lake tables.
 	TablebaseInfoList []*DLTablebaseInfo `json:"TablebaseInfoList,omitempty" xml:"TablebaseInfoList,omitempty" type:"Repeated"`
-	// The number of tables that meet the conditions.
+	// The total number of tables that meet the conditions.
 	//
 	// example:
 	//

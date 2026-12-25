@@ -22,19 +22,19 @@ type iGetDataTrackJobDegreeResponseBody interface {
 }
 
 type GetDataTrackJobDegreeResponseBody struct {
-	// The error code returned if the request failed.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request failed.
+	// The error message.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The progress details of the data tracking task.
+	// The task progress details.
 	JobDegree *GetDataTrackJobDegreeResponseBodyJobDegree `json:"JobDegree,omitempty" xml:"JobDegree,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -42,11 +42,11 @@ type GetDataTrackJobDegreeResponseBody struct {
 	//
 	// C51420E3-144A-4A94-B473-8662FCF4AD10
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request succeeded. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The request succeeded.
 	//
-	// 	- **false**
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -117,13 +117,13 @@ func (s *GetDataTrackJobDegreeResponseBody) Validate() error {
 }
 
 type GetDataTrackJobDegreeResponseBodyJobDegree struct {
-	// The progress of binary log download. Valid values: 0 to 1. A value of 1 indicates that binary log download is complete.
+	// The progress of downloading log files. The progress value ranges from 0 to 1. A value of 1 indicates that the log files have been downloaded.
 	//
 	// example:
 	//
 	// 1
 	DownloadCompletionDegree *float64 `json:"DownloadCompletionDegree,omitempty" xml:"DownloadCompletionDegree,omitempty"`
-	// The progress of binary log parsing. Valid values: 0 to 1. A value of 1 indicates that binary log parsing is complete.
+	// The progress of parsing log files. The progress value ranges from 0 to 1. A value of 1 indicates that the log files have been parsed.
 	//
 	// example:
 	//
@@ -131,35 +131,35 @@ type GetDataTrackJobDegreeResponseBodyJobDegree struct {
 	FilterCompletionDegree *float64 `json:"FilterCompletionDegree,omitempty" xml:"FilterCompletionDegree,omitempty"`
 	// The status of the data tracking task. Valid values:
 	//
-	// 	- **INIT**: The task is being initialized.
+	// - **INIT**: The task is being initialized.
 	//
-	// 	- **LISTING**: The binary logs are being obtained.
+	// - **LISTING**: The task is retrieving the binary log list.
 	//
-	// 	- **LIST_SUCCESS**: The binary logs are successfully obtained.
+	// - **LIST_SUCCESS**: The binary log list has been retrieved.
 	//
-	// 	- **DOWNLOADING**: The binary logs are being downloaded.
+	// - **DOWNLOADING**: The task is downloading binary logs.
 	//
-	// 	- **DOWNLOAD_FAIL**: The binary logs failed to be downloaded.
+	// - **DOWNLOAD_FAIL**: The binary log download failed.
 	//
-	// 	- **DOWNLOAD_SUCCESS**: The binary logs are successfully downloaded.
+	// - **DOWNLOAD_SUCCESS**: The binary log download is complete.
 	//
-	// 	- **FILTERING**: The binary logs are being parsed.
+	// - **FILTERING**: The task is parsing binary logs.
 	//
-	// 	- **FILTER_FAIL**: The binary logs failed to be parsed.
+	// - **FILTER_FAIL**: The binary log parsing failed.
 	//
-	// 	- **FILTER_SUCCESS**: The binary logs are successfully parsed.
+	// - **FILTER_SUCCESS**: The binary log parsing is complete.
 	//
 	// example:
 	//
 	// FILTER_SUCCESS
 	JobStatus *string `json:"JobStatus,omitempty" xml:"JobStatus,omitempty"`
-	// The progress of binary log obtaining. Valid values: 0 to 1. A value of 1 indicates that binary log obtaining is complete.
+	// The progress of log retrieval. The progress value ranges from 0 to 1. A value of 1 indicates that log processing is complete.
 	//
 	// example:
 	//
 	// 1
 	ListCompletionDegree *float64 `json:"ListCompletionDegree,omitempty" xml:"ListCompletionDegree,omitempty"`
-	// The description of the task status.
+	// The status description.
 	//
 	// example:
 	//

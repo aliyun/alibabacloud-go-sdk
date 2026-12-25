@@ -20,9 +20,9 @@ type iCreateUploadOSSFileJobShrinkRequest interface {
 }
 
 type CreateUploadOSSFileJobShrinkRequest struct {
-	// The name of the file.
+	// The file name.
 	//
-	// > The file name must end with .txt or .sql. For example, the file name can be text.txt.
+	// > The file name must end with .txt or .sql, such as test.txt.
 	//
 	// This parameter is required.
 	//
@@ -30,15 +30,15 @@ type CreateUploadOSSFileJobShrinkRequest struct {
 	//
 	// test.sql
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The purpose of the file upload task. Valid values:
+	// The purpose of uploading the attachment. Valid values:
 	//
-	// 	- **datacorrect**: The file is uploaded to change data.
+	// - **datacorrect**: data change ticket
 	//
-	// 	- **order_info_attachment**: The file is uploaded as an attachment in a ticket.
+	// - **order_info_attachment**: ticket attachment
 	//
-	// 	- **big-file**: The file is uploaded to import multiple data records at a time.
+	// - **big-file**: batch data import
 	//
-	// 	- **sqlreview**: The file is uploaded for SQL review.
+	// - **sqlreview**: SQL review
 	//
 	// This parameter is required.
 	//
@@ -46,15 +46,15 @@ type CreateUploadOSSFileJobShrinkRequest struct {
 	//
 	// datacorrect
 	FileSource *string `json:"FileSource,omitempty" xml:"FileSource,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the "View information about the current tenant" section of the [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html) topic.
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//
 	// -1
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
-	// The information about the OSS file to be uploaded.
+	// The OSS information.
 	//
 	// This parameter is required.
 	UploadTargetShrink *string `json:"UploadTarget,omitempty" xml:"UploadTarget,omitempty"`

@@ -118,8 +118,16 @@ func (s *PreviewWorkflowResponseBody) Validate() error {
 
 type PreviewWorkflowResponseBodyWorkflowDetail struct {
 	// The remarks of the approval template.
+	//
+	// example:
+	//
+	// System-defined approval line: the data owner approves first, and then the DBA approves.
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The name of the approval template.
+	//
+	// example:
+	//
+	// Owner and DBA
 	WfCateName       *string                                                    `json:"WfCateName,omitempty" xml:"WfCateName,omitempty"`
 	WorkflowNodeList *PreviewWorkflowResponseBodyWorkflowDetailWorkflowNodeList `json:"WorkflowNodeList,omitempty" xml:"WorkflowNodeList,omitempty" type:"Struct"`
 }

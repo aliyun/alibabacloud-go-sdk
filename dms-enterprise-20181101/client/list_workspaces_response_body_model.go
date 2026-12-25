@@ -35,19 +35,19 @@ type ListWorkspacesResponseBody struct {
 	//
 	// UserNotExist
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the request failed.
+	// The error message returned when the call fails.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The total number of workspaces that meet the condition, which is the same as the TotalCount parameter.
+	// The total number of workspaces that meet the conditions. This parameter is the same as TotalCount.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// NextToken does not take effect.
+	// The NextToken parameter is not used at this time.
 	//
 	// example:
 	//
@@ -59,11 +59,11 @@ type ListWorkspacesResponseBody struct {
 	//
 	// EE214ECD-4330-503A-82F0-FFB03975****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**: The request succeeded.
+	// - **true**: The request is successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//

@@ -26,18 +26,47 @@ type iColumnKnowledgeInfo interface {
 }
 
 type ColumnKnowledgeInfo struct {
-	// User-edited business knowledge content, which can be modified via the EditMetaKnowledgeAsset API.
+	// The business knowledge content of the field, which can be edited by calling EditMetaKnowledgeAsset.
+	//
+	// example:
+	//
+	// Uniquely identifies an order
 	AssetDescription *string `json:"AssetDescription,omitempty" xml:"AssetDescription,omitempty"`
-	// The last modified time of the field.
+	// The time when the business knowledge was last modified, in the yyyy-MM-dd HH:mm:ss format.
+	//
+	// example:
+	//
+	// 2026-10-22 10:30:00
 	AssetModifiedGmt *string `json:"AssetModifiedGmt,omitempty" xml:"AssetModifiedGmt,omitempty"`
 	// The name of the field.
+	//
+	// example:
+	//
+	// order_id
 	ColumnName *string `json:"ColumnName,omitempty" xml:"ColumnName,omitempty"`
-	// The data type of the field.
+	// The data type of the field, including its length or precision.
+	//
+	// example:
+	//
+	// bigint
 	ColumnType *string `json:"ColumnType,omitempty" xml:"ColumnType,omitempty"`
-	// Field description in the CREATE TABLE statement.
+	// The field description in the table creation statement.
+	//
+	// example:
+	//
+	// Order ID
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	Level       *int32  `json:"Level,omitempty" xml:"Level,omitempty"`
-	// The field order in the CREATE TABLE statement.
+	// The knowledge level, which is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.
+	//
+	// example:
+	//
+	// 5
+	Level *int32 `json:"Level,omitempty" xml:"Level,omitempty"`
+	// The ordinal position of the field in the table definition.
+	//
+	// example:
+	//
+	// 1
 	Position *int32 `json:"Position,omitempty" xml:"Position,omitempty"`
 }
 

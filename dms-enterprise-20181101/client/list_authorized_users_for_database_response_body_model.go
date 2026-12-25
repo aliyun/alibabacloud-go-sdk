@@ -16,13 +16,13 @@ type iListAuthorizedUsersForDatabaseResponseBody interface {
 }
 
 type ListAuthorizedUsersForDatabaseResponseBody struct {
-	// The request ID. You can use the ID to locate logs and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// FE8EE2F1-4880-46BC-A704-5CF63EAF9A04
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of users that have permissions on the specified instance.
+	// The list of users who have permissions.
 	Users []*ListAuthorizedUsersForDatabaseResponseBodyUsers `json:"Users,omitempty" xml:"Users,omitempty" type:"Repeated"`
 }
 
@@ -66,13 +66,13 @@ func (s *ListAuthorizedUsersForDatabaseResponseBody) Validate() error {
 }
 
 type ListAuthorizedUsersForDatabaseResponseBodyUsers struct {
-	// The UID of the user\\"s Alibaba Cloud account.
+	// The UID of the Alibaba Cloud account to which the user belongs.
 	//
 	// example:
 	//
 	// 164882191****
 	Uid *string `json:"Uid,omitempty" xml:"Uid,omitempty"`
-	// The user IDs.
+	// The ID of the user.
 	//
 	// example:
 	//

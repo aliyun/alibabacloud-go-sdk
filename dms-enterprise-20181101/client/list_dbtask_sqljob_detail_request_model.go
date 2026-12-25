@@ -20,7 +20,7 @@ type iListDBTaskSQLJobDetailRequest interface {
 }
 
 type ListDBTaskSQLJobDetailRequest struct {
-	// The ID of the SQL task. You can call the [ListDBTaskSQLJob](https://help.aliyun.com/document_detail/207049.html) operation to query the SQL task ID.
+	// The ID of the SQL task. You can call the [ListDBTaskSQLJob](https://help.aliyun.com/document_detail/207049.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type ListDBTaskSQLJobDetailRequest struct {
 	//
 	// 20
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//

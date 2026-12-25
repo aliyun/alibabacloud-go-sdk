@@ -24,7 +24,7 @@ type iDeleteDataLakeFunctionRequest interface {
 }
 
 type DeleteDataLakeFunctionRequest struct {
-	// The name of the data directory.
+	// The name of the data catalog.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type DeleteDataLakeFunctionRequest struct {
 	//
 	// cn-hangzhou
 	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type DeleteDataLakeFunctionRequest struct {
 	//
 	// default
 	DbName *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
-	// The function name.
+	// The name of the function.
 	//
 	// This parameter is required.
 	//
@@ -56,9 +56,7 @@ type DeleteDataLakeFunctionRequest struct {
 	//
 	// my_funciton
 	FunctionName *string `json:"FunctionName,omitempty" xml:"FunctionName,omitempty"`
-	// The ID of the tenant.
-	//
-	// >  To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+	// The tenant ID. Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

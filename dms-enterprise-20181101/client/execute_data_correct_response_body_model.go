@@ -20,29 +20,29 @@ type iExecuteDataCorrectResponseBody interface {
 }
 
 type ExecuteDataCorrectResponseBody struct {
-  // The error code.
+  // Error code.
   // 
   // example:
   // 
   // UnknownError
   ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-  // The error message.
+  // Error message.
   // 
   // example:
   // 
   // Unknown server error
   ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-  // The ID of the request.
+  // Request ID.
   // 
   // example:
   // 
   // EADDA791-2809-58CE-A303-743A77FF****
   RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-  // Indicates whether the request is successful. Valid values:
+  // Indicates whether the request succeeded. Returns:
   // 
-  // 	- **true**: The request is successful.
+  // - **true**: The request succeeded.
   // 
-  // 	- **false**: The request fails.
+  // - **false**: The request failed.
   // 
   // example:
   // 

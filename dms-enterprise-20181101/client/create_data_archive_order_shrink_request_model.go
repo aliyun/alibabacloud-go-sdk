@@ -30,7 +30,7 @@ type CreateDataArchiveOrderShrinkRequest struct {
 	//
 	// example:
 	//
-	// test
+	// Business test
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The parameters for archiving data.
 	//

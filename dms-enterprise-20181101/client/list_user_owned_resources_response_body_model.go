@@ -25,13 +25,13 @@ type iListUserOwnedResourcesResponseBody interface {
 
 type ListUserOwnedResourcesResponseBody struct {
 	Data *ListUserOwnedResourcesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The error code returned if the request failed.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the request failed.
+	// The error message returned when the call fails.
 	//
 	// example:
 	//
@@ -41,15 +41,15 @@ type ListUserOwnedResourcesResponseBody struct {
 	//
 	// example:
 	//
-	// 8E88933E-E3D4-5BA8-8CBF-0A1CAE666690
+	// 8E88933E-E3D4-5BA8-8CBF-0A1CAEXXXXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Specifies whether the request is successful.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of entries returned. By default, this parameter is not returned.
+	// The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.
 	//
 	// example:
 	//

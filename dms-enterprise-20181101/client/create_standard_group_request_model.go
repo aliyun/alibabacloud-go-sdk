@@ -20,7 +20,7 @@ type iCreateStandardGroupRequest interface {
 }
 
 type CreateStandardGroupRequest struct {
-	// The type of the database engine. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+	// The database engine type of the instance. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type CreateStandardGroupRequest struct {
 	//
 	// example:
 	//
-	// test_rule
+	// Finance production environment instance rule
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The name of the security rule set.
 	//
@@ -42,9 +42,9 @@ type CreateStandardGroupRequest struct {
 	//
 	// example:
 	//
-	// test_group
+	// Finance-production
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
 	// example:
 	//

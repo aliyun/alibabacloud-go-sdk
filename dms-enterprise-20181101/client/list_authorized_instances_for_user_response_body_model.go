@@ -16,9 +16,9 @@ type iListAuthorizedInstancesForUserResponseBody interface {
 }
 
 type ListAuthorizedInstancesForUserResponseBody struct {
-	// The list of instances on which the user has permissions.
+	// The list of instances that the user has permissions to access.
 	Instances []*ListAuthorizedInstancesForUserResponseBodyInstances `json:"Instances,omitempty" xml:"Instances,omitempty" type:"Repeated"`
-	// The request ID. You can use the ID to query logs and troubleshoot issues.
+	// The request ID. You can use the request ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -66,19 +66,19 @@ func (s *ListAuthorizedInstancesForUserResponseBody) Validate() error {
 }
 
 type ListAuthorizedInstancesForUserResponseBodyInstances struct {
-	// The database engine that the instance runs.
+	// The database type.
 	//
 	// example:
 	//
 	// MySQL
 	DbType *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
-	// The type of the environment to which the database instance belongs.
+	// The environment type of the instance.
 	//
 	// example:
 	//
 	// product
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The endpoint that is used to connect to the instance.
+	// The endpoint of the instance.
 	//
 	// example:
 	//
@@ -90,27 +90,27 @@ type ListAuthorizedInstancesForUserResponseBodyInstances struct {
 	//
 	// DMS_TEST
 	InstanceAlias *string `json:"InstanceAlias,omitempty" xml:"InstanceAlias,omitempty"`
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//
 	// 21****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The details of permissions. The format of the permission details varies with the permission source. For example, if the permission source is a normal permission, the following parameters are returned.
+	// The permission details. The format of the permission details varies based on the permission source. The following example shows the permission details when the permission source is a regular permission.
 	PermissionDetail *ListAuthorizedInstancesForUserResponseBodyInstancesPermissionDetail `json:"PermissionDetail,omitempty" xml:"PermissionDetail,omitempty" type:"Struct"`
-	// The port number that is used to connect to the instance.
+	// The connection port of the instance.
 	//
 	// example:
 	//
 	// 3306
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The user IDs.
+	// The user ID.
 	//
 	// example:
 	//
 	// 51****
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// The user name.
+	// The username.
 	//
 	// example:
 	//
@@ -217,27 +217,31 @@ func (s *ListAuthorizedInstancesForUserResponseBodyInstances) Validate() error {
 }
 
 type ListAuthorizedInstancesForUserResponseBodyInstancesPermissionDetail struct {
-	// The type of object on which the operation is performed.
+	// The object type of the operation.
 	//
 	// example:
 	//
 	// DATABASE
 	DsType *string `json:"DsType,omitempty" xml:"DsType,omitempty"`
-	// The time when the permission expires.
+	// The expiration time of the permission.
 	//
 	// example:
 	//
 	// 2024-12-06 10:00:00
 	ExpireDate *string `json:"ExpireDate,omitempty" xml:"ExpireDate,omitempty"`
-	// If the permission source is a permission policy, the value of this parameter includes the policy name and the operations that are allowed for the user.
+	// If the permission source is a access policy, this field includes the name of the access policy and the operations that the user is allowed to perform.
+	//
+	// example:
+	//
+	// Access policy approved. Policy name: INSTANCE_OWNER. Allowed operations: instance:InstanceQuery
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The type of the permission. Valid values:
+	// The permission type. Valid values:
 	//
-	// 	- **QUERY**: the query permission
+	// - **QUERY**: Query.
 	//
-	// 	- **EXPORT**: the data export permission
+	// - **EXPORT**: Export.
 	//
-	// 	- **CORRECT**: the data change permission
+	// - **CORRECT**: Change.
 	//
 	// example:
 	//

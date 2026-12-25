@@ -22,19 +22,19 @@ type iDescribeDifyAttributeRequest interface {
 type DescribeDifyAttributeRequest struct {
 	// example:
 	//
-	// 92748163-af62-4ca4-ad85-1****
+	// abc1-def2-ghi3-jkl4
 	AppUuid *string `json:"AppUuid,omitempty" xml:"AppUuid,omitempty"`
 	// example:
 	//
-	// ETnLKlblzczshOTUbOCzxxxx
+	// abc
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// example:
 	//
-	// cn-hangzhou
+	// cn-beijing
 	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
 	// example:
 	//
-	// 339170706****
+	// 12345678
 	WorkspaceId *string `json:"WorkspaceId,omitempty" xml:"WorkspaceId,omitempty"`
 }
 

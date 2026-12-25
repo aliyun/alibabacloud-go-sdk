@@ -18,7 +18,7 @@ type iUpdateTaskFlowTimeVariablesRequest interface {
 }
 
 type UpdateTaskFlowTimeVariablesRequest struct {
-	// The ID of the task node. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query the node ID.
+	// The task flow ID. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -26,15 +26,15 @@ type UpdateTaskFlowTimeVariablesRequest struct {
 	//
 	// 43****
 	DagId *int64 `json:"DagId,omitempty" xml:"DagId,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > :To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+	// > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//
 	// 3***
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
-	// The time variables for the task flow.
+	// The time variables of the task flow.
 	//
 	// This parameter is required.
 	//

@@ -18,7 +18,7 @@ type iUpdateTaskTimeVariablesRequest interface {
 }
 
 type UpdateTaskTimeVariablesRequest struct {
-	// The ID of the task node. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query the node ID.
+	// The node ID. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query this parameter.
 	//
 	// This parameter is required.
 	//
@@ -26,15 +26,15 @@ type UpdateTaskTimeVariablesRequest struct {
 	//
 	// 43****
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > :To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+	// > You can view the tenant ID by hovering over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//
 	// 3***
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
-	// The time variables configured for the node. The value of this parameter must be a JSON string.
+	// The node variables and time variable configurations. The value is a JSON-formatted string.
 	//
 	// This parameter is required.
 	//

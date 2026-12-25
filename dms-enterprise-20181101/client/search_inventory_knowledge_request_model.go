@@ -26,32 +26,52 @@ type iSearchInventoryKnowledgeRequest interface {
 }
 
 type SearchInventoryKnowledgeRequest struct {
+	// The ID of the inventory task.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1001
 	JobId *int64 `json:"JobId,omitempty" xml:"JobId,omitempty"`
+	// The pagination offset. Default value: 0.
+	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"Offset,omitempty" xml:"Offset,omitempty"`
+	// The search keyword used for fuzzy matching of knowledge content.
+	//
 	// example:
 	//
-	// 订单
+	// Order
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
+	// The knowledge display type used for filtering, such as TABLE, COLUMN, SQL, SEG, LINEAGE, and TERM.
+	//
 	// example:
 	//
 	// TABLE
 	ShowType *string `json:"ShowType,omitempty" xml:"ShowType,omitempty"`
+	// The number of entries to return on each page. Default value: 20. Maximum value: 100.
+	//
 	// example:
 	//
 	// 20
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
+	// The field used for sorting. Valid values: confidence and entityId. Default value: confidence.
+	//
 	// example:
 	//
 	// confidence
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
+	// The sort order. Valid values:
+	//
+	// - asc: ascending order
+	//
+	// - desc: descending order
+	//
+	// Default value: desc.
+	//
 	// example:
 	//
 	// desc

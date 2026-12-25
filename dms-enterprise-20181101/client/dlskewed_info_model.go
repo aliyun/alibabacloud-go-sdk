@@ -20,13 +20,13 @@ type iDLSkewedInfo interface {
 type DLSkewedInfo struct {
 	// The list of skewed column names.
 	SkewedColNames []*string `json:"SkewedColNames,omitempty" xml:"SkewedColNames,omitempty" type:"Repeated"`
-	// The mappings between skewed values and columns.
+	// The mapping between skewed column values and their locations.
 	//
 	// example:
 	//
-	// {“col1”:"val1"}
+	// {"col1":"val1"}
 	SkewedColValueLocationMaps map[string]interface{} `json:"SkewedColValueLocationMaps,omitempty" xml:"SkewedColValueLocationMaps,omitempty"`
-	// The lists of skewed column values. Each list provides a set of associated values.
+	// The list of skewed column values, where each list provides a set of associated values.
 	SkewedColValues [][]*string `json:"SkewedColValues,omitempty" xml:"SkewedColValues,omitempty" type:"Repeated"`
 }
 

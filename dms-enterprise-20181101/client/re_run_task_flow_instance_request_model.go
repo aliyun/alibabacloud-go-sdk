@@ -20,7 +20,7 @@ type iReRunTaskFlowInstanceRequest interface {
 }
 
 type ReRunTaskFlowInstanceRequest struct {
-	// The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+	// The task flow ID. You can obtain this parameter by calling the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type ReRunTaskFlowInstanceRequest struct {
 	//
 	// 7***
 	DagId *int64 `json:"DagId,omitempty" xml:"DagId,omitempty"`
-	// The ID of the execution record of the task flow. You can call the [ListTaskFlowInstance](https://help.aliyun.com/document_detail/424689.html) operation to query the execution record ID.
+	// The ID of the task flow execution record. You can obtain this parameter by calling the [ListTaskFlowInstance](https://help.aliyun.com/document_detail/424689.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -36,15 +36,15 @@ type ReRunTaskFlowInstanceRequest struct {
 	//
 	// 47****
 	DagInstanceId *int64 `json:"DagInstanceId,omitempty" xml:"DagInstanceId,omitempty"`
-	// The version number of the task flow. You can call the ListTaskFlowVersions operation to query the version number of the task flow.
+	// The task flow version number. You can obtain this parameter by calling the [ListDAGVersions](https://help.aliyun.com/document_detail/465989.html) operation.
 	//
 	// example:
 	//
 	// 2****
 	DagVersion *string `json:"DagVersion,omitempty" xml:"DagVersion,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+	// > You can move the pointer over the profile picture in the upper-right corner and view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

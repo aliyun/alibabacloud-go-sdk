@@ -14,6 +14,8 @@ type iCheckInventoryJobRequest interface {
 }
 
 type CheckInventoryJobRequest struct {
+	// The ID of the inventory task.
+	//
 	// This parameter is required.
 	//
 	// example:

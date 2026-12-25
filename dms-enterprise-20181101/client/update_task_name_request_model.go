@@ -18,7 +18,7 @@ type iUpdateTaskNameRequest interface {
 }
 
 type UpdateTaskNameRequest struct {
-	// The ID of the node. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query the node ID.
+	// The node ID. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query this parameter.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type UpdateTaskNameRequest struct {
 	//
 	// 449***
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The name of the node. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query the node name.
+	// The node name. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query this parameter.
 	//
 	// This parameter is required.
 	//
@@ -34,9 +34,9 @@ type UpdateTaskNameRequest struct {
 	//
 	// Spark-test
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// >  To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+	// > You can move the pointer over the profile picture in the upper-right corner of the console and view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

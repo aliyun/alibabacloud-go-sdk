@@ -18,6 +18,8 @@ type iUpdateWorkspaceUserResponseBody interface {
 }
 
 type UpdateWorkspaceUserResponseBody struct {
+	// The dataset.
+	//
 	// example:
 	//
 	// true
@@ -28,6 +30,8 @@ type UpdateWorkspaceUserResponseBody struct {
 	//
 	// C5B8E84B-42B6-4374-AD5A-6264E1753325
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true

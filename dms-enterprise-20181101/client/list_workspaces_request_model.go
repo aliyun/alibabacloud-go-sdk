@@ -43,13 +43,13 @@ type ListWorkspacesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries to return on each page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region in which the bucket is located.
+	// The region.
 	//
 	// example:
 	//
@@ -67,9 +67,9 @@ type ListWorkspacesRequest struct {
 	//
 	// 12345
 	ServiceAccountId *int64 `json:"ServiceAccountId,omitempty" xml:"ServiceAccountId,omitempty"`
-	// The virtual private cloud (VPC) ID.
+	// The ID of the virtual private cloud (VPC).
 	//
-	// > This parameter cannot be used as a filter.
+	// > This parameter cannot be used for filtering at this time.
 	//
 	// example:
 	//

@@ -74,13 +74,13 @@ type OpenStructDLTableInput struct {
 	//
 	// oss://xxx
 	Location *string `json:"Location,omitempty" xml:"Location,omitempty"`
-	// The ID of the user who last modified the table.
+	// The user who last modified the table.
 	//
 	// example:
 	//
 	// 1410769
 	ModifierId *int64 `json:"ModifierId,omitempty" xml:"ModifierId,omitempty"`
-	// The table name.
+	// The name of the table.
 	//
 	// example:
 	//
@@ -98,9 +98,17 @@ type OpenStructDLTableInput struct {
 	//
 	// USER
 	OwnerType *string `json:"OwnerType,omitempty" xml:"OwnerType,omitempty"`
-	// The key-value pairs.
+	// The key-value pair parameters.
+	//
+	// example:
+	//
+	// {
+	//
+	//       "EXTERNAL": "TRUE",
+	//
+	//       "delta.minReaderVersion": "1"}
 	Parameters map[string]*string `json:"Parameters,omitempty" xml:"Parameters,omitempty"`
-	// The column attributes of the table.
+	// The list of column properties of the table.
 	PartitionKeys []*DLColumn `json:"PartitionKeys,omitempty" xml:"PartitionKeys,omitempty" type:"Repeated"`
 	// The retention period of the table.
 	//
@@ -108,21 +116,21 @@ type OpenStructDLTableInput struct {
 	//
 	// 300
 	Retention *int32 `json:"Retention,omitempty" xml:"Retention,omitempty"`
-	// The description of data storage, including the storage characteristics and format of the table.
+	// The storage descriptor, which contains the storage characteristics and format details of the table.
 	StorageDescriptor *DLStorageDescriptor `json:"StorageDescriptor,omitempty" xml:"StorageDescriptor,omitempty"`
-	// The type of the metadata table. Valid values: MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, and MATERIALIZED_VIEW.
+	// The type of the metadata table, such as MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, or MATERIALIZED_VIEW.
 	//
 	// example:
 	//
 	// EXTERNAL_TABLE
 	TableType *string `json:"TableType,omitempty" xml:"TableType,omitempty"`
-	// The expanded text of the view if the table type is view.
+	// The expanded text of the view if the table is a view.
 	//
 	// example:
 	//
 	// ""
 	ViewExpandedText *string `json:"ViewExpandedText,omitempty" xml:"ViewExpandedText,omitempty"`
-	// The original text of the view if the table type is view.
+	// The original text of the view if the table is a view.
 	//
 	// example:
 	//

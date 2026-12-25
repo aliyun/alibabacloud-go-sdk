@@ -24,19 +24,19 @@ type iListSQLExecAuditLogResponseBody interface {
 }
 
 type ListSQLExecAuditLogResponseBody struct {
-	// The error code returned.
+	// The error code.
 	//
 	// example:
 	//
 	// MissingStartTime
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned.
+	// The error message.
 	//
 	// example:
 	//
 	// StartTime is mandatory for this action.
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -45,15 +45,15 @@ type ListSQLExecAuditLogResponseBody struct {
 	SQLExecAuditLogList *ListSQLExecAuditLogResponseBodySQLExecAuditLogList `json:"SQLExecAuditLogList,omitempty" xml:"SQLExecAuditLogList,omitempty" type:"Struct"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request was successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The number of entries returned.
+	// The total number of operation records.
 	//
 	// example:
 	//

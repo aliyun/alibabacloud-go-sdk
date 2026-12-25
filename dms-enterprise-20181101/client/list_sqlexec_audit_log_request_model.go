@@ -30,9 +30,9 @@ type iListSQLExecAuditLogRequest interface {
 }
 
 type ListSQLExecAuditLogRequest struct {
-	// The end of the time range to query.
+	// The end time of the operation.
 	//
-	// >  The end time supports fuzzy match. Specify the time in the YYYY-MM-DD hh:mm:ss format. We recommend that you use the StartTime and EndTime parameters to specify a time range that does not exceed one day. The returned entries can be displayed by page to improve query efficiency.
+	// > You can enter a fuzzy end time. The time format is YYYY-MM-DD hh:mm:ss. Keep the interval between the start time and the end time within one day to facilitate paginated retrieval and improve efficiency.
 	//
 	// This parameter is required.
 	//
@@ -40,67 +40,67 @@ type ListSQLExecAuditLogRequest struct {
 	//
 	// 2021-11-08 11:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The execution status of the SQL statement. Valid values:
+	// The execution status. Valid values:
 	//
-	// 	- **FAIL**: The SQL statement fails to be executed.
+	// - **-1**: Execution failed.
 	//
-	// 	- **NOEXE**: The SQL statement has not been executed.
+	// - **0**: Not executed.
 	//
-	// 	- **RUNNING**: The SQL statement is being executed.
+	// - **2**: Executing.
 	//
-	// 	- **CANCEL**: The execution of the SQL statement is canceled.
+	// - **-2**: Canceled.
 	//
-	// 	- **SUCCESS**: The SQL statement is executed.
+	// - **1**: Execution succeeded.
 	//
 	// example:
 	//
-	// SUCCESS
+	// 1
 	ExecState *string `json:"ExecState,omitempty" xml:"ExecState,omitempty"`
-	// The nickname of the user who wrote the SQL statement.
+	// The nickname of the operator.
 	//
 	// example:
 	//
 	// test_OpUserName
 	OpUserName *string `json:"OpUserName,omitempty" xml:"OpUserName,omitempty"`
-	// The number of the page to return.
+	// The starting page number. Enter a valid page number. If the page number exceeds the total number of pages, the total number of records may not be 0, but the operation audit log list may be empty.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. The value cannot exceed 100.
+	// The number of entries per page. Maximum value: 100.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The name of the database or instance based on which you want to query SQL statements.
+	// The search name.
 	//
-	// >  If the SQL statements to be queried are at the instance level, you can set this parameter to an instance name. If the SQL statements to be queried are at the database level, you can set this parameter to a database name.
+	// > You can enter a database name as the search name. For instance-level SQL operations, you can enter an instance name.
 	//
 	// example:
 	//
 	// test_SearchName
 	SearchName *string `json:"SearchName,omitempty" xml:"SearchName,omitempty"`
-	// The type of the SQL statement. Valid values:
+	// The SQL type. Valid values for common SQL types:
 	//
-	// 	- **SELECT**: the SQL statement that is used to query data.
+	// - **SELECT**: Query.
 	//
-	// 	- **INSERT**: the SQL statement that is used to insert data.
+	// - **INSERT**: Insert.
 	//
-	// 	- **DELETE**: the SQL statement that is used to delete data.
+	// - **DELETE**: Delete.
 	//
-	// 	- **CREATE_TABLE**: the SQL statement that is used to create tables.
+	// - **CREATE_TABLE**: Create a table.
 	//
-	// >  To view more types of SQL statements, log on to the DMS console and click Security and Specifications. In the left-side navigation pane, click **Operation Audit**. Then, you can view all supported types of SQL statements from the **SQL type*	- drop-down list.
+	// > You can view more SQL type values in **Operation Audit*	- > **SQL Type*	- at the top of the console page.
 	//
 	// example:
 	//
 	// SELECT
 	SqlType *string `json:"SqlType,omitempty" xml:"SqlType,omitempty"`
-	// The beginning of the time range to query.
+	// The start time of the operation.
 	//
-	// >  The start time supports fuzzy match. Specify the time in the YYYY-MM-DD hh:mm:ss format.
+	// > You can enter a fuzzy start time. The time format is YYYY-MM-DD hh:mm:ss.
 	//
 	// This parameter is required.
 	//
@@ -108,7 +108,7 @@ type ListSQLExecAuditLogRequest struct {
 	//
 	// 2021-11-08 11:04:00
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//

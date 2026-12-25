@@ -26,33 +26,33 @@ type iListDataLakeFunctionResponseBody interface {
 }
 
 type ListDataLakeFunctionResponseBody struct {
-	// The error code that is returned if the request failed.
+	// The error code that is returned if the call fails.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the request failed.
+	// The error message that is returned if the call fails.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The information about functions.
+	// A list of functions.
 	FunctionList []*DLFunction `json:"FunctionList,omitempty" xml:"FunctionList,omitempty" type:"Repeated"`
-	// The number of records per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that determines the start point of the next query.
+	// The token to use to retrieve the next page of results. This parameter is not returned if no more results are available.
 	//
 	// example:
 	//
 	// f056501ada12c1cc
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID. You can use the ID to query logs and troubleshoot issues.
+	// The request ID. Use it to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -60,9 +60,9 @@ type ListDataLakeFunctionResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request was successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request failed.
 	//
 	// example:
 	//

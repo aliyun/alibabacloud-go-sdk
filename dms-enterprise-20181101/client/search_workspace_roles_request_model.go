@@ -22,22 +22,32 @@ type iSearchWorkspaceRolesRequest interface {
 }
 
 type SearchWorkspaceRolesRequest struct {
+	// The idempotency token.
+	//
 	// example:
 	//
 	// 123
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// The total number of workspaces that meet the specified conditions. This parameter is the same as TotalCount.
+	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The next token.
+	//
 	// example:
 	//
 	// f056501ada12c1cc
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The search keyword. Fuzzy match is supported.
+	//
 	// example:
 	//
 	// test
 	SearchKey *string `json:"SearchKey,omitempty" xml:"SearchKey,omitempty"`
+	// The workspace ID.
+	//
 	// This parameter is required.
 	//
 	// example:

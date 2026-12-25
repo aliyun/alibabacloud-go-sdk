@@ -32,7 +32,7 @@ type GetOpLogRequest struct {
 	//
 	// example:
 	//
-	// dmstest@rm-bp1qb97d4b****.mysql.rds.aliyuncs.com:3306[poc_dev]
+	// dmstest@rm-bp1qb97d4b****.mysql.rds.aliyuncs.com:3306【poc_dev】
 	DatabaseName *string `json:"DatabaseName,omitempty" xml:"DatabaseName,omitempty"`
 	// The end of the time range to query. Specify the time in the yyyy-MM-DD HH:mm:ss format.
 	//

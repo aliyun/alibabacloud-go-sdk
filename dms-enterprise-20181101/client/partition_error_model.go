@@ -16,11 +16,14 @@ type iPartitionError interface {
 }
 
 type PartitionError struct {
+	// Error Details.
+	//
 	// example:
 	//
 	// auth failed
-	ErrorDetail *string   `json:"ErrorDetail,omitempty" xml:"ErrorDetail,omitempty"`
-	Values      []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
+	ErrorDetail *string `json:"ErrorDetail,omitempty" xml:"ErrorDetail,omitempty"`
+	// Partition values.
+	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
 func (s PartitionError) String() string {

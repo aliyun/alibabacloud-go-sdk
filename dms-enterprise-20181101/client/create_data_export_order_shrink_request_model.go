@@ -38,7 +38,7 @@ type CreateDataExportOrderShrinkRequest struct {
 	//
 	// example:
 	//
-	// business_test
+	// Business test.
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The ID of the parent ticket.
 	//

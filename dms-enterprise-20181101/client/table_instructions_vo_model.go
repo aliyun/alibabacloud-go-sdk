@@ -26,13 +26,48 @@ type iTableInstructionsVO interface {
 }
 
 type TableInstructionsVO struct {
-	AssetCreatedGmt  *string `json:"AssetCreatedGmt,omitempty" xml:"AssetCreatedGmt,omitempty"`
+	// The creation time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.
+	//
+	// example:
+	//
+	// 2026-10-22 10:00:00
+	AssetCreatedGmt *string `json:"AssetCreatedGmt,omitempty" xml:"AssetCreatedGmt,omitempty"`
+	// The usage instructions for the table, derived from the instructions content in the table knowledge parsing result.
+	//
+	// example:
+	//
+	// Use order_id to locate orders when querying orders
 	AssetDescription *string `json:"AssetDescription,omitempty" xml:"AssetDescription,omitempty"`
+	// The last modification time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.
+	//
+	// example:
+	//
+	// 2026-10-22 10:30:00
 	AssetModifiedGmt *string `json:"AssetModifiedGmt,omitempty" xml:"AssetModifiedGmt,omitempty"`
-	DbId             *int32  `json:"DbId,omitempty" xml:"DbId,omitempty"`
-	DbType           *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
-	Summary          *string `json:"Summary,omitempty" xml:"Summary,omitempty"`
-	TableName        *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
+	// The database ID in DMS.
+	//
+	// example:
+	//
+	// 101
+	DbId *int32 `json:"DbId,omitempty" xml:"DbId,omitempty"`
+	// The database type, such as mysql for MySQL.
+	//
+	// example:
+	//
+	// mysql
+	DbType *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
+	// The summary of the business knowledge for the table.
+	//
+	// example:
+	//
+	// Order business data
+	Summary *string `json:"Summary,omitempty" xml:"Summary,omitempty"`
+	// The table name.
+	//
+	// example:
+	//
+	// orders
+	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
 }
 
 func (s TableInstructionsVO) String() string {

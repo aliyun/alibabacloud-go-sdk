@@ -24,11 +24,16 @@ type iSearchWorkspaceRolesResponseBody interface {
 }
 
 type SearchWorkspaceRolesResponseBody struct {
+	// Indicates whether the workspace was deleted successfully.
 	Data []*SearchWorkspaceRolesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
+	// The total number of workspaces that meet the specified conditions. This parameter is the same as TotalCount.
+	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The next token.
+	//
 	// example:
 	//
 	// NesLoKLEdIZrKhDT7I2gS****
@@ -39,10 +44,14 @@ type SearchWorkspaceRolesResponseBody struct {
 	//
 	// 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The total number of entries returned for the request. This parameter is optional and is not returned by default.
+	//
 	// example:
 	//
 	// 1
@@ -125,18 +134,28 @@ func (s *SearchWorkspaceRolesResponseBody) Validate() error {
 }
 
 type SearchWorkspaceRolesResponseBodyData struct {
+	// The role ID.
+	//
+	// > Required when the IdentityType parameter is set to ROLE.
+	//
 	// example:
 	//
 	// MANAGER
 	RoleId *int64 `json:"RoleId,omitempty" xml:"RoleId,omitempty"`
+	// The role name.
+	//
 	// example:
 	//
 	// SLBLogDefaultRole
 	RoleName *string `json:"RoleName,omitempty" xml:"RoleName,omitempty"`
+	// The source of the role.
+	//
 	// example:
 	//
 	// INNER
 	RoleSource *string `json:"RoleSource,omitempty" xml:"RoleSource,omitempty"`
+	// The name of the source.
+	//
 	// example:
 	//
 	// inner

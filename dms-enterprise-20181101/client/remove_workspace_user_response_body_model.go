@@ -18,16 +18,24 @@ type iRemoveWorkspaceUserResponseBody interface {
 }
 
 type RemoveWorkspaceUserResponseBody struct {
+	// Indicates whether the users were successfully removed from the workspace.
+	//
 	// example:
 	//
 	// true
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
-	// Id of the request
+	// The ID of the request.
 	//
 	// example:
 	//
 	// E5EE2B9E-2F95-57FA-B284-CB441CEE49D6
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request succeeded:
+	//
+	// - **true**: The request succeeded.
+	//
+	// - **false**: The request failed.
+	//
 	// example:
 	//
 	// true

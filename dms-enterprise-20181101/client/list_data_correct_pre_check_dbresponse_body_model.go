@@ -22,21 +22,21 @@ type iListDataCorrectPreCheckDBResponseBody interface {
 }
 
 type ListDataCorrectPreCheckDBResponseBody struct {
-	// The error code returned.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned.
+	// The error message.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The information about the databases that are involved in the precheck.
+	// The list of database information in the precheck phase.
 	PreCheckDBList []*ListDataCorrectPreCheckDBResponseBodyPreCheckDBList `json:"PreCheckDBList,omitempty" xml:"PreCheckDBList,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -117,13 +117,13 @@ func (s *ListDataCorrectPreCheckDBResponseBody) Validate() error {
 }
 
 type ListDataCorrectPreCheckDBResponseBodyPreCheckDBList struct {
-	// The ID of the database.
+	// The database ID.
 	//
 	// example:
 	//
 	// 43***
 	DbId *int64 `json:"DbId,omitempty" xml:"DbId,omitempty"`
-	// The name of the database.
+	// The database name.
 	//
 	// example:
 	//

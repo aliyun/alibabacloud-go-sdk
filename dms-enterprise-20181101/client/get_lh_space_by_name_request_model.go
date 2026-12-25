@@ -16,7 +16,7 @@ type iGetLhSpaceByNameRequest interface {
 }
 
 type GetLhSpaceByNameRequest struct {
-	// The name of the workspace.
+	// The name of the project workspace.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetLhSpaceByNameRequest struct {
 	//
 	// test_space
 	SpaceName *string `json:"SpaceName,omitempty" xml:"SpaceName,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
 	//
 	// example:
 	//

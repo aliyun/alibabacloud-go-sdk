@@ -36,7 +36,7 @@ type CreateDatabaseExportOrderRequest struct {
 	//
 	// example:
 	//
-	// document_test
+	// Document test
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The ID of the parent ticket.
 	//
@@ -138,7 +138,7 @@ type CreateDatabaseExportOrderRequestPluginParam struct {
 	//
 	// example:
 	//
-	// document_test
+	// Document test
 	Classify *string `json:"Classify,omitempty" xml:"Classify,omitempty"`
 	// The configurations for database export.
 	//
@@ -170,7 +170,7 @@ type CreateDatabaseExportOrderRequestPluginParam struct {
 	//
 	// example:
 	//
-	// true
+	// false
 	Logic *bool `json:"Logic,omitempty" xml:"Logic,omitempty"`
 	// The name that is used to search for the database.
 	//

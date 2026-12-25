@@ -26,45 +26,45 @@ type iListAuthorizedInstancesForUserRequest interface {
 }
 
 type ListAuthorizedInstancesForUserRequest struct {
-	// The type of databases. Valid values:
+	// The database type. Valid values:
 	//
-	// 	- **MySQL**
+	// - **MySQL**
 	//
-	// 	- **SQLServer**
+	// - **SQLServer**
 	//
-	// 	- **PostgreSQL**
+	// - **PostgreSQL**
 	//
-	// 	- **Oracle**
+	// - **Oracle**
 	//
-	// 	- **DRDS**
+	// - **DRDS**
 	//
-	// 	- **OceanBase**
+	// - **OceanBase**
 	//
-	// 	- **Mongo**
+	// - **Mongo**
 	//
-	// 	- **Redis**
+	// - **Redis**
 	//
 	// example:
 	//
 	// MySQL
 	DbType *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
-	// The type of the environment in which the database instance is deployed. Valid values:
+	// The environment type. Valid values:
 	//
-	// 	- **product**: production environment.
+	// - **product**: Production environment.
 	//
-	// 	- **dev**: development environment.
+	// - **dev**: Development environment.
 	//
-	// 	- **pre**: pre-release environment.
+	// - **pre**: Staging environment.
 	//
-	// 	- **test**: test environment.
+	// - **test**: Test environment.
 	//
-	// 	- **sit**: system integration testing (SIT) environment.
+	// - **sit**: SIT environment.
 	//
-	// 	- **uat**: user acceptance testing (UAT) environment.
+	// - **uat**: UAT environment.
 	//
-	// 	- **pet**: stress testing environment.
+	// - **pet**: Stress testing environment.
 	//
-	// 	- **stag**: staging environment.
+	// - **stag**: STAG environment.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type ListAuthorizedInstancesForUserRequest struct {
 	//
 	// 1
 	PageNumber *string `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -88,17 +88,17 @@ type ListAuthorizedInstancesForUserRequest struct {
 	//
 	// policy_test
 	SearchKey *string `json:"SearchKey,omitempty" xml:"SearchKey,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//
 	// 3***
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
-	// The ID of the user. You can call the [GetUser](https://help.aliyun.com/document_detail/465816.html) operation to query the user ID.
+	// The user ID. You can call the [GetUser](https://help.aliyun.com/document_detail/465816.html) operation to obtain the value of this parameter.
 	//
-	// > If IdentityType is set to USER, this parameter is required.
+	// > Required when the IdentityType parameter is set to USER.
 	//
 	// This parameter is required.
 	//

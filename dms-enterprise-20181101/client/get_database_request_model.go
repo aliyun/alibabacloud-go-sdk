@@ -24,7 +24,7 @@ type iGetDatabaseRequest interface {
 }
 
 type GetDatabaseRequest struct {
-	// The endpoint that is used to connect to the database.
+	// The database endpoint.
 	//
 	// This parameter is required.
 	//
@@ -32,14 +32,19 @@ type GetDatabaseRequest struct {
 	//
 	// 192.168.XX.XX
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The port that is used to connect to the database.
+	// The database connection port.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 3306
-	Port             *int32  `json:"Port,omitempty" xml:"Port,omitempty"`
+	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
+	// The Alibaba Cloud account UID of the user who calls the API operation.
+	//
+	// example:
+	//
+	// 21400447956867****
 	RealLoginUserUid *string `json:"RealLoginUserUid,omitempty" xml:"RealLoginUserUid,omitempty"`
 	// The name of the database.
 	//
@@ -49,15 +54,13 @@ type GetDatabaseRequest struct {
 	//
 	// mysql
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	// The system identifier (SID) of the database.
-	//
-	// >  The SID uniquely identifies an Oracle database. After a database is created, a SID is generated for the database.
+	// The SID of the database. The SID is a unique identifier for an Oracle database. When a database is created, the system automatically assigns an initial ID.
 	//
 	// example:
 	//
 	// test_sid
 	Sid *string `json:"Sid,omitempty" xml:"Sid,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the ID of the tenant.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain this parameter.
 	//
 	// example:
 	//

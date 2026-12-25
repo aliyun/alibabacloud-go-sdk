@@ -26,7 +26,7 @@ type iListDataLakeDatabaseRequest interface {
 }
 
 type ListDataLakeDatabaseRequest struct {
-	// The name of the data catalog. You can view the name of the data catalog in the [DLF console](https://dlf.console.aliyun.com/cn-hangzhou/metadata/catalog?spm=a2c4g.11186623.0.0.5a225658pT4Dkr).
+	// The name of the data catalog to query. You can view the data catalog name in the [Data Lake Formation console](https://dlf.console.aliyun.com/cn-hangzhou/metadata/catalog?spm=a2c4g.11186623.0.0.5a225658pT4Dkr).
 	//
 	// This parameter is required.
 	//
@@ -37,7 +37,7 @@ type ListDataLakeDatabaseRequest struct {
 	//
 	// hive
 	CatalogName *string `json:"CatalogName,omitempty" xml:"CatalogName,omitempty"`
-	// The region where the data lake resides.
+	// The region of the data lake.
 	//
 	// This parameter is required.
 	//
@@ -48,23 +48,23 @@ type ListDataLakeDatabaseRequest struct {
 	//
 	// cn-hangzhou
 	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
-	// The number of entries per page. Valid values: 1 to 100.
+	// The number of entries per page. Maximum value: 100.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// 	- If **NextToken*	- is empty, no next page exists.
+	// - If **NextToken*	- is empty, no next query is available.
 	//
-	// 	- If a value of **NextToken*	- is returned, the value indicates the token that is used for the next query.
+	// - If **NextToken*	- returns a value, the value is the token for the next query.
 	//
 	// example:
 	//
 	// f056501ada12c1cc
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The keyword that is used to search for databases.
+	// The keyword used to search for database names.
 	//
 	// if can be null:
 	// false
@@ -73,13 +73,13 @@ type ListDataLakeDatabaseRequest struct {
 	//
 	// default
 	SearchKey *string `json:"SearchKey,omitempty" xml:"SearchKey,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+	// > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//
-	// 3
+	// 3****
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
 	// The workspace ID.
 	//

@@ -32,7 +32,7 @@ type EditLogicDatabaseResponseBody struct {
   // 
   // UnknownError
   ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-  // The ID of the request.
+  // The request ID.
   // 
   // example:
   // 
@@ -40,9 +40,9 @@ type EditLogicDatabaseResponseBody struct {
   RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
   // Indicates whether the request is successful. Valid values:
   // 
-  // - true: The request is successful.
+  // - **true**: The request was successful.
   // 
-  // - false: The request fails.
+  // - **false**: The request failed.
   // 
   // example:
   // 

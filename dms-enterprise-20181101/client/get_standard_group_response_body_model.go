@@ -124,6 +124,10 @@ type GetStandardGroupResponseBodyStandardGroup struct {
 	// mysql
 	DbType *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
 	// The description of the security rule set.
+	//
+	// example:
+	//
+	// Production environment test rule
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The ID of the security rule set.
 	//

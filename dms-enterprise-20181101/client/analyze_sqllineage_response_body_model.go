@@ -22,19 +22,19 @@ type iAnalyzeSQLLineageResponseBody interface {
 }
 
 type AnalyzeSQLLineageResponseBody struct {
-	// The error code returned.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request failed.
+	// The error message returned if the request fails.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Returned data set of SQL lineage.
+	// The result set of the SQL lineage relationships.
 	LineageResult *AnalyzeSQLLineageResponseBodyLineageResult `json:"LineageResult,omitempty" xml:"LineageResult,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -44,9 +44,9 @@ type AnalyzeSQLLineageResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The request was successful.
 	//
-	// 	- **false**
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -117,9 +117,9 @@ func (s *AnalyzeSQLLineageResponseBody) Validate() error {
 }
 
 type AnalyzeSQLLineageResponseBodyLineageResult struct {
-	// The details about the lineage.
+	// The list of lineage relationship details.
 	Lineages []*AnalyzeSQLLineageResponseBodyLineageResultLineages `json:"Lineages,omitempty" xml:"Lineages,omitempty" type:"Repeated"`
-	// The table and field metadata information.
+	// The metadata information of tables and fields.
 	ObjectMetadata []*AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata `json:"ObjectMetadata,omitempty" xml:"ObjectMetadata,omitempty" type:"Repeated"`
 }
 
@@ -172,39 +172,39 @@ func (s *AnalyzeSQLLineageResponseBodyLineageResult) Validate() error {
 }
 
 type AnalyzeSQLLineageResponseBodyLineageResultLineages struct {
-	// The target.
+	// The destination.
 	//
 	// example:
 	//
 	// dmstest.a.id
 	Dst *string `json:"Dst,omitempty" xml:"Dst,omitempty"`
-	// The type of the lineage. Valid values:
+	// The type of the lineage relationship. Valid values:
 	//
-	// 	- **FIELD_DEPEND_FIELD**: Fields depend on fields.
+	// - **FIELD_DEPEND_FIELD**: Field-to-field dependency.
 	//
-	// 	- **TABLE_DEPEND_TABLE**: Tables depend on tables.
+	// - **TABLE_DEPEND_TABLE**: Table-to-table dependency.
 	//
-	// 	- **FIELD_INFLU_TABLE**: Fields influence tables.
+	// - **FIELD_INFLU_TABLE**: Field-to-table impact.
 	//
-	// 	- **FIELD_INFLU_FIELD**: Fields influence fields.
+	// - **FIELD_INFLU_FIELD**: Field-to-field impact.
 	//
-	// 	- **FIELD_INFLU_TABLE**: Tables influence fields.
+	// - **TABLE_INFLU_FIELD**: Table-to-field impact.
 	//
-	// 	- **FIELD_JOIN_FIELD**: Fields are associated with fields.
+	// - **FIELD_JOIN_FIELD**: Field-to-field join.
 	//
 	// example:
 	//
 	// FIELD_DEPEND_FIELD
 	LineageType *string `json:"LineageType,omitempty" xml:"LineageType,omitempty"`
-	// The operation type of the SQL statement in which the data lineage is generated. For example, if the operation type is SELECT, the data lineage is generated from a SELECT statement.
+	// The operation type, which indicates the location where the lineage is generated. For example, if the operation type is SELECT, it indicates that the lineage relationship originates from a SELECT statement.
 	//
-	// >  This field is an extended field which has no practical use.
+	// > This field is an extended field and is not currently used.
 	//
 	// example:
 	//
 	// SELECT
 	OperType *string `json:"OperType,omitempty" xml:"OperType,omitempty"`
-	// The handling details. This parameter is returned only when LineageType is FIELD_DEPEND_FIELD.
+	// The processing details. This parameter is available only for field-to-field dependencies (FIELD_DEPEND_FIELD).
 	ProcessDetail *AnalyzeSQLLineageResponseBodyLineageResultLineagesProcessDetail `json:"ProcessDetail,omitempty" xml:"ProcessDetail,omitempty" type:"Struct"`
 	// The source.
 	//
@@ -277,17 +277,17 @@ func (s *AnalyzeSQLLineageResponseBodyLineageResultLineages) Validate() error {
 }
 
 type AnalyzeSQLLineageResponseBodyLineageResultLineagesProcessDetail struct {
-	// The calculating method. Valid values:
+	// The calculation method. Valid values:
 	//
-	// 	- **DIRECT**: No function or expression is used.
+	// - **DIRECT**: No function or expression is used for processing.
 	//
-	// 	- **EXPR**: A function or expression is used.
+	// - **EXPR**: A function or expression is used for processing.
 	//
 	// example:
 	//
 	// DIRECT
 	CalWay *string `json:"CalWay,omitempty" xml:"CalWay,omitempty"`
-	// The SQL code snippet for field processing.
+	// The SQL snippet for field processing.
 	//
 	// example:
 	//
@@ -326,19 +326,19 @@ func (s *AnalyzeSQLLineageResponseBodyLineageResultLineagesProcessDetail) Valida
 }
 
 type AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata struct {
-	// The fields in the metatable.
+	// The list of fields.
 	Fields []*AnalyzeSQLLineageResponseBodyLineageResultObjectMetadataFields `json:"Fields,omitempty" xml:"Fields,omitempty" type:"Repeated"`
-	// The object name.
+	// The name of the object.
 	//
 	// example:
 	//
 	// a
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The source of metadata. Valid values:
+	// The source from which the metadata is obtained. Valid values:
 	//
-	// 	- **DDL**: The metadata comes from parsed SQL statements or definition of databases and tables collected by DMS.
+	// - **DDL**: The metadata definitions of databases and tables parsed from SQL statements or collected by DMS.
 	//
-	// 	- **LINEAGE**: The metadata comes from lineage analysis results.
+	// - **LINEAGE**: The results parsed from lineage analysis.
 	//
 	// example:
 	//
@@ -346,11 +346,11 @@ type AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata struct {
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The object type. Valid values:
 	//
-	// 	- **TABLE**
+	// - **TABLE**: Table.
 	//
-	// 	- **VIEW**
+	// - **VIEW**: View.
 	//
-	// 	- **TMP_TABLE**
+	// - **TMP_TABLE**: Temporary table.
 	//
 	// example:
 	//

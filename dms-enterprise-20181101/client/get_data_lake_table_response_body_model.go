@@ -22,19 +22,19 @@ type iGetDataLakeTableResponseBody interface {
 }
 
 type GetDataLakeTableResponseBody struct {
-	// The error code that is returned if the request failed.
+	// The error code.
 	//
 	// example:
 	//
 	// 400
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the request failed.
+	// The error message.
 	//
 	// example:
 	//
 	// Unknown server error
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The request ID. You can use the request ID to locate logs and troubleshoot issues.
+	// The request ID, which is used to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -42,15 +42,15 @@ type GetDataLakeTableResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request was successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request failed.
 	//
 	// example:
 	//
 	// true
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The information of the table.
+	// The table information.
 	Table *DLTable `json:"Table,omitempty" xml:"Table,omitempty"`
 }
 

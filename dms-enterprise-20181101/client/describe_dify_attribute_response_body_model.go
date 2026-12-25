@@ -165,12 +165,32 @@ type DescribeDifyAttributeResponseBodyRoot struct {
 	AppUuid *string `json:"AppUuid,omitempty" xml:"AppUuid,omitempty"`
 	// example:
 	//
+	// vsw-abcdefg123
+	BackupVSwitchId *string `json:"BackupVSwitchId,omitempty" xml:"BackupVSwitchId,omitempty"`
+	// example:
+	//
 	// ABCD
 	BillingInstanceId *string `json:"BillingInstanceId,omitempty" xml:"BillingInstanceId,omitempty"`
 	// example:
 	//
 	// PREPAY
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
+	// example:
+	//
+	// Host
+	DbManageType *string `json:"DbManageType,omitempty" xml:"DbManageType,omitempty"`
+	// example:
+	//
+	// 3212
+	DbResourceId *int32 `json:"DbResourceId,omitempty" xml:"DbResourceId,omitempty"`
+	// example:
+	//
+	// dbAlias
+	DbResourceName *string `json:"DbResourceName,omitempty" xml:"DbResourceName,omitempty"`
+	// example:
+	//
+	// PostgreSQL
+	DbResourceSpec *string `json:"DbResourceSpec,omitempty" xml:"DbResourceSpec,omitempty"`
 	// example:
 	//
 	// abc1-def2-ghi3-jkl4
@@ -181,8 +201,28 @@ type DescribeDifyAttributeResponseBodyRoot struct {
 	DifyInstanceName *string `json:"DifyInstanceName,omitempty" xml:"DifyInstanceName,omitempty"`
 	// example:
 	//
+	// Community
+	Edition *string `json:"Edition,omitempty" xml:"Edition,omitempty"`
+	// example:
+	//
 	// 20251201
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
+	// example:
+	//
+	// 3213
+	KvStoreResourceId *int32 `json:"KvStoreResourceId,omitempty" xml:"KvStoreResourceId,omitempty"`
+	// example:
+	//
+	// kvAlias
+	KvStoreResourceName *string `json:"KvStoreResourceName,omitempty" xml:"KvStoreResourceName,omitempty"`
+	// example:
+	//
+	// REDIS
+	KvStoreResourceSpec *string `json:"KvStoreResourceSpec,omitempty" xml:"KvStoreResourceSpec,omitempty"`
+	// example:
+	//
+	// 1.13.x
+	MajorVersion *string `json:"MajorVersion,omitempty" xml:"MajorVersion,omitempty"`
 	// example:
 	//
 	// cn-chengdu
@@ -193,11 +233,11 @@ type DescribeDifyAttributeResponseBodyRoot struct {
 	Replicas *string `json:"Replicas,omitempty" xml:"Replicas,omitempty"`
 	// example:
 	//
-	// 4CU
+	// 12CU
 	ResourceQuota *string `json:"ResourceQuota,omitempty" xml:"ResourceQuota,omitempty"`
 	// example:
 	//
-	// sg-bp1ik7t5d5f24b****
+	// sg-abcdefg123
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
 	// example:
 	//
@@ -209,19 +249,31 @@ type DescribeDifyAttributeResponseBodyRoot struct {
 	StorageType *string `json:"StorageType,omitempty" xml:"StorageType,omitempty"`
 	// example:
 	//
-	// vsw-bp1tzpv5jfsuoqy****
+	// vsw-abcdefg123
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
 	// example:
 	//
-	// vpc-bp1n16nsg8z1kn6****
+	// 3214
+	VectordbResourceId *int32 `json:"VectordbResourceId,omitempty" xml:"VectordbResourceId,omitempty"`
+	// example:
+	//
+	// vectorAlias
+	VectordbResourceName *string `json:"VectordbResourceName,omitempty" xml:"VectordbResourceName,omitempty"`
+	// example:
+	//
+	// ADB-PG
+	VectordbResourceSpec *string `json:"VectordbResourceSpec,omitempty" xml:"VectordbResourceSpec,omitempty"`
+	// example:
+	//
+	// vpc-abcdefg123
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
 	// example:
 	//
-	// 339170706****
+	// 123456789
 	WorkspaceId *string `json:"WorkspaceId,omitempty" xml:"WorkspaceId,omitempty"`
 	// example:
 	//
-	// cn-hangzhou-j
+	// cn-beijing-h
 	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
 }
 
@@ -241,12 +293,32 @@ func (s *DescribeDifyAttributeResponseBodyRoot) GetAppUuid() *string {
 	return s.AppUuid
 }
 
+func (s *DescribeDifyAttributeResponseBodyRoot) GetBackupVSwitchId() *string {
+	return s.BackupVSwitchId
+}
+
 func (s *DescribeDifyAttributeResponseBodyRoot) GetBillingInstanceId() *string {
 	return s.BillingInstanceId
 }
 
 func (s *DescribeDifyAttributeResponseBodyRoot) GetChargeType() *string {
 	return s.ChargeType
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) GetDbManageType() *string {
+	return s.DbManageType
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) GetDbResourceId() *int32 {
+	return s.DbResourceId
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) GetDbResourceName() *string {
+	return s.DbResourceName
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) GetDbResourceSpec() *string {
+	return s.DbResourceSpec
 }
 
 func (s *DescribeDifyAttributeResponseBodyRoot) GetDifyInstanceId() *string {
@@ -257,8 +329,28 @@ func (s *DescribeDifyAttributeResponseBodyRoot) GetDifyInstanceName() *string {
 	return s.DifyInstanceName
 }
 
+func (s *DescribeDifyAttributeResponseBodyRoot) GetEdition() *string {
+	return s.Edition
+}
+
 func (s *DescribeDifyAttributeResponseBodyRoot) GetExpireTime() *int64 {
 	return s.ExpireTime
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) GetKvStoreResourceId() *int32 {
+	return s.KvStoreResourceId
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) GetKvStoreResourceName() *string {
+	return s.KvStoreResourceName
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) GetKvStoreResourceSpec() *string {
+	return s.KvStoreResourceSpec
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) GetMajorVersion() *string {
+	return s.MajorVersion
 }
 
 func (s *DescribeDifyAttributeResponseBodyRoot) GetRegionId() *string {
@@ -289,6 +381,18 @@ func (s *DescribeDifyAttributeResponseBodyRoot) GetVSwitchId() *string {
 	return s.VSwitchId
 }
 
+func (s *DescribeDifyAttributeResponseBodyRoot) GetVectordbResourceId() *int32 {
+	return s.VectordbResourceId
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) GetVectordbResourceName() *string {
+	return s.VectordbResourceName
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) GetVectordbResourceSpec() *string {
+	return s.VectordbResourceSpec
+}
+
 func (s *DescribeDifyAttributeResponseBodyRoot) GetVpcId() *string {
 	return s.VpcId
 }
@@ -311,6 +415,11 @@ func (s *DescribeDifyAttributeResponseBodyRoot) SetAppUuid(v string) *DescribeDi
 	return s
 }
 
+func (s *DescribeDifyAttributeResponseBodyRoot) SetBackupVSwitchId(v string) *DescribeDifyAttributeResponseBodyRoot {
+	s.BackupVSwitchId = &v
+	return s
+}
+
 func (s *DescribeDifyAttributeResponseBodyRoot) SetBillingInstanceId(v string) *DescribeDifyAttributeResponseBodyRoot {
 	s.BillingInstanceId = &v
 	return s
@@ -318,6 +427,26 @@ func (s *DescribeDifyAttributeResponseBodyRoot) SetBillingInstanceId(v string) *
 
 func (s *DescribeDifyAttributeResponseBodyRoot) SetChargeType(v string) *DescribeDifyAttributeResponseBodyRoot {
 	s.ChargeType = &v
+	return s
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) SetDbManageType(v string) *DescribeDifyAttributeResponseBodyRoot {
+	s.DbManageType = &v
+	return s
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) SetDbResourceId(v int32) *DescribeDifyAttributeResponseBodyRoot {
+	s.DbResourceId = &v
+	return s
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) SetDbResourceName(v string) *DescribeDifyAttributeResponseBodyRoot {
+	s.DbResourceName = &v
+	return s
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) SetDbResourceSpec(v string) *DescribeDifyAttributeResponseBodyRoot {
+	s.DbResourceSpec = &v
 	return s
 }
 
@@ -331,8 +460,33 @@ func (s *DescribeDifyAttributeResponseBodyRoot) SetDifyInstanceName(v string) *D
 	return s
 }
 
+func (s *DescribeDifyAttributeResponseBodyRoot) SetEdition(v string) *DescribeDifyAttributeResponseBodyRoot {
+	s.Edition = &v
+	return s
+}
+
 func (s *DescribeDifyAttributeResponseBodyRoot) SetExpireTime(v int64) *DescribeDifyAttributeResponseBodyRoot {
 	s.ExpireTime = &v
+	return s
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) SetKvStoreResourceId(v int32) *DescribeDifyAttributeResponseBodyRoot {
+	s.KvStoreResourceId = &v
+	return s
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) SetKvStoreResourceName(v string) *DescribeDifyAttributeResponseBodyRoot {
+	s.KvStoreResourceName = &v
+	return s
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) SetKvStoreResourceSpec(v string) *DescribeDifyAttributeResponseBodyRoot {
+	s.KvStoreResourceSpec = &v
+	return s
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) SetMajorVersion(v string) *DescribeDifyAttributeResponseBodyRoot {
+	s.MajorVersion = &v
 	return s
 }
 
@@ -368,6 +522,21 @@ func (s *DescribeDifyAttributeResponseBodyRoot) SetStorageType(v string) *Descri
 
 func (s *DescribeDifyAttributeResponseBodyRoot) SetVSwitchId(v string) *DescribeDifyAttributeResponseBodyRoot {
 	s.VSwitchId = &v
+	return s
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) SetVectordbResourceId(v int32) *DescribeDifyAttributeResponseBodyRoot {
+	s.VectordbResourceId = &v
+	return s
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) SetVectordbResourceName(v string) *DescribeDifyAttributeResponseBodyRoot {
+	s.VectordbResourceName = &v
+	return s
+}
+
+func (s *DescribeDifyAttributeResponseBodyRoot) SetVectordbResourceSpec(v string) *DescribeDifyAttributeResponseBodyRoot {
+	s.VectordbResourceSpec = &v
 	return s
 }
 

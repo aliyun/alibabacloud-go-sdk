@@ -34,17 +34,84 @@ type iKnowledgeJobInfoVO interface {
 }
 
 type KnowledgeJobInfoVO struct {
-	CreateTime   *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	Creator      *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
-	Description  *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	EndTime      *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	JobId        *int32  `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	KnowledgeCnt *int32  `json:"KnowledgeCnt,omitempty" xml:"KnowledgeCnt,omitempty"`
-	Progress     *int32  `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	ShowJobId    *string `json:"ShowJobId,omitempty" xml:"ShowJobId,omitempty"`
-	Status       *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	Supplement   *string `json:"Supplement,omitempty" xml:"Supplement,omitempty"`
-	TableCnt     *int32  `json:"TableCnt,omitempty" xml:"TableCnt,omitempty"`
+	// The creation time of the task. The format is yyyy-MM-dd HH:mm:ss.
+	//
+	// example:
+	//
+	// 2026-10-22 10:00:00
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The creator of the task.
+	//
+	// example:
+	//
+	// Sample user
+	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
+	// The description of the task provided when the task is created.
+	//
+	// example:
+	//
+	// Inventory the business knowledge of the order database
+	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The end time of the task. The format is yyyy-MM-dd HH:mm:ss.
+	//
+	// example:
+	//
+	// 2026-10-22 10:30:00
+	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The ID of the knowledge inventory task.
+	//
+	// example:
+	//
+	// 1
+	JobId *int32 `json:"JobId,omitempty" xml:"JobId,omitempty"`
+	// The number of knowledge items inventoried in the task, which is the sum of the counts of all knowledge types.
+	//
+	// example:
+	//
+	// 25
+	KnowledgeCnt *int32 `json:"KnowledgeCnt,omitempty" xml:"KnowledgeCnt,omitempty"`
+	// The execution progress of the task, in percentage. It is calculated as the average progress of all subtasks. If there are no subtasks, the value is 0.
+	//
+	// example:
+	//
+	// 100
+	Progress *int32 `json:"Progress,omitempty" xml:"Progress,omitempty"`
+	// The task number for display. If the task ID is less than 1000, it is padded to four digits. For example, if the task ID is 1, TASK_0001 is displayed.
+	//
+	// example:
+	//
+	// TASK_0001
+	ShowJobId *string `json:"ShowJobId,omitempty" xml:"ShowJobId,omitempty"`
+	// The status of the knowledge inventory task. Valid values:
+	//
+	// - INIT: The task is created.
+	//
+	// - RUNNING: The task is running.
+	//
+	// - INTERCEPT: The task is interrupted.
+	//
+	// - FAILED: The task failed.
+	//
+	// - OVER: The task is terminated.
+	//
+	// - SUCCESS: The task succeeded.
+	//
+	// example:
+	//
+	// SUCCESS
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The supplementary information provided when the task is created.
+	//
+	// example:
+	//
+	// Focus on sorting out the relationship between order and payment data
+	Supplement *string `json:"Supplement,omitempty" xml:"Supplement,omitempty"`
+	// The number of tables involved in the task.
+	//
+	// example:
+	//
+	// 10
+	TableCnt *int32 `json:"TableCnt,omitempty" xml:"TableCnt,omitempty"`
 }
 
 func (s KnowledgeJobInfoVO) String() string {

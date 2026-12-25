@@ -22,15 +22,15 @@ type iCreateMetaCategoryResponseBody interface {
 }
 
 type CreateMetaCategoryResponseBody struct {
-	// The information about the category.
+	// The category information.
 	Category *MetaCategory `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The error code returned if the request fails.
+	// The error code returned when an exception occurs in the request.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request fails.
+	// The error message returned when the call fails.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type CreateMetaCategoryResponseBody struct {
 	//
 	// 207176D7-A9B3-55CE-A9DA-14E223A31913
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- true: The request was successful.
+	// - true: The request is successful.
 	//
-	// 	- false: The request failed.
+	// - false: The request fails.
 	//
 	// example:
 	//

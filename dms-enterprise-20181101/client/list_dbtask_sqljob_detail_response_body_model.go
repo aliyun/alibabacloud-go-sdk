@@ -24,15 +24,15 @@ type iListDBTaskSQLJobDetailResponseBody interface {
 }
 
 type ListDBTaskSQLJobDetailResponseBody struct {
-	// The details of SQL tasks.
+	// The list of SQL task details.
 	DBTaskSQLJobDetailList []*ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList `json:"DBTaskSQLJobDetailList,omitempty" xml:"DBTaskSQLJobDetailList,omitempty" type:"Repeated"`
-	// The error code that is returned.
+	// The error code.
 	//
 	// example:
 	//
 	// MissingJobId
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned.
+	// The error message.
 	//
 	// example:
 	//
@@ -44,11 +44,11 @@ type ListDBTaskSQLJobDetailResponseBody struct {
 	//
 	// 3F044E33-FE09-58F1-8C61-A0F612EC****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**: The request is successful.
+	// - **true**: The request was successful.
 	//
-	// 	- **false**: The request fails.
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -138,13 +138,13 @@ func (s *ListDBTaskSQLJobDetailResponseBody) Validate() error {
 }
 
 type ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList struct {
-	// The number of rows affected by the SQL task.
+	// The number of rows affected by the SQL execution.
 	//
 	// example:
 	//
 	// 0
 	AffectRows *int64 `json:"AffectRows,omitempty" xml:"AffectRows,omitempty"`
-	// The SQL statement that was executed in the SQL task.
+	// The SQL statement that is currently being executed.
 	//
 	// example:
 	//
@@ -156,19 +156,19 @@ type ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList struct {
 	//
 	// 1988****
 	DbId *int64 `json:"DbId,omitempty" xml:"DbId,omitempty"`
-	// The point in time when the SQL task ended.
+	// The end time of the SQL execution.
 	//
 	// example:
 	//
 	// 2021-12-16 00:00:01
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The number of times that the SQL statement was executed.
+	// The number of executions.
 	//
 	// example:
 	//
 	// 1
 	ExecuteCount *int64 `json:"ExecuteCount,omitempty" xml:"ExecuteCount,omitempty"`
-	// The ID of the details of the SQL task.
+	// The ID of the SQL task detail.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ type ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList struct {
 	//
 	// 1276****
 	JobId *int64 `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The details of the operational log.
+	// The log details.
 	//
 	// example:
 	//
@@ -188,24 +188,29 @@ type ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList struct {
 	Log *string `json:"Log,omitempty" xml:"Log,omitempty"`
 	// Indicates whether the database is a logical database. Valid values:
 	//
-	// 	- **true**: The database is a logical database.
+	// - **true**: The database is a logical database.
 	//
-	// 	- **false**: The database is a physical database.
+	// - **false**: The database is a physical database.
 	//
 	// example:
 	//
 	// false
 	Logic *bool `json:"Logic,omitempty" xml:"Logic,omitempty"`
-	// Indicates whether the SQL statement was skipped. Valid values:
+	// Indicates whether the execution of the SQL script was skipped. Valid values:
 	//
-	// 	- **true**: The SQL statement was skipped.
+	// - **true**: The execution was skipped.
 	//
-	// 	- **false**: The SQL statement was not skipped.
+	// - **false**: The execution was not skipped.
 	//
 	// example:
 	//
 	// false
-	Skip  *bool  `json:"Skip,omitempty" xml:"Skip,omitempty"`
+	Skip *bool `json:"Skip,omitempty" xml:"Skip,omitempty"`
+	// The ID of the SQL task detail.
+	//
+	// example:
+	//
+	// 24723****
 	SqlId *int64 `json:"SqlId,omitempty" xml:"SqlId,omitempty"`
 	// The type of the SQL statement, such as DELETE, UPDATE, or ALTER_TABLE.
 	//
@@ -213,35 +218,35 @@ type ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList struct {
 	//
 	// CREATE_TABLE
 	SqlType *string `json:"SqlType,omitempty" xml:"SqlType,omitempty"`
-	// The point in time when the SQL task started.
+	// The start time of the SQL execution.
 	//
 	// example:
 	//
 	// 2021-12-16 00:00:00
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The status of the SQL task. Valid values:
+	// The status of the SQL task detail. Valid values:
 	//
-	// 	- **INIT**: The SQL task was initialized.
+	// - **INIT**: Initialized.
 	//
-	// 	- **PENDING**: The SQL task waited to be run.
+	// - **PENDING**: Pending capture.
 	//
-	// 	- **BE_SCHEDULED**: The SQL task waited to be scheduled.
+	// - **BE_SCHEDULED**: Pending scheduling.
 	//
-	// 	- **FAIL**: The SQL task failed.
+	// - **FAIL**: Execution failed.
 	//
-	// 	- **SUCCESS**: The SQL task was successful.
+	// - **SUCCESS**: Execution succeeded.
 	//
-	// 	- **PAUSE**: The SQL task was paused.
+	// - **PAUSE**: Paused.
 	//
-	// 	- **DELETE**: The SQL task was deleted.
+	// - **DELETE**: Deleted.
 	//
-	// 	- **RUNNING**: The SQL task was being run.
+	// - **RUNNING**: Executing.
 	//
 	// example:
 	//
 	// SUCCESS
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The duration of the SQL task. Unit: milliseconds.
+	// The execution duration of the SQL statement, in milliseconds.
 	//
 	// example:
 	//

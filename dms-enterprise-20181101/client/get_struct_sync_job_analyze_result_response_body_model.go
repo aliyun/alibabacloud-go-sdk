@@ -34,13 +34,13 @@ type GetStructSyncJobAnalyzeResultResponseBody struct {
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 1810E635-A2D7-428B-BAA9-85DAEB9B1A77
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The analysis result of the schema synchronization task.
+	// The analysis results of the schema synchronization task.
 	StructSyncJobAnalyzeResult *GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResult `json:"StructSyncJobAnalyzeResult,omitempty" xml:"StructSyncJobAnalyzeResult,omitempty" type:"Struct"`
 	// Indicates whether the request is successful.
 	//
@@ -113,9 +113,9 @@ func (s *GetStructSyncJobAnalyzeResultResponseBody) Validate() error {
 }
 
 type GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResult struct {
-	// The details of the analysis results.
+	// The list of analysis result details.
 	ResultList []*GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResultResultList `json:"ResultList,omitempty" xml:"ResultList,omitempty" type:"Repeated"`
-	// The statistics on the analysis results.
+	// The list of summary results.
 	SummaryList []*GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResultSummaryList `json:"SummaryList,omitempty" xml:"SummaryList,omitempty" type:"Repeated"`
 }
 
@@ -224,17 +224,17 @@ func (s *GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResultResu
 }
 
 type GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResultSummaryList struct {
-	// The type of the comparison. Valid values:
+	// The comparison type. Valid values:
 	//
-	// 	- **CREATE_TABLE**: compares the created tables.
+	// - **CREATE_TABLE**: Create a table.
 	//
-	// 	- **ALTER_TABLE**: compares the modified tables.
+	// - **ALTER_TABLE**: Modify a table.
 	//
-	// 	- **EQUAL_TABLE**: compares the identical tables.
+	// - **EQUAL_TABLE**: Identical tables.
 	//
-	// 	- **PASS_TABLE**: compares the tables that are skipped during schema synchronization.
+	// - **PASS_TABLE**: Skipped tables.
 	//
-	// 	- **NOT_COMPARE**: does not compare tables.
+	// - **NOT_COMPARE**: Tables to be analyzed.
 	//
 	// example:
 	//

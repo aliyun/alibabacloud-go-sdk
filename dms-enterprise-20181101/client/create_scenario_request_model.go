@@ -30,7 +30,7 @@ type CreateScenarioRequest struct {
 	//
 	// example:
 	//
-	// Business scenario - test
+	// Business scenario-test
 	ScenarioName *string `json:"ScenarioName,omitempty" xml:"ScenarioName,omitempty"`
 	// The ID of the tenant.
 	//

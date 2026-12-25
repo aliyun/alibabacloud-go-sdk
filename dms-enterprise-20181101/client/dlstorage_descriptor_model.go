@@ -36,23 +36,23 @@ type iDLStorageDescriptor interface {
 }
 
 type DLStorageDescriptor struct {
-	// The list of bucket column names, which determines the distribution of stored data based on hashes.
+	// The list of bucket column names that determines the hash distribution of the data.
 	BucketCols []*string `json:"BucketCols,omitempty" xml:"BucketCols,omitempty" type:"Repeated"`
-	// The description of the data columns.
+	// The descriptions of the data columns in the table.
 	Columns []*DLColumn `json:"Columns,omitempty" xml:"Columns,omitempty" type:"Repeated"`
-	// The name of the input format class that is used to read data.
+	// The name of the input format class used to read data.
 	//
 	// example:
 	//
 	// org.apache.hadoop.mapred.SequenceFileInputFormat
 	InputFormat *string `json:"InputFormat,omitempty" xml:"InputFormat,omitempty"`
-	// Specifies whether the stored data is compressed.
+	// The compression flag that indicates whether the data is stored in a compressed format.
 	//
 	// example:
 	//
 	// false
 	IsCompressed *bool `json:"IsCompressed,omitempty" xml:"IsCompressed,omitempty"`
-	// The location where the data is stored.
+	// The specific location of the data storage.
 	//
 	// example:
 	//
@@ -64,25 +64,25 @@ type DLStorageDescriptor struct {
 	//
 	// -1
 	NumBuckets *int32 `json:"NumBuckets,omitempty" xml:"NumBuckets,omitempty"`
-	// The description of the original column.
+	// The description of the original columns.
 	OriginalColumns []*DLColumn `json:"OriginalColumns,omitempty" xml:"OriginalColumns,omitempty" type:"Repeated"`
-	// The name of the output format class that is used to write data.
+	// The name of the output format class used to write data.
 	//
 	// example:
 	//
 	// org.apache.hadoop.hive.ql.io.HiveSequenceFileOutputFormat
 	OutputFormat *string `json:"OutputFormat,omitempty" xml:"OutputFormat,omitempty"`
-	// Other parameter mappings of data storage.
+	// The additional parameter mappings for the data storage.
 	//
 	// example:
 	//
-	// key/value
+	// {"serialization.format":"1"}
 	Parameters map[string]interface{} `json:"Parameters,omitempty" xml:"Parameters,omitempty"`
-	// The information about how to perform data serialization and deserialization.
+	// The serialization information instance that describes how data is serialized and deserialized.
 	SerdeInfo *DLSerdeInfo `json:"SerdeInfo,omitempty" xml:"SerdeInfo,omitempty"`
-	// The information about the skewed column.
+	// The skewed column information.
 	SkewedInfo *DLSkewedInfo `json:"SkewedInfo,omitempty" xml:"SkewedInfo,omitempty"`
-	// The description of the column based on which you want to sort query results.
+	// The descriptions of the sort columns.
 	SortCols []*DLOrder `json:"SortCols,omitempty" xml:"SortCols,omitempty" type:"Repeated"`
 }
 

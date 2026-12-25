@@ -20,19 +20,19 @@ type iRestartDataExportJobResponseBody interface {
 }
 
 type RestartDataExportJobResponseBody struct {
-	// The error code that is returned if the request failed.
+	// The error code returned if the call fails.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the request failed.
+	// The error message returned if the call fails.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request. You can use the request ID to locate logs and troubleshoot issues.
+	// The request ID. You can use the request ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type RestartDataExportJobResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request was successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request failed.
 	//
 	// example:
 	//

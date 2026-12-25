@@ -18,7 +18,7 @@ type iUpdateSLARulesShrinkRequest interface {
 }
 
 type UpdateSLARulesShrinkRequest struct {
-	// The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+	// The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -28,9 +28,9 @@ type UpdateSLARulesShrinkRequest struct {
 	DagId *int64 `json:"DagId,omitempty" xml:"DagId,omitempty"`
 	// The list of SLA rules.
 	SlaRuleListShrink *string `json:"SlaRuleList,omitempty" xml:"SlaRuleList,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > :To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+	// > You can view the tenant ID by hovering over the profile icon in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

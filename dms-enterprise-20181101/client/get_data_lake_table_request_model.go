@@ -35,7 +35,7 @@ type GetDataLakeTableRequest struct {
 	//
 	// hive
 	CatalogName *string `json:"CatalogName,omitempty" xml:"CatalogName,omitempty"`
-	// The region where the data lake resides.
+	// The region of the data lake.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type GetDataLakeTableRequest struct {
 	//
 	// cn-hangzhou
 	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
-	// The name of the database to which the table belongs.
+	// The name of the database where the table resides.
 	//
 	// This parameter is required.
 	//
@@ -57,7 +57,7 @@ type GetDataLakeTableRequest struct {
 	//
 	// default
 	DbName *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
-	// The table name.
+	// The name of the table.
 	//
 	// This parameter is required.
 	//
@@ -68,7 +68,7 @@ type GetDataLakeTableRequest struct {
 	//
 	// 100g_customer
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//

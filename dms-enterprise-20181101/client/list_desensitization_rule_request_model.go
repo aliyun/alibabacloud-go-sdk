@@ -54,7 +54,7 @@ type ListDesensitizationRuleRequest struct {
 	//
 	// example:
 	//
-	// default desensitization rule test
+	// Data masking rule test
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
 	// The algorithm used for masking.
 	//

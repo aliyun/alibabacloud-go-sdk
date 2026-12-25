@@ -18,7 +18,7 @@ type iAddTaskFlowEdgesRequest interface {
 }
 
 type AddTaskFlowEdgesRequest struct {
-	// The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+	// The task flow ID. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -26,13 +26,13 @@ type AddTaskFlowEdgesRequest struct {
 	//
 	// 15***
 	DagId *int64 `json:"DagId,omitempty" xml:"DagId,omitempty"`
-	// The list of edges of the task flow.
+	// The list of task flow edges.
 	//
 	// This parameter is required.
 	Edges []*AddTaskFlowEdgesRequestEdges `json:"Edges,omitempty" xml:"Edges,omitempty" type:"Repeated"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > : To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+	// > You can move the pointer over the profile picture in the upper-right corner of the console and view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//
@@ -89,7 +89,7 @@ func (s *AddTaskFlowEdgesRequest) Validate() error {
 }
 
 type AddTaskFlowEdgesRequestEdges struct {
-	// The ID of the node where the end node of the edge is located.
+	// The ID of the end node of the edge.
 	//
 	// This parameter is required.
 	//
@@ -97,7 +97,7 @@ type AddTaskFlowEdgesRequestEdges struct {
 	//
 	// 44***
 	NodeEnd *int64 `json:"NodeEnd,omitempty" xml:"NodeEnd,omitempty"`
-	// The ID of the node where the start node of the edge is located.
+	// The ID of the start node of the edge.
 	//
 	// This parameter is required.
 	//

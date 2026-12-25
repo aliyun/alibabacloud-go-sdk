@@ -41,7 +41,12 @@ type CreateFreeLockCorrectOrderShrinkRequest struct {
 	// The parameters of the ticket.
 	//
 	// This parameter is required.
-	ParamShrink      *string `json:"Param,omitempty" xml:"Param,omitempty"`
+	ParamShrink *string `json:"Param,omitempty" xml:"Param,omitempty"`
+	// The UID of the Alibaba Cloud account of the user who actually invokes the API.<props="china">For more information, see [Specify an API caller](https://help.aliyun.com/document_detail/2835451.html).
+	//
+	// example:
+	//
+	// 21400447956867****
 	RealLoginUserUid *string `json:"RealLoginUserUid,omitempty" xml:"RealLoginUserUid,omitempty"`
 	// The stakeholders of the data change. All stakeholders can view the ticket details and assist in the approval process. Irrelevant users other than DMS administrators and database administrators (DBAs) are not allowed to view the ticket details.
 	RelatedUserListShrink *string `json:"RelatedUserList,omitempty" xml:"RelatedUserList,omitempty"`

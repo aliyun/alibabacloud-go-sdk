@@ -24,28 +24,40 @@ type iSearchTableAssetKnowledgeRequest interface {
 }
 
 type SearchTableAssetKnowledgeRequest struct {
+	// The ID of the database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1***
 	DbId *int32 `json:"DbId,omitempty" xml:"DbId,omitempty"`
+	// The pagination offset. Default value: 0.
+	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"Offset,omitempty" xml:"Offset,omitempty"`
+	// The search keyword used for fuzzy matching of knowledge content.
+	//
 	// example:
 	//
-	// 订单
+	// Order
 	SearchKey *string `json:"SearchKey,omitempty" xml:"SearchKey,omitempty"`
+	// The filter for the knowledge display type. Valid values include TABLE, COLUMN, SQL, and SEG. If you leave this parameter empty, all types are queried.
+	//
 	// example:
 	//
 	// TABLE
 	ShowType *string `json:"ShowType,omitempty" xml:"ShowType,omitempty"`
+	// The number of entries to return on each page. Default value: 20.
+	//
 	// example:
 	//
 	// 20
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
+	// The name of the table.
+	//
 	// This parameter is required.
 	//
 	// example:

@@ -186,6 +186,10 @@ type GetAbacPolicyResponseBodyPolicy struct {
 	// policy_test
 	PolicyName *string `json:"PolicyName,omitempty" xml:"PolicyName,omitempty"`
 	// The source of the policy. Valid values:
+	//
+	// example:
+	//
+	// custom
 	PolicySource *string `json:"PolicySource,omitempty" xml:"PolicySource,omitempty"`
 }
 

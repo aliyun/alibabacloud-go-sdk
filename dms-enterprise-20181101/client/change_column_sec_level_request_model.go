@@ -26,9 +26,9 @@ type iChangeColumnSecLevelRequest interface {
 }
 
 type ChangeColumnSecLevelRequest struct {
-	// The name of the field. You can call the [ListSensitiveColumns](https://help.aliyun.com/document_detail/188103.html) operation to obtain the name of the field.
+	// The column name. You can call the [ListSensitiveColumns](https://help.aliyun.com/document_detail/188103.html) operation to obtain the value of this parameter.
 	//
-	// > You can also call the [ListColumns](https://help.aliyun.com/document_detail/141870.html) operation to obtain the name of the field.
+	// > You can also call the [ListColumns](https://help.aliyun.com/document_detail/141870.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -36,9 +36,9 @@ type ChangeColumnSecLevelRequest struct {
 	//
 	// test_column
 	ColumnName *string `json:"ColumnName,omitempty" xml:"ColumnName,omitempty"`
-	// The ID of the database. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the ID of the database.
+	// The database ID. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the value of this parameter.
 	//
-	// > You can also call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the ID of a physical database and the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) operation to obtain the ID of a logical database.
+	// > You can also call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the DatabaseId value of a physical database, or call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) operation to obtain the DatabaseId value of a logical database.
 	//
 	// This parameter is required.
 	//
@@ -48,9 +48,9 @@ type ChangeColumnSecLevelRequest struct {
 	DbId *int64 `json:"DbId,omitempty" xml:"DbId,omitempty"`
 	// Specifies whether the database is a logical database. Valid values:
 	//
-	// 	- true: The database is a physical database.
+	// - true: physical database
 	//
-	// 	- false: The database is a logical database.
+	// - false: logical database
 	//
 	// This parameter is required.
 	//
@@ -58,13 +58,13 @@ type ChangeColumnSecLevelRequest struct {
 	//
 	// false
 	IsLogic *bool `json:"IsLogic,omitempty" xml:"IsLogic,omitempty"`
-	// The new sensitivity level of the field that you want to specify. Valid values:
+	// The new sensitivity level of the column. Valid values:
 	//
-	// 	- INNER: low sensitivity level
+	// - INNER: low sensitivity
 	//
-	// 	- SENSITIVE: medium sensitivity level
+	// - SENSITIVE: medium sensitivity
 	//
-	// 	- CONFIDENTIAL: high sensitivity level
+	// - CONFIDENTIAL: high sensitivity
 	//
 	// This parameter is required.
 	//
@@ -72,11 +72,11 @@ type ChangeColumnSecLevelRequest struct {
 	//
 	// SENSITIVE
 	NewLevel *string `json:"NewLevel,omitempty" xml:"NewLevel,omitempty"`
-	// The name of the database. You can call the [ListSensitiveColumns](https://help.aliyun.com/document_detail/188103.html) operation to obtain the name of the database.
+	// The database name. You can call the [ListSensitiveColumns](https://help.aliyun.com/document_detail/188103.html) operation to obtain the value of this parameter.
 	//
-	// 	- You can also call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the name of the database.
+	// - You can also call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the value of this parameter.
 	//
-	// 	- You can also call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the name of a physical database and the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) operation to obtain the name of a logical database.
+	// - You can also call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the SchemaName value of a physical database, or call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) operation to obtain the SchemaName value of a logical database.
 	//
 	// This parameter is required.
 	//
@@ -84,9 +84,9 @@ type ChangeColumnSecLevelRequest struct {
 	//
 	// test_schema
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	// The name of the table. You can call the [ListSensitiveColumns](https://help.aliyun.com/document_detail/188103.html) operation to obtain the name of the table.
+	// The table name. You can call the [ListSensitiveColumns](https://help.aliyun.com/document_detail/188103.html) operation to obtain the value of this parameter.
 	//
-	// > You can also call the [ListTables](https://help.aliyun.com/document_detail/141878.html) operation to obtain the name of the table.
+	// > You can also call the [ListTables](https://help.aliyun.com/document_detail/141878.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -94,9 +94,9 @@ type ChangeColumnSecLevelRequest struct {
 	//
 	// test_table
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+	// > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

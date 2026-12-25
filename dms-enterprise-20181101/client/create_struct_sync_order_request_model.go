@@ -48,7 +48,7 @@ type CreateStructSyncOrderRequest struct {
 	//
 	// example:
 	//
-	// 1
+	// 3***
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
 }
 
@@ -211,7 +211,7 @@ type CreateStructSyncOrderRequestParamSource struct {
 	//
 	// example:
 	//
-	// 4324532
+	// 432****
 	DbId *int64 `json:"DbId,omitempty" xml:"DbId,omitempty"`
 	// The name that is used to search for the database. You can call the [SearchDatabases](https://help.aliyun.com/document_detail/141876.html) operation to query the name of the database.
 	//
@@ -339,7 +339,7 @@ type CreateStructSyncOrderRequestParamTarget struct {
 	//
 	// example:
 	//
-	// 432432
+	// 432***
 	DbId *int64 `json:"DbId,omitempty" xml:"DbId,omitempty"`
 	// The name that is used to search for the database. You can call the [SearchDatabases](https://help.aliyun.com/document_detail/141876.html) operation to query the name of the database.
 	//

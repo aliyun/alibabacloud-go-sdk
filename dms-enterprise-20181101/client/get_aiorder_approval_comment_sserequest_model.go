@@ -16,10 +16,14 @@ type iGetAIOrderApprovalCommentSSERequest interface {
 }
 
 type GetAIOrderApprovalCommentSSERequest struct {
+	// The ticket ID.
+	//
 	// example:
 	//
 	// 420****
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
+	// The session ID.
+	//
 	// example:
 	//
 	// 48363552-225c-4c93-aeab-ea9b9d064b96

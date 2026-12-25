@@ -30,7 +30,7 @@ type iListDataLakePartitionByFilterRequest interface {
 }
 
 type ListDataLakePartitionByFilterRequest struct {
-	// The catalog name.
+	// The name of the data catalog.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type ListDataLakePartitionByFilterRequest struct {
 	//
 	// hive
 	CatalogName *string `json:"CatalogName,omitempty" xml:"CatalogName,omitempty"`
-	// The region where the data lake resides.
+	// The region where the data lake is located.
 	//
 	// This parameter is required.
 	//
@@ -49,7 +49,7 @@ type ListDataLakePartitionByFilterRequest struct {
 	//
 	// cn-hangzhou
 	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// This parameter is required.
 	//
@@ -57,15 +57,15 @@ type ListDataLakePartitionByFilterRequest struct {
 	//
 	// default
 	DbName *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
-	// The expression of the query condition. The following operators are supported:
+	// The conditional expression. The following operators are supported:
 	//
-	// 	- Comparison operators: =, <>, ! =, <, <=,>, and >=. Example: ds>20240101.
+	// - Comparison operators: =, <>, !=, <, <=, >, and >=. Example: ds>20240101.
 	//
-	// 	- Logical operators: AND, OR, and NOT. Example: ds LIKE \\"20240%\\".
+	// - Logical operators: AND, OR, and NOT. Example: ds LIKE \"20240%\".
 	//
-	// 	- BETWEEN operator: Specifies a range. Example: ds BETWEEN 20240101 AND 20241201.
+	// - BETWEEN operator: used to specify a range. Example: ds BETWEEN 20240101 AND 20241201.
 	//
-	// 	- IN operator: Specifies a set of values. Example: ds IN (20240101, 20240102).
+	// - IN operator: used to specify a set of specific values. Example: ds IN (20240101, 20240102).
 	//
 	// This parameter is required.
 	//
@@ -73,23 +73,23 @@ type ListDataLakePartitionByFilterRequest struct {
 	//
 	// ds>20241201
 	Filter *string `json:"Filter,omitempty" xml:"Filter,omitempty"`
-	// The number of entries per page. Valid values: 1 to 100.
+	// The page size. Maximum value: 100.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. Valid value:
+	// The token for the next query.
 	//
-	// 	- If **NextToken*	- is empty, no next page exists.
+	// - If **NextToken*	- is empty, no subsequent query is available.
 	//
-	// 	- If a value of **NextToken*	- is returned, the value indicates the token that is used for the next query.
+	// - If **NextToken*	- has a return value, the value is the token used to start the next query.
 	//
 	// example:
 	//
 	// f056501ada12c1cc
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The table name.
+	// The name of the table.
 	//
 	// This parameter is required.
 	//
@@ -97,9 +97,9 @@ type ListDataLakePartitionByFilterRequest struct {
 	//
 	// test_table
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

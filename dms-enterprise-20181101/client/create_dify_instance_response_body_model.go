@@ -140,6 +140,14 @@ type CreateDifyInstanceResponseBodyData struct {
 	AppUuid *string `json:"AppUuid,omitempty" xml:"AppUuid,omitempty"`
 	// example:
 	//
+	// Host
+	DbManageType *string `json:"DbManageType,omitempty" xml:"DbManageType,omitempty"`
+	// example:
+	//
+	// 8CU
+	DbResourceQuota *string `json:"DbResourceQuota,omitempty" xml:"DbResourceQuota,omitempty"`
+	// example:
+	//
 	// abc1-def2-ghi3-jkl4
 	DifyInstanceId *string `json:"DifyInstanceId,omitempty" xml:"DifyInstanceId,omitempty"`
 	// example:
@@ -200,6 +208,14 @@ func (s *CreateDifyInstanceResponseBodyData) GetAppUuid() *string {
 	return s.AppUuid
 }
 
+func (s *CreateDifyInstanceResponseBodyData) GetDbManageType() *string {
+	return s.DbManageType
+}
+
+func (s *CreateDifyInstanceResponseBodyData) GetDbResourceQuota() *string {
+	return s.DbResourceQuota
+}
+
 func (s *CreateDifyInstanceResponseBodyData) GetDifyInstanceId() *string {
 	return s.DifyInstanceId
 }
@@ -250,6 +266,16 @@ func (s *CreateDifyInstanceResponseBodyData) GetZoneId() *string {
 
 func (s *CreateDifyInstanceResponseBodyData) SetAppUuid(v string) *CreateDifyInstanceResponseBodyData {
 	s.AppUuid = &v
+	return s
+}
+
+func (s *CreateDifyInstanceResponseBodyData) SetDbManageType(v string) *CreateDifyInstanceResponseBodyData {
+	s.DbManageType = &v
+	return s
+}
+
+func (s *CreateDifyInstanceResponseBodyData) SetDbResourceQuota(v string) *CreateDifyInstanceResponseBodyData {
+	s.DbResourceQuota = &v
 	return s
 }
 

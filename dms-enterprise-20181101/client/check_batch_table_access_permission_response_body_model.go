@@ -22,23 +22,23 @@ type iCheckBatchTableAccessPermissionResponseBody interface {
 type CheckBatchTableAccessPermissionResponseBody struct {
 	// The dataset.
 	Data []*CheckBatchTableAccessPermissionResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Error code.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
 	// B43AD641-49C2-5299-9E06-1B37EC1B****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request is successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
@@ -104,21 +104,23 @@ func (s *CheckBatchTableAccessPermissionResponseBody) Validate() error {
 }
 
 type CheckBatchTableAccessPermissionResponseBodyData struct {
-	// The error message that is returned if the request failed.
+	// The error message returned when the call fails.
 	//
 	// example:
 	//
-	// The productKey is empty.
+	// NoPermission
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// 	- **true**: Permission granted
+	// Indicates whether the user has the permission. Valid values:
 	//
-	// 	- **false**: Permissions denied
+	// - **true**: The user has the permission.
+	//
+	// - **false**: The user does not have the permission.
 	//
 	// example:
 	//
 	// True
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The name of the table.
+	// The table name.
 	//
 	// example:
 	//

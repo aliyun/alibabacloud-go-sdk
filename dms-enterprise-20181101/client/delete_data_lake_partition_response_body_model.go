@@ -20,29 +20,29 @@ type iDeleteDataLakePartitionResponseBody interface {
 }
 
 type DeleteDataLakePartitionResponseBody struct {
-	// The error code that is returned if the request failed.
+	// The error code returned when an exception occurs.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the request failed.
+	// The error message returned when the call fails.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The request ID. You can use the ID to query logs and troubleshoot issues.
+	// The request ID. You can use this ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the deletion was successful. Valid values:
 	//
-	// 	- **true**: The partition is deleted.
+	// - **true**: Deletion succeeded.
 	//
-	// 	- **false**: The partition failed to be deleted.
+	// - **false**: Deletion failed.
 	//
 	// example:
 	//

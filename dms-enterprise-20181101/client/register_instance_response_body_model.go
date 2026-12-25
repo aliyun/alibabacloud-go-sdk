@@ -20,29 +20,29 @@ type iRegisterInstanceResponseBody interface {
 }
 
 type RegisterInstanceResponseBody struct {
-	// The error code returned if the request failed.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request failed.
+	// The error message.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// F4E2A94B-604F-43FF-93E7-F4EE3DCF412E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true:*	- The request was successful.
+	// - **true**: The request is successful.
 	//
-	// 	- **false:*	- The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//

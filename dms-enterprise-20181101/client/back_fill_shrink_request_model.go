@@ -34,35 +34,35 @@ type iBackFillShrinkRequest interface {
 }
 
 type BackFillShrinkRequest struct {
-	// The running sequence of task flows for data backfill. Valid values:
+	// The execution order of the data backfill task flow. Valid values:
 	//
-	// 	- **0**: reverse chronological order.
+	// - **0**: descending order. Runs from the latest date to the earliest date.
 	//
-	// 	- **1**: chronological order. This is the default value.
+	// - **1**: default value. Ascending order. Runs from the earliest date to the latest date.
 	//
 	// example:
 	//
 	// 0
 	Asc *bool `json:"Asc,omitempty" xml:"Asc,omitempty"`
-	// The date for the data to be backfilled. This parameter is required if you specify a date for data backfill.
+	// The business time for data backfill. This parameter is required when you backfill data for a specified date.
 	//
 	// example:
 	//
 	// 2022-01-14
 	BackFillDate *string `json:"BackFillDate,omitempty" xml:"BackFillDate,omitempty"`
-	// The start date of the date range for the data to be backfilled. This parameter is required if you specify a date range for data backfill.
+	// The start business time for data backfill. This parameter is required when you backfill data for a specified date range.
 	//
 	// example:
 	//
 	// 2022-01-14
 	BackFillDateBegin *string `json:"BackFillDateBegin,omitempty" xml:"BackFillDateBegin,omitempty"`
-	// The end date of the date range for the data to be backfilled. This parameter is required if you specify a date range for data backfill.
+	// The end business time for data backfill. This parameter is required when you backfill data for a specified date range.
 	//
 	// example:
 	//
 	// 2022-09-29
 	BackFillDateEnd *string `json:"BackFillDateEnd,omitempty" xml:"BackFillDateEnd,omitempty"`
-	// The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+	// The ID of the task flow. You can obtain this parameter by calling the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -70,31 +70,35 @@ type BackFillShrinkRequest struct {
 	//
 	// 15***
 	DagId *int64 `json:"DagId,omitempty" xml:"DagId,omitempty"`
-	// Filter condition, which specifies the list of node IDs in the task flow that do not need to supplement data.
+	// The filter condition. Specifies the list of node IDs in the task flow that do not require data backfill.
 	FilterNodeIdsShrink *string `json:"FilterNodeIds,omitempty" xml:"FilterNodeIds,omitempty"`
 	// The ID of the historical task flow.
+	//
+	// > If you do not specify this parameter, the system automatically retrieves the ID of the most recently published task flow version. If no task flow has been published, the system cannot retrieve the task flow version ID, and the call fails.
 	//
 	// example:
 	//
 	// 16***
 	HistoryDagId *int64 `json:"HistoryDagId,omitempty" xml:"HistoryDagId,omitempty"`
-	// The interval at which data backfill is performed. Unit: hours. Minimum value: 1. Default value: 24.
+	// The data timestamp interval for data backfill. Unit: hours. Minimum value: 1. Default value: 24.
 	//
 	// example:
 	//
 	// 24
 	Interval *int32 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// Specifies whether to run descendant nodes. Default value: true.
+	// Specifies whether to run downstream nodes. Default value: true.
 	//
 	// example:
 	//
 	// true
 	IsTriggerSubTree *bool `json:"IsTriggerSubTree,omitempty" xml:"IsTriggerSubTree,omitempty"`
-	// The number of nodes for which you want to backfill data.
-	StartNodeIdsShrink *string `json:"StartNodeIds,omitempty" xml:"StartNodeIds,omitempty"`
-	// The ID of the tenant.
+	// The list of start node IDs for data backfill.
 	//
-	// >  To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+	// > If this parameter is not specified, the entire task flow is run.
+	StartNodeIdsShrink *string `json:"StartNodeIds,omitempty" xml:"StartNodeIds,omitempty"`
+	// The tenant ID.
+	//
+	// > You can find the tenant ID by hovering over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

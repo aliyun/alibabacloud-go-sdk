@@ -24,21 +24,21 @@ type iListDataImportSQLPreCheckDetailResponseBody interface {
 }
 
 type ListDataImportSQLPreCheckDetailResponseBody struct {
-	// The error code returned if the request failed.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request failed.
+	// The error message returned if the call failed.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The precheck information of SQL statements.
+	// The list of pre-check SQL details.
 	PreCheckSQLDetailList []*ListDataImportSQLPreCheckDetailResponseBodyPreCheckSQLDetailList `json:"PreCheckSQLDetailList,omitempty" xml:"PreCheckSQLDetailList,omitempty" type:"Repeated"`
-	// The request ID. You can use the ID to locate logs and troubleshoot issues.
+	// The request ID. You can use the request ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -46,15 +46,15 @@ type ListDataImportSQLPreCheckDetailResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The request was successful.
 	//
-	// 	- **false**
+	// - **false**: The request failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The number of SQL statements.
+	// The total number of SQL statements.
 	//
 	// example:
 	//
@@ -138,39 +138,39 @@ func (s *ListDataImportSQLPreCheckDetailResponseBody) Validate() error {
 }
 
 type ListDataImportSQLPreCheckDetailResponseBodyPreCheckSQLDetailList struct {
-	// Indicates whether the precheck of the SQL statement was skipped. Valid values:
+	// Indicates whether any pre-check SQL statements were skipped. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	Skip *bool `json:"Skip,omitempty" xml:"Skip,omitempty"`
-	// The SQL ID, which indicates the sequence number of the SQL statement. The number starts with 1.
+	// The SQL ID, which indicates the sequence number of the SQL statement. The value starts from 1.
 	//
 	// example:
 	//
 	// 1
 	SqlId *int64 `json:"SqlId,omitempty" xml:"SqlId,omitempty"`
-	// The type of the SQL statement, such as DELETE, UPDATE, or ALTER_TABLE.
+	// The SQL type. Examples: DELETE, UPDATE, and ALTER_TABLE.
 	//
 	// example:
 	//
 	// INSERT
 	SqlType *string `json:"SqlType,omitempty" xml:"SqlType,omitempty"`
-	// The state of the ticket. Valid values:
+	// The ticket status. Valid values:
 	//
-	// 	- **INIT**: The ticket was being initialized.
+	// - **INIT**: Initialized.
 	//
-	// 	- **RUNNING**: The ticket was in progress.
+	// - **RUNNING**: Running.
 	//
-	// 	- **SUCCESS**: The ticket was complete.
+	// - **SUCCESS**: Completed.
 	//
-	// 	- **TIMEOUT**: The ticket was skipped due to timeout.
+	// - **TIMEOUT**: Timed out and skipped.
 	//
-	// 	- **FAIL**: The ticket failed.
+	// - **FAIL**: Failed.
 	//
 	// example:
 	//

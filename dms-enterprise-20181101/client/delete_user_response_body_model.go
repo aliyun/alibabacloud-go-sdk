@@ -20,29 +20,29 @@ type iDeleteUserResponseBody interface {
 }
 
 type DeleteUserResponseBody struct {
-	// The error code.
+	// The error code returned if the request fails.
 	//
 	// example:
 	//
 	// 403
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message.
+	// The error message returned if the call fails.
 	//
 	// example:
 	//
 	// The specified user not exists.
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request.
+	// The ID of the request. You can use the request ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
-	// 34E01EDD-6A16-4CF0-9541-C644D1BE01AA
+	// EF402235-C6CB-52B7-953A-33C100078D15
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The deletion succeeded.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The deletion failed.
 	//
 	// example:
 	//

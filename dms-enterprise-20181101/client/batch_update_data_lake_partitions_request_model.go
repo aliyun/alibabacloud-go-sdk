@@ -26,7 +26,7 @@ type iBatchUpdateDataLakePartitionsRequest interface {
 }
 
 type BatchUpdateDataLakePartitionsRequest struct {
-	// The name of the data directory.
+	// The name of the data catalog.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type BatchUpdateDataLakePartitionsRequest struct {
 	//
 	// cn-hangzhou
 	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
-	// The name of the database that you want to query.
+	// The name of the database.
 	//
 	// This parameter is required.
 	//
@@ -50,11 +50,11 @@ type BatchUpdateDataLakePartitionsRequest struct {
 	//
 	// default
 	DbName *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
-	// The information about the created partition.
+	// The information about the partitions to be added.
 	//
 	// This parameter is required.
 	PartitionInputs []*DLPartitionInput `json:"PartitionInputs,omitempty" xml:"PartitionInputs,omitempty" type:"Repeated"`
-	// The name of the table
+	// The name of the table.
 	//
 	// This parameter is required.
 	//
@@ -62,9 +62,9 @@ type BatchUpdateDataLakePartitionsRequest struct {
 	//
 	// test_table
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

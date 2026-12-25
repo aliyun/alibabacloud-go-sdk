@@ -22,11 +22,16 @@ type iListInventoryJobsResponseBody interface {
 }
 
 type ListInventoryJobsResponseBody struct {
+	// The paginated results of the inventory task list.
 	Data *ListInventoryJobsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
 	// UnknownError
@@ -37,6 +42,12 @@ type ListInventoryJobsResponseBody struct {
 	//
 	// 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful. Valid values:
+	//
+	// - **true**: The request is successful.
+	//
+	// - **false**: The request fails.
+	//
 	// example:
 	//
 	// true
@@ -106,7 +117,10 @@ func (s *ListInventoryJobsResponseBody) Validate() error {
 }
 
 type ListInventoryJobsResponseBodyData struct {
+	// The inventory task list.
 	Items []*KnowledgeJobInfoVO `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
+	// The total number of entries.
+	//
 	// example:
 	//
 	// 10

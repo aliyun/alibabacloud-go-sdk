@@ -22,11 +22,16 @@ type iSearchTableKnowledgeResponseBody interface {
 }
 
 type SearchTableKnowledgeResponseBody struct {
+	// The returned data information.
 	Data *SearchTableKnowledgeResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
 	// UnknownError
@@ -37,6 +42,12 @@ type SearchTableKnowledgeResponseBody struct {
 	//
 	// 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful. Valid values:
+	//
+	// - **true**: The request is successful.
+	//
+	// - **false**: The request fails.
+	//
 	// example:
 	//
 	// true
@@ -106,10 +117,14 @@ func (s *SearchTableKnowledgeResponseBody) Validate() error {
 }
 
 type SearchTableKnowledgeResponseBodyData struct {
+	// The answer content.
+	//
 	// example:
 	//
-	// SQL修复结果...
+	// SQL repair result..
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
+	// The session ID.
+	//
 	// example:
 	//
 	// f63a6eed-0e3c-4564-8533-b1295db8d6ff

@@ -22,15 +22,15 @@ type iFixSqlByMetaAgentResponseBody interface {
 }
 
 type FixSqlByMetaAgentResponseBody struct {
-	// The data returned.
+	// The returned data.
 	Data *FixSqlByMetaAgentResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The error code that is returned if the request failed.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the request failed.
+	// The error message.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type FixSqlByMetaAgentResponseBody struct {
 	//
 	// 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request is successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
@@ -117,11 +117,11 @@ func (s *FixSqlByMetaAgentResponseBody) Validate() error {
 }
 
 type FixSqlByMetaAgentResponseBodyData struct {
-	// The answer.
+	// The answer content.
 	//
 	// example:
 	//
-	// SQL修复结果...
+	// SQL fix result..
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The session ID.
 	//

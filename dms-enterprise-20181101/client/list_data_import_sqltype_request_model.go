@@ -16,7 +16,7 @@ type iListDataImportSQLTypeRequest interface {
 }
 
 type ListDataImportSQLTypeRequest struct {
-	// The ticket ID. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to query the ticket ID.
+	// The ID of the data import ticket. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type ListDataImportSQLTypeRequest struct {
 	//
 	// 420****
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//

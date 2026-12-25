@@ -16,12 +16,16 @@ type iRemoveWorkspaceUserRequest interface {
 }
 
 type RemoveWorkspaceUserRequest struct {
+	// The IDs of the DMS users.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123***
 	DmsUserIds *string `json:"DmsUserIds,omitempty" xml:"DmsUserIds,omitempty"`
+	// The ID of the workspace.
+	//
 	// This parameter is required.
 	//
 	// example:

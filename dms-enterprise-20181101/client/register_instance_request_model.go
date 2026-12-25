@@ -66,29 +66,27 @@ type iRegisterInstanceRequest interface {
 }
 
 type RegisterInstanceRequest struct {
-	// The name of the database link for cross-database queries.
+	// The name of the datalink for cross-database query.
 	//
-	// >
+	// > - This parameter is required if UseDsql is set to 1.
 	//
-	// 	- This parameter is required if UseDsql is set to 1.
+	// > - The datalink name can only contain lowercase letters and underscores (_).
 	//
-	// 	- The name can contain only lowercase letters and underscores (_).
-	//
-	// 	- The name must be unique within a tenant.
+	// > - The datalink name must be globally unique within the tenant.
 	//
 	// example:
 	//
 	// dblink_test
 	DataLinkName *string `json:"DataLinkName,omitempty" xml:"DataLinkName,omitempty"`
-	// The password that is used to log on to the database.
+	// The password used to access the database.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// ******
+	// Example_passw0rd
 	DatabasePassword *string `json:"DatabasePassword,omitempty" xml:"DatabasePassword,omitempty"`
-	// The account that is used to log on to the database.
+	// The username used to access the database.
 	//
 	// This parameter is required.
 	//
@@ -96,7 +94,7 @@ type RegisterInstanceRequest struct {
 	//
 	// dmstest
 	DatabaseUser *string `json:"DatabaseUser,omitempty" xml:"DatabaseUser,omitempty"`
-	// The ID of the user who assumes the DBA role of the database instance. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to query the user ID.
+	// The UID of the user who assumes the DBA role for the instance. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -104,67 +102,69 @@ type RegisterInstanceRequest struct {
 	//
 	// 22275482072787****
 	DbaUid *int64 `json:"DbaUid,omitempty" xml:"DbaUid,omitempty"`
-	// The ID of the user who assumes the DBA role of the database instance. If the user ID is a non-numeric value such as a role or an account, you can use this parameter to replace DbaUid.
+	// The string used to replace the DbaUid field. You can enter a non-numeric DBA UID, such as a role account.
 	//
 	// example:
 	//
 	// 22275482072787****
 	DbaUidByString *string `json:"DbaUidByString,omitempty" xml:"DbaUidByString,omitempty"`
-	// Specifies whether to enable the lock-free schema change feature for the database instance. Valid values:
+	// Specifies whether schema evolution is prioritized. Valid values:
 	//
-	// 	- **0**: disables the lock-free schema change feature.
+	// - **0**: not used
 	//
-	// 	- **1**: uses the online DDL of MySQL first.
+	// - **1**: native lock-free takes priority, falling back to execute in DMS if failed
 	//
-	// 	- **2**: uses the lock-free schema change feature of DMS first.
+	// - **2**: execute via DMS lock-free
 	//
-	// > Supported database types: ApsaraDB RDS for MySQL, PolarDB for MySQL, ApsaraDB MyBase for MySQL, and third-party MySQL databases.
+	// > Supported database types: ApsaraDB RDS for MySQL, PolarDB for MySQL engine, ApsaraDB MyBase for MySQL, and MySQL databases from other sources.
 	//
 	// example:
 	//
 	// 2
 	DdlOnline *int32 `json:"DdlOnline,omitempty" xml:"DdlOnline,omitempty"`
-	// The ID of the ECS instance on which the database instance is deployed.
+	// The ECS instance ID.
 	//
-	// > This parameter is required if the InstanceSource parameter is set to ECS_OWN.
+	// > This parameter is required if InstanceSource is set to ECS_OWN.
 	//
 	// example:
 	//
 	// i-2zei9gs1t7h8l7ac****
 	EcsInstanceId *string `json:"EcsInstanceId,omitempty" xml:"EcsInstanceId,omitempty"`
-	// The ID of the region in which the database instance resides.
+	// The region where the instance resides.
 	//
-	// > This parameter is required if the InstanceSource parameter is set to RDS, ECS_OWN, or VPC_IDC.
+	// > This parameter is required if InstanceSource is set to RDS, ECS_OWN, or VPC_IDC.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	EcsRegion *string `json:"EcsRegion,omitempty" xml:"EcsRegion,omitempty"`
-	// 	- **Y:*	- enables the sensitive data protection feature
+	// Specifies whether to enable sensitive data protection. Valid values:
 	//
-	// 	- **NULL or other:*	- disables the sensitive data protection feature
+	// - **Y**: enables sensitive data protection
+	//
+	// - **NULL or other values**: disables sensitive data protection
 	//
 	// example:
 	//
 	// Y
 	EnableSellSitd *string `json:"EnableSellSitd,omitempty" xml:"EnableSellSitd,omitempty"`
-	// The type of the environment in which the database instance is deployed. Valid values:
+	// The environment type. Valid values:
 	//
-	// 	- product: production environment
+	// - product: production environment
 	//
-	// 	- dev: development environment
+	// - dev: development environment
 	//
-	// 	- pre: pre-release environment
+	// - pre: staging environment
 	//
-	// 	- test: test environment
+	// - test: test environment
 	//
-	// 	- sit: system integration testing (SIT) environment
+	// - sit: SIT environment
 	//
-	// 	- uat: user acceptance testing (UAT) environment
+	// - uat: UAT environment
 	//
-	// 	- pet: stress testing environment
+	// - pet: stress testing environment
 	//
-	// 	- stag: staging environment
+	// - stag: STAG environment
 	//
 	// This parameter is required.
 	//
@@ -172,7 +172,7 @@ type RegisterInstanceRequest struct {
 	//
 	// product
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The timeout period for exporting data from the database instance. Unit: seconds.
+	// The export timeout period. Unit: seconds.
 	//
 	// This parameter is required.
 	//
@@ -180,7 +180,7 @@ type RegisterInstanceRequest struct {
 	//
 	// 600
 	ExportTimeout *int32 `json:"ExportTimeout,omitempty" xml:"ExportTimeout,omitempty"`
-	// The host address that is used to connect to the database instance.
+	// The host address of the destination database.
 	//
 	// This parameter is required.
 	//
@@ -188,23 +188,23 @@ type RegisterInstanceRequest struct {
 	//
 	// 172.XX.XXX.254
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The alias of the database instance. Specify an alias that can help you identify the database instance in DMS.
+	// The alias of the instance. This alias helps you quickly identify and locate the instance.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Test instance
+	// test_instance
 	InstanceAlias *string `json:"InstanceAlias,omitempty" xml:"InstanceAlias,omitempty"`
 	// The source of the database instance. Valid values:
 	//
-	// 	- **PUBLIC_OWN:*	- a self-managed database instance that is deployed on the Internet
+	// - **PUBLIC_OWN**: self-managed instance connected over the Internet
 	//
-	// 	- **RDS:*	- an ApsaraDB RDS instance
+	// - **RDS**: ApsaraDB RDS instance
 	//
-	// 	- **ECS_OWN:*	- a self-managed database that is deployed on an Elastic Compute Service (ECS) instance
+	// - **ECS_OWN**: self-managed instance hosted on an ECS instance
 	//
-	// 	- **VPC_IDC:*	- a self-managed database instance that is deployed in a data center connected over a virtual private cloud (VPC)
+	// - **VPC_IDC**: self-managed instance in a VPC-connected IDC
 	//
 	// This parameter is required.
 	//
@@ -212,7 +212,7 @@ type RegisterInstanceRequest struct {
 	//
 	// RDS
 	InstanceSource *string `json:"InstanceSource,omitempty" xml:"InstanceSource,omitempty"`
-	// The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+	// The database type. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
 	//
 	// This parameter is required.
 	//
@@ -220,11 +220,11 @@ type RegisterInstanceRequest struct {
 	//
 	// MySQL
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The network type of the database instance. Valid values:
+	// The network type. Valid values:
 	//
-	// 	- **CLASSIC:*	- classic network
+	// - **CLASSIC**: classic network
 	//
-	// 	- **VPC:*	- VPC
+	// - **VPC**: VPC
 	//
 	// This parameter is required.
 	//
@@ -232,7 +232,7 @@ type RegisterInstanceRequest struct {
 	//
 	// VPC
 	NetworkType *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
-	// The port that is used to connect to the database instance.
+	// The access port of the destination database.
 	//
 	// This parameter is required.
 	//
@@ -240,74 +240,79 @@ type RegisterInstanceRequest struct {
 	//
 	// 3306
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The timeout period for querying data in the database instance. Unit: seconds.
+	// The query timeout period. Unit: seconds.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 60
-	QueryTimeout  *int32  `json:"QueryTimeout,omitempty" xml:"QueryTimeout,omitempty"`
+	QueryTimeout *int32 `json:"QueryTimeout,omitempty" xml:"QueryTimeout,omitempty"`
+	// The name of the resource group to which the instance belongs.
+	//
+	// example:
+	//
+	// group1
 	ResourceGroup *string `json:"ResourceGroup,omitempty" xml:"ResourceGroup,omitempty"`
-	// The name of the security rule set (GroupName) for the database instance. You can call the [ListStandardGroups](https://help.aliyun.com/document_detail/417891.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to query the name of the security rule set.
+	// The security rule set (GroupName) of the instance. You can call the [ListStandardGroups](https://help.aliyun.com/document_detail/417891.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Test
+	// test_rule
 	SafeRule *string `json:"SafeRule,omitempty" xml:"SafeRule,omitempty"`
-	// The system ID (SID) of the database.
+	// The SID of the database.
 	//
-	// > This parameter is required if the InstanceType parameter is set to ORACLE.
+	// > This parameter is required if InstanceType is set to ORACLE.
 	//
 	// example:
 	//
-	// XXX
+	// test_sid
 	Sid *string `json:"Sid,omitempty" xml:"Sid,omitempty"`
-	// Specifies whether to skip the connectivity test. Valid values:
+	// Specifies whether the instance ignores the connectivity test. Valid values:
 	//
-	// 	- **true:*	- skips the connectivity test
+	// - **true**: ignored
 	//
-	// 	- **false:*	- does not skip the connectivity test
+	// - **false**: not ignored
 	//
 	// example:
 	//
 	// true
 	SkipTest *bool `json:"SkipTest,omitempty" xml:"SkipTest,omitempty"`
-	// The ID of the classification template. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/460613.html) operation to query the template ID.
+	// The ID of the classification template. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/460613.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
 	// 31***
 	TemplateId *int64 `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The type of the classification template. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/460613.html) operation to query the template type.
+	// The classification template type. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/460613.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
 	// INNER
 	TemplateType *string `json:"TemplateType,omitempty" xml:"TemplateType,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
 	// 3***
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
-	// Specifies whether to enable the cross-database query feature for the database instance. Valid values:
+	// Specifies whether to enable cross-instance query. Valid values:
 	//
-	// 	- **0**: disables the cross-database query feature.
+	// - **0**: disabled
 	//
-	// 	- **1**: enables the cross-database query feature.
+	// - **1**: enabled
 	//
-	// > Supported database types: MySQL, SQL Server, PostgreSQL, PolarDB for PostgreSQL (compatible with Oracle), and ApsaraDB for Redis.
+	// > Supported database types: MySQL, SQL Server, PostgreSQL, PolarDB for PostgreSQL (Compatible with Oracle), and Redis.
 	//
 	// example:
 	//
 	// 1
 	UseDsql *int32 `json:"UseDsql,omitempty" xml:"UseDsql,omitempty"`
-	// The ID of the VPC to which the database instance belongs.
+	// The VPC ID.
 	//
-	// > This parameter is required if the InstanceSource parameter is set to VPC_IDC.
+	// > This parameter is required if InstanceSource is set to VPC_IDC.
 	//
 	// example:
 	//

@@ -20,18 +20,26 @@ type iListWorkspaceUsersRequest interface {
 }
 
 type ListWorkspaceUsersRequest struct {
+	// The maximum number of entries to return per request. You can use this parameter with NextToken to implement pagination.
+	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The next token. This parameter is currently not used.
+	//
 	// example:
 	//
 	// f056501ada12c1cc
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The page number.
+	//
 	// example:
 	//
 	// 1
 	PageNum *string `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
+	// The workspace ID.
+	//
 	// This parameter is required.
 	//
 	// example:

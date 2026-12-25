@@ -18,7 +18,7 @@ type iGetTableKnowledgeInfoRequest interface {
 }
 
 type GetTableKnowledgeInfoRequest struct {
-	// The ID of the physical database. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the ID.
+	// The physical database ID. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain this value.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type GetTableKnowledgeInfoRequest struct {
 	//
 	// 325
 	DbId *int32 `json:"DbId,omitempty" xml:"DbId,omitempty"`
-	// The name of the table.
+	// The table name.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type GetTableKnowledgeInfoRequest struct {
 	//
 	// table_name
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The schema name of the table, which is required only for SQL Server instances.
+	// The table schema name. For SQL Server, this parameter specifies the schema name.
 	//
 	// example:
 	//

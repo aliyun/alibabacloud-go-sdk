@@ -16,21 +16,21 @@ type iDeleteUserRequest interface {
 }
 
 type DeleteUserRequest struct {
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// >  To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the DMS console. For more information, see the "View information about the current tenant" section of the [Manage DMS tenants](https://www.alibabacloud.com/help/en/data-management-service/latest/manage-dms-tenants) topic.
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the DMS console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//
-	// -1
+	// 23****
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
-	// The unique ID (UID) of Alibaba Cloud account to delete.
+	// The UID of the Alibaba Cloud account.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 12345
+	// 16488219****
 	Uid *string `json:"Uid,omitempty" xml:"Uid,omitempty"`
 }
 

@@ -24,24 +24,37 @@ type iCreateMetaCategoryShrinkRequest interface {
 }
 
 type CreateMetaCategoryShrinkRequest struct {
+	// The description.
+	//
+	// example:
+	//
+	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the category.
+	// The category name.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// default
-	Name           *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The user IDs of the owners. Separate multiple user IDs with commas (,). You can call the [GetUser](https://help.aliyun.com/document_detail/147098.html) or [ListUsers](https://help.aliyun.com/document_detail/141938.html) operation to obtain the value of UserId.
+	//
+	// > The parameter name for the user ID is UserId.
 	OwnerIdsShrink *string `json:"OwnerIds,omitempty" xml:"OwnerIds,omitempty"`
-	// The ID of the parent category. The new category is created under this parent category. If this value is left empty, the new category is of the first level.
+	// The ID of the parent category. A new category is created under this parent category. If this parameter is left empty, a first-level category is created.
 	//
 	// example:
 	//
 	// 30000322682
-	ParentCategoryId *int64  `json:"ParentCategoryId,omitempty" xml:"ParentCategoryId,omitempty"`
-	Remark           *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+	ParentCategoryId *int64 `json:"ParentCategoryId,omitempty" xml:"ParentCategoryId,omitempty"`
+	// The remarks.
+	//
+	// example:
+	//
+	// 21212
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//

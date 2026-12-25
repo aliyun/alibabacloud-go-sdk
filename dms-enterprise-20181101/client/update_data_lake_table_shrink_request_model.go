@@ -42,7 +42,7 @@ type UpdateDataLakeTableShrinkRequest struct {
 	//
 	// cn-hangzhou
 	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// This parameter is required.
 	//
@@ -50,19 +50,19 @@ type UpdateDataLakeTableShrinkRequest struct {
 	//
 	// default
 	DbName *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
-	// The information about the table.
+	// The information of the table.
 	//
 	// This parameter is required.
 	TableInputShrink *string `json:"TableInput,omitempty" xml:"TableInput,omitempty"`
-	// The name of the updated table. If you do not need to update the table name, set the TableName and TableInput parameters to the same value.
+	// The name of the table to be updated. If you do not need to update the table name, keep this parameter consistent with the Name parameter in TableInput.
 	//
 	// example:
 	//
 	// 100g_customer
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// >  To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

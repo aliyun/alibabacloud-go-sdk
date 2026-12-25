@@ -18,9 +18,9 @@ type iUpdateTaskFlowConstantsRequest interface {
 }
 
 type UpdateTaskFlowConstantsRequest struct {
-	// The constants for the task flow.
+	// The constant list of the task flow.
 	DagConstants []*UpdateTaskFlowConstantsRequestDagConstants `json:"DagConstants,omitempty" xml:"DagConstants,omitempty" type:"Repeated"`
-	// The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+	// The task flow ID. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type UpdateTaskFlowConstantsRequest struct {
 	//
 	// 3****
 	DagId *int64 `json:"DagId,omitempty" xml:"DagId,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -85,13 +85,13 @@ func (s *UpdateTaskFlowConstantsRequest) Validate() error {
 }
 
 type UpdateTaskFlowConstantsRequestDagConstants struct {
-	// The key name of a constant for the task flow.
+	// The key name of the task flow constant.
 	//
 	// example:
 	//
 	// poc_test
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The key value of a constant for the task flow.
+	// The key value of the task flow constant.
 	//
 	// example:
 	//

@@ -22,21 +22,21 @@ type iGetTableDesignProjectInfoResponseBody interface {
 }
 
 type GetTableDesignProjectInfoResponseBody struct {
-	// The error code returned if the request failed.
+	// The error code returned if an exception occurred during the request.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request failed.
+	// The error message returned if the call failed.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The information about the schema design project.
+	// The schema design project information.
 	ProjectInfo *GetTableDesignProjectInfoResponseBodyProjectInfo `json:"ProjectInfo,omitempty" xml:"ProjectInfo,omitempty" type:"Struct"`
-	// The request ID. You can use the request ID to query logs and troubleshoot issues.
+	// The request ID, which is used to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -44,9 +44,9 @@ type GetTableDesignProjectInfoResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The request was successful.
 	//
-	// 	- **false**
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -117,9 +117,9 @@ func (s *GetTableDesignProjectInfoResponseBody) Validate() error {
 }
 
 type GetTableDesignProjectInfoResponseBodyProjectInfo struct {
-	// The information about the change base database of the schema design ticket.
+	// The information about the baseline database for changes in the schema design.
 	BaseDatabase *GetTableDesignProjectInfoResponseBodyProjectInfoBaseDatabase `json:"BaseDatabase,omitempty" xml:"BaseDatabase,omitempty" type:"Struct"`
-	// The ID of the user who created the ticket.
+	// The user ID of the ticket creator.
 	//
 	// example:
 	//
@@ -129,7 +129,7 @@ type GetTableDesignProjectInfoResponseBodyProjectInfo struct {
 	//
 	// example:
 	//
-	// test
+	// Test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The time when the ticket was created.
 	//
@@ -155,13 +155,13 @@ type GetTableDesignProjectInfoResponseBodyProjectInfo struct {
 	//
 	// 12****
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The state of the schema design project. Valid values:
+	// The status of the schema design project. Valid values:
 	//
-	// 	- **DESIGN**: The schema is being designed.
+	// - **DESIGN**: Designing.
 	//
-	// 	- **PUBLISHED**: The schema is published.
+	// - **PUBLISHED**: Published.
 	//
-	// 	- **CLOSE**: The ticket is closed.
+	// - **CLOSE**: Closed.
 	//
 	// example:
 	//
@@ -171,7 +171,7 @@ type GetTableDesignProjectInfoResponseBodyProjectInfo struct {
 	//
 	// example:
 	//
-	// test
+	// User growth campaign
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 
@@ -274,41 +274,41 @@ func (s *GetTableDesignProjectInfoResponseBodyProjectInfo) Validate() error {
 }
 
 type GetTableDesignProjectInfoResponseBodyProjectInfoBaseDatabase struct {
-	// The alias of the database instance.
+	// The alias of the instance.
 	//
 	// example:
 	//
-	// poc_test
+	// Core transaction database
 	Alias *string `json:"Alias,omitempty" xml:"Alias,omitempty"`
-	// The database ID.
+	// The ID of the database.
 	//
 	// example:
 	//
 	// 11****
 	DbId *int32 `json:"DbId,omitempty" xml:"DbId,omitempty"`
-	// The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+	// The type of the database. For more information about the valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
 	//
 	// example:
 	//
 	// POLARDB
 	DbType *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
-	// The type of the environment in which the database instance is deployed. Valid values:
+	// The environment type. Valid values:
 	//
-	// 	- **product**: production environment.
+	// - **product**: Production environment.
 	//
-	// 	- **dev**: development environment.
+	// - **dev**: Development environment.
 	//
-	// 	- **pre**: pre-release environment.
+	// - **pre**: Staging environment.
 	//
-	// 	- **test**: test environment.
+	// - **test**: Testing environment.
 	//
-	// 	- **sit**: system integration testing (SIT) environment.
+	// - **sit**: SIT environment.
 	//
-	// 	- **uat**: user acceptance testing (UAT) environment.
+	// - **uat**: UAT environment.
 	//
-	// 	- **pet**: stress testing environment.
+	// - **pet**: Stress testing environment.
 	//
-	// 	- **stag**: staging environment.
+	// - **stag**: STAG environment.
 	//
 	// example:
 	//
@@ -316,21 +316,21 @@ type GetTableDesignProjectInfoResponseBodyProjectInfoBaseDatabase struct {
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
 	// Indicates whether the database is a logical database. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
 	// example:
 	//
 	// false
 	Logic *bool `json:"Logic,omitempty" xml:"Logic,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// example:
 	//
 	// bk_atc020
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	// The name that is used to search for the database.
+	// The search name of the database.
 	//
 	// example:
 	//

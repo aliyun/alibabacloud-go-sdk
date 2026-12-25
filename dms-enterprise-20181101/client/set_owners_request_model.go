@@ -20,9 +20,9 @@ type iSetOwnersRequest interface {
 }
 
 type SetOwnersRequest struct {
-	// The ID of the user whom you want to specify as an owner. Separate multiple IDs with commas (,). You can call the [GetUser](https://help.aliyun.com/document_detail/147098.html) or [ListUsers](https://help.aliyun.com/document_detail/141938.html) operation to query the ID of the user.
+	// The user IDs of the owners. Separate multiple user IDs with commas (,). You can call the [GetUser](https://help.aliyun.com/document_detail/147098.html) or [ListUsers](https://help.aliyun.com/document_detail/141938.html) operation to obtain the value of UserId.
 	//
-	// >  The value of the OwnerIds parameter is that of the UserId parameter.
+	// > The parameter name for the user ID is UserId.
 	//
 	// This parameter is required.
 	//
@@ -30,17 +30,17 @@ type SetOwnersRequest struct {
 	//
 	// 51****
 	OwnerIds *string `json:"OwnerIds,omitempty" xml:"OwnerIds,omitempty"`
-	// The type of the owner. Valid values:
+	// The owner type. Valid values:
 	//
-	// 	- INSTANCE: an owner of an instance.
+	// - INSTANCE: the owner of an instance.
 	//
-	// 	- DATABASE: an owner of a physical database.
+	// - DATABASE: the owner of a physical database.
 	//
-	// 	- LOGIC_DATABASE: an owner of a logical database.
+	// - LOGIC_DATABASE: the owner of a logical database.
 	//
-	// 	- TABLE: an owner of a physical table.
+	// - TABLE: the owner of a physical table.
 	//
-	// 	- LOGIC_TABLE: an owner of a logical table.
+	// - LOGIC_TABLE: the owner of a logical table.
 	//
 	// This parameter is required.
 	//
@@ -48,17 +48,17 @@ type SetOwnersRequest struct {
 	//
 	// INSTANCE
 	OwnerType *string `json:"OwnerType,omitempty" xml:"OwnerType,omitempty"`
-	// The ID of the resource. The ID of the resource varies with the owner type. The owner types and resource IDs have the following mappings:
+	// The resource ID. The resource ID varies based on the owner type. The mappings between owner types and resource IDs are as follows:
 	//
-	// 	- INSTANCE: the ID of an instance. You can call the [ListInstances](https://help.aliyun.com/document_detail/141936.html) operation to query the ID of the instance.
+	// - INSTANCE: the InstanceId of the instance. You can call the [ListInstances](https://help.aliyun.com/document_detail/141936.html) operation to obtain the value of this parameter.
 	//
-	// 	- DATABASE: the ID of a physical database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to query the ID of the physical database.
+	// - DATABASE: the DatabaseId of the physical database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the value of this parameter.
 	//
-	// 	- LOGIC_DATABASE: the ID of a logical database. You can call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) operation to query the ID of the logical database.
+	// - LOGIC_DATABASE: the DatabaseId of the logical database. You can call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) operation to obtain the value of this parameter.
 	//
-	// 	- TABLE: the ID of a physical table. You can call the [ListTables](https://help.aliyun.com/document_detail/141878.html) operation to query the ID of the physical table.
+	// - TABLE: the TableId of the physical table. You can call the [ListTables](https://help.aliyun.com/document_detail/141878.html) operation to obtain the value of this parameter.
 	//
-	// 	- LOGIC_DATABASE: the ID of a logical table. You can call the [ListLogicTables](https://help.aliyun.com/document_detail/141875.html) operation to query the ID of the logical table.
+	// - LOGIC_TABLE: the TableId of the logical table. You can call the [ListLogicTables](https://help.aliyun.com/document_detail/141875.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -66,9 +66,9 @@ type SetOwnersRequest struct {
 	//
 	// 174****
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// >  To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the "View information about the current tenant" section of the [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html) topic.
+	// > Move the pointer over the profile picture in the upper-right corner of the page to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

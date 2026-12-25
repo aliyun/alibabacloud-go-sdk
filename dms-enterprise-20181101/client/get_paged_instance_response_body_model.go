@@ -246,7 +246,7 @@ type GetPagedInstanceResponseBodyDataInstance struct {
 	//
 	// example:
 	//
-	// 33753
+	// 33***
 	DagId *int64 `json:"DagId,omitempty" xml:"DagId,omitempty"`
 	// Indicates whether the source data is deleted. Valid values:
 	//
@@ -280,21 +280,25 @@ type GetPagedInstanceResponseBodyDataInstance struct {
 	//
 	// example:
 	//
-	// 6851
+	// 68***
 	HistoryDagId *int64 `json:"HistoryDagId,omitempty" xml:"HistoryDagId,omitempty"`
 	// The task flow ID.
 	//
 	// example:
 	//
-	// 24271
+	// 24****
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The context of the last execution of the task flow.
 	//
 	// example:
 	//
-	// {”nodes":[11694,11695]"}
+	// {”nodes":[11***,11***]"}
 	LastRunningContext *string `json:"LastRunningContext,omitempty" xml:"LastRunningContext,omitempty"`
 	// The details of the current task execution.
+	//
+	// example:
+	//
+	// ”Archive task log: xxxx“
 	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
 	// The state of the archiving task.
 	//
@@ -328,7 +332,7 @@ type GetPagedInstanceResponseBodyDataInstance struct {
 	//
 	// example:
 	//
-	// 3406
+	// 34***
 	TenantId *string `json:"TenantId,omitempty" xml:"TenantId,omitempty"`
 	// The mode in which the task flow is triggered. Valid values:
 	//
@@ -344,7 +348,7 @@ type GetPagedInstanceResponseBodyDataInstance struct {
 	//
 	// example:
 	//
-	// 1
+	// 13***
 	Version *string `json:"Version,omitempty" xml:"Version,omitempty"`
 }
 

@@ -22,7 +22,7 @@ type iUpdateAbacPolicyRequest interface {
 }
 
 type UpdateAbacPolicyRequest struct {
-	// The content of the policy.
+	// The content of the access policy.
 	//
 	// example:
 	//
@@ -60,13 +60,13 @@ type UpdateAbacPolicyRequest struct {
 	//
 	// }
 	AbacPolicyContent *string `json:"AbacPolicyContent,omitempty" xml:"AbacPolicyContent,omitempty"`
-	// The description of the policy.
+	// The description of the access policy.
 	//
 	// example:
 	//
 	// test
 	AbacPolicyDesc *string `json:"AbacPolicyDesc,omitempty" xml:"AbacPolicyDesc,omitempty"`
-	// The ID of the policy.
+	// The ID of the access policy.
 	//
 	// This parameter is required.
 	//
@@ -74,7 +74,7 @@ type UpdateAbacPolicyRequest struct {
 	//
 	// 12****
 	AbacPolicyId *int64 `json:"AbacPolicyId,omitempty" xml:"AbacPolicyId,omitempty"`
-	// The name of the permission policy.
+	// The name of the access policy.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type UpdateAbacPolicyRequest struct {
 	AbacPolicyName *string `json:"AbacPolicyName,omitempty" xml:"AbacPolicyName,omitempty"`
 	// The ID of the tenant.
 	//
-	// > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

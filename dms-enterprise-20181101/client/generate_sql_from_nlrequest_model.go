@@ -28,31 +28,56 @@ type iGenerateSqlFromNLRequest interface {
 }
 
 type GenerateSqlFromNLRequest struct {
+	// The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain this ID.
+	//
+	// The API operation uses the schema from this database to generate the SQL statement.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1***
 	DbId *string `json:"DbId,omitempty" xml:"DbId,omitempty"`
+	// The SQL dialect. If unspecified, the system defaults to `MySQL` and generates a standard SQL statement.
+	//
 	// example:
 	//
 	// MySQL
 	Dialect *string `json:"Dialect,omitempty" xml:"Dialect,omitempty"`
+	// Supplementary business information to help the model better understand the question.
+	//
 	// example:
 	//
-	// state>0代表成功
+	// state>0 indicates success
 	Knowledge *string `json:"Knowledge,omitempty" xml:"Knowledge,omitempty"`
+	// The processing level. The default value is `base`.
+	//
 	// example:
 	//
 	// base
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
+	// The Qwen series model to use.
+	//
 	// example:
 	//
 	// qwen-plus
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
+	// The natural language question to convert into an SQL statement.
+	//
 	// This parameter is required.
-	Question         *string `json:"Question,omitempty" xml:"Question,omitempty"`
+	//
+	// example:
+	//
+	// Query the number of user visits today
+	Question *string `json:"Question,omitempty" xml:"Question,omitempty"`
+	// The Alibaba Cloud account ID of the user who calls the operation.
+	//
+	// example:
+	//
+	// 21400447956867****
 	RealLoginUserUid *string `json:"RealLoginUserUid,omitempty" xml:"RealLoginUserUid,omitempty"`
+	// A comma-separated list of table names. If specified, the model uses only these tables to generate the SQL statement.
+	//
 	// example:
 	//
 	// users,orders

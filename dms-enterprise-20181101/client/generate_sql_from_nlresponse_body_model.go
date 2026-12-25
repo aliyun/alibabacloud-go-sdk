@@ -22,19 +22,32 @@ type iGenerateSqlFromNLResponseBody interface {
 }
 
 type GenerateSqlFromNLResponseBody struct {
+	// The returned data.
 	Data *GenerateSqlFromNLResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
+	// The request ID. You can use this ID to locate logs and troubleshoot issues.
+	//
 	// example:
 	//
 	// 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request was successful.
+	//
+	// - **true**: The request was successful.
+	//
+	// - **false**: The request failed.
+	//
 	// example:
 	//
 	// true
@@ -104,17 +117,29 @@ func (s *GenerateSqlFromNLResponseBody) Validate() error {
 }
 
 type GenerateSqlFromNLResponseBodyData struct {
+	// A list of knowledge items referenced during SQL generation.
 	KnowledgeReferences []*GenerateSqlFromNLResponseBodyDataKnowledgeReferences `json:"KnowledgeReferences,omitempty" xml:"KnowledgeReferences,omitempty" type:"Repeated"`
-	Question            *string                                                 `json:"Question,omitempty" xml:"Question,omitempty"`
-	SimilarSql          []*GenerateSqlFromNLResponseBodyDataSimilarSql          `json:"SimilarSql,omitempty" xml:"SimilarSql,omitempty" type:"Repeated"`
+	// The natural language question provided as input.
+	//
+	// example:
+	//
+	// Query the number of user visits today
+	Question *string `json:"Question,omitempty" xml:"Question,omitempty"`
+	// A list of similar SQL statements.
+	SimilarSql []*GenerateSqlFromNLResponseBodyDataSimilarSql `json:"SimilarSql,omitempty" xml:"SimilarSql,omitempty" type:"Repeated"`
+	// The generated SQL statement.
+	//
 	// example:
 	//
 	// SELECT 	- FROM table WHERE condition;
-	Sql    *string                                    `json:"Sql,omitempty" xml:"Sql,omitempty"`
+	Sql *string `json:"Sql,omitempty" xml:"Sql,omitempty"`
+	// A list of tables used to generate the SQL statement.
 	Tables []*GenerateSqlFromNLResponseBodyDataTables `json:"Tables,omitempty" xml:"Tables,omitempty" type:"Repeated"`
+	// The thought process used to generate the SQL statement.
+	//
 	// example:
 	//
-	// 通过分析用户的问题和提供的知识，生成了相应的SQL语句。
+	// The SQL statement was generated based on the analysis of the user’s question and the provided knowledge.
 	Thought *string `json:"Thought,omitempty" xml:"Thought,omitempty"`
 }
 
@@ -212,14 +237,20 @@ func (s *GenerateSqlFromNLResponseBodyData) Validate() error {
 }
 
 type GenerateSqlFromNLResponseBodyDataKnowledgeReferences struct {
+	// The content of the knowledge item.
+	//
 	// example:
 	//
-	// {\\"Status\\": \\"OK\\"}
+	// {\"Status\": \"OK\"}
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
+	// The status of the knowledge item. Valid values include `to_complete`, `to_review`, `to_verify`, and `verified`.
+	//
 	// example:
 	//
 	// verified
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
+	// The name of the knowledge item.
+	//
 	// example:
 	//
 	// sample_tbl
@@ -266,15 +297,29 @@ func (s *GenerateSqlFromNLResponseBodyDataKnowledgeReferences) Validate() error 
 }
 
 type GenerateSqlFromNLResponseBodyDataSimilarSql struct {
+	// The natural language question.
+	//
+	// example:
+	//
+	// How many visits does instance xxx have?
 	Question *string `json:"Question,omitempty" xml:"Question,omitempty"`
+	// The confidence score for the generated SQL statement, ranging from 0 to 1. A higher score indicates greater confidence.
+	//
 	// example:
 	//
 	// 0.52
 	Score *string `json:"Score,omitempty" xml:"Score,omitempty"`
+	// A similar SQL statement.
+	//
 	// example:
 	//
-	// SELECT 	- WHERE ResourceType = \\"ACS::ECS::Instance\\" AND ResourceGroupId != \\"rg-xxx\\"
-	Sql     *string `json:"Sql,omitempty" xml:"Sql,omitempty"`
+	// SELECT 	- WHERE ResourceType = \"ACS::ECS::Instance\" AND ResourceGroupId != \"rg-xxx\"
+	Sql *string `json:"Sql,omitempty" xml:"Sql,omitempty"`
+	// The thought process used to generate the SQL statement.
+	//
+	// example:
+	//
+	// Metric: The user asked about the xx metric. Based on the context, xxx needs to be calculated. Dimension (filter condition): The user\"s question mentions the xx condition. Based on the context, the core dimension is xxx. In conclusion, the xxx table and the xxx columns are required. Among the columns, xxx is selected as the projection, xxx is used as the filter condition, and xxx is used as the grouping condition.
 	Thought *string `json:"Thought,omitempty" xml:"Thought,omitempty"`
 }
 
@@ -327,6 +372,8 @@ func (s *GenerateSqlFromNLResponseBodyDataSimilarSql) Validate() error {
 }
 
 type GenerateSqlFromNLResponseBodyDataTables struct {
+	// The name of the table.
+	//
 	// example:
 	//
 	// ins_1.db1.table1

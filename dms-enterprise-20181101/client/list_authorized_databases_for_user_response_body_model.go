@@ -234,6 +234,10 @@ type ListAuthorizedDatabasesForUserResponseBodyDatabasesPermissionDetail struct 
 	// 2024-12-06 10:00:00
 	ExpireDate *string `json:"ExpireDate,omitempty" xml:"ExpireDate,omitempty"`
 	// If the permission source is a permission policy, the value of this parameter includes the policy name and the operations that are allowed for the user.
+	//
+	// example:
+	//
+	// The access policy passed the check. Policy name: INSTANCE_OWNER. Allowed operations: instance:InstanceQuery
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The type of the permission. Valid values:
 	//

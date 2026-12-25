@@ -22,13 +22,13 @@ type iAddDesensitizationRuleResponseBody interface {
 }
 
 type AddDesensitizationRuleResponseBody struct {
-	// The error code that is returned.
+	// The error code.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned.
+	// The error message.
 	//
 	// example:
 	//
@@ -40,17 +40,17 @@ type AddDesensitizationRuleResponseBody struct {
 	//
 	// 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID generated for the data masking rule.
+	// The ID of the generated data masking rule.
 	//
 	// example:
 	//
 	// 35***
 	RuleId *int32 `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Specifies whether the request is successful. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The request is successful.
 	//
-	// 	- **false**
+	// - **false**: The request fails.
 	//
 	// example:
 	//

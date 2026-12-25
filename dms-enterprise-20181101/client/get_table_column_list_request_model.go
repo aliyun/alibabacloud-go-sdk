@@ -16,12 +16,16 @@ type iGetTableColumnListRequest interface {
 }
 
 type GetTableColumnListRequest struct {
+	// The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the database ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1***
 	DbId *int32 `json:"DbId,omitempty" xml:"DbId,omitempty"`
+	// The name of the table.
+	//
 	// This parameter is required.
 	//
 	// example:

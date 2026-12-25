@@ -143,7 +143,7 @@ type ListDDLPublishRecordsResponseBodyDDLPublishRecordList struct {
 	//
 	// example:
 	//
-	// Release remarks
+	// Publish remarks
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The ID of the user who creates the ticket. You can obtain the user ID by calling the [GetUser](https://help.aliyun.com/document_detail/147098.html) operation and querying the value of the UserId parameter. The value is not the unique ID (UID) of the Alibaba Cloud account.
 	//

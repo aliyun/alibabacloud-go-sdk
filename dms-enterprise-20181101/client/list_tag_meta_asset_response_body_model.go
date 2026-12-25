@@ -24,23 +24,38 @@ type iListTagMetaAssetResponseBody interface {
 }
 
 type ListTagMetaAssetResponseBody struct {
+	// The returned data.
 	Data []*ListTagMetaAssetResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
+	// The error code. This parameter is returned when an error occurs.
+	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message returned when the request fails.
+	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request was successful. Valid values:
+	//
+	// - **true**: The request was successful.
+	//
+	// - **false**: The request failed.
+	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The total number of records that meet the specified conditions.
+	//
 	// example:
 	//
 	// 100
@@ -123,10 +138,44 @@ func (s *ListTagMetaAssetResponseBody) Validate() error {
 }
 
 type ListTagMetaAssetResponseBodyData struct {
+	// The metadata entity attributes.
+	//
+	// When **MetaType*	- is set to **META_DATABASE**, the following information is included:
+	//
+	// - schemaName: the database name. For PostgreSQL databases, this is the schema name.
+	//
+	// - catalogName: the catalog name. For PostgreSQL databases, this is the database name.
+	//
+	// - dbId: the DMS database ID.
+	//
+	// - instanceResourceId: the instance resource ID. If the database is an ApsaraDB RDS instance, this value is the RDS instance ID.
+	//
+	// - dbType: the DMS database type.
+	//
+	// When **MetaType*	- is set to **META_TABLE**, the following information is included:
+	//
+	// - schemaName: the database name. For PostgreSQL databases, this is the schema name.
+	//
+	// - catalogName: the catalog name. For PostgreSQL databases, this is the database name.
+	//
+	// - dbId: the DMS database ID.
+	//
+	// - dbType: the DMS database type.
+	//
+	// - tableName: the table name.
+	//
+	// - tableSchemaName: the table schema name. This parameter is valid only for SQL Server databases.
+	//
 	// example:
 	//
 	// {"schemaName": "test"}
 	MetaEntityAttrs map[string]interface{} `json:"MetaEntityAttrs,omitempty" xml:"MetaEntityAttrs,omitempty"`
+	// The metadata type. Valid values:
+	//
+	// - META_DATABASE: database information.
+	//
+	// - META_TABLE: table information.
+	//
 	// example:
 	//
 	// META_DATABASE

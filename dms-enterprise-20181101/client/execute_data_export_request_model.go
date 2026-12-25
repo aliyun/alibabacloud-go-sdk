@@ -20,29 +20,39 @@ type iExecuteDataExportRequest interface {
 }
 
 type ExecuteDataExportRequest struct {
-  // The parameters that are required to perform the operation. Sample code:
+  // The execution parameters:
   // 
   // ```json
   // 
   // {
   // 
-  //   "mode" : "FAST",   // The mode in which data is exported. Default value: FAST. A value of NORMAL specifies that the export task can be terminated during the export.  "encoding" : "UTF8",  // The encoding format.  "startTime" : "2022-12-22 00:00:00",  // The point in time at which data export starts.  "transaction" : false,    // Specifies whether to enable transactions.  "fileType" : "SQL"    // The format of the exported file.}
+  //   "mode" : "FAST",  // The data export mode. Default value: FAST. NORMAL allows interruptions.
+  // 
+  //   "encoding" : "UTF8",  // The encoding format.
+  // 
+  //   "startTime" : "2022-12-22 00:00:00",  // The start time of the export.
+  // 
+  //   "transaction" : false,    // Specifies whether to enable transactions.
+  // 
+  //   "fileType" : "SQL"    // The export format.
+  // 
+  // }
   // 
   // ```
   // 
-  // >  You can also set mode, encoding, and fileType to the following values:
+  // > In addition to the values shown in the preceding example, mode, encoding, and fileType also support the following values:
   // 
-  // 	- mode: NORMAL
+  // >- mode: NORMAL.
   // 
-  // 	- encoding: UTF8MB4, GB2312, ISO_8859_1, GBK, LATAIN1, or CP1252
+  // >- encoding: UTF8MB4, GB2312, ISO_8859_1, GBK, LATAIN1, and CP1252.
   // 
-  // 	- fileType: XLSX, CSV, JSON, or TXT
+  // >- fileType: XLSX, CSV, JSON, and TXT.
   // 
   // example:
   // 
   // {    "fileType": "CSV",    "encoding": ""  }
   ActionDetail map[string]interface{} `json:"ActionDetail,omitempty" xml:"ActionDetail,omitempty"`
-  // The ID of the ticket.
+  // The ticket ID.
   // 
   // This parameter is required.
   // 
@@ -50,15 +60,15 @@ type ExecuteDataExportRequest struct {
   // 
   // 1234
   OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-  // The ID of the Alibaba Cloud account that is used to call the API operation.
+  // The Alibaba Cloud account UID of the user who actually calls the API. <props="china">For more information, see [Specify the API caller](https://help.aliyun.com/document_detail/2835451.html).
   // 
   // example:
   // 
   // 21400447956867****
   RealLoginUserUid *string `json:"RealLoginUserUid,omitempty" xml:"RealLoginUserUid,omitempty"`
-  // The ID of the tenant.
+  // The tenant ID.
   // 
-  // > : To view the ID of the tenant, log on to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
+  // > To obtain the tenant ID, move the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
   // 
   // example:
   // 

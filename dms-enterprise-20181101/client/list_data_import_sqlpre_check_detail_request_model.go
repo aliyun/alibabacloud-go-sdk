@@ -24,7 +24,7 @@ type iListDataImportSQLPreCheckDetailRequest interface {
 }
 
 type ListDataImportSQLPreCheckDetailRequest struct {
-	// The ticket ID. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to query the ticket ID.
+	// The ticket ID. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type ListDataImportSQLPreCheckDetailRequest struct {
 	//
 	// 11****
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The page number. Pages start from page 1.
+	// The page number. Pages start from 1.
 	//
 	// example:
 	//
@@ -44,39 +44,39 @@ type ListDataImportSQLPreCheckDetailRequest struct {
 	//
 	// 20
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The type of the SQL statement. Valid values:
+	// The SQL type. Valid values for common SQL types:
 	//
-	// 	- **SELECT**
+	// - **SELECT**: query
 	//
-	// 	- **INSERT**
+	// - **INSERT**: insert
 	//
-	// 	- **DELETE**
+	// - **DELETE**: delete
 	//
-	// 	- **CREATE_TABLE**
+	// - **CREATE_TABLE**: create table
 	//
-	// > You can log on to the Data Management (DMS) console and choose **Security and Specifications*	- > **Operation Audit*	- in the top navigation bar to view more types of SQL statements.
+	// > You can choose **Security and Specifications*	- > **Operation Audit*	- in the top navigation bar to view more SQL types.
 	//
 	// example:
 	//
 	// INSERT
 	SqlType *string `json:"SqlType,omitempty" xml:"SqlType,omitempty"`
-	// The state of the ticket. If you leave this parameter empty, all the states are queried by default. Valid values:
+	// The ticket status. If you do not specify this parameter, all statuses are selected by default. Valid values:
 	//
-	// 	- **INIT**: The ticket is being initialized.
+	// - **INIT**: Initialized.
 	//
-	// 	- **RUNNING**: The ticket is in progress.
+	// - **RUNNING**: Running.
 	//
-	// 	- **SUCCESS**: The ticket is complete.
+	// - **SUCCESS**: Completed.
 	//
-	// 	- **TIMEOUT**: The ticket is skipped due to timeout.
+	// - **TIMEOUT**: Timed out and skipped.
 	//
-	// 	- **FAIL**: The ticket fails.
+	// - **FAIL**: Failed.
 	//
 	// example:
 	//
 	// SUCCESS
 	StatusCode *string `json:"StatusCode,omitempty" xml:"StatusCode,omitempty"`
-	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//

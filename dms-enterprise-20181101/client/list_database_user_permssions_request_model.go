@@ -26,7 +26,7 @@ type iListDatabaseUserPermssionsRequest interface {
 }
 
 type ListDatabaseUserPermssionsRequest struct {
-	// The ID of the database.
+	// The database ID.
 	//
 	// This parameter is required.
 	//
@@ -40,25 +40,25 @@ type ListDatabaseUserPermssionsRequest struct {
 	//
 	// false
 	Logic *bool `json:"Logic,omitempty" xml:"Logic,omitempty"`
-	// The number of the page to return.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The type of the permission. Valid values:
+	// The permission type. Valid values:
 	//
-	// 	- DATABASE: permissions on databases
+	// - DATABASE: database permissions.
 	//
-	// 	- TABLE: permissions on tables
+	// - TABLE: table permissions.
 	//
-	// 	- COLUMN: permissions on fields
+	// - COLUMN: column permissions.
 	//
 	// This parameter is required.
 	//
@@ -66,9 +66,9 @@ type ListDatabaseUserPermssionsRequest struct {
 	//
 	// DATABASE
 	PermType *string `json:"PermType,omitempty" xml:"PermType,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > : To view the ID of the tenant, log on to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

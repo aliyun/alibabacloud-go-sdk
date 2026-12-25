@@ -28,21 +28,21 @@ type ExecuteScriptResponseBody struct {
   // 
   // UnknownError
   ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-  // The error message about the gateway.
+  // The error message.
   // 
   // example:
   // 
   // UnknownError
   ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-  // The ID of the request.
+  // The request ID.
   // 
   // example:
   // 
   // FE8EE2F1-4880-46BC-A704-5CF63EAF9A04
   RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-  // The results of the SQL statements that are executed, in the format of an array. Each entry in the array indicates the result of an SQL statement.
+  // The list of script execution results. Each item in the list corresponds to a script execution result.
   Results []*ExecuteScriptResponseBodyResults `json:"Results,omitempty" xml:"Results,omitempty" type:"Repeated"`
-  // Indicates whether the request is successful.
+  // Indicates whether the request was successful.
   // 
   // example:
   // 
@@ -117,23 +117,23 @@ func (s *ExecuteScriptResponseBody) Validate() error {
 }
 
 type ExecuteScriptResponseBodyResults struct {
-  // The fields that are queried after the SQL statement is executed.
+  // The list of fields in the result set returned when a query script is executed.
   ColumnNames []*string `json:"ColumnNames,omitempty" xml:"ColumnNames,omitempty" type:"Repeated"`
-  // The error message that is returned if the SQL statement fails to be executed. For example, an error message is returned because the SQL statement is invalid.
+  // The error message returned when the execution fails.
   // 
   // example:
   // 
   // UnknownError
   Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-  // The total number of entries that are returned.
+  // The number of records returned in the result.
   // 
   // example:
   // 
   // 1
   RowCount *int64 `json:"RowCount,omitempty" xml:"RowCount,omitempty"`
-  // The rows that are queried after the SQL statement is executed.
+  // The data rows in the result returned when a query script is executed.
   Rows []map[string]interface{} `json:"Rows,omitempty" xml:"Rows,omitempty" type:"Repeated"`
-  // Indicates whether the SQL statement is executed.
+  // Indicates whether the individual script execution was successful.
   // 
   // example:
   // 

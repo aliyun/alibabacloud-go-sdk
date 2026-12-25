@@ -32,7 +32,7 @@ type CreateLakeHouseSpaceResponseBody struct {
 	//
 	// example:
 	//
-	// Invalid parameters: space name,mode,prod db id,db type,config.
+	// Invalid parameters: space name、mode、prod db id、db type、config.
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
 	// The ID of the request.
 	//
@@ -48,9 +48,9 @@ type CreateLakeHouseSpaceResponseBody struct {
 	SpaceId *int64 `json:"SpaceId,omitempty" xml:"SpaceId,omitempty"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**: The request is successful.
+	// - **true**: The request is successful.
 	//
-	// 	- **false**: The request fails.
+	// - **false**: The request fails.
 	//
 	// example:
 	//

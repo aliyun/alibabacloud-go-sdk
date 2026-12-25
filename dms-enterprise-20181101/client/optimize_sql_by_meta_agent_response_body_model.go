@@ -121,7 +121,7 @@ type OptimizeSqlByMetaAgentResponseBodyData struct {
 	//
 	// example:
 	//
-	// SQL优化结果...
+	// SQL optimization result...
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The session ID.
 	//

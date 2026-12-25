@@ -31,13 +31,30 @@ type UpdateMetaCategoryShrinkRequest struct {
 	// example:
 	//
 	// 30000181325
-	CategoryId  *int64  `json:"CategoryId,omitempty" xml:"CategoryId,omitempty"`
+	CategoryId *int64 `json:"CategoryId,omitempty" xml:"CategoryId,omitempty"`
+	// The description.
+	//
+	// example:
+	//
+	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The updated name of the category.
-	Name           *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The updated category name.
+	//
+	// example:
+	//
+	// Test template
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The user IDs of the owners. Separate multiple user IDs with commas (,). You can call the [GetUser](https://help.aliyun.com/document_detail/147098.html) or [ListUsers](https://help.aliyun.com/document_detail/141938.html) operation to obtain the value of UserId.
+	//
+	// >The parameter name for the user ID is UserId.
 	OwnerIdsShrink *string `json:"OwnerIds,omitempty" xml:"OwnerIds,omitempty"`
-	Remark         *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+	// The remark.
+	//
+	// example:
+	//
+	// ouyanglong
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//

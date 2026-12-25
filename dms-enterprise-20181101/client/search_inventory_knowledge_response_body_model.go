@@ -22,11 +22,16 @@ type iSearchInventoryKnowledgeResponseBody interface {
 }
 
 type SearchInventoryKnowledgeResponseBody struct {
+	// The paginated knowledge results.
 	Data *SearchInventoryKnowledgeResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
 	// UnknownError
@@ -37,6 +42,12 @@ type SearchInventoryKnowledgeResponseBody struct {
 	//
 	// 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful. Valid values:
+	//
+	// - **true**: The request is successful.
+	//
+	// - **false**: The request fails.
+	//
 	// example:
 	//
 	// true
@@ -106,7 +117,10 @@ func (s *SearchInventoryKnowledgeResponseBody) Validate() error {
 }
 
 type SearchInventoryKnowledgeResponseBodyData struct {
+	// The list of knowledge items.
 	Items []*KnowledgeBaseVO `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
+	// The total number of entries.
+	//
 	// example:
 	//
 	// 100

@@ -48,7 +48,7 @@ type CreateStructSyncOrderShrinkRequest struct {
 	//
 	// example:
 	//
-	// 1
+	// 3***
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
 }
 

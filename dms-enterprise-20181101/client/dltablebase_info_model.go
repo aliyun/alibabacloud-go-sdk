@@ -66,19 +66,19 @@ type DLTablebaseInfo struct {
 	//
 	// 141****
 	CreatorId *int64 `json:"CreatorId,omitempty" xml:"CreatorId,omitempty"`
-	// The ID of the database in which the table is stored.
+	// The ID of the database to which the table belongs.
 	//
 	// example:
 	//
 	// 19
 	DbId *int64 `json:"DbId,omitempty" xml:"DbId,omitempty"`
-	// The name of the database in which the table is stored.
+	// The name of the database to which the table belongs.
 	//
 	// example:
 	//
 	// 100g_customer
 	DbName *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
-	// The comment of the table.
+	// The description of the table.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type DLTablebaseInfo struct {
 	//
 	// oss://xxx
 	Location *string `json:"Location,omitempty" xml:"Location,omitempty"`
-	// The time when the table was modified.
+	// The ID of the user who modified the table.
 	//
 	// example:
 	//
@@ -114,39 +114,39 @@ type DLTablebaseInfo struct {
 	//
 	// test
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The type of the table owner. Valid values: USER, ROLE, and GROUP.
+	// The type of the owner. Valid values: USER, ROLE, and GROUP.
 	//
 	// example:
 	//
 	// ROLE
 	OwnerType *string `json:"OwnerType,omitempty" xml:"OwnerType,omitempty"`
-	// Additional parameters for the table.
+	// The additional parameters of the table.
 	//
 	// example:
 	//
-	// "EXTERNAL": "TRUE"
+	// {"EXTERNAL":"TRUE"}
 	Parameters map[string]interface{} `json:"Parameters,omitempty" xml:"Parameters,omitempty"`
-	// The column attributes of the table.
+	// The list of column properties of the table.
 	PartitionKeys []*DLColumn `json:"PartitionKeys,omitempty" xml:"PartitionKeys,omitempty" type:"Repeated"`
-	// The retention period of the table. Unit: days.
+	// The retention period of the table in days.
 	//
 	// example:
 	//
 	// 30000
 	Retention *int32 `json:"Retention,omitempty" xml:"Retention,omitempty"`
-	// The type of the table. Valid values: MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, and MATERIALIZED_VIEW.
+	// The type of the table, such as MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, or MATERIALIZED_VIEW.
 	//
 	// example:
 	//
 	// EXTERNAL_TABLE
 	TableType *string `json:"TableType,omitempty" xml:"TableType,omitempty"`
-	// The expanded text of the view if the table type is view.
+	// The expanded text of the view if the table is a view.
 	//
 	// example:
 	//
 	// ""
 	ViewExpandedText *string `json:"ViewExpandedText,omitempty" xml:"ViewExpandedText,omitempty"`
-	// The original text of the view if the table type is view.
+	// The original text of the view if the table is a view.
 	//
 	// example:
 	//

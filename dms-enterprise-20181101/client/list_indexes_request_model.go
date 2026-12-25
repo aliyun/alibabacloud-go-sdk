@@ -24,7 +24,7 @@ type ListIndexesRequest struct {
 	//
 	// false
 	Logic *bool `json:"Logic,omitempty" xml:"Logic,omitempty"`
-	// The ID of the table.
+	// The table ID.
 	//
 	// This parameter is required.
 	//
@@ -32,9 +32,9 @@ type ListIndexesRequest struct {
 	//
 	// 1
 	TableId *string `json:"TableId,omitempty" xml:"TableId,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

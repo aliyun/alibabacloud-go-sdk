@@ -38,7 +38,7 @@ type CreatePublishGroupTaskResponseBody struct {
 	//
 	// example:
 	//
-	// 427688B8-ADFB-4C4E-9D45-EF5C1FD6E23D
+	// 28A1B16E-8CC7-51C3-A298-B8FC79AEB0A0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request is successful.
 	//
@@ -50,7 +50,7 @@ type CreatePublishGroupTaskResponseBody struct {
 	//
 	// example:
 	//
-	// 413452
+	// 522***
 	TaskId *int64 `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 }
 

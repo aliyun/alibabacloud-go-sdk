@@ -36,29 +36,29 @@ type ListUserOwnedResourcesRequest struct {
 	//
 	// db_name
 	DatabaseName *string `json:"DatabaseName,omitempty" xml:"DatabaseName,omitempty"`
-	// The type of the database instance. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+	// The database type. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
 	//
 	// example:
 	//
-	// MYSQL
+	// MySQL
 	DbType *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
-	// The type of the environment in which the database instance is deployed. Valid values:
+	// The environment type. Valid values:
 	//
-	// 	- **product**: production environment.
+	// - **product**: production environment
 	//
-	// 	- **dev**: development environment.
+	// - **dev**: development environment
 	//
-	// 	- **pre**: pre-release environment.
+	// - **pre**: staging environment
 	//
-	// 	- **test**: test environment.
+	// - **test**: test environment
 	//
-	// 	- **sit**: system integration testing (SIT) environment.
+	// - **sit**: SIT environment
 	//
-	// 	- **uat**: user acceptance testing (UAT) environment.
+	// - **uat**: UAT environment
 	//
-	// 	- **pet**: stress testing environment.
+	// - **pet**: stress testing environment
 	//
-	// 	- **stag**: staging environment.
+	// - **stag**: STAG environment
 	//
 	// example:
 	//
@@ -66,21 +66,21 @@ type ListUserOwnedResourcesRequest struct {
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
 	// Specifies whether the database is a logical database. Valid values:
 	//
-	// 	- **true.**: The database is a logical database
+	// - **true**: logical database
 	//
-	// 	- **false**: The database is a physical database.
+	// - **false**: physical database
 	//
 	// example:
 	//
 	// false
 	Logic *bool `json:"Logic,omitempty" xml:"Logic,omitempty"`
-	// The type of the owner. Valid values:
+	// The owner type. Valid values:
 	//
-	// 	- INSTANCE: an owner of an instance.
+	// - INSTANCE: instance owner
 	//
-	// 	- DATABASE: an owner of a physical database.
+	// - DATABASE: physical database owner
 	//
-	// 	- TABLE: an owner of a physical table.
+	// - TABLE: physical table owner
 	//
 	// This parameter is required.
 	//
@@ -94,21 +94,21 @@ type ListUserOwnedResourcesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//
 	// 3***
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
-	// The ID of the user.
+	// The user ID.
 	//
 	// This parameter is required.
 	//

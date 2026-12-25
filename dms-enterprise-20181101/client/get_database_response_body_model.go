@@ -22,7 +22,7 @@ type iGetDatabaseResponseBody interface {
 }
 
 type GetDatabaseResponseBody struct {
-	// The details of the database.
+	// The database details.
 	Database *GetDatabaseResponseBodyDatabase `json:"Database,omitempty" xml:"Database,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -36,17 +36,17 @@ type GetDatabaseResponseBody struct {
 	//
 	// An unknown error occurred.
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 3CDB8601-AD74-4A47-8114-08E08CD6****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**: The request is successful.
+	// - **true**: The request was successful.
 	//
-	// 	- **false**: The request fails.
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -117,65 +117,65 @@ func (s *GetDatabaseResponseBody) Validate() error {
 }
 
 type GetDatabaseResponseBodyDatabase struct {
-	// The name of the catalog to which the database belongs.
+	// The catalog name of the database.
 	//
 	// example:
 	//
 	// def
 	CatalogName *string `json:"CatalogName,omitempty" xml:"CatalogName,omitempty"`
-	// The ID of the database.
+	// The database ID.
 	//
 	// example:
 	//
 	// 984****
 	DatabaseId *string `json:"DatabaseId,omitempty" xml:"DatabaseId,omitempty"`
-	// The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+	// The database type. For more information about the valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
 	//
 	// example:
 	//
 	// mysql
 	DbType *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
-	// The ID of the database administrator (DBA).
+	// The user ID of the DBA of the target database.
 	//
 	// example:
 	//
 	// 27****
 	DbaId *string `json:"DbaId,omitempty" xml:"DbaId,omitempty"`
-	// The nickname of the DBA.
+	// The nickname of the DBA of the target database.
 	//
 	// example:
 	//
 	// dba_name
 	DbaName *string `json:"DbaName,omitempty" xml:"DbaName,omitempty"`
-	// The encoding format of the database.
+	// The encoding of the database.
 	//
 	// example:
 	//
 	// utf8mb4
 	Encoding *string `json:"Encoding,omitempty" xml:"Encoding,omitempty"`
-	// The type of the environment to which the database belongs. Valid values:
+	// The environment type of the database. Valid values:
 	//
-	// 	- **product**: production environment
+	// - **product**: Production environment.
 	//
-	// 	- **dev**: development environment
+	// - **dev**: Development environment.
 	//
-	// 	- **pre**: staging environment
+	// - **pre**: Staging environment.
 	//
-	// 	- **test**: test environment
+	// - **test**: Testing environment.
 	//
-	// 	- **sit**: SIT environment
+	// - **sit**: SIT environment.
 	//
-	// 	- **uat**: user acceptance testing (UAT) environment
+	// - **uat**: UAT environment.
 	//
-	// 	- **pet**: stress testing environment
+	// - **pet**: Stress testing environment.
 	//
-	// 	- **stag**: STAG environment
+	// - **stag**: STAG environment.
 	//
 	// example:
 	//
 	// product
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The endpoint that is used to connect to the database.
+	// The database endpoint.
 	//
 	// example:
 	//
@@ -187,7 +187,7 @@ type GetDatabaseResponseBodyDatabase struct {
 	//
 	// test
 	InstanceAlias *string `json:"InstanceAlias,omitempty" xml:"InstanceAlias,omitempty"`
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//
@@ -195,7 +195,7 @@ type GetDatabaseResponseBodyDatabase struct {
 	InstanceId    *string                                       `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	OwnerIdList   *GetDatabaseResponseBodyDatabaseOwnerIdList   `json:"OwnerIdList,omitempty" xml:"OwnerIdList,omitempty" type:"Struct"`
 	OwnerNameList *GetDatabaseResponseBodyDatabaseOwnerNameList `json:"OwnerNameList,omitempty" xml:"OwnerNameList,omitempty" type:"Struct"`
-	// The port that is used to connect to the database.
+	// The database connection port.
 	//
 	// example:
 	//
@@ -207,29 +207,27 @@ type GetDatabaseResponseBodyDatabase struct {
 	//
 	// mysql
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	// The keyword that is used to search for the database.
+	// The search name of the database.
 	//
 	// example:
 	//
 	// mysql@192.168.XX.XX:3306
 	SearchName *string `json:"SearchName,omitempty" xml:"SearchName,omitempty"`
-	// The SID of the database.
-	//
-	// >  The value of the parameter is returned only for Oracle databases.
+	// The SID of the database. This parameter is displayed only for Oracle databases.
 	//
 	// example:
 	//
 	// test_sid
 	Sid *string `json:"Sid,omitempty" xml:"Sid,omitempty"`
-	// The status of the database. Valid values:
+	// The state of the database. Valid values:
 	//
-	// 	- **NORMAL**: The database is running as expected.
+	// - **NORMAL**: Normal.
 	//
-	// 	- **DISABLE**: The database is disabled.
+	// - **DISABLE**: Disabled.
 	//
-	// 	- **OFFLINE**: The database is unpublished.
+	// - **OFFLINE**: Offline.
 	//
-	// 	- **NOT_EXIST**: The database does not exist.
+	// - **NOT_EXIST**: Does not exist.
 	//
 	// example:
 	//

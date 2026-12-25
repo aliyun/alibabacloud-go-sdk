@@ -24,11 +24,16 @@ type iListWorkspaceUsersResponseBody interface {
 }
 
 type ListWorkspaceUsersResponseBody struct {
+	// Indicates whether the call is successful.
 	Data []*ListWorkspaceUsersResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
+	// The maximum number of entries to return per request. You can use this parameter with NextToken to implement pagination.
+	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The next token. This parameter is currently not used.
+	//
 	// example:
 	//
 	// NesLoKLEdIZrKhDT7I2gS****
@@ -39,10 +44,14 @@ type ListWorkspaceUsersResponseBody struct {
 	//
 	// 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The total number of records.
+	//
 	// example:
 	//
 	// 1
@@ -131,10 +140,14 @@ type ListWorkspaceUsersResponseBodyData struct {
 	//
 	// 12345
 	DmsUserId *int64 `json:"DmsUserId,omitempty" xml:"DmsUserId,omitempty"`
+	// The logon name of the user.
+	//
 	// example:
 	//
 	// li
 	LoginName *string `json:"LoginName,omitempty" xml:"LoginName,omitempty"`
+	// The nickname of the user.
+	//
 	// example:
 	//
 	// dynamic_320514_20250429102514

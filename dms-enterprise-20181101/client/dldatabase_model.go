@@ -24,7 +24,7 @@ type iDLDatabase interface {
 }
 
 type DLDatabase struct {
-	// The name of the catalog.
+	// The data catalog name.
 	//
 	// example:
 	//
@@ -36,29 +36,29 @@ type DLDatabase struct {
 	//
 	// 19
 	DbId *int64 `json:"DbId,omitempty" xml:"DbId,omitempty"`
-	// The description of the database.
+	// The database description.
 	//
 	// example:
 	//
 	// Default database for catalog hive
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The storage path of the database.
+	// The database storage path.
 	//
 	// example:
 	//
 	// oss://xxx
 	Location *string `json:"Location,omitempty" xml:"Location,omitempty"`
-	// The name of the database.
+	// The database name.
 	//
 	// example:
 	//
 	// default
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The parameters related to the database.
+	// The database-related parameters.
 	//
 	// example:
 	//
-	// key/value
+	// {"EXTERNAL":"TRUE"}
 	Parameters map[string]interface{} `json:"Parameters,omitempty" xml:"Parameters,omitempty"`
 }
 

@@ -36,7 +36,7 @@ type CreateDatabaseExportOrderShrinkRequest struct {
 	//
 	// example:
 	//
-	// document_test
+	// Document test
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The ID of the parent ticket.
 	//

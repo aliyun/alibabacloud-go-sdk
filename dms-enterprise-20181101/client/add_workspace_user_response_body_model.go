@@ -18,6 +18,8 @@ type iAddWorkspaceUserResponseBody interface {
 }
 
 type AddWorkspaceUserResponseBody struct {
+	// The returned data.
+	//
 	// example:
 	//
 	// true
@@ -28,6 +30,12 @@ type AddWorkspaceUserResponseBody struct {
 	//
 	// B4B07137-F6AE-4756-8474-7F92BB6C4E04
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful. Valid values:
+	//
+	// - **true**: The request is successful.
+	//
+	// - **false**: The request failed.
+	//
 	// example:
 	//
 	// true

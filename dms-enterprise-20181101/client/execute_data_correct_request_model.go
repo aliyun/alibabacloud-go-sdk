@@ -20,7 +20,7 @@ type iExecuteDataCorrectRequest interface {
 }
 
 type ExecuteDataCorrectRequest struct {
-  // The parameters that are required to perform the data change.
+  // Parameters for executing the data change:
   // 
   // ```
   // 
@@ -28,13 +28,17 @@ type ExecuteDataCorrectRequest struct {
   // 
   // "actionDetail" : {
   // 
-  //     "startTime" :"2021-07-01 00:00:00", // Specify the start time to change data. If you want to immediately change data, you do not need to set this parameter. 
+  //     "grayType": "FIRST", // Grayscale type. Valid values: "NONE", "FIRST", and "EACH". NONE means no grayscale. FIRST means pause after the first SQL statement runs successfully. EACH means pause after each SQL statement runs successfully.
   // 
-  //     "endTime" : "2021-07-01 01:00:00", // Specify the end time to change data. If you want to immediately change data, you do not need to set this parameter. 
+  //     "startTime" :"2021-07-01 00:00:00", // Start time for scheduled execution. Omit this parameter if you run immediately.
   // 
-  //     "transaction" : false, // Specify whether to change data as a transaction. 
+  //     "endTime" : "2021-07-01 01:00:00", // End time for scheduled execution. Omit this parameter if you run immediately.
   // 
-  //     "backupData" : true // Specify whether to back up data. 
+  //     "transaction" : false,  // Run in transaction mode.
+  // 
+  //     "backupData" : true, // Back up data.
+  // 
+  //     "readOnlyCheckEnable": true // Enable primary/secondary check. Set to true to enable or false to disable.
   // 
   //   }
   // 
@@ -42,9 +46,11 @@ type ExecuteDataCorrectRequest struct {
   // 
   // example:
   // 
-  // { "startTime" : "2021-07-01 00:00:00", "endTime" : "2021-07-01 01:00:00", "transaction" : false, "backupData" : true }
+  // { "grayType": "FIRST","startTime" : "2021-07-01 00:00:00", "endTime" : "2021-07-01 01:00:00", "transaction" : false, "backupData" : true,
+  // 
+  // "readOnlyCheckEnable": true }
   ActionDetail map[string]interface{} `json:"ActionDetail,omitempty" xml:"ActionDetail,omitempty"`
-  // The ID of the ticket. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to query the ID of the ticket.
+  // Ticket ID. Call [ListOrders](https://help.aliyun.com/document_detail/144643.html) to get this value.
   // 
   // This parameter is required.
   // 
@@ -52,13 +58,13 @@ type ExecuteDataCorrectRequest struct {
   // 
   // 406****
   OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-  // The ID of the Alibaba Cloud account that is used to call the API operation.
+  // Alibaba Cloud account UID of the user who calls the API.
   // 
   // example:
   // 
   // 21400447956867****
   RealLoginUserUid *string `json:"RealLoginUserUid,omitempty" xml:"RealLoginUserUid,omitempty"`
-  // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+  // Tenant ID. Call [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) to get this value.
   // 
   // example:
   // 

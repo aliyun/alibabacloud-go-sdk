@@ -18,7 +18,7 @@ type iListLhTaskFlowAndScenarioRequest interface {
 }
 
 type ListLhTaskFlowAndScenarioRequest struct {
-	// The ID of the workspace. You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to obtain the workspace ID.
+	// The project workspace ID (Id). You can call [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -26,13 +26,13 @@ type ListLhTaskFlowAndScenarioRequest struct {
 	//
 	// 24
 	SpaceId *int64 `json:"SpaceId,omitempty" xml:"SpaceId,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+	// The tenant ID. You can call [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) to obtain this parameter.
 	//
 	// example:
 	//
 	// 3***
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
-	// The ID of the user. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to obtain the user ID.
+	// The user ID. You can call [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) to obtain this parameter.
 	//
 	// example:
 	//

@@ -20,11 +20,11 @@ type iBuyPayAsYouGoOrderRequest interface {
 }
 
 type BuyPayAsYouGoOrderRequest struct {
-	// The type of the resource that you want to purchase.
+	// The commodity type. Valid values:
 	//
-	// 	- **VersionType**: DMS that supports control modes
+	// - **versionType**: control mode
 	//
-	// 	- **SensitiveDataProtection**: DMS that supports sensitive data protection
+	// - **SensitiveDataProtection**: sensitive data protection
 	//
 	// This parameter is required.
 	//
@@ -32,9 +32,9 @@ type BuyPayAsYouGoOrderRequest struct {
 	//
 	// SensitiveDataProtection
 	CommodityType *string `json:"CommodityType,omitempty" xml:"CommodityType,omitempty"`
-	// The number of database instances that you want to use DMS to manage.
+	// The usage quota for the control mode or sensitive data protection.
 	//
-	// > A quota can be used for only one database instance.
+	// > One quota can be used for only one database instance.
 	//
 	// This parameter is required.
 	//
@@ -42,19 +42,19 @@ type BuyPayAsYouGoOrderRequest struct {
 	//
 	// 7
 	InsNum *int32 `json:"InsNum,omitempty" xml:"InsNum,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//
 	// 3***
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
-	// The control mode of DMS. Valid values:
+	// The type of the control mode. This parameter is required when the commodity type is set to control mode. Valid values:
 	//
-	// 	- **stand**: Stable Change
+	// - **stand**: stable change
 	//
-	// 	- **safety**: Security Collaboration
+	// - **safety**: security collaboration
 	//
 	// example:
 	//

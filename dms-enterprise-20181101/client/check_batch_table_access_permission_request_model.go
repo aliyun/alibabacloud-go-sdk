@@ -22,39 +22,25 @@ type iCheckBatchTableAccessPermissionRequest interface {
 }
 
 type CheckBatchTableAccessPermissionRequest struct {
-	// The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to query the ID of a physical database and the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) operation to query the ID of a logical database.
-	//
-	// >  The value of DatabaseId is that of DbId.
+	// The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the physical database ID, or call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) operation to obtain the logical database ID. > The value of DatabaseId is the same as the value of DbId.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 43153
+	// 43XXX
 	DbId *int64 `json:"DbId,omitempty" xml:"DbId,omitempty"`
 	// Specifies whether the database is a logical database. Valid values:
 	//
-	// 	- true: Logical database.
+	// - true: Logical database.
 	//
-	// 	- false: Physical database.
+	// - false: Physical database.
 	//
 	// example:
 	//
 	// false
 	Logic *bool `json:"Logic,omitempty" xml:"Logic,omitempty"`
-	// The type of the permission to be verified.
-	//
-	// Valid values:
-	//
-	// 	- QUERY
-	//
-	// 	- EXPORT
-	//
-	// 	- CORRECT
-	//
-	// 	- LOGIN
-	//
-	// 	- PERF
+	// The type of permission to be checked.
 	//
 	// This parameter is required.
 	//
@@ -62,13 +48,11 @@ type CheckBatchTableAccessPermissionRequest struct {
 	//
 	// QUERY
 	PermissionType *string `json:"PermissionType,omitempty" xml:"PermissionType,omitempty"`
-	// The name of the table.
+	// The table names.
 	//
 	// This parameter is required.
 	TableNameList []*string `json:"TableNameList,omitempty" xml:"TableNameList,omitempty" type:"Repeated"`
-	// The ID of the tenant.
-	//
-	// >  View Tenant ID by hovering over your profile icon in the DMS console. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+	// The tenant ID. > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

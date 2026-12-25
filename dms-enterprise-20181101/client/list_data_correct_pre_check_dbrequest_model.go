@@ -20,7 +20,7 @@ type iListDataCorrectPreCheckDBRequest interface {
 }
 
 type ListDataCorrectPreCheckDBRequest struct {
-	// The ID of the ticket for the data change.
+	// The ID of the data change ticket.
 	//
 	// This parameter is required.
 	//
@@ -28,9 +28,9 @@ type ListDataCorrectPreCheckDBRequest struct {
 	//
 	// 432****
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The number of the page to return.
+	// The current page number.
 	//
-	// Valid values: an integer that is greater than 0.
+	// Valid values: integers greater than 0
 	//
 	// Default value: 1.
 	//
@@ -44,7 +44,7 @@ type ListDataCorrectPreCheckDBRequest struct {
 	//
 	// 20
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the ID of the tenant.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//

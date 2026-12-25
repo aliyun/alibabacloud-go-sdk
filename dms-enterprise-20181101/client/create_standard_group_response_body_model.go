@@ -22,31 +22,31 @@ type iCreateStandardGroupResponseBody interface {
 }
 
 type CreateStandardGroupResponseBody struct {
-	// The error code returned if the request fails.
+	// The error code.
 	//
 	// example:
 	//
 	// 403
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request fails.
+	// The error message.
 	//
 	// example:
 	//
 	// xxx
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 34E01EDD-6A16-4CF0-9541-C644D1BE01AA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The information about the created security rule set.
+	// The newly created security rule set.
 	StandardGroup *CreateStandardGroupResponseBodyStandardGroup `json:"StandardGroup,omitempty" xml:"StandardGroup,omitempty" type:"Struct"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request is successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *CreateStandardGroupResponseBody) Validate() error {
 }
 
 type CreateStandardGroupResponseBodyStandardGroup struct {
-	// The type of the database engine. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+	// The database engine type of the instance. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
 	//
 	// example:
 	//
@@ -127,9 +127,9 @@ type CreateStandardGroupResponseBodyStandardGroup struct {
 	//
 	// example:
 	//
-	// test_rule
+	// Finance production environment instance rule
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The security rule set ID.
+	// The ID of the security rule set.
 	//
 	// example:
 	//
@@ -137,11 +137,11 @@ type CreateStandardGroupResponseBodyStandardGroup struct {
 	GroupId *int64 `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// The control mode. Valid values:
 	//
-	// 	- **NONE_CONTROL**: Flexible Management
+	// - **NONE_CONTROL**: Free operation.
 	//
-	// 	- **STABLE**: Stable Change
+	// - **STABLE**: Stable change.
 	//
-	// 	- **COMMON**: Security Collaboration
+	// - **COMMON**: Security collaboration.
 	//
 	// example:
 	//
@@ -151,9 +151,9 @@ type CreateStandardGroupResponseBodyStandardGroup struct {
 	//
 	// example:
 	//
-	// test_group
+	// Finance-production
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The ID of the user who creates the security rule set.
+	// The ID of the user who last modified the security rule set.
 	//
 	// example:
 	//

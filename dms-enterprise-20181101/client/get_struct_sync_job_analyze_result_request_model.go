@@ -22,23 +22,23 @@ type iGetStructSyncJobAnalyzeResultRequest interface {
 }
 
 type GetStructSyncJobAnalyzeResultRequest struct {
-	// The type of the comparison. Valid values:
+	// The comparison type. Valid values:
 	//
-	// 	- **CREATE_TABLE**: compares the created tables.
+	// - **CREATE_TABLE**: Create a table.
 	//
-	// 	- **ALTER_TABLE**: compares the modified tables.
+	// - **ALTER_TABLE**: Modify a table.
 	//
-	// 	- **EQUAL_TABLE**: compares the identical tables.
+	// - **EQUAL_TABLE**: Identical tables.
 	//
-	// 	- **PASS_TABLE**: compares the tables that are skipped during schema synchronization.
+	// - **PASS_TABLE**: Skipped tables.
 	//
-	// 	- **NOT_COMPARE**: does not compare tables.
+	// - **NOT_COMPARE**: Tables to be analyzed.
 	//
 	// example:
 	//
 	// CREATE_TABLE
 	CompareType *string `json:"CompareType,omitempty" xml:"CompareType,omitempty"`
-	// The ID of the ticket.
+	// The ticket ID.
 	//
 	// This parameter is required.
 	//
@@ -46,21 +46,21 @@ type GetStructSyncJobAnalyzeResultRequest struct {
 	//
 	// 1342355
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The number of the page to return.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
+	// > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

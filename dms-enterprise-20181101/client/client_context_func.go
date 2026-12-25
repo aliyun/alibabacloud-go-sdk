@@ -10,7 +10,7 @@ import (
 
 // Summary:
 //
-// Adds instances, databases, and tables to the specified permission template.
+// Adds instances, databases, and tables to a specified permission template.
 //
 // @param tmpReq - AddAuthorityTemplateItemsRequest
 //
@@ -68,7 +68,7 @@ func (client *Client) AddAuthorityTemplateItemsWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Adds a masking rule.
+// Adds a data masking rule.
 //
 // @param request - AddDesensitizationRuleRequest
 //
@@ -137,11 +137,11 @@ func (client *Client) AddDesensitizationRuleWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Adds a database instance to Data Management (DMS) and enable security hosting for the instance.
+// Registers a database instance in Data Management Service (DMS) and enables security hosting for the instance.
 //
 // Description:
 //
-// You must be a database administrator (DBA) or a DMS administrator. For more information, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+// Your system role must be DBA or administrator. To view your system role, see [View my system role](https://help.aliyun.com/document_detail/324212.html).
 //
 // @param request - AddInstanceRequest
 //
@@ -224,6 +224,10 @@ func (client *Client) AddInstanceWithContext(ctx context.Context, request *AddIn
 		query["InstanceType"] = request.InstanceType
 	}
 
+	if !dara.IsNil(request.LoginType) {
+		query["LoginType"] = request.LoginType
+	}
+
 	if !dara.IsNil(request.NetworkType) {
 		query["NetworkType"] = request.NetworkType
 	}
@@ -301,19 +305,19 @@ func (client *Client) AddInstanceWithContext(ctx context.Context, request *AddIn
 
 // Summary:
 //
-// Adds a workspace administrator, a workspace member, or a task flow developer in Data Management (DMS).
+// Invokes the AddLhMembers operation to add storage management administrators, workspace members, or node flow developers to a Data Management Service (DMS) data warehouse development project workspace.
 //
 // Description:
 //
-// You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
+// Before you begin: Your user role must be administrator, DBA, or storage management administrator.
 //
-// Usage notes:
+// Additional information:
 //
-//   - Before you call this operation to add a user as a task flow developer, make sure that you have added the user as a workspace member.
+// - Before adding a node flow developer, first add the user as a workspace member.
 //
-//   - You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
+// - This operation does not support transferring node flow owners. Invoke the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation to transfer the node flow owner of a project workspace.
 //
-//   - For more information about workspace roles and permissions, see [Manage permissions on a workspace](https://help.aliyun.com/document_detail/410893.html).
+// - For more information about role assignments in a data warehouse development project workspace, see [Project workspace permission system](https://help.aliyun.com/document_detail/410893.html).
 //
 // @param tmpReq - AddLhMembersRequest
 //
@@ -375,7 +379,7 @@ func (client *Client) AddLhMembersWithContext(ctx context.Context, tmpReq *AddLh
 
 // Summary:
 //
-// Adds a routing algorithm to a logical table.
+// Adds a routing algorithm configuration to a logical table.
 //
 // @param request - AddLogicTableRouteConfigRequest
 //
@@ -431,7 +435,7 @@ func (client *Client) AddLogicTableRouteConfigWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Add a table to an asset category.
+// Adds a table to an asset category.
 //
 // @param request - AddTableToCategoryRequest
 //
@@ -491,15 +495,17 @@ func (client *Client) AddTableToCategoryWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Creates directed edges for the existing task nodes of a task flow.
+// Creates directed edges for existing nodes in a task flow.
 //
 // Description:
 //
-// When you add directed edges for a task node, take note of the following limits:
+// ### Before you begin
 //
-// 1. The endpoints of the specified edge exist in the Directed Acyclic Graph (DAG) of the task flow specified by DagId.
+// The edges to be added must meet the following requirements. Otherwise, the edges cannot be added:
 //
-// 2. After a backward edge is added, the DAG does not contain loops.
+// 1. The specified edge endpoints exist in the task flow DAG specified by DagId.
+//
+// 2. After the directed edges are added, the DAG does not contain cycles.
 //
 // @param tmpReq - AddTaskFlowEdgesRequest
 //
@@ -557,7 +563,15 @@ func (client *Client) AddTaskFlowEdgesWithContext(ctx context.Context, tmpReq *A
 
 // Summary:
 //
-// 工作空间添加用户
+// Adds a user to a workspace.
+//
+// Description:
+//
+// ## Before you begin
+//
+//   - A virtual private cloud (VPC) is created.
+//
+//   - You have logged on to the Data Management (DMS) console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and granted DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
 //
 // @param request - AddWorkspaceUserRequest
 //
@@ -613,15 +627,15 @@ func (client *Client) AddWorkspaceUserWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Analyzes the lineage (dependencies and influence) between tables and between fields in SQL statements.
+// Analyzes the lineage relationships, including dependencies and impacts, between tables and fields in SQL statements.
 //
 // Description:
 //
-// The following conditions must be met before you call this API operation.
+// You must meet the following requirements before you can call this API operation:
 //
-//   - The database instance is of one of the following types: ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, and openGauss.
+// - The database is ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, or OpenGauss.
 //
-//   - A database instance is managed in Security Collaboration mode. For more information about control modes, see [Control modes](https://help.aliyun.com/document_detail/151629.html).
+// - The control mode of the instance is Security Collaboration. For more information about control modes, see [Control modes](https://help.aliyun.com/document_detail/151629.html).
 //
 // @param request - AnalyzeSQLLineageRequest
 //
@@ -673,11 +687,11 @@ func (client *Client) AnalyzeSQLLineageWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Answers the syntax questions of the corresponding engine according to the specified database ID.
+// Answers syntax questions for the corresponding database engine based on a specified database ID.
 //
 // Description:
 //
-// You can call this operation to answer the syntax questions of the corresponding engine according to the specified database ID.
+// Answers syntax questions for the corresponding database engine based on a specified database ID.
 //
 // @param request - AnswerSqlSyntaxByMetaAgentRequest
 //
@@ -729,7 +743,7 @@ func (client *Client) AnswerSqlSyntaxByMetaAgentWithContext(ctx context.Context,
 
 // Summary:
 //
-// Reviews a ticket.
+// Approves a ticket.
 //
 // @param request - ApproveOrderRequest
 //
@@ -809,11 +823,218 @@ func (client *Client) ApproveOrderWithContext(ctx context.Context, request *Appr
 
 // Summary:
 //
-// Backfills data for a task flow.
+// Streams MetaAgent asset Q&A results over Server-Sent Events (SSE).
 //
 // Description:
 //
-// During a data backfill, task flows are run in sequence based on their dates. You can specify whether task flows are run in chronological or reverse chronological order. After the data backfill is complete, you can specify a date or date range, and a node range to run task flows.
+// Streams asset Q&A results over Server-Sent Events (SSE). If DbId is specified, the Q&A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&A is performed by using the tenant_answer_agent.
+//
+// @param request - AssetAnswerSSERequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AssetAnswerSSEResponse
+func (client *Client) AssetAnswerSSEWithSSECtx(ctx context.Context, request *AssetAnswerSSERequest, runtime *dara.RuntimeOptions, _yield chan *AssetAnswerSSEResponse, _yieldErr chan error) {
+	defer close(_yield)
+	client.assetAnswerSSEWithSSECtx_opYieldFunc(_yield, _yieldErr, ctx, request, runtime)
+	return
+}
+
+// Summary:
+//
+// Streams MetaAgent asset Q&A results over Server-Sent Events (SSE).
+//
+// Description:
+//
+// Streams asset Q&A results over Server-Sent Events (SSE). If DbId is specified, the Q&A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&A is performed by using the tenant_answer_agent.
+//
+// @param request - AssetAnswerSSERequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AssetAnswerSSEResponse
+func (client *Client) AssetAnswerSSEWithContext(ctx context.Context, request *AssetAnswerSSERequest, runtime *dara.RuntimeOptions) (_result *AssetAnswerSSEResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DbId) {
+		query["DbId"] = request.DbId
+	}
+
+	if !dara.IsNil(request.Model) {
+		query["Model"] = request.Model
+	}
+
+	if !dara.IsNil(request.Query) {
+		query["Query"] = request.Query
+	}
+
+	if !dara.IsNil(request.QueryId) {
+		query["QueryId"] = request.QueryId
+	}
+
+	if !dara.IsNil(request.SessionId) {
+		query["SessionId"] = request.SessionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AssetAnswerSSE"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AssetAnswerSSEResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Submits an asynchronous task to export all inventory table assets.
+//
+// Description:
+//
+// Submits an asynchronous export task with the same filter conditions as SearchInventoryAsset or ExportInventoryAsset. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a presigned downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single request.
+//
+// @param request - AsyncExportInventoryAssetRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AsyncExportInventoryAssetResponse
+func (client *Client) AsyncExportInventoryAssetWithContext(ctx context.Context, request *AsyncExportInventoryAssetRequest, runtime *dara.RuntimeOptions) (_result *AsyncExportInventoryAssetResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.JobId) {
+		query["JobId"] = request.JobId
+	}
+
+	if !dara.IsNil(request.Query) {
+		query["Query"] = request.Query
+	}
+
+	if !dara.IsNil(request.SortBy) {
+		query["SortBy"] = request.SortBy
+	}
+
+	if !dara.IsNil(request.SortOrder) {
+		query["SortOrder"] = request.SortOrder
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AsyncExportInventoryAsset"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AsyncExportInventoryAssetResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Asynchronously commits the full export task for inventory knowledge.
+//
+// Description:
+//
+// Submits an asynchronous export task with the same filter conditions as SearchInventoryKnowledge or ExportInventoryKnowledge. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, you can poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a pre-signed downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single task.
+//
+// @param request - AsyncExportInventoryKnowledgeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AsyncExportInventoryKnowledgeResponse
+func (client *Client) AsyncExportInventoryKnowledgeWithContext(ctx context.Context, request *AsyncExportInventoryKnowledgeRequest, runtime *dara.RuntimeOptions) (_result *AsyncExportInventoryKnowledgeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.JobId) {
+		query["JobId"] = request.JobId
+	}
+
+	if !dara.IsNil(request.Query) {
+		query["Query"] = request.Query
+	}
+
+	if !dara.IsNil(request.ShowType) {
+		query["ShowType"] = request.ShowType
+	}
+
+	if !dara.IsNil(request.SortBy) {
+		query["SortBy"] = request.SortBy
+	}
+
+	if !dara.IsNil(request.SortOrder) {
+		query["SortOrder"] = request.SortOrder
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AsyncExportInventoryKnowledge"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AsyncExportInventoryKnowledgeResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Calls the BackFill operation to backfill data for a task flow.
+//
+// Description:
+//
+// During data backfill, the task flow performs sequential execution by date. You can specify ascending or descending order by date to execute. After the data backfill is complete, you can specify a date or date range and a node range to run the task flow.
 //
 // @param tmpReq - BackFillRequest
 //
@@ -907,7 +1128,7 @@ func (client *Client) BackFillWithContext(ctx context.Context, tmpReq *BackFillR
 
 // Summary:
 //
-// Creates multiple partitions for a table in a data lakehouse at a time.
+// Creates multiple partitions for a data lakehouse table.
 //
 // @param tmpReq - BatchCreateDataLakePartitionsRequest
 //
@@ -991,7 +1212,7 @@ func (client *Client) BatchCreateDataLakePartitionsWithContext(ctx context.Conte
 
 // Summary:
 //
-// Deletes multiple partitions of a table in a data lakehouse at a time.
+// Deletes partitions of a lakehouse table in batches.
 //
 // @param request - BatchDeleteDataLakePartitionsRequest
 //
@@ -1063,7 +1284,7 @@ func (client *Client) BatchDeleteDataLakePartitionsWithContext(ctx context.Conte
 
 // Summary:
 //
-// Updates multiple partitions of a table in a data lakehouse at a time.
+// Updates the partition information of a lakehouse table in batches.
 //
 // @param tmpReq - BatchUpdateDataLakePartitionsRequest
 //
@@ -1139,7 +1360,7 @@ func (client *Client) BatchUpdateDataLakePartitionsWithContext(ctx context.Conte
 
 // Summary:
 //
-// Purchases a pay-as-you-go Data Management (DMS) resource.
+// Purchases a pay-as-you-go Data Management (DMS) product.
 //
 // @param request - BuyPayAsYouGoOrderRequest
 //
@@ -1195,7 +1416,11 @@ func (client *Client) BuyPayAsYouGoOrderWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Adjusts the sensitivity level of fields.
+// Modifies the sensitivity level of a column.
+//
+// Description:
+//
+// *[Deprecated]*	- ChangeColumnSecLevel is deprecated. Call the [ChangeColumnSecurityLevel](https://help.aliyun.com/document_detail/2536099.html) operation to modify the sensitivity level of a column.
 //
 // @param request - ChangeColumnSecLevelRequest
 //
@@ -1331,15 +1556,15 @@ func (client *Client) ChangeColumnSecurityLevelWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Transfers the ownership of a task flow in a workspace of Data Management (DMS).
+// Transfers the owner of a task flow in a DMS data warehouse development workspace.
 //
 // Description:
 //
-// Usage notes:
+// Additional information:
 //
-//   - If you call this operation to transfer the ownership of a published task flow, the ownership transfer does not take effect.
+// - After the task flow owner is transferred, the owner of the published task flow remains unchanged.
 //
-//   - You can call the [ReDeployLhDagVersion](https://help.aliyun.com/document_detail/424712.html) operation to redeploy a published version of a task flow.
+// - You can call the [ReDeployLhDagVersion](https://help.aliyun.com/document_detail/424712.html) operation to redeploy a historical version of the task flow.
 //
 // @param request - ChangeLhDagOwnerRequest
 //
@@ -1391,378 +1616,7 @@ func (client *Client) ChangeLhDagOwnerWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Chat API with DMS Data Masking capabilities.
-//
-// Description:
-//
-// Chat API with DMS Data Masking capabilities.
-//
-// @param tmpReq - ChatWithDesensitizeRequest
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return ChatWithDesensitizeResponse
-func (client *Client) ChatWithDesensitizeWithContext(ctx context.Context, tmpReq *ChatWithDesensitizeRequest, runtime *dara.RuntimeOptions) (_result *ChatWithDesensitizeResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = tmpReq.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	request := &ChatWithDesensitizeShrinkRequest{}
-	openapiutil.Convert(tmpReq, request)
-	if !dara.IsNil(tmpReq.Messages) {
-		request.MessagesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Messages, dara.String("Messages"), dara.String("json"))
-	}
-
-	if !dara.IsNil(tmpReq.ModalitiesList) {
-		request.ModalitiesListShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ModalitiesList, dara.String("ModalitiesList"), dara.String("json"))
-	}
-
-	if !dara.IsNil(tmpReq.SearchOptions) {
-		request.SearchOptionsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.SearchOptions, dara.String("SearchOptions"), dara.String("json"))
-	}
-
-	if !dara.IsNil(tmpReq.Stop) {
-		request.StopShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Stop, dara.String("Stop"), dara.String("json"))
-	}
-
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.AudioJson) {
-		query["AudioJson"] = request.AudioJson
-	}
-
-	if !dara.IsNil(request.DesensitizationRule) {
-		query["DesensitizationRule"] = request.DesensitizationRule
-	}
-
-	if !dara.IsNil(request.EnableCodeInterpreter) {
-		query["EnableCodeInterpreter"] = request.EnableCodeInterpreter
-	}
-
-	if !dara.IsNil(request.EnableSearch) {
-		query["EnableSearch"] = request.EnableSearch
-	}
-
-	if !dara.IsNil(request.EnableThinking) {
-		query["EnableThinking"] = request.EnableThinking
-	}
-
-	if !dara.IsNil(request.InstanceId) {
-		query["InstanceId"] = request.InstanceId
-	}
-
-	if !dara.IsNil(request.Logprobs) {
-		query["Logprobs"] = request.Logprobs
-	}
-
-	if !dara.IsNil(request.MaxTokens) {
-		query["MaxTokens"] = request.MaxTokens
-	}
-
-	if !dara.IsNil(request.ModalitiesListShrink) {
-		query["ModalitiesList"] = request.ModalitiesListShrink
-	}
-
-	if !dara.IsNil(request.Model) {
-		query["Model"] = request.Model
-	}
-
-	if !dara.IsNil(request.NeedDesensitization) {
-		query["NeedDesensitization"] = request.NeedDesensitization
-	}
-
-	if !dara.IsNil(request.PresencePenalty) {
-		query["PresencePenalty"] = request.PresencePenalty
-	}
-
-	if !dara.IsNil(request.ResponseFormat) {
-		query["ResponseFormat"] = request.ResponseFormat
-	}
-
-	if !dara.IsNil(request.SearchOptionsShrink) {
-		query["SearchOptions"] = request.SearchOptionsShrink
-	}
-
-	if !dara.IsNil(request.Seed) {
-		query["Seed"] = request.Seed
-	}
-
-	if !dara.IsNil(request.StopShrink) {
-		query["Stop"] = request.StopShrink
-	}
-
-	if !dara.IsNil(request.Temperature) {
-		query["Temperature"] = request.Temperature
-	}
-
-	if !dara.IsNil(request.ThinkingBudget) {
-		query["ThinkingBudget"] = request.ThinkingBudget
-	}
-
-	if !dara.IsNil(request.TopK) {
-		query["TopK"] = request.TopK
-	}
-
-	if !dara.IsNil(request.TopLogprobs) {
-		query["TopLogprobs"] = request.TopLogprobs
-	}
-
-	if !dara.IsNil(request.TopP) {
-		query["TopP"] = request.TopP
-	}
-
-	if !dara.IsNil(request.VlHighResolutionImages) {
-		query["VlHighResolutionImages"] = request.VlHighResolutionImages
-	}
-
-	if !dara.IsNil(request.XDashScopeDataInspection) {
-		query["XDashScopeDataInspection"] = request.XDashScopeDataInspection
-	}
-
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.MessagesShrink) {
-		body["Messages"] = request.MessagesShrink
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Query: openapiutil.Query(query),
-		Body:  openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("ChatWithDesensitize"),
-		Version:     dara.String("2018-11-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("RPC"),
-		ReqBodyType: dara.String("formData"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &ChatWithDesensitizeResponse{}
-	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// Chat SSE API with DMS Data Masking capability.
-//
-// Description:
-//
-// Chat SSE API with DMS Data Masking capability.
-//
-// @param tmpReq - ChatWithDesensitizeSSERequest
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return ChatWithDesensitizeSSEResponse
-func (client *Client) ChatWithDesensitizeSSEWithSSECtx(ctx context.Context, tmpReq *ChatWithDesensitizeSSERequest, runtime *dara.RuntimeOptions, _yield chan *ChatWithDesensitizeSSEResponse, _yieldErr chan error) {
-	defer close(_yield)
-	client.chatWithDesensitizeSSEWithSSECtx_opYieldFunc(_yield, _yieldErr, ctx, tmpReq, runtime)
-	return
-}
-
-// Summary:
-//
-// Chat SSE API with DMS Data Masking capability.
-//
-// Description:
-//
-// Chat SSE API with DMS Data Masking capability.
-//
-// @param tmpReq - ChatWithDesensitizeSSERequest
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return ChatWithDesensitizeSSEResponse
-func (client *Client) ChatWithDesensitizeSSEWithContext(ctx context.Context, tmpReq *ChatWithDesensitizeSSERequest, runtime *dara.RuntimeOptions) (_result *ChatWithDesensitizeSSEResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = tmpReq.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	request := &ChatWithDesensitizeSSEShrinkRequest{}
-	openapiutil.Convert(tmpReq, request)
-	if !dara.IsNil(tmpReq.Messages) {
-		request.MessagesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Messages, dara.String("Messages"), dara.String("json"))
-	}
-
-	if !dara.IsNil(tmpReq.ModalitiesList) {
-		request.ModalitiesListShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ModalitiesList, dara.String("ModalitiesList"), dara.String("json"))
-	}
-
-	if !dara.IsNil(tmpReq.SearchOptions) {
-		request.SearchOptionsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.SearchOptions, dara.String("SearchOptions"), dara.String("json"))
-	}
-
-	if !dara.IsNil(tmpReq.Stop) {
-		request.StopShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Stop, dara.String("Stop"), dara.String("json"))
-	}
-
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.AudioJson) {
-		query["AudioJson"] = request.AudioJson
-	}
-
-	if !dara.IsNil(request.DesensitizationRule) {
-		query["DesensitizationRule"] = request.DesensitizationRule
-	}
-
-	if !dara.IsNil(request.Dimensions) {
-		query["Dimensions"] = request.Dimensions
-	}
-
-	if !dara.IsNil(request.EnableCodeInterpreter) {
-		query["EnableCodeInterpreter"] = request.EnableCodeInterpreter
-	}
-
-	if !dara.IsNil(request.EnableSearch) {
-		query["EnableSearch"] = request.EnableSearch
-	}
-
-	if !dara.IsNil(request.EnableThinking) {
-		query["EnableThinking"] = request.EnableThinking
-	}
-
-	if !dara.IsNil(request.IncludeUsage) {
-		query["IncludeUsage"] = request.IncludeUsage
-	}
-
-	if !dara.IsNil(request.Input) {
-		query["Input"] = request.Input
-	}
-
-	if !dara.IsNil(request.InstanceId) {
-		query["InstanceId"] = request.InstanceId
-	}
-
-	if !dara.IsNil(request.Logprobs) {
-		query["Logprobs"] = request.Logprobs
-	}
-
-	if !dara.IsNil(request.MaxTokens) {
-		query["MaxTokens"] = request.MaxTokens
-	}
-
-	if !dara.IsNil(request.ModalitiesListShrink) {
-		query["ModalitiesList"] = request.ModalitiesListShrink
-	}
-
-	if !dara.IsNil(request.Model) {
-		query["Model"] = request.Model
-	}
-
-	if !dara.IsNil(request.NeedDesensitization) {
-		query["NeedDesensitization"] = request.NeedDesensitization
-	}
-
-	if !dara.IsNil(request.Parameters) {
-		query["Parameters"] = request.Parameters
-	}
-
-	if !dara.IsNil(request.PresencePenalty) {
-		query["PresencePenalty"] = request.PresencePenalty
-	}
-
-	if !dara.IsNil(request.ResponseFormat) {
-		query["ResponseFormat"] = request.ResponseFormat
-	}
-
-	if !dara.IsNil(request.SearchOptionsShrink) {
-		query["SearchOptions"] = request.SearchOptionsShrink
-	}
-
-	if !dara.IsNil(request.Seed) {
-		query["Seed"] = request.Seed
-	}
-
-	if !dara.IsNil(request.StopShrink) {
-		query["Stop"] = request.StopShrink
-	}
-
-	if !dara.IsNil(request.Stream) {
-		query["Stream"] = request.Stream
-	}
-
-	if !dara.IsNil(request.Temperature) {
-		query["Temperature"] = request.Temperature
-	}
-
-	if !dara.IsNil(request.ThinkingBudget) {
-		query["ThinkingBudget"] = request.ThinkingBudget
-	}
-
-	if !dara.IsNil(request.ToolChoice) {
-		query["ToolChoice"] = request.ToolChoice
-	}
-
-	if !dara.IsNil(request.Tools) {
-		query["Tools"] = request.Tools
-	}
-
-	if !dara.IsNil(request.TopK) {
-		query["TopK"] = request.TopK
-	}
-
-	if !dara.IsNil(request.TopLogprobs) {
-		query["TopLogprobs"] = request.TopLogprobs
-	}
-
-	if !dara.IsNil(request.TopP) {
-		query["TopP"] = request.TopP
-	}
-
-	if !dara.IsNil(request.VlHighResolutionImages) {
-		query["VlHighResolutionImages"] = request.VlHighResolutionImages
-	}
-
-	if !dara.IsNil(request.XDashScopeDataInspection) {
-		query["XDashScopeDataInspection"] = request.XDashScopeDataInspection
-	}
-
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.MessagesShrink) {
-		body["Messages"] = request.MessagesShrink
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Query: openapiutil.Query(query),
-		Body:  openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("ChatWithDesensitizeSSE"),
-		Version:     dara.String("2018-11-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("RPC"),
-		ReqBodyType: dara.String("formData"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &ChatWithDesensitizeSSEResponse{}
-	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// Batch verify table permissions.
-//
-// Description:
-//
-// Verify the permissions on multiple tables at a time.
+// Checks the permissions of data tables in batches.
 //
 // @param tmpReq - CheckBatchTableAccessPermissionRequest
 //
@@ -1828,11 +1682,11 @@ func (client *Client) CheckBatchTableAccessPermissionWithContext(ctx context.Con
 
 // Summary:
 //
-// 查询资产盘点任务的执行状态与进度信息
+// Queries the execution status and progress information of an asset inventory task.
 //
 // Description:
 //
-// 查询资产盘点任务的执行状态与进度信息，包含子任务列表、进度百分比、知识统计等
+// Queries the execution status and progress information of an asset inventory task, including the subtask list, progress percentage, and knowledge statistics.
 //
 // @param request - CheckInventoryJobRequest
 //
@@ -1866,6 +1720,110 @@ func (client *Client) CheckInventoryJobWithContext(ctx context.Context, request 
 		BodyType:    dara.String("json"),
 	}
 	_result = &CheckInventoryJobResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Clears all tables mounted under a specified level-1 business category.
+//
+// Description:
+//
+// Clears all tables mounted under a specified business category while keeping the category structure unchanged. The category level is not limited (L1 to L4 are all supported). The operation recursively covers all descendant categories with the specified category as the root. It only unmounts the tables from the categories and does not delete any categories. If DryRun is set to true, the operation only returns the statistics of affected items without actually clearing them.
+//
+// @param request - ClearCategoryMountedTablesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ClearCategoryMountedTablesResponse
+func (client *Client) ClearCategoryMountedTablesWithContext(ctx context.Context, request *ClearCategoryMountedTablesRequest, runtime *dara.RuntimeOptions) (_result *ClearCategoryMountedTablesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CategoryId) {
+		query["CategoryId"] = request.CategoryId
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ClearCategoryMountedTables"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ClearCategoryMountedTablesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Clones a security rule set.
+//
+// @param request - CloneStandardGroupRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CloneStandardGroupResponse
+func (client *Client) CloneStandardGroupWithContext(ctx context.Context, request *CloneStandardGroupRequest, runtime *dara.RuntimeOptions) (_result *CloneStandardGroupResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.GroupName) {
+		query["GroupName"] = request.GroupName
+	}
+
+	if !dara.IsNil(request.SourceGroupId) {
+		query["SourceGroupId"] = request.SourceGroupId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CloneStandardGroup"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CloneStandardGroupResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -1928,11 +1886,11 @@ func (client *Client) CloseOrderWithContext(ctx context.Context, request *CloseO
 
 // Summary:
 //
-// 确认盘点任务中的单条知识，将其标记为已认证
+// Confirms a single knowledge entry in an inventory task and marks it as certified.
 //
 // Description:
 //
-// 确认盘点任务中的单条知识，将其标记为已认证状态（解锁级别）
+// Confirms a single knowledge entry in an inventory task and marks it as certified (unlocked level).
 //
 // @param request - ConfirmInventoryKnowledgeRequest
 //
@@ -2316,13 +2274,13 @@ func (client *Client) CreateDataCorrectOrderWithContext(ctx context.Context, tmp
 
 // Summary:
 //
-// Creates a ticket for clearing historical data.
+// Create a Historical Data Cleanup ticket.
 //
 // Description:
 //
-// For more information about the historical data cleaning, see [Clear historical data](https://help.aliyun.com/document_detail/162507.html).
+// This API currently supports only MySQL instances under Security Collaboration control mode.
 //
-// This operation can be used only for MySQL databases.
+// For more information about this feature, see [Historical Data Cleanup](https://help.aliyun.com/document_detail/162507.html).
 //
 // @param tmpReq - CreateDataCronClearOrderRequest
 //
@@ -2393,6 +2351,10 @@ func (client *Client) CreateDataCronClearOrderWithContext(ctx context.Context, t
 // Summary:
 //
 // Creates a ticket to export an SQL result set.
+//
+// Description:
+//
+// Only database instances in the Security Collaboration management mode can call this API.
 //
 // @param tmpReq - CreateDataExportOrderRequest
 //
@@ -2470,11 +2432,13 @@ func (client *Client) CreateDataExportOrderWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Creates a ticket for importing data to Data Management (DMS).
+// Creates a data import ticket.
 //
 // Description:
 //
-// For more information about the Large Data Import feature, see [Import data](https://help.aliyun.com/document_detail/161439.html).
+// Only database instances whose control mode is set to Security Collaboration can call this API operation.
+//
+// For more information about this feature, see [Data import](https://help.aliyun.com/document_detail/161439.html).
 //
 // @param tmpReq - CreateDataImportOrderRequest
 //
@@ -2548,7 +2512,7 @@ func (client *Client) CreateDataImportOrderWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Creates a database in a data lakehouse.
+// Creates a data lakehouse database.
 //
 // @param tmpReq - CreateDataLakeDatabaseRequest
 //
@@ -2626,7 +2590,7 @@ func (client *Client) CreateDataLakeDatabaseWithContext(ctx context.Context, tmp
 
 // Summary:
 //
-// Creates a custom function in a data lakehouse.
+// Creates a custom function for the data lakehouse.
 //
 // @param tmpReq - CreateDataLakeFunctionRequest
 //
@@ -2698,7 +2662,7 @@ func (client *Client) CreateDataLakeFunctionWithContext(ctx context.Context, tmp
 
 // Summary:
 //
-// Creates a partition for a table in a data lakehouse.
+// Creates a partition for a data lakehouse table.
 //
 // @param tmpReq - CreateDataLakePartitionRequest
 //
@@ -2782,7 +2746,7 @@ func (client *Client) CreateDataLakePartitionWithContext(ctx context.Context, tm
 
 // Summary:
 //
-// Creates a table in a data lakehouse.
+// Creates a lakehouse table.
 //
 // @param tmpReq - CreateDataLakeTableRequest
 //
@@ -2925,6 +2889,10 @@ func (client *Client) CreateDataTrackOrderWithContext(ctx context.Context, tmpRe
 // Summary:
 //
 // Creates a database export ticket.
+//
+// Description:
+//
+// Only database instances in the Security Collaboration management mode can call this API.
 //
 // @param tmpReq - CreateDatabaseExportOrderRequest
 //
@@ -3079,8 +3047,16 @@ func (client *Client) CreateDifyInstanceWithContext(ctx context.Context, request
 		query["DbInstancePassword"] = request.DbInstancePassword
 	}
 
+	if !dara.IsNil(request.DbManageType) {
+		query["DbManageType"] = request.DbManageType
+	}
+
 	if !dara.IsNil(request.DbResourceId) {
 		query["DbResourceId"] = request.DbResourceId
+	}
+
+	if !dara.IsNil(request.DbResourceQuota) {
+		query["DbResourceQuota"] = request.DbResourceQuota
 	}
 
 	if !dara.IsNil(request.DbStorageSize) {
@@ -3304,13 +3280,65 @@ func (client *Client) CreateDifyInstanceWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Creates a lock-free change ticket.
+// Creates a forecast agent instance.
 //
 // Description:
 //
-// For more information about the lock-free change feature, see [Overview](https://help.aliyun.com/document_detail/207847.html).
+// Creates an asset inventory task. You can select instances, databases, or tables as the dimension for knowledge inventory. The task ID is returned.
 //
-// This operation can be used only for instances that are managed in Stable Change or Security Collaboration mode. For more information, see [Change data without the need to lock tables](https://help.aliyun.com/document_detail/96145.html) and [Change schemas without locking tables](https://help.aliyun.com/document_detail/98373.html).
+// @param request - CreateForecastAgentRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateForecastAgentResponse
+func (client *Client) CreateForecastAgentWithContext(ctx context.Context, request *CreateForecastAgentRequest, runtime *dara.RuntimeOptions) (_result *CreateForecastAgentResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DataRegion) {
+		query["DataRegion"] = request.DataRegion
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateForecastAgent"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateForecastAgentResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Create a lockless change ticket.
+//
+// Description:
+//
+// - This API supports only instances whose control mode is Security Collaboration. For more information, see [Lockless Data Change](https://help.aliyun.com/document_detail/96145.html) and [Lockless Schema Evolution](https://help.aliyun.com/document_detail/98373.html).
+//
+// - After successfully invoking CreateFreeLockCorrectOrder, you must also invoke the [SubmitOrderApproval](https://help.aliyun.com/document_detail/465869.html) API to submit the ticket for approval, the [ApproveOrder](https://help.aliyun.com/document_detail/465870.html) API to approve the ticket, and the [ExecuteDataCorrect](https://help.aliyun.com/document_detail/466296.html) API to execute the data change.
 //
 // @param tmpReq - CreateFreeLockCorrectOrderRequest
 //
@@ -3384,11 +3412,11 @@ func (client *Client) CreateFreeLockCorrectOrderWithContext(ctx context.Context,
 
 // Summary:
 //
-// 创建资产盘点任务，对指定实例/数据库/表进行知识盘点
+// Creates an asset inventory task to perform a knowledge inventory on specified instances, databases, or tables.
 //
 // Description:
 //
-// 创建资产盘点任务，支持选择实例、数据库、表维度进行知识盘点，返回任务ID
+// Creates an asset inventory task. You can perform a knowledge inventory at the instance, database, or table level. The task ID is returned.
 //
 // @param request - CreateInventoryJobRequest
 //
@@ -3436,9 +3464,9 @@ func (client *Client) CreateInventoryJobWithContext(ctx context.Context, request
 //
 // Description:
 //
-//	  The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.
+// - The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.
 //
-//		- You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).
+// - You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).
 //
 // @param request - CreateLakeHouseSpaceRequest
 //
@@ -3510,7 +3538,7 @@ func (client *Client) CreateLakeHouseSpaceWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Creates a logical database in Data Management (DMS).
+// Create a DMS logical database.
 //
 // @param tmpReq - CreateLogicDatabaseRequest
 //
@@ -3568,7 +3596,7 @@ func (client *Client) CreateLogicDatabaseWithContext(ctx context.Context, tmpReq
 
 // Summary:
 //
-// # Create Asset Category
+// Creates an asset category.
 //
 // @param tmpReq - CreateMetaCategoryRequest
 //
@@ -3642,15 +3670,15 @@ func (client *Client) CreateMetaCategoryWithContext(ctx context.Context, tmpReq 
 //
 // Description:
 //
-// To facilitate ticket creation, you can call the following dedicated operations to create some types of tickets:
+// To simplify the process of creating tickets, call the dedicated API operations to create the following types of tickets:
 //
-//   - [CreateDataCorrectOrder](https://help.aliyun.com/document_detail/208388.html): creates a regular data change ticket.
+// - Common data change ticket: Call the [CreateDataCorrectOrder](https://help.aliyun.com/document_detail/208388.html) operation.
 //
-//   - [CreateDataCronClearOrder](https://help.aliyun.com/document_detail/208385.html): creates a ticket to clear historical data.
+// - Historical data cleanup ticket: Call the [CreateDataCronClearOrder](https://help.aliyun.com/document_detail/208385.html) operation.
 //
-//   - [CreateDataImportOrder](https://help.aliyun.com/document_detail/208387.html): creates a data import ticket.
+// - Data import ticket: Call the [CreateDataImportOrder](https://help.aliyun.com/document_detail/208387.html) operation.
 //
-//   - [CreateFreeLockCorrectOrder](https://help.aliyun.com/document_detail/208386.html): creates a lock-free change ticket.
+// - Lock-free change ticket: Call the [CreateFreeLockCorrectOrder](https://help.aliyun.com/document_detail/208386.html) operation.
 //
 // @param tmpReq - CreateOrderRequest
 //
@@ -3677,6 +3705,10 @@ func (client *Client) CreateOrderWithContext(ctx context.Context, tmpReq *Create
 
 	if !dara.IsNil(request.Comment) {
 		query["Comment"] = request.Comment
+	}
+
+	if !dara.IsNil(request.ParentId) {
+		query["ParentId"] = request.ParentId
 	}
 
 	if !dara.IsNil(request.PluginType) {
@@ -3800,15 +3832,15 @@ func (client *Client) CreateProcCorrectOrderWithContext(ctx context.Context, tmp
 
 // Summary:
 //
-// Enables the secure access proxy feature for a database instance.
+// Invokes the CreateProxy operation to enable the data security access feature for an instance.
 //
 // Description:
 //
-// - The database instance runs the MySQL or MariaDB database engine. For example, the database instance can be an ApsaraDB RDS for MySQL instance, a PolarDB for MySQL cluster, a Distributed Relational Database Service (DRDS) cluster, or an AnalyticDB for MySQL cluster. The database instance can also be a self-managed MySQL or MariaDB database, or a MySQL or MariaDB database in a third-party cloud.
+// - The database type of the instance is MySQL or MariaDB. Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, AnalyticDB for MySQL, self-managed MySQL and MariaDB databases, and MySQL and MariaDB databases on third-party clouds.
 //
-// - The database instance resides in the China (Hangzhou) or China (Beijing) region.
+// - The database instance is deployed in the China (Hangzhou) or China (Beijing) region.
 //
-// - You are a Data Management (DMS) administrator, a database administrator (DBA), or the owner of the database instance.
+// - Your user role is Administrator, DBA, or the owner of the target instance.
 //
 // @param request - CreateProxyRequest
 //
@@ -3931,6 +3963,10 @@ func (client *Client) CreateProxyAccessWithContext(ctx context.Context, request 
 // Summary:
 //
 // Executes a schema design ticket.
+//
+// Description:
+//
+// Only database instances in the Security Collaboration management mode can call this API.
 //
 // @param request - CreatePublishGroupTaskRequest
 //
@@ -4176,6 +4212,10 @@ func (client *Client) CreateStandardGroupWithContext(ctx context.Context, reques
 //
 // Creates a schema synchronization ticket.
 //
+// Description:
+//
+// Only database instances in the Security Collaboration management mode can call this API.
+//
 // @param tmpReq - CreateStructSyncOrderRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -4372,7 +4412,7 @@ func (client *Client) CreateTaskFlowWithContext(ctx context.Context, request *Cr
 
 // Summary:
 //
-// Creates a task to upload an attachment file.
+// Creates a file upload task.
 //
 // @param request - CreateUploadFileJobRequest
 //
@@ -4428,7 +4468,7 @@ func (client *Client) CreateUploadFileJobWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Creates a task to upload an Object Storage Service (OSS) file and obtain the key of the task.
+// Creates an Object Storage Service (OSS) file upload task.
 //
 // @param tmpReq - CreateUploadOSSFileJobRequest
 //
@@ -4490,15 +4530,119 @@ func (client *Client) CreateUploadOSSFileJobWithContext(ctx context.Context, tmp
 
 // Summary:
 //
+// Creates an approval node.
+//
+// @param request - CreateWorkFlowNodeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateWorkFlowNodeResponse
+func (client *Client) CreateWorkFlowNodeWithContext(ctx context.Context, request *CreateWorkFlowNodeRequest, runtime *dara.RuntimeOptions) (_result *CreateWorkFlowNodeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Comment) {
+		query["Comment"] = request.Comment
+	}
+
+	if !dara.IsNil(request.NodeName) {
+		query["NodeName"] = request.NodeName
+	}
+
+	if !dara.IsNil(request.UserIdList) {
+		query["UserIdList"] = request.UserIdList
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateWorkFlowNode"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateWorkFlowNodeResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates an approval template.
+//
+// @param request - CreateWorkFlowTemplateRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateWorkFlowTemplateResponse
+func (client *Client) CreateWorkFlowTemplateWithContext(ctx context.Context, request *CreateWorkFlowTemplateRequest, runtime *dara.RuntimeOptions) (_result *CreateWorkFlowTemplateResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Comment) {
+		query["Comment"] = request.Comment
+	}
+
+	if !dara.IsNil(request.NodeIdList) {
+		query["NodeIdList"] = request.NodeIdList
+	}
+
+	if !dara.IsNil(request.TemplateName) {
+		query["TemplateName"] = request.TemplateName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateWorkFlowTemplate"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateWorkFlowTemplateResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a workspace.
 //
 // Description:
 //
-// ## [](#)Prerequisites
+// ## Before you begin
 //
-//   - A virtual private cloud (VPC) is created.
+//   - A VPC is created.
 //
-//   - Log on to the DMS console by using an Alibaba Cloud account or a RAM user that has high permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
+//   - Logon to the DMS console by using an Alibaba Cloud account or a Resource Access Management (RAM) user with the required permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
 //
 // @param request - CreateWorkspaceRequest
 //
@@ -4708,7 +4852,7 @@ func (client *Client) DeleteAuthorityTemplateWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Deletes a database from a data lakehouse.
+// Deletes a lakehouse database.
 //
 // @param request - DeleteDataLakeDatabaseRequest
 //
@@ -4768,7 +4912,7 @@ func (client *Client) DeleteDataLakeDatabaseWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Deletes a user-defined function in a data lakehouse.
+// Deletes a custom function in the data lakehouse.
 //
 // @param request - DeleteDataLakeFunctionRequest
 //
@@ -4832,7 +4976,7 @@ func (client *Client) DeleteDataLakeFunctionWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Deletes a partition from a table in a data lakehouse.
+// Deletes a partition of a data lakehouse table.
 //
 // @param tmpReq - DeleteDataLakePartitionRequest
 //
@@ -4910,7 +5054,7 @@ func (client *Client) DeleteDataLakePartitionWithContext(ctx context.Context, tm
 
 // Summary:
 //
-// Deletes a table from a data lakehouse.
+// Deletes a lakehouse table.
 //
 // @param request - DeleteDataLakeTableRequest
 //
@@ -5034,7 +5178,7 @@ func (client *Client) DeleteInstanceWithContext(ctx context.Context, request *De
 
 // Summary:
 //
-// Deletes a workspace.
+// Calls the DeleteLakeHouseSpace operation to delete a project space in data warehouse development.
 //
 // @param request - DeleteLakeHouseSpaceRequest
 //
@@ -5082,13 +5226,13 @@ func (client *Client) DeleteLakeHouseSpaceWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Removes a workspace member or a task flow developer in Data Management (DMS).
+// Deletes members or task flow developers from a DMS data warehouse development project workspace.
 //
 // Description:
 //
-// You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
+// Before you begin: Your user role must be administrator, DBA, or project administrator.
 //
-// You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
+// Note: This operation does not support transferring task flow owners. To transfer a project workspace task flow owner, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
 //
 // @param tmpReq - DeleteLhMembersRequest
 //
@@ -5662,13 +5806,15 @@ func (client *Client) DeleteTaskFlowEdgesByConditionWithContext(ctx context.Cont
 
 // Summary:
 //
-// Deletes an Alibaba Cloud account that is no longer used.
+// Deletes a user (Alibaba Cloud account) registered in Data Management (DMS).
 //
 // Description:
 //
-// The effect of deleting a user by calling this operation is the same as that of deleting a user by choosing System Management > User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to delete a user that is no longer used from DMS Enterprise. After the user is deleted, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.
+// - Only administrators can call this API operation to delete a user (Alibaba Cloud account) from DMS. For more information about deleting users, see [Manage DMS users](https://help.aliyun.com/document_detail/60376.html).
 //
-// >  This operation only removes the association of the Alibaba Cloud account or RAM user with DMS Enterprise of the enterprise, rather than actually deleting the Alibaba Cloud account or RAM user. After the user is deleted, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is added to DMS Enterprise again.
+// - After a user is deleted, the data source permissions and data owner configurations of the user are revoked, and the user cannot log on to DMS unless the Alibaba Cloud account ID is added to DMS again.
+//
+// > The delete operation only dissociates the Alibaba Cloud account from the user in DMS. It does not delete the Alibaba Cloud account.
 //
 // @param request - DeleteUserRequest
 //
@@ -5760,7 +5906,7 @@ func (client *Client) DeleteWorkspaceWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// Queries the information about the Dify instance and related resources, including the Dify instance status, associated VPC, and computing resource specifications.
+// 用于创建DIFY实例及相关资源，支持自定义配置。
 //
 // Description:
 //
@@ -6036,6 +6182,106 @@ func (client *Client) DescribeDifyRegionsWithContext(ctx context.Context, reques
 
 // Summary:
 //
+// Retrieves the details of a forecast agent instance.
+//
+// Description:
+//
+// Only database instances whose control mode is Security Collaboration can call this API.
+//
+// @param request - DescribeForecastAgentRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeForecastAgentResponse
+func (client *Client) DescribeForecastAgentWithContext(ctx context.Context, request *DescribeForecastAgentRequest, runtime *dara.RuntimeOptions) (_result *DescribeForecastAgentResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DataRegion) {
+		query["DataRegion"] = request.DataRegion
+	}
+
+	if !dara.IsNil(request.InstanceUuid) {
+		query["InstanceUuid"] = request.InstanceUuid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeForecastAgent"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeForecastAgentResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves OSS direct upload credentials for asset inventory files.
+//
+// Description:
+//
+// Generates an OSS PostObject V4 direct upload signature for asset inventory document uploads. The client uses the returned uploadHost, uploadDir, policy, ossCredential, ossDate, ossSignature, and ossSecurityToken to upload files directly. After a successful upload, pass the OSS key as the InputFiles parameter of CreateInventoryJob.
+//
+// @param request - DescribeInventoryFileUploadSignatureRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeInventoryFileUploadSignatureResponse
+func (client *Client) DescribeInventoryFileUploadSignatureWithContext(ctx context.Context, request *DescribeInventoryFileUploadSignatureRequest, runtime *dara.RuntimeOptions) (_result *DescribeInventoryFileUploadSignatureResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.JobToken) {
+		query["JobToken"] = request.JobToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeInventoryFileUploadSignature"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeInventoryFileUploadSignatureResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Disables a user that is temporarily not used in Data Management (DMS).
 //
 // Description:
@@ -6091,6 +6337,10 @@ func (client *Client) DisableUserWithContext(ctx context.Context, request *Disab
 // Summary:
 //
 // Downloads the parsing result of a data tracking task.
+//
+// Description:
+//
+// Only database instances in the Security Collaboration management mode can call this API.
 //
 // @param tmpReq - DownloadDataTrackResultRequest
 //
@@ -6184,7 +6434,7 @@ func (client *Client) DownloadDataTrackResultWithContext(ctx context.Context, tm
 
 // Summary:
 //
-// Edits the information about a logical database.
+// Updates the information of a logical database.
 //
 // @param tmpReq - EditLogicDatabaseRequest
 //
@@ -6246,7 +6496,7 @@ func (client *Client) EditLogicDatabaseWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
-// Edits the metadata business knowledge for specified GUIDs.
+// Edits the business knowledge of the metadata specified by the GUID.
 //
 // Description:
 //
@@ -6300,6 +6550,74 @@ func (client *Client) EditMetaKnowledgeAssetWithContext(ctx context.Context, req
 		BodyType:    dara.String("json"),
 	}
 	_result = &EditMetaKnowledgeAssetResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.
+//
+// Description:
+//
+// Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.
+//
+// @param request - EditTableAssetInfoRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return EditTableAssetInfoResponse
+func (client *Client) EditTableAssetInfoWithContext(ctx context.Context, request *EditTableAssetInfoRequest, runtime *dara.RuntimeOptions) (_result *EditTableAssetInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AssetDescription) {
+		query["AssetDescription"] = request.AssetDescription
+	}
+
+	if !dara.IsNil(request.DbId) {
+		query["DbId"] = request.DbId
+	}
+
+	if !dara.IsNil(request.Summary) {
+		query["Summary"] = request.Summary
+	}
+
+	if !dara.IsNil(request.TableName) {
+		query["TableName"] = request.TableName
+	}
+
+	if !dara.IsNil(request.Tid) {
+		query["Tid"] = request.Tid
+	}
+
+	if !dara.IsNil(request.Title) {
+		query["Title"] = request.Title
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("EditTableAssetInfo"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &EditTableAssetInfoResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -6364,7 +6682,11 @@ func (client *Client) EnableUserWithContext(ctx context.Context, request *Enable
 
 // Summary:
 //
-// Submits a ticket for data change.
+// Execute a data change ticket.
+//
+// Description:
+//
+// Only database instances in Security Collaboration control mode support this API.
 //
 // @param tmpReq - ExecuteDataCorrectRequest
 //
@@ -6428,6 +6750,10 @@ func (client *Client) ExecuteDataCorrectWithContext(ctx context.Context, tmpReq 
 //
 // Executes a data export ticket.
 //
+// Description:
+//
+// Only database instances whose control mode is set to Security Collaboration can call this API.
+//
 // @param tmpReq - ExecuteDataExportRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -6488,11 +6814,13 @@ func (client *Client) ExecuteDataExportWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
-// Executes SQL statements.
+// Executes an SQL script.
 //
 // Description:
 //
-// You can call this operation only for instances that are managed in Security Collaboration mode.
+// - Currently, only instances with security hosting enabled can call this API operation. For more information about how to enable security hosting, see [Security hosting](https://help.aliyun.com/document_detail/2637012.html).
+//
+// - This API operation does not support NoSQL databases.
 //
 // @param request - ExecuteScriptRequest
 //
@@ -6606,11 +6934,135 @@ func (client *Client) ExecuteStructSyncWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Uses the specified SQL statement, error message, and database ID to analyze and fix the SQL error.
+// Exports the full list of table assets in an inventory task to an XLSX file.
 //
 // Description:
 //
-// You can call this operation to analyze and fix SQL errors based on the specified SQL statement, error message, and database ID.
+// Exports all inventoried table assets based on the same filter conditions as SearchInventoryAsset. The server generates an XLSX file, uploads it to Object Storage Service (OSS), and returns a pre-signed download URL valid for one hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.
+//
+// @param request - ExportInventoryAssetRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ExportInventoryAssetResponse
+func (client *Client) ExportInventoryAssetWithContext(ctx context.Context, request *ExportInventoryAssetRequest, runtime *dara.RuntimeOptions) (_result *ExportInventoryAssetResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.JobId) {
+		query["JobId"] = request.JobId
+	}
+
+	if !dara.IsNil(request.Query) {
+		query["Query"] = request.Query
+	}
+
+	if !dara.IsNil(request.SortBy) {
+		query["SortBy"] = request.SortBy
+	}
+
+	if !dara.IsNil(request.SortOrder) {
+		query["SortOrder"] = request.SortOrder
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ExportInventoryAsset"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ExportInventoryAssetResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Exports the full list of knowledge generated by an inventory task to an XLSX file.
+//
+// Description:
+//
+// Exports all inventory knowledge based on the same filter conditions as SearchInventoryKnowledge. The server generates an XLSX file, uploads it to OSS, and returns a pre-signed download URL valid for 1 hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.
+//
+// @param request - ExportInventoryKnowledgeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ExportInventoryKnowledgeResponse
+func (client *Client) ExportInventoryKnowledgeWithContext(ctx context.Context, request *ExportInventoryKnowledgeRequest, runtime *dara.RuntimeOptions) (_result *ExportInventoryKnowledgeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.JobId) {
+		query["JobId"] = request.JobId
+	}
+
+	if !dara.IsNil(request.Query) {
+		query["Query"] = request.Query
+	}
+
+	if !dara.IsNil(request.ShowType) {
+		query["ShowType"] = request.ShowType
+	}
+
+	if !dara.IsNil(request.SortBy) {
+		query["SortBy"] = request.SortBy
+	}
+
+	if !dara.IsNil(request.SortOrder) {
+		query["SortOrder"] = request.SortOrder
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ExportInventoryKnowledge"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ExportInventoryKnowledgeResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.
+//
+// Description:
+//
+// Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.
 //
 // @param request - FixSqlByMetaAgentRequest
 //
@@ -6670,7 +7122,7 @@ func (client *Client) FixSqlByMetaAgentWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// # Database knowledge base data supplementation interface
+// 数据库知识库补数据接口
 //
 // @param request - GenMetaKnowledgeAssetRequest
 //
@@ -6714,23 +7166,11 @@ func (client *Client) GenMetaKnowledgeAssetWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Automatically retrieves relevant database and business information and generates the executable SQL statement based on the natural language description provided.
+// This API converts a natural language description into an executable SQL statement by retrieving relevant database and business information.
 //
 // Description:
 //
-// ## 请求说明
-//
-// - 该API用于将用户的自然语言问题转换为可执行的SQL查询语句。
-//
-// - 用户需要提供数据库ID (`dbId`) 和实例ID (`instanceId`)，以及想要查询的问题描述 (`question`)。
-//
-// - 可选参数包括业务知识 (`knowledge`)、数据库方言 (`dialect`)、历史消息 (`history`)、算法级别 (`level`) 和指定模型名称 (`model`)。
-//
-// - `dialect` 默认值为 "SQL"，表示生成标准SQL语句；`level` 默认值为 "base"，代表基础级别的处理。
-//
-// - 如果请求中包含多个表且这些表不属于同一个数据库，则返回的 `dbId` 将为0，表明这是一个跨库查询。
-//
-// - 返回结果中除了生成的SQL语句外，还包括了求解时用到的表、引用的知识点、展示用的SQL等信息，方便进一步理解和使用。
+// In addition to the generated SQL statement, the result provides other useful information, such as the tables used, related concepts, and similar SQL.
 //
 // @param request - GenerateSqlFromNLRequest
 //
@@ -6802,7 +7242,15 @@ func (client *Client) GenerateSqlFromNLWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// 获取大模型工单审批建议
+// Retrieves ticket approval suggestions generated by a large language model.
+//
+// Description:
+//
+// You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+//
+// The OrderId parameter is required.
+//
+// > You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.
 //
 // @param request - GetAIOrderApprovalCommentSSERequest
 //
@@ -6817,7 +7265,15 @@ func (client *Client) GetAIOrderApprovalCommentSSEWithSSECtx(ctx context.Context
 
 // Summary:
 //
-// 获取大模型工单审批建议
+// Retrieves ticket approval suggestions generated by a large language model.
+//
+// Description:
+//
+// You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+//
+// The OrderId parameter is required.
+//
+// > You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.
 //
 // @param request - GetAIOrderApprovalCommentSSERequest
 //
@@ -6965,11 +7421,11 @@ func (client *Client) GetApprovalDetailWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the information about a permission template.
+// Retrieves the details of a permission template.
 //
 // Description:
 //
-// You must be a Data Management (DMS) administrator or a database administrator (DBA). For more information about how to view system roles, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+// Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
 //
 // @param request - GetAuthorityTemplateRequest
 //
@@ -7317,7 +7773,7 @@ func (client *Client) GetDataArchiveOrderDetailWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Obtains the download URL of the backup file for the specified ticket.
+// Retrieves the download URL for the backup file of a data change ticket.
 //
 // @param tmpReq - GetDataCorrectBackupFilesRequest
 //
@@ -7523,7 +7979,7 @@ func (client *Client) GetDataCorrectSQLFileWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the information about a data change, lock-free data change, or data import task.
+// Retrieves the details of a ticket task for regular data changes, lock-free changes, or data imports.
 //
 // @param request - GetDataCorrectTaskDetailRequest
 //
@@ -7825,11 +8281,11 @@ func (client *Client) GetDataExportPreCheckDetailWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries the SQL statements used for data import in a ticket.
+// Retrieves the SQL statements for data import.
 //
 // Description:
 //
-// You can call this operation only if the data is imported in security mode in your data import ticket.
+// This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in the express pattern.
 //
 // @param request - GetDataImportSQLRequest
 //
@@ -7881,7 +8337,7 @@ func (client *Client) GetDataImportSQLWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the data catalog of the data lake.
+// Retrieves the data catalog of a data lake.
 //
 // @param request - GetDataLakeCatalogRequest
 //
@@ -7937,7 +8393,7 @@ func (client *Client) GetDataLakeCatalogWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the information about the database in the data lake.
+// Retrieves database information from a data lake.
 //
 // @param request - GetDataLakeDatabaseRequest
 //
@@ -7997,7 +8453,7 @@ func (client *Client) GetDataLakeDatabaseWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Obtains the details about a user-defined function in a data lakehouse.
+// Call this API to retrieve the details of a data lake user-defined function.
 //
 // @param request - GetDataLakeFunctionRequest
 //
@@ -8061,7 +8517,7 @@ func (client *Client) GetDataLakeFunctionWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries the information about a partition of a table in a data lakehouse.
+// Call this API to retrieve details of a lake house table partition.
 //
 // @param tmpReq - GetDataLakePartitionRequest
 //
@@ -8135,7 +8591,7 @@ func (client *Client) GetDataLakePartitionWithContext(ctx context.Context, tmpRe
 
 // Summary:
 //
-// Invokes this API to obtain table info in the data lake.
+// Retrieves table information from a data lake.
 //
 // @param request - GetDataLakeTableRequest
 //
@@ -8199,7 +8655,7 @@ func (client *Client) GetDataLakeTableWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the progress of a data tracking task.
+// Retrieves the progress of a data tracking task.
 //
 // @param request - GetDataTrackJobDegreeRequest
 //
@@ -8247,7 +8703,7 @@ func (client *Client) GetDataTrackJobDegreeWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the metadata of tables involved in a data tracking task.
+// Retrieves the metadata of a data tracking table.
 //
 // @param request - GetDataTrackJobTableMetaRequest
 //
@@ -8343,7 +8799,7 @@ func (client *Client) GetDataTrackOrderDetailWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries details of a specific database.
+// Retrieves the details of a specific database.
 //
 // @param request - GetDatabaseRequest
 //
@@ -8505,7 +8961,55 @@ func (client *Client) GetDbExportDownloadURLWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the details of a database instance.
+// Retrieves the list of forecast agents.
+//
+// Description:
+//
+// Note: Deleting an instance removes it from the DMS instance list only. This operation does not delete or deactivate your instance.
+//
+// @param request - GetForecastAgentInstanceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetForecastAgentInstanceResponse
+func (client *Client) GetForecastAgentInstanceWithContext(ctx context.Context, request *GetForecastAgentInstanceRequest, runtime *dara.RuntimeOptions) (_result *GetForecastAgentInstanceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DataRegion) {
+		query["DataRegion"] = request.DataRegion
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetForecastAgentInstance"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetForecastAgentInstanceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of an instance.
 //
 // @param request - GetInstanceRequest
 //
@@ -8617,11 +9121,59 @@ func (client *Client) GetIntervalLimitOfSLAWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the information about a workspace based on the workspace name in Data Management (DMS).
+// Queries the status of an asynchronous export task for inventory results.
 //
 // Description:
 //
-// You are a DMS administrator or a database administrator (DBA).
+// Polls the task status based on the exportTaskId returned by AsyncExportInventoryKnowledge or AsyncExportInventoryAsset. Returns an OSS pre-signed downloadUrl when the status is SUCCESS (signed upon each query), returns an errorMessage when the status is FAILED, and returns no downloadUrl when the status is RUNNING.
+//
+// @param request - GetInventoryExportTaskStatusRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetInventoryExportTaskStatusResponse
+func (client *Client) GetInventoryExportTaskStatusWithContext(ctx context.Context, request *GetInventoryExportTaskStatusRequest, runtime *dara.RuntimeOptions) (_result *GetInventoryExportTaskStatusResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ExportTaskId) {
+		query["ExportTaskId"] = request.ExportTaskId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetInventoryExportTaskStatus"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetInventoryExportTaskStatusResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the information about a DMS data warehouse development project workspace by workspace name.
+//
+// Description:
+//
+// The user role must be administrator or DBA.
 //
 // @param request - GetLhSpaceByNameRequest
 //
@@ -8717,6 +9269,47 @@ func (client *Client) GetLogicDatabaseWithContext(ctx context.Context, request *
 
 // Summary:
 //
+// Queries whether the current Alibaba Cloud account has purchased a MetaAgent trial package.
+//
+// Description:
+//
+// Queries whether the current authenticated Alibaba Cloud account has generated trial package purchase records (version=trial), including expired and discontinued records. This does not indicate that the current entitlements are valid. This operation does not accept the UID parameter and does not read internal trial records.
+//
+// @param request - GetMetaAgentTrialPurchaseStatusRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetMetaAgentTrialPurchaseStatusResponse
+func (client *Client) GetMetaAgentTrialPurchaseStatusWithContext(ctx context.Context, request *GetMetaAgentTrialPurchaseStatusRequest, runtime *dara.RuntimeOptions) (_result *GetMetaAgentTrialPurchaseStatusResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetMetaAgentTrialPurchaseStatus"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetMetaAgentTrialPurchaseStatusResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the details of columns in a table.
 //
 // Description:
@@ -8769,11 +9362,11 @@ func (client *Client) GetMetaTableColumnWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the details of columns and indexes in a table.
+// Call the GetMetaTableDetailInfo operation to get details about a table, such as its fields and indexes.
 //
 // Description:
 //
-// You can call this operation only for database instances whose control mode is Security Collaboration.
+// Only database instances in the Security Collaboration control mode can call this API.
 //
 // @param request - GetMetaTableDetailInfoRequest
 //
@@ -8950,6 +9543,10 @@ func (client *Client) GetOpLogWithContext(ctx context.Context, request *GetOpLog
 // Summary:
 //
 // Queries the download URL of the attachment of a ticket.
+//
+// Description:
+//
+// You can call this operation to obtain the download URL of an attachment only if the attachment was uploaded when the order was created. > You can call the [GetOrderBaseInfo](https://help.aliyun.com/document_detail/465868.html) operation and check whether the AttachmentKey parameter is returned to determine whether an attachment was uploaded when the order was created.
 //
 // @param request - GetOrderAttachmentFileRequest
 //
@@ -9133,11 +9730,11 @@ func (client *Client) GetPagedInstanceWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the details of a ticket that applies for permissions.
+// Invoke GetPermApplyOrderDetail to obtain the ticket details of a permission request.
 //
 // Description:
 //
-// You can call this operation to query the information about tickets that apply for permissions on databases, tables, and sensitive columns.
+// This API is applicable for obtaining permissions for: **database-permission**, **table-permission**, and **sensitive column-permission**.
 //
 // @param request - GetPermApplyOrderDetailRequest
 //
@@ -9585,7 +10182,7 @@ func (client *Client) GetStructSyncExecSqlDetailWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the analysis result of a schema synchronization task.
+// Retrieves the analysis results of a schema synchronization task.
 //
 // @param request - GetStructSyncJobAnalyzeResultRequest
 //
@@ -9741,11 +10338,11 @@ func (client *Client) GetStructSyncOrderDetailWithContext(ctx context.Context, r
 
 // Summary:
 //
-// 查询表的字段知识列表，包含字段元信息、业务描述、安全信息等
+// Queries the field knowledge list of a table, including field metadata, business descriptions, and security information.
 //
 // Description:
 //
-// 查询表的字段知识列表，返回每个字段的元信息（类型、可空、自增等）、业务描述、术语、数据标准、安全等级与索引信息
+// Queries the field knowledge list of a table and returns the metadata (such as type, nullability, and auto-increment), business description, terms, data standards, security level, and index information for each field.
 //
 // @param request - GetTableColumnListRequest
 //
@@ -9889,7 +10486,7 @@ func (client *Client) GetTableDesignProjectFlowWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the information about the project and change base database of a schema design ticket, such as the state of the ticket, the ID of the user who created the ticket, and the name and ID of the change base database.
+// Retrieves the project information of a specified schema design ticket and the information about the baseline database for changes in the ticket, including the status of the schema design ticket, the ID of the ticket creator, and the name and ID of the baseline database.
 //
 // @param request - GetTableDesignProjectInfoRequest
 //
@@ -9937,11 +10534,11 @@ func (client *Client) GetTableDesignProjectInfoWithContext(ctx context.Context, 
 
 // Summary:
 //
-// 查询表的业务知识/使用说明（业务描述、摘要、关联资产）
+// Queries the business knowledge and usage instructions of a table, including the business description, summary, and associated assets.
 //
 // Description:
 //
-// 查询表的业务知识/使用说明，返回 AI 增强业务描述、表业务摘要、关联资产列表，用于辅助语义找表与表用法说明
+// Queries the business knowledge and usage instructions of a table. Returns AI-enhanced business descriptions, table business summaries, and a list of associated assets to assist with semantic table search and table usage instructions.
 //
 // @param request - GetTableInstructionsRequest
 //
@@ -9989,11 +10586,11 @@ func (client *Client) GetTableInstructionsWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// 查询表的资产知识详情，包含表元信息、业务描述、字段列表等
+// Queries the asset knowledge details of a table, including table metadata, business descriptions, and field lists.
 //
 // Description:
 //
-// 查询表的资产知识详情，返回表的基本元信息、AI 增强的业务描述、汇总信息以及字段知识列表
+// Queries the asset knowledge details of a table and returns the basic metadata, AI-enhanced business descriptions, summary information, and field knowledge list of the table.
 //
 // @param request - GetTableKnowledgeDetailsRequest
 //
@@ -10041,11 +10638,11 @@ func (client *Client) GetTableKnowledgeDetailsWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Gets metadata knowledge for a specified GUID.
+// Retrieves metadata knowledge for a specified GUID.
 //
 // Description:
 //
-// This API can be called only for database instances that are enabled for security hosting.
+// You can call this API only for database instances that have security hosting enabled.
 //
 // @param request - GetTableKnowledgeInfoRequest
 //
@@ -10341,7 +10938,7 @@ func (client *Client) GetTaskInstanceRelationWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the information about a user.
+// Retrieves the information of a specific user.
 //
 // @param request - GetUserRequest
 //
@@ -10437,7 +11034,7 @@ func (client *Client) GetUserActiveTenantWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Obtains the information of a file upload task.
+// Retrieves the task information for an uploaded attachment.
 //
 // @param request - GetUserUploadFileJobRequest
 //
@@ -10485,7 +11082,7 @@ func (client *Client) GetUserUploadFileJobWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the details of a workspace.
+// Retrieves the details of a workspace.
 //
 // @param request - GetWorkspaceRequest
 //
@@ -10529,11 +11126,11 @@ func (client *Client) GetWorkspaceWithContext(ctx context.Context, request *GetW
 
 // Summary:
 //
-// Grants permissions on resources to users by using a permission template.
+// Grants the resource permissions in a permission template to users.
 //
 // Description:
 //
-// You must be a database administrator (DBA) or a Data Management (DMS) administrator. For more information about how to view system roles, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+// Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
 //
 // @param request - GrantTemplateAuthorityRequest
 //
@@ -10837,6 +11434,58 @@ func (client *Client) ListAbacPoliciesWithContext(ctx context.Context, request *
 
 // Summary:
 //
+// Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.
+//
+// Description:
+//
+// Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.
+//
+// @param request - ListAssetCategoriesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAssetCategoriesResponse
+func (client *Client) ListAssetCategoriesWithContext(ctx context.Context, request *ListAssetCategoriesRequest, runtime *dara.RuntimeOptions) (_result *ListAssetCategoriesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ParentCategoryId) {
+		query["ParentCategoryId"] = request.ParentCategoryId
+	}
+
+	if !dara.IsNil(request.Tid) {
+		query["Tid"] = request.Tid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAssetCategories"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAssetCategoriesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the information about permission templates, including the template creator, template name, and total number of templates.
 //
 // @param request - ListAuthorityTemplateRequest
@@ -10965,7 +11614,7 @@ func (client *Client) ListAuthorizedDatabasesForUserWithContext(ctx context.Cont
 
 // Summary:
 //
-// Queries the instances on which the specified user has permissions.
+// Queries the list of instances accessible to a specified user.
 //
 // @param request - ListAuthorizedInstancesForUserRequest
 //
@@ -11033,7 +11682,7 @@ func (client *Client) ListAuthorizedInstancesForUserWithContext(ctx context.Cont
 
 // Summary:
 //
-// Queries a list of users that have permissions on the specified database.
+// Queries the list of users who have permissions on a specified database.
 //
 // @param request - ListAuthorizedUsersForDatabaseRequest
 //
@@ -11097,7 +11746,7 @@ func (client *Client) ListAuthorizedUsersForDatabaseWithContext(ctx context.Cont
 
 // Summary:
 //
-// Queries a list of users that have permissions on the specified instance.
+// Retrieves the list of users who have permissions on a specified instance.
 //
 // @param request - ListAuthorizedUsersForInstanceRequest
 //
@@ -11147,6 +11796,70 @@ func (client *Client) ListAuthorizedUsersForInstanceWithContext(ctx context.Cont
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListAuthorizedUsersForInstanceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the mounted table assets and the current directory mount path under a specified category.
+//
+// Description:
+//
+// Lists the mounted table assets and the current directory mount path under a specified category.
+//
+// @param request - ListCategoryMountedTablesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListCategoryMountedTablesResponse
+func (client *Client) ListCategoryMountedTablesWithContext(ctx context.Context, request *ListCategoryMountedTablesRequest, runtime *dara.RuntimeOptions) (_result *ListCategoryMountedTablesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CategoryId) {
+		query["CategoryId"] = request.CategoryId
+	}
+
+	if !dara.IsNil(request.DbId) {
+		query["DbId"] = request.DbId
+	}
+
+	if !dara.IsNil(request.Offset) {
+		query["Offset"] = request.Offset
+	}
+
+	if !dara.IsNil(request.Size) {
+		query["Size"] = request.Size
+	}
+
+	if !dara.IsNil(request.Tid) {
+		query["Tid"] = request.Tid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListCategoryMountedTables"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListCategoryMountedTablesResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -11369,7 +12082,7 @@ func (client *Client) ListDBTaskSQLJobWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the details of an SQL task.
+// Retrieves a list of SQL task details.
 //
 // @param request - ListDBTaskSQLJobDetailRequest
 //
@@ -11473,11 +12186,11 @@ func (client *Client) ListDDLPublishRecordsWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the databases that are involved in the precheck of a data change ticket.
+// Queries the list of databases in the precheck phase of a data change ticket.
 //
 // Description:
 //
-// For more information about the Normal Data Modify feature, see [Change regular data](https://help.aliyun.com/document_detail/58419.html).
+// For more information about this feature, see [Regular data change](https://help.aliyun.com/document_detail/58419.html).
 //
 // @param request - ListDataCorrectPreCheckDBRequest
 //
@@ -11533,11 +12246,11 @@ func (client *Client) ListDataCorrectPreCheckDBWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the information about SQL statements that are involved in the precheck of a data change ticket.
+// Retrieves the list of SQL statements in the precheck phase of a data change ticket.
 //
 // Description:
 //
-// For more information about the Normal Data Modify feature, see [Change regular data](https://help.aliyun.com/document_detail/58419.html).
+// For more information about this feature, see [Regular data change](https://help.aliyun.com/document_detail/58419.html).
 //
 // @param request - ListDataCorrectPreCheckSQLRequest
 //
@@ -11597,11 +12310,11 @@ func (client *Client) ListDataCorrectPreCheckSQLWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the precheck information of SQL statements used for data import in a ticket.
+// Retrieves the details of pre-check SQL statements for data import.
 //
 // Description:
 //
-// You can call this operation only if the data is imported in security mode in your data import ticket.
+// This API operation is supported only for data import tickets in safe mode. Data import in express pattern is not supported.
 //
 // @param request - ListDataImportSQLPreCheckDetailRequest
 //
@@ -11665,11 +12378,11 @@ func (client *Client) ListDataImportSQLPreCheckDetailWithContext(ctx context.Con
 
 // Summary:
 //
-// Queries the types of SQL statements used for data import in a ticket.
+// Retrieves the SQL types for data import.
 //
 // Description:
 //
-// You can call this operation only if the data is imported in security mode in your data import ticket.
+// This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in express pattern.
 //
 // @param request - ListDataImportSQLTypeRequest
 //
@@ -11773,7 +12486,7 @@ func (client *Client) ListDataLakeCatalogWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries the list of databases in the data lake.
+// Retrieves the list of databases in a data lake.
 //
 // @param request - ListDataLakeDatabaseRequest
 //
@@ -11841,7 +12554,7 @@ func (client *Client) ListDataLakeDatabaseWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries a list of functions in a data lake.
+// Queries data lake functions.
 //
 // @param request - ListDataLakeFunctionRequest
 //
@@ -11985,7 +12698,7 @@ func (client *Client) ListDataLakeFunctionNameWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries a list of partitions of a table in a data lake.
+// Retrieves the list of partitions for a data lake table.
 //
 // @param tmpReq - ListDataLakePartitionRequest
 //
@@ -12069,7 +12782,7 @@ func (client *Client) ListDataLakePartitionWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Queries a list of partitions of a table in a data lake based on filter conditions.
+// Retrieves a list of partitions for a data lake table based on filter conditions.
 //
 // @param request - ListDataLakePartitionByFilterRequest
 //
@@ -12147,7 +12860,7 @@ func (client *Client) ListDataLakePartitionByFilterWithContext(ctx context.Conte
 
 // Summary:
 //
-// Queries a list of partition names of a table in a data lake.
+// Retrieves a list of partition names for a data lake table.
 //
 // @param request - ListDataLakePartitionNameRequest
 //
@@ -12219,7 +12932,7 @@ func (client *Client) ListDataLakePartitionNameWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries a list of tables in a data lake.
+// Retrieves a list of data lake tables.
 //
 // @param request - ListDataLakeTableRequest
 //
@@ -12371,7 +13084,7 @@ func (client *Client) ListDataLakeTableNameWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries basic information about tables in the data lake.
+// Retrieves the basic information of tables in a data lake.
 //
 // @param request - ListDataLakeTablebaseInfoRequest
 //
@@ -12443,7 +13156,7 @@ func (client *Client) ListDataLakeTablebaseInfoWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the permissions of users on a database.
+// Queries the details of user permissions for a specified database.
 //
 // @param request - ListDatabaseUserPermssionsRequest
 //
@@ -12511,7 +13224,7 @@ func (client *Client) ListDatabaseUserPermssionsWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the databases in a database instance.
+// Queries the details of the databases in an instance.
 //
 // @param request - ListDatabasesRequest
 //
@@ -12805,7 +13518,11 @@ func (client *Client) ListEffectiveOrdersWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries the indexes of a table.
+// Retrieves the index information of a table.
+//
+// Description:
+//
+// Only database instances in the Secure Collaboration control mode can call this API.
 //
 // @param request - ListIndexesRequest
 //
@@ -12925,7 +13642,7 @@ func (client *Client) ListInstanceLoginAuditLogWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the permissions of a user on an instance.
+// Queries the user permissions for an instance.
 //
 // @param request - ListInstanceUserPermissionsRequest
 //
@@ -12985,7 +13702,7 @@ func (client *Client) ListInstanceUserPermissionsWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries the information about database instances.
+// Retrieves a list of instances.
 //
 // @param request - ListInstancesRequest
 //
@@ -13040,6 +13757,10 @@ func (client *Client) ListInstancesWithContext(ctx context.Context, request *Lis
 		query["SearchKey"] = request.SearchKey
 	}
 
+	if !dara.IsNil(request.SellTrust) {
+		query["SellTrust"] = request.SellTrust
+	}
+
 	if !dara.IsNil(request.Tid) {
 		query["Tid"] = request.Tid
 	}
@@ -13069,11 +13790,11 @@ func (client *Client) ListInstancesWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// 分页查询资产盘点任务历史列表
+// Performs a paging query on the historical list of asset inventory tasks.
 //
 // Description:
 //
-// 对应控制台 /knowledge/job/inventory/list，分页查询当前租户下的资产盘点任务历史，支持按任务 ID、创建人关键词及状态筛选
+// Corresponds to the /knowledge/job/inventory/list page in the console. Performs a paging query on the history of asset inventory tasks for the current tenant and supports filtering by task ID, creator keyword, and status.
 //
 // @param request - ListInventoryJobsRequest
 //
@@ -13137,13 +13858,13 @@ func (client *Client) ListInventoryJobsWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the information about task flows in the business scenarios of a workspace in Data Management (DMS).
+// Queries the task flow list corresponding to business scenarios in a DMS data warehouse development project workspace.
 //
 // Description:
 //
-//	  Before you call this operation, make sure that you have the access permissions on the workspace. If you do not have the access permissions on the workspace, you can contact a DMS administrator, database administrator (DBA), or workspace administrator to add you as a member of the workspace. The [AddLhMembers](https://help.aliyun.com/document_detail/424759.html) operation can be called to add a workspace member.
+// - Before you begin: You must have access permissions on the target project workspace. If you do not have access permissions on the project workspace, a DMS administrator, DBA, or storage management administrator can invoke [AddLhMembers](https://help.aliyun.com/document_detail/424759.html) to add you as a member of the target project workspace.
 //
-//		- If you are a DMS administrator or a workspace administrator, you can query the business scenarios and task flows related to a user in a workspace based on the user ID.
+// - Additional information: If your user role is DMS administrator or storage management administrator, you can specify a user ID to query the common scenarios and node flow list associated with that user in a project workspace.
 //
 // @param request - ListLhTaskFlowAndScenarioRequest
 //
@@ -13415,7 +14136,7 @@ func (client *Client) ListMetaCategoryWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries tickets.
+// Queries a list of tickets.
 //
 // @param request - ListOrdersRequest
 //
@@ -13711,7 +14432,11 @@ func (client *Client) ListSLARulesWithContext(ctx context.Context, request *List
 
 // Summary:
 //
-// Queries the audit logs of SQL statements that are executed in Data Management (DMS).
+// Queries the list of audit logs for SQL operations performed in Data Management (DMS).
+//
+// Description:
+//
+// To query the execution history of the SQL window, call the [GetSqlConsoleOperationLog](https://www.alibabacloud.com/help/en/dms/developer-reference/api-dms-2025-04-14-getsqlconsoleoperationlog) operation.
 //
 // @param request - ListSQLExecAuditLogRequest
 //
@@ -13787,7 +14512,7 @@ func (client *Client) ListSQLExecAuditLogWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries the details of the SQL statements that are involved in an SQL review ticket.
+// Retrieves the SQL details of an SQL review ticket.
 //
 // Description:
 //
@@ -13962,6 +14687,10 @@ func (client *Client) ListSensitiveColumnInfoWithContext(ctx context.Context, re
 // Summary:
 //
 // Queries sensitive fields in a table of a database.
+//
+// Description:
+//
+// This API is deprecated and no longer maintained. We recommend that you call the [ListSensitiveColumnInfo](https://help.aliyun.com/document_detail/2539519.html) operation to obtain information about the desensitization algorithms of sensitive columns.
 //
 // @param request - ListSensitiveColumnsRequest
 //
@@ -14265,7 +14994,7 @@ func (client *Client) ListStandardGroupsWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the details about fields in a table.
+// Retrieves table column information.
 //
 // @param request - ListTableColumnsRequest
 //
@@ -14321,11 +15050,11 @@ func (client *Client) ListTableColumnsWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the tables in a database.
+// Lists the details of all tables in a database.
 //
 // Description:
 //
-// You can call this operation only for database instances whose control mode is Security Collaboration.
+// This API can only be used for database instances where the control mode is set to secure collaboration.
 //
 // @param request - ListTablesRequest
 //
@@ -14449,7 +15178,7 @@ func (client *Client) ListTablesInCategoryWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// 查询绑定特定标签的资产列表
+// Retrieves the database and table information added to the data center of a DataAgent workspace.
 //
 // @param request - ListTagMetaAssetRequest
 //
@@ -14797,7 +15526,7 @@ func (client *Client) ListTaskFlowInstanceWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the time variables for a task flow.
+// Lists the time variables for a task flow.
 //
 // @param request - ListTaskFlowTimeVariablesRequest
 //
@@ -14963,7 +15692,7 @@ func (client *Client) ListTasksInTaskFlowWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// # Obtains
+// Queries the list of resources owned by a user.
 //
 // @param request - ListUserOwnedResourcesRequest
 //
@@ -15229,6 +15958,10 @@ func (client *Client) ListUsersWithContext(ctx context.Context, request *ListUse
 //
 // Queries approval nodes.
 //
+// Description:
+//
+// Only users with the system role of administrator or DBA can call this API.
+//
 // @param request - ListWorkFlowNodesRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -15323,7 +16056,15 @@ func (client *Client) ListWorkFlowTemplatesWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// 列出工作空间内的用户
+// Lists the users in a workspace.
+//
+// Description:
+//
+// ## Before you begin
+//
+//   - A VPC is created.
+//
+//   - Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
 //
 // @param request - ListWorkspaceUsersRequest
 //
@@ -15379,7 +16120,7 @@ func (client *Client) ListWorkspaceUsersWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries a list of workspaces of the tenant.
+// Retrieves a list of workspaces under a tenant.
 //
 // @param request - ListWorkspacesRequest
 //
@@ -15455,7 +16196,7 @@ func (client *Client) ListWorkspacesWithContext(ctx context.Context, request *Li
 
 // Summary:
 //
-// Sets the status of a task flow to "Successful".
+// Sets the status of a specified task flow to successful by calling the MakeTaskFlowInstanceSuccess operation.
 //
 // @param request - MakeTaskFlowInstanceSuccessRequest
 //
@@ -15507,7 +16248,11 @@ func (client *Client) MakeTaskFlowInstanceSuccessWithContext(ctx context.Context
 
 // Summary:
 //
-// Modifies the SQL script that is submitted by using a data change ticket.
+// Modify the SQL script submitted in a data change ticket.
+//
+// Description:
+//
+// This API can be invoked only for database instances whose control mode is Security Collaboration.
 //
 // @param request - ModifyDataCorrectExecSQLRequest
 //
@@ -15639,7 +16384,7 @@ func (client *Client) ModifyDesensitizationStrategyWithContext(ctx context.Conte
 
 // Summary:
 //
-// Modifies the basic and advanced information about a database instance in Data Management (DMS). The basic information includes the hosting mode of the instance, the instance account username and password, and features that are enabled for the instance. The advanced information includes the environment type, the instance name in DMS, and the timeout period for querying and exporting data.
+// Modifies the basic information of an instance, such as the management mode, database credentials, and feature packages, as well as advanced information such as the environment type, instance name in DMS, and timeout periods for querying and exporting data.
 //
 // @param request - ModifyInstanceRequest
 //
@@ -15799,7 +16544,79 @@ func (client *Client) ModifyInstanceWithContext(ctx context.Context, request *Mo
 
 // Summary:
 //
-// Migrates a task flow to a specified business scenario.
+// Mounts a table to a specified business category to correct incorrect category mounting. If Replace is set to true, the table is unmounted from other existing categories first.
+//
+// Description:
+//
+// Manually mounts a table to a specified business category to correct incorrect category mounting. This operation uses single-mount semantics, which means mounting the table to a new category automatically unmounts it from the old category. The table can only be mounted to a leaf category. If neither CategoryId nor CategoryPath is specified, the operation functions solely as an unmount operation.
+//
+// @param request - MountTableToCategoryRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return MountTableToCategoryResponse
+func (client *Client) MountTableToCategoryWithContext(ctx context.Context, request *MountTableToCategoryRequest, runtime *dara.RuntimeOptions) (_result *MountTableToCategoryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CategoryId) {
+		query["CategoryId"] = request.CategoryId
+	}
+
+	if !dara.IsNil(request.CategoryPath) {
+		query["CategoryPath"] = request.CategoryPath
+	}
+
+	if !dara.IsNil(request.CreateMissingCategory) {
+		query["CreateMissingCategory"] = request.CreateMissingCategory
+	}
+
+	if !dara.IsNil(request.DbId) {
+		query["DbId"] = request.DbId
+	}
+
+	if !dara.IsNil(request.ParentCategoryId) {
+		query["ParentCategoryId"] = request.ParentCategoryId
+	}
+
+	if !dara.IsNil(request.TableName) {
+		query["TableName"] = request.TableName
+	}
+
+	if !dara.IsNil(request.Tid) {
+		query["Tid"] = request.Tid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("MountTableToCategory"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &MountTableToCategoryResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Moves a task flow to a specified business scenario.
 //
 // @param request - MoveTaskFlowToScenarioRequest
 //
@@ -16019,7 +16836,7 @@ func (client *Client) PauseDataCorrectSQLJobWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Terminates a SQL result set export task.
+// Stops an SQL result set export task.
 //
 // @param request - PauseDataExportJobRequest
 //
@@ -16119,7 +16936,7 @@ func (client *Client) PreviewWorkflowWithContext(ctx context.Context, request *P
 
 // Summary:
 //
-// Publishes and deploys a task flow.
+// Publishes and deploys a specified task flow.
 //
 // @param request - PublishAndDeployTaskFlowRequest
 //
@@ -16171,7 +16988,7 @@ func (client *Client) PublishAndDeployTaskFlowWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the download and parsing progress of data tracking logs.
+// Queries the download progress of data tracking log parsing results.
 //
 // @param request - QueryDataTrackResultDownloadStatusRequest
 //
@@ -16275,7 +17092,7 @@ func (client *Client) ReDeployLhDagVersionWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Reruns a task flow instance.
+// Re-runs a task flow instance by calling the ReRunTaskFlowInstance operation.
 //
 // @param request - ReRunTaskFlowInstanceRequest
 //
@@ -16405,7 +17222,7 @@ func (client *Client) RedeployDifyInstanceWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Unsubscribes from a pay-as-you-go Data Management (DMS) resource.
+// Unsubscribes from a purchased DMS pay-as-you-go service.
 //
 // @param request - RefundPayAsYouGoOrderRequest
 //
@@ -16457,11 +17274,13 @@ func (client *Client) RefundPayAsYouGoOrderWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Registers a database instance in Data Management (DMS).
+// Registers a new database instance in DMS.
 //
 // Description:
 //
-// Prerequisites: You are a DMS administrator or a database administrator (DBA). You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to query your user role from the RoleIdList parameter that is returned.
+// Before you begin:
+//
+// Your user role must be Administrator or DBA. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to obtain the RoleIdList of the user role.
 //
 // @param request - RegisterInstanceRequest
 //
@@ -16785,7 +17604,15 @@ func (client *Client) RemoveTableFromCategoryWithContext(ctx context.Context, re
 
 // Summary:
 //
-// 工作空间添加用户
+// Removes a user from a workspace.
+//
+// Description:
+//
+// ## Prerequisites
+//
+// - A VPC has been created.
+//
+// - Log on to the DMS console using an Alibaba Cloud account (root account) or a RAM user with the required permissions, and grant DMS permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
 //
 // @param request - RemoveWorkspaceUserRequest
 //
@@ -16833,7 +17660,11 @@ func (client *Client) RemoveWorkspaceUserWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Reruns a failed SQL task for data change.
+// Retry a data change SQL job that has already failed to execute.
+//
+// Description:
+//
+// This API can be invoked only for database instances whose control mode is Security Collaboration.
 //
 // @param request - RestartDataCorrectSQLJobRequest
 //
@@ -16893,7 +17724,7 @@ func (client *Client) RestartDataCorrectSQLJobWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Restarts a SQL result set export task.
+// Restarts an SQL result set export task.
 //
 // @param request - RestartDataExportJobRequest
 //
@@ -16945,11 +17776,11 @@ func (client *Client) RestartDataExportJobWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Resumes a suspended task flow instance.
+// Resumes a paused task flow instance.
 //
 // Description:
 //
-// You can call this operation only for task flows that are suspended.
+// This operation is applicable only to task flow instances that are paused.
 //
 // @param request - ResumeTaskFlowInstanceRequest
 //
@@ -17005,7 +17836,11 @@ func (client *Client) ResumeTaskFlowInstanceWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Reruns the precheck for a data change ticket.
+// Re-execute the precheck step of a data change ticket.
+//
+// Description:
+//
+// This API can be invoked only for database instances whose control mode is Security Collaboration.
 //
 // @param request - RetryDataCorrectPreCheckRequest
 //
@@ -17275,7 +18110,7 @@ func (client *Client) SearchDataTrackResultWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Queries the details of the databases.
+// Queries the details of search databases.
 //
 // @param request - SearchDatabaseRequest
 //
@@ -17351,11 +18186,11 @@ func (client *Client) SearchDatabaseWithContext(ctx context.Context, request *Se
 
 // Summary:
 //
-// 分页查询盘点任务下的表资产列表
+// Queries the list of table assets under an inventory task by using paging.
 //
 // Description:
 //
-// 对应控制台 /knowledge/job/inventory/asset，分页查询指定盘点任务产出的表级资产信息，支持关键词筛选与排序
+// Corresponds to the /knowledge/job/inventory/asset page in the console. Performs a paging query on the table-level asset information generated by a specified inventory task, and supports keyword filtering and sorting.
 //
 // @param request - SearchInventoryAssetRequest
 //
@@ -17419,11 +18254,11 @@ func (client *Client) SearchInventoryAssetWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// 分页查询盘点任务产出的知识列表，支持按关键词、知识类型等条件筛选
+// Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords and knowledge types.
 //
 // Description:
 //
-// 分页查询盘点任务产出的知识列表，支持按关键词、知识类型、排序方式等条件筛选
+// Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords, knowledge types, and sorting methods.
 //
 // @param request - SearchInventoryKnowledgeRequest
 //
@@ -17571,11 +18406,11 @@ func (client *Client) SearchTableWithContext(ctx context.Context, request *Searc
 
 // Summary:
 //
-// 分页查询某张表相关的资产知识列表（含表/字段/SQL/片段等）
+// Performs a paging query on the asset knowledge list related to a specific table, including tables, fields, SQL statements, and snippets.
 //
 // Description:
 //
-// 分页查询某张表相关的资产知识列表，支持按知识类型、关键词等条件筛选，返回 KnowledgeBaseVO 分页结果
+// Performs a paging query on the asset knowledge list related to a specific table. Supports filtering by conditions such as knowledge type and keywords, and returns KnowledgeBaseVO paging results.
 //
 // @param request - SearchTableAssetKnowledgeRequest
 //
@@ -17639,11 +18474,11 @@ func (client *Client) SearchTableAssetKnowledgeWithContext(ctx context.Context, 
 
 // Summary:
 //
-// 根据用户提供的问题，智能搜索获取表知识
+// Retrieves table knowledge through intelligent search based on user-provided questions.
 //
 // Description:
 //
-// 根据用户提供的问题，智能搜索获取表知识
+// Retrieves table knowledge through intelligent search based on user-provided questions.
 //
 // @param request - SearchTableKnowledgeRequest
 //
@@ -17695,7 +18530,79 @@ func (client *Client) SearchTableKnowledgeWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// 搜索工作空间内的角色
+// Searches for tables globally at the tenant level by using natural language and returns a list of table knowledge.
+//
+// Description:
+//
+// Searches for related tables across databases within a tenant by using natural language without the need to specify a database ID, and returns a list of structured TableKnowledgeVO objects.
+//
+// @param request - SearchTenantTableKnowledgeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SearchTenantTableKnowledgeResponse
+func (client *Client) SearchTenantTableKnowledgeWithContext(ctx context.Context, request *SearchTenantTableKnowledgeRequest, runtime *dara.RuntimeOptions) (_result *SearchTenantTableKnowledgeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DbId) {
+		query["DbId"] = request.DbId
+	}
+
+	if !dara.IsNil(request.Limit) {
+		query["Limit"] = request.Limit
+	}
+
+	if !dara.IsNil(request.Model) {
+		query["Model"] = request.Model
+	}
+
+	if !dara.IsNil(request.Query) {
+		query["Query"] = request.Query
+	}
+
+	if !dara.IsNil(request.SessionId) {
+		query["SessionId"] = request.SessionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SearchTenantTableKnowledge"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SearchTenantTableKnowledgeResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries roles in a workspace.
+//
+// Description:
+//
+// ## Before you begin
+//
+//   - A VPC is created.
+//
+//   - Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
 //
 // @param request - SearchWorkspaceRolesRequest
 //
@@ -17757,7 +18664,59 @@ func (client *Client) SearchWorkspaceRolesWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Configures the owner of an instance, a database, or a table.
+// Sets the authentication information for an instance.
+//
+// Description:
+//
+// Note: Deleting an instance removes it from the DMS instance list. This operation does not delete or take the instance offline.
+//
+// @param request - SetForecastAgentInstanceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SetForecastAgentInstanceResponse
+func (client *Client) SetForecastAgentInstanceWithContext(ctx context.Context, request *SetForecastAgentInstanceRequest, runtime *dara.RuntimeOptions) (_result *SetForecastAgentInstanceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DataRegion) {
+		query["DataRegion"] = request.DataRegion
+	}
+
+	if !dara.IsNil(request.InstanceUuid) {
+		query["InstanceUuid"] = request.InstanceUuid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SetForecastAgentInstance"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SetForecastAgentInstanceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Sets the owner of an instance, database, or table.
 //
 // @param request - SetOwnersRequest
 //
@@ -17813,7 +18772,7 @@ func (client *Client) SetOwnersWithContext(ctx context.Context, request *SetOwne
 
 // Summary:
 //
-// Configures whether the operation buttons, such as Agree, Revoke, and Sign, are displayed in the ticket approval section of the DMS console.
+// Configures whether to display buttons such as Approve, Cancel, and Add Approver in the DMS ticket approval area.
 //
 // @param request - SetWorkflowExtraInfoRequest
 //
@@ -17889,7 +18848,11 @@ func (client *Client) SetWorkflowExtraInfoWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// This operation is suitable for special scenarios and is not recommended. To register an instance with DMS, we recommend that you call the AddInstance operation first.
+// Registers an instance in simplified mode. This API operation applies to specific scenarios and is not recommended. To register an instance in DMS, call the AddInstance operation.
+//
+// Description:
+//
+// Your system role must be DBA or administrator. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
 //
 // @param request - SimplyAddInstanceRequest
 //
@@ -17957,7 +18920,7 @@ func (client *Client) SimplyAddInstanceWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Skips the verification on the number of rows in the precheck for data change.
+// Skip the row count validation in the data change precheck.
 //
 // @param request - SkipDataCorrectRowCheckRequest
 //
@@ -18013,7 +18976,7 @@ func (client *Client) SkipDataCorrectRowCheckWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Stops a task flow instance.
+// Stops a running task flow instance.
 //
 // @param request - StopTaskFlowInstanceRequest
 //
@@ -18117,7 +19080,7 @@ func (client *Client) SubmitOrderApprovalWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Submits a schema synchronization ticket for approval.
+// Submits a schema synchronization ticket to the approval workflow.
 //
 // @param request - SubmitStructSyncOrderApprovalRequest
 //
@@ -18217,7 +19180,7 @@ func (client *Client) SuspendDataExportJobWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Suspends a task flow instance.
+// Suspends a running task flow instance by calling the SuspendTaskFlowInstance operation.
 //
 // @param request - SuspendTaskFlowInstanceRequest
 //
@@ -18270,6 +19233,10 @@ func (client *Client) SuspendTaskFlowInstanceWithContext(ctx context.Context, re
 // Summary:
 //
 // Synchronizes the metadata of a database.
+//
+// Description:
+//
+// Only database instances in the Security Collaboration management mode can call this API.
 //
 // @param request - SyncDatabaseMetaRequest
 //
@@ -18377,17 +19344,171 @@ func (client *Client) SyncInstanceMetaWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Tests the task flow of task orchestration.
+// Binds a tag to a table asset. In DataAgent workspace scenarios, adds a table to the data center by using a workspace tag and propagates the tag upward to the parent database.
 //
 // Description:
 //
-// ### [](#)Usage notes
+// Calls this operation to bind a tag to a specified table asset. A DataAgent workspace uses a predefined TagName to identify the workspace and adds tables from DMS-managed data sources to the data center of the workspace.
 //
-// An edge can be created only when the following conditions are met:
+// The type of the asset to be added is table (META_TABLE). In DataAgent scenarios, set both CreateTagIfNotExists and TagSpread to true. This enables automatic creation of the label if it does not exist, and uploads the table label to the parent database.
 //
-// 1.  The start and end nodes of the edge exist in the directed acyclic graph (DAG) of the task flow specified by DagId.
+// After the table is added, you can call [ListTagMetaAsset](https://api.aliyun.com/document/dms-enterprise/2018-11-01/ListTagMetaAsset) to query the database and table information under the same tag. To query the database list, set MetaType to META_DATABASE. To query the table list under a specific database, set MetaType to META_TABLE and set MetaParentId to the corresponding DMS database ID (dbId). To remove a table from the data center, call UnTagMetaAsset to unbind the tag from the table.
 //
-// 2.  After the edge is created, the DAG does not contain loops.
+// @param tmpReq - TagMetaAssetRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TagMetaAssetResponse
+func (client *Client) TagMetaAssetWithContext(ctx context.Context, tmpReq *TagMetaAssetRequest, runtime *dara.RuntimeOptions) (_result *TagMetaAssetResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &TagMetaAssetShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.MetaItems) {
+		request.MetaItemsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.MetaItems, dara.String("MetaItems"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CreateTagIfNotExists) {
+		query["CreateTagIfNotExists"] = request.CreateTagIfNotExists
+	}
+
+	if !dara.IsNil(request.MetaItemsShrink) {
+		query["MetaItems"] = request.MetaItemsShrink
+	}
+
+	if !dara.IsNil(request.MetaType) {
+		query["MetaType"] = request.MetaType
+	}
+
+	if !dara.IsNil(request.TagName) {
+		query["TagName"] = request.TagName
+	}
+
+	if !dara.IsNil(request.TagSpread) {
+		query["TagSpread"] = request.TagSpread
+	}
+
+	if !dara.IsNil(request.Tid) {
+		query["Tid"] = request.Tid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("TagMetaAsset"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TagMetaAssetResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Tests the connection to an instance.
+//
+// @param request - TestInstanceConnectionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TestInstanceConnectionResponse
+func (client *Client) TestInstanceConnectionWithContext(ctx context.Context, request *TestInstanceConnectionRequest, runtime *dara.RuntimeOptions) (_result *TestInstanceConnectionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Account) {
+		query["Account"] = request.Account
+	}
+
+	if !dara.IsNil(request.DbType) {
+		query["DbType"] = request.DbType
+	}
+
+	if !dara.IsNil(request.Host) {
+		query["Host"] = request.Host
+	}
+
+	if !dara.IsNil(request.Id) {
+		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.InstanceResourceId) {
+		query["InstanceResourceId"] = request.InstanceResourceId
+	}
+
+	if !dara.IsNil(request.InstanceSource) {
+		query["InstanceSource"] = request.InstanceSource
+	}
+
+	if !dara.IsNil(request.Password) {
+		query["Password"] = request.Password
+	}
+
+	if !dara.IsNil(request.Port) {
+		query["Port"] = request.Port
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["Region"] = request.Region
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("TestInstanceConnection"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TestInstanceConnectionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a dry run of a task flow in a task orchestration.
+//
+// Description:
+//
+// ### Before you begin
+//
+// The newly added edges must meet the following requirements. Otherwise, the edges cannot be added:
+//
+// 1. The specified edge endpoints exist in the task flow DAG specified by DagId.
+//
+// 2. After the directed edges are added, no cycles exist in the DAG.
 //
 // @param request - TryRunTaskFlowRequest
 //
@@ -18431,7 +19552,7 @@ func (client *Client) TryRunTaskFlowWithContext(ctx context.Context, request *Tr
 
 // Summary:
 //
-// Updates the name, description, or content of a policy.
+// Updates the name, description, and content of a specified access policy.
 //
 // @param request - UpdateAbacPolicyRequest
 //
@@ -18551,7 +19672,7 @@ func (client *Client) UpdateAuthorityTemplateWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Updates the information about a database in a data lakehouse.
+// Updates the information of a lakehouse database.
 //
 // @param tmpReq - UpdateDataLakeDatabaseRequest
 //
@@ -18629,7 +19750,7 @@ func (client *Client) UpdateDataLakeDatabaseWithContext(ctx context.Context, tmp
 
 // Summary:
 //
-// Updates a user-defined function in a data lakehouse.
+// Updates a custom function in the data lakehouse.
 //
 // @param tmpReq - UpdateDataLakeFunctionRequest
 //
@@ -18705,7 +19826,7 @@ func (client *Client) UpdateDataLakeFunctionWithContext(ctx context.Context, tmp
 
 // Summary:
 //
-// Updates the partition information of a table in a data lakehouse.
+// Updates the partition information of a lakehouse table.
 //
 // @param tmpReq - UpdateDataLakePartitionRequest
 //
@@ -18781,7 +19902,7 @@ func (client *Client) UpdateDataLakePartitionWithContext(ctx context.Context, tm
 
 // Summary:
 //
-// Updates the information about a table in a data lakehouse.
+// Updates the information of a lakehouse table.
 //
 // @param tmpReq - UpdateDataLakeTableRequest
 //
@@ -19071,11 +20192,99 @@ func (client *Client) UpdateMetaCategoryWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
-// Updates the timeout reminder for the service level agreement (SLA) rules of a task flow.
+// Invokes UpdateOnlineDDLParams to modify the full copy policy, single copy size, and cutover-related runtime parameters for a single lock-free structure change task.
 //
 // Description:
 //
-// SLA rules take effect after task flows are deployed and published.
+// Before calling this operation, ensure that the current DMS user has the administrator or DBA role and is granted the dms:UpdateOnlineDDLParams permission. Use the POST method.
+//
+// Call ListDBTaskSQLJobDetail to obtain the JobDetailId of the target SQL statement before calling this operation to adjust parameters. You can call GetOnlineDDLProgress to view the task progress and current parameters.
+//
+// Only lock-free structure change tasks that are initializing, executing, or restarting are supported. Parameters cannot be adjusted after the task enters the cutover phase, is paused, or is completed. Native DDL tasks of PolarDB-X are not supported.
+//
+// A successful call indicates that the parameter modification request has been processed, but it does not mean that the new values are immediately applied to the batch being executed. The parameters take effect in subsequent relevant phases. Avoid frequent concurrent modifications to the same task.
+//
+// Except for Tid and JobDetailId, you must specify at least one runtime parameter. Unspecified parameters retain their original values. You cannot clear parameters by passing empty values. When modifying the cutover window, you must specify both the start time and end time. You can pass 00:00:00 and 23:59:59 to restore the all-day window.
+//
+// @param request - UpdateOnlineDDLParamsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateOnlineDDLParamsResponse
+func (client *Client) UpdateOnlineDDLParamsWithContext(ctx context.Context, request *UpdateOnlineDDLParamsRequest, runtime *dara.RuntimeOptions) (_result *UpdateOnlineDDLParamsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CleanStrategy) {
+		query["CleanStrategy"] = request.CleanStrategy
+	}
+
+	if !dara.IsNil(request.CopyChunkMode) {
+		query["CopyChunkMode"] = request.CopyChunkMode
+	}
+
+	if !dara.IsNil(request.CopyChunkSize) {
+		query["CopyChunkSize"] = request.CopyChunkSize
+	}
+
+	if !dara.IsNil(request.CutoverFailRetryTimes) {
+		query["CutoverFailRetryTimes"] = request.CutoverFailRetryTimes
+	}
+
+	if !dara.IsNil(request.CutoverLockTimeSeconds) {
+		query["CutoverLockTimeSeconds"] = request.CutoverLockTimeSeconds
+	}
+
+	if !dara.IsNil(request.CutoverWindowEndTime) {
+		query["CutoverWindowEndTime"] = request.CutoverWindowEndTime
+	}
+
+	if !dara.IsNil(request.CutoverWindowStartTime) {
+		query["CutoverWindowStartTime"] = request.CutoverWindowStartTime
+	}
+
+	if !dara.IsNil(request.JobDetailId) {
+		query["JobDetailId"] = request.JobDetailId
+	}
+
+	if !dara.IsNil(request.Tid) {
+		query["Tid"] = request.Tid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateOnlineDDLParams"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateOnlineDDLParamsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the SLA timeout alert for a task flow.
+//
+// Description:
+//
+// SLA rules take effect when the task flow is deployed and published.
 //
 // @param tmpReq - UpdateSLARulesRequest
 //
@@ -19133,7 +20342,7 @@ func (client *Client) UpdateSLARulesWithContext(ctx context.Context, tmpReq *Upd
 
 // Summary:
 //
-// Updates the name and description of the business scenario for a specified task flow.
+// Calls the UpdateScenario operation to update the name and description of a task flow business scenario.
 //
 // @param request - UpdateScenarioRequest
 //
@@ -19189,7 +20398,7 @@ func (client *Client) UpdateScenarioWithContext(ctx context.Context, request *Up
 
 // Summary:
 //
-// Modifies the name and description of a specific security rule set.
+// Modifies the name and description of a specified security rule set.
 //
 // @param request - UpdateStandardGroupRequest
 //
@@ -19245,11 +20454,11 @@ func (client *Client) UpdateStandardGroupWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Updates the advanced configuration of a task node.
+// Updates the advanced configuration of a node by calling the UpdateTaskConfig operation.
 //
 // Description:
 //
-// You can call this operation to configure a failed task or rerun a task.
+// You can also call this operation to configure failed nodes and rerun nodes.
 //
 // @param request - UpdateTaskConfigRequest
 //
@@ -19301,11 +20510,11 @@ func (client *Client) UpdateTaskConfigWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Updates tasks in a task flow.
+// Updates a node in a task flow by calling the UpdateTaskContent operation.
 //
 // Description:
 //
-// You can call this operation to modify node configurations.
+// This operation can be used to update node content.
 //
 // @param request - UpdateTaskContentRequest
 //
@@ -19357,11 +20566,11 @@ func (client *Client) UpdateTaskContentWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Updates the node content in large SQL files.
+// Updates the node content by accepting large SQL files.
 //
 // Description:
 //
-// You can call this operation to modify node configurations.
+// This API operation modifies the configuration content of a node.
 //
 // @param request - UpdateTaskContentV2Request
 //
@@ -19411,7 +20620,7 @@ func (client *Client) UpdateTaskContentV2WithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Updates the constants for a specified task flow.
+// Calls the UpdateTaskFlowConstants operation to update the constant list of a task flow.
 //
 // @param tmpReq - UpdateTaskFlowConstantsRequest
 //
@@ -19469,7 +20678,7 @@ func (client *Client) UpdateTaskFlowConstantsWithContext(ctx context.Context, tm
 
 // Summary:
 //
-// Updates the IDs of the users that are involved in a task flow.
+// Updates the list of collaborators for a task flow by calling the UpdateTaskFlowCooperators operation.
 //
 // @param tmpReq - UpdateTaskFlowCooperatorsRequest
 //
@@ -19527,19 +20736,19 @@ func (client *Client) UpdateTaskFlowCooperatorsWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Updates the start node and end node of multiple edges at a time for a task flow.
+// Batch updates the start node and end node of specified edges in a specified task flow.
 //
 // Description:
 //
-// ###
+// ### Before you begin
 //
-// The edges can be updated only when the following conditions are met:
+// The edges to be updated must meet the following requirements. Otherwise, the update fails:
 //
-// 1.  The specified edge exists in the directed acyclic graph (DAG) of the task flow specified by DagId.
+// 1. The specified edge exists in the task flow DAG specified by DagId.
 //
-// 2.  The specified edge nodes exist in the DAG of the task flow specified by DagId.
+// 2. The specified edge endpoints exist in the task flow DAG specified by DagId.
 //
-// 3.  After the update, rings do not exist in the DAG.
+// 3. No cycle exists in the DAG after the update.
 //
 // @param tmpReq - UpdateTaskFlowEdgesRequest
 //
@@ -19597,7 +20806,7 @@ func (client *Client) UpdateTaskFlowEdgesWithContext(ctx context.Context, tmpReq
 
 // Summary:
 //
-// Updates the name and description of a task flow.
+// Calls the UpdateTaskFlowNameAndDesc operation to update the name and description of a task flow.
 //
 // @param request - UpdateTaskFlowNameAndDescRequest
 //
@@ -19653,7 +20862,7 @@ func (client *Client) UpdateTaskFlowNameAndDescWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Updates the notification settings for a task flow.
+// Calls the UpdateTaskFlowNotification operation to update the notification settings of a task flow.
 //
 // @param request - UpdateTaskFlowNotificationRequest
 //
@@ -19713,11 +20922,11 @@ func (client *Client) UpdateTaskFlowNotificationWithContext(ctx context.Context,
 
 // Summary:
 //
-// Changes the owner of a task flow.
+// Updates the owner of a task flow by calling the UpdateTaskFlowOwner operation.
 //
 // Description:
 //
-// Note: The new owner of the task flow must belong to the same tenant as the previous owner.
+// Transfer restriction: The new task flow owner must be under the same tenant.
 //
 // @param request - UpdateTaskFlowOwnerRequest
 //
@@ -19769,11 +20978,11 @@ func (client *Client) UpdateTaskFlowOwnerWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Fully updates the edges of a task flow.
+// Performs a full update of task flow edges by calling the UpdateTaskFlowRelations operation.
 //
 // Description:
 //
-// You can call this operation to perform a full update. For incremental updates, see AddTaskFlowEdges, UpdateTaskFlowEdges, and DeleteTaskFlowEdgesByMultiCondition.
+// This is a full update operation. To make incremental changes, refer to [AddTaskFlowEdges](https://help.aliyun.com/document_detail/466023.html), [UpdateTaskFlowEdges](https://help.aliyun.com/document_detail/466026.html), and [DeleteTaskFlowEdgesByCondition](https://help.aliyun.com/document_detail/466021.html).
 //
 // @param tmpReq - UpdateTaskFlowRelationsRequest
 //
@@ -19831,13 +21040,13 @@ func (client *Client) UpdateTaskFlowRelationsWithContext(ctx context.Context, tm
 
 // Summary:
 //
-// Updates the scheduling properties for a task flow.
+// Updates the scheduling configuration of a task flow by calling the UpdateTaskFlowSchedule operation.
 //
 // Description:
 //
-// You can call this operation to update the scheduling properties for a task flow in the editing state. You can configure a **timed scheduling*	- task flow or an **event scheduling*	- task flow. When you configure a **timed scheduling*	- task flow, you can choose from one-time scheduling or periodic scheduling. When you configure an **event scheduling*	- task flow, you can subscribe to task flows or task flow nodes.****\\
+// This operation updates the scheduling settings of a task flow in edit mode. You can configure **timed scheduling**, **periodic scheduling**, and **event scheduling**. **Timed scheduling*	- supports one-time or periodic scheduling. **Event scheduling*	- supports subscriptions to task flows and task flow nodes.
 //
-// After you update the scheduling properties, you need to publish and deploy the task flow again. The new task flow instance will run based on the updated scheduling properties.
+// After the configuration is updated, republish and deploy the task flow. New task flow instances are then scheduled based on the updated scheduling settings.
 //
 // @param request - UpdateTaskFlowScheduleRequest
 //
@@ -19917,7 +21126,7 @@ func (client *Client) UpdateTaskFlowScheduleWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Updates the time variables for a task flow.
+// Calls the UpdateTaskFlowTimeVariables operation to update the time variables of a task flow.
 //
 // @param request - UpdateTaskFlowTimeVariablesRequest
 //
@@ -19969,7 +21178,7 @@ func (client *Client) UpdateTaskFlowTimeVariablesWithContext(ctx context.Context
 
 // Summary:
 //
-// Updates the name of a specified task.
+// Updates the name of a node by calling the UpdateTaskName operation.
 //
 // @param request - UpdateTaskNameRequest
 //
@@ -20021,11 +21230,11 @@ func (client *Client) UpdateTaskNameWithContext(ctx context.Context, request *Up
 
 // Summary:
 //
-// Updates the output variables for a task node.
+// Calls the UpdateTaskOutput operation to update the output variables of a node.
 //
 // Description:
 //
-// Only nodes of single-instance SQL assignment, script code, and ECS remote command have output variables.
+// Only single-instance SQL assignment, script code, and ECS remote command nodes have output variables.
 //
 // @param request - UpdateTaskOutputRequest
 //
@@ -20077,7 +21286,7 @@ func (client *Client) UpdateTaskOutputWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Updates time variables for a task.
+// Updates the time variables of a node.
 //
 // @param request - UpdateTaskTimeVariablesRequest
 //
@@ -20201,7 +21410,119 @@ func (client *Client) UpdateUserWithContext(ctx context.Context, request *Update
 
 // Summary:
 //
-// Updates the information about a workspace.
+// Updates the list of approval nodes.
+//
+// @param request - UpdateWorkFlowNodeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateWorkFlowNodeResponse
+func (client *Client) UpdateWorkFlowNodeWithContext(ctx context.Context, request *UpdateWorkFlowNodeRequest, runtime *dara.RuntimeOptions) (_result *UpdateWorkFlowNodeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Comment) {
+		query["Comment"] = request.Comment
+	}
+
+	if !dara.IsNil(request.NodeId) {
+		query["NodeId"] = request.NodeId
+	}
+
+	if !dara.IsNil(request.NodeName) {
+		query["NodeName"] = request.NodeName
+	}
+
+	if !dara.IsNil(request.UserIdList) {
+		query["UserIdList"] = request.UserIdList
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateWorkFlowNode"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateWorkFlowNodeResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates an approval template.
+//
+// @param request - UpdateWorkFlowTemplateRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateWorkFlowTemplateResponse
+func (client *Client) UpdateWorkFlowTemplateWithContext(ctx context.Context, request *UpdateWorkFlowTemplateRequest, runtime *dara.RuntimeOptions) (_result *UpdateWorkFlowTemplateResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Comment) {
+		query["Comment"] = request.Comment
+	}
+
+	if !dara.IsNil(request.NodeIdList) {
+		query["NodeIdList"] = request.NodeIdList
+	}
+
+	if !dara.IsNil(request.TemplateId) {
+		query["TemplateId"] = request.TemplateId
+	}
+
+	if !dara.IsNil(request.TemplateName) {
+		query["TemplateName"] = request.TemplateName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateWorkFlowTemplate"),
+		Version:     dara.String("2018-11-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateWorkFlowTemplateResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the information of a workspace.
 //
 // @param request - UpdateWorkspaceRequest
 //
@@ -20259,7 +21580,15 @@ func (client *Client) UpdateWorkspaceWithContext(ctx context.Context, request *U
 
 // Summary:
 //
-// 修改工作空间的用户权限等信息
+// Updates user permissions and other information for a workspace.
+//
+// Description:
+//
+// ## Before you begin
+//
+//   - A VPC is created.
+//
+//   - Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
 //
 // @param request - UpdateWorkspaceUserRequest
 //
@@ -20309,164 +21638,40 @@ func (client *Client) UpdateWorkspaceUserWithContext(ctx context.Context, reques
 	return _result, _err
 }
 
-func (client *Client) chatWithDesensitizeSSEWithSSECtx_opYieldFunc(_yield chan *ChatWithDesensitizeSSEResponse, _yieldErr chan error, ctx context.Context, tmpReq *ChatWithDesensitizeSSERequest, runtime *dara.RuntimeOptions) {
+func (client *Client) assetAnswerSSEWithSSECtx_opYieldFunc(_yield chan *AssetAnswerSSEResponse, _yieldErr chan error, ctx context.Context, request *AssetAnswerSSERequest, runtime *dara.RuntimeOptions) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err := tmpReq.Validate()
+		_err := request.Validate()
 		if _err != nil {
 			_yieldErr <- _err
 			return
 		}
 	}
-	request := &ChatWithDesensitizeSSEShrinkRequest{}
-	openapiutil.Convert(tmpReq, request)
-	if !dara.IsNil(tmpReq.Messages) {
-		request.MessagesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Messages, dara.String("Messages"), dara.String("json"))
-	}
-
-	if !dara.IsNil(tmpReq.ModalitiesList) {
-		request.ModalitiesListShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ModalitiesList, dara.String("ModalitiesList"), dara.String("json"))
-	}
-
-	if !dara.IsNil(tmpReq.SearchOptions) {
-		request.SearchOptionsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.SearchOptions, dara.String("SearchOptions"), dara.String("json"))
-	}
-
-	if !dara.IsNil(tmpReq.Stop) {
-		request.StopShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Stop, dara.String("Stop"), dara.String("json"))
-	}
-
 	query := map[string]interface{}{}
-	if !dara.IsNil(request.AudioJson) {
-		query["AudioJson"] = request.AudioJson
-	}
-
-	if !dara.IsNil(request.DesensitizationRule) {
-		query["DesensitizationRule"] = request.DesensitizationRule
-	}
-
-	if !dara.IsNil(request.Dimensions) {
-		query["Dimensions"] = request.Dimensions
-	}
-
-	if !dara.IsNil(request.EnableCodeInterpreter) {
-		query["EnableCodeInterpreter"] = request.EnableCodeInterpreter
-	}
-
-	if !dara.IsNil(request.EnableSearch) {
-		query["EnableSearch"] = request.EnableSearch
-	}
-
-	if !dara.IsNil(request.EnableThinking) {
-		query["EnableThinking"] = request.EnableThinking
-	}
-
-	if !dara.IsNil(request.IncludeUsage) {
-		query["IncludeUsage"] = request.IncludeUsage
-	}
-
-	if !dara.IsNil(request.Input) {
-		query["Input"] = request.Input
-	}
-
-	if !dara.IsNil(request.InstanceId) {
-		query["InstanceId"] = request.InstanceId
-	}
-
-	if !dara.IsNil(request.Logprobs) {
-		query["Logprobs"] = request.Logprobs
-	}
-
-	if !dara.IsNil(request.MaxTokens) {
-		query["MaxTokens"] = request.MaxTokens
-	}
-
-	if !dara.IsNil(request.ModalitiesListShrink) {
-		query["ModalitiesList"] = request.ModalitiesListShrink
+	if !dara.IsNil(request.DbId) {
+		query["DbId"] = request.DbId
 	}
 
 	if !dara.IsNil(request.Model) {
 		query["Model"] = request.Model
 	}
 
-	if !dara.IsNil(request.NeedDesensitization) {
-		query["NeedDesensitization"] = request.NeedDesensitization
+	if !dara.IsNil(request.Query) {
+		query["Query"] = request.Query
 	}
 
-	if !dara.IsNil(request.Parameters) {
-		query["Parameters"] = request.Parameters
+	if !dara.IsNil(request.QueryId) {
+		query["QueryId"] = request.QueryId
 	}
 
-	if !dara.IsNil(request.PresencePenalty) {
-		query["PresencePenalty"] = request.PresencePenalty
-	}
-
-	if !dara.IsNil(request.ResponseFormat) {
-		query["ResponseFormat"] = request.ResponseFormat
-	}
-
-	if !dara.IsNil(request.SearchOptionsShrink) {
-		query["SearchOptions"] = request.SearchOptionsShrink
-	}
-
-	if !dara.IsNil(request.Seed) {
-		query["Seed"] = request.Seed
-	}
-
-	if !dara.IsNil(request.StopShrink) {
-		query["Stop"] = request.StopShrink
-	}
-
-	if !dara.IsNil(request.Stream) {
-		query["Stream"] = request.Stream
-	}
-
-	if !dara.IsNil(request.Temperature) {
-		query["Temperature"] = request.Temperature
-	}
-
-	if !dara.IsNil(request.ThinkingBudget) {
-		query["ThinkingBudget"] = request.ThinkingBudget
-	}
-
-	if !dara.IsNil(request.ToolChoice) {
-		query["ToolChoice"] = request.ToolChoice
-	}
-
-	if !dara.IsNil(request.Tools) {
-		query["Tools"] = request.Tools
-	}
-
-	if !dara.IsNil(request.TopK) {
-		query["TopK"] = request.TopK
-	}
-
-	if !dara.IsNil(request.TopLogprobs) {
-		query["TopLogprobs"] = request.TopLogprobs
-	}
-
-	if !dara.IsNil(request.TopP) {
-		query["TopP"] = request.TopP
-	}
-
-	if !dara.IsNil(request.VlHighResolutionImages) {
-		query["VlHighResolutionImages"] = request.VlHighResolutionImages
-	}
-
-	if !dara.IsNil(request.XDashScopeDataInspection) {
-		query["XDashScopeDataInspection"] = request.XDashScopeDataInspection
-	}
-
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.MessagesShrink) {
-		body["Messages"] = request.MessagesShrink
+	if !dara.IsNil(request.SessionId) {
+		query["SessionId"] = request.SessionId
 	}
 
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
-		Body:  openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
-		Action:      dara.String("ChatWithDesensitizeSSE"),
+		Action:      dara.String("AssetAnswerSSE"),
 		Version:     dara.String("2018-11-01"),
 		Protocol:    dara.String("HTTPS"),
 		Pathname:    dara.String("/"),

@@ -43,6 +43,8 @@ type iAddInstanceRequest interface {
 	GetInstanceSource() *string
 	SetInstanceType(v string) *AddInstanceRequest
 	GetInstanceType() *string
+	SetLoginType(v int32) *AddInstanceRequest
+	GetLoginType() *int32
 	SetNetworkType(v string) *AddInstanceRequest
 	GetNetworkType() *string
 	SetPort(v int32) *AddInstanceRequest
@@ -72,57 +74,51 @@ type iAddInstanceRequest interface {
 }
 
 type AddInstanceRequest struct {
-	// The name of the database link for cross-database queries.
+	// The name of the cross-database query datalink.
 	//
-	// >
+	// > - This parameter is required if UseDsql is set to 1.
 	//
-	// 	- This property must be specified when UseDsql is set to 1.
+	// > - The DBLink name can contain only lowercase letters and underscores (_).
 	//
-	// 	- The name can contain only lowercase letters and underscores (_).
-	//
-	// 	- The name must be unique within a tenant.
+	// > - The DBLink name must be globally unique within the tenant.
 	//
 	// example:
 	//
 	// dblink_test
 	DataLinkName *string `json:"DataLinkName,omitempty" xml:"DataLinkName,omitempty"`
-	// The password of the database account.
-	//
-	// This parameter is required.
+	// The database password.
 	//
 	// example:
 	//
 	// test***
 	DatabasePassword *string `json:"DatabasePassword,omitempty" xml:"DatabasePassword,omitempty"`
-	// The name of the database account.
-	//
-	// This parameter is required.
+	// The database account.
 	//
 	// example:
 	//
 	// testsdb
 	DatabaseUser *string `json:"DatabaseUser,omitempty" xml:"DatabaseUser,omitempty"`
-	// The ID of the user who assumes the database administrator (DBA) role. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to obtain the value of this parameter.
+	// The user ID of the DBA for the instance. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to obtain this value.
 	//
 	// example:
 	//
 	// 27****
 	DbaId *int64 `json:"DbaId,omitempty" xml:"DbaId,omitempty"`
-	// Specifies whether to enable Lock-free Schema Change. Valid values:
+	// Specifies whether DMS structure change is prioritized. Valid values:
 	//
-	// 	- **0**: does not enable lock-free schema change.
+	// - **0**: Do not use.
 	//
-	// 	- **1**: uses the native online DDL operations of MySQL first.
+	// - **1**: Native Online DDL takes priority.
 	//
-	// 	- **2:*	- uses lock-free schema change first.
+	// - **2**: DMS lock-free structure change takes priority.
 	//
-	// > Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, ApsaraDB MyBase for MySQL, and third-party MySQL databases.
+	// > Supported database types: ApsaraDB RDS for MySQL, PolarDB for MySQL, MyBase for MySQL, and other MySQL sources.
 	//
 	// example:
 	//
 	// 2
 	DdlOnline *int32 `json:"DdlOnline,omitempty" xml:"DdlOnline,omitempty"`
-	// The ID of the instance. If your instance is a database instance connected by using a database gateway, specify the gateway ID for this parameter.
+	// The instance ID. For example, if your instance is a Database Gateway instance, enter the gateway ID.
 	//
 	// > This parameter is required if InstanceSource is set to ECS_OWN or GATEWAY.
 	//
@@ -130,7 +126,7 @@ type AddInstanceRequest struct {
 	//
 	// i-2zei9gs1t7h8l7ac****
 	EcsInstanceId *string `json:"EcsInstanceId,omitempty" xml:"EcsInstanceId,omitempty"`
-	// The region in which the ECS instance resides.
+	// The region in which the instance resides.
 	//
 	// > This parameter is required if InstanceSource is set to RDS, ECS_OWN, GATEWAY, or VPC_IDC.
 	//
@@ -138,41 +134,41 @@ type AddInstanceRequest struct {
 	//
 	// cn-hangzhou
 	EcsRegion *string `json:"EcsRegion,omitempty" xml:"EcsRegion,omitempty"`
-	// Specifies whether to enable Security Collaboration for the database instance. Valid values:
+	// Specifies whether to enable the security collaboration feature for the instance. Valid values:
 	//
-	// 	- Y: enables Security Collaboration.
+	// - Y: Enable.
 	//
-	// 	- N: disables Security Collaboration.
+	// - N: Do not enable.
 	//
 	// example:
 	//
 	// Y
 	EnableSellCommon *string `json:"EnableSellCommon,omitempty" xml:"EnableSellCommon,omitempty"`
-	// Specifies whether to enable sensitive data protection. Valid values:
+	// Specifies whether to enable the sensitive data protection feature for the instance. Valid values:
 	//
-	// 	- Y: enables the sensitive data protection feature for the database instance.
+	// - Y: Enable.
 	//
-	// 	- N: disables the sensitive data protection feature for the database instance.
+	// - N: Do not enable.
 	//
 	// example:
 	//
 	// Y
 	EnableSellSitd *string `json:"EnableSellSitd,omitempty" xml:"EnableSellSitd,omitempty"`
-	// Specifies whether to enable Stable Change for the database instance. Valid values:
+	// Specifies whether to enable the stable change feature for the instance. Valid values:
 	//
-	// 	- Y: Enables Stable Change.
+	// - Y: Enable.
 	//
-	// 	- N: Disables Stable Change.
+	// - N: Do not enable.
 	//
 	// example:
 	//
-	// NULL
+	// N
 	EnableSellStable *string `json:"EnableSellStable,omitempty" xml:"EnableSellStable,omitempty"`
-	// Specifies whether to enable the security hosting feature for the database instance. Valid values:
+	// Specifies whether to enable security hosting for the instance. Valid values:
 	//
-	// 	- Y: enables the security hosting feature for the database instance.
+	// - Y: Enable security hosting mode.
 	//
-	// 	- N: disables the security hosting feature for the database instance.
+	// - N: Do not enable security hosting mode.
 	//
 	// This parameter is required.
 	//
@@ -180,23 +176,23 @@ type AddInstanceRequest struct {
 	//
 	// Y
 	EnableSellTrust *string `json:"EnableSellTrust,omitempty" xml:"EnableSellTrust,omitempty"`
-	// The type of the environment to which the database instance belongs. Valid values:
+	// The environment type. Valid values:
 	//
-	// 	- **product:*	- the production environment.
+	// - **product**: production environment.
 	//
-	// 	- **dev**: development environment.
+	// - **dev**: development environment.
 	//
-	// 	- **pre**: pre-release environment.
+	// - **pre**: pre-release environment.
 	//
-	// 	- **test**: test environment.
+	// - **test**: test environment.
 	//
-	// 	- **sit**: system integration testing (SIT) environment.
+	// - **sit**: SIT environment.
 	//
-	// 	- **uat**: user acceptance testing (UAT) environment.
+	// - **uat**: UAT environment.
 	//
-	// 	- **pet**: stress testing environment.
+	// - **pet**: stress testing environment.
 	//
-	// 	- **stag**: staging environment.
+	// - **stag**: STAG environment.
 	//
 	// This parameter is required.
 	//
@@ -204,7 +200,7 @@ type AddInstanceRequest struct {
 	//
 	// product
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The timeout period for exporting data from the database instance. Unit: seconds.
+	// The export timeout period. Unit: seconds.
 	//
 	// This parameter is required.
 	//
@@ -212,29 +208,33 @@ type AddInstanceRequest struct {
 	//
 	// 86400
 	ExportTimeout *int32 `json:"ExportTimeout,omitempty" xml:"ExportTimeout,omitempty"`
-	// The endpoint that is used to connect to the database.
+	// The database connection address.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 172.XX.XXX.254
+	// rm-bp1g3tf90******.sqlserver.rds.aliyuncs.com
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The alias of the database instance. Specify an alias that can help you identify the database instance in DMS.
+	// The alias of the instance, which helps you quickly identify the instance.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// Test instance.
 	InstanceAlias *string `json:"InstanceAlias,omitempty" xml:"InstanceAlias,omitempty"`
-	// The source of the database instance. Valid values:
+	// The source of the instance. Valid values:
 	//
-	// 	- **PUBLIC_OWN**: a self-managed database instance that is deployed on the Internet.
+	// - **PUBLIC_OWN**: a self-managed instance connected over the Internet.
 	//
-	// 	- **RDS**: an ApsaraDB RDS instance.
+	// - **RDS**: an ApsaraDB RDS instance.
 	//
-	// 	- **ECS_OWN**: a self-managed database instance that is deployed on an Elastic Compute Service (ECS) instance.
+	// - **ECS_OWN**: a self-managed instance on an ECS instance.
 	//
-	// 	- **VPC_IDC**: a self-managed database instance that is deployed in a data center connected over a virtual private cloud (VPC).
+	// - **VPC_IDC**: a self-managed instance in a VPC-connected IDC.
 	//
-	// 	- **GATEWAY**: a database instance connected by using a database gateway.
+	// - **GATEWAY**: a Database Gateway instance.
 	//
 	// This parameter is required.
 	//
@@ -242,7 +242,7 @@ type AddInstanceRequest struct {
 	//
 	// RDS
 	InstanceSource *string `json:"InstanceSource,omitempty" xml:"InstanceSource,omitempty"`
-	// The type of the database instance. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+	// The database type. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
 	//
 	// This parameter is required.
 	//
@@ -250,11 +250,21 @@ type AddInstanceRequest struct {
 	//
 	// MySQL
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
+	// - 0: username and password logon.
+	//
+	// - 1: password-only (Redis).
+	//
+	// - 2: password-free logon (Redis).
+	//
+	// example:
+	//
+	// 0
+	LoginType *int32 `json:"LoginType,omitempty" xml:"LoginType,omitempty"`
 	// The network type. Valid values:
 	//
-	// 	- **CLASSIC:*	- the classic network.
+	// - **CLASSIC**: classic network.
 	//
-	// 	- **VPC**
+	// - **VPC**: VPC network.
 	//
 	// This parameter is required.
 	//
@@ -262,7 +272,7 @@ type AddInstanceRequest struct {
 	//
 	// VPC
 	NetworkType *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
-	// The port that is used to connect to the database.
+	// The database connection port.
 	//
 	// This parameter is required.
 	//
@@ -270,18 +280,27 @@ type AddInstanceRequest struct {
 	//
 	// 3306
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The timeout period for querying data from the database instance. Unit: seconds.
+	// The query timeout period. Unit: seconds.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 7200
-	QueryTimeout *int32  `json:"QueryTimeout,omitempty" xml:"QueryTimeout,omitempty"`
-	RoleArn      *string `json:"RoleArn,omitempty" xml:"RoleArn,omitempty"`
-	// The name of the security rule set for the database instance. This parameter is required if Security Collaboration is enabled. You can call the[ListStandardGroups](https://help.aliyun.com/document_detail/465940.html) or [GetInstance](https://help.aliyun.com/document_detail/465826.html) operation to obtain the name of the security rule set from GroupName.
+	QueryTimeout *int32 `json:"QueryTimeout,omitempty" xml:"QueryTimeout,omitempty"`
+	// The ARN of the authorized role in the target account, used for cross-tenant registration.
+	//
+	// example:
+	//
+	// acs:ram::1760865*********:role/dms-role-arn
+	RoleArn *string `json:"RoleArn,omitempty" xml:"RoleArn,omitempty"`
+	// If you want to enable the security collaboration feature, you must specify the security rule set (GroupName) for the instance. You can call the [ListStandardGroups](https://help.aliyun.com/document_detail/465940.html) or [GetInstance](https://help.aliyun.com/document_detail/465826.html) operation to obtain this value.
+	//
+	// example:
+	//
+	// Finance-Production.
 	SafeRule *string `json:"SafeRule,omitempty" xml:"SafeRule,omitempty"`
-	// The system ID (SID) of the database instance.
+	// The SID of the instance.
 	//
 	// > This parameter is required if InstanceType is set to ORACLE.
 	//
@@ -289,67 +308,65 @@ type AddInstanceRequest struct {
 	//
 	// testSid
 	Sid *string `json:"Sid,omitempty" xml:"Sid,omitempty"`
-	// Specifies whether to skip the connectivity test. Valid values:
+	// Specifies whether to skip the connectivity test for the instance. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Skip.
 	//
-	// 	- **false**
+	// - **false**: Do not skip.
 	//
 	// example:
 	//
 	// false
 	SkipTest *bool `json:"SkipTest,omitempty" xml:"SkipTest,omitempty"`
-	// The ID of the classification and grading template. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/465947.html) operation to query the template ID.
+	// The ID of the data classification template. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/465947.html) operation to obtain this value.
 	//
 	// example:
 	//
 	// 31***
 	TemplateId *int64 `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The type of the classification and grading template. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/465947.html) operation to query the template type.
+	// The categorization templatetype. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/465947.html) operation to obtain this value.
 	//
 	// example:
 	//
 	// INNER
 	TemplateType *string `json:"TemplateType,omitempty" xml:"TemplateType,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > You can move the pointer over the profile picture in the upper-right corner of the DMS console to obtain the tenant ID.
+	// > You can find the tenant ID by hovering over the profile icon in the upper-right corner of the DMS console.
 	//
 	// example:
 	//
 	// 23****
 	Tid *int64 `json:"Tid,omitempty" xml:"Tid,omitempty"`
-	// Specifies whether to enable cross-database query for the database instance. Valid values:
+	// Specifies whether to enable cross-instance query. Valid values:
 	//
-	// 	- **0: does not enable cross-database query.**
+	// - **0**: Disable.
 	//
-	// 	- **1**: enables cross-database query.
+	// - **1**: Enable.
 	//
-	// > Supported databases include MySQL, SQL Server, PostgreSQL, PolarDB for Oracle, and Redis.
+	// > Supported database types: MySQL, SQL Server, PostgreSQL, PolarDB for PostgreSQL (Oracle-Compatible), and Redis.
 	//
 	// example:
 	//
 	// 1
 	UseDsql *int32 `json:"UseDsql,omitempty" xml:"UseDsql,omitempty"`
-	// Specifies whether to allow Data Management Service (DMS) to connect to the database instance by using SSL connections. Before you use SSL connections, make sure that the SSL encryption feature is enabled for the database instance. Valid values:
+	// Specifies whether to enable SSL connection. After SSL is enabled, DMS connects to the database over SSL. The database must have SSL enabled before you use this parameter. Valid values:
 	//
-	// 	- **0*	- (default): DMS automatically checks whether self-negotiation is enabled for the database instance. DMS automatically checks whether the SSL encryption feature is enabled for the database instance. If the SSL encryption feature is enabled, DMS connects to the database instance by using SSL connections. Otherwise, DMS connects to the database instance without encryption.
+	// - **0**: Default value (DMS and the database service automatically negotiate whether to enable SSL). The system automatically identifies whether the target database has SSL enabled. If SSL is enabled, DMS connects to the database over SSL. Otherwise, DMS connects through a regular method.
 	//
-	// 	- **1**: DMS connects to the database instance by using SSL connections. This value is invalid if the SSL encryption feature is disabled for the database instance.
+	// - **1**: Enable SSL connection. If the database does not have SSL enabled, this parameter does not take effect.
 	//
-	// 	- **-1**: DMS does not connect to the database instance by using SSL connections.
+	// - **-1**: Disable SSL connection.
 	//
-	// >
+	// > - This configuration item is available only when the database type is MySQL or Redis.
 	//
-	// 	- This parameter is available only for a MySQL or Redis database instance.
-	//
-	// 	- SSL encrypts network connections at the transport layer to improve the security and integrity of data in transmission. However, SSL increases the response time of network connections.
+	// > - SSL (Secure Sockets Layer) encrypts network Connections at the transport layer, improving the security and integrity of communication data, but increases network connection response time.
 	//
 	// example:
 	//
 	// 0
 	UseSsl *int32 `json:"UseSsl,omitempty" xml:"UseSsl,omitempty"`
-	// The ID of the instance connected over a VPC.
+	// The instance ID of the VPC.
 	//
 	// > This parameter is required if InstanceSource is set to VPC_IDC.
 	//
@@ -433,6 +450,10 @@ func (s *AddInstanceRequest) GetInstanceSource() *string {
 
 func (s *AddInstanceRequest) GetInstanceType() *string {
 	return s.InstanceType
+}
+
+func (s *AddInstanceRequest) GetLoginType() *int32 {
+	return s.LoginType
 }
 
 func (s *AddInstanceRequest) GetNetworkType() *string {
@@ -569,6 +590,11 @@ func (s *AddInstanceRequest) SetInstanceSource(v string) *AddInstanceRequest {
 
 func (s *AddInstanceRequest) SetInstanceType(v string) *AddInstanceRequest {
 	s.InstanceType = &v
+	return s
+}
+
+func (s *AddInstanceRequest) SetLoginType(v int32) *AddInstanceRequest {
+	s.LoginType = &v
 	return s
 }
 

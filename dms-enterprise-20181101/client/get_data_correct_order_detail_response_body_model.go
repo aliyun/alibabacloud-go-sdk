@@ -784,7 +784,7 @@ type GetDataCorrectOrderDetailResponseBodyDataCorrectOrderDetailOrderDetail stru
 	//
 	// example:
 	//
-	// update t1 set name = \\"xxx\\" where id <= 100
+	// update t1 set name = \"xxx\" where id <= 100
 	ExeSQL *string `json:"ExeSQL,omitempty" xml:"ExeSQL,omitempty"`
 	// Indicates whether the precheck result is ignored. Valid values:
 	//

@@ -22,7 +22,7 @@ type iCreateWorkspaceRequest interface {
 }
 
 type CreateWorkspaceRequest struct {
-	// The client token that is used to ensure the idempotence of the request.
+	// Ensures the idempotence of the request and prevents duplicate requests.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type CreateWorkspaceRequest struct {
 	//
 	// Test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The VPC ID.
+	// The ID of the VPC.
 	//
 	// This parameter is required.
 	//
@@ -52,6 +52,8 @@ type CreateWorkspaceRequest struct {
 	//
 	// workspace_xxx
 	WorkspaceName *string `json:"WorkspaceName,omitempty" xml:"WorkspaceName,omitempty"`
+	// region, cn-hangzhou
+	//
 	// This parameter is required.
 	//
 	// example:

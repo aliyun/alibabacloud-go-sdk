@@ -22,37 +22,37 @@ type iCreateUploadFileJobResponseBody interface {
 }
 
 type CreateUploadFileJobResponseBody struct {
-	// The error code returned.
+	// The error code.
 	//
 	// example:
 	//
 	// InvalidParameterValid
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned.
+	// The error message.
 	//
 	// example:
 	//
 	// Unsupported url scheme : null, scheme must be https or http
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The key of the task.
+	// The key of the file upload task.
 	//
-	// >  You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to query the progress and details of the task.
+	// > You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to query the progress and details of the file upload task.
 	//
 	// example:
 	//
 	// 761f18031635736380812****
 	JobKey *string `json:"JobKey,omitempty" xml:"JobKey,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// E103C5F9-DE47-53F2-BF34-D71DF38F****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**: The request was successful.
+	// - **true**: The request is successful.
 	//
-	// 	- **false**: The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//

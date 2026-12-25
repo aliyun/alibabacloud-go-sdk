@@ -22,7 +22,7 @@ type iFixSqlByMetaAgentRequest interface {
 }
 
 type FixSqlByMetaAgentRequest struct {
-	// The ID of the database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the ID.
+	// The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the database ID.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type FixSqlByMetaAgentRequest struct {
 	//
 	// unknown column col
 	Error *string `json:"Error,omitempty" xml:"Error,omitempty"`
-	// The name of the selected model. You can use only Qwen series models.
+	// The name of the selected model. Only Qwen series models are supported.
 	//
 	// example:
 	//
@@ -46,9 +46,9 @@ type FixSqlByMetaAgentRequest struct {
 	//
 	// example:
 	//
-	// 正确字段是啥？
+	// What is the correct field?
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
-	// The SQL statement that reports the error.
+	// The SQL statement that contains errors.
 	//
 	// This parameter is required.
 	//

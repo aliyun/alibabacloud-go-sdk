@@ -277,7 +277,7 @@ type GetSQLReviewOptimizeDetailResponseBodyOptimizeDetailQualityResultResults st
 	//
 	// example:
 	//
-	// xxx business rule: the query must have a where condition.
+	// XXX business rules: Queries must include where conditions.
 	Comments *string `json:"Comments,omitempty" xml:"Comments,omitempty"`
 	// The optimization suggestion for the SQL statement. Valid values:
 	//

@@ -20,15 +20,15 @@ type iDeleteLhMembersShrinkRequest interface {
 }
 
 type DeleteLhMembersShrinkRequest struct {
-	// The ID of the user to be removed. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to obtain the user ID.
+	// The list of target user information.
 	//
 	// This parameter is required.
 	MemberIdsShrink *string `json:"MemberIds,omitempty" xml:"MemberIds,omitempty"`
-	// The ID of the object.
+	// The object ID:
 	//
-	// 	- If the object is a workspace, you can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to obtain the workspace ID.
+	// - The project workspace ID (Id). You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to obtain this value.
 	//
-	// 	- If the object is a task flow, you can call the [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain the task flow ID.
+	// - The task flow ID (Id). You can call the [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this value.
 	//
 	// This parameter is required.
 	//
@@ -36,11 +36,11 @@ type DeleteLhMembersShrinkRequest struct {
 	//
 	// 9***
 	ObjectId *int64 `json:"ObjectId,omitempty" xml:"ObjectId,omitempty"`
-	// The type of the object. Valid values:
+	// The object type. Valid values:
 	//
-	// 	- **0**: workspace
+	// - **0**: project workspace
 	//
-	// 	- **1**: task flow
+	// - **1**: task flow
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type DeleteLhMembersShrinkRequest struct {
 	//
 	// 1
 	ObjectType *int32 `json:"ObjectType,omitempty" xml:"ObjectType,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this value.
 	//
 	// example:
 	//

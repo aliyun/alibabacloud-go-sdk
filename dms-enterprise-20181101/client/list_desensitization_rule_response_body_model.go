@@ -168,7 +168,7 @@ type ListDesensitizationRuleResponseBodyDesensitizationRuleList struct {
 	//
 	// example:
 	//
-	// test user
+	// Test user
 	LastModifierName *string `json:"LastModifierName,omitempty" xml:"LastModifierName,omitempty"`
 	// The number of times that the masking was used.
 	//
@@ -180,7 +180,7 @@ type ListDesensitizationRuleResponseBodyDesensitizationRuleList struct {
 	//
 	// example:
 	//
-	// hash desensitization algorithm
+	// Hash desensitization algorithm
 	RuleDesc *string `json:"RuleDesc,omitempty" xml:"RuleDesc,omitempty"`
 	// The ID of the masking rule.
 	//
@@ -192,7 +192,7 @@ type ListDesensitizationRuleResponseBodyDesensitizationRuleList struct {
 	//
 	// example:
 	//
-	// default desensitization rule test
+	// Data masking rule test
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
 	// The algorithm used for masking.
 	//

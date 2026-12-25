@@ -134,7 +134,7 @@ type GetApprovalDetailResponseBodyApprovalDetail struct {
 	//
 	// example:
 	//
-	// [Instance permissions] Application\\<br/>Permission type: ⌈Logon⌋\\<br/>Application period: 30.0 days\\<br/>Background description: [Instance permissions] logon test\\<br/>\\<br/>[Application list]\\<br/>\\<span style=\\"color:red\\">product\\</span> rm-bp144d5ky4l4rli0417\\*\\*\\*\\*.mysql.rds.aliyuncs.com:3306 - PRODUCT\\<br/>
+	// [Instance permissions] application<br/>Permission type: Logon<br/>Application period: 30.0 days<br/>Background: [Instance permissions] test logon<br/><br/>[Application list]<br/><span style=\"color:red\">product</span> rm-bp144d5ky4l4rli0417****.mysql.rds.aliyuncs.com:3306 - PRODUCT<br/>
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The ID of the ticket.
 	//
@@ -187,7 +187,7 @@ type GetApprovalDetailResponseBodyApprovalDetail struct {
 	//
 	// example:
 	//
-	// Permission application ticket - 384\\*\\*\\*\\*
+	// Permission application ticket-384****
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 	// The approval status of the ticket. Valid values:
 	//

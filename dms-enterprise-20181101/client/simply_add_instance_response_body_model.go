@@ -22,19 +22,36 @@ type iSimplyAddInstanceResponseBody interface {
 }
 
 type SimplyAddInstanceResponseBody struct {
+	// The error code. Take note of the following items:
+	//
+	// - If the request is successful, the **ErrorCode*	- parameter is not returned.
+	//
+	// - If the request fails, the **ErrorCode*	- parameter is returned. For more information, see **Error codes*	- below the sample response.
+	//
 	// example:
 	//
 	// 403
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
 	// UnknownError
-	ErrorMessage *string                                `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	Instance     *SimplyAddInstanceResponseBodyInstance `json:"Instance,omitempty" xml:"Instance,omitempty" type:"Struct"`
+	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
+	// The instance details.
+	Instance *SimplyAddInstanceResponseBodyInstance `json:"Instance,omitempty" xml:"Instance,omitempty" type:"Struct"`
+	// The request ID. It is the unique identifier of the request and is used to locate logs and troubleshoot issues.
+	//
 	// example:
 	//
 	// 7FAD400F-7A5C-4193-8F9A-39D86C4F0231
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request was successful. Valid values:
+	//
+	// - **true**: The request was successful.
+	//
+	// - **false**: The request failed.
+	//
 	// example:
 	//
 	// true
@@ -104,14 +121,20 @@ func (s *SimplyAddInstanceResponseBody) Validate() error {
 }
 
 type SimplyAddInstanceResponseBodyInstance struct {
+	// The connection endpoint of the instance.
+	//
 	// example:
 	//
 	// 192.168.XXX.XXX
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
+	// The instance ID in DMS.
+	//
 	// example:
 	//
 	// 188****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The connection port of the instance.
+	//
 	// example:
 	//
 	// 5432

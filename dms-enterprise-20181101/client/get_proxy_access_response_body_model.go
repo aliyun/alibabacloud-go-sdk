@@ -149,7 +149,7 @@ type GetProxyAccessResponseBodyProxyAccess struct {
 	//
 	// example:
 	//
-	// Authorization by the Alibaba Cloud account (29490401597700\\*\\*\\*\\*)
+	// Owner authorization (29490401597700****)
 	OriginInfo *string `json:"OriginInfo,omitempty" xml:"OriginInfo,omitempty"`
 	// The ID that DMS generates after the user is authorized to enable the secure access proxy feature for an instance. The ID is unique in DMS. You can call the [ListProxyAccesses](https://help.aliyun.com/document_detail/295386.html) operation to query the ID.
 	//

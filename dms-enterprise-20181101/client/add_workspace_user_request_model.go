@@ -20,24 +20,32 @@ type iAddWorkspaceUserRequest interface {
 }
 
 type AddWorkspaceUserRequest struct {
+	// The DMS user IDs.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123***
 	DmsUserIds *string `json:"DmsUserIds,omitempty" xml:"DmsUserIds,omitempty"`
+	// The role ID. You can obtain this information from the SearchWorkspaceRoles operation.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 31****
 	RoleId *string `json:"RoleId,omitempty" xml:"RoleId,omitempty"`
+	// The role source. You can obtain this information from the SearchWorkspaceRoles operation.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// INNER
 	RoleSource *string `json:"RoleSource,omitempty" xml:"RoleSource,omitempty"`
+	// The name of the workspace.
+	//
 	// This parameter is required.
 	//
 	// example:

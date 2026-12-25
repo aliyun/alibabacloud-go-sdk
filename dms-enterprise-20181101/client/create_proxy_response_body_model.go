@@ -22,17 +22,17 @@ type iCreateProxyResponseBody interface {
 }
 
 type CreateProxyResponseBody struct {
-	// The error code returned.
+	// The error code.
 	//
 	// example:
 	//
 	// InvalidParameterValid
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned.
+	// The error message.
 	//
 	// example:
 	//
-	// the instance proxy already exists.
+	// Instance proxy already exists.
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
 	// The ID of the secure access proxy.
 	//
@@ -40,17 +40,17 @@ type CreateProxyResponseBody struct {
 	//
 	// 4**
 	ProxyId *int64 `json:"ProxyId,omitempty" xml:"ProxyId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 4FFD154E-F57F-5374-B568-D6276F15****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: The request was successful.
+	// - **true**: The request is successful.
 	//
-	// - **false**: The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//

@@ -208,7 +208,7 @@ type GetDataArchiveOrderDetailResponseBodyDataArchiveOrderDetail struct {
 	//
 	// example:
 	//
-	// a ticket task is being executed.
+	// Executing ticket task.
 	StatusDesc *string `json:"StatusDesc,omitempty" xml:"StatusDesc,omitempty"`
 	// The ID of the approval process. You can call the [GetOrderBaseInfo](https://help.aliyun.com/document_detail/144642.html) operation to obtain the ID of the approval process.
 	//
@@ -220,7 +220,7 @@ type GetDataArchiveOrderDetailResponseBodyDataArchiveOrderDetail struct {
 	//
 	// example:
 	//
-	// approved
+	// Approved
 	WorkflowStatusDesc *string `json:"WorkflowStatusDesc,omitempty" xml:"WorkflowStatusDesc,omitempty"`
 }
 
@@ -1011,6 +1011,10 @@ type GetDataArchiveOrderDetailResponseBodyDataArchiveOrderDetailPluginExtraDataD
 	// >  The value of OwnerIds is the same as the value of UserId
 	OwnerIds []*int64 `json:"OwnerIds,omitempty" xml:"OwnerIds,omitempty" type:"Repeated"`
 	// The usernames of the database owners.
+	//
+	// example:
+	//
+	// Jane
 	OwnerNames []*string `json:"OwnerNames,omitempty" xml:"OwnerNames,omitempty" type:"Repeated"`
 	// The port that is used to connect to the database.
 	//
@@ -1585,7 +1589,7 @@ type GetDataArchiveOrderDetailResponseBodyDataArchiveOrderDetailPluginExtraDataI
 	//
 	// example:
 	//
-	// 2023-05-15 16:37:48[GMT+08:00] INFO - Resource Control is active!\\n2023-05-15 16:37:48[GMT+08:00] INFO - Starting job j_4834 at Mon May 15 16:37:48 CST 2023
+	// 2023-05-15 16:37:48[GMT+08:00] INFO - Resource Control is active!\n2023-05-15 16:37:48[GMT+08:00] INFO - Starting job j_4834 at Mon May 15 16:37:48 CST 2023
 	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
 	// The status of the task. Valid values:
 	//
@@ -1961,7 +1965,7 @@ type GetDataArchiveOrderDetailResponseBodyDataArchiveOrderDetailPluginParamTable
 	//
 	// example:
 	//
-	// id<1000 or gmt_create<\\"2023-05-14 16:00:57\\"
+	// id<1000 or gmt_create<\"2023-05-14 16:00:57\"
 	TableWhere *string `json:"TableWhere,omitempty" xml:"TableWhere,omitempty"`
 }
 

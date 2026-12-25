@@ -33,8 +33,12 @@ type iCreateDifyInstanceRequest interface {
 	GetDbInstanceClass() *string
 	SetDbInstancePassword(v string) *CreateDifyInstanceRequest
 	GetDbInstancePassword() *string
+	SetDbManageType(v string) *CreateDifyInstanceRequest
+	GetDbManageType() *string
 	SetDbResourceId(v int32) *CreateDifyInstanceRequest
 	GetDbResourceId() *int32
+	SetDbResourceQuota(v string) *CreateDifyInstanceRequest
+	GetDbResourceQuota() *string
 	SetDbStorageSize(v string) *CreateDifyInstanceRequest
 	GetDbStorageSize() *string
 	SetDbStorageType(v string) *CreateDifyInstanceRequest
@@ -185,8 +189,16 @@ type CreateDifyInstanceRequest struct {
 	DbInstancePassword *string `json:"DbInstancePassword,omitempty" xml:"DbInstancePassword,omitempty"`
 	// example:
 	//
+	// Host
+	DbManageType *string `json:"DbManageType,omitempty" xml:"DbManageType,omitempty"`
+	// example:
+	//
 	// 2764278
 	DbResourceId *int32 `json:"DbResourceId,omitempty" xml:"DbResourceId,omitempty"`
+	// example:
+	//
+	// 8CU
+	DbResourceQuota *string `json:"DbResourceQuota,omitempty" xml:"DbResourceQuota,omitempty"`
 	// example:
 	//
 	// 60
@@ -449,8 +461,16 @@ func (s *CreateDifyInstanceRequest) GetDbInstancePassword() *string {
 	return s.DbInstancePassword
 }
 
+func (s *CreateDifyInstanceRequest) GetDbManageType() *string {
+	return s.DbManageType
+}
+
 func (s *CreateDifyInstanceRequest) GetDbResourceId() *int32 {
 	return s.DbResourceId
+}
+
+func (s *CreateDifyInstanceRequest) GetDbResourceQuota() *string {
+	return s.DbResourceQuota
 }
 
 func (s *CreateDifyInstanceRequest) GetDbStorageSize() *string {
@@ -709,8 +729,18 @@ func (s *CreateDifyInstanceRequest) SetDbInstancePassword(v string) *CreateDifyI
 	return s
 }
 
+func (s *CreateDifyInstanceRequest) SetDbManageType(v string) *CreateDifyInstanceRequest {
+	s.DbManageType = &v
+	return s
+}
+
 func (s *CreateDifyInstanceRequest) SetDbResourceId(v int32) *CreateDifyInstanceRequest {
 	s.DbResourceId = &v
+	return s
+}
+
+func (s *CreateDifyInstanceRequest) SetDbResourceQuota(v string) *CreateDifyInstanceRequest {
+	s.DbResourceQuota = &v
 	return s
 }
 

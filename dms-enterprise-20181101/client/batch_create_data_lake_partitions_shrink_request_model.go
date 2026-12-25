@@ -30,7 +30,7 @@ type iBatchCreateDataLakePartitionsShrinkRequest interface {
 }
 
 type BatchCreateDataLakePartitionsShrinkRequest struct {
-	// The catalog name.
+	// The name of the data catalog.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type BatchCreateDataLakePartitionsShrinkRequest struct {
 	//
 	// cn-hangzhou
 	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
-	// The name of the database that you want to query.
+	// The name of the database.
 	//
 	// This parameter is required.
 	//
@@ -54,23 +54,23 @@ type BatchCreateDataLakePartitionsShrinkRequest struct {
 	//
 	// default
 	DbName *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
-	// Specifies whether to ignore this exception if the name of the new partition is the same as that of an existing partition. Valid values:
+	// Specifies whether to ignore the exception if the name of a partition to be added duplicates an existing partition name. Valid values:
 	//
-	// 	- true: Ignore the exception.
+	// - true: The exception is ignored.
 	//
-	// 	- false: Do not ignore the exception.
+	// - false: The exception is not ignored.
 	//
 	// example:
 	//
 	// true
 	IfNotExists *bool `json:"IfNotExists,omitempty" xml:"IfNotExists,omitempty"`
-	// Specifies whether to return partition information. If the value is true, Partitions is returned.
+	// Specifies whether to return partition information. If this parameter is set to true, the Partitions field is returned.
 	//
 	// example:
 	//
 	// true
 	NeedResult *bool `json:"NeedResult,omitempty" xml:"NeedResult,omitempty"`
-	// The information about the new partitions.
+	// The information about the partitions to be added.
 	//
 	// This parameter is required.
 	PartitionInputsShrink *string `json:"PartitionInputs,omitempty" xml:"PartitionInputs,omitempty"`
@@ -82,9 +82,9 @@ type BatchCreateDataLakePartitionsShrinkRequest struct {
 	//
 	// test_table
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
-	// > To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+	// > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
 	//
 	// example:
 	//

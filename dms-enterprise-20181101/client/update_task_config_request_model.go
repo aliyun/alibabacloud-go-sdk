@@ -18,7 +18,7 @@ type iUpdateTaskConfigRequest interface {
 }
 
 type UpdateTaskConfigRequest struct {
-	// The advanced configuration for the node. The value of this parameter must be a JSON string.
+	// The advanced configuration of the node. The value is in JSON string format.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type UpdateTaskConfigRequest struct {
 	//
 	// { "rerun":{ "rerunEnable":true,  "rerunCount":1,   "rerunInterval":10 } }
 	NodeConfig *string `json:"NodeConfig,omitempty" xml:"NodeConfig,omitempty"`
-	// The ID of the task node. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query the node ID.
+	// The node ID. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type UpdateTaskConfigRequest struct {
 	//
 	// 43****
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
 	//
 	// example:
 	//

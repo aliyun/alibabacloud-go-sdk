@@ -16,7 +16,7 @@ type iGetDataTrackJobTableMetaRequest interface {
 }
 
 type GetDataTrackJobTableMetaRequest struct {
-	// The ID of the ticket. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to query the ID of the ticket.
+	// The ID of the ticket. You can call the [ListOrders](https://help.aliyun.com/document_detail/465867.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetDataTrackJobTableMetaRequest struct {
 	//
 	// 12345
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the ID of the tenant.
+	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/465817.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//

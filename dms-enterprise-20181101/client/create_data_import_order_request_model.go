@@ -24,13 +24,13 @@ type iCreateDataImportOrderRequest interface {
 }
 
 type CreateDataImportOrderRequest struct {
-	// The key of the attachment that provides more instructions for the ticket. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the attachment key from the value of the AttachmentKey parameter.
+	// The attachment key of the ticket, which is used to supplement the ticket information. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
 	// order_attachment.txt
 	AttachmentKey *string `json:"AttachmentKey,omitempty" xml:"AttachmentKey,omitempty"`
-	// The purpose or objective of the data import. This parameter is used to help reduce unnecessary communication.
+	// The business background of the data import, which helps reduce communication costs.
 	//
 	// This parameter is required.
 	//
@@ -38,14 +38,19 @@ type CreateDataImportOrderRequest struct {
 	//
 	// test
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The parameters of the ticket.
+	// The ticket parameters.
 	//
 	// This parameter is required.
-	Param            *CreateDataImportOrderRequestParam `json:"Param,omitempty" xml:"Param,omitempty" type:"Struct"`
-	RealLoginUserUid *string                            `json:"RealLoginUserUid,omitempty" xml:"RealLoginUserUid,omitempty"`
-	// The stakeholders of the data import. All stakeholders can view the ticket details and assist in the approval process. Irrelevant users other than DMS administrators and database administrators (DBAs) are not allowed to view the ticket details.
+	Param *CreateDataImportOrderRequestParam `json:"Param,omitempty" xml:"Param,omitempty" type:"Struct"`
+	// The UID of the Alibaba Cloud account that actually calls the API operation.
+	//
+	// example:
+	//
+	// 21400447956867****
+	RealLoginUserUid *string `json:"RealLoginUserUid,omitempty" xml:"RealLoginUserUid,omitempty"`
+	// The list of relevant users.
 	RelatedUserList []*int64 `json:"RelatedUserList,omitempty" xml:"RelatedUserList,omitempty" type:"Repeated"`
-	// The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+	// The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
@@ -125,13 +130,13 @@ func (s *CreateDataImportOrderRequest) Validate() error {
 }
 
 type CreateDataImportOrderRequestParam struct {
-	// The key of the attachment that contains the SQL statements used to import data. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to the attachment key from the value of the AttachmentKey parameter.
+	// The attachment key of the imported data. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// order_text
+	// upload_big_file_test_orders
 	AttachmentName *string `json:"AttachmentName,omitempty" xml:"AttachmentName,omitempty"`
 	// The reason for the data import.
 	//
@@ -139,42 +144,57 @@ type CreateDataImportOrderRequestParam struct {
 	//
 	// test
 	Classify *string `json:"Classify,omitempty" xml:"Classify,omitempty"`
-	// The type of the CSV file. Valid values:
+	// Specifies whether the first row of the CSV file contains column names. Valid values:
 	//
-	// 	- **true**: The first row in the CSV file contains field names.
+	// - **true**: The first row of the CSV file contains column names.
 	//
-	// 	- **false**: The first row in the CSV file contains data.
+	// - **false**: The first row of the CSV file contains data.
 	//
-	// >  This parameter is required if you set the **FileType*	- parameter to **CSV**.
+	// > If **FileType*	- is set to **CSV**, this parameter is required.
 	//
 	// example:
 	//
 	// true
 	CsvFirstRowIsColumnDef *bool `json:"CsvFirstRowIsColumnDef,omitempty" xml:"CsvFirstRowIsColumnDef,omitempty"`
-	// The database to which you want to import data. You can specify only one database.
+	// The list of databases to which data is to be imported. Currently, you can import data to only one database at a time.
 	//
 	// This parameter is required.
 	DbItemList []*CreateDataImportOrderRequestParamDbItemList `json:"DbItemList,omitempty" xml:"DbItemList,omitempty" type:"Repeated"`
-	ExecMode   *string                                        `json:"ExecMode,omitempty" xml:"ExecMode,omitempty"`
-	// The encoding algorithm to be used by the destination database. Valid values:
+	// The execution method of the ticket. Valid values:
 	//
-	// 	- **AUTO**: automatic identification
+	// - **COMMITOR**: The submitter executes the ticket after the ticket is approved.
 	//
-	// 	- **UTF-8**: UTF-8 encoding
+	// - **AUTO**: The ticket is automatically executed after it is approved.
 	//
-	// 	- **GBK**: GBK encoding
+	// - **LAST_AUDITOR**: The last approver executes the ticket after the ticket is approved.
 	//
-	// 	- **ISO-8859-1**: ISO-8859-1 encoding
+	// example:
+	//
+	// COMMITOR
+	ExecMode *string `json:"ExecMode,omitempty" xml:"ExecMode,omitempty"`
+	// The encoding format of the file. Valid values:
+	//
+	// - **AUTO**: Automatic recognition.
+	//
+	// - **UTF-8**: UTF-8 encoding.
+	//
+	// - **GBK**: GBK encoding.
+	//
+	// - **ISO-8859-1**: ISO-8859-1 encoding.
 	//
 	// example:
 	//
 	// AUTO
 	FileEncoding *string `json:"FileEncoding,omitempty" xml:"FileEncoding,omitempty"`
-	// The format of the file for the data import. Valid values:
+	// The type of the file. Valid values:
 	//
-	// 	- **SQL**: an SQL file
+	// - **SQL**: SQL file.
 	//
-	// 	- **CSV**: a CSV file
+	// - **CSV**: CSV file.
+	//
+	// - **EXCEL**: Excel file.
+	//
+	// - **JSON**: JSON file. Only specific databases, such as MongoDB, support JSON files.
 	//
 	// This parameter is required.
 	//
@@ -182,11 +202,11 @@ type CreateDataImportOrderRequestParam struct {
 	//
 	// CSV
 	FileType *string `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// Specifies whether to skip an error that occurs. Valid values:
+	// Specifies whether to ignore errors. Valid values:
 	//
-	// 	- **true**: skips the error and continues to execute SQL statements.
+	// - **true**: Ignores errors. If an error occurs, the failed SQL script is skipped and the execution continues.
 	//
-	// 	- **false**: stops executing SQL statements.
+	// - **false**: Does not ignore errors. If an error occurs, the subsequent SQL scripts are interrupted and no longer executed.
 	//
 	// example:
 	//
@@ -194,57 +214,57 @@ type CreateDataImportOrderRequestParam struct {
 	IgnoreError *bool `json:"IgnoreError,omitempty" xml:"IgnoreError,omitempty"`
 	// The import mode. Valid values:
 	//
-	// 	- **FAST_MODE**: In the Execute step, the uploaded file is read and SQL statements are executed to import data to the specified destination database. Compared with the security mode, this mode can be used to import data in a less secure but more efficient manner.
+	// - **FAST_MODE**: Fast mode. The file is read during the execution phase, and the SQL statements are directly executed in the specified destination database. This mode has lower security than the safe mode but higher execution efficiency.
 	//
-	// 	- **SAFE_MODE**: In the Precheck step, the uploaded file is parsed, and SQL statements or CSV file data is cached. In the Execute step, the cached SQL statements are read and executed to import data, or the cached CSV file data is read and imported to the specified destination database. This mode can be used to import data in a more secure but less efficient manner.
+	// - **SAFE_MODE**: Safe mode. The file is parsed during the precheck phase, and the SQL or CSV data is cached in the database. During the execution phase, the data is read from the cache and executed in the specified destination database. This mode has higher security but lower execution efficiency than the fast mode.
 	//
 	// example:
 	//
 	// FAST_MODE
 	ImportMode *string `json:"ImportMode,omitempty" xml:"ImportMode,omitempty"`
-	// The mode in which the data in the CSV format is to be written to the destination table. Valid values:
+	// The insert type. Valid values:
 	//
-	// 	- **INSERT**: The database checks the primary key when data is written. If a duplicate primary key value exists, an error message is returned.
+	// - **INSERT**: The database checks the primary key when data is inserted. If a duplicate primary key exists, an error is reported.
 	//
-	// 	- **INSERT_IGNORE**: If the imported data contains data records that are the same as those in the destination table, the new data records are ignored.
+	// - **INSERT_IGNORE**: If an identical record already exists in the table, the new data is ignored.
 	//
-	// 	- **REPLACE_INTO**: If the imported data contains a row that has the same value for the primary key or unique index as one row in the destination table, the database deletes the existing row and inserts the new row into the destination table.
+	// - **REPLACE_INTO**: If a row of data already exists in the table based on the primary key or unique index, the existing row is deleted before the new data is inserted.
 	//
-	// >  This parameter is required if you set the **FileType*	- parameter to **CSV**.
+	// > If **FileType*	- is set to **CSV**, this parameter is required.
 	//
 	// example:
 	//
 	// INSERT
 	InsertType *string `json:"InsertType,omitempty" xml:"InsertType,omitempty"`
-	// The key of the attachment that contains the SQL statements used to roll back the data import. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the attachment key from the value of the AttachmentKey parameter.
+	// The attachment key of the rollback SQL statement. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the value of this parameter.
 	//
-	// >  This parameter is required if you set the **RollbackSqlType*	- parameter to **ATTACHMENT**.
+	// > If **RollbackSqlType*	- is set to **ATTACHMENT**, this parameter is required.
 	//
 	// example:
 	//
 	// rollback.sql
 	RollbackAttachmentName *string `json:"RollbackAttachmentName,omitempty" xml:"RollbackAttachmentName,omitempty"`
-	// The SQL statements used to roll back the data import.
+	// The rollback SQL statement.
 	//
-	// >  This parameter is required if you set the **RollbackSqlType*	- parameter to **TEXT**.
+	// > If **RollbackSqlType*	- is set to **TEXT**, this parameter is required.
 	//
 	// example:
 	//
 	// empty
 	RollbackSQL *string `json:"RollbackSQL,omitempty" xml:"RollbackSQL,omitempty"`
-	// The format of the SQL statements used to roll back the data import. Valid values:
+	// The submission method of the rollback SQL statement. Valid values:
 	//
-	// 	- **TEXT**: text
+	// - **TEXT**: Text.
 	//
-	// 	- **ATTACHMENT**: attachment
+	// - **ATTACHMENT**: Attachment.
 	//
 	// example:
 	//
 	// TEXT
 	RollbackSqlType *string `json:"RollbackSqlType,omitempty" xml:"RollbackSqlType,omitempty"`
-	// The destination table to which you want to import the data in the CSV format.
+	// The name of the destination table to which data in the CSV file is imported.
 	//
-	// >  This parameter is required if you set the **FileType*	- parameter to **CSV**.
+	// > If **FileType*	- is set to **CSV**, this parameter is required.
 	//
 	// example:
 	//
@@ -400,11 +420,11 @@ func (s *CreateDataImportOrderRequestParam) Validate() error {
 }
 
 type CreateDataImportOrderRequestParamDbItemList struct {
-	// The ID of the database. The database can be a physical database or a logical database.
+	// The ID of the database. Databases are classified into physical databases and logical databases:
 	//
-	// 	- To obtain the ID of a physical database, call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation.
+	// - Physical database ID: You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the value of this parameter.
 	//
-	// 	- To obtain the ID of a logical database, call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation.
+	// - Logical database ID: You can call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -414,11 +434,11 @@ type CreateDataImportOrderRequestParamDbItemList struct {
 	DbId *int64 `json:"DbId,omitempty" xml:"DbId,omitempty"`
 	// Specifies whether the database is a logical database. Valid values:
 	//
-	// 	- **true**: The database is a logical database.
+	// - **true**: The database is a logical database.
 	//
-	// 	- **false**: The database is a physical database.
+	// - **false**: The database is a physical database.
 	//
-	// >  If you set this parameter to **true**, the database that you specify must be a logical database.
+	// > If you set this parameter to **true**, the destination database must be a logical database.
 	//
 	// This parameter is required.
 	//
