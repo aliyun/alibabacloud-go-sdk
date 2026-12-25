@@ -32,7 +32,7 @@ type iListCloudPermissionTemplatesRequest interface {
 }
 
 type ListCloudPermissionTemplatesRequest struct {
-	// The status of the approval exemption configuration. Valid values: enabled and disabled. If this parameter is omitted, this condition is not restricted and intersects with other conditions.
+	// The approval exemption status. Valid values: enabled and disabled. If this parameter is not specified, this condition is not applied and is intersected with other conditions.
 	//
 	// example:
 	//
@@ -46,25 +46,25 @@ type ListCloudPermissionTemplatesRequest struct {
 	//
 	// ca_01kmegjc11qa1txxxxx
 	CloudAccountId *string `json:"CloudAccountId,omitempty" xml:"CloudAccountId,omitempty"`
-	// Filters the results by template name prefix.
+	// The prefix of the template name used for matching.
 	//
 	// example:
 	//
 	// AdminAccess
 	CloudPermissionTemplateNamePrefix *string `json:"CloudPermissionTemplateNamePrefix,omitempty" xml:"CloudPermissionTemplateNamePrefix,omitempty"`
-	// Filters the results by permission template sharing mode. Valid values: shared and exclusive. If you do not specify this parameter, no filtering is applied.
+	// The sharing mode of the permission template used for filtering. Valid values: shared and exclusive. If this parameter is not specified, no filtering is applied.
 	//
 	// example:
 	//
 	// shared
 	CloudPermissionTemplateSharingMode *string `json:"CloudPermissionTemplateSharingMode,omitempty" xml:"CloudPermissionTemplateSharingMode,omitempty"`
-	// Filters the results by permission template usage type. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).
+	// The usage type of the permission template used for filtering. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).
 	//
 	// example:
 	//
 	// user
 	CloudPermissionTemplateUsageType *string `json:"CloudPermissionTemplateUsageType,omitempty" xml:"CloudPermissionTemplateUsageType,omitempty"`
-	// Filters the results by creator type. Valid values: idaas_admin and idaas_user.
+	// The creator type used for filtering. Valid values: idaas_admin and idaas_user.
 	//
 	// example:
 	//
@@ -78,19 +78,19 @@ type ListCloudPermissionTemplatesRequest struct {
 	//
 	// idaas_ue2jvisn35ea5lmthk267xxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The maximum number of entries to return per page in paging. Default value: 20. Maximum value: 100.
+	// The maximum number of entries to return on each page in a paged query. This parameter is used for paging. Default value: 20. Maximum value: 100.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The query token. The value is the NextToken parameter value returned by the previous API call.
+	// The pagination token. Set this parameter to the value of NextToken returned from the previous API call.
 	//
 	// example:
 	//
 	// NTxxxxxexample
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is omitted, this condition is not restricted and intersects with other conditions.
+	// The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is not specified, this condition is not applied and is intersected with other conditions.
 	//
 	// example:
 	//

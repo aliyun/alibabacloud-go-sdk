@@ -22,15 +22,15 @@ type iListCloudPermissionTemplatesResponseBody interface {
 }
 
 type ListCloudPermissionTemplatesResponseBody struct {
-	// The list of permission templates.
+	// The list of cloud permission templates.
 	CloudPermissionTemplates []*ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates `json:"CloudPermissionTemplates,omitempty" xml:"CloudPermissionTemplates,omitempty" type:"Repeated"`
-	// The maximum number of entries per page for a paged query.
+	// The maximum number of entries per page in a paged query.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token returned by the current request for the next paged query.
+	// The pagination token returned by the current call for the next paged query.
 	//
 	// example:
 	//
@@ -121,13 +121,13 @@ type ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates struct {
 	AllowRequest *bool `json:"AllowRequest,omitempty" xml:"AllowRequest,omitempty"`
 	// The applicable scope of the permission template.
 	ApplicableScope *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope `json:"ApplicableScope,omitempty" xml:"ApplicableScope,omitempty" type:"Struct"`
-	// The approval exemption status of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.
+	// The approval exemption configuration of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.
 	//
 	// example:
 	//
 	// disabled
 	ApprovalExemptStatus *string `json:"ApprovalExemptStatus,omitempty" xml:"ApprovalExemptStatus,omitempty"`
-	// The ID of the cloud account to which the template belongs.
+	// The ID of the associated cloud account.
 	//
 	// example:
 	//
@@ -203,19 +203,31 @@ type ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates struct {
 	//
 	// carole_01kmek49aq4r8gxxxx
 	PermissionEntityId *string `json:"PermissionEntityId,omitempty" xml:"PermissionEntityId,omitempty"`
-	// The type of the permission entity. Valid value: cloud_account_role.
+	// The type of the permission entity. Fixed value: cloud_account_role.
 	//
 	// example:
 	//
 	// cloud_account_role
 	PermissionEntityType *string `json:"PermissionEntityType,omitempty" xml:"PermissionEntityType,omitempty"`
+	// The maximum session duration of the role, in seconds. For human users, it is the SSO session duration and the cloud role limit. For machine users, it is the STS role limit. This parameter may not be returned if it is not configured.
+	//
+	// example:
+	//
+	// 43200
+	RoleMaxSessionDurationSeconds *int32 `json:"RoleMaxSessionDurationSeconds,omitempty" xml:"RoleMaxSessionDurationSeconds,omitempty"`
 	// The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.
 	//
 	// example:
 	//
 	// enabled
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The last update time in UNIX timestamp format, in milliseconds.
+	// The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.
+	//
+	// example:
+	//
+	// 7200
+	StsTokenDefaultDurationSeconds *int32 `json:"StsTokenDefaultDurationSeconds,omitempty" xml:"StsTokenDefaultDurationSeconds,omitempty"`
+	// The last update time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -303,8 +315,16 @@ func (s *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates) GetPe
 	return s.PermissionEntityType
 }
 
+func (s *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates) GetRoleMaxSessionDurationSeconds() *int32 {
+	return s.RoleMaxSessionDurationSeconds
+}
+
 func (s *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates) GetStatus() *string {
 	return s.Status
+}
+
+func (s *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates) GetStsTokenDefaultDurationSeconds() *int32 {
+	return s.StsTokenDefaultDurationSeconds
 }
 
 func (s *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates) GetUpdateTime() *int64 {
@@ -401,8 +421,18 @@ func (s *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates) SetPe
 	return s
 }
 
+func (s *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates) SetRoleMaxSessionDurationSeconds(v int32) *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates {
+	s.RoleMaxSessionDurationSeconds = &v
+	return s
+}
+
 func (s *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates) SetStatus(v string) *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates {
 	s.Status = &v
+	return s
+}
+
+func (s *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates) SetStsTokenDefaultDurationSeconds(v int32) *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates {
+	s.StsTokenDefaultDurationSeconds = &v
 	return s
 }
 
@@ -504,7 +534,7 @@ type ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermis
 	//
 	// example:
 	//
-	// Zhang San
+	// John Doe
 	CreatorName *string `json:"CreatorName,omitempty" xml:"CreatorName,omitempty"`
 	// The type of the creator. Valid values: idaas_admin and idaas_user.
 	//
@@ -554,13 +584,13 @@ func (s *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPe
 }
 
 type ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermissionTemplateInitResult struct {
-	// The error code returned when the initialization fails.
+	// The error code returned when initialization fails.
 	//
 	// example:
 	//
 	// CloudPermissionTemplate.AsyncInitError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned when the initialization fails.
+	// The error message returned when initialization fails.
 	//
 	// example:
 	//

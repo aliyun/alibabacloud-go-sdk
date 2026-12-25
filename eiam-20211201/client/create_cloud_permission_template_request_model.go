@@ -29,10 +29,14 @@ type iCreateCloudPermissionTemplateRequest interface {
 	GetDescription() *string
 	SetInstanceId(v string) *CreateCloudPermissionTemplateRequest
 	GetInstanceId() *string
+	SetRoleMaxSessionDurationSeconds(v int32) *CreateCloudPermissionTemplateRequest
+	GetRoleMaxSessionDurationSeconds() *int32
+	SetStsTokenDefaultDurationSeconds(v int32) *CreateCloudPermissionTemplateRequest
+	GetStsTokenDefaultDurationSeconds() *int32
 }
 
 type CreateCloudPermissionTemplateRequest struct {
-	// Specifies whether users can apply for the template. Default value: true.
+	// Specifies whether users are allowed to apply for the permission template. Default value: true.
 	//
 	// example:
 	//
@@ -40,13 +44,13 @@ type CreateCloudPermissionTemplateRequest struct {
 	AllowRequest *bool `json:"AllowRequest,omitempty" xml:"AllowRequest,omitempty"`
 	// The applicable scope of the permission template, including the scope type and the specified users, groups, or organizational units.
 	ApplicableScope *CreateCloudPermissionTemplateRequestApplicableScope `json:"ApplicableScope,omitempty" xml:"ApplicableScope,omitempty" type:"Struct"`
-	// The approval exemption configuration of the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.
+	// The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.
 	//
 	// example:
 	//
 	// disabled
 	ApprovalExemptStatus *string `json:"ApprovalExemptStatus,omitempty" xml:"ApprovalExemptStatus,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
@@ -90,6 +94,18 @@ type CreateCloudPermissionTemplateRequest struct {
 	//
 	// idaas_ue2jvisn35ea5lmthk267xxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The maximum session duration of the role, in seconds. For human users, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine users, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value for human users: 7200. Default value for machine users: 43200.
+	//
+	// example:
+	//
+	// 43200
+	RoleMaxSessionDurationSeconds *int32 `json:"RoleMaxSessionDurationSeconds,omitempty" xml:"RoleMaxSessionDurationSeconds,omitempty"`
+	// The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.
+	//
+	// example:
+	//
+	// 7200
+	StsTokenDefaultDurationSeconds *int32 `json:"StsTokenDefaultDurationSeconds,omitempty" xml:"StsTokenDefaultDurationSeconds,omitempty"`
 }
 
 func (s CreateCloudPermissionTemplateRequest) String() string {
@@ -140,6 +156,14 @@ func (s *CreateCloudPermissionTemplateRequest) GetInstanceId() *string {
 	return s.InstanceId
 }
 
+func (s *CreateCloudPermissionTemplateRequest) GetRoleMaxSessionDurationSeconds() *int32 {
+	return s.RoleMaxSessionDurationSeconds
+}
+
+func (s *CreateCloudPermissionTemplateRequest) GetStsTokenDefaultDurationSeconds() *int32 {
+	return s.StsTokenDefaultDurationSeconds
+}
+
 func (s *CreateCloudPermissionTemplateRequest) SetAllowRequest(v bool) *CreateCloudPermissionTemplateRequest {
 	s.AllowRequest = &v
 	return s
@@ -187,6 +211,16 @@ func (s *CreateCloudPermissionTemplateRequest) SetDescription(v string) *CreateC
 
 func (s *CreateCloudPermissionTemplateRequest) SetInstanceId(v string) *CreateCloudPermissionTemplateRequest {
 	s.InstanceId = &v
+	return s
+}
+
+func (s *CreateCloudPermissionTemplateRequest) SetRoleMaxSessionDurationSeconds(v int32) *CreateCloudPermissionTemplateRequest {
+	s.RoleMaxSessionDurationSeconds = &v
+	return s
+}
+
+func (s *CreateCloudPermissionTemplateRequest) SetStsTokenDefaultDurationSeconds(v int32) *CreateCloudPermissionTemplateRequest {
+	s.StsTokenDefaultDurationSeconds = &v
 	return s
 }
 

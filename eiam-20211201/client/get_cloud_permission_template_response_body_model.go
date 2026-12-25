@@ -62,7 +62,7 @@ func (s *GetCloudPermissionTemplateResponseBody) Validate() error {
 }
 
 type GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate struct {
-	// Specifies whether users are allowed to apply.
+	// Specifies whether users are allowed to apply for the permission template.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate struct {
 	AllowRequest *bool `json:"AllowRequest,omitempty" xml:"AllowRequest,omitempty"`
 	// The applicable scope of the permission template.
 	ApplicableScope *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplicableScope `json:"ApplicableScope,omitempty" xml:"ApplicableScope,omitempty" type:"Struct"`
-	// The approval exemption switch for the template. Valid values: enabled and disabled. Default value: disabled.
+	// The approval exemption status for the template. Valid values: enabled and disabled. Default value: disabled.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate struct {
 	//
 	// cpt_01l8dagf2iablhigj75l1n99xxxxx
 	CloudPermissionTemplateId *string `json:"CloudPermissionTemplateId,omitempty" xml:"CloudPermissionTemplateId,omitempty"`
-	// The initialization result. This field is returned only when the status is init_failed.
+	// The initialization result. This parameter is returned only when the status is init_failed.
 	CloudPermissionTemplateInitResult *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissionTemplateInitResult `json:"CloudPermissionTemplateInitResult,omitempty" xml:"CloudPermissionTemplateInitResult,omitempty" type:"Struct"`
 	// The name of the permission template.
 	//
@@ -98,25 +98,39 @@ type GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate struct {
 	//
 	// testName
 	CloudPermissionTemplateName *string `json:"CloudPermissionTemplateName,omitempty" xml:"CloudPermissionTemplateName,omitempty"`
-	// The ID of the application to which the exclusive template belongs. This field is empty for shared templates.
+	// The ID of the application to which the exclusive template belongs. This parameter is empty for shared templates.
 	//
 	// example:
 	//
 	// user_01kexamplexxxx
 	CloudPermissionTemplateOwnerId *string `json:"CloudPermissionTemplateOwnerId,omitempty" xml:"CloudPermissionTemplateOwnerId,omitempty"`
-	// The owner type of the exclusive template. Valid values: application (M2M application) and user (human user). This field is empty for shared templates.
+	// The owner type of the exclusive template. Valid values:
+	//
+	// - application: M2M application.
+	//
+	// - user: Human user.
+	//
+	// This parameter is empty for shared templates.
 	//
 	// example:
 	//
 	// user
 	CloudPermissionTemplateOwnerType *string `json:"CloudPermissionTemplateOwnerType,omitempty" xml:"CloudPermissionTemplateOwnerType,omitempty"`
-	// The sharing mode of the permission template. Valid values: shared and exclusive.
+	// The sharing mode of the permission template. Valid values:
+	//
+	// - shared: Shared.
+	//
+	// - exclusive: Exclusive.
 	//
 	// example:
 	//
 	// shared
 	CloudPermissionTemplateSharingMode *string `json:"CloudPermissionTemplateSharingMode,omitempty" xml:"CloudPermissionTemplateSharingMode,omitempty"`
-	// The usage type of the permission template. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).
+	// The usage type of the permission template. Valid values:
+	//
+	// - user: Privilege escalation for human users.
+	//
+	// - application: Privilege escalation for M2M applications.
 	//
 	// example:
 	//
@@ -152,18 +166,30 @@ type GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate struct {
 	//
 	// carole_01kmek49aqxxxx
 	PermissionEntityId *string `json:"PermissionEntityId,omitempty" xml:"PermissionEntityId,omitempty"`
-	// The type of the permission entity. Fixed value: cloud_account_role.
+	// The type of the permission entity. Valid value: cloud_account_role.
 	//
 	// example:
 	//
 	// cloud_account_role
 	PermissionEntityType *string `json:"PermissionEntityType,omitempty" xml:"PermissionEntityType,omitempty"`
+	// The maximum session duration of the role, in seconds. For human users, it specifies the upper limit for the role SSO session duration and the cloud role session duration. For machine users, it specifies the upper limit for the STS role session duration. This parameter may not be returned if it is not configured.
+	//
+	// example:
+	//
+	// 43200
+	RoleMaxSessionDurationSeconds *int32 `json:"RoleMaxSessionDurationSeconds,omitempty" xml:"RoleMaxSessionDurationSeconds,omitempty"`
 	// The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.
 	//
 	// example:
 	//
 	// enabled
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.
+	//
+	// example:
+	//
+	// 7200
+	StsTokenDefaultDurationSeconds *int32 `json:"StsTokenDefaultDurationSeconds,omitempty" xml:"StsTokenDefaultDurationSeconds,omitempty"`
 	// The last update time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
@@ -252,8 +278,16 @@ func (s *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate) GetPermi
 	return s.PermissionEntityType
 }
 
+func (s *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate) GetRoleMaxSessionDurationSeconds() *int32 {
+	return s.RoleMaxSessionDurationSeconds
+}
+
 func (s *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate) GetStatus() *string {
 	return s.Status
+}
+
+func (s *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate) GetStsTokenDefaultDurationSeconds() *int32 {
+	return s.StsTokenDefaultDurationSeconds
 }
 
 func (s *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate) GetUpdateTime() *int64 {
@@ -350,8 +384,18 @@ func (s *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate) SetPermi
 	return s
 }
 
+func (s *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate) SetRoleMaxSessionDurationSeconds(v int32) *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate {
+	s.RoleMaxSessionDurationSeconds = &v
+	return s
+}
+
 func (s *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate) SetStatus(v string) *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate {
 	s.Status = &v
+	return s
+}
+
+func (s *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate) SetStsTokenDefaultDurationSeconds(v int32) *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate {
+	s.StsTokenDefaultDurationSeconds = &v
 	return s
 }
 
@@ -380,9 +424,9 @@ func (s *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate) Validate
 }
 
 type GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplicableScope struct {
-	// The list of specified group IDs. This field has a value only when ScopeType is set to custom.
+	// The list of specified group IDs. This parameter has a value only when ScopeType is set to custom.
 	GroupIds []*string `json:"GroupIds,omitempty" xml:"GroupIds,omitempty" type:"Repeated"`
-	// The list of specified organizational unit IDs. This field has a value only when ScopeType is set to custom.
+	// The list of specified organizational unit IDs. This parameter has a value only when ScopeType is set to custom.
 	OrganizationalUnitIds []*string `json:"OrganizationalUnitIds,omitempty" xml:"OrganizationalUnitIds,omitempty" type:"Repeated"`
 	// The type of the applicable scope. Valid values: global and custom.
 	//
@@ -390,7 +434,7 @@ type GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplicableScop
 	//
 	// global
 	ScopeType *string `json:"ScopeType,omitempty" xml:"ScopeType,omitempty"`
-	// The list of specified user IDs. This field has a value only when ScopeType is set to custom.
+	// The list of specified user IDs. This parameter has a value only when ScopeType is set to custom.
 	UserIds []*string `json:"UserIds,omitempty" xml:"UserIds,omitempty" type:"Repeated"`
 }
 
@@ -455,7 +499,11 @@ type GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissio
 	//
 	// root
 	CreatorName *string `json:"CreatorName,omitempty" xml:"CreatorName,omitempty"`
-	// The type of the creator. Valid values: idaas_admin and idaas_user.
+	// The type of the creator. Valid values:
+	//
+	// - idaas_admin: Created by an administrator.
+	//
+	// - idaas_user: Created by a user.
 	//
 	// example:
 	//
@@ -503,13 +551,13 @@ func (s *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermi
 }
 
 type GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissionTemplateInitResult struct {
-	// The error code returned when initialization fails.
+	// The error code returned when the initialization fails.
 	//
 	// example:
 	//
 	// CloudPermissionTemplate.AsyncInitError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned when initialization fails.
+	// The error message returned when the initialization fails.
 	//
 	// example:
 	//

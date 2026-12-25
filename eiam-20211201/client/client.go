@@ -2553,6 +2553,14 @@ func (client *Client) CreateCloudPermissionTemplateWithOptions(request *CreateCl
 		query["InstanceId"] = request.InstanceId
 	}
 
+	if !dara.IsNil(request.RoleMaxSessionDurationSeconds) {
+		query["RoleMaxSessionDurationSeconds"] = request.RoleMaxSessionDurationSeconds
+	}
+
+	if !dara.IsNil(request.StsTokenDefaultDurationSeconds) {
+		query["StsTokenDefaultDurationSeconds"] = request.StsTokenDefaultDurationSeconds
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -17141,7 +17149,7 @@ func (client *Client) ListCloudAccounts(request *ListCloudAccountsRequest) (_res
 
 // Summary:
 //
-// Queries the information of one or more permission templates by using paging.
+// Queries the information of one or more permission templates by using a paged query. This operation supports paging.
 //
 // @param request - ListCloudPermissionTemplatesRequest
 //
@@ -17221,7 +17229,7 @@ func (client *Client) ListCloudPermissionTemplatesWithOptions(request *ListCloud
 
 // Summary:
 //
-// Queries the information of one or more permission templates by using paging.
+// Queries the information of one or more permission templates by using a paged query. This operation supports paging.
 //
 // @param request - ListCloudPermissionTemplatesRequest
 //
@@ -25821,6 +25829,14 @@ func (client *Client) UpdateCloudPermissionTemplateWithOptions(request *UpdateCl
 
 	if !dara.IsNil(request.InstanceId) {
 		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.RoleMaxSessionDurationSeconds) {
+		query["RoleMaxSessionDurationSeconds"] = request.RoleMaxSessionDurationSeconds
+	}
+
+	if !dara.IsNil(request.StsTokenDefaultDurationSeconds) {
+		query["StsTokenDefaultDurationSeconds"] = request.StsTokenDefaultDurationSeconds
 	}
 
 	req := &openapiutil.OpenApiRequest{
