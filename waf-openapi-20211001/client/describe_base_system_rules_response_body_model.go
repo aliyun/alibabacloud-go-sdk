@@ -83,6 +83,16 @@ func (s *DescribeBaseSystemRulesResponseBody) Validate() error {
 }
 
 type DescribeBaseSystemRulesResponseBodyRules struct {
+	// The system rule category. Valid values:
+	//
+	// - **request*	- (default): Inbound rules.
+	//
+	// - **full_transaction**: Bidirectional rules.
+	//
+	// example:
+	//
+	// request
+	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// The CVE ID of the vulnerability associated with the system rule.
 	//
 	// example:
@@ -209,6 +219,10 @@ func (s DescribeBaseSystemRulesResponseBodyRules) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeBaseSystemRulesResponseBodyRules) GetCategory() *string {
+	return s.Category
+}
+
 func (s *DescribeBaseSystemRulesResponseBodyRules) GetCveId() *string {
 	return s.CveId
 }
@@ -243,6 +257,11 @@ func (s *DescribeBaseSystemRulesResponseBodyRules) GetRuleStatus() *int32 {
 
 func (s *DescribeBaseSystemRulesResponseBodyRules) GetUpdateTime() *int64 {
 	return s.UpdateTime
+}
+
+func (s *DescribeBaseSystemRulesResponseBodyRules) SetCategory(v string) *DescribeBaseSystemRulesResponseBodyRules {
+	s.Category = &v
+	return s
 }
 
 func (s *DescribeBaseSystemRulesResponseBodyRules) SetCveId(v string) *DescribeBaseSystemRulesResponseBodyRules {

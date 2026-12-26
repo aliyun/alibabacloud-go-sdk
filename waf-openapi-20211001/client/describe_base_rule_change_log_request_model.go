@@ -9,6 +9,8 @@ type iDescribeBaseRuleChangeLogRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetCategory(v string) *DescribeBaseRuleChangeLogRequest
+	GetCategory() *string
 	SetInstanceId(v string) *DescribeBaseRuleChangeLogRequest
 	GetInstanceId() *string
 	SetLang(v string) *DescribeBaseRuleChangeLogRequest
@@ -24,6 +26,16 @@ type iDescribeBaseRuleChangeLogRequest interface {
 }
 
 type DescribeBaseRuleChangeLogRequest struct {
+	// The system rule category. Valid values:
+	//
+	// - **request*	- (default): inbound rules
+	//
+	// - **full_transaction**: bidirectional rules
+	//
+	// example:
+	//
+	// request
+	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// The ID of the WAF instance.
 	//
 	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
@@ -82,6 +94,10 @@ func (s DescribeBaseRuleChangeLogRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeBaseRuleChangeLogRequest) GetCategory() *string {
+	return s.Category
+}
+
 func (s *DescribeBaseRuleChangeLogRequest) GetInstanceId() *string {
 	return s.InstanceId
 }
@@ -104,6 +120,11 @@ func (s *DescribeBaseRuleChangeLogRequest) GetRegionId() *string {
 
 func (s *DescribeBaseRuleChangeLogRequest) GetResourceManagerResourceGroupId() *string {
 	return s.ResourceManagerResourceGroupId
+}
+
+func (s *DescribeBaseRuleChangeLogRequest) SetCategory(v string) *DescribeBaseRuleChangeLogRequest {
+	s.Category = &v
+	return s
 }
 
 func (s *DescribeBaseRuleChangeLogRequest) SetInstanceId(v string) *DescribeBaseRuleChangeLogRequest {

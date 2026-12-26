@@ -9,6 +9,8 @@ type iDescribeBaseSystemRulesRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetCategory(v string) *DescribeBaseSystemRulesRequest
+	GetCategory() *string
 	SetDetectType(v string) *DescribeBaseSystemRulesRequest
 	GetDetectType() *string
 	SetInstanceId(v string) *DescribeBaseSystemRulesRequest
@@ -40,6 +42,16 @@ type iDescribeBaseSystemRulesRequest interface {
 }
 
 type DescribeBaseSystemRulesRequest struct {
+	// The system rule category. Valid values:
+	//
+	// - **request*	- (default): Inbound rules.
+	//
+	// - **full_transaction**: Bidirectional rules.
+	//
+	// example:
+	//
+	// request
+	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// The detection module. Valid values:
 	//
 	// - **sqli**: SQL injection.
@@ -210,6 +222,10 @@ func (s DescribeBaseSystemRulesRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeBaseSystemRulesRequest) GetCategory() *string {
+	return s.Category
+}
+
 func (s *DescribeBaseSystemRulesRequest) GetDetectType() *string {
 	return s.DetectType
 }
@@ -264,6 +280,11 @@ func (s *DescribeBaseSystemRulesRequest) GetRuleStatus() *int32 {
 
 func (s *DescribeBaseSystemRulesRequest) GetTemplateId() *int64 {
 	return s.TemplateId
+}
+
+func (s *DescribeBaseSystemRulesRequest) SetCategory(v string) *DescribeBaseSystemRulesRequest {
+	s.Category = &v
+	return s
 }
 
 func (s *DescribeBaseSystemRulesRequest) SetDetectType(v string) *DescribeBaseSystemRulesRequest {
