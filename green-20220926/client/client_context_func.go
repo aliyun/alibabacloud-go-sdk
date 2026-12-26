@@ -4166,7 +4166,7 @@ func (client *Client) GetScanNumWithContext(ctx context.Context, request *GetSca
 
 // Summary:
 //
-// Queries the call results.
+// Queries the invocation results.
 //
 // @param tmpReq - GetScanResultRequest
 //

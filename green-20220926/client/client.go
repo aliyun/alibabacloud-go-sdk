@@ -5517,7 +5517,7 @@ func (client *Client) GetScanNum(request *GetScanNumRequest) (_result *GetScanNu
 
 // Summary:
 //
-// Queries the call results.
+// Queries the invocation results.
 //
 // @param tmpReq - GetScanResultRequest
 //
@@ -5601,7 +5601,7 @@ func (client *Client) GetScanResultWithOptions(tmpReq *GetScanResultRequest, run
 
 // Summary:
 //
-// Queries the call results.
+// Queries the invocation results.
 //
 // @param request - GetScanResultRequest
 //
