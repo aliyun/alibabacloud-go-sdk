@@ -2526,7 +2526,7 @@ func (client *Client) ListJobTemplatesWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries a list of jobs with support for pagination, sorting, and conditional filtering.
+// Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
 //
 // @param tmpReq - ListJobsRequest
 //

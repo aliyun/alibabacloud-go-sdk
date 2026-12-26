@@ -3455,7 +3455,7 @@ func (client *Client) ListJobTemplates(request *ListJobTemplatesRequest) (_resul
 
 // Summary:
 //
-// Queries a list of jobs with support for pagination, sorting, and conditional filtering.
+// Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
 //
 // @param tmpReq - ListJobsRequest
 //
@@ -3652,7 +3652,7 @@ func (client *Client) ListJobsWithOptions(tmpReq *ListJobsRequest, headers map[s
 
 // Summary:
 //
-// Queries a list of jobs with support for pagination, sorting, and conditional filtering.
+// Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
 //
 // @param request - ListJobsRequest
 //

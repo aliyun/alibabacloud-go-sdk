@@ -18,21 +18,21 @@ type iSpotSpec interface {
 }
 
 type SpotSpec struct {
-	// The maximum discount. Specify only one of SpotDiscountLimit and SpotPriceLimit.
+	// The maximum price discount limit for spot instances. Specify either SpotDiscountLimit or SpotPriceLimit.
 	//
 	// example:
 	//
 	// 0.8
 	SpotDiscountLimit *float32 `json:"SpotDiscountLimit,omitempty" xml:"SpotDiscountLimit,omitempty"`
-	// The maximum price. Unit: CNY/minute. Specify only one of SpotDiscountLimit and SpotPriceLimit.
+	// The maximum price limit for spot instances. Unit: <props="china">CNY<props="intl">USD/minute. Specify either SpotDiscountLimit or SpotPriceLimit.
 	//
 	// example:
 	//
 	// 0.4744
 	SpotPriceLimit *float32 `json:"SpotPriceLimit,omitempty" xml:"SpotPriceLimit,omitempty"`
-	// The spot policy. Valid values:
+	// The spot instance strategy. Valid values:
 	//
-	// 	- SpotWithPriceLimit
+	// - SpotWithPriceLimit
 	//
 	// example:
 	//

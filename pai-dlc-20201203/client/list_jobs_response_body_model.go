@@ -20,7 +20,7 @@ type iListJobsResponseBody interface {
 type ListJobsResponseBody struct {
 	// The list of jobs.
 	Jobs []*JobItem `json:"Jobs,omitempty" xml:"Jobs,omitempty" type:"Repeated"`
-	// The request ID, used for diagnostics and troubleshooting.
+	// The request ID used for troubleshooting and support.
 	//
 	// example:
 	//
