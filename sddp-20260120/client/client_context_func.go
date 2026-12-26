@@ -501,6 +501,122 @@ func (client *Client) DeleteDataMaskingRuleWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
+// Asynchronously detects an OSS object by using a specified detection template, or queries the task status, rule hits, and sensitive data samples by using a result ID.
+//
+// Description:
+//
+// ### Submit a detection task
+//
+// Call DetectOssObject in the region where the bucket is located. Pass BucketRegionId, BucketName, ObjectKey, and TemplateId, and omit ResultId. Save the returned ResultId for subsequent queries. Omitting ResultId each time submits a new task.
+//
+// The following example uses template 10 to detect a CSV file. Replace the template ID and object information in the example with actual values.
+//
+// ```text
+//
+// BucketRegionId=cn-zhangjiakou
+//
+// BucketName=example-bucket
+//
+// ObjectKey=examples/devices.csv
+//
+// TemplateId=10
+//
+// ```
+//
+// ### Query detection results
+//
+// Use the account that submitted the task to call DetectOssObject again in the same region. Keep BucketRegionId, BucketName, and ObjectKey unchanged, and pass the ResultId returned during submission. You can omit TemplateId at this time.
+//
+// The following is an example of query parameters. Replace ResultId with the value returned during submission.
+//
+// ```text
+//
+// BucketRegionId=cn-zhangjiakou
+//
+// BucketName=example-bucket
+//
+// ObjectKey=examples/devices.csv
+//
+// ResultId=832bce4f-2bb5-40cb-9777-b4502ac955af
+//
+// ```
+//
+// - PROCESSING indicates that detection is in progress. Use the same ResultId to query again later.
+//
+// - SUCCESS indicates that detection is complete. Read Result.IsSensitive to determine whether sensitive data is matched.
+//
+// - FAILED indicates that detection failed. Troubleshoot the issue based on ErrorMessage.
+//
+// The task status cache is retained for 24 hours. Query it promptly. If scan_not_found is returned, verify the account, region, bucket, object name, and ResultId. You must resubmit the task after the task record expires.
+//
+// ### Interpret matched results
+//
+// For example, if one rule in a file is matched 100 times and the API returns 10 samples, RuleCount is 1, Count for the rule is 100, and SensitiveCount is 10.
+//
+// Data in SensitiveData may contain the original sensitive text. Restrict access permissions and avoid writing samples directly to logs.
+//
+// @param request - DetectOssObjectRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DetectOssObjectResponse
+func (client *Client) DetectOssObjectWithContext(ctx context.Context, request *DetectOssObjectRequest, runtime *dara.RuntimeOptions) (_result *DetectOssObjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BucketName) {
+		query["BucketName"] = request.BucketName
+	}
+
+	if !dara.IsNil(request.BucketRegionId) {
+		query["BucketRegionId"] = request.BucketRegionId
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ObjectKey) {
+		query["ObjectKey"] = request.ObjectKey
+	}
+
+	if !dara.IsNil(request.ResultId) {
+		query["ResultId"] = request.ResultId
+	}
+
+	if !dara.IsNil(request.TemplateId) {
+		query["TemplateId"] = request.TemplateId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DetectOssObject"),
+		Version:     dara.String("2026-01-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DetectOssObjectResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the statistics on account permissions for column encryption.
 //
 // Description:
