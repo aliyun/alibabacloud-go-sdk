@@ -102,7 +102,13 @@ func (s *ListModelCardsResponseBody) Validate() error {
 type ListModelCardsResponseBodyData struct {
 	// The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.
 	AvailablePaths []*ListModelCardsResponseBodyDataAvailablePaths `json:"availablePaths,omitempty" xml:"availablePaths,omitempty" type:"Repeated"`
-	// The feature configuration of the model card. This is a key-value pair map structure. The set of keys is not declared in the API definition.
+	// The endpoint declaration version. The default value or 1 follows the original rules, and 2 uses the confirmed invocation method.
+	//
+	// example:
+	//
+	// 2
+	EndpointSchemaVersion *int32 `json:"endpointSchemaVersion,omitempty" xml:"endpointSchemaVersion,omitempty"`
+	// The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.
 	//
 	// example:
 	//
@@ -118,7 +124,7 @@ type ListModelCardsResponseBodyData struct {
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
 	// Deprecated
 	//
-	// The pricing information of the model card. This is a key-value pair map structure. The set of keys and billing criteria are not declared in the API definition.
+	// The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.
 	//
 	// example:
 	//
@@ -132,7 +138,7 @@ type ListModelCardsResponseBodyData struct {
 	//
 	// provider-xxxxxxxx
 	Provider *string `json:"provider,omitempty" xml:"provider,omitempty"`
-	// The list of snapshots for the model card. Array items are map structures with undeclared members. The API definition does not specify the snapshot content or generation rules.
+	// The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.
 	Snapshots []map[string]interface{} `json:"snapshots,omitempty" xml:"snapshots,omitempty" type:"Repeated"`
 	// The source identifier of the model card. The set of valid values is not declared in the API definition.
 	//
@@ -152,6 +158,10 @@ func (s ListModelCardsResponseBodyData) GoString() string {
 
 func (s *ListModelCardsResponseBodyData) GetAvailablePaths() []*ListModelCardsResponseBodyDataAvailablePaths {
 	return s.AvailablePaths
+}
+
+func (s *ListModelCardsResponseBodyData) GetEndpointSchemaVersion() *int32 {
+	return s.EndpointSchemaVersion
 }
 
 func (s *ListModelCardsResponseBodyData) GetFeatures() map[string]interface{} {
@@ -188,6 +198,11 @@ func (s *ListModelCardsResponseBodyData) GetSource() *string {
 
 func (s *ListModelCardsResponseBodyData) SetAvailablePaths(v []*ListModelCardsResponseBodyDataAvailablePaths) *ListModelCardsResponseBodyData {
 	s.AvailablePaths = v
+	return s
+}
+
+func (s *ListModelCardsResponseBodyData) SetEndpointSchemaVersion(v int32) *ListModelCardsResponseBodyData {
+	s.EndpointSchemaVersion = &v
 	return s
 }
 
@@ -250,13 +265,19 @@ func (s *ListModelCardsResponseBodyData) Validate() error {
 }
 
 type ListModelCardsResponseBodyDataAvailablePaths struct {
+	// Specifies /v1/chat/completions only when converting new Messages.
+	//
+	// example:
+	//
+	// /v1/chat/completions
+	ConvertTo *string `json:"convertTo,omitempty" xml:"convertTo,omitempty"`
 	// The request path of the API.
 	//
 	// example:
 	//
 	// /v1/chat/completions
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The type identifier of the available path record. The set of valid values is not declared in the API definition.
+	// The type identifier of the available paths record. The set of valid values is not declared in the API definition.
 	//
 	// example:
 	//
@@ -272,12 +293,21 @@ func (s ListModelCardsResponseBodyDataAvailablePaths) GoString() string {
 	return s.String()
 }
 
+func (s *ListModelCardsResponseBodyDataAvailablePaths) GetConvertTo() *string {
+	return s.ConvertTo
+}
+
 func (s *ListModelCardsResponseBodyDataAvailablePaths) GetPath() *string {
 	return s.Path
 }
 
 func (s *ListModelCardsResponseBodyDataAvailablePaths) GetType() *string {
 	return s.Type
+}
+
+func (s *ListModelCardsResponseBodyDataAvailablePaths) SetConvertTo(v string) *ListModelCardsResponseBodyDataAvailablePaths {
+	s.ConvertTo = &v
+	return s
 }
 
 func (s *ListModelCardsResponseBodyDataAvailablePaths) SetPath(v string) *ListModelCardsResponseBodyDataAvailablePaths {
@@ -299,7 +329,7 @@ type ListModelCardsResponseBodyDataMeta struct {
 	//
 	// example:
 	//
-	// Sample description text for the model card
+	// The sample description text of the model card
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 }
 

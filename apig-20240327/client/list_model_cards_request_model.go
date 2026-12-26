@@ -16,13 +16,13 @@ type iListModelCardsRequest interface {
 }
 
 type ListModelCardsRequest struct {
-	// The ID of the target gateway.
+	// The target gateway ID.
 	//
 	// example:
 	//
 	// gw-example01
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The model provider identifier used to filter model cards by provider.
+	// The model provider identifier, used to filter model cards by model provider.
 	//
 	// example:
 	//

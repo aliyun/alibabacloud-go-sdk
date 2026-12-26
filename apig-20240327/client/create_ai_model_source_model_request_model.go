@@ -13,6 +13,10 @@ type iCreateAiModelSourceModelRequest interface {
 	GetAvailablePaths() []*CreateAiModelSourceModelRequestAvailablePaths
 	SetCredit(v *CreateAiModelSourceModelRequestCredit) *CreateAiModelSourceModelRequest
 	GetCredit() *CreateAiModelSourceModelRequestCredit
+	SetEndpointSchemaVersion(v int32) *CreateAiModelSourceModelRequest
+	GetEndpointSchemaVersion() *int32
+	SetExpectedEndpointBasis(v string) *CreateAiModelSourceModelRequest
+	GetExpectedEndpointBasis() *string
 	SetFeatures(v map[string]interface{}) *CreateAiModelSourceModelRequest
 	GetFeatures() map[string]interface{}
 	SetMeta(v *CreateAiModelSourceModelRequestMeta) *CreateAiModelSourceModelRequest
@@ -30,13 +34,25 @@ type CreateAiModelSourceModelRequest struct {
 	AvailablePaths []*CreateAiModelSourceModelRequestAvailablePaths `json:"availablePaths,omitempty" xml:"availablePaths,omitempty" type:"Repeated"`
 	// The credit pricing configuration for the model.
 	Credit *CreateAiModelSourceModelRequestCredit `json:"credit,omitempty" xml:"credit,omitempty" type:"Struct"`
-	// The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.
+	// The endpoint declaration version. A value of 1 or the default value follows the legacy rules. A value of 2 uses the confirmed invocation method.
+	//
+	// example:
+	//
+	// 2
+	EndpointSchemaVersion *int32 `json:"endpointSchemaVersion,omitempty" xml:"endpointSchemaVersion,omitempty"`
+	// The confirmation basis returned in the preview after you bind the model source. Submit this value along with the complete endpoint list when you use the new declaration version.
+	//
+	// example:
+	//
+	// c3a9ef417bd28e6081f502db7a3649eaf2b804cd93a16f7e48d5b03cb7926ef1
+	ExpectedEndpointBasis *string `json:"expectedEndpointBasis,omitempty" xml:"expectedEndpointBasis,omitempty"`
+	// The set of capabilities declared for the model. The key is the capability name, and the value indicates whether the capability is supported.
 	//
 	// example:
 	//
 	// {"nativeStreaming":true}
 	Features map[string]interface{} `json:"features,omitempty" xml:"features,omitempty"`
-	// The token limits and input and output modality information of the model.
+	// The token limits and input and output modality information for the model.
 	Meta *CreateAiModelSourceModelRequestMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
 	// The actual model name used by the upstream service.
 	//
@@ -46,7 +62,7 @@ type CreateAiModelSourceModelRequest struct {
 	//
 	// qwen-plus
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The ID of the model source. Use the modelSourceId returned by CreateAiModelSource.
+	// The ID of the model source. Use the modelSourceId returned by the CreateAiModelSource operation.
 	//
 	// This parameter is required.
 	//
@@ -78,6 +94,14 @@ func (s *CreateAiModelSourceModelRequest) GetCredit() *CreateAiModelSourceModelR
 	return s.Credit
 }
 
+func (s *CreateAiModelSourceModelRequest) GetEndpointSchemaVersion() *int32 {
+	return s.EndpointSchemaVersion
+}
+
+func (s *CreateAiModelSourceModelRequest) GetExpectedEndpointBasis() *string {
+	return s.ExpectedEndpointBasis
+}
+
 func (s *CreateAiModelSourceModelRequest) GetFeatures() map[string]interface{} {
 	return s.Features
 }
@@ -105,6 +129,16 @@ func (s *CreateAiModelSourceModelRequest) SetAvailablePaths(v []*CreateAiModelSo
 
 func (s *CreateAiModelSourceModelRequest) SetCredit(v *CreateAiModelSourceModelRequestCredit) *CreateAiModelSourceModelRequest {
 	s.Credit = v
+	return s
+}
+
+func (s *CreateAiModelSourceModelRequest) SetEndpointSchemaVersion(v int32) *CreateAiModelSourceModelRequest {
+	s.EndpointSchemaVersion = &v
+	return s
+}
+
+func (s *CreateAiModelSourceModelRequest) SetExpectedEndpointBasis(v string) *CreateAiModelSourceModelRequest {
+	s.ExpectedEndpointBasis = &v
 	return s
 }
 
@@ -157,13 +191,19 @@ func (s *CreateAiModelSourceModelRequest) Validate() error {
 }
 
 type CreateAiModelSourceModelRequestAvailablePaths struct {
+	// Specify /v1/chat/completions only when you convert messages in the new version.
+	//
+	// example:
+	//
+	// /v1/chat/completions
+	ConvertTo *string `json:"convertTo,omitempty" xml:"convertTo,omitempty"`
 	// The invocation path of the model.
 	//
 	// example:
 	//
 	// /v1/chat/completions
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The protocol type used by the invocation path.
+	// The protocol type used for the invocation path.
 	//
 	// example:
 	//
@@ -179,12 +219,21 @@ func (s CreateAiModelSourceModelRequestAvailablePaths) GoString() string {
 	return s.String()
 }
 
+func (s *CreateAiModelSourceModelRequestAvailablePaths) GetConvertTo() *string {
+	return s.ConvertTo
+}
+
 func (s *CreateAiModelSourceModelRequestAvailablePaths) GetPath() *string {
 	return s.Path
 }
 
 func (s *CreateAiModelSourceModelRequestAvailablePaths) GetType() *string {
 	return s.Type
+}
+
+func (s *CreateAiModelSourceModelRequestAvailablePaths) SetConvertTo(v string) *CreateAiModelSourceModelRequestAvailablePaths {
+	s.ConvertTo = &v
+	return s
 }
 
 func (s *CreateAiModelSourceModelRequestAvailablePaths) SetPath(v string) *CreateAiModelSourceModelRequestAvailablePaths {
@@ -202,25 +251,25 @@ func (s *CreateAiModelSourceModelRequestAvailablePaths) Validate() error {
 }
 
 type CreateAiModelSourceModelRequestCredit struct {
-	// The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.
+	// The number of credits per million cached input tokens. Must be a non-negative number. A value of 0 indicates that cached input is free of charge.
 	//
 	// example:
 	//
 	// 0.1
 	CacheCost *float32 `json:"cacheCost,omitempty" xml:"cacheCost,omitempty"`
-	// The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.
+	// The number of credits per million input tokens. Must be a non-negative number. A value of 0 indicates that the input is free of charge.
 	//
 	// example:
 	//
 	// 1
 	InputCost *float32 `json:"inputCost,omitempty" xml:"inputCost,omitempty"`
-	// The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
+	// The number of credits per million output tokens. Must be a non-negative number. A value of 0 indicates that the output is free of charge.
 	//
 	// example:
 	//
 	// 2
 	OutputCost *float32 `json:"outputCost,omitempty" xml:"outputCost,omitempty"`
-	// The pricing method. Valid values: fixed (fixed credit pricing).
+	// The pricing method. Valid value: fixed (fixed credit pricing).
 	//
 	// example:
 	//

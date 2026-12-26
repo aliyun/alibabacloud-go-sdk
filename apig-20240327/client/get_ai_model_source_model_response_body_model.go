@@ -20,15 +20,15 @@ type iGetAiModelSourceModelResponseBody interface {
 }
 
 type GetAiModelSourceModelResponseBody struct {
-	// The response status code. Ok indicates success, and a specific business error code indicates failure.
+	// The response status code. Returns Ok upon success or a specific business error code upon failure.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The business result returned for the AI model in the model source.
+	// The business result returned by the model source operation.
 	Data *GetAiModelSourceModelResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The response message that describes the result of the request.
+	// The response message that describes the request processing result.
 	//
 	// example:
 	//
@@ -96,16 +96,22 @@ func (s *GetAiModelSourceModelResponseBody) Validate() error {
 }
 
 type GetAiModelSourceModelResponseBodyData struct {
-	// The protocols and call paths supported by the model.
+	// The protocols and invocation paths supported by the model.
 	AvailablePaths []*GetAiModelSourceModelResponseBodyDataAvailablePaths `json:"availablePaths,omitempty" xml:"availablePaths,omitempty" type:"Repeated"`
-	// The full name used to call the model, in the format of valid call name prefix of the model source/model name. If the model source uses the default prefix, the prefix is the provider identifier.
+	// The full name used to call this model, in the format of model source valid invocation name prefix/model name. If the model source uses the default prefix, the prefix is the provider identifier.
 	//
 	// example:
 	//
 	// qwen-prod/qwen-plus
 	CallName *string `json:"callName,omitempty" xml:"callName,omitempty"`
-	// The credit pricing configuration for the model.
+	// The credit pricing configuration of the model.
 	Credit *GetAiModelSourceModelResponseBodyDataCredit `json:"credit,omitempty" xml:"credit,omitempty" type:"Struct"`
+	// The endpoint declaration version. A default value or 1 follows the original rules, while 2 uses the confirmed invocation method.
+	//
+	// example:
+	//
+	// 2
+	EndpointSchemaVersion *int32 `json:"endpointSchemaVersion,omitempty" xml:"endpointSchemaVersion,omitempty"`
 	// The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.
 	//
 	// example:
@@ -118,9 +124,9 @@ type GetAiModelSourceModelResponseBodyData struct {
 	//
 	// gw-d00000000000000000000
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The token limits and the input and output modality information of the model.
+	// The token limits and input and output modality information of the model.
 	Meta *GetAiModelSourceModelResponseBodyDataMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
-	// The model identifier. For standard models, use the source model card ID. For logical model entries, use the vm- identifier.
+	// The model identifier. For standard models, use the source model card ID. For logical model entries, use the vm- prefix.
 	//
 	// example:
 	//
@@ -132,13 +138,13 @@ type GetAiModelSourceModelResponseBodyData struct {
 	//
 	// qwen-plus
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The stable identifier of the model provider.
+	// The stable identifier of the provider to which the model belongs.
 	//
 	// example:
 	//
 	// qwen
 	ModelProvider *string `json:"modelProvider,omitempty" xml:"modelProvider,omitempty"`
-	// The model source ID, which is the modelSourceId returned by CreateAiModelSource.
+	// The model source ID. Use the modelSourceId returned by CreateAiModelSource.
 	//
 	// example:
 	//
@@ -150,37 +156,37 @@ type GetAiModelSourceModelResponseBodyData struct {
 	//
 	// Model Studio model source
 	ModelSourceName *string `json:"modelSourceName,omitempty" xml:"modelSourceName,omitempty"`
-	// The current version of the model source to which the model belongs.
+	// The current version of the associated model source.
 	//
 	// example:
 	//
 	// 1
 	ModelSourceVersion *int64 `json:"modelSourceVersion,omitempty" xml:"modelSourceVersion,omitempty"`
-	// The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized. A value of Ready indicates that the current version is synchronized.
+	// The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized, and Ready indicates that it is synchronized.
 	//
 	// example:
 	//
 	// Ready
 	PricingStatus *string `json:"pricingStatus,omitempty" xml:"pricingStatus,omitempty"`
-	// The ID of the actual AI service bound to the model source.
+	// The actual AI service ID bound to the model source.
 	//
 	// example:
 	//
 	// svc-d00000000000000000000
 	ServiceId *string `json:"serviceId,omitempty" xml:"serviceId,omitempty"`
-	// The source of the model asset. A value of user indicates a user-defined model, and builtin indicates a system built-in model.
+	// The source of the model asset. A value of user indicates a user model, and builtin indicates a system built-in model.
 	//
 	// example:
 	//
 	// user
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The time of the last business update, in RFC 3339 format and UTC time zone.
+	// The last business update time in RFC 3339 format and UTC time zone.
 	//
 	// example:
 	//
 	// 2026-11-12T00:00:00Z
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
-	// The current version of the object, which is used for conditional validation during updates or deletions.
+	// The current version of the object, used for conditional validation during updates or deletions.
 	//
 	// example:
 	//
@@ -206,6 +212,10 @@ func (s *GetAiModelSourceModelResponseBodyData) GetCallName() *string {
 
 func (s *GetAiModelSourceModelResponseBodyData) GetCredit() *GetAiModelSourceModelResponseBodyDataCredit {
 	return s.Credit
+}
+
+func (s *GetAiModelSourceModelResponseBodyData) GetEndpointSchemaVersion() *int32 {
+	return s.EndpointSchemaVersion
 }
 
 func (s *GetAiModelSourceModelResponseBodyData) GetFeatures() map[string]interface{} {
@@ -276,6 +286,11 @@ func (s *GetAiModelSourceModelResponseBodyData) SetCallName(v string) *GetAiMode
 
 func (s *GetAiModelSourceModelResponseBodyData) SetCredit(v *GetAiModelSourceModelResponseBodyDataCredit) *GetAiModelSourceModelResponseBodyData {
 	s.Credit = v
+	return s
+}
+
+func (s *GetAiModelSourceModelResponseBodyData) SetEndpointSchemaVersion(v int32) *GetAiModelSourceModelResponseBodyData {
+	s.EndpointSchemaVersion = &v
 	return s
 }
 
@@ -373,13 +388,19 @@ func (s *GetAiModelSourceModelResponseBodyData) Validate() error {
 }
 
 type GetAiModelSourceModelResponseBodyDataAvailablePaths struct {
-	// The call path of the model.
+	// Specify /v1/chat/completions only for new Messages conversion.
+	//
+	// example:
+	//
+	// /v1/chat/completions
+	ConvertTo *string `json:"convertTo,omitempty" xml:"convertTo,omitempty"`
+	// The invocation path of the model.
 	//
 	// example:
 	//
 	// /v1/chat/completions
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The protocol type used for the call path.
+	// The protocol type used by the invocation path.
 	//
 	// example:
 	//
@@ -395,12 +416,21 @@ func (s GetAiModelSourceModelResponseBodyDataAvailablePaths) GoString() string {
 	return s.String()
 }
 
+func (s *GetAiModelSourceModelResponseBodyDataAvailablePaths) GetConvertTo() *string {
+	return s.ConvertTo
+}
+
 func (s *GetAiModelSourceModelResponseBodyDataAvailablePaths) GetPath() *string {
 	return s.Path
 }
 
 func (s *GetAiModelSourceModelResponseBodyDataAvailablePaths) GetType() *string {
 	return s.Type
+}
+
+func (s *GetAiModelSourceModelResponseBodyDataAvailablePaths) SetConvertTo(v string) *GetAiModelSourceModelResponseBodyDataAvailablePaths {
+	s.ConvertTo = &v
+	return s
 }
 
 func (s *GetAiModelSourceModelResponseBodyDataAvailablePaths) SetPath(v string) *GetAiModelSourceModelResponseBodyDataAvailablePaths {
@@ -418,25 +448,25 @@ func (s *GetAiModelSourceModelResponseBodyDataAvailablePaths) Validate() error {
 }
 
 type GetAiModelSourceModelResponseBodyDataCredit struct {
-	// The number of credits per million cache-hit input tokens. The value must be a non-negative number. A value of 0 indicates that the cached input is free of charge.
+	// The number of credits per million cached input tokens. This is a non-negative number. A value of 0 indicates that it is free of charge.
 	//
 	// example:
 	//
 	// 0.1
 	CacheCost *float32 `json:"cacheCost,omitempty" xml:"cacheCost,omitempty"`
-	// The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.
+	// The number of credits per million input tokens. This is a non-negative number. A value of 0 indicates that it is free of charge.
 	//
 	// example:
 	//
 	// 1
 	InputCost *float32 `json:"inputCost,omitempty" xml:"inputCost,omitempty"`
-	// The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
+	// The number of credits per million output tokens. This is a non-negative number. A value of 0 indicates that it is free of charge.
 	//
 	// example:
 	//
 	// 2
 	OutputCost *float32 `json:"outputCost,omitempty" xml:"outputCost,omitempty"`
-	// The pricing method. Valid values: fixed: Fixed credit pricing.
+	// The pricing method. Valid values: fixed (fixed credit pricing).
 	//
 	// example:
 	//

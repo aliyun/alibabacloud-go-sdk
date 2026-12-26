@@ -1167,7 +1167,7 @@ func (client *Client) CreateAiModelSourceWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Creates an AI model in a source.
+// Creates an AI model in a model source.
 //
 // @param request - CreateAiModelSourceModelRequest
 //
@@ -1195,6 +1195,14 @@ func (client *Client) CreateAiModelSourceModelWithContext(ctx context.Context, r
 
 	if !dara.IsNil(request.Credit) {
 		body["credit"] = request.Credit
+	}
+
+	if !dara.IsNil(request.EndpointSchemaVersion) {
+		body["endpointSchemaVersion"] = request.EndpointSchemaVersion
+	}
+
+	if !dara.IsNil(request.ExpectedEndpointBasis) {
+		body["expectedEndpointBasis"] = request.ExpectedEndpointBasis
 	}
 
 	if !dara.IsNil(request.Features) {
@@ -5469,7 +5477,7 @@ func (client *Client) GetAiModelSourceEditImpactWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries an AI model in a model source.
+// Queries AI models in a model source.
 //
 // @param request - GetAiModelSourceModelRequest
 //
@@ -10578,7 +10586,7 @@ func (client *Client) ListK8sClusterSourcesWithContext(ctx context.Context, gate
 
 // Summary:
 //
-// Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
+// Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
 //
 // @param request - ListLogicalModelsRequest
 //
@@ -10875,7 +10883,7 @@ func (client *Client) ListModelApisWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
+// Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.
 //
 // @param request - ListModelCardsRequest
 //
@@ -12638,6 +12646,77 @@ func (client *Client) LogoutDeveloperWithContext(ctx context.Context, request *L
 
 // Summary:
 //
+// Previews the available endpoints and invocation methods for models in a model source.
+//
+// @param request - PreviewAiModelSourceModelEndpointsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return PreviewAiModelSourceModelEndpointsResponse
+func (client *Client) PreviewAiModelSourceModelEndpointsWithContext(ctx context.Context, request *PreviewAiModelSourceModelEndpointsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *PreviewAiModelSourceModelEndpointsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Address) {
+		body["address"] = request.Address
+	}
+
+	if !dara.IsNil(request.GatewayId) {
+		body["gatewayId"] = request.GatewayId
+	}
+
+	if !dara.IsNil(request.ModelCardIds) {
+		body["modelCardIds"] = request.ModelCardIds
+	}
+
+	if !dara.IsNil(request.ModelNames) {
+		body["modelNames"] = request.ModelNames
+	}
+
+	if !dara.IsNil(request.ModelSourceId) {
+		body["modelSourceId"] = request.ModelSourceId
+	}
+
+	if !dara.IsNil(request.Provider) {
+		body["provider"] = request.Provider
+	}
+
+	if !dara.IsNil(request.ServiceId) {
+		body["serviceId"] = request.ServiceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("PreviewAiModelSourceModelEndpoints"),
+		Version:     dara.String("2024-03-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/ai-model-source-models/preview-endpoints"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &PreviewAiModelSourceModelEndpointsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Previews the impact of modifying a logical model.
 //
 // @param request - PreviewLogicalModelUpdateRequest
@@ -13877,6 +13956,14 @@ func (client *Client) UpdateAiModelSourceModelWithContext(ctx context.Context, m
 
 	if !dara.IsNil(request.Credit) {
 		body["credit"] = request.Credit
+	}
+
+	if !dara.IsNil(request.EndpointSchemaVersion) {
+		body["endpointSchemaVersion"] = request.EndpointSchemaVersion
+	}
+
+	if !dara.IsNil(request.ExpectedEndpointBasis) {
+		body["expectedEndpointBasis"] = request.ExpectedEndpointBasis
 	}
 
 	if !dara.IsNil(request.ExpectedVersion) {

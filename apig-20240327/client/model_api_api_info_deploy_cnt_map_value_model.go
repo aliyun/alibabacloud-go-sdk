@@ -16,13 +16,13 @@ type iModelApiApiInfoDeployCntMapValue interface {
 }
 
 type ModelApiApiInfoDeployCntMapValue struct {
-	// The number of published operations.
+	// The number of published API operations.
 	//
 	// example:
 	//
 	// 1
 	DeployedCnt *int64 `json:"deployedCnt,omitempty" xml:"deployedCnt,omitempty"`
-	// The total number of operations.
+	// The total number of API operations.
 	//
 	// example:
 	//

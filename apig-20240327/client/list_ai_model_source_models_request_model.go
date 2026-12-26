@@ -30,13 +30,13 @@ type ListAiModelSourceModelsRequest struct {
 	//
 	// gw-d00000000000000000000
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The search keyword used to match resources by name or identifier.
+	// The query keyword used to match resources by name or identifier.
 	//
 	// example:
 	//
 	// beta
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The maximum number of results to return per page. Valid values: 1 to 100. This parameter is required. Token-based pagination does not use pageNumber or pageSize.
+	// The maximum number of results per page. Valid values: 1 to 100. This parameter is required. Token-based pagination does not use pageNumber or pageSize.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type ListAiModelSourceModelsRequest struct {
 	//
 	// ms-d00000000000000000000
 	ModelSourceId *string `json:"modelSourceId,omitempty" xml:"modelSourceId,omitempty"`
-	// The pagination token returned from the previous page. Omit this parameter for the first page. The token is empty or omitted for the last page.
+	// The pagination token returned from the previous page. Omit this parameter for the first page. The value is empty or omitted for the last page.
 	//
 	// example:
 	//

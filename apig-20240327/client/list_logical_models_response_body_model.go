@@ -184,7 +184,7 @@ type ListLogicalModelsResponseBodyDataItems struct {
 	//
 	// balanced
 	CallStrategy *string `json:"callStrategy,omitempty" xml:"callStrategy,omitempty"`
-	// The configuration delivery record. A successful API response only indicates that the request is accepted, not that the configuration has taken effect.
+	// The configuration delivery record. A successful API response only indicates that the request is accepted and does not mean that the configuration has taken effect.
 	Deployment *ListLogicalModelsResponseBodyDataItemsDeployment `json:"deployment,omitempty" xml:"deployment,omitempty" type:"Struct"`
 	// The ordered fallback targets. A maximum of 5 fallback targets are supported. The targets are deduplicated by the actual card ID. This parameter can be an empty array.
 	FallbackTargets []*ListLogicalModelsResponseBodyDataItemsFallbackTargets `json:"fallbackTargets,omitempty" xml:"fallbackTargets,omitempty" type:"Repeated"`
@@ -200,7 +200,7 @@ type ListLogicalModelsResponseBodyDataItems struct {
 	//
 	// gw-xxxxxxxx
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The logical model ID. The ID starts with "vm-".
+	// The logical model ID. The ID starts with vm-.
 	//
 	// example:
 	//
@@ -208,7 +208,7 @@ type ListLogicalModelsResponseBodyDataItems struct {
 	LogicalModelId *string `json:"logicalModelId,omitempty" xml:"logicalModelId,omitempty"`
 	// The aggregated information about the capabilities of the primary targets.
 	Meta *ListLogicalModelsResponseBodyDataItemsMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
-	// The client logical call name. It supports a maximum of 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with "auto".
+	// The client logical call name. The name must be encoded in UTF-8, up to 256 bytes in length, and cannot contain spaces or slashes, or start with auto.
 	//
 	// example:
 	//
@@ -222,7 +222,7 @@ type ListLogicalModelsResponseBodyDataItems struct {
 	//
 	// Logical
 	ResponseModel *string `json:"responseModel,omitempty" xml:"responseModel,omitempty"`
-	// The object version number. The initial value is 1 upon creation and increments after each successful update.
+	// The object version number. The initial value is 1 upon creation and increments with each successful update.
 	//
 	// example:
 	//
@@ -236,9 +236,9 @@ type ListLogicalModelsResponseBodyDataItems struct {
 	RoutingPolicy *string `json:"routingPolicy,omitempty" xml:"routingPolicy,omitempty"`
 	// The slots. This parameter is returned only for the Auto policy. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This parameter is omitted for the Mapping and Weighted policies.
 	Slots *ListLogicalModelsResponseBodyDataItemsSlots `json:"slots,omitempty" xml:"slots,omitempty" type:"Struct"`
-	// The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of original relative weights must be greater than 0. For the Auto policy, this must be an empty array.
+	// The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this must be an empty array.
 	Targets []*ListLogicalModelsResponseBodyDataItemsTargets `json:"targets,omitempty" xml:"targets,omitempty" type:"Repeated"`
-	// The last modification time. The time is in the ISO 8601 (RFC 3339) format and UTC time zone, such as 2026-05-15T10:00:00Z.
+	// The last modification time. The time is in the ISO 8601 (RFC 3339) format and in the UTC time zone, such as 2026-05-15T10:00:00Z.
 	//
 	// example:
 	//
@@ -445,6 +445,12 @@ func (s *ListLogicalModelsResponseBodyDataItems) Validate() error {
 }
 
 type ListLogicalModelsResponseBodyDataItemsAvailablePaths struct {
+	// The conversion target path. This parameter is set to /v1/chat/completions only when the new version of Messages conversion is used.
+	//
+	// example:
+	//
+	// /v1/chat/completions
+	ConvertTo *string `json:"convertTo,omitempty" xml:"convertTo,omitempty"`
 	// The call path.
 	//
 	// example:
@@ -467,12 +473,21 @@ func (s ListLogicalModelsResponseBodyDataItemsAvailablePaths) GoString() string 
 	return s.String()
 }
 
+func (s *ListLogicalModelsResponseBodyDataItemsAvailablePaths) GetConvertTo() *string {
+	return s.ConvertTo
+}
+
 func (s *ListLogicalModelsResponseBodyDataItemsAvailablePaths) GetPath() *string {
 	return s.Path
 }
 
 func (s *ListLogicalModelsResponseBodyDataItemsAvailablePaths) GetType() *string {
 	return s.Type
+}
+
+func (s *ListLogicalModelsResponseBodyDataItemsAvailablePaths) SetConvertTo(v string) *ListLogicalModelsResponseBodyDataItemsAvailablePaths {
+	s.ConvertTo = &v
+	return s
 }
 
 func (s *ListLogicalModelsResponseBodyDataItemsAvailablePaths) SetPath(v string) *ListLogicalModelsResponseBodyDataItemsAvailablePaths {
@@ -745,7 +760,7 @@ func (s *ListLogicalModelsResponseBodyDataItemsSlots) Validate() error {
 }
 
 type ListLogicalModelsResponseBodyDataItemsSlotsComplex struct {
-	// The ID of the actual source card within the same instance. The ID starts with "msc-". VMs or service overrides are not supported.
+	// The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -777,7 +792,7 @@ func (s *ListLogicalModelsResponseBodyDataItemsSlotsComplex) Validate() error {
 }
 
 type ListLogicalModelsResponseBodyDataItemsSlotsSimple struct {
-	// The ID of the actual source card within the same instance. The ID starts with "msc-". VMs or service overrides are not supported.
+	// The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -809,7 +824,7 @@ func (s *ListLogicalModelsResponseBodyDataItemsSlotsSimple) Validate() error {
 }
 
 type ListLogicalModelsResponseBodyDataItemsSlotsStandard struct {
-	// The ID of the actual source card within the same instance. The ID starts with "msc-". VMs or service overrides are not supported.
+	// The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -841,7 +856,7 @@ func (s *ListLogicalModelsResponseBodyDataItemsSlotsStandard) Validate() error {
 }
 
 type ListLogicalModelsResponseBodyDataItemsTargets struct {
-	// The ID of the actual source model card within the same instance. The ID starts with "msc-". Virtual machines (VMs) or service overrides are not supported.
+	// The ID of the actual source model card within the same instance. The ID starts with msc-. Virtual machines (VMs) or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -849,7 +864,7 @@ type ListLogicalModelsResponseBodyDataItemsTargets struct {
 	//
 	// msc-xxxxxxxx
 	ModelCardId *string `json:"modelCardId,omitempty" xml:"modelCardId,omitempty"`
-	// The weight. The value is an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.
+	// The weight. The value must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.
 	//
 	// This parameter is required.
 	//

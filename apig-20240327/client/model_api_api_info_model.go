@@ -74,13 +74,13 @@ type ModelApiApiInfo struct {
 	//
 	// /v1
 	BasePath *string `json:"basePath,omitempty" xml:"basePath,omitempty"`
-	// The read-only association identifier for creation requests. It is returned only within approximately 24 hours after the first persistence upon successful authentication and when the association with the same instance is unique. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.
+	// The read-only association identifier for creation requests. Returned only within approximately 24 hours after the first persistence upon successful authentication and when uniquely associated with the same instance. Omitted for historical, expired, or ambiguous cases. Do not use this to determine whether publishing or authorization succeeded, and it does not replace idempotent creation records.
 	//
 	// example:
 	//
 	// b1907ca4-952c-4c5f-8d1f-0aa6ae339c96
 	CreationClientToken *string `json:"creationClientToken,omitempty" xml:"creationClientToken,omitempty"`
-	// The deletion status of the new model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.
+	// The read-only and optional deletion status of the new model API. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can retry the DeleteModelApi operation with the original clientToken. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type ModelApiApiInfo struct {
 	//
 	// {"example-scope":{"deployedCnt":1,"cnt":1}}
 	DeployCntMap map[string]*ModelApiApiInfoDeployCntMapValue `json:"deployCntMap,omitempty" xml:"deployCntMap,omitempty"`
-	// The reason for the publishing or deletion failure. This field is read-only.
+	// The read-only reason for publishing or deletion failure.
 	//
 	// example:
 	//
@@ -106,7 +106,7 @@ type ModelApiApiInfo struct {
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The selected domain IDs.
 	DomainIds []*string `json:"domainIds,omitempty" xml:"domainIds,omitempty" type:"Repeated"`
-	// The read-only details and default domain flag of the domain.
+	// The read-only domain name details and default domain name flag.
 	DomainInfos []*ModelApiDomainInfo `json:"domainInfos,omitempty" xml:"domainInfos,omitempty" type:"Repeated"`
 	// Specifies whether to enable authentication.
 	//
@@ -114,7 +114,7 @@ type ModelApiApiInfo struct {
 	//
 	// true
 	EnableAuth *bool `json:"enableAuth,omitempty" xml:"enableAuth,omitempty"`
-	// The default environment ID of the bound instance. This field is read-only.
+	// The read-only default environment ID of the bound instance.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type ModelApiApiInfo struct {
 	IngressInfo *ModelApiApiInfoIngressInfo `json:"ingressInfo,omitempty" xml:"ingressInfo,omitempty" type:"Struct"`
 	// The public selection information of the model API.
 	ModelApiInfo *ModelApiApiInfoModelApiInfo `json:"modelApiInfo,omitempty" xml:"modelApiInfo,omitempty" type:"Struct"`
-	// The read-only runtime diagnostics of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.
+	// The read-only runtime diagnostics information of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.
 	ModelCardRuntimeDiagnostics []*ModelApiApiInfoModelCardRuntimeDiagnostics `json:"modelCardRuntimeDiagnostics,omitempty" xml:"modelCardRuntimeDiagnostics,omitempty" type:"Repeated"`
 	// The model category of the model API.
 	//
@@ -152,13 +152,13 @@ type ModelApiApiInfo struct {
 	//
 	// test
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The inline configuration for AI request logs and AI security protection.
+	// The inline configurations for AI request logs and AI security protection.
 	PolicyConfigs []*ModelApiPolicyConfig `json:"policyConfigs,omitempty" xml:"policyConfigs,omitempty" type:"Repeated"`
 	// The list of API protocols.
 	Protocols []*string `json:"protocols,omitempty" xml:"protocols,omitempty" type:"Repeated"`
-	// The read-only collection of successfully published per-path executable models. This collection is empty when a snapshot is missing and does not represent consumer permissions.
+	// The read-only collection of successfully published path-specific executable models. This collection is empty when the snapshot is missing and does not represent consumer permissions.
 	PublishedEndpoints []*ModelApiApiInfoPublishedEndpoints `json:"publishedEndpoints,omitempty" xml:"publishedEndpoints,omitempty" type:"Repeated"`
-	// The execution rules of the most recent successful publish. This field is read-only. No fallback order is inferred when historical evidence is missing.
+	// The read-only execution rules of the most recent successful publishing. Fallback order is not inferred when historical evidence is missing.
 	PublishedExecution *ModelApiApiInfoPublishedExecution `json:"publishedExecution,omitempty" xml:"publishedExecution,omitempty" type:"Struct"`
 	// The resource group ID.
 	//
@@ -166,7 +166,7 @@ type ModelApiApiInfo struct {
 	//
 	// rg-xxx
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The publish status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when the deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.
+	// The publishing status on the bound instance. In the new version, Undeploying indicates that deletion is in progress, and UndeployFailed indicates that deletion failed. Refer to deleteStatus to determine whether the operation is a deletion.
 	//
 	// example:
 	//
@@ -501,7 +501,7 @@ func (s *ModelApiApiInfo) Validate() error {
 type ModelApiApiInfoIngressInfo struct {
 	// The environment context.
 	EnvironmentInfo *ModelApiApiInfoIngressInfoEnvironmentInfo `json:"environmentInfo,omitempty" xml:"environmentInfo,omitempty" type:"Struct"`
-	// The listened ingress class.
+	// The ingress class to listen on.
 	//
 	// example:
 	//
@@ -509,7 +509,7 @@ type ModelApiApiInfoIngressInfo struct {
 	IngressClass *string `json:"ingressClass,omitempty" xml:"ingressClass,omitempty"`
 	// The Kubernetes cluster information.
 	K8sClusterInfo *ModelApiApiInfoIngressInfoK8sClusterInfo `json:"k8sClusterInfo,omitempty" xml:"k8sClusterInfo,omitempty" type:"Struct"`
-	// Specifies whether to update the address in the ingress status.
+	// Specifies whether to update the IP address in the ingress status.
 	//
 	// example:
 	//
@@ -521,7 +521,7 @@ type ModelApiApiInfoIngressInfo struct {
 	//
 	// src-d00000000000000000000
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The watched namespace.
+	// The namespace to watch.
 	//
 	// example:
 	//
@@ -666,7 +666,7 @@ func (s *ModelApiApiInfoIngressInfoK8sClusterInfo) Validate() error {
 }
 
 type ModelApiApiInfoModelApiInfo struct {
-	// The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.
+	// The save state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.
 	//
 	// example:
 	//
@@ -680,7 +680,7 @@ type ModelApiApiInfoModelApiInfo struct {
 	ExposureMode *string `json:"exposureMode,omitempty" xml:"exposureMode,omitempty"`
 	// The model selection configuration.
 	ModelSelection *ModelSelection `json:"modelSelection,omitempty" xml:"modelSelection,omitempty"`
-	// The read-only collection of public models for the current configuration. It retains the modelSelection edit source, and the online successful collection is still subject to publishedEndpoints.
+	// The read-only collection of public models in the current configuration. The edit source of modelSelection is retained, and the successful online collection is still subject to publishedEndpoints.
 	ResolvedModelSelection *ModelApiApiInfoModelApiInfoResolvedModelSelection `json:"resolvedModelSelection,omitempty" xml:"resolvedModelSelection,omitempty" type:"Struct"`
 	// The routing mode. Only Direct is supported in the first phase.
 	//
@@ -758,13 +758,13 @@ func (s *ModelApiApiInfoModelApiInfo) Validate() error {
 }
 
 type ModelApiApiInfoModelApiInfoResolvedModelSelection struct {
-	// Specifies whether the expanded collection of the currently configured group is completely read. A complete empty group is true with an empty array. Missing, illegal groups, or read failures result in false. This does not represent the online publication or consumer permission status.
+	// Specifies whether the group expansion collection of the current configuration is completely read. The value is true and the array is empty for a completely empty group. The value is false for missing, illegal groups, or read failures. This does not represent the online publication or consumer permission status.
 	//
 	// example:
 	//
 	// true
 	Complete *bool `json:"complete,omitempty" xml:"complete,omitempty"`
-	// The publicly selected model identities for the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. It is an empty array when complete=false, which cannot be interpreted as zero models.
+	// The model identities publicly selected in the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. This is an empty array when complete is false, which cannot be interpreted as zero models.
 	ModelCardIds []*string `json:"modelCardIds,omitempty" xml:"modelCardIds,omitempty" type:"Repeated"`
 }
 
@@ -876,7 +876,7 @@ type ModelApiApiInfoPublishedEndpoints struct {
 	//
 	// model-responses
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// The collection of successfully published executable ModelCard IDs for the path.
+	// The collection of executable ModelCard IDs successfully published for the path.
 	ModelCardIds []*string `json:"modelCardIds,omitempty" xml:"modelCardIds,omitempty" type:"Repeated"`
 }
 
@@ -913,7 +913,7 @@ func (s *ModelApiApiInfoPublishedEndpoints) Validate() error {
 type ModelApiApiInfoPublishedExecution struct {
 	// The published endpoints.
 	Endpoints []*ModelApiApiInfoPublishedExecutionEndpoints `json:"endpoints,omitempty" xml:"endpoints,omitempty" type:"Repeated"`
-	// The availability status of the most recent successful publish result. Valid values: Available, NeverPublished, Offline, and Unknown.
+	// The availability status of the most recent successful publishing result. Valid values: Available, NeverPublished, Offline, and Unknown.
 	//
 	// example:
 	//
@@ -967,7 +967,7 @@ type ModelApiApiInfoPublishedExecutionEndpoints struct {
 	//
 	// standard
 	DeliveryMode *string `json:"deliveryMode,omitempty" xml:"deliveryMode,omitempty"`
-	// The built-in endpoint name.
+	// The name of the built-in endpoint.
 	//
 	// example:
 	//
@@ -1026,21 +1026,21 @@ func (s *ModelApiApiInfoPublishedExecutionEndpoints) Validate() error {
 }
 
 type ModelApiApiInfoPublishedExecutionEndpointsEntries struct {
-	// The platform tail status. Valid values: Disabled, Unsupported, Appended, and Deduplicated.
+	// The platform tail status. Valid values: Disabled, Unsupported, Appended, or Deduplicated.
 	//
 	// example:
 	//
 	// Appended
 	DirectSupply *string `json:"directSupply,omitempty" xml:"directSupply,omitempty"`
-	// The public platform tier selected during the last successful publication.
+	// The public platform tier selected in the last successful publication.
 	//
 	// example:
 	//
 	// aigw/pro
 	DirectSupplyModel *string `json:"directSupplyModel,omitempty" xml:"directSupplyModel,omitempty"`
-	// The fallback targets arranged in the order of attempts, where the platform tail is deduplicated based on existing execution rules.
+	// The fallback targets ordered by attempt sequence. The platform tail is deduplicated based on existing execution rules.
 	Fallbacks []*ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks `json:"fallbacks,omitempty" xml:"fallbacks,omitempty" type:"Repeated"`
-	// The selected entry model ID. You cannot infer consumer permissions based on this ID.
+	// The ID of the selected entry model. Do not use this to infer consumer permissions.
 	//
 	// example:
 	//
@@ -1052,7 +1052,7 @@ type ModelApiApiInfoPublishedExecutionEndpointsEntries struct {
 	//
 	// my-model
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The entry policy. Valid values: Direct, Mapping, Weighted, and Auto.
+	// The entry policy. Valid values: Direct, Mapping, Weighted, or Auto.
 	//
 	// example:
 	//
@@ -1176,13 +1176,25 @@ func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) Validate() error {
 }
 
 type ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks struct {
+	// The target path, which is set to /v1/chat/completions only when converting new Messages.
+	//
+	// example:
+	//
+	// /v1/chat/completions
+	ConvertTo *string `json:"convertTo,omitempty" xml:"convertTo,omitempty"`
 	// The display name of the target.
 	//
 	// example:
 	//
 	// qwen-plus
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The source. Valid values: Explicit, Logical, and Platform.
+	// The invocation mode of the last successful publication. Valid values: native, convert. Omitted for legacy targets.
+	//
+	// example:
+	//
+	// convert
+	ProtocolMode *string `json:"protocolMode,omitempty" xml:"protocolMode,omitempty"`
+	// The source of the fallback target. Valid values: Explicit, Logical, or Platform.
 	//
 	// example:
 	//
@@ -1198,16 +1210,34 @@ func (s ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) GoString() s
 	return s.String()
 }
 
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) GetConvertTo() *string {
+	return s.ConvertTo
+}
+
 func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) GetName() *string {
 	return s.Name
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) GetProtocolMode() *string {
+	return s.ProtocolMode
 }
 
 func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) GetSource() *string {
 	return s.Source
 }
 
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) SetConvertTo(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks {
+	s.ConvertTo = &v
+	return s
+}
+
 func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) SetName(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks {
 	s.Name = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) SetProtocolMode(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks {
+	s.ProtocolMode = &v
 	return s
 }
 
@@ -1221,19 +1251,31 @@ func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) Validate() 
 }
 
 type ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets struct {
+	// The target path, which is set to /v1/chat/completions only when converting new Messages.
+	//
+	// example:
+	//
+	// /v1/chat/completions
+	ConvertTo *string `json:"convertTo,omitempty" xml:"convertTo,omitempty"`
 	// The display name of the target.
 	//
 	// example:
 	//
 	// qwen-plus
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The invocation mode of the last successful publication. Valid values: native, convert. Omitted for legacy targets.
+	//
+	// example:
+	//
+	// convert
+	ProtocolMode *string `json:"protocolMode,omitempty" xml:"protocolMode,omitempty"`
 	// The Auto slot.
 	//
 	// example:
 	//
 	// standard
 	Slot *string `json:"slot,omitempty" xml:"slot,omitempty"`
-	// The weight of the positive-weight target.
+	// The weight of the positive weight target.
 	//
 	// example:
 	//
@@ -1249,8 +1291,16 @@ func (s ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) GoStrin
 	return s.String()
 }
 
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) GetConvertTo() *string {
+	return s.ConvertTo
+}
+
 func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) GetName() *string {
 	return s.Name
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) GetProtocolMode() *string {
+	return s.ProtocolMode
 }
 
 func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) GetSlot() *string {
@@ -1261,8 +1311,18 @@ func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) GetWei
 	return s.Weight
 }
 
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) SetConvertTo(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets {
+	s.ConvertTo = &v
+	return s
+}
+
 func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) SetName(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets {
 	s.Name = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) SetProtocolMode(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets {
+	s.ProtocolMode = &v
 	return s
 }
 
@@ -1281,7 +1341,7 @@ func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) Valida
 }
 
 type ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons struct {
-	// The reason. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, and PolicyUnsupported.
+	// The reason code. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, or PolicyUnsupported.
 	//
 	// example:
 	//

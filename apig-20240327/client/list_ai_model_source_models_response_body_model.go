@@ -20,13 +20,13 @@ type iListAiModelSourceModelsResponseBody interface {
 }
 
 type ListAiModelSourceModelsResponseBody struct {
-	// The response status code. The value is Ok for successful requests, or a specific business error code for failed requests.
+	// The response status code. The value is Ok for a successful request, or a specific business error code for a failed request.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The business result returned for the model source operation.
+	// The business result returned by the operation on models in the source.
 	Data *ListAiModelSourceModelsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The response message that describes the request processing result.
 	//
@@ -98,7 +98,7 @@ func (s *ListAiModelSourceModelsResponseBody) Validate() error {
 type ListAiModelSourceModelsResponseBodyData struct {
 	// The list of models in the source returned on the current page.
 	Items []*ListAiModelSourceModelsResponseBodyDataItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The maximum number of records to return per page.
+	// The maximum number of records returned per page.
 	//
 	// example:
 	//
@@ -186,6 +186,12 @@ type ListAiModelSourceModelsResponseBodyDataItems struct {
 	CallName *string `json:"callName,omitempty" xml:"callName,omitempty"`
 	// The credit pricing configuration of the model.
 	Credit *ListAiModelSourceModelsResponseBodyDataItemsCredit `json:"credit,omitempty" xml:"credit,omitempty" type:"Struct"`
+	// The endpoint schema version. A default value or 1 indicates that the original rules are used. A value of 2 indicates that the confirmed call method is used.
+	//
+	// example:
+	//
+	// 2
+	EndpointSchemaVersion *int32 `json:"endpointSchemaVersion,omitempty" xml:"endpointSchemaVersion,omitempty"`
 	// The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.
 	//
 	// example:
@@ -200,7 +206,7 @@ type ListAiModelSourceModelsResponseBodyDataItems struct {
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
 	// The token limits and input and output modality information of the model.
 	Meta *ListAiModelSourceModelsResponseBodyDataItemsMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
-	// The model identifier. Standard models use the source model card ID, and logical model entries use the vm- identifier.
+	// The model identifier. Common models use the source model card ID, and logical model entries use the vm- identifier.
 	//
 	// example:
 	//
@@ -230,13 +236,13 @@ type ListAiModelSourceModelsResponseBodyDataItems struct {
 	//
 	// Model Studio model source
 	ModelSourceName *string `json:"modelSourceName,omitempty" xml:"modelSourceName,omitempty"`
-	// The current version of the associated model source.
+	// The current version of the model source to which the model belongs.
 	//
 	// example:
 	//
 	// 1
 	ModelSourceVersion *int64 `json:"modelSourceVersion,omitempty" xml:"modelSourceVersion,omitempty"`
-	// The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized, and a value of Ready indicates that the current version is synchronized.
+	// The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized. A value of Ready indicates that the current version is synchronized.
 	//
 	// example:
 	//
@@ -248,19 +254,19 @@ type ListAiModelSourceModelsResponseBodyDataItems struct {
 	//
 	// svc-d00000000000000000000
 	ServiceId *string `json:"serviceId,omitempty" xml:"serviceId,omitempty"`
-	// The source of the model asset. Valid values: user (user models) and builtin (system built-in models).
+	// The source of the model asset. A value of user indicates a user model, and a value of builtin indicates a system built-in model.
 	//
 	// example:
 	//
 	// user
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The time of the last business update. The time is in RFC 3339 format and in the UTC time zone.
+	// The time of the last business update, in RFC 3339 format and UTC time zone.
 	//
 	// example:
 	//
 	// 2026-11-12T00:00:00Z
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
-	// The current version of the object, which is used for conditional checks during updates or deletions.
+	// The current version of the object, which is used for conditional validation during updates or deletions.
 	//
 	// example:
 	//
@@ -286,6 +292,10 @@ func (s *ListAiModelSourceModelsResponseBodyDataItems) GetCallName() *string {
 
 func (s *ListAiModelSourceModelsResponseBodyDataItems) GetCredit() *ListAiModelSourceModelsResponseBodyDataItemsCredit {
 	return s.Credit
+}
+
+func (s *ListAiModelSourceModelsResponseBodyDataItems) GetEndpointSchemaVersion() *int32 {
+	return s.EndpointSchemaVersion
 }
 
 func (s *ListAiModelSourceModelsResponseBodyDataItems) GetFeatures() map[string]interface{} {
@@ -356,6 +366,11 @@ func (s *ListAiModelSourceModelsResponseBodyDataItems) SetCallName(v string) *Li
 
 func (s *ListAiModelSourceModelsResponseBodyDataItems) SetCredit(v *ListAiModelSourceModelsResponseBodyDataItemsCredit) *ListAiModelSourceModelsResponseBodyDataItems {
 	s.Credit = v
+	return s
+}
+
+func (s *ListAiModelSourceModelsResponseBodyDataItems) SetEndpointSchemaVersion(v int32) *ListAiModelSourceModelsResponseBodyDataItems {
+	s.EndpointSchemaVersion = &v
 	return s
 }
 
@@ -453,6 +468,12 @@ func (s *ListAiModelSourceModelsResponseBodyDataItems) Validate() error {
 }
 
 type ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths struct {
+	// The conversion path. Set this value to /v1/chat/completions only when converting new Messages.
+	//
+	// example:
+	//
+	// /v1/chat/completions
+	ConvertTo *string `json:"convertTo,omitempty" xml:"convertTo,omitempty"`
 	// The call path of the model.
 	//
 	// example:
@@ -475,12 +496,21 @@ func (s ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths) GoString() s
 	return s.String()
 }
 
+func (s *ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths) GetConvertTo() *string {
+	return s.ConvertTo
+}
+
 func (s *ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths) GetPath() *string {
 	return s.Path
 }
 
 func (s *ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths) GetType() *string {
 	return s.Type
+}
+
+func (s *ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths) SetConvertTo(v string) *ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths {
+	s.ConvertTo = &v
+	return s
 }
 
 func (s *ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths) SetPath(v string) *ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths {
@@ -516,7 +546,7 @@ type ListAiModelSourceModelsResponseBodyDataItemsCredit struct {
 	//
 	// 2
 	OutputCost *float32 `json:"outputCost,omitempty" xml:"outputCost,omitempty"`
-	// The pricing method. Valid values: fixed (fixed credit pricing).
+	// The pricing method. Currently, only fixed (fixed credit pricing) is supported.
 	//
 	// example:
 	//
