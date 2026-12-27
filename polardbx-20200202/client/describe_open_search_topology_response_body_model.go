@@ -18,11 +18,11 @@ type iDescribeOpenSearchTopologyResponseBody interface {
 }
 
 type DescribeOpenSearchTopologyResponseBody struct {
-	// The access denial details.
+	// The details of the access denial.
 	AccessDeniedDetail *DescribeOpenSearchTopologyResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	// The data structure.
 	Data *DescribeOpenSearchTopologyResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//
@@ -86,31 +86,31 @@ type DescribeOpenSearchTopologyResponseBodyAccessDeniedDetail struct {
 	//
 	// polardbx:DescribeOpenSearchTopology
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The name of the authentication principal.
+	// The display name of the authentication principal.
 	//
 	// example:
 	//
 	// Sample RAM user
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The OwnerId of the authentication principal.
+	// The owner ID of the authentication principal.
 	//
 	// example:
 	//
 	// 111
 	AuthPrincipalOwnerId *string `json:"AuthPrincipalOwnerId,omitempty" xml:"AuthPrincipalOwnerId,omitempty"`
-	// The description as above.
+	// The type of the authentication principal.
 	//
 	// example:
 	//
 	// 222
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The diagnostic information.
+	// The diagnostic message.
 	//
 	// example:
 	//
 	// AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// NoPermissionType
+	// The type of the cause for insufficient permissions.
 	//
 	// example:
 	//
@@ -200,9 +200,11 @@ func (s *DescribeOpenSearchTopologyResponseBodyAccessDeniedDetail) Validate() er
 }
 
 type DescribeOpenSearchTopologyResponseBodyData struct {
-	// The node IDs.
+	// The list of nodes that existed within the queried time range. This list includes only the node ID, role, and zone.
+	HistoryNodes []*DescribeOpenSearchTopologyResponseBodyDataHistoryNodes `json:"HistoryNodes,omitempty" xml:"HistoryNodes,omitempty" type:"Repeated"`
+	// The list of current nodes.
 	Nodes []*DescribeOpenSearchTopologyResponseBodyDataNodes `json:"Nodes,omitempty" xml:"Nodes,omitempty" type:"Repeated"`
-	// The configuration information of the Automatic storage scaling feature for instance storage.
+	// The storage information of the instance.
 	Storage *DescribeOpenSearchTopologyResponseBodyDataStorage `json:"Storage,omitempty" xml:"Storage,omitempty" type:"Struct"`
 }
 
@@ -214,12 +216,21 @@ func (s DescribeOpenSearchTopologyResponseBodyData) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeOpenSearchTopologyResponseBodyData) GetHistoryNodes() []*DescribeOpenSearchTopologyResponseBodyDataHistoryNodes {
+	return s.HistoryNodes
+}
+
 func (s *DescribeOpenSearchTopologyResponseBodyData) GetNodes() []*DescribeOpenSearchTopologyResponseBodyDataNodes {
 	return s.Nodes
 }
 
 func (s *DescribeOpenSearchTopologyResponseBodyData) GetStorage() *DescribeOpenSearchTopologyResponseBodyDataStorage {
 	return s.Storage
+}
+
+func (s *DescribeOpenSearchTopologyResponseBodyData) SetHistoryNodes(v []*DescribeOpenSearchTopologyResponseBodyDataHistoryNodes) *DescribeOpenSearchTopologyResponseBodyData {
+	s.HistoryNodes = v
+	return s
 }
 
 func (s *DescribeOpenSearchTopologyResponseBodyData) SetNodes(v []*DescribeOpenSearchTopologyResponseBodyDataNodes) *DescribeOpenSearchTopologyResponseBodyData {
@@ -233,6 +244,15 @@ func (s *DescribeOpenSearchTopologyResponseBodyData) SetStorage(v *DescribeOpenS
 }
 
 func (s *DescribeOpenSearchTopologyResponseBodyData) Validate() error {
+	if s.HistoryNodes != nil {
+		for _, item := range s.HistoryNodes {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.Nodes != nil {
 		for _, item := range s.Nodes {
 			if item != nil {
@@ -250,70 +270,116 @@ func (s *DescribeOpenSearchTopologyResponseBodyData) Validate() error {
 	return nil
 }
 
-type DescribeOpenSearchTopologyResponseBodyDataNodes struct {
-	// The zone.
+type DescribeOpenSearchTopologyResponseBodyDataHistoryNodes struct {
+	// The zone ID of the historical node.
 	//
 	// example:
 	//
-	// t1222576965886205
+	// cn-beijing-f
 	AvailabilityZone *string `json:"AvailabilityZone,omitempty" xml:"AvailabilityZone,omitempty"`
-	// The total number of CPU cores in the cluster.
+	// The logical ID of the historical node. The same node uses the same ID in both the current node list and the historical node list.
+	//
+	// example:
+	//
+	// pxs-os-s-0a1b2c3d4e
+	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
+	// The role of the historical node. A value of data indicates a data node, master indicates a master node, and dashboard indicates a dashboard node.
+	//
+	// example:
+	//
+	// data
+	Role *string `json:"Role,omitempty" xml:"Role,omitempty"`
+}
+
+func (s DescribeOpenSearchTopologyResponseBodyDataHistoryNodes) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeOpenSearchTopologyResponseBodyDataHistoryNodes) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeOpenSearchTopologyResponseBodyDataHistoryNodes) GetAvailabilityZone() *string {
+	return s.AvailabilityZone
+}
+
+func (s *DescribeOpenSearchTopologyResponseBodyDataHistoryNodes) GetNodeId() *string {
+	return s.NodeId
+}
+
+func (s *DescribeOpenSearchTopologyResponseBodyDataHistoryNodes) GetRole() *string {
+	return s.Role
+}
+
+func (s *DescribeOpenSearchTopologyResponseBodyDataHistoryNodes) SetAvailabilityZone(v string) *DescribeOpenSearchTopologyResponseBodyDataHistoryNodes {
+	s.AvailabilityZone = &v
+	return s
+}
+
+func (s *DescribeOpenSearchTopologyResponseBodyDataHistoryNodes) SetNodeId(v string) *DescribeOpenSearchTopologyResponseBodyDataHistoryNodes {
+	s.NodeId = &v
+	return s
+}
+
+func (s *DescribeOpenSearchTopologyResponseBodyDataHistoryNodes) SetRole(v string) *DescribeOpenSearchTopologyResponseBodyDataHistoryNodes {
+	s.Role = &v
+	return s
+}
+
+func (s *DescribeOpenSearchTopologyResponseBodyDataHistoryNodes) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeOpenSearchTopologyResponseBodyDataNodes struct {
+	// The zone ID of the node.
+	//
+	// example:
+	//
+	// cn-beijing-f
+	AvailabilityZone *string `json:"AvailabilityZone,omitempty" xml:"AvailabilityZone,omitempty"`
+	// The number of CPU cores of the node.
 	//
 	// example:
 	//
 	// 4
 	Cpu *int32 `json:"Cpu,omitempty" xml:"Cpu,omitempty"`
-	// The origin domain name that you configured in the DCDN console, including IPv4 addresses, IPv6 addresses, regular domain names, and OSS domain names.
+	// The host address of the node.
 	//
 	// example:
 	//
-	// https://secnet-defense-vastip.oss-cn-hangzhou.aliyuncs.com
+	// 192.0.2.10
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// Indicates whether the current node is the primary node.
+	// Indicates whether the current node is the leader node.
 	IsLeader *bool `json:"IsLeader,omitempty" xml:"IsLeader,omitempty"`
-	// The configured memory size.
+	// The memory capacity of the node, in GB.
 	//
 	// example:
 	//
-	// 32
+	// 16
 	MemoryGB *int32 `json:"MemoryGB,omitempty" xml:"MemoryGB,omitempty"`
-	// The node ID.
+	// The logical ID of the node.
 	//
 	// example:
 	//
-	// pxc-c-jf0pivh2dt
+	// pxs-os-s-0a1b2c3d4e
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The role of a node in the three-node RDS architecture. Valid values:
-	//
-	// - **leader**: primary node
-	//
-	// - **follower**: secondary node
-	//
-	// - **logger**: logger node
+	// The name of the physical sub-instance to which the data node belongs. This parameter is returned only when the mapping between the data node and the sub-instance can be determined.
 	//
 	// example:
 	//
-	// polarx_cn
+	// pxs-bjr1a2b3c4d5e6-s
+	PhyInstanceName *string `json:"PhyInstanceName,omitempty" xml:"PhyInstanceName,omitempty"`
+	// The role of the current node.
+	//
+	// example:
+	//
+	// data
 	Role *string `json:"Role,omitempty" xml:"Role,omitempty"`
-	// The node status. Valid values:
-	//
-	// - **0**: running
-	//
-	// - **1**: creating
-	//
-	// - **2**: abnormal
-	//
-	// - **3**: expired
-	//
-	// - **4**: releasing
-	//
-	// - **5**: released
-	//
-	// - **6**: locked
+	// The current running status of the node.
 	//
 	// example:
 	//
-	// enabled
+	// active
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 
@@ -347,6 +413,10 @@ func (s *DescribeOpenSearchTopologyResponseBodyDataNodes) GetMemoryGB() *int32 {
 
 func (s *DescribeOpenSearchTopologyResponseBodyDataNodes) GetNodeId() *string {
 	return s.NodeId
+}
+
+func (s *DescribeOpenSearchTopologyResponseBodyDataNodes) GetPhyInstanceName() *string {
+	return s.PhyInstanceName
 }
 
 func (s *DescribeOpenSearchTopologyResponseBodyDataNodes) GetRole() *string {
@@ -387,6 +457,11 @@ func (s *DescribeOpenSearchTopologyResponseBodyDataNodes) SetNodeId(v string) *D
 	return s
 }
 
+func (s *DescribeOpenSearchTopologyResponseBodyDataNodes) SetPhyInstanceName(v string) *DescribeOpenSearchTopologyResponseBodyDataNodes {
+	s.PhyInstanceName = &v
+	return s
+}
+
 func (s *DescribeOpenSearchTopologyResponseBodyDataNodes) SetRole(v string) *DescribeOpenSearchTopologyResponseBodyDataNodes {
 	s.Role = &v
 	return s
@@ -402,13 +477,11 @@ func (s *DescribeOpenSearchTopologyResponseBodyDataNodes) Validate() error {
 }
 
 type DescribeOpenSearchTopologyResponseBodyDataStorage struct {
-	// The number of secondary nodes in the primary zone.
-	//
-	// > The **ReplicaCount*	- and **SlaveReplicaCount*	- parameters apply only to cloud-native instances. If the instance uses a cluster architecture, these parameters indicate the number of secondary nodes in the primary and secondary zones for a **single shard**.
+	// The number of replicas.
 	//
 	// example:
 	//
-	// 1
+	// 2
 	ReplicaCount *int32 `json:"ReplicaCount,omitempty" xml:"ReplicaCount,omitempty"`
 	// The total storage capacity of the node, in GB.
 	//

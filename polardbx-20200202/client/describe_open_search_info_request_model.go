@@ -16,21 +16,21 @@ type iDescribeOpenSearchInfoRequest interface {
 }
 
 type DescribeOpenSearchInfoRequest struct {
-	// The name of the instance.
+	// The ID of the Search instance.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// pxc-xxx
+	// pxs-bjr1a2b3c4d5e6
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The region where the instance resides. > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196841.html) operation to query the details of regions supported by PolarDB-X, including region IDs.
+	// The region ID of the Search instance.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// cn-hangzhou
+	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 }
 

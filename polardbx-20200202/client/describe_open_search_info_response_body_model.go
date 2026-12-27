@@ -22,7 +22,7 @@ type DescribeOpenSearchInfoResponseBody struct {
 	AccessDeniedDetail *DescribeOpenSearchInfoResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	// The returned result set.
 	Data *DescribeOpenSearchInfoResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//
@@ -247,15 +247,11 @@ func (s *DescribeOpenSearchInfoResponseBodyData) Validate() error {
 }
 
 type DescribeOpenSearchInfoResponseBodyDataInstance struct {
-	// The billing method. Valid values:
-	//
-	// - **POSTPAY**: pay-as-you-go
-	//
-	// - **PREPAY**: subscription
+	// The billing method of the instance.
 	//
 	// example:
 	//
-	// PrePaid
+	// PostPaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
 	// The OpenSearch compatible version.
 	//
@@ -269,65 +265,61 @@ type DescribeOpenSearchInfoResponseBodyDataInstance struct {
 	//
 	// 2026-02-17T02:00:20Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The deployment mode. Valid values:
-	//
-	// - multiple: multi-zone deployment
-	//
-	// - single: single-zone deployment
+	// The zone deployment mode of the instance.
 	//
 	// example:
 	//
-	// NORMAL
+	// single-az
 	DeployMode *string `json:"DeployMode,omitempty" xml:"DeployMode,omitempty"`
-	// The DPI engine version. Default value: 2.0.
+	// The engine version of the Search instance.
 	//
 	// example:
 	//
-	// anchashi
+	// 3.7
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	// The expiration time.
+	// The expiration time of the instance.
 	//
 	// example:
 	//
-	// 2026-01-27T16:00:00Z
+	// 2027-02-17T02:00:20Z
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The instance ID.
+	// The ID of the Search instance.
 	//
 	// example:
 	//
-	// pxc-spsil01pww4hfz-mem
+	// pxs-bjr1a2b3c4d5e6
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The instance name.
+	// The name of the Search instance.
 	//
 	// example:
 	//
-	// pxc-bjr76v5uw7z4f5fs-cdc
+	// search-demo
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The network type of the connection string. Valid values:
-	//
-	// 	- **Public**: public endpoint
-	//
-	// 	- **Private**: private endpoint
-	//
-	// 	- **Inner**: private endpoint (classic network)
+	// The network type of the instance.
 	//
 	// example:
 	//
-	// Private
+	// VPC
 	NetType *string `json:"NetType,omitempty" xml:"NetType,omitempty"`
-	// The region ID.
+	// The region ID of the instance.
 	//
 	// example:
 	//
-	// ap-southeast-1
+	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the resource group to which the Search instance belongs.
+	//
+	// example:
+	//
+	// rg-acfmw3k9q2hn7va
+	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The instance status.
 	//
 	// example:
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The last task update time in timestamp format.
+	// The time when the instance was last updated.
 	//
 	// example:
 	//
@@ -393,6 +385,10 @@ func (s *DescribeOpenSearchInfoResponseBodyDataInstance) GetNetType() *string {
 
 func (s *DescribeOpenSearchInfoResponseBodyDataInstance) GetRegionId() *string {
 	return s.RegionId
+}
+
+func (s *DescribeOpenSearchInfoResponseBodyDataInstance) GetResourceGroupId() *string {
+	return s.ResourceGroupId
 }
 
 func (s *DescribeOpenSearchInfoResponseBodyDataInstance) GetStatus() *string {
@@ -461,6 +457,11 @@ func (s *DescribeOpenSearchInfoResponseBodyDataInstance) SetRegionId(v string) *
 	return s
 }
 
+func (s *DescribeOpenSearchInfoResponseBodyDataInstance) SetResourceGroupId(v string) *DescribeOpenSearchInfoResponseBodyDataInstance {
+	s.ResourceGroupId = &v
+	return s
+}
+
 func (s *DescribeOpenSearchInfoResponseBodyDataInstance) SetStatus(v string) *DescribeOpenSearchInfoResponseBodyDataInstance {
 	s.Status = &v
 	return s
@@ -498,7 +499,7 @@ type DescribeOpenSearchInfoResponseBodyDataSpec struct {
 	//
 	// 4
 	CoordinatorNodeCpu *int32 `json:"CoordinatorNodeCpu,omitempty" xml:"CoordinatorNodeCpu,omitempty"`
-	// Specifies whether the coordinator node is enabled.
+	// Specifies whether coordinator nodes are enabled.
 	CoordinatorNodeEnabled *bool `json:"CoordinatorNodeEnabled,omitempty" xml:"CoordinatorNodeEnabled,omitempty"`
 	// The memory size per coordinator node, in GB.
 	//
@@ -524,15 +525,11 @@ type DescribeOpenSearchInfoResponseBodyDataSpec struct {
 	//
 	// 32
 	DataNodeMemoryGB *int32 `json:"DataNodeMemoryGB,omitempty" xml:"DataNodeMemoryGB,omitempty"`
-	// The master node type. Valid values:
-	//
-	// - **0**: The master node is a single node.
-	//
-	// - **2**: The master node is of the Cluster Edition.
+	// The number of dedicated master nodes.
 	//
 	// example:
 	//
-	// 2
+	// 1
 	MasterNodeCount *int32 `json:"MasterNodeCount,omitempty" xml:"MasterNodeCount,omitempty"`
 	// The number of CPU cores per dedicated master node.
 	//
@@ -540,7 +537,7 @@ type DescribeOpenSearchInfoResponseBodyDataSpec struct {
 	//
 	// 4
 	MasterNodeCpu *int32 `json:"MasterNodeCpu,omitempty" xml:"MasterNodeCpu,omitempty"`
-	// Specifies whether the dedicated master node is enabled.
+	// Specifies whether dedicated master nodes are enabled.
 	MasterNodeEnabled *bool `json:"MasterNodeEnabled,omitempty" xml:"MasterNodeEnabled,omitempty"`
 	// The memory size per dedicated master node, in GB.
 	//
@@ -548,9 +545,7 @@ type DescribeOpenSearchInfoResponseBodyDataSpec struct {
 	//
 	// 16
 	MasterNodeMemoryGB *int32 `json:"MasterNodeMemoryGB,omitempty" xml:"MasterNodeMemoryGB,omitempty"`
-	// The number of secondary nodes in the primary zone.
-	//
-	// > The **ReplicaCount*	- and **SlaveReplicaCount*	- parameters apply only to cloud-native instances. If the instance uses a cluster architecture, these parameters indicate the number of secondary nodes per shard in the primary and secondary zones.
+	// The number of replicas.
 	//
 	// example:
 	//

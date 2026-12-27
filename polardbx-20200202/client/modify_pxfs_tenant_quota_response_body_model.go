@@ -18,7 +18,7 @@ type iModifyPxfsTenantQuotaResponseBody interface {
 }
 
 type ModifyPxfsTenantQuotaResponseBody struct {
-	// The details of the access denied error.
+	// The details of the access denial.
 	AccessDeniedDetail *ModifyPxfsTenantQuotaResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	// The new connection string information.
 	Data *ModifyPxfsTenantQuotaResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
@@ -86,13 +86,13 @@ type ModifyPxfsTenantQuotaResponseBodyAccessDeniedDetail struct {
 	//
 	// polardbx:ModifyPxfsTenantQuota
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The display name of the authenticated principal.
+	// The display name of the authentication principal.
 	//
 	// example:
 	//
 	// Sample RAM user
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The owner ID of the authenticated principal.
+	// The owner ID of the authentication principal.
 	//
 	// example:
 	//
@@ -110,13 +110,13 @@ type ModifyPxfsTenantQuotaResponseBodyAccessDeniedDetail struct {
 	//
 	// 222
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The diagnostic message.
+	// The encoded diagnostic message.
 	//
 	// example:
 	//
 	// AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The type of the permission denial.
+	// The type of the no-permission error.
 	//
 	// example:
 	//
@@ -218,7 +218,7 @@ type ModifyPxfsTenantQuotaResponseBodyData struct {
 	//
 	// 1073741824
 	LogicalBytes *int64 `json:"LogicalBytes,omitempty" xml:"LogicalBytes,omitempty"`
-	// The current number of logical files of the tenant.
+	// The current number of logical files for the tenant.
 	//
 	// example:
 	//
