@@ -28,9 +28,9 @@ type DescribeTransitRouterPolicyBasedRoutesResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used to retrieve the next page of results. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no more results are available.
+	// - If **NextToken*	- is empty, no next query is available.
 	//
 	// - If **NextToken*	- returns a value, the value is the token used to start the next query.
 	//
@@ -38,9 +38,9 @@ type DescribeTransitRouterPolicyBasedRoutesResponseBody struct {
 	//
 	// FFmyTO70tTpLG6I3FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The policy-based route rules.
+	// The list of policy-based route rules.
 	PolicyBasedRoutes []*DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes `json:"PolicyBasedRoutes,omitempty" xml:"PolicyBasedRoutes,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -143,13 +143,13 @@ type DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes struct 
 	//
 	// The port range format is described as follows:
 	//
-	// - 80: specifies port 80.
+	// - 80: indicates port 80.
 	//
-	// - 80/80: specifies port 80.
+	// - 80/80: indicates port 80.
 	//
-	// - 1/200: specifies ports 1 to 200.
+	// - 1/200: indicates ports 1 to 200.
 	//
-	// - -1/-1: specifies all ports.
+	// - -1/-1: indicates all ports.
 	//
 	// example:
 	//
@@ -161,7 +161,7 @@ type DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes struct 
 	//
 	// 10.185.33.0/24
 	DestinationCidr *string `json:"DestinationCidr,omitempty" xml:"DestinationCidr,omitempty"`
-	// The Differentiated Services Code Point (DSCP) value of the traffic packets to match. Valid values: **0*	- to **63**.
+	// The Differentiated Services Code Point (DSCP) value of the traffic packet to match. Valid values: **0*	- to **63**.
 	//
 	// The input format is described as follows:
 	//
@@ -189,7 +189,7 @@ type DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes struct 
 	//
 	// pbr-123qwead
 	PolicyBasedRouteId *string `json:"PolicyBasedRouteId,omitempty" xml:"PolicyBasedRouteId,omitempty"`
-	// The instance ID of the policy routing table.
+	// The instance ID of the policy-based routing table.
 	//
 	// example:
 	//
@@ -203,7 +203,7 @@ type DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes struct 
 	//
 	// 1
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The protocol type of the traffic packets.
+	// The protocol type of the traffic packet.
 	//
 	// Traffic classification rules support matching traffic of various protocol types, such as **HTTP**, **HTTPS**, **TCP**, **UDP**, **SSH**, and **Telnet**. For more protocol types, log on to the [Cloud Enterprise Network (CEN) console](https://cen.console.aliyun.com/cen/list).
 	//
@@ -223,13 +223,13 @@ type DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes struct 
 	//
 	// The port range format is described as follows:
 	//
-	// - 80: specifies port 80.
+	// - 80: indicates port 80.
 	//
-	// - 80/80: specifies port 80.
+	// - 80/80: indicates port 80.
 	//
-	// - 1/200: specifies ports 1 to 200.
+	// - 1/200: indicates ports 1 to 200.
 	//
-	// - -1/-1: specifies all ports.
+	// - -1/-1: indicates all ports.
 	//
 	// example:
 	//
@@ -237,11 +237,11 @@ type DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes struct 
 	SourcePortRange *string `json:"SourcePortRange,omitempty" xml:"SourcePortRange,omitempty"`
 	// The status of the policy-based route. Valid values:
 	//
-	// - **Creating**: creating
+	// - **Creating**: The route is being created.
 	//
-	// - **Active**: available
+	// - **Active**: The route is available.
 	//
-	// - **Deleting**: deleting
+	// - **Deleting**: The route is being deleted.
 	//
 	// example:
 	//

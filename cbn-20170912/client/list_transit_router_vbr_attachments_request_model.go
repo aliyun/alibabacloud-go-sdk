@@ -34,7 +34,7 @@ type iListTransitRouterVbrAttachmentsRequest interface {
 }
 
 type ListTransitRouterVbrAttachmentsRequest struct {
-	// The CEN instance ID.
+	// The Cloud Enterprise Network (CEN) instance ID.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type ListTransitRouterVbrAttachmentsRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that determines the start point of the query. Valid values:
+	// The token that is used to retrieve the next page of results. Valid values:
 	//
-	// - If this is the first query or no subsequent query is to be sent, you do not need to specify this parameter.
+	// - If this is your first request or no subsequent request is required, you do not need to specify this parameter.
 	//
-	// - If a subsequent query is to be sent, set the value to the NextToken value returned by the previous API call.
+	// - If a subsequent request is required, set the value to the NextToken value returned from the previous API call.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type ListTransitRouterVbrAttachmentsRequest struct {
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The region ID of the Enterprise Edition transit router instance.
 	//
-	// You can call [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) to query the region ID.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ListTransitRouterVbrAttachmentsRequest struct {
 	//
 	// tr-attach-oyf70wfuorwx87****
 	TransitRouterAttachmentId *string `json:"TransitRouterAttachmentId,omitempty" xml:"TransitRouterAttachmentId,omitempty"`
-	// The Enterprise Edition forward routing instance ID.
+	// The Enterprise Edition transit router instance ID used for forward and routing.
 	//
 	// example:
 	//
@@ -209,7 +209,7 @@ func (s *ListTransitRouterVbrAttachmentsRequest) Validate() error {
 type ListTransitRouterVbrAttachmentsRequestTag struct {
 	// The tag key of the resource.
 	//
-	// The tag key cannot be an empty string. The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// The tag key cannot be an empty string. It can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// You can specify up to 20 tag keys at a time.
 	//
@@ -219,9 +219,9 @@ type ListTransitRouterVbrAttachmentsRequestTag struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag value of the resource.
 	//
-	// The tag value can be an empty string or up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+	// The tag value can be an empty string or a string of up to 128 characters in length. It cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
-	// Each tag key corresponds to one tag value. You can specify up to 20 tag values at a time.
+	// Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
 	//
 	// example:
 	//

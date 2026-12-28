@@ -14,7 +14,7 @@ type iDeleteCenInterRegionTrafficQosQueueResponseBody interface {
 }
 
 type DeleteCenInterRegionTrafficQosQueueResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

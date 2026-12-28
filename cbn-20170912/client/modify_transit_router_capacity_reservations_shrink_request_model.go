@@ -26,21 +26,21 @@ type iModifyTransitRouterCapacityReservationsShrinkRequest interface {
 type ModifyTransitRouterCapacityReservationsShrinkRequest struct {
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can generate the token on your client to ensure that the token is unique across different requests. The client token only supports ASCII characters.
+	// You can generate the token value on your client and ensure that the value is unique across different requests. The client token can contain only ASCII characters.
 	//
-	// > If you do not specify this parameter, the system automatically uses the request ID of the API request as the client token. The request ID may be different for each API request.
+	// > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
 	//
 	// example:
 	//
 	// 02fb3da4-130e-11e9-8e44-001****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The deployment set information for the capacity reservation.
+	// The deployment sets specified for the capacity reservation.
 	DeploymentSetsShrink *string `json:"DeploymentSets,omitempty" xml:"DeploymentSets,omitempty"`
-	// The reserved capacity for each zone in the capacity reservation.
+	// The reserved capacity information for each zone.
 	MinimumTransitRouterCapacitiesShrink *string `json:"MinimumTransitRouterCapacities,omitempty" xml:"MinimumTransitRouterCapacities,omitempty"`
-	// Cancels capacity reservations.
+	// The capacity reservations to be canceled.
 	ResetCapacityReservationsShrink *string `json:"ResetCapacityReservations,omitempty" xml:"ResetCapacityReservations,omitempty"`
-	// The ID of the transit router instance for forward routing.
+	// The transit router instance ID.
 	//
 	// This parameter is required.
 	//

@@ -16,7 +16,7 @@ type iCreateTransitRouterEcrAttachmentResponseBody interface {
 }
 
 type CreateTransitRouterEcrAttachmentResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

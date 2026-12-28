@@ -28,7 +28,7 @@ type DisassociateTransitRouterPolicyTableRequest struct {
 	AssociationId *string `json:"AssociationId,omitempty" xml:"AssociationId,omitempty"`
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
+	// You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
 	//
 	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request may be different.
 	//
@@ -36,11 +36,11 @@ type DisassociateTransitRouterPolicyTableRequest struct {
 	//
 	// 123e4567-e89b-12d3-a456-42665544****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to perform a dry run before sending the request. The dry run includes permission and instance status checks. Valid values:
+	// Specifies whether to perform a dry run on the request. A dry run includes checks on permissions and instance status. Valid values:
 	//
-	// - **false*	- (default): sends a normal request. After the request passes the dry run, the network instance connection is disassociated from the transit router policy table.
+	// - **false*	- (default): sends a normal request. After the request passes the check, the transit router policy table association is disassociated.
 	//
-	// - **true**: performs a dry run without sending the request. The system checks whether required parameters are specified and validates the request format. If the request fails the dry run, an error is returned. If the request passes the dry run, the request ID is returned.
+	// - **true**: sends a dry run request. The system only checks the request and does not disassociate the transit router policy table association. The system checks items such as whether required parameters are specified and the request format. If the request fails the check, an error is returned. If the request passes the check, the corresponding request ID is returned.
 	//
 	// example:
 	//

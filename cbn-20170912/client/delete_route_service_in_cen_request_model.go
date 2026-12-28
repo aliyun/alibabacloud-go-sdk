@@ -30,7 +30,7 @@ type iDeleteRouteServiceInCenRequest interface {
 }
 
 type DeleteRouteServiceInCenRequest struct {
-	// The region ID from which the Alibaba Cloud service is accessed.
+	// The region ID from which the cloud service is accessed.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type DeleteRouteServiceInCenRequest struct {
 	//
 	// cn-hangzhou
 	AccessRegionId *string `json:"AccessRegionId,omitempty" xml:"AccessRegionId,omitempty"`
-	// The ID of the Cloud Enterprise Network (CEN) instance.
+	// The Cloud Enterprise Network (CEN) instance ID.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type DeleteRouteServiceInCenRequest struct {
 	//
 	// cen-7qthudw0ll6jmc****
 	CenId *string `json:"CenId,omitempty" xml:"CenId,omitempty"`
-	// The IP address or CIDR block of the Alibaba Cloud service.
+	// The IP address or CIDR block of the cloud service.
 	//
 	// This parameter is required.
 	//
@@ -54,9 +54,7 @@ type DeleteRouteServiceInCenRequest struct {
 	//
 	// 100.118.28.0/24
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The region ID of the Alibaba Cloud service.
-	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+	// The region ID of the cloud service. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +62,7 @@ type DeleteRouteServiceInCenRequest struct {
 	//
 	// cn-hangzhou
 	HostRegionId *string `json:"HostRegionId,omitempty" xml:"HostRegionId,omitempty"`
-	// The ID of the VPC that is associated with the Alibaba Cloud service.
+	// The VPC-connected instance ID associated with the cloud service.
 	//
 	// example:
 	//

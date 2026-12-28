@@ -34,7 +34,7 @@ type iDescribeCenBandwidthPackagesRequest interface {
 }
 
 type DescribeCenBandwidthPackagesRequest struct {
-	// The filter conditions.
+	// The filter information.
 	Filter []*DescribeCenBandwidthPackagesRequestFilter `json:"Filter,omitempty" xml:"Filter,omitempty" type:"Repeated"`
 	// Specifies whether to include renewal data. Valid values:
 	//
@@ -46,11 +46,11 @@ type DescribeCenBandwidthPackagesRequest struct {
 	//
 	// true
 	IncludeReservationData *bool `json:"IncludeReservationData,omitempty" xml:"IncludeReservationData,omitempty"`
-	// The logical relationship between filter conditions. Valid values:
+	// The relationship between filter conditions. Valid values:
 	//
-	// - **false*	- (default): The filter conditions have an **AND*	- relationship. A match occurs only when all filter conditions are met.
+	// - **false*	- (default): The relationship between filter conditions is **AND**. A result is considered a match only if it meets all filter conditions.
 	//
-	// - **true**: The filter conditions have an **OR*	- relationship. A match occurs when any of the filter conditions is met.
+	// - **true**: The relationship between filter conditions is **OR**. A result is considered a match if it meets any of the filter conditions.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type DescribeCenBandwidthPackagesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for a paged query. Maximum value: **50**. Default value: **10**.
+	// The number of entries per page in a paged query. Maximum value: **50**. Default value: **10**.
 	//
 	// example:
 	//
@@ -78,9 +78,7 @@ type DescribeCenBandwidthPackagesRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The list of tag information.
-	//
-	// You can specify up to 20 tags at a time.
+	// The list of tag information. You can specify up to 20 tags at a time.
 	Tag []*DescribeCenBandwidthPackagesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -214,17 +212,15 @@ func (s *DescribeCenBandwidthPackagesRequest) Validate() error {
 }
 
 type DescribeCenBandwidthPackagesRequestFilter struct {
-	// The filter condition.
-	//
-	// You can use filter conditions to filter the bandwidth plan instances to be viewed. The system supports the following filter conditions:
+	// The filter condition. You can use filter conditions to filter the bandwidth plan instances to view. The system supports the following filter conditions:
 	//
 	// - **CenId**: The ID of the Cloud Enterprise Network (CEN) instance.
 	//
 	// - **Status**: The status of the bandwidth plan instance. Valid values:
 	//
-	//     - **Idle**: Unbound.
+	//     - **Idle**: Not associated.
 	//
-	//     - **InUse**: Bound.
+	//     - **InUse**: Associated.
 	//
 	// - **CenBandwidthPackageId**: The ID of the bandwidth plan.
 	//
@@ -236,11 +232,11 @@ type DescribeCenBandwidthPackagesRequestFilter struct {
 	//
 	// CenId
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The filter value specified based on **Key**. You can specify multiple filter values for a single **Key**. The filter values have an **OR*	- relationship. A match occurs when any of the filter values is met.
+	// The filter value specified based on **Key**. A single **Key*	- supports multiple filter values. The relationship between multiple filter values is **OR**. If a value matches any of the filter values, the filter condition is met.
 	//
 	// example:
 	//
-	// Idle
+	// ["cen-xxjsjfkffkfkfjkf****"]
 	Value []*string `json:"Value,omitempty" xml:"Value,omitempty" type:"Repeated"`
 }
 
@@ -275,21 +271,13 @@ func (s *DescribeCenBandwidthPackagesRequestFilter) Validate() error {
 }
 
 type DescribeCenBandwidthPackagesRequestTag struct {
-	// The tag key of the resource.
-	//
-	// This parameter cannot be an empty string once specified. It can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`, or contain `http://` or `https://`.
-	//
-	// You can specify up to 20 tag keys at a time.
+	// The tag key of the resource. If this parameter is specified, it cannot be an empty string. The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`. You can specify up to 20 tag keys at a time.
 	//
 	// example:
 	//
 	// TagKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the resource.
-	//
-	// The tag value can be empty or a string of up to 128 characters. It cannot start with `aliyun` or `acs:`, or contain `http://` or `https://`.
-	//
-	// Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
+	// The tag value of the resource. The tag value can be empty or a string of up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`. Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
 	//
 	// example:
 	//

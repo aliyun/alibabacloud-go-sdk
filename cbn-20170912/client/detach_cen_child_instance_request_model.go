@@ -60,7 +60,9 @@ type DetachCenChildInstanceRequest struct {
 	//
 	// 1699000000000000
 	ChildInstanceOwnerId *int64 `json:"ChildInstanceOwnerId,omitempty" xml:"ChildInstanceOwnerId,omitempty"`
-	// The region ID of the network instance. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+	// The region ID of the network instance.
+	//
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -70,11 +72,11 @@ type DetachCenChildInstanceRequest struct {
 	ChildInstanceRegionId *string `json:"ChildInstanceRegionId,omitempty" xml:"ChildInstanceRegionId,omitempty"`
 	// The type of the network instance. Valid values:
 	//
-	// - **VPC**: virtual private cloud (VPC).
+	// - **VPC**: VPC.
 	//
-	// - **VBR**: virtual border router (VBR).
+	// - **VBR**: VBR.
 	//
-	// - **CCN**: Cloud Connect Network (CCN).
+	// - **CCN**: Cloud Connect Network.
 	//
 	// This parameter is required.
 	//

@@ -22,15 +22,15 @@ type iDescribeTransitRouterPolicyTableAssociationsResponseBody interface {
 }
 
 type DescribeTransitRouterPolicyTableAssociationsResponseBody struct {
-	// The associate relationships between the policy routing table and network connectivity instances.
+	// The associate relationships between the policy route table and network connectivity instances.
 	Associations []*DescribeTransitRouterPolicyTableAssociationsResponseBodyAssociations `json:"Associations,omitempty" xml:"Associations,omitempty" type:"Repeated"`
-	// The number of entries returned per page.
+	// The number of entries returned per page in a paged query.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query.
+	// The token for the next query in a paged query.
 	//
 	// example:
 	//
@@ -129,7 +129,7 @@ type DescribeTransitRouterPolicyTableAssociationsResponseBodyAssociations struct
 	//
 	// tr-attach-123qsrads
 	AttachmentId *string `json:"AttachmentId,omitempty" xml:"AttachmentId,omitempty"`
-	// The policy routing table instance ID.
+	// The instance ID of the policy route table.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iDeleteTransitRouterPolicyBasedRouteResponseBody interface {
 }
 
 type DeleteTransitRouterPolicyBasedRouteResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

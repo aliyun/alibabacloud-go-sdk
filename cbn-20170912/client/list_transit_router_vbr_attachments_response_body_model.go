@@ -28,11 +28,11 @@ type ListTransitRouterVbrAttachmentsResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that determines the start point of the query. Valid values:
+	// The token that is used to retrieve the next page of results. Valid values:
 	//
-	// - If this is the first query or no subsequent query is to be sent, you do not need to specify this parameter.
+	// - If this is your first request or no subsequent request is required, you do not need to specify this parameter.
 	//
-	// - If a subsequent query is to be sent, set the value to the NextToken value returned by the previous API call.
+	// - If a subsequent request is required, set the value to the NextToken value returned from the previous API call.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListTransitRouterVbrAttachmentsResponseBody struct {
 	//
 	// F42D9616-29EB-4E75-8CA8-9654D4E07501
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -121,17 +121,17 @@ func (s *ListTransitRouterVbrAttachmentsResponseBody) Validate() error {
 }
 
 type ListTransitRouterVbrAttachmentsResponseBodyTransitRouterAttachments struct {
-	// Indicates whether the Enterprise Edition forward routing automatically publishes route entries to the VBR instance. Valid values:
+	// Specifies whether the Enterprise Edition transit router used for forward and routing will automatically publish route entry to the VBR instance. Valid values:
 	//
-	// - **false**: The Enterprise Edition forward routing does not automatically publish route entries to the VBR instance.
+	// - **false**: No.
 	//
-	// - **true**: The Enterprise Edition forward routing automatically publishes route entries to the VBR instance.
+	// - **true**: Yes.
 	//
 	// example:
 	//
 	// false
 	AutoPublishRouteEnabled *bool `json:"AutoPublishRouteEnabled,omitempty" xml:"AutoPublishRouteEnabled,omitempty"`
-	// The CEN instance ID.
+	// The Cloud Enterprise Network (CEN) instance ID.
 	//
 	// example:
 	//
@@ -139,27 +139,29 @@ type ListTransitRouterVbrAttachmentsResponseBodyTransitRouterAttachments struct 
 	CenId *string `json:"CenId,omitempty" xml:"CenId,omitempty"`
 	// The time when the VBR connection was created.
 	//
-	// The time is displayed in the ISO 8601 standard in UTC. Format: YYYY-MM-DDThh:mmZ.
+	// The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2021-06-15T15:20Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The cloud service that manages the VBR connection. This parameter is returned only when the VBR connection is managed by a cloud service. The standard code of the cloud service is returned. If the VBR connection is managed by you, this parameter is not returned.
+	// The cloud service that manages the VBR connection. This parameter is returned and set to the standard code of the cloud service only when the VBR connection is managed by a cloud service. If you manage the VBR connection yourself, this parameter is not returned.
+	//
+	// example:
+	//
+	// tr
 	ManagedService *string `json:"ManagedService,omitempty" xml:"ManagedService,omitempty"`
 	// The payer of the network instance. Valid values:
 	//
-	// - **PayByCenOwner**: The connection fee and data processing fee of the VBR instance are paid by the account to which the transit router instance belongs.
+	// - **PayByCenOwner**: The connection fee and data transfer fee of the VBR instance are paid by the account to which the transit router instance belongs.
 	//
-	// - **PayByResourceOwner**: The connection fee and data processing fee of the VBR instance are paid by the account to which the VBR instance belongs.
+	// - **PayByResourceOwner**: The connection fee and data transfer fee of the VBR instance are paid by the account to which the VBR instance belongs.
 	//
 	// example:
 	//
 	// PayByCenOwner
 	OrderType *string `json:"OrderType,omitempty" xml:"OrderType,omitempty"`
-	// The type of resource to which the connection belongs.
-	//
-	// The value is **VBR**, which indicates a virtual border router instance.
+	// The resource type of the connection. Only **VBR*	- is returned, which indicates a virtual border router instance.
 	//
 	// example:
 	//
@@ -167,11 +169,11 @@ type ListTransitRouterVbrAttachmentsResponseBodyTransitRouterAttachments struct 
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 	// The status of the VBR connection. Valid values:
 	//
-	// - **Attached**: The VBR connection is attached.
+	// - **Attached**: The VBR is attached.
 	//
-	// - **Attaching**: The VBR connection is being attached.
+	// - **Attaching**: The VBR is being attached.
 	//
-	// - **Detaching**: The VBR connection is being detached.
+	// - **Detaching**: The VBR is being detached.
 	//
 	// example:
 	//
@@ -197,7 +199,7 @@ type ListTransitRouterVbrAttachmentsResponseBodyTransitRouterAttachments struct 
 	//
 	// testa
 	TransitRouterAttachmentName *string `json:"TransitRouterAttachmentName,omitempty" xml:"TransitRouterAttachmentName,omitempty"`
-	// The Enterprise Edition forward routing instance ID.
+	// The Enterprise Edition transit router instance ID used for forward and routing.
 	//
 	// example:
 	//

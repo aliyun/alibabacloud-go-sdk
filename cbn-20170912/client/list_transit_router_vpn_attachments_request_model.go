@@ -34,17 +34,56 @@ type iListTransitRouterVpnAttachmentsRequest interface {
 }
 
 type ListTransitRouterVpnAttachmentsRequest struct {
-	CenId                     *string                                      `json:"CenId,omitempty" xml:"CenId,omitempty"`
-	MaxResults                *int32                                       `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	NextToken                 *string                                      `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	OwnerAccount              *string                                      `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
-	OwnerId                   *int64                                       `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	RegionId                  *string                                      `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	ResourceOwnerAccount      *string                                      `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	ResourceOwnerId           *int64                                       `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	Tag                       []*ListTransitRouterVpnAttachmentsRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	TransitRouterAttachmentId *string                                      `json:"TransitRouterAttachmentId,omitempty" xml:"TransitRouterAttachmentId,omitempty"`
-	TransitRouterId           *string                                      `json:"TransitRouterId,omitempty" xml:"TransitRouterId,omitempty"`
+	// The instance ID of the Cloud Enterprise Network (CEN).
+	//
+	// example:
+	//
+	// cen-rsgxs8ng2awen2****
+	CenId *string `json:"CenId,omitempty" xml:"CenId,omitempty"`
+	// The number of entries to return per page in a paging query. Default value: **20**.
+	//
+	// example:
+	//
+	// 20
+	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The token that determines whether a next query is required. Valid values:
+	//
+	// - If this is your first query or no next query is to be sent, ignore this parameter.
+	//
+	// - If a next query is to be sent, set the value to the NextToken value returned from the previous API call.
+	//
+	// example:
+	//
+	// FFmyTO70tTpLG6I3FmYAXGKPd****
+	NextToken    *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
+	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
+	// The region ID of the transit router.
+	//
+	// You can call the [DescribeChildInstanceRegions](https://help.aliyun.com/document_detail/132080.html) operation to query region IDs.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
+	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The tags of the CEN instance.
+	//
+	// You can query up to 20 tags at a time.
+	Tag []*ListTransitRouterVpnAttachmentsRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
+	// The ID of the VPN connection.
+	//
+	// example:
+	//
+	// tr-attach-a6p8voaodog5c0****
+	TransitRouterAttachmentId *string `json:"TransitRouterAttachmentId,omitempty" xml:"TransitRouterAttachmentId,omitempty"`
+	// The instance ID of the transit router, which is used to forward traffic and manage routing.
+	//
+	// example:
+	//
+	// tr-p0wm740vjnbaprv0m****
+	TransitRouterId *string `json:"TransitRouterId,omitempty" xml:"TransitRouterId,omitempty"`
 }
 
 func (s ListTransitRouterVpnAttachmentsRequest) String() string {
@@ -168,7 +207,25 @@ func (s *ListTransitRouterVpnAttachmentsRequest) Validate() error {
 }
 
 type ListTransitRouterVpnAttachmentsRequestTag struct {
-	Key   *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag key of the resource.
+	//
+	// The tag key cannot be an empty string. The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. The tag key cannot contain `http://` or `https://`.
+	//
+	// You can specify up to 20 tag keys at a time.
+	//
+	// example:
+	//
+	// tagtest
+	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value of the resource.
+	//
+	// The tag value can be an empty string or a string up to 128 characters in length. The tag value cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	//
+	// Each tag key corresponds to one tag value. You can specify up to 20 tag values at a time.
+	//
+	// example:
+	//
+	// value_A1
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

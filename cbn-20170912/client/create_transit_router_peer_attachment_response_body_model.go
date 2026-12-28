@@ -22,7 +22,7 @@ type CreateTransitRouterPeerAttachmentResponseBody struct {
 	//
 	// 59422BF5-BAAD-4CFD-9019-9557BD3ACFA3
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the inter-region connection.
+	// The ID of the cross-region connection.
 	//
 	// example:
 	//

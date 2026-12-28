@@ -23,13 +23,13 @@ type iDescribeCensResponseBody interface {
 
 type DescribeCensResponseBody struct {
 	Cens *DescribeCensResponseBodyCens `json:"Cens,omitempty" xml:"Cens,omitempty" type:"Struct"`
-	// The page number of the returned page.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned per page during paging in a paged query.
+	// The number of entries returned per page in a paging query.
 	//
 	// example:
 	//

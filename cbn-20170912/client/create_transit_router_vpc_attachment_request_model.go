@@ -50,23 +50,23 @@ type iCreateTransitRouterVpcAttachmentRequest interface {
 }
 
 type CreateTransitRouterVpcAttachmentRequest struct {
-	// Specifies whether the Enterprise Edition transit router automatically publishes route entries to the VPC instance.
+	// Specifies whether to allow the Enterprise Edition transit router to automatically publish routes to the VPC instance. Valid values:
 	//
-	// - **false*	- (default): does not automatically publish route entries.
+	// - **false*	- (default): no.
 	//
-	// - **true**: automatically publishes route entries.
+	// - **true**: yes.
 	//
 	// example:
 	//
 	// true
 	AutoPublishRouteEnabled *bool `json:"AutoPublishRouteEnabled,omitempty" xml:"AutoPublishRouteEnabled,omitempty"`
-	// The instance ID of the Cloud Enterprise Network (CEN).
+	// The Cloud Enterprise Network (CEN) instance ID.
 	//
 	// example:
 	//
 	// cen-j3jzhw1zpau2km****
 	CenId *string `json:"CenId,omitempty" xml:"CenId,omitempty"`
-	// The billing method. Default value: **POSTPAY**, which indicates the pay-as-you-go billing method.
+	// The billing method. Default value: **POSTPAY**, which specifies the pay-as-you-go billing method.
 	//
 	// example:
 	//
@@ -74,19 +74,19 @@ type CreateTransitRouterVpcAttachmentRequest struct {
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// Generate a unique value from your client for this parameter. ClientToken supports only ASCII characters.
+	// You can generate the value from your client. Make sure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.
 	//
-	// >If you do not specify this parameter, the system uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.
+	// > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.
 	//
 	// example:
 	//
 	// 02fb3da4-130e-11e9-8e44-001****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to perform a dry run on the request, including permission checks and instance status validation. Valid values:
+	// Specifies whether to perform a dry run on the request. The dry run includes checks on permissions and instance status. Valid values:
 	//
-	// - **false*	- (default): sends a normal request and creates a VPC after the check passes. Use this value to create a VPC.
+	// - **false*	- (default): sends a normal request. If the request passes the check, the system creates the VPC connection.
 	//
-	// - **true**: sends a dry run request for validation only without creating the VPC attachment. The check includes whether required parameters are specified and whether the request format is valid. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
+	// - **true**: sends a dry run request. The system only checks the request and does not create the VPC connection. The system checks whether required parameters are specified and whether the request format is valid. If the request fails the check, an error is returned. If the request passes the check, the DryRunOperation error code is returned.
 	//
 	// example:
 	//
@@ -96,9 +96,9 @@ type CreateTransitRouterVpcAttachmentRequest struct {
 	Options      *CreateTransitRouterVpcAttachmentRequestOptions `json:"Options,omitempty" xml:"Options,omitempty" type:"Struct"`
 	OwnerAccount *string                                         `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64                                          `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the region where the VPC instance is deployed.
+	// The region ID of the VPC instance.
 	//
-	// You can call [DescribeChildInstanceRegions](https://help.aliyun.com/document_detail/132080.html) to query region IDs.
+	// You can call the [DescribeChildInstanceRegions](https://help.aliyun.com/document_detail/132080.html) operation to query the region ID.
 	//
 	// example:
 	//
@@ -110,31 +110,35 @@ type CreateTransitRouterVpcAttachmentRequest struct {
 	//
 	// You can specify up to 20 tags at a time.
 	Tag []*CreateTransitRouterVpcAttachmentRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The description of the VPC attachment.
+	// The description of the VPC connection.
 	//
-	// The description can be left empty or can contain 1 to 256 characters. It cannot start with http:// or https://.
+	// The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.
 	//
 	// example:
 	//
 	// testname
 	TransitRouterAttachmentDescription *string `json:"TransitRouterAttachmentDescription,omitempty" xml:"TransitRouterAttachmentDescription,omitempty"`
-	// The name of the VPC attachment.
+	// The name of the VPC connection.
 	//
-	// The name can be left empty or can contain 1 to 128 characters. It cannot start with http:// or https://.
+	// The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.
 	//
 	// example:
 	//
 	// testname
 	TransitRouterAttachmentName *string `json:"TransitRouterAttachmentName,omitempty" xml:"TransitRouterAttachmentName,omitempty"`
-	// The instance ID of the Enterprise Edition transit router.
+	// The ID of the Enterprise Edition transit router instance.
 	//
 	// example:
 	//
 	// tr-bp1su1ytdxtataupl****
 	TransitRouterId *string `json:"TransitRouterId,omitempty" xml:"TransitRouterId,omitempty"`
-	// The list of feature attributes for the VPC attachment (to be deprecated — use the new Options parameter instead).
+	// The list of feature attributes for the VPC connection. This parameter is deprecated. Use the Options parameter instead.
+	//
+	// example:
+	//
+	// {"ipv6Support":"disable"}
 	TransitRouterVPCAttachmentOptions map[string]*string `json:"TransitRouterVPCAttachmentOptions,omitempty" xml:"TransitRouterVPCAttachmentOptions,omitempty"`
-	// The instance ID of the VPC.
+	// The ID of the VPC instance.
 	//
 	// This parameter is required.
 	//
@@ -142,17 +146,17 @@ type CreateTransitRouterVpcAttachmentRequest struct {
 	//
 	// vpc-bp1kbjcre9vtsebo1****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The ID of the Alibaba Cloud account to which the VPC instance belongs. The default value is the ID of the current logon Alibaba Cloud account.
+	// The ID of the Alibaba Cloud account to which the VPC instance belongs. The default value is the ID of the current Alibaba Cloud account.
 	//
-	// > This parameter is required if you want to attach a network instance that belongs to a different account.
+	// > If you want to attach a network instance that belongs to another Alibaba Cloud account, this parameter is required.
 	//
 	// example:
 	//
 	// 1250123456123456
 	VpcOwnerId *int64 `json:"VpcOwnerId,omitempty" xml:"VpcOwnerId,omitempty"`
-	// Select a vSwitch instance in a zone supported by the Enterprise Edition transit router.
+	// Select a vSwitch in a zone supported by the Enterprise Edition transit router.
 	//
-	// You can add up to 10 entries at a time.
+	// You can specify up to 10 zone mappings at a time.
 	//
 	// This parameter is required.
 	ZoneMappings []*CreateTransitRouterVpcAttachmentRequestZoneMappings `json:"ZoneMappings,omitempty" xml:"ZoneMappings,omitempty" type:"Repeated"`
@@ -365,21 +369,21 @@ func (s *CreateTransitRouterVpcAttachmentRequest) Validate() error {
 }
 
 type CreateTransitRouterVpcAttachmentRequestOptions struct {
-	// Specifies whether to enable the network appliance traffic redirection mode.
+	// Specifies whether to enable the appliance mode. Valid values:
 	//
-	// - **disable*	- (default): disabled.
+	// - **disable*	- (default): no.
 	//
-	// - **enable**: enabled.
+	// - **enable**: yes.
 	//
 	// example:
 	//
 	// enable
 	ApplianceModeSupport *string `json:"ApplianceModeSupport,omitempty" xml:"ApplianceModeSupport,omitempty"`
-	// Specifies whether to enable IPv6 support.
+	// Specifies whether to support IPv6. Valid values:
 	//
-	// - **disable*	- (default): disabled.
+	// - **disable*	- (default): no.
 	//
-	// - **enable**: enabled.
+	// - **enable**: yes.
 	//
 	// example:
 	//
@@ -420,7 +424,7 @@ func (s *CreateTransitRouterVpcAttachmentRequestOptions) Validate() error {
 type CreateTransitRouterVpcAttachmentRequestTag struct {
 	// The tag key of the resource.
 	//
-	// If this parameter is specified, it cannot be an empty string. The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// The tag key cannot be an empty string. It can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// You can specify up to 20 tag keys at a time.
 	//
@@ -430,9 +434,9 @@ type CreateTransitRouterVpcAttachmentRequestTag struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag value of the resource.
 	//
-	// If this parameter is specified, it cannot be empty. The tag value can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+	// The tag value cannot be empty. It can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
-	// Each tag key corresponds to one tag value. You can specify up to 20 tag key-value pairs at a time.
+	// Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
 	//
 	// example:
 	//
@@ -471,9 +475,9 @@ func (s *CreateTransitRouterVpcAttachmentRequestTag) Validate() error {
 }
 
 type CreateTransitRouterVpcAttachmentRequestZoneMappings struct {
-	// The vSwitch instance in a zone supported by the Enterprise Edition transit router.
+	// The ID of the vSwitch in a zone supported by the Enterprise Edition transit router.
 	//
-	// You can select vSwitch instances for up to 10 zones at a time.
+	// You can specify vSwitches for up to 10 zones at a time.
 	//
 	// This parameter is required.
 	//
@@ -481,11 +485,11 @@ type CreateTransitRouterVpcAttachmentRequestZoneMappings struct {
 	//
 	// vsw-bp1a214sbus8z3b54****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The ID of a zone supported by the Enterprise Edition transit router.
+	// The ID of the zone supported by the Enterprise Edition transit router.
 	//
-	// You can call [DescribeZones](https://help.aliyun.com/document_detail/36064.html) to query zone IDs.
+	// You can call the [DescribeZones](https://help.aliyun.com/document_detail/36064.html) operation to query the zone ID.
 	//
-	// You can select up to 10 zones at a time.
+	// You can specify up to 10 zones at a time.
 	//
 	// This parameter is required.
 	//

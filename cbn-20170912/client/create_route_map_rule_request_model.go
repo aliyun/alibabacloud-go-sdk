@@ -30,7 +30,7 @@ type iCreateRouteMapRuleRequest interface {
 type CreateRouteMapRuleRequest struct {
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can generate the value from your client and ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.
+	// You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.
 	//
 	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request may be different.
 	//
@@ -44,17 +44,17 @@ type CreateRouteMapRuleRequest struct {
 	//
 	// Matches production prefixes from on-prem and sets a higher local preference.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to perform a dry run of the request. Valid values:
+	// Specifies whether to only precheck the request. Valid values:
 	//
-	// - **true**: performs a dry run without creating the route map rule. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, an error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+	// - **true**: prechecks the request without creating the route map rule. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.
 	//
-	// - **false*	- (default): performs a normal request. If the request passes the dry run, the route map rule is created.
+	// - **false*	- (default): sends a normal request and creates the route map rule directly after the request passes the precheck.
 	//
 	// example:
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The match conditions of the route map rule. The system performs the actions defined in **SetActions*	- only when a route meets all the match conditions defined in this parameter.
+	// The match conditions of the route map rule. The system performs the actions defined in **SetActions*	- only after a route meets all the match conditions defined in this parameter.
 	MatchConditions *CreateRouteMapRuleRequestMatchConditions `json:"MatchConditions,omitempty" xml:"MatchConditions,omitempty" type:"Struct"`
 	// The name of the rule for easy identification. The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.
 	//
@@ -78,7 +78,7 @@ type CreateRouteMapRuleRequest struct {
 	//
 	// rm-0a1b2c3d4e5f6a7b8
 	RouteMapId *string `json:"RouteMapId,omitempty" xml:"RouteMapId,omitempty"`
-	// The actions to be performed for the route map rule. After a route meets all the match conditions defined in **MatchConditions**, the system processes the route based on the actions defined in this parameter.
+	// The actions to be performed by the route map rule. After a route meets all the match conditions defined in **MatchConditions**, the system processes the route according to the actions defined in this parameter.
 	SetActions *CreateRouteMapRuleRequestSetActions `json:"SetActions,omitempty" xml:"SetActions,omitempty" type:"Struct"`
 }
 
@@ -177,47 +177,47 @@ func (s *CreateRouteMapRuleRequest) Validate() error {
 }
 
 type CreateRouteMapRuleRequestMatchConditions struct {
-	// The route prefix list for fuzzy match. You can enter up to 64 IP address blocks.
+	// The list of route prefixes for fuzzy matching. You can enter up to 64 CIDR blocks.
 	//
 	// A match is successful if the route prefix in the match condition contains the route prefix of the matched route.
 	//
 	// For example, a policy defined with 10.0.0.0/8 can fuzzy match a route with 10.10.10.0/24.
 	//
-	// IP address blocks use the CIDR format and support IPv4 and IPv6.
+	// The CIDR blocks use the CIDR format and support IPv4 and IPv6.
 	//
 	// This parameter is mutually exclusive with **AddressPrefixesMatch*	- and cannot be specified at the same time.
 	AddressPrefixesInclude []*string `json:"AddressPrefixesInclude,omitempty" xml:"AddressPrefixesInclude,omitempty" type:"Repeated"`
-	// The route prefix list for exact match. You can enter up to 64 IP address blocks.
+	// The list of route prefixes for exact matching. You can enter up to 64 CIDR blocks.
 	//
-	// A match is successful only when the route prefix in the match condition is exactly the same as the route prefix of the matched route.
+	// A match is successful only if the route prefix in the match condition is exactly the same as the route prefix of the matched route.
 	//
 	// For example, a policy defined with 10.0.0.0/8 can only exactly match a route with 10.0.0.0/8.
 	//
-	// IP address blocks use the CIDR format and support IPv4 and IPv6.
+	// The CIDR blocks use the CIDR format and support IPv4 and IPv6.
 	//
 	// This parameter is mutually exclusive with **AddressPrefixesInclude*	- and cannot be specified at the same time.
 	AddressPrefixesMatch []*string `json:"AddressPrefixesMatch,omitempty" xml:"AddressPrefixesMatch,omitempty" type:"Repeated"`
 	// The list of AS paths for fuzzy match. You can enter up to 64 AS numbers.
 	//
-	// A route is considered matched if the AS path in the match condition overlaps with the AS path of the matched route.
+	// A match is successful if the AS path in the match condition overlaps with the AS path of the matched route.
 	//
 	// This parameter is mutually exclusive with **AsPathsMatch*	- and cannot be specified at the same time.
 	//
-	// > Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. This means only a list of AS numbers is supported, and sets and sublists are not supported.
+	// > Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. This means only a list of AS numbers is supported, and sets and sub-lists are not supported.
 	AsPathsInclude []*int64 `json:"AsPathsInclude,omitempty" xml:"AsPathsInclude,omitempty" type:"Repeated"`
 	// The list of AS paths for exact match. You can enter up to 64 AS numbers.
 	//
-	// A route is considered matched only when the AS path in the match condition is exactly the same as the AS path of the matched route.
+	// A match is successful only if the AS path in the match condition is exactly the same as the AS path of the matched route.
 	//
 	// This parameter is mutually exclusive with **AsPathsInclude*	- and cannot be specified at the same time.
 	//
-	// > Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. This means only a list of AS numbers is supported, and sets and sublists are not supported.
+	// > Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. This means only a list of AS numbers is supported, and sets and sub-lists are not supported.
 	AsPathsMatch []*int64 `json:"AsPathsMatch,omitempty" xml:"AsPathsMatch,omitempty" type:"Repeated"`
 	// The community set for fuzzy match. You can enter up to 64 communities.
 	//
-	// A route is considered matched if the community in the match condition overlaps with the community of the matched route.
+	// A match is successful if the community in the match condition overlaps with the community of the matched route.
 	//
-	// Each community is in the format of n:m, where n and m range from **1*	- to **65535**. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
+	// Each community is in the format of n:m, where n and m range from **1*	- to **65535**. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.
 	//
 	// This parameter is mutually exclusive with **CommunitySetMatch*	- and cannot be specified at the same time.
 	//
@@ -225,9 +225,9 @@ type CreateRouteMapRuleRequestMatchConditions struct {
 	CommunitySetInclude []*string `json:"CommunitySetInclude,omitempty" xml:"CommunitySetInclude,omitempty" type:"Repeated"`
 	// The community set for exact match. You can enter up to 64 communities.
 	//
-	// A route is considered matched only when the community in the match condition is exactly the same as the community of the matched route.
+	// A match is successful only if the community in the match condition is exactly the same as the community of the matched route.
 	//
-	// Each community is in the format of n:m, where n and m range from **1*	- to **65535**. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
+	// Each community is in the format of n:m, where n and m range from **1*	- to **65535**. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.
 	//
 	// This parameter is mutually exclusive with **CommunitySetInclude*	- and cannot be specified at the same time.
 	//
@@ -235,19 +235,19 @@ type CreateRouteMapRuleRequestMatchConditions struct {
 	CommunitySetMatch []*string `json:"CommunitySetMatch,omitempty" xml:"CommunitySetMatch,omitempty" type:"Repeated"`
 	// The list of destination instance IDs to be matched. You can enter the following types of instance IDs:
 	//
-	// - Virtual private cloud (VPC) instance IDs
+	// - Virtual Private Cloud (VPC) instance IDs
 	//
-	// - Virtual border router (VBR) instance IDs
+	// - Virtual Border Router (VBR) instance IDs
 	//
 	// You can enter up to 64 instance IDs.
 	//
 	// > The list of destination instance IDs takes effect only when the direction of the route map is outbound.
 	DestinationInstanceIds []*string `json:"DestinationInstanceIds,omitempty" xml:"DestinationInstanceIds,omitempty" type:"Repeated"`
-	// Specifies whether to use the reverse match mode for the list of destination instance IDs. Valid values:
+	// Specifies whether to use the exclusion match mode for the list of destination instance IDs. Valid values:
 	//
-	// - **false*	- (default): no. A route is matched if its destination instance ID is included in **DestinationInstanceIds.N**.
+	// - **false*	- (default): no. A match is successful if the destination instance ID carried in the route is included in **DestinationInstanceIds.N**.
 	//
-	// - **true**: yes. A route is matched if its destination instance ID is not included in **DestinationInstanceIds.N**.
+	// - **true**: yes. A match is successful if the destination instance ID carried in the route is not included in **DestinationInstanceIds.N**.
 	//
 	// example:
 	//
@@ -276,7 +276,7 @@ type CreateRouteMapRuleRequestMatchConditions struct {
 	//
 	// - **IPv6**: matches only IPv6 routes.
 	//
-	// If this parameter is left empty, all types of routes are matched.
+	// This parameter can be left empty, which indicates that all types of routes are matched.
 	//
 	// example:
 	//
@@ -294,18 +294,17 @@ type CreateRouteMapRuleRequestMatchConditions struct {
 	RouteTypes []*string `json:"RouteTypes,omitempty" xml:"RouteTypes,omitempty" type:"Repeated"`
 	// The list of source instance IDs to be matched. You can enter the following types of instance IDs:
 	//
-	// - Virtual private cloud (VPC) instance IDs
+	// - Virtual Private Cloud (VPC) instance IDs
 	//
-	// - Virtual border router (VBR) instance IDs
-	//
+	// - Virtual Border Router (VBR) instance IDs
 	//
 	// You can enter up to 64 instance IDs.
 	SourceInstanceIds []*string `json:"SourceInstanceIds,omitempty" xml:"SourceInstanceIds,omitempty" type:"Repeated"`
-	// Specifies whether to use the reverse match mode for the list of source instance IDs. Valid values:
+	// Specifies whether to use the exclusion match mode for the list of source instance IDs. Valid values:
 	//
-	// - **false*	- (default): no. A route is matched if its source instance ID is included in **SourceInstanceIds.N**.
+	// - **false*	- (default): no. A match is successful if the source instance ID carried in the route is included in **SourceInstanceIds.N**.
 	//
-	// - **true**: yes. A route is matched if its source instance ID is not included in **SourceInstanceIds.N**.
+	// - **true**: yes. A match is successful if the source instance ID carried in the route is not included in **SourceInstanceIds.N**.
 	//
 	// example:
 	//
@@ -501,21 +500,21 @@ func (s *CreateRouteMapRuleRequestMatchConditions) Validate() error {
 }
 
 type CreateRouteMapRuleRequestSetActions struct {
-	// The AS path to be prepended when the regional gateway receives a route or performs a publish route entry operation. You can enter up to 64 AS numbers.
+	// The AS path to be prepended when the regional gateway receives or publishes a route entry. You can enter up to 64 AS numbers.
 	//
 	// This parameter is mutually exclusive with **AsPathReplace*	- and cannot be specified at the same time.
 	//
-	// This parameter specifies the operation to execute after a route meets the match conditions.
+	// This parameter specifies the action to be executed after a route meets the match conditions.
 	AsPathPrepend []*int64 `json:"AsPathPrepend,omitempty" xml:"AsPathPrepend,omitempty" type:"Repeated"`
-	// The AS path to be replaced when the regional gateway receives a route or performs a publish route entry operation. The original AS path of the route is replaced with the list of AS numbers specified in this parameter. You can enter up to 64 AS numbers.
+	// The AS path to be replaced when the regional gateway receives or publishes a route entry. The original AS path of the route is replaced with the list of AS numbers specified in this parameter. You can enter up to 64 AS numbers.
 	//
 	// This parameter is mutually exclusive with **AsPathPrepend*	- and cannot be specified at the same time.
 	//
-	// This parameter specifies the operation to execute after a route meets the match conditions.
+	// This parameter specifies the action to be executed after a route meets the match conditions.
 	AsPathReplace []*int64 `json:"AsPathReplace,omitempty" xml:"AsPathReplace,omitempty" type:"Repeated"`
 	// The community set to be added to the route. You can enter up to 64 communities.
 	//
-	// Each community is in the format of n:m, where n and m range from **1*	- to **65535**. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
+	// Each community is in the format of n:m, where n and m range from **1*	- to **65535**. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.
 	//
 	// This parameter is mutually exclusive with **CommunityReplace*	- and cannot be specified at the same time.
 	//
@@ -525,7 +524,7 @@ type CreateRouteMapRuleRequestSetActions struct {
 	CommunityAdd []*string `json:"CommunityAdd,omitempty" xml:"CommunityAdd,omitempty" type:"Repeated"`
 	// The community set used to replace the original community of the route. You can enter up to 64 communities.
 	//
-	// Each community is in the format of n:m, where n and m range from **1*	- to **65535**. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
+	// Each community is in the format of n:m, where n and m range from **1*	- to **65535**. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.
 	//
 	// This parameter is mutually exclusive with **CommunityAdd*	- and cannot be specified at the same time.
 	//
@@ -535,7 +534,7 @@ type CreateRouteMapRuleRequestSetActions struct {
 	CommunityReplace []*string `json:"CommunityReplace,omitempty" xml:"CommunityReplace,omitempty" type:"Repeated"`
 	// Policy priority of the associated next route map rule.
 	//
-	// - You can set policy priority of the associated route map rule only when **RouteAction*	- is set to **Permit**. Only the permitted routes continue to match the associated next route map rule.
+	// - You can set policy priority of the associated policy only when **RouteAction*	- is set to **Permit**. Only the routes that are permitted continue to match the associated next route map rule.
 	//
 	// - Policy priority of the associated next route map rule must be lower than policy priority of the current route map rule.
 	//
@@ -543,11 +542,11 @@ type CreateRouteMapRuleRequestSetActions struct {
 	//
 	// 1
 	NextPriority *int64 `json:"NextPriority,omitempty" xml:"NextPriority,omitempty"`
-	// The policy action to be performed after all conditions are matched. Valid values:
+	// The policy action after all conditions are met. Valid values:
 	//
-	// - **Permit**: permits the matched routes.
+	// - **Permit**: permits the matched routes to pass.
 	//
-	// - **Deny**: denies the matched routes.
+	// - **Deny**: denies the matched routes from passing.
 	//
 	// example:
 	//

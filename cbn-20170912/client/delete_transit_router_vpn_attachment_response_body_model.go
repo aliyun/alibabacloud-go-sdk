@@ -14,6 +14,11 @@ type iDeleteTransitRouterVpnAttachmentResponseBody interface {
 }
 
 type DeleteTransitRouterVpnAttachmentResponseBody struct {
+	// The ID of the request.
+	//
+	// example:
+	//
+	// FA43C571-E88B-56C0-8FF8-5646D9B96297
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

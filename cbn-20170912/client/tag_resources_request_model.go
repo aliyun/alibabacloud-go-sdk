@@ -30,7 +30,9 @@ type iTagResourcesRequest interface {
 type TagResourcesRequest struct {
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the resource. This parameter is not required when the resource type is Cen or BandwidthPackage, but is required for other resource types.
+	// The region ID of the resource.
+	//
+	// This parameter is not required when the resource type is Cen or BandwidthPackage. It is required for all other resource types.
 	//
 	// example:
 	//
@@ -42,31 +44,31 @@ type TagResourcesRequest struct {
 	//
 	// example:
 	//
-	// cen-7qthudw0ll6jmc****
+	// ["cen-pfa6ugf3xl0qsd****"]
 	ResourceId           []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// **Cen**: CEN instance.
+	// **Cen**: CEN instance
 	//
-	// **BandwidthPackage**: bandwidth plan instance.
+	// **BandwidthPackage**: bandwidth plan instance
 	//
-	// **TransitRouter**: transit router instance.
+	// **TransitRouter**: transit router instance
 	//
-	// **TransitRouterVpcAttachment**: VPC connection instance.
+	// **TransitRouterVpcAttachment**: VPC connection instance
 	//
-	// **TransitRouterVbrAttachment**: VBR connection instance.
+	// **TransitRouterVbrAttachment**: VBR connection instance
 	//
-	// **TransitRouterPeerAttachment**: cross-region connection instance.
+	// **TransitRouterPeerAttachment**: inter-region connection instance
 	//
-	// **TransitRouterVpnAttachment**: VPN connection instance.
+	// **TransitRouterVpnAttachment**: VPN connection instance
 	//
-	// **TransitRouterRouteTable**: route table instance.
+	// **TransitRouterRouteTable**: route table instance
 	//
-	// **Flowlog**: flow log instance.
+	// **Flowlog**: flow log instance
 	//
-	// **TransitRouterMulticastDomain**: multicast domain instance.
+	// **TransitRouterMulticastDomain**: multicast domain instance
 	//
 	// This parameter is required.
 	//
@@ -174,13 +176,21 @@ func (s *TagResourcesRequest) Validate() error {
 }
 
 type TagResourcesRequestTag struct {
-	// The tag key. You can specify multiple tag keys. Valid values of **N**: **1*	- to **20**. The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag key.
+	//
+	// You can specify multiple tag keys. Valid values of **N**: **1*	- to **20**.
+	//
+	// The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// TagKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. Each tag key corresponds to a tag value. Valid values of **N**: **1*	- to **20**. The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag value.
+	//
+	// Each tag key corresponds to a tag value. Valid values of **N**: **1*	- to **20**.
+	//
+	// The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

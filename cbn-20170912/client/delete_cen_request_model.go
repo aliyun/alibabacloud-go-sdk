@@ -22,7 +22,7 @@ type iDeleteCenRequest interface {
 }
 
 type DeleteCenRequest struct {
-	// The instance ID of the CEN instance.
+	// The CEN instance ID.
 	//
 	// This parameter is required.
 	//

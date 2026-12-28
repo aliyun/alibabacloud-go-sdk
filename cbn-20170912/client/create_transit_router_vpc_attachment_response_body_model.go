@@ -16,13 +16,13 @@ type iCreateTransitRouterVpcAttachmentResponseBody interface {
 }
 
 type CreateTransitRouterVpcAttachmentResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// C087A369-82B9-43EF-91F4-4B63A9C6E6B6
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the VPC attachment.
+	// The ID of the VPC connection.
 	//
 	// example:
 	//

@@ -34,7 +34,7 @@ type iDescribeRouteConflictRequest interface {
 }
 
 type DescribeRouteConflictRequest struct {
-	// The instance ID of the network instance to query.
+	// The ID of the network instance to query.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type DescribeRouteConflictRequest struct {
 	//
 	// ccn-cn-shanghai
 	ChildInstanceRegionId *string `json:"ChildInstanceRegionId,omitempty" xml:"ChildInstanceRegionId,omitempty"`
-	// The route table ID of the network instance to query.
+	// The ID of the route table of the network instance to query.
 	//
 	// This parameter is required.
 	//
@@ -62,11 +62,11 @@ type DescribeRouteConflictRequest struct {
 	ChildInstanceRouteTableId *string `json:"ChildInstanceRouteTableId,omitempty" xml:"ChildInstanceRouteTableId,omitempty"`
 	// The type of the network instance. Valid values:
 	//
-	// - **VPC**: VPC.
+	// - **VPC**: virtual private cloud (VPC).
 	//
-	// - **VBR**: VBR.
+	// - **VBR**: virtual border router (VBR).
 	//
-	// - **CCN**: Cloud Connect Network.
+	// - **CCN**: Cloud Connect Network (CCN).
 	//
 	// This parameter is required.
 	//
@@ -88,7 +88,7 @@ type DescribeRouteConflictRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return per page in a paged query. This parameter is used for paging. Default value: **10**. Valid values: **1*	- to **50**.
+	// The number of entries to return on each page. Default value: **10**. Valid values: **1*	- to **50**.
 	//
 	// example:
 	//

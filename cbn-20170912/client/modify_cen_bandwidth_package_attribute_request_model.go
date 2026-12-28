@@ -36,15 +36,15 @@ type ModifyCenBandwidthPackageAttributeRequest struct {
 	CenBandwidthPackageId *string `json:"CenBandwidthPackageId,omitempty" xml:"CenBandwidthPackageId,omitempty"`
 	// The new description of the bandwidth plan instance.
 	//
-	// The description can be empty or 1 to 256 characters in length and cannot start with http:// or https://.
+	// The description can be empty or 1 to 256 characters in length. It cannot start with http:// or https://.
 	//
 	// example:
 	//
-	// Bandwidth package
+	// Bandwidth plan
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The new name of the bandwidth plan instance.
 	//
-	// The name can be empty or 1 to 128 characters in length and cannot start with http:// or https://.
+	// The name can be empty or 1 to 128 characters in length. It cannot start with http:// or https://.
 	//
 	// example:
 	//

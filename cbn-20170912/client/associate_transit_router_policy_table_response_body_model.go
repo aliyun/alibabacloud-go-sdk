@@ -22,7 +22,7 @@ type AssociateTransitRouterPolicyTableResponseBody struct {
 	//
 	// pta-123asfzc
 	AssociationId *string `json:"AssociationId,omitempty" xml:"AssociationId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

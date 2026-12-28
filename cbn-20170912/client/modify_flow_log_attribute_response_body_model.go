@@ -16,17 +16,17 @@ type iModifyFlowLogAttributeResponseBody interface {
 }
 
 type ModifyFlowLogAttributeResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 9A411874-2EC8-4633-9D30-9012DCE89DD1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful.
+	// Indicates whether the call was successful.
 	//
-	// - **true**: successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

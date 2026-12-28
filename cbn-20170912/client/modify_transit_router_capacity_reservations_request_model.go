@@ -26,21 +26,21 @@ type iModifyTransitRouterCapacityReservationsRequest interface {
 type ModifyTransitRouterCapacityReservationsRequest struct {
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can generate the token on your client to ensure that the token is unique across different requests. The client token only supports ASCII characters.
+	// You can generate the token value on your client and ensure that the value is unique across different requests. The client token can contain only ASCII characters.
 	//
-	// > If you do not specify this parameter, the system automatically uses the request ID of the API request as the client token. The request ID may be different for each API request.
+	// > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
 	//
 	// example:
 	//
 	// 02fb3da4-130e-11e9-8e44-001****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The deployment set information for the capacity reservation.
+	// The deployment sets specified for the capacity reservation.
 	DeploymentSets []*ModifyTransitRouterCapacityReservationsRequestDeploymentSets `json:"DeploymentSets,omitempty" xml:"DeploymentSets,omitempty" type:"Repeated"`
-	// The reserved capacity for each zone in the capacity reservation.
+	// The reserved capacity information for each zone.
 	MinimumTransitRouterCapacities []*ModifyTransitRouterCapacityReservationsRequestMinimumTransitRouterCapacities `json:"MinimumTransitRouterCapacities,omitempty" xml:"MinimumTransitRouterCapacities,omitempty" type:"Repeated"`
-	// Cancels capacity reservations.
+	// The capacity reservations to be canceled.
 	ResetCapacityReservations []*ModifyTransitRouterCapacityReservationsRequestResetCapacityReservations `json:"ResetCapacityReservations,omitempty" xml:"ResetCapacityReservations,omitempty" type:"Repeated"`
-	// The ID of the transit router instance for forward routing.
+	// The transit router instance ID.
 	//
 	// This parameter is required.
 	//
@@ -145,7 +145,7 @@ func (s *ModifyTransitRouterCapacityReservationsRequest) Validate() error {
 }
 
 type ModifyTransitRouterCapacityReservationsRequestDeploymentSets struct {
-	// The ID of the deployment set instance used.
+	// The deployment set instance ID used.
 	//
 	// example:
 	//
@@ -153,7 +153,7 @@ type ModifyTransitRouterCapacityReservationsRequestDeploymentSets struct {
 	DeploymentSetID *string `json:"DeploymentSetID,omitempty" xml:"DeploymentSetID,omitempty"`
 	// The zone for which to modify the deployment set of the capacity reservation.
 	//
-	// - To cancel the deployment set, specify the zone and leave the deployment set ID empty.
+	// - To remove the deployment set, specify the zone and leave the deployment set ID empty.
 	//
 	// example:
 	//
@@ -192,9 +192,9 @@ func (s *ModifyTransitRouterCapacityReservationsRequestDeploymentSets) Validate(
 }
 
 type ModifyTransitRouterCapacityReservationsRequestMinimumTransitRouterCapacities struct {
-	// The reserved capacity for the specified zone.
+	// The reserved capacity information for the specified zone.
 	DataProcessGbps *ModifyTransitRouterCapacityReservationsRequestMinimumTransitRouterCapacitiesDataProcessGbps `json:"DataProcessGbps,omitempty" xml:"DataProcessGbps,omitempty" type:"Struct"`
-	// The ID of the zone.
+	// The zone ID for the capacity reservation.
 	//
 	// example:
 	//

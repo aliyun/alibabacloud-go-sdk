@@ -30,13 +30,13 @@ type iUntagResourcesRequest interface {
 }
 
 type UntagResourcesRequest struct {
-	// Specifies whether to remove all tags. Valid values:
+	// Specifies whether to delete all tags. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false*	- (default): no.
+	// - **false**: No. This is the default value.
 	//
-	// > This parameter takes effect only when **TagKey.N*	- is left empty.
+	// > This parameter takes effect only when **TagKey.N*	- is empty.
 	//
 	// example:
 	//
@@ -46,19 +46,19 @@ type UntagResourcesRequest struct {
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The region ID of the resource.
 	//
-	// This parameter is not required when the resource type is Cen or BandwidthPackage. This parameter is required for other resource types.
+	// This parameter is not required when the resource type is Cen or BandwidthPackage. It is required for other resource types.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource ID. **N*	- ranges from **1*	- to **50**.
+	// The resource ID. Valid values of **N*	- are **1*	- to **50**.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// cen-7qthudw0ll6jmc****
+	// ["cen-7qthudw0ll6jmc****"]
 	ResourceId           []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
@@ -74,7 +74,7 @@ type UntagResourcesRequest struct {
 	//
 	// **TransitRouterVbrAttachment**: VBR connection instance.
 	//
-	// **TransitRouterPeerAttachment**: cross-region connection instance.
+	// **TransitRouterPeerAttachment**: inter-region connection instance.
 	//
 	// **TransitRouterVpnAttachment**: VPN connection instance.
 	//
@@ -94,11 +94,11 @@ type UntagResourcesRequest struct {
 	//
 	// A tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
-	// If you specify multiple tag keys, they are evaluated by using the **OR*	- logical operator. **N*	- ranges from **1*	- to **20**.
+	// If you specify multiple tag keys, the relationship between them is **OR**. Valid values of **N**: **1*	- to **20**.
 	//
 	// example:
 	//
-	// FinanceDept
+	// ["Name"]
 	TagKey []*string `json:"TagKey,omitempty" xml:"TagKey,omitempty" type:"Repeated"`
 }
 

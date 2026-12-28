@@ -123,9 +123,9 @@ func (s *ListTransitRouterPeerAttachmentsResponseBody) Validate() error {
 type ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachments struct {
 	// Specifies whether the Enterprise Edition transit router automatically advertises routes of the inter-region connection to the peer region. Valid values:
 	//
-	// - **false*	- (default): no.
+	// - **false*	- (default): No.
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
 	// example:
 	//
@@ -133,7 +133,8 @@ type ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachments struct
 	AutoPublishRouteEnabled *bool `json:"AutoPublishRouteEnabled,omitempty" xml:"AutoPublishRouteEnabled,omitempty"`
 	// The bandwidth of the inter-region connection. Unit: Mbit/s.
 	//
-	// - If **BandwidthType*	- is set to **BandwidthPackage**, this parameter indicates the bandwidth available for the inter-region connection.
+	//
+	// - If **BandwidthType*	- is set to **BandwidthPackage**, this parameter indicates the bandwidth that is available for the inter-region connection.
 	//
 	// - If **BandwidthType*	- is set to **DataTransfer**, this parameter indicates the bandwidth limit of the inter-region connection.
 	//
@@ -145,7 +146,7 @@ type ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachments struct
 	//
 	// - **BandwidthPackage**: Bandwidth is allocated from a bandwidth plan.
 	//
-	// - **DataTransfer**: No bandwidth is allocated to the inter-region connection. You are charged based on the data transfer.
+	// - **DataTransfer**: No bandwidth is allocated to the inter-region connection, and you are charged based on the data transfer.
 	//
 	// example:
 	//
@@ -157,7 +158,7 @@ type ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachments struct
 	//
 	// cenbwp-3xrxupouolw5ou****
 	CenBandwidthPackageId *string `json:"CenBandwidthPackageId,omitempty" xml:"CenBandwidthPackageId,omitempty"`
-	// The Cloud Enterprise Network (CEN) instance ID.
+	// The CEN instance ID.
 	//
 	// example:
 	//
@@ -173,9 +174,9 @@ type ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachments struct
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
 	// The default link type. Valid values:
 	//
-	// - **Gold*	- (default): gold.
+	// - **Gold*	- (default): Gold.
 	//
-	// - **Platinum**: platinum.
+	// - **Platinum**: Platinum.
 	//
 	// example:
 	//
@@ -187,7 +188,7 @@ type ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachments struct
 	//
 	// china_china
 	GeographicSpanId *string `json:"GeographicSpanId,omitempty" xml:"GeographicSpanId,omitempty"`
-	// The instance ID of the peer transit router, which is used to forward traffic and manage routing.
+	// The peer transit router instance ID. The transit router is used to forward routing traffic.
 	//
 	// example:
 	//
@@ -213,13 +214,13 @@ type ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachments struct
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The type of the resource that is associated with the connection. Valid values:
 	//
-	// - **VPC**: virtual private cloud (VPC).
+	// - **VPC**: Virtual private cloud (VPC).
 	//
 	// - **CCN**: Cloud Connect Network (CCN).
 	//
-	// - **VBR**: virtual border router (VBR).
+	// - **VBR**: Virtual border router (VBR).
 	//
-	// - **TR**: transit router.
+	// - **TR**: Transit router.
 	//
 	// example:
 	//
@@ -259,7 +260,7 @@ type ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachments struct
 	//
 	// test
 	TransitRouterAttachmentName *string `json:"TransitRouterAttachmentName,omitempty" xml:"TransitRouterAttachmentName,omitempty"`
-	// The instance ID of the Enterprise Edition transit router, which is used to forward traffic and manage routing.
+	// The Enterprise Edition transit router instance ID. The transit router is used to forward routing traffic.
 	//
 	// example:
 	//

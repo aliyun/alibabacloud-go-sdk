@@ -22,29 +22,29 @@ type iListTrafficMarkingPoliciesResponseBody interface {
 }
 
 type ListTrafficMarkingPoliciesResponseBody struct {
-	// The number of entries per page for a paged query.
+	// The number of entries returned on each page.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token.
+	// The pagination token that is used to start the next query.
 	//
-	// - If **NextToken*	- is empty, no subsequent query exists.
+	// - If **NextToken*	- is empty, no next query is available.
 	//
-	// - If **NextToken*	- is returned, the value indicates the token for the next query.
+	// - If **NextToken*	- is returned, the value is the token that is used to start the next query.
 	//
 	// example:
 	//
 	// FFmyTO70tTpLG6I3FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 699989E4-64A0-5F78-8B93-CDB32D98971F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -153,15 +153,15 @@ type ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPolicies struct {
 	//
 	// nametest
 	TrafficMarkingPolicyName *string `json:"TrafficMarkingPolicyName,omitempty" xml:"TrafficMarkingPolicyName,omitempty"`
-	// The status of the traffic marking policy.
+	// The status of the traffic marking policy. Valid values:
 	//
-	// - **Creating**: The policy is being created.
+	// - **Creating**: The traffic marking policy is being created.
 	//
-	// - **Active**: The policy is active.
+	// - **Active**: The traffic marking policy is available.
 	//
-	// - **Modifying**: The policy is being modified.
+	// - **Modifying**: The traffic marking policy is being modified.
 	//
-	// - **Deleting**: The policy is being deleted.
+	// - **Deleting**: The traffic marking policy is being deleted.
 	//
 	// example:
 	//
@@ -169,7 +169,7 @@ type ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPolicies struct {
 	TrafficMarkingPolicyStatus *string `json:"TrafficMarkingPolicyStatus,omitempty" xml:"TrafficMarkingPolicyStatus,omitempty"`
 	// The list of traffic classification rules.
 	TrafficMatchRules []*ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTrafficMatchRules `json:"TrafficMatchRules,omitempty" xml:"TrafficMatchRules,omitempty" type:"Repeated"`
-	// The ID of the transit router instance.
+	// The ID of the transit router instance, which is used to forward traffic and handle routing.
 	//
 	// example:
 	//
@@ -271,13 +271,13 @@ func (s *ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPolicies) Validate(
 }
 
 type ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTrafficMatchRules struct {
-	// The address type. Valid values: IPv4, IPv6, or empty.
+	// The address family. Valid values: IPv4, IPv6, or empty.
 	//
 	// example:
 	//
 	// IPv4
 	AddressFamily *string `json:"AddressFamily,omitempty" xml:"AddressFamily,omitempty"`
-	// The destination CIDR block of the traffic packet. IPv4 and IPv6 addresses are supported.
+	// The destination CIDR block of the traffic packet. Both IPv4 and IPv6 addresses are supported.
 	//
 	// example:
 	//
@@ -287,7 +287,7 @@ type ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTrafficMatchRul
 	DstPortRange []*int32 `json:"DstPortRange,omitempty" xml:"DstPortRange,omitempty" type:"Repeated"`
 	// The DSCP value of the traffic packet.
 	//
-	// >If the **MatchDscp*	- value is -1, any DSCP value is matched.
+	// > If the value of **MatchDscp*	- is -1, it indicates that any DSCP value is matched.
 	//
 	// example:
 	//
@@ -295,13 +295,13 @@ type ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTrafficMatchRul
 	MatchDscp *int32 `json:"MatchDscp,omitempty" xml:"MatchDscp,omitempty"`
 	// The protocol type of the traffic packet.
 	//
-	// > The traffic marking policy supports matching multiple protocol types. For details about each protocol type, refer to the relevant documentation.
+	// > A traffic marking policy supports matching multiple protocol types. For details about each protocol type, refer to the relevant documentation.
 	//
 	// example:
 	//
 	// HTTP
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The source CIDR block of the traffic packet. IPv4 and IPv6 addresses are supported.
+	// The source CIDR block of the traffic packet. Both IPv4 and IPv6 addresses are supported.
 	//
 	// example:
 	//
@@ -327,13 +327,13 @@ type ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTrafficMatchRul
 	//
 	// nametest
 	TrafficMatchRuleName *string `json:"TrafficMatchRuleName,omitempty" xml:"TrafficMatchRuleName,omitempty"`
-	// The status of the traffic classification rule.
+	// The status of the traffic classification rule. Valid values:
 	//
-	// - **Creating**: The rule is being created.
+	// - **Creating**: The traffic classification rule is being created.
 	//
-	// - **Active**: The rule is active.
+	// - **Active**: The traffic classification rule is available.
 	//
-	// - **Deleting**: The rule is being deleted.
+	// - **Deleting**: The traffic classification rule is being deleted.
 	//
 	// example:
 	//

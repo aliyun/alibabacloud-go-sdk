@@ -1,3 +1,7 @@
+2026-12-28 Version: v2.6.0
+- Support API ListVpcRelatedTransitRouterAttachments.
+
+
 2026-11-11 Version: v2.5.2
 - Update API CreateTransitRouterPolicyTable: add request parameters Tag.$.Key.
 - Update API CreateTransitRouterPolicyTable: add request parameters Tag.$.Value.

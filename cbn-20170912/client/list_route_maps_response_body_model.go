@@ -28,23 +28,23 @@ type ListRouteMapsResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used to retrieve the next page of results. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If NextToken is empty, no subsequent query is to be sent.
+	// - If **NextToken*	- is empty, no next query is available.
 	//
-	// - If NextToken is returned, the value indicates the token used to start the next query.
+	// - If **NextToken*	- returns a value, the value is the token for the next query.
 	//
 	// example:
 	//
 	// FFmyTO70tTpLG6I3FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// B2063B16-852B-5B66-B73D-4ED4D1A5E5C2
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The information about the route maps.
+	// The route map information.
 	RouteMaps []*ListRouteMapsResponseBodyRouteMaps `json:"RouteMaps,omitempty" xml:"RouteMaps,omitempty" type:"Repeated"`
 	// The total number of entries.
 	//
@@ -123,7 +123,7 @@ func (s *ListRouteMapsResponseBody) Validate() error {
 type ListRouteMapsResponseBodyRouteMaps struct {
 	// The time when the route map was created.
 	//
-	// The time follows the ISO 8601 standard in the `YYYY-MM-DDThh:mmZ` format. The time is displayed in UTC.
+	// The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -139,9 +139,9 @@ type ListRouteMapsResponseBodyRouteMaps struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The direction of the route map. Valid values:
 	//
-	// - **Inbound**: inbound.
+	// - Inbound: inbound.
 	//
-	// - **Outbound**: outbound.
+	// - Outbound: outbound.
 	//
 	// example:
 	//
@@ -173,13 +173,13 @@ type ListRouteMapsResponseBodyRouteMaps struct {
 	RouteMapId *string `json:"RouteMapId,omitempty" xml:"RouteMapId,omitempty"`
 	// The status of the route map. Valid values:
 	//
-	// - **Creating**: creating.
+	// - **Creating**: The route map is being created.
 	//
-	// - **Updating**: updating.
+	// - **Updating**: The route map is being updated.
 	//
-	// - **Active**: active.
+	// - **Active**: The route map is available.
 	//
-	// - **Deleting**: deleting.
+	// - **Deleting**: The route map is being deleted.
 	//
 	// example:
 	//

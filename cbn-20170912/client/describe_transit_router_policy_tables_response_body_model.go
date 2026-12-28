@@ -30,9 +30,9 @@ type DescribeTransitRouterPolicyTablesResponseBody struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The token that is used to retrieve the next page of results. Valid values:
 	//
-	// If NextToken is empty, no next query is to be sent.
+	// If NextToken is empty, no subsequent query is available.
 	//
-	// If NextToken is returned, the value indicates the token that is used to start the next query.
+	// If NextToken is returned, the value is the token used to start the next query.
 	//
 	// example:
 	//
@@ -123,7 +123,9 @@ func (s *DescribeTransitRouterPolicyTablesResponseBody) Validate() error {
 type DescribeTransitRouterPolicyTablesResponseBodyPolicyTables struct {
 	// The attachments associated with the policy route table.
 	Attachments []*string `json:"Attachments,omitempty" xml:"Attachments,omitempty" type:"Repeated"`
-	// The time when the policy route table was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format.
+	// The time when the policy route table was created.
+	//
+	// The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -143,7 +145,7 @@ type DescribeTransitRouterPolicyTablesResponseBodyPolicyTables struct {
 	//
 	// nametest
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the policy route table instance.
+	// The policy routing table instance ID.
 	//
 	// example:
 	//

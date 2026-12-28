@@ -40,9 +40,9 @@ type ResolveAndRouteServiceInCenRequest struct {
 	//
 	// example:
 	//
-	// cn-hangzhou
+	// ["cn-hangzhou"]
 	AccessRegionIds []*string `json:"AccessRegionIds,omitempty" xml:"AccessRegionIds,omitempty" type:"Repeated"`
-	// The instance ID of the CEN.
+	// The instance ID of the Cloud Enterprise Network (CEN).
 	//
 	// This parameter is required.
 	//

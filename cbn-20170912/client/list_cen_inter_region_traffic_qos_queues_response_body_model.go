@@ -18,23 +18,23 @@ type iListCenInterRegionTrafficQosQueuesResponseBody interface {
 }
 
 type ListCenInterRegionTrafficQosQueuesResponseBody struct {
-	// The token that determines the start point of the next query. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no next query exists.
+	// - If **NextToken*	- is empty, no next query is available.
 	//
-	// - If a value is returned for **NextToken**, the value indicates the token that is used for the next query.
+	// - If **NextToken*	- returns a value, the value is the token used for the next query.
 	//
 	// example:
 	//
 	// 0151fa6aa1ed****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 1D1E15D2-416D-54F3-BDD9-BC27DE4C6352
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The queue information of the traffic scheduling policy.
+	// The queues of the traffic scheduling policy.
 	TrafficQosQueues []*ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues `json:"TrafficQosQueues,omitempty" xml:"TrafficQosQueues,omitempty" type:"Repeated"`
 }
 
@@ -89,7 +89,7 @@ func (s *ListCenInterRegionTrafficQosQueuesResponseBody) Validate() error {
 type ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues struct {
 	// The inter-region bandwidth allocated to the current queue when the bandwidth guarantee type is set to absolute value mode.
 	//
-	// For example, a value of **1*	- indicates that traffic packets matching the current queue can use up to 1 Mbit/s of inter-region bandwidth.
+	// For example, **1*	- indicates that traffic packets that match the current queue can use at most 1 Mbit/s of the inter-region bandwidth.
 	//
 	// example:
 	//
@@ -97,15 +97,15 @@ type ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues struct {
 	Bandwidth *string `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
 	// The DSCP values matched by the current queue.
 	Dscps []*int32 `json:"Dscps,omitempty" xml:"Dscps,omitempty" type:"Repeated"`
-	// The actual effective bandwidth value of the current queue.
+	// The actual effective bandwidth of the current queue.
 	//
 	// example:
 	//
 	// 1.35
 	EffectiveBandwidth *string `json:"EffectiveBandwidth,omitempty" xml:"EffectiveBandwidth,omitempty"`
-	// The percentage of inter-region bandwidth that the current queue can use when the bandwidth guarantee type is set to percentage mode.
+	// The percentage of the inter-region bandwidth that can be used by the current queue when the bandwidth guarantee type is set to percentage mode.
 	//
-	// For example, a value of **1*	- indicates that traffic packets matching the current queue can use up to 1% of the inter-region bandwidth.
+	// For example, **1*	- indicates that traffic packets that match the current queue can use at most 1% of the inter-region bandwidth.
 	//
 	// example:
 	//
@@ -153,7 +153,7 @@ type ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues struct {
 	//
 	// tr-attach-nzrcv25d7ezt23****
 	TransitRouterAttachmentId *string `json:"TransitRouterAttachmentId,omitempty" xml:"TransitRouterAttachmentId,omitempty"`
-	// The ID of the transit router instance.
+	// The ID of the transit router instance used for forward routing.
 	//
 	// example:
 	//

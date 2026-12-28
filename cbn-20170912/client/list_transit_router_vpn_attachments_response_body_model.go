@@ -22,10 +22,35 @@ type iListTransitRouterVpnAttachmentsResponseBody interface {
 }
 
 type ListTransitRouterVpnAttachmentsResponseBody struct {
-	MaxResults               *int32                                                                 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	NextToken                *string                                                                `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	RequestId                *string                                                                `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	TotalCount               *int32                                                                 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
+	// The number of entries returned per page in a paging query.
+	//
+	// example:
+	//
+	// 20
+	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The token that is used for the next query. Valid values:
+	//
+	// - If **NextToken*	- is empty, no next query is required.
+	//
+	// - If **NextToken*	- is returned, the value indicates the token that is used to start the next query.
+	//
+	// example:
+	//
+	// FFmyTO70tTpLG6I3FmYAXGKPd****
+	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The request ID.
+	//
+	// example:
+	//
+	// 3D5530D2-3BBB-524E-8E98-59AB06A250E4
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of entries.
+	//
+	// example:
+	//
+	// 1
+	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
+	// The list of VPN connections.
 	TransitRouterAttachments []*ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachments `json:"TransitRouterAttachments,omitempty" xml:"TransitRouterAttachments,omitempty" type:"Repeated"`
 }
 
@@ -96,22 +121,116 @@ func (s *ListTransitRouterVpnAttachmentsResponseBody) Validate() error {
 }
 
 type ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachments struct {
-	AutoPublishRouteEnabled            *bool                                                                       `json:"AutoPublishRouteEnabled,omitempty" xml:"AutoPublishRouteEnabled,omitempty"`
-	CenId                              *string                                                                     `json:"CenId,omitempty" xml:"CenId,omitempty"`
-	ChargeType                         *string                                                                     `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	CreationTime                       *string                                                                     `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	OrderType                          *string                                                                     `json:"OrderType,omitempty" xml:"OrderType,omitempty"`
-	ResourceType                       *string                                                                     `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	Status                             *string                                                                     `json:"Status,omitempty" xml:"Status,omitempty"`
-	Tags                               []*ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachmentsTags  `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	TransitRouterAttachmentDescription *string                                                                     `json:"TransitRouterAttachmentDescription,omitempty" xml:"TransitRouterAttachmentDescription,omitempty"`
-	TransitRouterAttachmentId          *string                                                                     `json:"TransitRouterAttachmentId,omitempty" xml:"TransitRouterAttachmentId,omitempty"`
-	TransitRouterAttachmentName        *string                                                                     `json:"TransitRouterAttachmentName,omitempty" xml:"TransitRouterAttachmentName,omitempty"`
-	TransitRouterId                    *string                                                                     `json:"TransitRouterId,omitempty" xml:"TransitRouterId,omitempty"`
-	VpnId                              *string                                                                     `json:"VpnId,omitempty" xml:"VpnId,omitempty"`
-	VpnOwnerId                         *int64                                                                      `json:"VpnOwnerId,omitempty" xml:"VpnOwnerId,omitempty"`
-	VpnRegionId                        *string                                                                     `json:"VpnRegionId,omitempty" xml:"VpnRegionId,omitempty"`
-	Zones                              []*ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachmentsZones `json:"Zones,omitempty" xml:"Zones,omitempty" type:"Repeated"`
+	// Specifies whether to allow the transit router instance, which is used to forward traffic and manage routing, to automatically publish route entry to the IPsec connection. Valid values:
+	//
+	// - **true**: Yes.
+	//
+	// - **false**: No.
+	//
+	// example:
+	//
+	// true
+	AutoPublishRouteEnabled *bool `json:"AutoPublishRouteEnabled,omitempty" xml:"AutoPublishRouteEnabled,omitempty"`
+	// The instance ID of the Cloud Enterprise Network (CEN).
+	//
+	// example:
+	//
+	// cen-j3jzhw1zpau2km****
+	CenId *string `json:"CenId,omitempty" xml:"CenId,omitempty"`
+	// The billing method of the VPN connection.
+	//
+	// Set the value to POSTPAY, which indicates pay-as-you-go.
+	//
+	// example:
+	//
+	// POSTPAY
+	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
+	// The time when the VPN connection was created.
+	//
+	// The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time is displayed in UTC.
+	//
+	// example:
+	//
+	// 2022-07-08T08:45Z
+	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
+	// The payer of the network instance. Valid values:
+	//
+	// - **PayByCenOwner**: The Alibaba Cloud account to which the CEN instance belongs pays the fees.
+	//
+	// - **PayByResourceOwner**: The Alibaba Cloud account to which the network instance belongs pays the fees.
+	//
+	// example:
+	//
+	// PayByCenOwner
+	OrderType *string `json:"OrderType,omitempty" xml:"OrderType,omitempty"`
+	// The resource type of the VPN connection.
+	//
+	// Set the value to **VPN**, which indicates that the transit router is connected to an IPsec connection.
+	//
+	// example:
+	//
+	// VPN
+	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
+	// The status of the VPN connection. Valid values:
+	//
+	// - **Attached**: Attached.
+	//
+	// - **Attaching**: Attaching.
+	//
+	// - **Detaching**: Detaching.
+	//
+	// example:
+	//
+	// Attached
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The list of tags.
+	Tags []*ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachmentsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	// The description of the VPN connection.
+	//
+	// example:
+	//
+	// desctest
+	TransitRouterAttachmentDescription *string `json:"TransitRouterAttachmentDescription,omitempty" xml:"TransitRouterAttachmentDescription,omitempty"`
+	// The ID of the VPN connection.
+	//
+	// example:
+	//
+	// tr-attach-a6p8voaodog5c0****
+	TransitRouterAttachmentId *string `json:"TransitRouterAttachmentId,omitempty" xml:"TransitRouterAttachmentId,omitempty"`
+	// The name of the VPN connection.
+	//
+	// example:
+	//
+	// nametest
+	TransitRouterAttachmentName *string `json:"TransitRouterAttachmentName,omitempty" xml:"TransitRouterAttachmentName,omitempty"`
+	// The instance ID of the transit router, which is used to forward traffic and manage routing.
+	//
+	// example:
+	//
+	// tr-p0wm740vjnbaprv0m****
+	TransitRouterId *string `json:"TransitRouterId,omitempty" xml:"TransitRouterId,omitempty"`
+	// The ID of the IPsec connection.
+	//
+	// example:
+	//
+	// vco-p0wtu1xgd0l7fjo7k****
+	VpnId *string `json:"VpnId,omitempty" xml:"VpnId,omitempty"`
+	// The ID of the Alibaba Cloud account to which the IPsec connection belongs.
+	//
+	// example:
+	//
+	// 1210123456123456
+	VpnOwnerId *int64 `json:"VpnOwnerId,omitempty" xml:"VpnOwnerId,omitempty"`
+	// The region ID of the IPsec connection.
+	//
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	VpnRegionId *string `json:"VpnRegionId,omitempty" xml:"VpnRegionId,omitempty"`
+	// The list of zones where the VPN connection is deployed.
+	Zones []*ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachmentsZones `json:"Zones,omitempty" xml:"Zones,omitempty" type:"Repeated"`
 }
 
 func (s ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachments) String() string {
@@ -289,7 +408,17 @@ func (s *ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachments) Va
 }
 
 type ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachmentsTags struct {
-	Key   *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag key.
+	//
+	// example:
+	//
+	// test
+	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value.
+	//
+	// example:
+	//
+	// value_A1
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 
@@ -324,6 +453,13 @@ func (s *ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachmentsTags
 }
 
 type ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachmentsZones struct {
+	// The zone ID.
+	//
+	// You can call the [DescribeZones](https://help.aliyun.com/document_detail/36064.html) operation to query the information about the zone that corresponds to the zone ID.
+	//
+	// example:
+	//
+	// cn-hangzhou-h
 	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
 }
 

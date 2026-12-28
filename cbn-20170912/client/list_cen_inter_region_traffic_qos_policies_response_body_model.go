@@ -22,29 +22,29 @@ type iListCenInterRegionTrafficQosPoliciesResponseBody interface {
 }
 
 type ListCenInterRegionTrafficQosPoliciesResponseBody struct {
-	// The number of entries per page for a paged query.
+	// The number of entries returned on each page.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results.
+	// The token used to start the next query.
 	//
-	// - If **NextToken*	- is empty, no next query exists.
+	// - If **NextToken*	- is empty, no subsequent query is available.
 	//
-	// - If **NextToken*	- is returned, the value indicates the token for the next query.
+	// - If **NextToken*	- has a return value, the value indicates the token used to start the next query.
 	//
 	// example:
 	//
 	// FFmyTO70tTpLG6I3FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 113BFD47-63DF-5D9D-972C-033FB9C360CD
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -121,11 +121,11 @@ func (s *ListCenInterRegionTrafficQosPoliciesResponseBody) Validate() error {
 }
 
 type ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPolicies struct {
-	// The bandwidth guarantee type. Valid values:
+	// The bandwidth guarantee mode.
 	//
-	// - **byBandwidth**: configures QoS queues by absolute bandwidth value.
+	// - **byBandwidth**: Configures QoS queues based on the absolute bandwidth value.
 	//
-	// - **byBandwidthPercent**: configures QoS queues by bandwidth percentage.
+	// - **byBandwidthPercent**: Configures QoS queues based on the bandwidth percentage.
 	//
 	// example:
 	//
@@ -151,13 +151,13 @@ type ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPolicies struct {
 	TrafficQosPolicyName *string `json:"TrafficQosPolicyName,omitempty" xml:"TrafficQosPolicyName,omitempty"`
 	// The status of the traffic scheduling policy.
 	//
-	// - **Creating**: being created.
+	// - **Creating**: The policy is being created.
 	//
-	// - **Active**: active.
+	// - **Active**: The policy is available.
 	//
-	// - **Modifying**: being modified.
+	// - **Modifying**: The policy is being modified.
 	//
-	// - **Deleting**: being deleted.
+	// - **Deleting**: The policy is being deleted.
 	//
 	// example:
 	//
@@ -171,7 +171,7 @@ type ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPolicies struct {
 	//
 	// tr-attach-q7ct7c06jpw***
 	TransitRouterAttachmentId *string `json:"TransitRouterAttachmentId,omitempty" xml:"TransitRouterAttachmentId,omitempty"`
-	// The transit router instance ID.
+	// The ID of the transit router instance, which is used to forward routing traffic.
 	//
 	// example:
 	//
@@ -273,7 +273,7 @@ func (s *ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPolicies) Val
 }
 
 type ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPoliciesTrafficQosQueues struct {
-	// The inter-region bandwidth allocated to the current queue when the bandwidth guarantee type is set to the absolute value mode.
+	// The inter-region bandwidth allocated to the current queue when the bandwidth guarantee mode is set to the absolute value mode.
 	//
 	// example:
 	//
@@ -281,7 +281,7 @@ type ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPoliciesTrafficQo
 	Bandwidth *string `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
 	// The DSCP values of the traffic packets to be matched by the current queue.
 	Dscps []*int32 `json:"Dscps,omitempty" xml:"Dscps,omitempty" type:"Repeated"`
-	// The actual effective bandwidth of the current queue.
+	// The effective bandwidth of the current queue.
 	//
 	// example:
 	//
@@ -305,7 +305,7 @@ type ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPoliciesTrafficQo
 	//
 	// namtest
 	QosQueueName *string `json:"QosQueueName,omitempty" xml:"QosQueueName,omitempty"`
-	// The percentage of inter-region bandwidth occupied by the current queue when the bandwidth guarantee type is set to the percentage mode.
+	// The percentage of the inter-region bandwidth allocated to the current queue when the bandwidth guarantee mode is set to the percentage mode.
 	//
 	// example:
 	//

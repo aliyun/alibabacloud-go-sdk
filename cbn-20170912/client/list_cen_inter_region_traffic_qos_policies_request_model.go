@@ -34,17 +34,17 @@ type iListCenInterRegionTrafficQosPoliciesRequest interface {
 }
 
 type ListCenInterRegionTrafficQosPoliciesRequest struct {
-	// The number of entries per page for a paged query. Valid values: **1*	- to **100**. Default value: **20**.
+	// The number of entries to return on each page. Valid values: **1*	- to **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+	// The token used to start the next query. Valid values:
 	//
-	// - You do not need to specify this parameter for the first request or if no next query exists.
+	// - For the first query or when no subsequent query is required, leave this parameter empty.
 	//
-	// - If a next query exists, set the value to the **NextToken*	- value returned in the previous API call.
+	// - If a subsequent query is required, set this parameter to the **NextToken*	- value returned from the previous API call.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type ListCenInterRegionTrafficQosPoliciesRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The description of the traffic scheduling policy.
 	//
-	// The description can be empty or 1 to 256 characters in length and cannot start with http:// or https://.
+	// The description can be empty or 1 to 256 characters in length. It cannot start with http:// or https://.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type ListCenInterRegionTrafficQosPoliciesRequest struct {
 	TrafficQosPolicyId *string `json:"TrafficQosPolicyId,omitempty" xml:"TrafficQosPolicyId,omitempty"`
 	// The name of the traffic scheduling policy.
 	//
-	// The name can be empty or 1 to 128 characters in length and cannot start with http:// or https://.
+	// The name can be empty or 1 to 128 characters in length. It cannot start with http:// or https://.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type ListCenInterRegionTrafficQosPoliciesRequest struct {
 	//
 	// tr-attach-r6g0m3epjehw57****
 	TransitRouterAttachmentId *string `json:"TransitRouterAttachmentId,omitempty" xml:"TransitRouterAttachmentId,omitempty"`
-	// The transit router instance ID.
+	// The ID of the transit router instance, which is used to forward routing traffic.
 	//
 	// example:
 	//

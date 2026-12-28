@@ -36,7 +36,7 @@ type ListTagResourcesRequest struct {
 	//
 	// - If this is the first query or no next query is required, leave this parameter empty.
 	//
-	// - If a next query is required, set the value to the NextToken value returned from the previous API call.
+	// - If a next query is required, set this parameter to the NextToken value returned from the previous API call.
 	//
 	// example:
 	//
@@ -52,43 +52,43 @@ type ListTagResourcesRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The region ID of the resource instance.
 	//
-	// This parameter is not required when the resource type is Cen or BandwidthPackage. It is required for other resource types.
+	// This parameter is not required when the resource type is Cen or BandwidthPackage, but is required for other resource types.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the CEN instance.
+	// The list of resource IDs.
 	//
-	// You can specify up to 20 CEN instance IDs at a time.
+	// You can specify up to 20 resource IDs at a time.
 	//
 	// example:
 	//
-	// cen-8z69wtwqel33lq****
+	// ["cen-8z69wtwqel33lq****"]
 	ResourceId           []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// **Cen**: CEN instance
+	// **Cen**: CEN instance.
 	//
-	// **BandwidthPackage**: bandwidth plan instance
+	// **BandwidthPackage**: bandwidth plan.
 	//
-	// **TransitRouter**: transit router instance
+	// **TransitRouter**: transit router.
 	//
-	// **TransitRouterVpcAttachment**: VPC connection instance
+	// **TransitRouterVpcAttachment**: VPC connection.
 	//
-	// **TransitRouterVbrAttachment**: VBR connection instance
+	// **TransitRouterVbrAttachment**: VBR connection.
 	//
-	// **TransitRouterPeerAttachment**: inter-region connection instance
+	// **TransitRouterPeerAttachment**: inter-region connection.
 	//
-	// **TransitRouterVpnAttachment**: VPN connection instance
+	// **TransitRouterVpnAttachment**: VPN connection.
 	//
-	// **TransitRouterRouteTable**: route table instance
+	// **TransitRouterRouteTable**: route table.
 	//
-	// **Flowlog**: flow log instance
+	// **Flowlog**: flow log.
 	//
-	// **TransitRouterMulticastDomain**: multicast domain instance
+	// **TransitRouterMulticastDomain**: multicast domain.
 	//
 	// This parameter is required.
 	//
@@ -96,7 +96,7 @@ type ListTagResourcesRequest struct {
 	//
 	// cen
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tag information of the CEN instance.
+	// The list of tags attached to the resource.
 	//
 	// You can query up to 20 tags at a time.
 	Tag []*ListTagResourcesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`

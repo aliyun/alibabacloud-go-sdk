@@ -34,7 +34,7 @@ type iListTransitRouterPeerAttachmentsRequest interface {
 }
 
 type ListTransitRouterPeerAttachmentsRequest struct {
-	// The Cloud Enterprise Network (CEN) instance ID. If you specify this parameter, you must also specify RegionId.
+	// The CEN instance ID. If you specify this parameter, you must also specify RegionId.
 	//
 	// example:
 	//
@@ -48,9 +48,9 @@ type ListTransitRouterPeerAttachmentsRequest struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The token that is used for the next query. Valid values:
 	//
-	// - If this is your first query or no next query is to be sent, ignore this parameter.
+	// - If this is your first query or no next query is to be sent, you do not need to specify this parameter.
 	//
-	// - If a next query is to be sent, set the value to the value of **NextToken*	- that is returned from the last API call.
+	// - If a next query is to be sent, set the value to the value of **NextToken*	- that is returned from the last call.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ListTransitRouterPeerAttachmentsRequest struct {
 	//
 	// tr-attach-5u4qbayfv2io5v****
 	TransitRouterAttachmentId *string `json:"TransitRouterAttachmentId,omitempty" xml:"TransitRouterAttachmentId,omitempty"`
-	// The instance ID of the Enterprise Edition transit router, which is used to forward traffic and manage routing.
+	// The Enterprise Edition transit router instance ID. The transit router is used to forward routing traffic.
 	//
 	// example:
 	//
@@ -209,7 +209,7 @@ func (s *ListTransitRouterPeerAttachmentsRequest) Validate() error {
 type ListTransitRouterPeerAttachmentsRequestTag struct {
 	// The tag key of the resource.
 	//
-	// The tag key cannot be an empty string. It can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// The tag key cannot be an empty string. The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https:// `.
 	//
 	// You can specify up to 20 tag keys at a time.
 	//
@@ -219,9 +219,9 @@ type ListTransitRouterPeerAttachmentsRequestTag struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag value of the resource.
 	//
-	// The tag value can be an empty string or a string of up to 128 characters in length. It cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// The tag value can be empty or a string of up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https:// `.
 	//
-	// Each tag key is paired with a tag value. You can specify up to 20 tag values at a time.
+	// Each tag key corresponds to one tag value. You can specify up to 20 tag values at a time.
 	//
 	// example:
 	//

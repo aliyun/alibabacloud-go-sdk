@@ -26,9 +26,9 @@ type iCreateTransitRouterPolicyTableRequest interface {
 type CreateTransitRouterPolicyTableRequest struct {
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can generate the parameter value on your client to ensure that the value is unique among different requests. The client token can contain only ASCII characters.
+	// You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
 	//
-	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is unique.
+	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is different.
 	//
 	// example:
 	//
@@ -40,11 +40,11 @@ type CreateTransitRouterPolicyTableRequest struct {
 	//
 	// descriptiontest
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to perform a dry run on the creation request, including permission and instance status checks. Valid values:
+	// Specifies whether to perform a dry run on the creation request. The dry run includes permission and instance status checks. Valid values:
 	//
-	// - **false*	- (default): sends a normal request. The system performs a check and creates the policy route table if the check passes.
+	// - **false*	- (default): sends a regular request and performs only a check. If the request passes the check, the policy route table is created.
 	//
-	// - **true**: sends a dry run request. The system only performs a check and does not create the policy route table. Check items include whether required parameters are specified and whether the request format is valid. If the check fails, the corresponding error is returned. If the check passes, the corresponding request ID is returned.
+	// - **true**: sends a dry run request and performs only a check without creating the policy route table. The system checks whether required parameters are specified and validates the request format. If the request fails the check, an error is returned. If the request passes the check, the request ID is returned.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type CreateTransitRouterPolicyTableRequest struct {
 	//
 	// nametest
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The list of tags bound to the policy route table.
+	// The list of tags that are added to the policy route table.
 	Tag []*CreateTransitRouterPolicyTableRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The ID of the Enterprise Edition transit router.
 	//
@@ -144,10 +144,14 @@ func (s *CreateTransitRouterPolicyTableRequest) Validate() error {
 }
 
 type CreateTransitRouterPolicyTableRequestTag struct {
+	// The tag key.
+	//
 	// example:
 	//
 	// tagtest
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value.
+	//
 	// example:
 	//
 	// tagtest

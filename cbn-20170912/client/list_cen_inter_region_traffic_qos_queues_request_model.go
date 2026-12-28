@@ -38,19 +38,19 @@ type iListCenInterRegionTrafficQosQueuesRequest interface {
 }
 
 type ListCenInterRegionTrafficQosQueuesRequest struct {
-	// Filters results by the actual effective bandwidth value. Only positive integers are allowed. Unit: Mbit/s.
+	// Filters results by the actual effective bandwidth. Only positive integers are allowed. Unit: Mbit/s.
 	EffectiveBandwidthFilter *ListCenInterRegionTrafficQosQueuesRequestEffectiveBandwidthFilter `json:"EffectiveBandwidthFilter,omitempty" xml:"EffectiveBandwidthFilter,omitempty" type:"Struct"`
-	// The number of entries per page for a paged query. Valid values: 1 to 100. Default value: 20.
+	// The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that determines the start point of the next query. Valid values:
+	// The token for the next query.
 	//
-	// - If **NextToken*	- is empty, no next query exists.
+	// - If **NextToken*	- is empty, no next query is available.
 	//
-	// - If a value is returned for **NextToken**, the value indicates the token that is used for the next query.
+	// - If **NextToken*	- returns a value, the value is the token used for the next query.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type ListCenInterRegionTrafficQosQueuesRequest struct {
 	TrafficQosPolicyId *string `json:"TrafficQosPolicyId,omitempty" xml:"TrafficQosPolicyId,omitempty"`
 	// The description of the traffic scheduling policy queue.
 	//
-	// The description can be empty or 1 to 256 characters in length and cannot start with http:// or https://.
+	// The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type ListCenInterRegionTrafficQosQueuesRequest struct {
 	TrafficQosQueueId *string `json:"TrafficQosQueueId,omitempty" xml:"TrafficQosQueueId,omitempty"`
 	// The name of the traffic scheduling policy queue.
 	//
-	// The name can be empty or 1 to 128 characters in length and cannot start with http:// or https://.
+	// The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.
 	//
 	// example:
 	//
@@ -94,7 +94,7 @@ type ListCenInterRegionTrafficQosQueuesRequest struct {
 	//
 	// tr-attach-a6p8voaodog5c0****
 	TransitRouterAttachmentId *string `json:"TransitRouterAttachmentId,omitempty" xml:"TransitRouterAttachmentId,omitempty"`
-	// The ID of the transit router instance.
+	// The ID of the transit router instance used for forward routing.
 	//
 	// example:
 	//
@@ -237,13 +237,13 @@ func (s *ListCenInterRegionTrafficQosQueuesRequest) Validate() error {
 }
 
 type ListCenInterRegionTrafficQosQueuesRequestEffectiveBandwidthFilter struct {
-	// The actual effective bandwidth is greater than or equal to the specified bandwidth value.
+	// The minimum actual effective bandwidth.
 	//
 	// example:
 	//
 	// 50
 	Gte *int64 `json:"Gte,omitempty" xml:"Gte,omitempty"`
-	// The actual effective bandwidth is less than or equal to the specified bandwidth value.
+	// The maximum actual effective bandwidth.
 	//
 	// example:
 	//

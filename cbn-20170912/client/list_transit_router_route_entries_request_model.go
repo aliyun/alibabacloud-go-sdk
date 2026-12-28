@@ -52,7 +52,7 @@ type iListTransitRouterRouteEntriesRequest interface {
 }
 
 type ListTransitRouterRouteEntriesRequest struct {
-	// The number of entries to return per page. Valid values: **1*	- to **100**. Default value: **20**.
+	// The number of entries to return on each page. Valid values: **1*	- to **100**. Default value: **20**.
 	//
 	// example:
 	//
@@ -60,9 +60,9 @@ type ListTransitRouterRouteEntriesRequest struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The token for the next query. Valid values:
 	//
-	// - If this is your first query or no next query is to be sent, ignore this parameter.
+	// - If this is the first query or no next query is required, you do not need to specify this parameter.
 	//
-	// - If a next query is to be sent, set the value to the **NextToken*	- value returned from the last API call.
+	// - If a next query is required, set the value to the **NextToken*	- value returned by the previous API call.
 	//
 	// example:
 	//
@@ -78,27 +78,27 @@ type ListTransitRouterRouteEntriesRequest struct {
 	PrefixListId         *string `json:"PrefixListId,omitempty" xml:"PrefixListId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The filter conditions for the CIDR blocks of the route entry in the routing table.
+	// The condition information for filtering the CIDR blocks of route entries.
 	RouteFilter []*ListTransitRouterRouteEntriesRequestRouteFilter `json:"RouteFilter,omitempty" xml:"RouteFilter,omitempty" type:"Repeated"`
 	// Deprecated
 	//
-	// The destination CIDR block of the route entry (**This parameter is deprecated. Use the RouteFilter parameter instead**).
+	// The destination CIDR block of the route entry. (**This parameter is deprecated. Use the RouteFilter parameter instead.**)
 	//
 	// example:
 	//
 	// 192.168.0.0/24
 	TransitRouterRouteEntryDestinationCidrBlock *string `json:"TransitRouterRouteEntryDestinationCidrBlock,omitempty" xml:"TransitRouterRouteEntryDestinationCidrBlock,omitempty"`
-	// The IDs of the route entry in the routing table.
+	// The IDs of the route entries.
 	//
 	// example:
 	//
-	// rte-oklkgwmj97z6dn****
+	// ["rte-oklkgwmj97z6dn****"]
 	TransitRouterRouteEntryIds []*string `json:"TransitRouterRouteEntryIds,omitempty" xml:"TransitRouterRouteEntryIds,omitempty" type:"Repeated"`
-	// The names of the route entry in the routing table.
+	// The names of the route entries.
 	//
 	// example:
 	//
-	// testname
+	// ["testname"]
 	TransitRouterRouteEntryNames []*string `json:"TransitRouterRouteEntryNames,omitempty" xml:"TransitRouterRouteEntryNames,omitempty" type:"Repeated"`
 	// The ID of the network instance connection associated with the next hop of the route entry.
 	//
@@ -106,21 +106,21 @@ type ListTransitRouterRouteEntriesRequest struct {
 	//
 	// tr-attach-nls9fzkfat8934****
 	TransitRouterRouteEntryNextHopId *string `json:"TransitRouterRouteEntryNextHopId,omitempty" xml:"TransitRouterRouteEntryNextHopId,omitempty"`
-	// The next hop instance ID of the route entry in the routing table.
+	// The ID of the next hop instance of the route entry.
 	//
 	// example:
 	//
 	// vpc-m5ent6du8deaq5*****
 	TransitRouterRouteEntryNextHopResourceId *string `json:"TransitRouterRouteEntryNextHopResourceId,omitempty" xml:"TransitRouterRouteEntryNextHopResourceId,omitempty"`
-	// The next hop instance type of the route entry. Valid values:
+	// The type of the next hop instance of the route entry. Valid values:
 	//
-	// - **VPC**: VPC.
+	// - **VPC**: Virtual Private Cloud (VPC) instance.
 	//
-	// - **VBR**: VBR.
+	// - **VBR**: Virtual Border Router (VBR) instance.
 	//
-	// - **TR**: transit router.
+	// - **TR**: Transit router instance.
 	//
-	// - **VPN**: IPsec connection.
+	// - **VPN**: IPsec connection instance.
 	//
 	// example:
 	//
@@ -128,29 +128,29 @@ type ListTransitRouterRouteEntriesRequest struct {
 	TransitRouterRouteEntryNextHopResourceType *string `json:"TransitRouterRouteEntryNextHopResourceType,omitempty" xml:"TransitRouterRouteEntryNextHopResourceType,omitempty"`
 	// The next hop type. Valid values:
 	//
-	// - **BlackHole**: specifies that the route entry is a blackhole route.
+	// - **BlackHole**: The route entry is a blackhole route.
 	//
-	// - **Attachment**: specifies that the next hop of the route entry is a network instance connection.
+	// - **Attachment**: The next hop of the route entry is a network instance connection.
 	//
 	// example:
 	//
 	// Attachment
 	TransitRouterRouteEntryNextHopType *string `json:"TransitRouterRouteEntryNextHopType,omitempty" xml:"TransitRouterRouteEntryNextHopType,omitempty"`
-	// The origin instance ID of the route entry in the routing table.
+	// The ID of the origin instance of the route entry.
 	//
 	// example:
 	//
 	// vpc-m5ent6du8deaq5*****
 	TransitRouterRouteEntryOriginResourceId *string `json:"TransitRouterRouteEntryOriginResourceId,omitempty" xml:"TransitRouterRouteEntryOriginResourceId,omitempty"`
-	// The origin instance type of the route entry. Valid values:
+	// The type of the origin instance of the route entry. Valid values:
 	//
-	// - **VPC**: VPC.
+	// - **VPC**: Virtual Private Cloud (VPC) instance.
 	//
-	// - **VBR**: VBR.
+	// - **VBR**: Virtual Border Router (VBR) instance.
 	//
-	// - **TR**: transit router.
+	// - **TR**: Transit router instance.
 	//
-	// - **VPN**: IPsec connection.
+	// - **VPN**: IPsec connection instance.
 	//
 	// example:
 	//
@@ -158,17 +158,17 @@ type ListTransitRouterRouteEntriesRequest struct {
 	TransitRouterRouteEntryOriginResourceType *string `json:"TransitRouterRouteEntryOriginResourceType,omitempty" xml:"TransitRouterRouteEntryOriginResourceType,omitempty"`
 	// The status of the route entry. Valid values:
 	//
-	// - **All**: queries route entries in all states.
+	// - **All**: Queries route entries in all states.
 	//
-	// - **Active*	- (default): queries only active route entries.
+	// - **Active**: Queries only active route entries. This is the default value.
 	//
-	// - **Rejected**: queries only route entries that are rejected due to route conflicts.
+	// - **Rejected**: Queries only route entries that are rejected due to route conflicts.
 	//
-	// - **Prohibited**: queries only route entries that are prohibited by route maps.
+	// - **Prohibited**: Queries only route entries that are prohibited by route maps.
 	//
-	// - **Standby**: queries only standby route entries.
+	// - **Standby**: Queries only standby route entries.
 	//
-	// - **Candidate**: queries only candidate route entries.
+	// - **Candidate**: Queries only candidate route entries.
 	//
 	// If you do not specify this parameter, the system queries only active route entries by default.
 	//
@@ -176,11 +176,11 @@ type ListTransitRouterRouteEntriesRequest struct {
 	//
 	// Active
 	TransitRouterRouteEntryStatus *string `json:"TransitRouterRouteEntryStatus,omitempty" xml:"TransitRouterRouteEntryStatus,omitempty"`
-	// The destination type of the route entry. Valid values:
+	// The type of the route entry. Valid values:
 	//
-	// - **Propagated**: generated by automatic learning of the current routing table.
+	// - **Propagated**: Generated by automatic learning in the current route table.
 	//
-	// - **Static**: statically configured in the current routing table.
+	// - **Static**: Statically configured in the current route table.
 	//
 	// example:
 	//
@@ -400,13 +400,13 @@ func (s *ListTransitRouterRouteEntriesRequest) Validate() error {
 type ListTransitRouterRouteEntriesRequestRouteFilter struct {
 	// The filter condition. Valid values:
 	//
-	// - **PrefixExactMatchCidrs**: exact match.
+	// - **PrefixExactMatchCidrs**: Exact match.
 	//
-	// - **LongestPrefixMatchCidrs**: longest prefix match. Both IP addresses and CIDR blocks are supported.
+	// - **LongestPrefixMatchCidrs**: Longest prefix match. Both IP addresses and CIDR blocks are supported.
 	//
-	// - **SubnetOfMatchCidrs**: subnet match. Matches the subnets of the specified CIDR block, including the specified CIDR block.
+	// - **SubnetOfMatchCidrs**: Subnet match. Matches the subnets of the specified CIDR block, including the specified CIDR block.
 	//
-	// - **SupernetOfMatchCidrs**: supernet match. Matches the supernets of the specified CIDR block, including the specified CIDR block.
+	// - **SupernetOfMatchCidrs**: Supernet match. Matches the supernets of the specified CIDR block, including the specified CIDR block.
 	//
 	// Multiple filter conditions are connected by the **AND*	- logical operator by default. A route entry must meet all filter conditions to be considered a match. You cannot specify duplicate filter conditions.
 	//

@@ -22,7 +22,7 @@ type ListTagResourcesResponseBody struct {
 	//
 	// - If **NextToken*	- is empty, no next query is required.
 	//
-	// - If **NextToken*	- has a return value, the value indicates the token for the next query.
+	// - If **NextToken*	- is returned, the value indicates the token for the next query.
 	//
 	// example:
 	//

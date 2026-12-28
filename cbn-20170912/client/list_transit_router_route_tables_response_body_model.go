@@ -30,7 +30,7 @@ type ListTransitRouterRouteTablesResponseBody struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no next query is to be sent.
+	// - If **NextToken*	- is empty, no subsequent query is available.
 	//
 	// - If **NextToken*	- returns a value, the value is the token for the next query.
 	//
@@ -123,7 +123,7 @@ func (s *ListTransitRouterRouteTablesResponseBody) Validate() error {
 type ListTransitRouterRouteTablesResponseBodyTransitRouterRouteTables struct {
 	// The time when the route table was created.
 	//
-	// The time is displayed in ISO 8601 standard format in UTC. Format: YYYY-MM-DDThh:mmZ.
+	// The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -135,11 +135,11 @@ type ListTransitRouterRouteTablesResponseBodyTransitRouterRouteTables struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The route table feature options.
+	// The route table options.
 	RouteTableOptions *ListTransitRouterRouteTablesResponseBodyTransitRouterRouteTablesRouteTableOptions `json:"RouteTableOptions,omitempty" xml:"RouteTableOptions,omitempty" type:"Struct"`
 	// The list of tags.
 	Tags []*ListTransitRouterRouteTablesResponseBodyTransitRouterRouteTablesTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The instance ID of the transit router, which is used to forward routing information.
+	// The instance ID of the transit router, which provides forward routing capabilities.
 	//
 	// example:
 	//
@@ -151,7 +151,7 @@ type ListTransitRouterRouteTablesResponseBodyTransitRouterRouteTables struct {
 	//
 	// testdesc
 	TransitRouterRouteTableDescription *string `json:"TransitRouterRouteTableDescription,omitempty" xml:"TransitRouterRouteTableDescription,omitempty"`
-	// The route table ID.
+	// The ID of the route table.
 	//
 	// example:
 	//
@@ -306,7 +306,7 @@ func (s *ListTransitRouterRouteTablesResponseBodyTransitRouterRouteTables) Valid
 type ListTransitRouterRouteTablesResponseBodyTransitRouterRouteTablesRouteTableOptions struct {
 	// The multi-region equal-cost multi-path (ECMP) routing feature. Valid values:
 	//
-	// - **disable**: disables multi-region ECMP routing. After you disable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, the transit router with the smallest region ID (in alphabetical order) is preferred as the next hop. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you disable this feature.
+	// - **disable**: disables multi-region ECMP routing. After you disable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, the transit router with the smallest region ID (sorted alphabetically) is preferred as the next hop. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you disable this feature.
 	//
 	// - **enable**: enables multi-region ECMP routing. After you enable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, ECMP routing is formed. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you enable this feature.
 	//

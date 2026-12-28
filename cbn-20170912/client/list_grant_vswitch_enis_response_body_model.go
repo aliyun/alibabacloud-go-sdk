@@ -141,7 +141,7 @@ type ListGrantVSwitchEnisResponseBodyGrantVSwitchEnis struct {
 	//
 	// example:
 	//
-	// ``192.168.**.**``
+	// `192.168.**.**`
 	PrimaryIpAddress *string `json:"PrimaryIpAddress,omitempty" xml:"PrimaryIpAddress,omitempty"`
 	// Indicates whether the elastic network interface (ENI) is created by a transit router for routing and forwarding purposes.
 	//
