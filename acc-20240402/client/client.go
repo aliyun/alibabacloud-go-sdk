@@ -439,3 +439,73 @@ func (client *Client) ListImageCaches(request *ListImageCachesRequest) (_result 
 	_result = _body
 	return _result, _err
 }
+
+// Summary:
+//
+// Queries available image caches that match the specified conditions.
+//
+// @param request - MatchImageCacheRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return MatchImageCacheResponse
+func (client *Client) MatchImageCacheWithOptions(request *MatchImageCacheRequest, runtime *dara.RuntimeOptions) (_result *MatchImageCacheResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Image) {
+		query["Image"] = request.Image
+	}
+
+	if !dara.IsNil(request.Platform) {
+		query["Platform"] = request.Platform
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("MatchImageCache"),
+		Version:     dara.String("2024-04-02"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &MatchImageCacheResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries available image caches that match the specified conditions.
+//
+// @param request - MatchImageCacheRequest
+//
+// @return MatchImageCacheResponse
+func (client *Client) MatchImageCache(request *MatchImageCacheRequest) (_result *MatchImageCacheResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &MatchImageCacheResponse{}
+	_body, _err := client.MatchImageCacheWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
