@@ -26,7 +26,7 @@ type ListMigrationsRequest struct {
 	//
 	// example:
 	//
-	// xx
+	// demo-migration
 	Filter *string `json:"filter,omitempty" xml:"filter,omitempty"`
 	// The migration type. Valid values:
 	//

@@ -34,7 +34,7 @@ type ListRegionsResponseBody struct {
 	//
 	// MissingPageNumber
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned data.
+	// The response data.
 	Data []*ListRegionsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The dynamic error code.
 	//
@@ -168,31 +168,39 @@ func (s *ListRegionsResponseBody) Validate() error {
 }
 
 type ListRegionsResponseBodyData struct {
-	// The creation time, in the format of YYYY-MM-DD HH:mm:ss.
+	// Deprecated
+	//
+	// The creation time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2022-08-01 20:05:50
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// The creation timestamp.
+	//
+	// example:
+	//
+	// 1794468399909
+	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
 	// The region ID, such as cn-hangzhou.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The Chinese name of the region, such as Hangzhou.
+	// The region name in Chinese, such as Hangzhou.
 	//
 	// example:
 	//
 	// 杭州
 	RegionName *string `json:"regionName,omitempty" xml:"regionName,omitempty"`
-	// Indicates whether RocketMQ V4 is activated.
+	// Indicates whether Message Queue for Apache RocketMQ version 4.0 is supported.
 	//
 	// example:
 	//
 	// true
 	SupportRocketmqV4 *bool `json:"supportRocketmqV4,omitempty" xml:"supportRocketmqV4,omitempty"`
-	// Indicates whether RocketMQ V5 is activated.
+	// Indicates whether Message Queue for Apache RocketMQ version 5.0 is supported.
 	//
 	// example:
 	//
@@ -200,12 +208,20 @@ type ListRegionsResponseBodyData struct {
 	SupportRocketmqV5 *bool `json:"supportRocketmqV5,omitempty" xml:"supportRocketmqV5,omitempty"`
 	// The region tags.
 	Tags []*ListRegionsResponseBodyDataTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
-	// The update time, in the format of YYYY-MM-DD HH:mm:ss.
+	// Deprecated
+	//
+	// The update time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2022-08-01 20:05:50
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+	// The creation timestamp.
+	//
+	// example:
+	//
+	// 1794468399909
+	UpdateTimestamp *int64 `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
 }
 
 func (s ListRegionsResponseBodyData) String() string {
@@ -218,6 +234,10 @@ func (s ListRegionsResponseBodyData) GoString() string {
 
 func (s *ListRegionsResponseBodyData) GetCreateTime() *string {
 	return s.CreateTime
+}
+
+func (s *ListRegionsResponseBodyData) GetCreateTimestamp() *int64 {
+	return s.CreateTimestamp
 }
 
 func (s *ListRegionsResponseBodyData) GetRegionId() *string {
@@ -244,8 +264,17 @@ func (s *ListRegionsResponseBodyData) GetUpdateTime() *string {
 	return s.UpdateTime
 }
 
+func (s *ListRegionsResponseBodyData) GetUpdateTimestamp() *int64 {
+	return s.UpdateTimestamp
+}
+
 func (s *ListRegionsResponseBodyData) SetCreateTime(v string) *ListRegionsResponseBodyData {
 	s.CreateTime = &v
+	return s
+}
+
+func (s *ListRegionsResponseBodyData) SetCreateTimestamp(v int64) *ListRegionsResponseBodyData {
+	s.CreateTimestamp = &v
 	return s
 }
 
@@ -279,6 +308,11 @@ func (s *ListRegionsResponseBodyData) SetUpdateTime(v string) *ListRegionsRespon
 	return s
 }
 
+func (s *ListRegionsResponseBodyData) SetUpdateTimestamp(v int64) *ListRegionsResponseBodyData {
+	s.UpdateTimestamp = &v
+	return s
+}
+
 func (s *ListRegionsResponseBodyData) Validate() error {
 	if s.Tags != nil {
 		for _, item := range s.Tags {
@@ -297,7 +331,7 @@ type ListRegionsResponseBodyDataTags struct {
 	//
 	// example:
 	//
-	// xx
+	// SUPPORT_ROCKETMQ_V5
 	TagCode *string `json:"tagCode,omitempty" xml:"tagCode,omitempty"`
 	// The tag value.
 	//

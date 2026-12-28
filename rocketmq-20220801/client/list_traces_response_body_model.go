@@ -66,7 +66,7 @@ type ListTracesResponseBody struct {
 	//
 	// EDFF77E1-1ED1-5389-B6A8-651D9433BBE5
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -172,7 +172,7 @@ type ListTracesResponseBodyData struct {
 	//
 	// 1
 	PageNumber *int64 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -244,12 +244,20 @@ func (s *ListTracesResponseBodyData) Validate() error {
 }
 
 type ListTracesResponseBodyDataList struct {
-	// The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.
+	// Deprecated
+	//
+	// The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2023-03-22 12:17:08
 	BornTime *string `json:"bornTime,omitempty" xml:"bornTime,omitempty"`
+	// The time when the message was generated.
+	//
+	// example:
+	//
+	// 1794462191973
+	BornTimestamp *int64 `json:"bornTimestamp,omitempty" xml:"bornTimestamp,omitempty"`
 	// The instance ID.
 	//
 	// example:
@@ -262,13 +270,13 @@ type ListTracesResponseBodyDataList struct {
 	//
 	// 7F00000100207A4F0F294A938F7807AE
 	MessageId *string `json:"messageId,omitempty" xml:"messageId,omitempty"`
-	// The message key.
+	// The message keys.
 	MessageKeys []*string `json:"messageKeys,omitempty" xml:"messageKeys,omitempty" type:"Repeated"`
 	// The list of tags.
 	//
 	// example:
 	//
-	// xx
+	// demo-tag
 	MessageTag *string `json:"messageTag,omitempty" xml:"messageTag,omitempty"`
 	// The region ID.
 	//
@@ -294,6 +302,10 @@ func (s ListTracesResponseBodyDataList) GoString() string {
 
 func (s *ListTracesResponseBodyDataList) GetBornTime() *string {
 	return s.BornTime
+}
+
+func (s *ListTracesResponseBodyDataList) GetBornTimestamp() *int64 {
+	return s.BornTimestamp
 }
 
 func (s *ListTracesResponseBodyDataList) GetInstanceId() *string {
@@ -322,6 +334,11 @@ func (s *ListTracesResponseBodyDataList) GetTopicName() *string {
 
 func (s *ListTracesResponseBodyDataList) SetBornTime(v string) *ListTracesResponseBodyDataList {
 	s.BornTime = &v
+	return s
+}
+
+func (s *ListTracesResponseBodyDataList) SetBornTimestamp(v int64) *ListTracesResponseBodyDataList {
+	s.BornTimestamp = &v
 	return s
 }
 

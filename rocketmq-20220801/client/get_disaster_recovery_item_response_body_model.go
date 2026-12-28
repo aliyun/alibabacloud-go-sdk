@@ -30,7 +30,7 @@ type iGetDisasterRecoveryItemResponseBody interface {
 }
 
 type GetDisasterRecoveryItemResponseBody struct {
-	// The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.
+	// The details of the access denial. This parameter is returned only when user access is denied because the RAM user does not have the required permissions.
 	//
 	// example:
 	//
@@ -181,15 +181,23 @@ func (s *GetDisasterRecoveryItemResponseBody) Validate() error {
 }
 
 type GetDisasterRecoveryItemResponseBodyData struct {
+	// Deprecated
+	//
 	// The creation time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2024-06-24 02:57:31
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// The creation time.
+	//
+	// example:
+	//
+	// 1794467698888
+	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
 	// The extended information.
 	ExtInfo map[string]*string `json:"extInfo,omitempty" xml:"extInfo,omitempty"`
-	// The ID of the backup plan.
+	// The backup plan ID.
 	//
 	// example:
 	//
@@ -197,15 +205,15 @@ type GetDisasterRecoveryItemResponseBodyData struct {
 	ItemId *int64 `json:"itemId,omitempty" xml:"itemId,omitempty"`
 	// The backup mapping status. Valid values:
 	//
-	// - CREATING: The mapping is being created.
+	// - CREATING: Creating.
 	//
-	// - CHANGING: The mapping is being changed.
+	// - CHANGING: Changing.
 	//
-	// - RUNNING: The mapping is running.
+	// - RUNNING: Running.
 	//
-	// - MANUAL_STOPPED: The mapping is manually stopped.
+	// - MANUAL_STOPPED: Manually stopped.
 	//
-	// - OVERDUE_STOPPED: The mapping is stopped due to an overdue payment.
+	// - OVERDUE_STOPPED: Stopped due to overdue payment.
 	//
 	// example:
 	//
@@ -219,12 +227,20 @@ type GetDisasterRecoveryItemResponseBodyData struct {
 	PlanId *int64 `json:"planId,omitempty" xml:"planId,omitempty"`
 	// The topics included in the backup mapping.
 	Topics []*GetDisasterRecoveryItemResponseBodyDataTopics `json:"topics,omitempty" xml:"topics,omitempty" type:"Repeated"`
+	// Deprecated
+	//
 	// The update time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2024-09-26 02:13:10
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+	// The creation time.
+	//
+	// example:
+	//
+	// 1794467698888
+	UpdateTimestamp *int64 `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
 }
 
 func (s GetDisasterRecoveryItemResponseBodyData) String() string {
@@ -237,6 +253,10 @@ func (s GetDisasterRecoveryItemResponseBodyData) GoString() string {
 
 func (s *GetDisasterRecoveryItemResponseBodyData) GetCreateTime() *string {
 	return s.CreateTime
+}
+
+func (s *GetDisasterRecoveryItemResponseBodyData) GetCreateTimestamp() *int64 {
+	return s.CreateTimestamp
 }
 
 func (s *GetDisasterRecoveryItemResponseBodyData) GetExtInfo() map[string]*string {
@@ -263,8 +283,17 @@ func (s *GetDisasterRecoveryItemResponseBodyData) GetUpdateTime() *string {
 	return s.UpdateTime
 }
 
+func (s *GetDisasterRecoveryItemResponseBodyData) GetUpdateTimestamp() *int64 {
+	return s.UpdateTimestamp
+}
+
 func (s *GetDisasterRecoveryItemResponseBodyData) SetCreateTime(v string) *GetDisasterRecoveryItemResponseBodyData {
 	s.CreateTime = &v
+	return s
+}
+
+func (s *GetDisasterRecoveryItemResponseBodyData) SetCreateTimestamp(v int64) *GetDisasterRecoveryItemResponseBodyData {
+	s.CreateTimestamp = &v
 	return s
 }
 
@@ -298,6 +327,11 @@ func (s *GetDisasterRecoveryItemResponseBodyData) SetUpdateTime(v string) *GetDi
 	return s
 }
 
+func (s *GetDisasterRecoveryItemResponseBodyData) SetUpdateTimestamp(v int64) *GetDisasterRecoveryItemResponseBodyData {
+	s.UpdateTimestamp = &v
+	return s
+}
+
 func (s *GetDisasterRecoveryItemResponseBodyData) Validate() error {
 	if s.Topics != nil {
 		for _, item := range s.Topics {
@@ -320,7 +354,7 @@ type GetDisasterRecoveryItemResponseBodyDataTopics struct {
 	//
 	// xxx_reserve_group
 	ConsumerGroupId *string `json:"consumerGroupId,omitempty" xml:"consumerGroupId,omitempty"`
-	// The order in which messages are delivered to the target instance. Valid values for this parameter:
+	// The order in which messages are delivered to the target instance. Valid values of the parameter:
 	//
 	// - Concurrently: Concurrent delivery.
 	//

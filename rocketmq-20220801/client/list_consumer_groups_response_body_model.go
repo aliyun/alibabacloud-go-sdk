@@ -28,21 +28,21 @@ type iListConsumerGroupsResponseBody interface {
 }
 
 type ListConsumerGroupsResponseBody struct {
-	// The fault code.
+	// The error code.
 	//
 	// example:
 	//
 	// MissingInstanceId
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned data.
+	// The response data.
 	Data *ListConsumerGroupsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The dynamic fault code.
+	// The dynamic error code.
 	//
 	// example:
 	//
 	// InstanceId
 	DynamicCode *string `json:"dynamicCode,omitempty" xml:"dynamicCode,omitempty"`
-	// The dynamic fault message.
+	// The dynamic error message.
 	//
 	// example:
 	//
@@ -54,19 +54,19 @@ type ListConsumerGroupsResponseBody struct {
 	//
 	// 400
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The fault message.
+	// The error message.
 	//
 	// example:
 	//
 	// Parameter InstanceId is mandatory for this action .
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID. Each request has a unique ID, which is active for troubleshooting and locating issues.
+	// The ID of the request. Each request ID is unique and can be used for troubleshooting.
 	//
 	// example:
 	//
 	// 5503A460-98ED-5543-92CF-4853DE28****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the operation is execute successfully.
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//
@@ -164,7 +164,7 @@ func (s *ListConsumerGroupsResponseBody) Validate() error {
 }
 
 type ListConsumerGroupsResponseBodyData struct {
-	// The paging data.
+	// The paginated data.
 	List []*ListConsumerGroupsResponseBodyDataList `json:"list,omitempty" xml:"list,omitempty" type:"Repeated"`
 	// The current page number.
 	//
@@ -172,13 +172,13 @@ type ListConsumerGroupsResponseBodyData struct {
 	//
 	// 1
 	PageNumber *int64 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The paging size.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The total number of returned results.
+	// The total number of returned entries.
 	//
 	// example:
 	//
@@ -244,31 +244,39 @@ func (s *ListConsumerGroupsResponseBodyData) Validate() error {
 }
 
 type ListConsumerGroupsResponseBodyDataList struct {
-	// The consumer group ID.
+	// The ID of the consumer group.
 	//
 	// example:
 	//
 	// GID-TEST
 	ConsumerGroupId *string `json:"consumerGroupId,omitempty" xml:"consumerGroupId,omitempty"`
-	// The creation time of the consumer group, in the format of YYYY-MM-DD HH:mm:ss.
+	// Deprecated
+	//
+	// The time when the consumer group was created. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-08-01 20:05:50
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// The creation timestamp.
+	//
+	// example:
+	//
+	// 1794464141954
+	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
 	// The instance ID.
 	//
 	// example:
 	//
 	// rmq-cn-7e22ody****
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The maximum TPS for consuming messages.
+	// The maximum transactions per second (TPS) for message consumption.
 	//
 	// example:
 	//
 	// 1000
 	MaxReceiveTps *int64 `json:"maxReceiveTps,omitempty" xml:"maxReceiveTps,omitempty"`
-	// The consumption pattern.
+	// The consumption mode.
 	//
 	// example:
 	//
@@ -280,7 +288,7 @@ type ListConsumerGroupsResponseBodyDataList struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The remarks of the consumer group.
+	// The remarks for the consumer group.
 	//
 	// example:
 	//
@@ -292,18 +300,26 @@ type ListConsumerGroupsResponseBodyDataList struct {
 	//
 	// RUNNING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The topic name for the lite type.
+	// The topic name of the lite type.
 	//
 	// example:
 	//
 	// test1
 	TopicName *string `json:"topicName,omitempty" xml:"topicName,omitempty"`
-	// The last update time of the consumer group, in the format of YYYY-MM-DD HH:mm:ss.
+	// Deprecated
+	//
+	// The time when the consumer group was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-08-01 20:05:50
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+	// The update timestamp.
+	//
+	// example:
+	//
+	// 1794464141954
+	UpdateTimestamp *int64 `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
 }
 
 func (s ListConsumerGroupsResponseBodyDataList) String() string {
@@ -320,6 +336,10 @@ func (s *ListConsumerGroupsResponseBodyDataList) GetConsumerGroupId() *string {
 
 func (s *ListConsumerGroupsResponseBodyDataList) GetCreateTime() *string {
 	return s.CreateTime
+}
+
+func (s *ListConsumerGroupsResponseBodyDataList) GetCreateTimestamp() *int64 {
+	return s.CreateTimestamp
 }
 
 func (s *ListConsumerGroupsResponseBodyDataList) GetInstanceId() *string {
@@ -354,6 +374,10 @@ func (s *ListConsumerGroupsResponseBodyDataList) GetUpdateTime() *string {
 	return s.UpdateTime
 }
 
+func (s *ListConsumerGroupsResponseBodyDataList) GetUpdateTimestamp() *int64 {
+	return s.UpdateTimestamp
+}
+
 func (s *ListConsumerGroupsResponseBodyDataList) SetConsumerGroupId(v string) *ListConsumerGroupsResponseBodyDataList {
 	s.ConsumerGroupId = &v
 	return s
@@ -361,6 +385,11 @@ func (s *ListConsumerGroupsResponseBodyDataList) SetConsumerGroupId(v string) *L
 
 func (s *ListConsumerGroupsResponseBodyDataList) SetCreateTime(v string) *ListConsumerGroupsResponseBodyDataList {
 	s.CreateTime = &v
+	return s
+}
+
+func (s *ListConsumerGroupsResponseBodyDataList) SetCreateTimestamp(v int64) *ListConsumerGroupsResponseBodyDataList {
+	s.CreateTimestamp = &v
 	return s
 }
 
@@ -401,6 +430,11 @@ func (s *ListConsumerGroupsResponseBodyDataList) SetTopicName(v string) *ListCon
 
 func (s *ListConsumerGroupsResponseBodyDataList) SetUpdateTime(v string) *ListConsumerGroupsResponseBodyDataList {
 	s.UpdateTime = &v
+	return s
+}
+
+func (s *ListConsumerGroupsResponseBodyDataList) SetUpdateTimestamp(v int64) *ListConsumerGroupsResponseBodyDataList {
+	s.UpdateTimestamp = &v
 	return s
 }
 

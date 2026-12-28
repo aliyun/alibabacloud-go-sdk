@@ -28,7 +28,7 @@ type iListTracesRequest interface {
 }
 
 type ListTracesRequest struct {
-	// The end time in YYYY-MM-DD HH:mm:ss format.
+	// The end time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type ListTracesRequest struct {
 	//
 	// 2023-05-19 10:10:09
 	EndTime *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The lightweight topic name.
+	// The lite topic name.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListTracesRequest struct {
 	LiteTopicName *string `json:"liteTopicName,omitempty" xml:"liteTopicName,omitempty"`
 	// The message ID.
 	//
-	// Required if queryType is set to MESSAGE_ID.
+	// This parameter is required when queryType is set to MESSAGE_ID.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type ListTracesRequest struct {
 	MessageId *string `json:"messageId,omitempty" xml:"messageId,omitempty"`
 	// The message key.
 	//
-	// Required if queryType is set to MESSAGE_KEY.
+	// This parameter is required when queryType is set to MESSAGE_KEY.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type ListTracesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of results to display per page.
+	// The number of entries to return on each page.
 	//
 	// This parameter is required.
 	//
@@ -82,7 +82,7 @@ type ListTracesRequest struct {
 	//
 	// MESSAGE_ID
 	QueryType *string `json:"queryType,omitempty" xml:"queryType,omitempty"`
-	// The start time in YYYY-MM-DD HH:mm:ss format.
+	// The start time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// This parameter is required.
 	//

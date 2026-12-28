@@ -20,11 +20,11 @@ type iListDisasterRecoveryPlansRequest interface {
 }
 
 type ListDisasterRecoveryPlansRequest struct {
-	// The filter condition. Filters backup plans by backup name or backup description.
+	// The filter conditions used to filter backup plans by backup name or backup description.
 	//
 	// example:
 	//
-	// xxx
+	// demo-plan
 	Filter *string `json:"filter,omitempty" xml:"filter,omitempty"`
 	// The instance ID.
 	//
@@ -32,13 +32,13 @@ type ListDisasterRecoveryPlansRequest struct {
 	//
 	// rmq-cn-c97xxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The page number of the page to return.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The maximum number of entries to return on each page.
+	// The number of entries to return on each page.
 	//
 	// example:
 	//

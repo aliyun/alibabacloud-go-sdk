@@ -18,21 +18,21 @@ type iListConsumerGroupsRequest interface {
 }
 
 type ListConsumerGroupsRequest struct {
-	// The filter condition for the query. If you do not specify this parameter, all consumer groups under the specified instance are queried.
+	// The filter condition for the query. If this parameter is not specified, all consumer groups of the specified instance are queried.
 	//
 	// example:
 	//
 	// CID-TEST
 	Filter *string `json:"filter,omitempty" xml:"filter,omitempty"`
-	// The paging page number. Specifies which page of results to return.
+	// The page number of the returned results.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The paging size. The maximum number of results to return per page.
+	// The number of entries per page.
 	//
-	// Valid values: [10,100].
+	// Valid values: 10 to 100.
 	//
 	// example:
 	//

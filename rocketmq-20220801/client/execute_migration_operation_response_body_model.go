@@ -170,12 +170,20 @@ type ExecuteMigrationOperationResponseBodyData struct {
   // 
   // MIGRATE_WAIT
   BusinessStatus *string `json:"businessStatus,omitempty" xml:"businessStatus,omitempty"`
+  // Deprecated
+  // 
   // The creation time. The format is YYYY-MM-DD HH:mm:ss.
   // 
   // example:
   // 
   // 2022-08-01 20:05:50
   CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
+  // The creation time.
+  // 
+  // example:
+  // 
+  // 1794465899918
+  CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
   // The migration ID.
   // 
   // example:
@@ -216,12 +224,20 @@ type ExecuteMigrationOperationResponseBodyData struct {
   // 
   // MIGRATE_MESSAGE
   StageType *string `json:"stageType,omitempty" xml:"stageType,omitempty"`
+  // Deprecated
+  // 
   // The update time. The format is YYYY-MM-DD HH:mm:ss.
   // 
   // example:
   // 
   // 2022-08-01 20:05:50
   UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+  // The creation time.
+  // 
+  // example:
+  // 
+  // 1794465899918
+  UpdateTimestamp *int64 `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
 }
 
 func (s ExecuteMigrationOperationResponseBodyData) String() string {
@@ -238,6 +254,10 @@ func (s *ExecuteMigrationOperationResponseBodyData) GetBusinessStatus() *string 
 
 func (s *ExecuteMigrationOperationResponseBodyData) GetCreateTime() *string  {
   return s.CreateTime
+}
+
+func (s *ExecuteMigrationOperationResponseBodyData) GetCreateTimestamp() *int64  {
+  return s.CreateTimestamp
 }
 
 func (s *ExecuteMigrationOperationResponseBodyData) GetMigrationId() *int64  {
@@ -276,6 +296,10 @@ func (s *ExecuteMigrationOperationResponseBodyData) GetUpdateTime() *string  {
   return s.UpdateTime
 }
 
+func (s *ExecuteMigrationOperationResponseBodyData) GetUpdateTimestamp() *int64  {
+  return s.UpdateTimestamp
+}
+
 func (s *ExecuteMigrationOperationResponseBodyData) SetBusinessStatus(v string) *ExecuteMigrationOperationResponseBodyData {
   s.BusinessStatus = &v
   return s
@@ -283,6 +307,11 @@ func (s *ExecuteMigrationOperationResponseBodyData) SetBusinessStatus(v string) 
 
 func (s *ExecuteMigrationOperationResponseBodyData) SetCreateTime(v string) *ExecuteMigrationOperationResponseBodyData {
   s.CreateTime = &v
+  return s
+}
+
+func (s *ExecuteMigrationOperationResponseBodyData) SetCreateTimestamp(v int64) *ExecuteMigrationOperationResponseBodyData {
+  s.CreateTimestamp = &v
   return s
 }
 
@@ -328,6 +357,11 @@ func (s *ExecuteMigrationOperationResponseBodyData) SetStageType(v string) *Exec
 
 func (s *ExecuteMigrationOperationResponseBodyData) SetUpdateTime(v string) *ExecuteMigrationOperationResponseBodyData {
   s.UpdateTime = &v
+  return s
+}
+
+func (s *ExecuteMigrationOperationResponseBodyData) SetUpdateTimestamp(v int64) *ExecuteMigrationOperationResponseBodyData {
+  s.UpdateTimestamp = &v
   return s
 }
 

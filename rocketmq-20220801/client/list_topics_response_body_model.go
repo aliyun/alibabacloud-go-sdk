@@ -34,7 +34,7 @@ type ListTopicsResponseBody struct {
 	//
 	// Topic.NotFound
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The return result.
+	// The returned results.
 	Data *ListTopicsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The dynamic error code.
 	//
@@ -60,13 +60,13 @@ type ListTopicsResponseBody struct {
 	//
 	// The topic cannot be found.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID. Each request has a unique ID that can be used to troubleshoot and locate issues.
+	// The request ID. Each request has a unique ID, which can be used for troubleshooting.
 	//
 	// example:
 	//
 	// AF9A8B10-C426-530F-A0DD-96320B39****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the operation was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -244,43 +244,51 @@ func (s *ListTopicsResponseBodyData) Validate() error {
 }
 
 type ListTopicsResponseBodyDataList struct {
-	// The creation time in YYYY-MM-DD HH:mm:ss format.
+	// Deprecated
+	//
+	// The creation time of the topic. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-08-01 20:05:50
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// The creation timestamp.
+	//
+	// example:
+	//
+	// 1794464955947
+	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
 	// The instance ID.
 	//
 	// example:
 	//
 	// rmq-cn-7e22ody****
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The expiration time of a lite topic, in minutes.
+	// The expiration time of the lite topic. Unit: minutes.
 	//
 	// example:
 	//
 	// 20
 	LiteTopicExpiration *int64 `json:"liteTopicExpiration,omitempty" xml:"liteTopicExpiration,omitempty"`
-	// The maximum TPS for sending messages.
+	// The maximum transactions per second (TPS) for sending messages.
 	//
 	// example:
 	//
 	// 1000
 	MaxSendTps *int64 `json:"maxSendTps,omitempty" xml:"maxSendTps,omitempty"`
-	// The message type of the topic.
+	// The message types of the topics.
 	//
 	// example:
 	//
 	// NORMAL
 	MessageType *string `json:"messageType,omitempty" xml:"messageType,omitempty"`
-	// The ID of the region to which the instance belongs.
+	// The region ID of the instance.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The remarks for the topic.
+	// The remark of the topic.
 	//
 	// example:
 	//
@@ -292,18 +300,26 @@ type ListTopicsResponseBodyDataList struct {
 	//
 	// RUNNING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The topic name.
+	// The name of the topic.
 	//
 	// example:
 	//
 	// topic_test
 	TopicName *string `json:"topicName,omitempty" xml:"topicName,omitempty"`
-	// The last modification time of the topic in YYYY-MM-DD HH:mm:ss format.
+	// Deprecated
+	//
+	// The last update time of the topic. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-08-01 20:05:50
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+	// The update timestamp.
+	//
+	// example:
+	//
+	// 1794464955947
+	UpdateTimestamp *int64 `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
 }
 
 func (s ListTopicsResponseBodyDataList) String() string {
@@ -316,6 +332,10 @@ func (s ListTopicsResponseBodyDataList) GoString() string {
 
 func (s *ListTopicsResponseBodyDataList) GetCreateTime() *string {
 	return s.CreateTime
+}
+
+func (s *ListTopicsResponseBodyDataList) GetCreateTimestamp() *int64 {
+	return s.CreateTimestamp
 }
 
 func (s *ListTopicsResponseBodyDataList) GetInstanceId() *string {
@@ -354,8 +374,17 @@ func (s *ListTopicsResponseBodyDataList) GetUpdateTime() *string {
 	return s.UpdateTime
 }
 
+func (s *ListTopicsResponseBodyDataList) GetUpdateTimestamp() *int64 {
+	return s.UpdateTimestamp
+}
+
 func (s *ListTopicsResponseBodyDataList) SetCreateTime(v string) *ListTopicsResponseBodyDataList {
 	s.CreateTime = &v
+	return s
+}
+
+func (s *ListTopicsResponseBodyDataList) SetCreateTimestamp(v int64) *ListTopicsResponseBodyDataList {
+	s.CreateTimestamp = &v
 	return s
 }
 
@@ -401,6 +430,11 @@ func (s *ListTopicsResponseBodyDataList) SetTopicName(v string) *ListTopicsRespo
 
 func (s *ListTopicsResponseBodyDataList) SetUpdateTime(v string) *ListTopicsResponseBodyDataList {
 	s.UpdateTime = &v
+	return s
+}
+
+func (s *ListTopicsResponseBodyDataList) SetUpdateTimestamp(v int64) *ListTopicsResponseBodyDataList {
+	s.UpdateTimestamp = &v
 	return s
 }
 

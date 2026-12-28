@@ -66,7 +66,7 @@ type GetMessageDetailResponseBody struct {
 	//
 	// FAEBD71F-E839-52F9-BD7B-8F1290525841
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -176,18 +176,26 @@ type GetMessageDetailResponseBodyData struct {
 	//
 	// 123
 	BodySize *int32 `json:"bodySize,omitempty" xml:"bodySize,omitempty"`
-	// The host from which the message originated.
+	// The host where the message was generated.
 	//
 	// example:
 	//
 	// xxx.xx.xxx.xx
 	BornHost *string `json:"bornHost,omitempty" xml:"bornHost,omitempty"`
-	// The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.
+	// Deprecated
+	//
+	// The time when the message was generated, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2023-03-22 12:17:08
 	BornTime *string `json:"bornTime,omitempty" xml:"bornTime,omitempty"`
+	// The timestamp when the message was generated.
+	//
+	// example:
+	//
+	// 1794461882000
+	BornTimestamp *int64 `json:"bornTimestamp,omitempty" xml:"bornTimestamp,omitempty"`
 	// The instance ID.
 	//
 	// example:
@@ -200,11 +208,11 @@ type GetMessageDetailResponseBodyData struct {
 	//
 	// abc
 	LiteTopicName *string `json:"liteTopicName,omitempty" xml:"liteTopicName,omitempty"`
-	// The former sharding key. This field applies only to ordered messages.
+	// The previous sharding key, which is unique to ordered messages.
 	//
 	// example:
 	//
-	// xx
+	// demo-group
 	MessageGroup *string `json:"messageGroup,omitempty" xml:"messageGroup,omitempty"`
 	// The message ID.
 	//
@@ -212,13 +220,13 @@ type GetMessageDetailResponseBodyData struct {
 	//
 	// 01BE87E485F0C7808C04543CAF00000001
 	MessageId *string `json:"messageId,omitempty" xml:"messageId,omitempty"`
-	// The message key.
+	// The message keys.
 	MessageKeys []*string `json:"messageKeys,omitempty" xml:"messageKeys,omitempty" type:"Repeated"`
-	// The tag list.
+	// The message tag.
 	//
 	// example:
 	//
-	// xx
+	// demo-tag
 	MessageTag *string `json:"messageTag,omitempty" xml:"messageTag,omitempty"`
 	// The message type.
 	//
@@ -238,18 +246,26 @@ type GetMessageDetailResponseBodyData struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The log broker host where the message is stored.
+	// The host of the log broker.
 	//
 	// example:
 	//
 	// xxx.xx.xxx.xx
 	StoreHost *string `json:"storeHost,omitempty" xml:"storeHost,omitempty"`
-	// The time when the message was stored in the log broker, in YYYY-MM-DD HH:mm:ss format.
+	// Deprecated
+	//
+	// The time when the message is stored in the log broker, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2023-03-22 12:17:08
 	StoreTime *string `json:"storeTime,omitempty" xml:"storeTime,omitempty"`
+	// The timestamp when the message is stored in the log broker.
+	//
+	// example:
+	//
+	// 1794461882000
+	StoreTimestamp *int64 `json:"storeTimestamp,omitempty" xml:"storeTimestamp,omitempty"`
 	// The default system properties.
 	SystemProperties map[string]*string `json:"systemProperties,omitempty" xml:"systemProperties,omitempty"`
 	// The topic name.
@@ -284,6 +300,10 @@ func (s *GetMessageDetailResponseBodyData) GetBornHost() *string {
 
 func (s *GetMessageDetailResponseBodyData) GetBornTime() *string {
 	return s.BornTime
+}
+
+func (s *GetMessageDetailResponseBodyData) GetBornTimestamp() *int64 {
+	return s.BornTimestamp
 }
 
 func (s *GetMessageDetailResponseBodyData) GetInstanceId() *string {
@@ -330,6 +350,10 @@ func (s *GetMessageDetailResponseBodyData) GetStoreTime() *string {
 	return s.StoreTime
 }
 
+func (s *GetMessageDetailResponseBodyData) GetStoreTimestamp() *int64 {
+	return s.StoreTimestamp
+}
+
 func (s *GetMessageDetailResponseBodyData) GetSystemProperties() map[string]*string {
 	return s.SystemProperties
 }
@@ -359,6 +383,11 @@ func (s *GetMessageDetailResponseBodyData) SetBornHost(v string) *GetMessageDeta
 
 func (s *GetMessageDetailResponseBodyData) SetBornTime(v string) *GetMessageDetailResponseBodyData {
 	s.BornTime = &v
+	return s
+}
+
+func (s *GetMessageDetailResponseBodyData) SetBornTimestamp(v int64) *GetMessageDetailResponseBodyData {
+	s.BornTimestamp = &v
 	return s
 }
 
@@ -414,6 +443,11 @@ func (s *GetMessageDetailResponseBodyData) SetStoreHost(v string) *GetMessageDet
 
 func (s *GetMessageDetailResponseBodyData) SetStoreTime(v string) *GetMessageDetailResponseBodyData {
 	s.StoreTime = &v
+	return s
+}
+
+func (s *GetMessageDetailResponseBodyData) SetStoreTimestamp(v int64) *GetMessageDetailResponseBodyData {
+	s.StoreTimestamp = &v
 	return s
 }
 

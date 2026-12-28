@@ -183,18 +183,26 @@ func (s *GetDisasterRecoveryPlanResponseBody) Validate() error {
 type GetDisasterRecoveryPlanResponseBodyData struct {
 	// Specifies whether automatic synchronization of consumer offsets is enabled.
 	//
-	// > This parameter takes effect only when consumer offset synchronization is enabled. That is, the `syncCheckpointEnabled` field is set to true.
+	// > This parameter takes effect only when consumer offset synchronization is enabled, which means the `syncCheckpointEnabled` field is set to true.
 	//
 	// example:
 	//
 	// true
 	AutoSyncCheckpoint *bool `json:"autoSyncCheckpoint,omitempty" xml:"autoSyncCheckpoint,omitempty"`
-	// The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
+	// Deprecated
+	//
+	// The creation time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2022-08-01 20:05:50
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// The creation timestamp.
+	//
+	// example:
+	//
+	// 1794467522889
+	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
 	// The extended information.
 	ExtInfo map[string]*string `json:"extInfo,omitempty" xml:"extInfo,omitempty"`
 	// The instances that participate in the backup plan.
@@ -219,11 +227,11 @@ type GetDisasterRecoveryPlanResponseBodyData struct {
 	PlanName *string `json:"planName,omitempty" xml:"planName,omitempty"`
 	// The status of the plan. Valid values:
 	//
-	// - CREATED: Created.
+	// - CREATED: created.
 	//
-	// - RUNNING: Running.
+	// - RUNNING: running.
 	//
-	// - DELETED: Deleted.
+	// - DELETED: deleted.
 	//
 	// example:
 	//
@@ -231,9 +239,9 @@ type GetDisasterRecoveryPlanResponseBodyData struct {
 	PlanStatus *string `json:"planStatus,omitempty" xml:"planStatus,omitempty"`
 	// The type of the plan. Valid values:
 	//
-	// - ACTIVE_PASSIVE: One-way backup.
+	// - ACTIVE_PASSIVE: one-way backup.
 	//
-	// - ACTIVE_ACTIVE: Two-way backup.
+	// - ACTIVE_ACTIVE: two-way backup.
 	//
 	// example:
 	//
@@ -245,12 +253,20 @@ type GetDisasterRecoveryPlanResponseBodyData struct {
 	//
 	// true
 	SyncCheckpointEnabled *bool `json:"syncCheckpointEnabled,omitempty" xml:"syncCheckpointEnabled,omitempty"`
-	// The update time. The time is in the YYYY-MM-DD HH:mm:ss format.
+	// Deprecated
+	//
+	// The update time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2022-08-01 20:05:50
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+	// The update timestamp.
+	//
+	// example:
+	//
+	// 1794467522889
+	UpdateTimestamp *int64 `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
 }
 
 func (s GetDisasterRecoveryPlanResponseBodyData) String() string {
@@ -267,6 +283,10 @@ func (s *GetDisasterRecoveryPlanResponseBodyData) GetAutoSyncCheckpoint() *bool 
 
 func (s *GetDisasterRecoveryPlanResponseBodyData) GetCreateTime() *string {
 	return s.CreateTime
+}
+
+func (s *GetDisasterRecoveryPlanResponseBodyData) GetCreateTimestamp() *int64 {
+	return s.CreateTimestamp
 }
 
 func (s *GetDisasterRecoveryPlanResponseBodyData) GetExtInfo() map[string]*string {
@@ -305,6 +325,10 @@ func (s *GetDisasterRecoveryPlanResponseBodyData) GetUpdateTime() *string {
 	return s.UpdateTime
 }
 
+func (s *GetDisasterRecoveryPlanResponseBodyData) GetUpdateTimestamp() *int64 {
+	return s.UpdateTimestamp
+}
+
 func (s *GetDisasterRecoveryPlanResponseBodyData) SetAutoSyncCheckpoint(v bool) *GetDisasterRecoveryPlanResponseBodyData {
 	s.AutoSyncCheckpoint = &v
 	return s
@@ -312,6 +336,11 @@ func (s *GetDisasterRecoveryPlanResponseBodyData) SetAutoSyncCheckpoint(v bool) 
 
 func (s *GetDisasterRecoveryPlanResponseBodyData) SetCreateTime(v string) *GetDisasterRecoveryPlanResponseBodyData {
 	s.CreateTime = &v
+	return s
+}
+
+func (s *GetDisasterRecoveryPlanResponseBodyData) SetCreateTimestamp(v int64) *GetDisasterRecoveryPlanResponseBodyData {
+	s.CreateTimestamp = &v
 	return s
 }
 
@@ -357,6 +386,11 @@ func (s *GetDisasterRecoveryPlanResponseBodyData) SetSyncCheckpointEnabled(v boo
 
 func (s *GetDisasterRecoveryPlanResponseBodyData) SetUpdateTime(v string) *GetDisasterRecoveryPlanResponseBodyData {
 	s.UpdateTime = &v
+	return s
+}
+
+func (s *GetDisasterRecoveryPlanResponseBodyData) SetUpdateTimestamp(v int64) *GetDisasterRecoveryPlanResponseBodyData {
+	s.UpdateTimestamp = &v
 	return s
 }
 
@@ -410,7 +444,7 @@ type GetDisasterRecoveryPlanResponseBodyDataInstances struct {
 	//
 	// ALIYUN_ROCKETMQ
 	InstanceType *string `json:"instanceType,omitempty" xml:"instanceType,omitempty"`
-	// The message filtering property.
+	// The message filtering properties.
 	MessageProperty *GetDisasterRecoveryPlanResponseBodyDataInstancesMessageProperty `json:"messageProperty,omitempty" xml:"messageProperty,omitempty" type:"Struct"`
 	// The network type.
 	//

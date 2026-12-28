@@ -34,7 +34,7 @@ type ListAvailableZonesResponseBody struct {
 	//
 	// Topic.NotFound
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The returned results.
 	Data []*ListAvailableZonesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The dynamic error code.
 	//
@@ -66,7 +66,7 @@ type ListAvailableZonesResponseBody struct {
 	//
 	// AF9A8B10-C426-530F-A0DD-96320B39****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -168,18 +168,34 @@ func (s *ListAvailableZonesResponseBody) Validate() error {
 }
 
 type ListAvailableZonesResponseBodyData struct {
-	// The creation time, in the YYYY-MM-DD HH:mm:ss format.
+	// Deprecated
+	//
+	// The creation time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2022-08-01 20:05:50
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The update time, in the YYYY-MM-DD HH:mm:ss format.
+	// The creation timestamp.
+	//
+	// example:
+	//
+	// 1794468483908
+	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
+	// Deprecated
+	//
+	// The update time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2022-08-01 20:05:50
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+	// The update timestamp.
+	//
+	// example:
+	//
+	// 1794468483908
+	UpdateTimestamp *int64 `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
 	// The zone ID.
 	//
 	// example:
@@ -206,8 +222,16 @@ func (s *ListAvailableZonesResponseBodyData) GetCreateTime() *string {
 	return s.CreateTime
 }
 
+func (s *ListAvailableZonesResponseBodyData) GetCreateTimestamp() *int64 {
+	return s.CreateTimestamp
+}
+
 func (s *ListAvailableZonesResponseBodyData) GetUpdateTime() *string {
 	return s.UpdateTime
+}
+
+func (s *ListAvailableZonesResponseBodyData) GetUpdateTimestamp() *int64 {
+	return s.UpdateTimestamp
 }
 
 func (s *ListAvailableZonesResponseBodyData) GetZoneId() *string {
@@ -223,8 +247,18 @@ func (s *ListAvailableZonesResponseBodyData) SetCreateTime(v string) *ListAvaila
 	return s
 }
 
+func (s *ListAvailableZonesResponseBodyData) SetCreateTimestamp(v int64) *ListAvailableZonesResponseBodyData {
+	s.CreateTimestamp = &v
+	return s
+}
+
 func (s *ListAvailableZonesResponseBodyData) SetUpdateTime(v string) *ListAvailableZonesResponseBodyData {
 	s.UpdateTime = &v
+	return s
+}
+
+func (s *ListAvailableZonesResponseBodyData) SetUpdateTimestamp(v int64) *ListAvailableZonesResponseBodyData {
+	s.UpdateTimestamp = &v
 	return s
 }
 

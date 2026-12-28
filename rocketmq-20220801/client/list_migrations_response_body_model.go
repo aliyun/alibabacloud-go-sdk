@@ -178,7 +178,7 @@ type ListMigrationsResponseBodyData struct {
 	//
 	// 3
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -244,12 +244,20 @@ func (s *ListMigrationsResponseBodyData) Validate() error {
 }
 
 type ListMigrationsResponseBodyDataList struct {
+	// Deprecated
+	//
 	// The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-08-01 00:00:00
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// The start time.
+	//
+	// example:
+	//
+	// 1794465702938
+	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
 	// The current migration stage.
 	CurrentStage *ListMigrationsResponseBodyDataListCurrentStage `json:"currentStage,omitempty" xml:"currentStage,omitempty" type:"Struct"`
 	// The migration ID.
@@ -268,13 +276,13 @@ type ListMigrationsResponseBodyDataList struct {
 	MigrationSource *ListMigrationsResponseBodyDataListMigrationSource `json:"migrationSource,omitempty" xml:"migrationSource,omitempty" type:"Struct"`
 	// The migration status. Valid values:
 	//
-	//  - CREATED: created
+	// - CREATED: The migration task is created.
 	//
-	//  - MIGRATING: migrating
+	// - MIGRATING: The migration task is in progress.
 	//
-	//  - COMPLETED: completed
+	// - COMPLETED: The migration task is completed.
 	//
-	//  - CANCELLED: canceled
+	// - CANCELLED: The migration task is canceled.
 	//
 	// example:
 	//
@@ -290,12 +298,20 @@ type ListMigrationsResponseBodyDataList struct {
 	//
 	// INSTANCE_MIGRATION
 	MigrationType *string `json:"migrationType,omitempty" xml:"migrationType,omitempty"`
+	// Deprecated
+	//
 	// The update time. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-08-01 20:05:50
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+	// The update time.
+	//
+	// example:
+	//
+	// 1794465702938
+	UpdateTimestamp *int64 `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
 	// The user ID.
 	//
 	// example:
@@ -314,6 +330,10 @@ func (s ListMigrationsResponseBodyDataList) GoString() string {
 
 func (s *ListMigrationsResponseBodyDataList) GetCreateTime() *string {
 	return s.CreateTime
+}
+
+func (s *ListMigrationsResponseBodyDataList) GetCreateTimestamp() *int64 {
+	return s.CreateTimestamp
 }
 
 func (s *ListMigrationsResponseBodyDataList) GetCurrentStage() *ListMigrationsResponseBodyDataListCurrentStage {
@@ -348,12 +368,21 @@ func (s *ListMigrationsResponseBodyDataList) GetUpdateTime() *string {
 	return s.UpdateTime
 }
 
+func (s *ListMigrationsResponseBodyDataList) GetUpdateTimestamp() *int64 {
+	return s.UpdateTimestamp
+}
+
 func (s *ListMigrationsResponseBodyDataList) GetUserId() *string {
 	return s.UserId
 }
 
 func (s *ListMigrationsResponseBodyDataList) SetCreateTime(v string) *ListMigrationsResponseBodyDataList {
 	s.CreateTime = &v
+	return s
+}
+
+func (s *ListMigrationsResponseBodyDataList) SetCreateTimestamp(v int64) *ListMigrationsResponseBodyDataList {
+	s.CreateTimestamp = &v
 	return s
 }
 
@@ -397,6 +426,11 @@ func (s *ListMigrationsResponseBodyDataList) SetUpdateTime(v string) *ListMigrat
 	return s
 }
 
+func (s *ListMigrationsResponseBodyDataList) SetUpdateTimestamp(v int64) *ListMigrationsResponseBodyDataList {
+	s.UpdateTimestamp = &v
+	return s
+}
+
 func (s *ListMigrationsResponseBodyDataList) SetUserId(v string) *ListMigrationsResponseBodyDataList {
 	s.UserId = &v
 	return s
@@ -430,11 +464,11 @@ type ListMigrationsResponseBodyDataListCurrentStage struct {
 	StageData interface{} `json:"stageData,omitempty" xml:"stageData,omitempty"`
 	// The stage status. Valid values:
 	//
-	//  - INIT: not started
+	// - INIT: Not started.
 	//
-	//  - DOING: in progress
+	// - DOING: In progress.
 	//
-	//  - DONE: completed
+	// - DONE: Completed.
 	//
 	// example:
 	//
@@ -442,13 +476,13 @@ type ListMigrationsResponseBodyDataListCurrentStage struct {
 	StageStatus *string `json:"stageStatus,omitempty" xml:"stageStatus,omitempty"`
 	// The stage type. Valid values:
 	//
-	//  - CONNECT_NETWORK: network connection
+	// - CONNECT_NETWORK: Network connectivity is established.
 	//
-	//  - MIGRATE_METADATA: metadata migration
+	// - MIGRATE_METADATA: Metadata is migrated.
 	//
-	//  - REPLACE_ENDPOINT: endpoint replacement
+	// - REPLACE_ENDPOINT: The endpoint is replaced.
 	//
-	//  - MIGRATE_MESSAGE: message migration
+	// - MIGRATE_MESSAGE: Messages are migrated.
 	//
 	// example:
 	//
@@ -496,7 +530,7 @@ func (s *ListMigrationsResponseBodyDataListCurrentStage) Validate() error {
 }
 
 type ListMigrationsResponseBodyDataListMigrationSource struct {
-	// The source data.
+	// The migration source data.
 	//
 	// example:
 	//
@@ -514,11 +548,11 @@ type ListMigrationsResponseBodyDataListMigrationSource struct {
 	//
 	// }
 	SourceData interface{} `json:"sourceData,omitempty" xml:"sourceData,omitempty"`
-	// The source type. Valid values:
+	// The migration source type. Valid values:
 	//
-	//  - EXTERNAL_INSTANCE: external instance
+	// - EXTERNAL_INSTANCE: External instance.
 	//
-	//  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance
+	// - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.
 	//
 	// example:
 	//
@@ -557,7 +591,7 @@ func (s *ListMigrationsResponseBodyDataListMigrationSource) Validate() error {
 }
 
 type ListMigrationsResponseBodyDataListMigrationTarget struct {
-	// The target data.
+	// The migration target data.
 	//
 	// example:
 	//
@@ -571,9 +605,9 @@ type ListMigrationsResponseBodyDataListMigrationTarget struct {
 	//
 	// }
 	TargetData interface{} `json:"targetData,omitempty" xml:"targetData,omitempty"`
-	// The target type. Valid values:
+	// The migration target type. Valid values:
 	//
-	//  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance
+	// - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.
 	//
 	// example:
 	//

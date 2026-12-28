@@ -1427,7 +1427,7 @@ func (client *Client) DeleteTopic(instanceId *string, topicName *string) (_resul
 //
 // Executes a specified migration operation on a specified migration task.
 //
-// ## Preparations
+// ## Before you begin
 //
 // - The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.
 //
@@ -1498,7 +1498,7 @@ func (client *Client) ExecuteMigrationOperationWithOptions(migrationId *string, 
 //
 // Executes a specified migration operation on a specified migration task.
 //
-// ## Preparations
+// ## Before you begin
 //
 // - The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.
 //
@@ -1649,7 +1649,7 @@ func (client *Client) GetConsumeTimespan(instanceId *string, consumerGroupId *st
 //
 // Description:
 //
-//	Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query related resources of Alibaba Cloud services. It is recommended only for integration in management and control data links. Using OpenAPI in the core data link for message sending and receiving is strictly prohibited. Otherwise, risks may occur in the data link.
+//	Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management and control links. Do not use OpenAPI operations in the core data link for message sending and receiving, because this may introduce risks to the link.
 //
 // @param headers - map
 //
@@ -1686,7 +1686,7 @@ func (client *Client) GetConsumerGroupWithOptions(instanceId *string, consumerGr
 //
 // Description:
 //
-//	Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query related resources of Alibaba Cloud services. It is recommended only for integration in management and control data links. Using OpenAPI in the core data link for message sending and receiving is strictly prohibited. Otherwise, risks may occur in the data link.
+//	Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management and control links. Do not use OpenAPI operations in the core data link for message sending and receiving, because this may introduce risks to the link.
 //
 // @return GetConsumerGroupResponse
 func (client *Client) GetConsumerGroup(instanceId *string, consumerGroupId *string) (_result *GetConsumerGroupResponse, _err error) {
@@ -1943,7 +1943,7 @@ func (client *Client) GetDisasterRecoveryItem(planId *string, itemId *string) (_
 //
 // Description:
 //
-// Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.
+// Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must be associated with the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used for the authorization of the ApsaraMQ for RocketMQ message queue (MSMQ) to access the EventBridge event bus. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation has failed, create the role manually.
 //
 // @param headers - map
 //
@@ -1980,7 +1980,7 @@ func (client *Client) GetDisasterRecoveryPlanWithOptions(planId *string, headers
 //
 // Description:
 //
-// Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.
+// Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must be associated with the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used for the authorization of the ApsaraMQ for RocketMQ message queue (MSMQ) to access the EventBridge event bus. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation has failed, create the role manually.
 //
 // @return GetDisasterRecoveryPlanResponse
 func (client *Client) GetDisasterRecoveryPlan(planId *string) (_result *GetDisasterRecoveryPlanResponse, _err error) {
@@ -1997,11 +1997,11 @@ func (client *Client) GetDisasterRecoveryPlan(planId *string) (_result *GetDisas
 
 // Summary:
 //
-// Retrieves the details of a specified instance.
+// Queries the details of a specified instance.
 //
 // Description:
 //
-//	Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.
+//	Notice: OpenAPIs provided by Alibaba Cloud are management and control APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management and control workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.
 //
 // @param headers - map
 //
@@ -2034,11 +2034,11 @@ func (client *Client) GetInstanceWithOptions(instanceId *string, headers map[str
 
 // Summary:
 //
-// Retrieves the details of a specified instance.
+// Queries the details of a specified instance.
 //
 // Description:
 //
-//	Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.
+//	Notice: OpenAPIs provided by Alibaba Cloud are management and control APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management and control workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.
 //
 // @return GetInstanceResponse
 func (client *Client) GetInstance(instanceId *string) (_result *GetInstanceResponse, _err error) {
@@ -2363,7 +2363,7 @@ func (client *Client) GetTopic(instanceId *string, topicName *string) (_result *
 
 // Summary:
 //
-// Retrieves the message trace of a specified message in a specified topic.
+// Retrieves a specified message trace in a specified topic.
 //
 // @param request - GetTraceRequest
 //
@@ -2414,7 +2414,7 @@ func (client *Client) GetTraceWithOptions(instanceId *string, topicName *string,
 
 // Summary:
 //
-// Retrieves the message trace of a specified message in a specified topic.
+// Retrieves a specified message trace in a specified topic.
 //
 // @param request - GetTraceRequest
 //
@@ -2433,7 +2433,7 @@ func (client *Client) GetTrace(instanceId *string, topicName *string, messageId 
 
 // Summary:
 //
-// Queries supported zones.
+// Queries the supported zones.
 //
 // @param headers - map
 //
@@ -2466,7 +2466,7 @@ func (client *Client) ListAvailableZonesWithOptions(headers map[string]*string, 
 
 // Summary:
 //
-// Queries supported zones.
+// Queries the supported zones.
 //
 // @return ListAvailableZonesResponse
 func (client *Client) ListAvailableZones() (_result *ListAvailableZonesResponse, _err error) {
@@ -2619,11 +2619,11 @@ func (client *Client) ListConsumerGroupSubscriptions(instanceId *string, consume
 
 // Summary:
 //
-// Queries the list of consumer groups under a specified instance.
+// Queries a list of consumer groups for a specified instance.
 //
 // Description:
 //
-//	Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query related resources of Alibaba Cloud services. It is recommended only for integration in management and control links. Using OpenAPI in the core data link for message sending and receiving is strictly prohibited. Otherwise, risks may occur in the link.
+//	Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into the management link. Do not rely on OpenAPI operations in the core data link for message sending and receiving, because this may introduce risks to the link.</notice>
 //
 // @param request - ListConsumerGroupsRequest
 //
@@ -2678,11 +2678,11 @@ func (client *Client) ListConsumerGroupsWithOptions(instanceId *string, request 
 
 // Summary:
 //
-// Queries the list of consumer groups under a specified instance.
+// Queries a list of consumer groups for a specified instance.
 //
 // Description:
 //
-//	Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query related resources of Alibaba Cloud services. It is recommended only for integration in management and control links. Using OpenAPI in the core data link for message sending and receiving is strictly prohibited. Otherwise, risks may occur in the link.
+//	Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into the management link. Do not rely on OpenAPI operations in the core data link for message sending and receiving, because this may introduce risks to the link.</notice>
 //
 // @param request - ListConsumerGroupsRequest
 //
@@ -2705,7 +2705,7 @@ func (client *Client) ListConsumerGroups(instanceId *string, request *ListConsum
 //
 // Description:
 //
-// Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+// Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that your account is associated with the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system usually performs automatic creation of this role when you use the related feature for the first time.
 //
 // The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.
 //
@@ -2770,7 +2770,7 @@ func (client *Client) ListDisasterRecoveryCheckpointsWithOptions(planId *string,
 //
 // Description:
 //
-// Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+// Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that your account is associated with the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system usually performs automatic creation of this role when you use the related feature for the first time.
 //
 // The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.
 //
@@ -3177,11 +3177,11 @@ func (client *Client) ListInstanceIpWhitelist(instanceId *string, request *ListI
 
 // Summary:
 //
-// Queries the list of all ApsaraMQ for RocketMQ instances in a specified region.
+// Queries the list of all ApsaraMQ for RocketMQ message queue (MSMQ) instances in a specified region.
 //
 // Description:
 //
-//	Notice: The OpenAPI operations provided by Alibaba Cloud are management API operations that are used to manage and query resources of Alibaba Cloud services. Integrate OpenAPI operations only into the management data link. Do not use OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur on the data link.
+//	Notice: The OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the data link.
 //
 // @param tmpReq - ListInstancesRequest
 //
@@ -3258,11 +3258,11 @@ func (client *Client) ListInstancesWithOptions(tmpReq *ListInstancesRequest, hea
 
 // Summary:
 //
-// Queries the list of all ApsaraMQ for RocketMQ instances in a specified region.
+// Queries the list of all ApsaraMQ for RocketMQ message queue (MSMQ) instances in a specified region.
 //
 // Description:
 //
-//	Notice: The OpenAPI operations provided by Alibaba Cloud are management API operations that are used to manage and query resources of Alibaba Cloud services. Integrate OpenAPI operations only into the management data link. Do not use OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur on the data link.
+//	Notice: The OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the data link.
 //
 // @param request - ListInstancesRequest
 //
@@ -3813,7 +3813,7 @@ func (client *Client) ListTopicSubscriptions(instanceId *string, topicName *stri
 
 // Summary:
 //
-// Queries the list of topics in a specified instance.
+// Queries the topics of a specified instance.
 //
 // @param tmpReq - ListTopicsRequest
 //
@@ -3878,7 +3878,7 @@ func (client *Client) ListTopicsWithOptions(instanceId *string, tmpReq *ListTopi
 
 // Summary:
 //
-// Queries the list of topics in a specified instance.
+// Queries the topics of a specified instance.
 //
 // @param request - ListTopicsRequest
 //
@@ -3897,7 +3897,7 @@ func (client *Client) ListTopics(instanceId *string, request *ListTopicsRequest)
 
 // Summary:
 //
-// Queries the list of message traces under a specified topic.
+// Queries a list of message traces for a specified topic.
 //
 // @param request - ListTracesRequest
 //
@@ -3972,7 +3972,7 @@ func (client *Client) ListTracesWithOptions(instanceId *string, topicName *strin
 
 // Summary:
 //
-// Queries the list of message traces under a specified topic.
+// Queries a list of message traces for a specified topic.
 //
 // @param request - ListTracesRequest
 //

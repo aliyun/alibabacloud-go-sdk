@@ -66,7 +66,7 @@ type ListDisasterRecoveryCheckpointsResponseBody struct {
 	//
 	// AF9A8B10-C426-530F-A0DD-96320B39****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -250,6 +250,12 @@ type ListDisasterRecoveryCheckpointsResponseBodyDataList struct {
 	//
 	// 10000000xx
 	CheckpointId *int64 `json:"checkpointId,omitempty" xml:"checkpointId,omitempty"`
+	// The creation timestamp.
+	//
+	// example:
+	//
+	// 1797324922000
+	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
 	// The ID of the backup mapping.
 	//
 	// example:
@@ -272,6 +278,12 @@ type ListDisasterRecoveryCheckpointsResponseBodyDataList struct {
 	SourceProgress *ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress `json:"sourceProgress,omitempty" xml:"sourceProgress,omitempty" type:"Struct"`
 	// The target consumer offset.
 	TargetProgress *ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress `json:"targetProgress,omitempty" xml:"targetProgress,omitempty" type:"Struct"`
+	// The update timestamp.
+	//
+	// example:
+	//
+	// 1797324955000
+	UpdateTimestamp *int64 `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
 }
 
 func (s ListDisasterRecoveryCheckpointsResponseBodyDataList) String() string {
@@ -284,6 +296,10 @@ func (s ListDisasterRecoveryCheckpointsResponseBodyDataList) GoString() string {
 
 func (s *ListDisasterRecoveryCheckpointsResponseBodyDataList) GetCheckpointId() *int64 {
 	return s.CheckpointId
+}
+
+func (s *ListDisasterRecoveryCheckpointsResponseBodyDataList) GetCreateTimestamp() *int64 {
+	return s.CreateTimestamp
 }
 
 func (s *ListDisasterRecoveryCheckpointsResponseBodyDataList) GetItemId() *int64 {
@@ -306,8 +322,17 @@ func (s *ListDisasterRecoveryCheckpointsResponseBodyDataList) GetTargetProgress(
 	return s.TargetProgress
 }
 
+func (s *ListDisasterRecoveryCheckpointsResponseBodyDataList) GetUpdateTimestamp() *int64 {
+	return s.UpdateTimestamp
+}
+
 func (s *ListDisasterRecoveryCheckpointsResponseBodyDataList) SetCheckpointId(v int64) *ListDisasterRecoveryCheckpointsResponseBodyDataList {
 	s.CheckpointId = &v
+	return s
+}
+
+func (s *ListDisasterRecoveryCheckpointsResponseBodyDataList) SetCreateTimestamp(v int64) *ListDisasterRecoveryCheckpointsResponseBodyDataList {
+	s.CreateTimestamp = &v
 	return s
 }
 
@@ -333,6 +358,11 @@ func (s *ListDisasterRecoveryCheckpointsResponseBodyDataList) SetSourceProgress(
 
 func (s *ListDisasterRecoveryCheckpointsResponseBodyDataList) SetTargetProgress(v *ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress) *ListDisasterRecoveryCheckpointsResponseBodyDataList {
 	s.TargetProgress = v
+	return s
+}
+
+func (s *ListDisasterRecoveryCheckpointsResponseBodyDataList) SetUpdateTimestamp(v int64) *ListDisasterRecoveryCheckpointsResponseBodyDataList {
+	s.UpdateTimestamp = &v
 	return s
 }
 
@@ -363,11 +393,11 @@ type ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress struct {
 	//
 	// rmq-cn-3mp3vblzxxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The instance type.
+	// The instance type. Valid values:
 	//
-	//   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+	// - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
 	//
-	//   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
+	// - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
 	//
 	// example:
 	//
@@ -518,11 +548,11 @@ type ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress struct {
 	//
 	// rmq-cn-nwy3i065xxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The instance type.
+	// The instance type. Valid values:
 	//
-	//   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+	// - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
 	//
-	//   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
+	// - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
 	//
 	// example:
 	//

@@ -28,21 +28,21 @@ type iGetConsumerGroupResponseBody interface {
 }
 
 type GetConsumerGroupResponseBody struct {
-	// The fault code.
+	// The error code.
 	//
 	// example:
 	//
 	// InvalidConsumerGroupId
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned result.
+	// The response data.
 	Data *GetConsumerGroupResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The dynamic fault code.
+	// The dynamic error code.
 	//
 	// example:
 	//
 	// ConsumerGroupId
 	DynamicCode *string `json:"dynamicCode,omitempty" xml:"dynamicCode,omitempty"`
-	// The dynamic fault message.
+	// The dynamic error message.
 	//
 	// example:
 	//
@@ -54,19 +54,19 @@ type GetConsumerGroupResponseBody struct {
 	//
 	// 400
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The fault message.
+	// The error message.
 	//
 	// example:
 	//
 	// Parameter consumerGroupId is invalid.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID. Each request has a unique ID, which can be used to troubleshoot and locate faults.
+	// The ID of the request. Each request ID is unique and can be used for troubleshooting.
 	//
 	// example:
 	//
 	// C7F94090-3358-506A-97DC-34BC803C****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the execute operation was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -164,7 +164,9 @@ func (s *GetConsumerGroupResponseBody) Validate() error {
 }
 
 type GetConsumerGroupResponseBodyData struct {
-	// The consumption retry policy of the consumer group. For more information, see [Consumption retry](https://help.aliyun.com/document_detail/440356.html).
+	// The consumption retry policy of the consumer group. For more information, see
+	//
+	// [Consumption retries](https://help.aliyun.com/document_detail/440356.html).
 	ConsumeRetryPolicy *GetConsumerGroupResponseBodyDataConsumeRetryPolicy `json:"consumeRetryPolicy,omitempty" xml:"consumeRetryPolicy,omitempty" type:"Struct"`
 	// The ID of the consumer group.
 	//
@@ -172,19 +174,27 @@ type GetConsumerGroupResponseBodyData struct {
 	//
 	// CID-TEST
 	ConsumerGroupId *string `json:"consumerGroupId,omitempty" xml:"consumerGroupId,omitempty"`
-	// The time when the consumer group was created, in the format of YYYY-MM-DD HH:mm:ss.
+	// Deprecated
+	//
+	// The time when the consumer group was created. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-08-01 20:05:50
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The delivery order of the consumer group.
+	// The creation time.
+	//
+	// example:
+	//
+	// 1794463760005
+	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
+	// The message delivery order of the consumer group.
 	//
 	// example:
 	//
 	// Concurrently
 	DeliveryOrderType *string `json:"deliveryOrderType,omitempty" xml:"deliveryOrderType,omitempty"`
-	// Indicates whether exclusive consumption is enabled.
+	// Specifies whether exclusive consumption is enabled.
 	//
 	// example:
 	//
@@ -196,15 +206,15 @@ type GetConsumerGroupResponseBodyData struct {
 	//
 	// rmq-cn-7e22ody****
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The maximum TPS for consuming messages.
+	// The maximum transactions per second (TPS) for message consumption.
 	//
 	// example:
 	//
 	// 2000
 	MaxReceiveTps *int64 `json:"maxReceiveTps,omitempty" xml:"maxReceiveTps,omitempty"`
-	// The consumption pattern. Valid values:
+	// The consumption mode. Valid values:
 	//
-	//  - CLUSTERING: clustering consumption.
+	//  - CLUSTERING: Clustering consumption.
 	//
 	//  - LITE_SELECTIVE: LITE_SELECTIVE.
 	//
@@ -212,13 +222,13 @@ type GetConsumerGroupResponseBodyData struct {
 	//
 	// LITE_SELECTIVE
 	MessageModel *string `json:"messageModel,omitempty" xml:"messageModel,omitempty"`
-	// The region ID of the instance.
+	// The ID of the region to which the instance belongs.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The remarks of the consumer group.
+	// The remark of the consumer group.
 	//
 	// example:
 	//
@@ -230,18 +240,26 @@ type GetConsumerGroupResponseBodyData struct {
 	//
 	// RUNNING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The topic name for the lite type.
+	// The topic name of the LITE type.
 	//
 	// example:
 	//
 	// test1
 	TopicName *string `json:"topicName,omitempty" xml:"topicName,omitempty"`
-	// The time when the consumer group was last updated, in the format of YYYY-MM-DD HH:mm:ss.
+	// Deprecated
+	//
+	// The time when the consumer group was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-08-01 20:05:50
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+	// The update time.
+	//
+	// example:
+	//
+	// 1794463760005
+	UpdateTimestamp *int64 `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
 }
 
 func (s GetConsumerGroupResponseBodyData) String() string {
@@ -262,6 +280,10 @@ func (s *GetConsumerGroupResponseBodyData) GetConsumerGroupId() *string {
 
 func (s *GetConsumerGroupResponseBodyData) GetCreateTime() *string {
 	return s.CreateTime
+}
+
+func (s *GetConsumerGroupResponseBodyData) GetCreateTimestamp() *int64 {
+	return s.CreateTimestamp
 }
 
 func (s *GetConsumerGroupResponseBodyData) GetDeliveryOrderType() *string {
@@ -304,6 +326,10 @@ func (s *GetConsumerGroupResponseBodyData) GetUpdateTime() *string {
 	return s.UpdateTime
 }
 
+func (s *GetConsumerGroupResponseBodyData) GetUpdateTimestamp() *int64 {
+	return s.UpdateTimestamp
+}
+
 func (s *GetConsumerGroupResponseBodyData) SetConsumeRetryPolicy(v *GetConsumerGroupResponseBodyDataConsumeRetryPolicy) *GetConsumerGroupResponseBodyData {
 	s.ConsumeRetryPolicy = v
 	return s
@@ -316,6 +342,11 @@ func (s *GetConsumerGroupResponseBodyData) SetConsumerGroupId(v string) *GetCons
 
 func (s *GetConsumerGroupResponseBodyData) SetCreateTime(v string) *GetConsumerGroupResponseBodyData {
 	s.CreateTime = &v
+	return s
+}
+
+func (s *GetConsumerGroupResponseBodyData) SetCreateTimestamp(v int64) *GetConsumerGroupResponseBodyData {
+	s.CreateTimestamp = &v
 	return s
 }
 
@@ -369,6 +400,11 @@ func (s *GetConsumerGroupResponseBodyData) SetUpdateTime(v string) *GetConsumerG
 	return s
 }
 
+func (s *GetConsumerGroupResponseBodyData) SetUpdateTimestamp(v int64) *GetConsumerGroupResponseBodyData {
+	s.UpdateTimestamp = &v
+	return s
+}
+
 func (s *GetConsumerGroupResponseBodyData) Validate() error {
 	if s.ConsumeRetryPolicy != nil {
 		if err := s.ConsumeRetryPolicy.Validate(); err != nil {
@@ -381,29 +417,29 @@ func (s *GetConsumerGroupResponseBodyData) Validate() error {
 type GetConsumerGroupResponseBodyDataConsumeRetryPolicy struct {
 	// The dead-letter topic.
 	//
-	// If a consumer fails to consume a message due to an exception and the message still cannot be consumed after retries, the message is delivered to the dead-letter topic for subsequent business recovery or review. For more information, see [Consumption retry and dead-letter messages](https://help.aliyun.com/document_detail/440356.html).
+	// If a consumer fails to consume a message due to an exception and the message still fails after retries, the message is delivered to the dead-letter topic for subsequent business recovery or tracing. For more information, see [Consumption retries and dead-letter messages](https://help.aliyun.com/document_detail/440356.html).
 	//
 	// example:
 	//
 	// DLQ_mqtest
 	DeadLetterTargetTopic *string `json:"deadLetterTargetTopic,omitempty" xml:"deadLetterTargetTopic,omitempty"`
-	// The fixed retry interval. Unit: seconds.
+	// The fixed retry interval. Unit: seconds. Valid values:
 	//
-	//  - Concurrently (concurrent delivery): 10-1800
+	//  - Concurrently (concurrent delivery): 10 to 1800.
 	//
-	//  - Orderly (ordered delivery): 1-600
+	//  - Orderly (ordered delivery): 1 to 600.
 	//
 	// example:
 	//
 	// 20
 	FixedIntervalRetryTime *int32 `json:"fixedIntervalRetryTime,omitempty" xml:"fixedIntervalRetryTime,omitempty"`
-	// The maximum number of retry attempts.
+	// The maximum number of retries.
 	//
 	// example:
 	//
 	// 16
 	MaxRetryTimes *int32 `json:"maxRetryTimes,omitempty" xml:"maxRetryTimes,omitempty"`
-	// The retry policy type.
+	// The type of the retry policy.
 	//
 	// example:
 	//

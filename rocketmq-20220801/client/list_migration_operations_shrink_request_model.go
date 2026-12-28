@@ -26,17 +26,17 @@ type iListMigrationOperationsShrinkRequest interface {
 }
 
 type ListMigrationOperationsShrinkRequest struct {
-	// The business status of the operation.
+	// The operation business status.
 	BusinessStatusShrink *string `json:"businessStatus,omitempty" xml:"businessStatus,omitempty"`
 	// The filter conditions for the query.
 	//
 	// >
 	//
-	// > - Supports filtering based on the operationKey, which is the topic name.
+	// > - Supports filtering by operationKey, which is the topic name.
 	//
 	// example:
 	//
-	// xx
+	// normal-topic-1
 	Filter *string `json:"filter,omitempty" xml:"filter,omitempty"`
 	// The instance ID.
 	//
@@ -54,7 +54,7 @@ type ListMigrationOperationsShrinkRequest struct {
 	//
 	// MIGRATE_MESSAGE
 	OperationType *string `json:"operationType,omitempty" xml:"operationType,omitempty"`
-	// The page number.
+	// The page number of the returned results.
 	//
 	// This parameter is required.
 	//
@@ -62,7 +62,7 @@ type ListMigrationOperationsShrinkRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries to return per page.
 	//
 	// This parameter is required.
 	//

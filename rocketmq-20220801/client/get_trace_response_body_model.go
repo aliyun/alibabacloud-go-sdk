@@ -34,7 +34,7 @@ type GetTraceResponseBody struct {
 	//
 	// InvalidConsumerGroupId
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The returned result.
 	Data *GetTraceResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The dynamic error code.
 	//
@@ -60,13 +60,13 @@ type GetTraceResponseBody struct {
 	//
 	// The instance cannot be found.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID. Each request ID is unique and can be used for troubleshooting.
+	// The request ID. Each request ID is unique and can be used for troubleshooting and issue resolution.
 	//
 	// example:
 	//
 	// 7779A8FC-1BCD-5A1D-A603-C4A9BD8ADC49
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the execution was successful.
 	//
 	// example:
 	//
@@ -292,7 +292,7 @@ func (s *GetTraceResponseBodyData) Validate() error {
 }
 
 type GetTraceResponseBodyDataBrokerInfo struct {
-	// The scheduled status.
+	// The scheduling status.
 	//
 	// example:
 	//
@@ -300,12 +300,18 @@ type GetTraceResponseBodyDataBrokerInfo struct {
 	DelayStatus *string `json:"delayStatus,omitempty" xml:"delayStatus,omitempty"`
 	// The list of operations.
 	Operations []*GetTraceResponseBodyDataBrokerInfoOperations `json:"operations,omitempty" xml:"operations,omitempty" type:"Repeated"`
-	// The preset delivery time. Format: YYYY-MM-DD HH:mm:ss.
+	// The preset delivery time, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2023-03-22 12:17:08
 	PresetDelayTime *string `json:"presetDelayTime,omitempty" xml:"presetDelayTime,omitempty"`
+	// The preset delivery timestamp.
+	//
+	// example:
+	//
+	// 1796634770278
+	PresetDelayTimestamp *int64 `json:"presetDelayTimestamp,omitempty" xml:"presetDelayTimestamp,omitempty"`
 	// The recall result. This field is not empty when a recall record exists.
 	//
 	// example:
@@ -334,6 +340,10 @@ func (s *GetTraceResponseBodyDataBrokerInfo) GetPresetDelayTime() *string {
 	return s.PresetDelayTime
 }
 
+func (s *GetTraceResponseBodyDataBrokerInfo) GetPresetDelayTimestamp() *int64 {
+	return s.PresetDelayTimestamp
+}
+
 func (s *GetTraceResponseBodyDataBrokerInfo) GetRecallResult() *string {
 	return s.RecallResult
 }
@@ -350,6 +360,11 @@ func (s *GetTraceResponseBodyDataBrokerInfo) SetOperations(v []*GetTraceResponse
 
 func (s *GetTraceResponseBodyDataBrokerInfo) SetPresetDelayTime(v string) *GetTraceResponseBodyDataBrokerInfo {
 	s.PresetDelayTime = &v
+	return s
+}
+
+func (s *GetTraceResponseBodyDataBrokerInfo) SetPresetDelayTimestamp(v int64) *GetTraceResponseBodyDataBrokerInfo {
+	s.PresetDelayTimestamp = &v
 	return s
 }
 
@@ -372,12 +387,18 @@ func (s *GetTraceResponseBodyDataBrokerInfo) Validate() error {
 }
 
 type GetTraceResponseBodyDataBrokerInfoOperations struct {
-	// The operation time. Format: YYYY-MM-DD HH:mm:ss.
+	// The operation time, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2023-03-22 12:17:08
 	OperateTime *string `json:"operateTime,omitempty" xml:"operateTime,omitempty"`
+	// The operation timestamp.
+	//
+	// example:
+	//
+	// 1796634831279
+	OperateTimestamp *int64 `json:"operateTimestamp,omitempty" xml:"operateTimestamp,omitempty"`
 	// The operation type.
 	//
 	// example:
@@ -398,12 +419,21 @@ func (s *GetTraceResponseBodyDataBrokerInfoOperations) GetOperateTime() *string 
 	return s.OperateTime
 }
 
+func (s *GetTraceResponseBodyDataBrokerInfoOperations) GetOperateTimestamp() *int64 {
+	return s.OperateTimestamp
+}
+
 func (s *GetTraceResponseBodyDataBrokerInfoOperations) GetOperateType() *string {
 	return s.OperateType
 }
 
 func (s *GetTraceResponseBodyDataBrokerInfoOperations) SetOperateTime(v string) *GetTraceResponseBodyDataBrokerInfoOperations {
 	s.OperateTime = &v
+	return s
+}
+
+func (s *GetTraceResponseBodyDataBrokerInfoOperations) SetOperateTimestamp(v int64) *GetTraceResponseBodyDataBrokerInfoOperations {
+	s.OperateTimestamp = &v
 	return s
 }
 
@@ -431,7 +461,7 @@ type GetTraceResponseBodyDataConsumerInfos struct {
 	ConsumerGroupId *string `json:"consumerGroupId,omitempty" xml:"consumerGroupId,omitempty"`
 	// The dead-letter information.
 	DeadLetterInfo *GetTraceResponseBodyDataConsumerInfosDeadLetterInfo `json:"deadLetterInfo,omitempty" xml:"deadLetterInfo,omitempty" type:"Struct"`
-	// Indicates whether the message is a dead-letter message.
+	// Specifies whether the message is a dead-letter message.
 	//
 	// example:
 	//
@@ -519,12 +549,18 @@ type GetTraceResponseBodyDataConsumerInfosDeadLetterInfo struct {
 	//
 	// 7F000001001F7A4F0F29463F0376047D
 	MessageId *string `json:"messageId,omitempty" xml:"messageId,omitempty"`
-	// The time when the message was sent to the dead-letter queue. Format: YYYY-MM-DD HH:mm:ss.
+	// The time when the message was sent to the dead-letter queue, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2023-03-22 12:17:08
 	ToDlqTime *string `json:"toDlqTime,omitempty" xml:"toDlqTime,omitempty"`
+	// The timestamp when the message arrived at the dead-letter queue.
+	//
+	// example:
+	//
+	// 1796634949279
+	ToDlqTimestamp *int64 `json:"toDlqTimestamp,omitempty" xml:"toDlqTimestamp,omitempty"`
 	// The topic name.
 	//
 	// example:
@@ -549,6 +585,10 @@ func (s *GetTraceResponseBodyDataConsumerInfosDeadLetterInfo) GetToDlqTime() *st
 	return s.ToDlqTime
 }
 
+func (s *GetTraceResponseBodyDataConsumerInfosDeadLetterInfo) GetToDlqTimestamp() *int64 {
+	return s.ToDlqTimestamp
+}
+
 func (s *GetTraceResponseBodyDataConsumerInfosDeadLetterInfo) GetTopicName() *string {
 	return s.TopicName
 }
@@ -560,6 +600,11 @@ func (s *GetTraceResponseBodyDataConsumerInfosDeadLetterInfo) SetMessageId(v str
 
 func (s *GetTraceResponseBodyDataConsumerInfosDeadLetterInfo) SetToDlqTime(v string) *GetTraceResponseBodyDataConsumerInfosDeadLetterInfo {
 	s.ToDlqTime = &v
+	return s
+}
+
+func (s *GetTraceResponseBodyDataConsumerInfosDeadLetterInfo) SetToDlqTimestamp(v int64) *GetTraceResponseBodyDataConsumerInfosDeadLetterInfo {
+	s.ToDlqTimestamp = &v
 	return s
 }
 
@@ -585,7 +630,7 @@ type GetTraceResponseBodyDataConsumerInfosRecords struct {
 	//
 	// SUCCESS
 	ConsumeStatus *string `json:"consumeStatus,omitempty" xml:"consumeStatus,omitempty"`
-	// Indicates whether ordered consumption is enabled.
+	// Specifies whether ordered consumption is enabled.
 	//
 	// example:
 	//
@@ -683,24 +728,30 @@ func (s *GetTraceResponseBodyDataConsumerInfosRecords) Validate() error {
 }
 
 type GetTraceResponseBodyDataConsumerInfosRecordsOperations struct {
-	// Indicates whether the message is a dead-letter message.
+	// Specifies whether the message is a dead-letter message.
 	//
 	// example:
 	//
 	// true
 	DeadMessage *bool `json:"deadMessage,omitempty" xml:"deadMessage,omitempty"`
-	// The invisibility duration in milliseconds.
+	// The invisibility duration, in milliseconds.
 	//
 	// example:
 	//
 	// 100
 	InvisibleTime *int64 `json:"invisibleTime,omitempty" xml:"invisibleTime,omitempty"`
-	// The operation time. Format: YYYY-MM-DD HH:mm:ss.
+	// The operation time, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2023-03-22 12:17:08
 	OperateTime *string `json:"operateTime,omitempty" xml:"operateTime,omitempty"`
+	// The operation timestamp.
+	//
+	// example:
+	//
+	// 1796634892279
+	OperateTimestamp *int64 `json:"operateTimestamp,omitempty" xml:"operateTimestamp,omitempty"`
 	// The operation type.
 	//
 	// example:
@@ -729,6 +780,10 @@ func (s *GetTraceResponseBodyDataConsumerInfosRecordsOperations) GetOperateTime(
 	return s.OperateTime
 }
 
+func (s *GetTraceResponseBodyDataConsumerInfosRecordsOperations) GetOperateTimestamp() *int64 {
+	return s.OperateTimestamp
+}
+
 func (s *GetTraceResponseBodyDataConsumerInfosRecordsOperations) GetOperateType() *string {
 	return s.OperateType
 }
@@ -748,6 +803,11 @@ func (s *GetTraceResponseBodyDataConsumerInfosRecordsOperations) SetOperateTime(
 	return s
 }
 
+func (s *GetTraceResponseBodyDataConsumerInfosRecordsOperations) SetOperateTimestamp(v int64) *GetTraceResponseBodyDataConsumerInfosRecordsOperations {
+	s.OperateTimestamp = &v
+	return s
+}
+
 func (s *GetTraceResponseBodyDataConsumerInfosRecordsOperations) SetOperateType(v string) *GetTraceResponseBodyDataConsumerInfosRecordsOperations {
 	s.OperateType = &v
 	return s
@@ -764,18 +824,26 @@ type GetTraceResponseBodyDataMessageInfo struct {
 	//
 	// {}
 	Body *string `json:"body,omitempty" xml:"body,omitempty"`
-	// The host that generated the message.
+	// The source host of the message.
 	//
 	// example:
 	//
 	// x.x.x.x
 	BornHost *string `json:"bornHost,omitempty" xml:"bornHost,omitempty"`
-	// The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.
+	// Deprecated
+	//
+	// The time when the message was generated, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2023-03-22 12:17:08
 	BornTime *string `json:"bornTime,omitempty" xml:"bornTime,omitempty"`
+	// The time when the message was generated.
+	//
+	// example:
+	//
+	// 1794462089974
+	BornTimestamp *int64 `json:"bornTimestamp,omitempty" xml:"bornTimestamp,omitempty"`
 	// The instance ID.
 	//
 	// example:
@@ -788,13 +856,13 @@ type GetTraceResponseBodyDataMessageInfo struct {
 	//
 	// abc
 	LiteTopicName *string `json:"liteTopicName,omitempty" xml:"liteTopicName,omitempty"`
-	// The message group. This field was previously known as the sharding key and is specific to ordered messages.
+	// The previous sharding key, which is exclusive to ordered messages.
 	//
 	// example:
 	//
 	// demo-group
 	MessageGroup *string `json:"messageGroup,omitempty" xml:"messageGroup,omitempty"`
-	// The message ID.
+	// The ID of the message.
 	//
 	// example:
 	//
@@ -820,18 +888,26 @@ type GetTraceResponseBodyDataMessageInfo struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The log broker where the message is stored.
+	// The log broker host.
 	//
 	// example:
 	//
 	// x.x.x.x
 	StoreHost *string `json:"storeHost,omitempty" xml:"storeHost,omitempty"`
-	// The time when the message was stored in the log broker. Format: YYYY-MM-DD HH:mm:ss.
+	// Deprecated
+	//
+	// The log broker storage time, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2023-03-22 12:17:08
 	StoreTime *string `json:"storeTime,omitempty" xml:"storeTime,omitempty"`
+	// The log broker storage time.
+	//
+	// example:
+	//
+	// 1794462089974
+	StoreTimestamp *int64 `json:"storeTimestamp,omitempty" xml:"storeTimestamp,omitempty"`
 	// The topic name.
 	//
 	// example:
@@ -866,6 +942,10 @@ func (s *GetTraceResponseBodyDataMessageInfo) GetBornHost() *string {
 
 func (s *GetTraceResponseBodyDataMessageInfo) GetBornTime() *string {
 	return s.BornTime
+}
+
+func (s *GetTraceResponseBodyDataMessageInfo) GetBornTimestamp() *int64 {
+	return s.BornTimestamp
 }
 
 func (s *GetTraceResponseBodyDataMessageInfo) GetInstanceId() *string {
@@ -908,6 +988,10 @@ func (s *GetTraceResponseBodyDataMessageInfo) GetStoreTime() *string {
 	return s.StoreTime
 }
 
+func (s *GetTraceResponseBodyDataMessageInfo) GetStoreTimestamp() *int64 {
+	return s.StoreTimestamp
+}
+
 func (s *GetTraceResponseBodyDataMessageInfo) GetTopicName() *string {
 	return s.TopicName
 }
@@ -932,6 +1016,11 @@ func (s *GetTraceResponseBodyDataMessageInfo) SetBornHost(v string) *GetTraceRes
 
 func (s *GetTraceResponseBodyDataMessageInfo) SetBornTime(v string) *GetTraceResponseBodyDataMessageInfo {
 	s.BornTime = &v
+	return s
+}
+
+func (s *GetTraceResponseBodyDataMessageInfo) SetBornTimestamp(v int64) *GetTraceResponseBodyDataMessageInfo {
+	s.BornTimestamp = &v
 	return s
 }
 
@@ -982,6 +1071,11 @@ func (s *GetTraceResponseBodyDataMessageInfo) SetStoreHost(v string) *GetTraceRe
 
 func (s *GetTraceResponseBodyDataMessageInfo) SetStoreTime(v string) *GetTraceResponseBodyDataMessageInfo {
 	s.StoreTime = &v
+	return s
+}
+
+func (s *GetTraceResponseBodyDataMessageInfo) SetStoreTimestamp(v int64) *GetTraceResponseBodyDataMessageInfo {
+	s.StoreTimestamp = &v
 	return s
 }
 
@@ -1040,19 +1134,25 @@ func (s *GetTraceResponseBodyDataProducerInfo) Validate() error {
 }
 
 type GetTraceResponseBodyDataProducerInfoRecords struct {
-	// The arrival time. Format: YYYY-MM-DD HH:mm:ss.
+	// The arrival time, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2023-03-22 12:17:08
 	ArriveTime *string `json:"arriveTime,omitempty" xml:"arriveTime,omitempty"`
+	// The timestamp when the message arrived.
+	//
+	// example:
+	//
+	// 1797324922971
+	ArriveTimestamp *int64 `json:"arriveTimestamp,omitempty" xml:"arriveTimestamp,omitempty"`
 	// The hostname.
 	//
 	// example:
 	//
 	// xx.xx.xx.xx
 	ClientHost *string `json:"clientHost,omitempty" xml:"clientHost,omitempty"`
-	// The message ID in the dead-letter queue.
+	// The dead-letter queue message ID.
 	//
 	// example:
 	//
@@ -1070,30 +1170,42 @@ type GetTraceResponseBodyDataProducerInfoRecords struct {
 	//
 	// CONSOLE
 	MessageSource *string `json:"messageSource,omitempty" xml:"messageSource,omitempty"`
-	// The send duration.
+	// The duration taken to send the message.
 	//
 	// example:
 	//
 	// 100
 	ProduceDuration *int64 `json:"produceDuration,omitempty" xml:"produceDuration,omitempty"`
-	// The send status.
+	// The sending status.
 	//
 	// example:
 	//
 	// SUCCESS
 	ProduceStatus *string `json:"produceStatus,omitempty" xml:"produceStatus,omitempty"`
-	// The time when the message was sent. Format: YYYY-MM-DD HH:mm:ss.
+	// The time when the message was sent, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2023-03-22 12:17:08
 	ProduceTime *string `json:"produceTime,omitempty" xml:"produceTime,omitempty"`
-	// The time when the recall request was initiated. This field is not empty when the messageSource is recall.
+	// The timestamp when the message was sent.
+	//
+	// example:
+	//
+	// 1796634686276
+	ProduceTimestamp *int64 `json:"produceTimestamp,omitempty" xml:"produceTimestamp,omitempty"`
+	// The time when the recall request was initiated. This field is not empty when messageSource is set to recall.
 	//
 	// example:
 	//
 	// 2023-03-22 12:17:08
 	RecallTime *string `json:"recallTime,omitempty" xml:"recallTime,omitempty"`
+	// The recall timestamp.
+	//
+	// example:
+	//
+	// 1797324955000
+	RecallTimestamp *int64 `json:"recallTimestamp,omitempty" xml:"recallTimestamp,omitempty"`
 	// The producer name.
 	//
 	// example:
@@ -1112,6 +1224,10 @@ func (s GetTraceResponseBodyDataProducerInfoRecords) GoString() string {
 
 func (s *GetTraceResponseBodyDataProducerInfoRecords) GetArriveTime() *string {
 	return s.ArriveTime
+}
+
+func (s *GetTraceResponseBodyDataProducerInfoRecords) GetArriveTimestamp() *int64 {
+	return s.ArriveTimestamp
 }
 
 func (s *GetTraceResponseBodyDataProducerInfoRecords) GetClientHost() *string {
@@ -1142,8 +1258,16 @@ func (s *GetTraceResponseBodyDataProducerInfoRecords) GetProduceTime() *string {
 	return s.ProduceTime
 }
 
+func (s *GetTraceResponseBodyDataProducerInfoRecords) GetProduceTimestamp() *int64 {
+	return s.ProduceTimestamp
+}
+
 func (s *GetTraceResponseBodyDataProducerInfoRecords) GetRecallTime() *string {
 	return s.RecallTime
+}
+
+func (s *GetTraceResponseBodyDataProducerInfoRecords) GetRecallTimestamp() *int64 {
+	return s.RecallTimestamp
 }
 
 func (s *GetTraceResponseBodyDataProducerInfoRecords) GetUserName() *string {
@@ -1152,6 +1276,11 @@ func (s *GetTraceResponseBodyDataProducerInfoRecords) GetUserName() *string {
 
 func (s *GetTraceResponseBodyDataProducerInfoRecords) SetArriveTime(v string) *GetTraceResponseBodyDataProducerInfoRecords {
 	s.ArriveTime = &v
+	return s
+}
+
+func (s *GetTraceResponseBodyDataProducerInfoRecords) SetArriveTimestamp(v int64) *GetTraceResponseBodyDataProducerInfoRecords {
+	s.ArriveTimestamp = &v
 	return s
 }
 
@@ -1190,8 +1319,18 @@ func (s *GetTraceResponseBodyDataProducerInfoRecords) SetProduceTime(v string) *
 	return s
 }
 
+func (s *GetTraceResponseBodyDataProducerInfoRecords) SetProduceTimestamp(v int64) *GetTraceResponseBodyDataProducerInfoRecords {
+	s.ProduceTimestamp = &v
+	return s
+}
+
 func (s *GetTraceResponseBodyDataProducerInfoRecords) SetRecallTime(v string) *GetTraceResponseBodyDataProducerInfoRecords {
 	s.RecallTime = &v
+	return s
+}
+
+func (s *GetTraceResponseBodyDataProducerInfoRecords) SetRecallTimestamp(v int64) *GetTraceResponseBodyDataProducerInfoRecords {
+	s.RecallTimestamp = &v
 	return s
 }
 

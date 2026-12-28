@@ -34,7 +34,7 @@ type ListMigrationOperationsResponseBody struct {
 	//
 	// Instance.NotFound
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned data.
+	// The response data.
 	Data *ListMigrationOperationsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The dynamic error code.
 	//
@@ -172,7 +172,7 @@ type ListMigrationOperationsResponseBodyData struct {
 	//
 	// 1
 	PageNumber *int64 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -250,19 +250,27 @@ type ListMigrationOperationsResponseBodyDataList struct {
 	//
 	// DOUBLE_READ
 	BusinessStatus *string `json:"businessStatus,omitempty" xml:"businessStatus,omitempty"`
+	// Deprecated
+	//
 	// The creation time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2022-08-01 00:00:00
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The migration ID.
+	// The creation time.
+	//
+	// example:
+	//
+	// 1794465989911
+	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
+	// The ID of the migration.
 	//
 	// example:
 	//
 	// 1
 	MigrationId *int64 `json:"migrationId,omitempty" xml:"migrationId,omitempty"`
-	// The migration operation ID.
+	// The ID of the migration operation.
 	//
 	// example:
 	//
@@ -295,18 +303,26 @@ type ListMigrationOperationsResponseBodyDataList struct {
 	//
 	// MIGRATE_MESSAGE
 	OperationType *string `json:"operationType,omitempty" xml:"operationType,omitempty"`
-	// The migration stage type.
+	// The type of the migration stage.
 	//
 	// example:
 	//
 	// MIGRATE_MESSAGE
 	StageType *string `json:"stageType,omitempty" xml:"stageType,omitempty"`
+	// Deprecated
+	//
 	// The update time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2022-08-01 20:05:50
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+	// The creation time.
+	//
+	// example:
+	//
+	// 1794465989911
+	UpdateTimestamp *int64 `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
 }
 
 func (s ListMigrationOperationsResponseBodyDataList) String() string {
@@ -323,6 +339,10 @@ func (s *ListMigrationOperationsResponseBodyDataList) GetBusinessStatus() *strin
 
 func (s *ListMigrationOperationsResponseBodyDataList) GetCreateTime() *string {
 	return s.CreateTime
+}
+
+func (s *ListMigrationOperationsResponseBodyDataList) GetCreateTimestamp() *int64 {
+	return s.CreateTimestamp
 }
 
 func (s *ListMigrationOperationsResponseBodyDataList) GetMigrationId() *int64 {
@@ -361,6 +381,10 @@ func (s *ListMigrationOperationsResponseBodyDataList) GetUpdateTime() *string {
 	return s.UpdateTime
 }
 
+func (s *ListMigrationOperationsResponseBodyDataList) GetUpdateTimestamp() *int64 {
+	return s.UpdateTimestamp
+}
+
 func (s *ListMigrationOperationsResponseBodyDataList) SetBusinessStatus(v string) *ListMigrationOperationsResponseBodyDataList {
 	s.BusinessStatus = &v
 	return s
@@ -368,6 +392,11 @@ func (s *ListMigrationOperationsResponseBodyDataList) SetBusinessStatus(v string
 
 func (s *ListMigrationOperationsResponseBodyDataList) SetCreateTime(v string) *ListMigrationOperationsResponseBodyDataList {
 	s.CreateTime = &v
+	return s
+}
+
+func (s *ListMigrationOperationsResponseBodyDataList) SetCreateTimestamp(v int64) *ListMigrationOperationsResponseBodyDataList {
+	s.CreateTimestamp = &v
 	return s
 }
 
@@ -413,6 +442,11 @@ func (s *ListMigrationOperationsResponseBodyDataList) SetStageType(v string) *Li
 
 func (s *ListMigrationOperationsResponseBodyDataList) SetUpdateTime(v string) *ListMigrationOperationsResponseBodyDataList {
 	s.UpdateTime = &v
+	return s
+}
+
+func (s *ListMigrationOperationsResponseBodyDataList) SetUpdateTimestamp(v int64) *ListMigrationOperationsResponseBodyDataList {
+	s.UpdateTimestamp = &v
 	return s
 }
 

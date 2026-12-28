@@ -16,13 +16,13 @@ type iGetTraceRequest interface {
 }
 
 type GetTraceRequest struct {
-	// The end time. Format: YYYY-MM-DD HH:mm:ss.
+	// The end time in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2024-09-09 09:00:00
 	EndTime *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The start time. Format: YYYY-MM-DD HH:mm:ss.
+	// The start time in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//

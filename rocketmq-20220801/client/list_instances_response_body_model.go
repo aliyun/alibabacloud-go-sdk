@@ -34,7 +34,7 @@ type ListInstancesResponseBody struct {
 	//
 	// MissingPageNumber
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response result.
+	// The response data.
 	Data *ListInstancesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The dynamic error code.
 	//
@@ -60,13 +60,13 @@ type ListInstancesResponseBody struct {
 	//
 	// Parameter pageNumber is mandatory for this action .
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID. Each request has a unique ID that you can use to troubleshoot and locate issues.
+	// The request ID. Each request ID is unique and can be used for troubleshooting and issue resolution.
 	//
 	// example:
 	//
 	// 84445A20-2B50-5306-A3C0-AF99FC1833C6
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the operation was successful.
+	// Indicates whether the operation is successful.
 	//
 	// example:
 	//
@@ -164,7 +164,7 @@ func (s *ListInstancesResponseBody) Validate() error {
 }
 
 type ListInstancesResponseBodyData struct {
-	// The paged data.
+	// The paginated data.
 	List []*ListInstancesResponseBodyDataList `json:"list,omitempty" xml:"list,omitempty" type:"Repeated"`
 	// The current page number.
 	//
@@ -244,24 +244,52 @@ func (s *ListInstancesResponseBodyData) Validate() error {
 }
 
 type ListInstancesResponseBodyDataList struct {
-	// The commodity code of the ApsaraMQ for RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.
+	// The commodity code of the MSMQ queue RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.
 	//
 	// example:
 	//
 	// ons_rmqsub_public_cn
 	CommodityCode *string `json:"commodityCode,omitempty" xml:"commodityCode,omitempty"`
-	// The time when the instance version was last updated, in YYYY-MM-DD HH:mm:ss format.
+	// Deprecated
+	//
+	// The time when the instance version was updated. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2022-08-01 00:00:00
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The time when the instance expires, in YYYY-MM-DD HH:mm:ss format.
+	// The creation timestamp.
+	//
+	// example:
+	//
+	// 1794463060974
+	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
+	// Deprecated
+	//
+	// The time when the instance expires. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2022-09-01 00:00:00
 	ExpireTime *string `json:"expireTime,omitempty" xml:"expireTime,omitempty"`
+	// The time when the instance expires.
+	//
+	// example:
+	//
+	// 1794463060974
+	ExpireTimestamp *int64 `json:"expireTimestamp,omitempty" xml:"expireTimestamp,omitempty"`
+	// The version end timestamp.
+	//
+	// example:
+	//
+	// 1797411322000
+	GmtEndTimestamp *int64 `json:"gmtEndTimestamp,omitempty" xml:"gmtEndTimestamp,omitempty"`
+	// The version start timestamp.
+	//
+	// example:
+	//
+	// 1797324922000
+	GmtStartTimestamp *int64 `json:"gmtStartTimestamp,omitempty" xml:"gmtStartTimestamp,omitempty"`
 	// The number of consumer groups created in the instance.
 	//
 	// example:
@@ -282,9 +310,9 @@ type ListInstancesResponseBodyDataList struct {
 	InstanceName *string `json:"instanceName,omitempty" xml:"instanceName,omitempty"`
 	// The billing method of the instance. Valid values:
 	//
-	// - PayAsYouGo: pay-as-you-go (postpaid).
+	// - PayAsYouGo: Pay-as-you-go.
 	//
-	// - Subscription: subscription (prepaid).
+	// - Subscription: Subscription.
 	//
 	// example:
 	//
@@ -298,13 +326,21 @@ type ListInstancesResponseBodyDataList struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The time when the instance was released, in YYYY-MM-DD HH:mm:ss format.
+	// Deprecated
+	//
+	// The time when the instance is released. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2022-09-07 00:00:00
 	ReleaseTime *string `json:"releaseTime,omitempty" xml:"releaseTime,omitempty"`
-	// The remarks for the instance.
+	// The instance release time.
+	//
+	// example:
+	//
+	// 1794463060974
+	ReleaseTimestamp *int64 `json:"releaseTimestamp,omitempty" xml:"releaseTimestamp,omitempty"`
+	// The remarks of the instance.
 	//
 	// example:
 	//
@@ -326,24 +362,32 @@ type ListInstancesResponseBodyDataList struct {
 	//
 	// - shared: Shared Edition.
 	//
-	// - dedicated: Dedicated Edition.
+	// - dedicated: Exclusive Edition.
 	//
 	// example:
 	//
 	// standard
 	SeriesCode *string `json:"seriesCode,omitempty" xml:"seriesCode,omitempty"`
-	// The service code of the instance. The service code for ApsaraMQ for RocketMQ is rmq.
+	// The service encoding of the instance. The service encoding for MSMQ queue RocketMQ is rmq.
 	//
 	// example:
 	//
 	// rmq
 	ServiceCode *string `json:"serviceCode,omitempty" xml:"serviceCode,omitempty"`
-	// The time when the instance was created, in YYYY-MM-DD HH:mm:ss format.
+	// Deprecated
+	//
+	// The time when the instance was created. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2022-08-01 00:00:00
 	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	// The instance start time.
+	//
+	// example:
+	//
+	// 1794463060974
+	StartTimestamp *int64 `json:"startTimestamp,omitempty" xml:"startTimestamp,omitempty"`
 	// The instance status. Valid values:
 	//
 	// - RELEASED: Released.
@@ -362,17 +406,17 @@ type ListInstancesResponseBodyDataList struct {
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The sub-series code of the instance. Valid values:
 	//
-	// - cluster_ha: cluster high-availability edition.
+	// - cluster_ha: Cluster High-availability Edition.
 	//
-	// - single_node: single-node edition.
+	// - single_node: Single-node Edition.
 	//
-	// - serverless: serverless edition.
+	// - serverless: Serverless Edition.
 	//
 	// example:
 	//
 	// cluster_ha
 	SubSeriesCode *string `json:"subSeriesCode,omitempty" xml:"subSeriesCode,omitempty"`
-	// The resource tag list.
+	// The list of resource tags.
 	Tags []*ListInstancesResponseBodyDataListTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
 	// The number of topics created in the instance.
 	//
@@ -380,13 +424,21 @@ type ListInstancesResponseBodyDataList struct {
 	//
 	// 20
 	TopicCount *int64 `json:"topicCount,omitempty" xml:"topicCount,omitempty"`
-	// The time when the instance was last modified, in YYYY-MM-DD HH:mm:ss format.
+	// Deprecated
+	//
+	// The time when the instance was last modified. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2022-08-02 00:00:00
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
-	// The ID of the user to whom the instance belongs.
+	// The modification timestamp.
+	//
+	// example:
+	//
+	// 1794463060974
+	UpdateTimestamp *int64 `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
+	// The ID of the user who owns the instance.
 	//
 	// example:
 	//
@@ -410,8 +462,24 @@ func (s *ListInstancesResponseBodyDataList) GetCreateTime() *string {
 	return s.CreateTime
 }
 
+func (s *ListInstancesResponseBodyDataList) GetCreateTimestamp() *int64 {
+	return s.CreateTimestamp
+}
+
 func (s *ListInstancesResponseBodyDataList) GetExpireTime() *string {
 	return s.ExpireTime
+}
+
+func (s *ListInstancesResponseBodyDataList) GetExpireTimestamp() *int64 {
+	return s.ExpireTimestamp
+}
+
+func (s *ListInstancesResponseBodyDataList) GetGmtEndTimestamp() *int64 {
+	return s.GmtEndTimestamp
+}
+
+func (s *ListInstancesResponseBodyDataList) GetGmtStartTimestamp() *int64 {
+	return s.GmtStartTimestamp
 }
 
 func (s *ListInstancesResponseBodyDataList) GetGroupCount() *int64 {
@@ -442,6 +510,10 @@ func (s *ListInstancesResponseBodyDataList) GetReleaseTime() *string {
 	return s.ReleaseTime
 }
 
+func (s *ListInstancesResponseBodyDataList) GetReleaseTimestamp() *int64 {
+	return s.ReleaseTimestamp
+}
+
 func (s *ListInstancesResponseBodyDataList) GetRemark() *string {
 	return s.Remark
 }
@@ -460,6 +532,10 @@ func (s *ListInstancesResponseBodyDataList) GetServiceCode() *string {
 
 func (s *ListInstancesResponseBodyDataList) GetStartTime() *string {
 	return s.StartTime
+}
+
+func (s *ListInstancesResponseBodyDataList) GetStartTimestamp() *int64 {
+	return s.StartTimestamp
 }
 
 func (s *ListInstancesResponseBodyDataList) GetStatus() *string {
@@ -482,6 +558,10 @@ func (s *ListInstancesResponseBodyDataList) GetUpdateTime() *string {
 	return s.UpdateTime
 }
 
+func (s *ListInstancesResponseBodyDataList) GetUpdateTimestamp() *int64 {
+	return s.UpdateTimestamp
+}
+
 func (s *ListInstancesResponseBodyDataList) GetUserId() *string {
 	return s.UserId
 }
@@ -496,8 +576,28 @@ func (s *ListInstancesResponseBodyDataList) SetCreateTime(v string) *ListInstanc
 	return s
 }
 
+func (s *ListInstancesResponseBodyDataList) SetCreateTimestamp(v int64) *ListInstancesResponseBodyDataList {
+	s.CreateTimestamp = &v
+	return s
+}
+
 func (s *ListInstancesResponseBodyDataList) SetExpireTime(v string) *ListInstancesResponseBodyDataList {
 	s.ExpireTime = &v
+	return s
+}
+
+func (s *ListInstancesResponseBodyDataList) SetExpireTimestamp(v int64) *ListInstancesResponseBodyDataList {
+	s.ExpireTimestamp = &v
+	return s
+}
+
+func (s *ListInstancesResponseBodyDataList) SetGmtEndTimestamp(v int64) *ListInstancesResponseBodyDataList {
+	s.GmtEndTimestamp = &v
+	return s
+}
+
+func (s *ListInstancesResponseBodyDataList) SetGmtStartTimestamp(v int64) *ListInstancesResponseBodyDataList {
+	s.GmtStartTimestamp = &v
 	return s
 }
 
@@ -536,6 +636,11 @@ func (s *ListInstancesResponseBodyDataList) SetReleaseTime(v string) *ListInstan
 	return s
 }
 
+func (s *ListInstancesResponseBodyDataList) SetReleaseTimestamp(v int64) *ListInstancesResponseBodyDataList {
+	s.ReleaseTimestamp = &v
+	return s
+}
+
 func (s *ListInstancesResponseBodyDataList) SetRemark(v string) *ListInstancesResponseBodyDataList {
 	s.Remark = &v
 	return s
@@ -558,6 +663,11 @@ func (s *ListInstancesResponseBodyDataList) SetServiceCode(v string) *ListInstan
 
 func (s *ListInstancesResponseBodyDataList) SetStartTime(v string) *ListInstancesResponseBodyDataList {
 	s.StartTime = &v
+	return s
+}
+
+func (s *ListInstancesResponseBodyDataList) SetStartTimestamp(v int64) *ListInstancesResponseBodyDataList {
+	s.StartTimestamp = &v
 	return s
 }
 
@@ -586,6 +696,11 @@ func (s *ListInstancesResponseBodyDataList) SetUpdateTime(v string) *ListInstanc
 	return s
 }
 
+func (s *ListInstancesResponseBodyDataList) SetUpdateTimestamp(v int64) *ListInstancesResponseBodyDataList {
+	s.UpdateTimestamp = &v
+	return s
+}
+
 func (s *ListInstancesResponseBodyDataList) SetUserId(v string) *ListInstancesResponseBodyDataList {
 	s.UserId = &v
 	return s
@@ -610,27 +725,27 @@ func (s *ListInstancesResponseBodyDataList) Validate() error {
 }
 
 type ListInstancesResponseBodyDataListProductInfo struct {
-	// The capacity mode. Valid values:
+	// The capacity pattern. Valid values:
 	//
-	// - provisioned: reserved capacity with elastic scaling.
+	// - provisioned: Provisioned and elastic.
 	//
-	// - ondemand: pay-as-you-go.
+	// - ondemand: Pay-as-you-go.
 	//
 	// example:
 	//
 	// provisioned
 	CapacityType *string `json:"capacityType,omitempty" xml:"capacityType,omitempty"`
-	// Specifies whether the message trace feature is enabled.
+	// Specifies whether the message trace feature is enabled. Valid values:
 	//
 	// - true: The message trace feature is enabled.
 	//
 	// - false: The message trace feature is disabled.
 	//
-	// <props="intl">This parameter does not take effect. Regardless of whether this parameter is enabled, the instance supports the message trace feature by default.
+	// <props="intl">This parameter does not take effect. The instance supports the message trace feature by default regardless of the parameter value.
 	//
-	// <props="china">This parameter takes effect only for Serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see [Serverless billing description](https://help.aliyun.com/document_detail/2586280.html).
+	// <props="china">This parameter takes effect only for serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see [Serverless billing](https://help.aliyun.com/document_detail/2586280.html).
 	//
-	// <props="china">For pay-as-you-go and subscription instances, this parameter does not take effect. Regardless of whether this parameter is enabled, the message trace feature is supported by default.
+	// <props="china">This parameter does not take effect for pay-as-you-go and subscription instances. These instances support the message trace feature by default regardless of the parameter value.
 	//
 	// example:
 	//

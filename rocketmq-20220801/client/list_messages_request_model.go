@@ -28,7 +28,7 @@ type iListMessagesRequest interface {
 }
 
 type ListMessagesRequest struct {
-	// The end time of the query time range. Format: YYYY-MM-DD HH:mm:ss.
+	// The end time of the query time range, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -58,21 +58,21 @@ type ListMessagesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The page size. The maximum number of results to return per page.
+	// The page size, which specifies the maximum number of entries to return per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The scroll ID for the request.
+	// The scroll ID of the request.
 	//
-	// You do not need to specify this parameter for the first page request. For subsequent page requests, specify this parameter based on the value returned from the first page.
+	// This parameter is not required for the first page. For subsequent pagination requests, include this parameter obtained from the response of the first page.
 	//
 	// example:
 	//
 	// B13D0B07-F24B-4790-88D8-D47A38063D00
 	ScrollId *string `json:"scrollId,omitempty" xml:"scrollId,omitempty"`
-	// The start time of the query time range. Format: YYYY-MM-DD HH:mm:ss.
+	// The start time of the query time range, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//

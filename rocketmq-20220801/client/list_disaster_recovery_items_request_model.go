@@ -20,25 +20,25 @@ type iListDisasterRecoveryItemsRequest interface {
 }
 
 type ListDisasterRecoveryItemsRequest struct {
-	// The filter condition. Filters by topicName.
+	// The filter condition used to filter results by topic name.
 	//
 	// example:
 	//
 	// topic_test
 	Filter *string `json:"filter,omitempty" xml:"filter,omitempty"`
-	// The page number of the results to return.
+	// The page number of the returned results.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The maximum number of results to return per page.
+	// The number of entries to return per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The topic name.
+	// The name of the topic.
 	//
 	// example:
 	//

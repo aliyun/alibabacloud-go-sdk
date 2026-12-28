@@ -34,7 +34,7 @@ type GetInstanceResponseBody struct {
 	//
 	// MissingInstanceId
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The result.
 	Data *GetInstanceResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The dynamic error code.
 	//
@@ -66,7 +66,7 @@ type GetInstanceResponseBody struct {
 	//
 	// 05AB7FBD-F1D3-5D87-BF78-BD782249****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the execution is successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -180,34 +180,62 @@ type GetInstanceResponseBodyData struct {
 	//
 	// 1
 	AutoRenewPeriod *int32 `json:"autoRenewPeriod,omitempty" xml:"autoRenewPeriod,omitempty"`
-	// The business ID (BID) of the sales channel for the commodity.
+	// The BID of the sales channel.
 	//
 	// example:
 	//
 	// 26842
 	Bid *string `json:"bid,omitempty" xml:"bid,omitempty"`
-	// The commodity code of the instance. For example, the commodity code of an MSMQ message queue for RocketMQ 5.x series instance is similar to ons_rmqsub_public_cn.
+	// The commodity code of the MSMQ RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.
 	//
 	// example:
 	//
 	// ons_rmqsub_public_cn
 	CommodityCode *string `json:"commodityCode,omitempty" xml:"commodityCode,omitempty"`
+	// Deprecated
+	//
 	// The time when the instance was created. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-08-01 00:00:00
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// The creation time.
+	//
+	// example:
+	//
+	// 1794462716968
+	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
+	// Deprecated
+	//
 	// The expiration time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-09-01 00:00:00
 	ExpireTime *string `json:"expireTime,omitempty" xml:"expireTime,omitempty"`
+	// The time when the instance expires.
+	//
+	// example:
+	//
+	// 1794462716968
+	ExpireTimestamp *int64 `json:"expireTimestamp,omitempty" xml:"expireTimestamp,omitempty"`
 	// Deprecated
 	//
 	// The extended configuration. This field is deprecated. Use fields such as productInfo, internetInfo, and aclInfo instead.
 	ExtConfig *GetInstanceResponseBodyDataExtConfig `json:"extConfig,omitempty" xml:"extConfig,omitempty" type:"Struct"`
+	// The timestamp when the version ends.
+	//
+	// example:
+	//
+	// 1797411322000
+	GmtEndTimestamp *int64 `json:"gmtEndTimestamp,omitempty" xml:"gmtEndTimestamp,omitempty"`
+	// The timestamp when the version starts.
+	//
+	// example:
+	//
+	// 1797324922000
+	GmtStartTimestamp *int64 `json:"gmtStartTimestamp,omitempty" xml:"gmtStartTimestamp,omitempty"`
 	// The number of consumer groups.
 	//
 	// example:
@@ -244,19 +272,27 @@ type GetInstanceResponseBodyData struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// Deprecated
+	//
 	// The release time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-09-07 00:00:00
 	ReleaseTime *string `json:"releaseTime,omitempty" xml:"releaseTime,omitempty"`
-	// The remarks of the instance.
+	// The time when the instance was released.
+	//
+	// example:
+	//
+	// 1794462716968
+	ReleaseTimestamp *int64 `json:"releaseTimestamp,omitempty" xml:"releaseTimestamp,omitempty"`
+	// The remark of the instance.
 	//
 	// example:
 	//
 	// This is remark for instance.
 	Remark *string `json:"remark,omitempty" xml:"remark,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -268,7 +304,7 @@ type GetInstanceResponseBodyData struct {
 	//
 	// standard
 	SeriesCode *string `json:"seriesCode,omitempty" xml:"seriesCode,omitempty"`
-	// The service encoding of the instance. The service encoding of MSMQ message queue for RocketMQ is rmq.
+	// The service code of the instance. The service code for MSMQ RocketMQ is rmq.
 	//
 	// example:
 	//
@@ -276,12 +312,20 @@ type GetInstanceResponseBodyData struct {
 	ServiceCode *string `json:"serviceCode,omitempty" xml:"serviceCode,omitempty"`
 	// The instance software information.
 	Software *GetInstanceResponseBodyDataSoftware `json:"software,omitempty" xml:"software,omitempty" type:"Struct"`
+	// Deprecated
+	//
 	// The start time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-08-01 00:00:00
 	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	// The time when the instance was started.
+	//
+	// example:
+	//
+	// 1794462716968
+	StartTimestamp *int64 `json:"startTimestamp,omitempty" xml:"startTimestamp,omitempty"`
 	// The instance status.
 	//
 	// example:
@@ -302,13 +346,21 @@ type GetInstanceResponseBodyData struct {
 	//
 	// 10
 	TopicCount *int64 `json:"topicCount,omitempty" xml:"topicCount,omitempty"`
+	// Deprecated
+	//
 	// The time when the instance was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-08-02 00:00:00
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
-	// The ID of the user to whom the instance belongs.
+	// The time when the instance was updated.
+	//
+	// example:
+	//
+	// 1794462716968
+	UpdateTimestamp *int64 `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
+	// The ID of the user to which the instance belongs.
 	//
 	// example:
 	//
@@ -352,12 +404,28 @@ func (s *GetInstanceResponseBodyData) GetCreateTime() *string {
 	return s.CreateTime
 }
 
+func (s *GetInstanceResponseBodyData) GetCreateTimestamp() *int64 {
+	return s.CreateTimestamp
+}
+
 func (s *GetInstanceResponseBodyData) GetExpireTime() *string {
 	return s.ExpireTime
 }
 
+func (s *GetInstanceResponseBodyData) GetExpireTimestamp() *int64 {
+	return s.ExpireTimestamp
+}
+
 func (s *GetInstanceResponseBodyData) GetExtConfig() *GetInstanceResponseBodyDataExtConfig {
 	return s.ExtConfig
+}
+
+func (s *GetInstanceResponseBodyData) GetGmtEndTimestamp() *int64 {
+	return s.GmtEndTimestamp
+}
+
+func (s *GetInstanceResponseBodyData) GetGmtStartTimestamp() *int64 {
+	return s.GmtStartTimestamp
 }
 
 func (s *GetInstanceResponseBodyData) GetGroupCount() *int64 {
@@ -396,6 +464,10 @@ func (s *GetInstanceResponseBodyData) GetReleaseTime() *string {
 	return s.ReleaseTime
 }
 
+func (s *GetInstanceResponseBodyData) GetReleaseTimestamp() *int64 {
+	return s.ReleaseTimestamp
+}
+
 func (s *GetInstanceResponseBodyData) GetRemark() *string {
 	return s.Remark
 }
@@ -420,6 +492,10 @@ func (s *GetInstanceResponseBodyData) GetStartTime() *string {
 	return s.StartTime
 }
 
+func (s *GetInstanceResponseBodyData) GetStartTimestamp() *int64 {
+	return s.StartTimestamp
+}
+
 func (s *GetInstanceResponseBodyData) GetStatus() *string {
 	return s.Status
 }
@@ -438,6 +514,10 @@ func (s *GetInstanceResponseBodyData) GetTopicCount() *int64 {
 
 func (s *GetInstanceResponseBodyData) GetUpdateTime() *string {
 	return s.UpdateTime
+}
+
+func (s *GetInstanceResponseBodyData) GetUpdateTimestamp() *int64 {
+	return s.UpdateTimestamp
 }
 
 func (s *GetInstanceResponseBodyData) GetUserId() *string {
@@ -479,13 +559,33 @@ func (s *GetInstanceResponseBodyData) SetCreateTime(v string) *GetInstanceRespon
 	return s
 }
 
+func (s *GetInstanceResponseBodyData) SetCreateTimestamp(v int64) *GetInstanceResponseBodyData {
+	s.CreateTimestamp = &v
+	return s
+}
+
 func (s *GetInstanceResponseBodyData) SetExpireTime(v string) *GetInstanceResponseBodyData {
 	s.ExpireTime = &v
 	return s
 }
 
+func (s *GetInstanceResponseBodyData) SetExpireTimestamp(v int64) *GetInstanceResponseBodyData {
+	s.ExpireTimestamp = &v
+	return s
+}
+
 func (s *GetInstanceResponseBodyData) SetExtConfig(v *GetInstanceResponseBodyDataExtConfig) *GetInstanceResponseBodyData {
 	s.ExtConfig = v
+	return s
+}
+
+func (s *GetInstanceResponseBodyData) SetGmtEndTimestamp(v int64) *GetInstanceResponseBodyData {
+	s.GmtEndTimestamp = &v
+	return s
+}
+
+func (s *GetInstanceResponseBodyData) SetGmtStartTimestamp(v int64) *GetInstanceResponseBodyData {
+	s.GmtStartTimestamp = &v
 	return s
 }
 
@@ -534,6 +634,11 @@ func (s *GetInstanceResponseBodyData) SetReleaseTime(v string) *GetInstanceRespo
 	return s
 }
 
+func (s *GetInstanceResponseBodyData) SetReleaseTimestamp(v int64) *GetInstanceResponseBodyData {
+	s.ReleaseTimestamp = &v
+	return s
+}
+
 func (s *GetInstanceResponseBodyData) SetRemark(v string) *GetInstanceResponseBodyData {
 	s.Remark = &v
 	return s
@@ -564,6 +669,11 @@ func (s *GetInstanceResponseBodyData) SetStartTime(v string) *GetInstanceRespons
 	return s
 }
 
+func (s *GetInstanceResponseBodyData) SetStartTimestamp(v int64) *GetInstanceResponseBodyData {
+	s.StartTimestamp = &v
+	return s
+}
+
 func (s *GetInstanceResponseBodyData) SetStatus(v string) *GetInstanceResponseBodyData {
 	s.Status = &v
 	return s
@@ -586,6 +696,11 @@ func (s *GetInstanceResponseBodyData) SetTopicCount(v int64) *GetInstanceRespons
 
 func (s *GetInstanceResponseBodyData) SetUpdateTime(v string) *GetInstanceResponseBodyData {
 	s.UpdateTime = &v
+	return s
+}
+
+func (s *GetInstanceResponseBodyData) SetUpdateTimestamp(v int64) *GetInstanceResponseBodyData {
+	s.UpdateTimestamp = &v
 	return s
 }
 
@@ -647,7 +762,7 @@ func (s *GetInstanceResponseBodyData) Validate() error {
 }
 
 type GetInstanceResponseBodyDataAccountInfo struct {
-	// The username of the instance. When using public network access, you must configure the username and password of the instance in the SDK code to authenticate.
+	// The username of the instance. When you use public network access, you must configure the username and password of the instance in the SDK code to authenticate and perform identity verification.
 	//
 	// example:
 	//
@@ -679,7 +794,7 @@ func (s *GetInstanceResponseBodyDataAccountInfo) Validate() error {
 type GetInstanceResponseBodyDataAclInfo struct {
 	// Deprecated
 	//
-	// The authentication type of the instance. **[Deprecated]*	- We recommend that you use the aclTypes field.
+	// The authentication type of the instance. **[Deprecated]*	- Use the aclTypes field instead.
 	//
 	// example:
 	//
@@ -687,7 +802,7 @@ type GetInstanceResponseBodyDataAclInfo struct {
 	AclType *string `json:"aclType,omitempty" xml:"aclType,omitempty"`
 	// The list of authentication types for the instance.
 	AclTypes []*string `json:"aclTypes,omitempty" xml:"aclTypes,omitempty" type:"Repeated"`
-	// Specifies whether authentication-free access over the internal network is enabled.
+	// Specifies whether authentication is exempted for access over the internal network.
 	//
 	// example:
 	//
@@ -741,7 +856,7 @@ type GetInstanceResponseBodyDataExtConfig struct {
 	//
 	// default
 	AclType *string `json:"aclType,omitempty" xml:"aclType,omitempty"`
-	// Specifies whether to enable the burstable elastic capability beyond the instance specifications.
+	// Specifies whether to enable the burstable elastic capability beyond the specifications.
 	//
 	// This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.
 	//
@@ -763,7 +878,7 @@ type GetInstanceResponseBodyDataExtConfig struct {
 	FlowOutType *string `json:"flowOutType,omitempty" xml:"flowOutType,omitempty"`
 	// Specifies whether public network access is enabled.
 	//
-	// By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
+	// By default, the instance supports VPC access. If public network access is enabled, MSMQ queue RocketMQ Edition charges fees for public network downstream bandwidth. For more information about billing, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
 	//
 	// example:
 	//
@@ -773,13 +888,13 @@ type GetInstanceResponseBodyDataExtConfig struct {
 	//
 	// For the valid values, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource quotas > Message retention period.
 	//
-	// The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
+	// The MSMQ queue RocketMQ Edition log broker is fully serverless and elastic, and charges fees based on the actual storage space used. You can adjust the message retention period to control the storage capacity. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
 	//
 	// example:
 	//
 	// 72
 	MessageRetentionTime *int32 `json:"messageRetentionTime,omitempty" xml:"messageRetentionTime,omitempty"`
-	// The message processing specification. For the maximum TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+	// The message processing specification. For the upper limit of TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
 	//
 	// example:
 	//
@@ -791,9 +906,9 @@ type GetInstanceResponseBodyDataExtConfig struct {
 	//
 	// 0.5
 	SendReceiveRatio *float32 `json:"sendReceiveRatio,omitempty" xml:"sendReceiveRatio,omitempty"`
-	// Indicates whether the instance is capable of enabling the burstable elastic capability beyond the base specifications.
+	// Specifies whether the instance supports the burstable elastic capability beyond the specifications.
 	//
-	// After you enable the burstable elastic capability, the message queue allows the instance to exceed the base TPS limit within a certain range. You are charged additional fees for the TPS that exceeds the base specifications. For billing information, see [Computing capability fees](https://help.aliyun.com/document_detail/427237.html).
+	// After the burstable elastic capability is enabled, MSMQ queue RocketMQ allows the instance to exceed the baseline TPS limit within a certain range. Additional fees are charged for the TPS that exceeds the baseline limit. For more information about billing, see [Computing power fees](https://help.aliyun.com/document_detail/427237.html).
 	//
 	// > Only instances of specific specifications support the burstable elastic capability. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
 	//
@@ -903,7 +1018,7 @@ type GetInstanceResponseBodyDataInstanceQuotas struct {
 	//
 	// 20
 	FreeCount *float64 `json:"freeCount,omitempty" xml:"freeCount,omitempty"`
-	// The name of the instance quota.
+	// The quota name of the instance.
 	//
 	// example:
 	//
@@ -1039,7 +1154,7 @@ func (s *GetInstanceResponseBodyDataNetworkInfo) Validate() error {
 }
 
 type GetInstanceResponseBodyDataNetworkInfoEndpoints struct {
-	// The associated PrivateLink endpoint instance.
+	// The associated PrivateLink endpoint.
 	//
 	// example:
 	//
@@ -1059,9 +1174,9 @@ type GetInstanceResponseBodyDataNetworkInfoEndpoints struct {
 	EndpointUrl *string `json:"endpointUrl,omitempty" xml:"endpointUrl,omitempty"`
 	// The IP address whitelist for public network access. Only Internet endpoints support IP address whitelists. VPC endpoints do not support this feature.
 	//
-	// - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ message queue for RocketMQ server over the Internet by default.
+	// - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ RocketMQ server over the Internet by default.
 	//
-	// - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ message queue for RocketMQ server over the Internet.
+	// - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ RocketMQ server over the Internet.
 	//
 	// This field is deprecated. Use the internetInfo.ipWhitelist field instead.
 	IpWhitelist []*string `json:"ipWhitelist,omitempty" xml:"ipWhitelist,omitempty" type:"Repeated"`
@@ -1130,7 +1245,7 @@ type GetInstanceResponseBodyDataNetworkInfoInternetInfo struct {
 	FlowOutType *string `json:"flowOutType,omitempty" xml:"flowOutType,omitempty"`
 	// Specifies whether public network access is enabled.
 	//
-	// By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
+	// By default, the instance supports VPC access. If public network access is enabled, MSMQ queue RocketMQ Edition charges fees for public network downstream bandwidth. For more information about billing, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
 	//
 	// example:
 	//
@@ -1138,9 +1253,9 @@ type GetInstanceResponseBodyDataNetworkInfoInternetInfo struct {
 	InternetSpec *string `json:"internetSpec,omitempty" xml:"internetSpec,omitempty"`
 	// The IP address whitelist for public network access.
 	//
-	// - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the message queue server over the public network by default.
+	// - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ queue RocketMQ Edition server over the public network by default.
 	//
-	// - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the message queue server over the public network.
+	// - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ queue RocketMQ Edition server over the public network.
 	IpWhitelist []*string `json:"ipWhitelist,omitempty" xml:"ipWhitelist,omitempty" type:"Repeated"`
 }
 
@@ -1203,13 +1318,13 @@ type GetInstanceResponseBodyDataNetworkInfoVpcInfo struct {
 	//
 	// The ID of the vSwitch with which the instance is associated.
 	//
-	// <notice>This field is deprecated. Use the vSwitches field instead. For compatibility purposes, this field currently returns only one vSwitch.</notice>
+	// <notice>This field is deprecated. Use the vSwitches field instead. For compatibility, this field currently returns only one vSwitch.</notice>
 	//
 	// example:
 	//
 	// vsw-uf6gwtbn6etadpvz7****
 	VSwitchId *string `json:"vSwitchId,omitempty" xml:"vSwitchId,omitempty"`
-	// The list of vSwitches.
+	// The vSwitch list.
 	VSwitches []*GetInstanceResponseBodyDataNetworkInfoVpcInfoVSwitches `json:"vSwitches,omitempty" xml:"vSwitches,omitempty" type:"Repeated"`
 	// The ID of the VPC with which the instance is associated.
 	//
@@ -1328,7 +1443,7 @@ type GetInstanceResponseBodyDataProductInfo struct {
 	//
 	// false
 	AdaptiveElasticity *bool `json:"adaptiveElasticity,omitempty" xml:"adaptiveElasticity,omitempty"`
-	// Specifies whether to enable the lossless burstable elastic capability beyond the instance specifications.
+	// Specifies whether to enable the lossless burstable elastic capability beyond the specifications.
 	//
 	// This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.
 	//
@@ -1342,7 +1457,7 @@ type GetInstanceResponseBodyDataProductInfo struct {
 	//
 	// provisioned
 	CapacityType *string `json:"capacityType,omitempty" xml:"capacityType,omitempty"`
-	// The CPU architecture. This parameter is supported only by non-serverless instances, including subscription and pay-as-you-go instances. Among them, only Professional Edition and Platinum Edition instances support Hygon.
+	// The CPU architecture. This parameter is supported only by non-serverless instances, including subscription and pay-as-you-go instances. Among these instances, only Professional Edition and Platinum Edition instances support Hygon.
 	//
 	// example:
 	//
@@ -1354,7 +1469,7 @@ type GetInstanceResponseBodyDataProductInfo struct {
 	//
 	// async_cross_az
 	DrReplicationMode *string `json:"drReplicationMode,omitempty" xml:"drReplicationMode,omitempty"`
-	// The maximum interval for scheduled messages. Unit: seconds.
+	// The maximum interval for scheduled messages, in seconds.
 	//
 	// example:
 	//
@@ -1364,13 +1479,13 @@ type GetInstanceResponseBodyDataProductInfo struct {
 	//
 	// For the valid values, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource quotas > Message retention period.
 	//
-	// The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
+	// The MSMQ queue RocketMQ Edition log broker is fully serverless and elastic, and charges fees based on the actual storage space used. You can adjust the message retention period to control the storage capacity. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
 	//
 	// example:
 	//
 	// 72
 	MessageRetentionTime *int32 `json:"messageRetentionTime,omitempty" xml:"messageRetentionTime,omitempty"`
-	// The message processing specification. For the maximum TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+	// The message processing specification. For the upper limit of TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
 	//
 	// example:
 	//
@@ -1400,17 +1515,19 @@ type GetInstanceResponseBodyDataProductInfo struct {
 	//
 	// key-abcdefgh12345678ijkl
 	StorageSecretKey *string `json:"storageSecretKey,omitempty" xml:"storageSecretKey,omitempty"`
-	// Specifies whether burstable elasticity beyond the defined specifications is supported.
+	// Specifies whether burstable elastic scaling beyond the base specifications is supported.
 	//
-	// After you enable the burstable elasticity feature, Message Queue for Apache RocketMQ allows the instance to exceed the TPS limit of the basic specifications within a specific range. You are charged extra fees for the elastic specifications that exceed the basic specifications. For more information about billing, see [Computing power fees](https://help.aliyun.com/document_detail/427237.html).
 	//
-	// > Only instances of specific specifications support the burstable elastic specification feature. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+	// After you enable the burstable elastic scaling feature, the MSMQ for RocketMQ queue allows the instance to exceed the TPS limit of the base specifications within a specific range. You are charged additional fees for the burstable capacity that exceeds the base specifications. For more information about billing, see [Computing power fees](https://help.aliyun.com/document_detail/427237.html).
+	//
+	//
+	// > Only instances of specific specifications support the burstable elastic scaling feature. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
 	//
 	// example:
 	//
 	// true
 	SupportAutoScaling *bool `json:"supportAutoScaling,omitempty" xml:"supportAutoScaling,omitempty"`
-	// Specifies whether the message trace feature is enabled. Valid values:
+	// Specifies whether the message trace feature is enabled.
 	//
 	// - true: The message trace feature is enabled.
 	//
@@ -1418,9 +1535,9 @@ type GetInstanceResponseBodyDataProductInfo struct {
 	//
 	// <props="intl">This parameter does not take effect. The instance supports the message trace feature by default regardless of whether this parameter is enabled.
 	//
-	// <props="china">This parameter takes effect only for serverless instances. If you enable the message trace feature, you are charged message trace fees. For more information about billing, see [Billing of serverless instances](https://help.aliyun.com/document_detail/2586280.html).
+	// <props="china">This parameter takes effect only for serverless instances. If you enable the message trace feature, you are charged for message traces. For more information about billing, see [Billing of serverless instances](https://help.aliyun.com/document_detail/2586280.html).
 	//
-	// <props="china">This parameter does not take effect for pay-as-you-go and subscription instances. The instances support the message trace feature by default regardless of whether this parameter is enabled.
+	// <props="china">This parameter does not take effect for pay-as-you-go and subscription instances. These instances support the message trace feature by default regardless of whether this parameter is enabled.
 	//
 	// example:
 	//
@@ -1569,7 +1686,7 @@ func (s *GetInstanceResponseBodyDataProductInfo) Validate() error {
 type GetInstanceResponseBodyDataSoftware struct {
 	// Deprecated
 	//
-	// The upgrade time window. Format: HH:mm-HH:mm.
+	// The upgrade time window, in the HH:mm-HH:mm format.
 	//
 	// example:
 	//
