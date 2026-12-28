@@ -14,7 +14,7 @@ type iListCustomRawEventTopNRequest interface {
 }
 
 type ListCustomRawEventTopNRequest struct {
-	// The maximum number of raw events to return. Default value: 10. Values greater than 10 are treated as 10.
+	// The maximum number of raw events to return. Default value: 10. If the value exceeds 10, it is treated as 10.
 	//
 	// example:
 	//

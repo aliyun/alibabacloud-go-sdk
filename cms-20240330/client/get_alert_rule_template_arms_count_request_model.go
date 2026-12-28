@@ -22,7 +22,7 @@ type GetAlertRuleTemplateArmsCountRequest struct {
 	//
 	// zh
 	Lang *string `json:"lang,omitempty" xml:"lang,omitempty"`
-	// The ID of the source region where the ARMS alert rule templates to be queried are located. If this parameter is not specified, `cn-hangzhou` is used.
+	// The ID of the source region where the ARMS alert rule templates to be queried reside. If this parameter is omitted, `cn-hangzhou` is queried.
 	//
 	// example:
 	//

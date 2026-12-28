@@ -22,22 +22,32 @@ type iVerifyItsmOperatorRequest interface {
 }
 
 type VerifyItsmOperatorRequest struct {
+	// The ID of the contact in the CloudMonitor Event Center, which is used to look up the mobile phone number that receives the verification code based on the contact.
+	//
 	// example:
 	//
 	// 11111111-2222-4333-8444-555555555555
 	ContactId *string `json:"contactId,omitempty" xml:"contactId,omitempty"`
+	// The mobile phone number used for H5 verification. The number must be the same as the registered and verified mobile phone number of the contact. The country or region code is specified by `phoneCode`.
+	//
 	// example:
 	//
 	// 138****0000
 	Phone *string `json:"phone,omitempty" xml:"phone,omitempty"`
+	// The country code of the phone number, such as 86, 852, or 65. If this parameter is not specified or is set to 86, the number is considered a phone number in the Chinese mainland. If the value is not 86, the downstream service concatenates the number in the 00<country code><phone number> format.
+	//
 	// example:
 	//
 	// 86
 	PhoneCode *string `json:"phoneCode,omitempty" xml:"phoneCode,omitempty"`
+	// The H5 session credential in the event notification. This parameter must be passed together with `phone` when verification is performed by using a mobile phone number.
+	//
 	// example:
 	//
 	// [REDACTED JWT]
 	Session *string `json:"session,omitempty" xml:"session,omitempty"`
+	// The workspace identifier of the CloudMonitor Event Center.
+	//
 	// example:
 	//
 	// default-cms-1234567890123456-cn-hangzhou

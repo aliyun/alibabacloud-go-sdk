@@ -16,7 +16,7 @@ type iListCustomRawEventTopNResponseBody interface {
 }
 
 type ListCustomRawEventTopNResponseBody struct {
-	// The list of the most recent raw events reported for the custom event integration, sorted by receive time in descending order.
+	// The list of most recent raw events reported for the custom event integration, sorted by receive time in descending order.
 	EventList []*string `json:"eventList,omitempty" xml:"eventList,omitempty" type:"Repeated"`
 	// Id of the request
 	//

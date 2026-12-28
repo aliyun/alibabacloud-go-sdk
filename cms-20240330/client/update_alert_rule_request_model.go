@@ -46,9 +46,9 @@ type UpdateAlertRuleRequest struct {
 	//
 	// example:
 	//
-	// CrashLooping exception in cluster pod
+	// CrashLooping exception in cluster pods
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The alert check interval, in seconds.
+	// The alert check interval. Unit: seconds.
 	//
 	// example:
 	//
@@ -70,15 +70,15 @@ type UpdateAlertRuleRequest struct {
 	//
 	// example:
 	//
-	// The number of zombie child processes for the process {{$tags.comm}} [Username: {{$tags.user}}, PID: {{$tags.pid}}] running on instance {{$tags.instanceId}} is greater than 128. Current value: {{ printf "%.0f" $value }}
+	// The number of zombie child processes for process {{$tags.comm}} [Username: {{$tags.user}}, PID: {{$tags.pid}}] running on instance {{$tags.instanceId}} is greater than 128. Current value: {{ printf "%.0f" $value }}
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// The query configuration.
 	//
 	// This parameter is required.
 	Query *AlertRuleQuery `json:"query,omitempty" xml:"query,omitempty"`
-	// The alert sending configuration. If you do not specify this parameter, only alert events are generated.
+	// The alert sending configuration. If not specified, only alert events are generated.
 	Send *AlertRuleSend `json:"send,omitempty" xml:"send,omitempty"`
-	// The partition key of the alert rule. When specified, it is used together with `alertRuleId` to locate the rule to be updated. Use the existing partition key of the rule.
+	// The partition key to which the alert rule belongs. When specified, it is used together with `alertRuleId` to locate the rule to be updated. Use the existing partition key of the rule.
 	//
 	// example:
 	//

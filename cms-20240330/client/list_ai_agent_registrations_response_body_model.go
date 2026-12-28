@@ -22,7 +22,7 @@ type iListAiAgentRegistrationsResponseBody interface {
 }
 
 type ListAiAgentRegistrationsResponseBody struct {
-	// The list of enabled AI Agent registration records returned on the current page.
+	// The list of enabled AI agent registration records returned on the current page.
 	AgentList []*ListAiAgentRegistrationsResponseBodyAgentList `json:"agentList,omitempty" xml:"agentList,omitempty" type:"Repeated"`
 	// The actual maximum number of records returned per page used by the server.
 	//
@@ -30,7 +30,7 @@ type ListAiAgentRegistrationsResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token used to query the next page. If a non-empty value is returned, pass it as is to the nextToken parameter in the next request. An empty string indicates that no more pages are available.
+	// The pagination token used to query the next page. If a non-empty value is returned, pass it as is to the `nextToken` parameter in the next request. An empty string indicates that no more pages are available.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListAiAgentRegistrationsResponseBody struct {
 	//
 	// 12A3B456-78CD-490E-90A1-00000000B002
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The total number of registration records that meet the query conditions, returned in the first query. Subsequent pages return -1. You can use the total count returned on the first page.
+	// The total number of registration records that meet the query conditions, returned in the first query. Subsequent pages return `-1`. You can use the total count returned on the first page.
 	//
 	// example:
 	//
@@ -117,49 +117,49 @@ func (s *ListAiAgentRegistrationsResponseBody) Validate() error {
 }
 
 type ListAiAgentRegistrationsResponseBodyAgentList struct {
-	// The primary feature description of the AI Agent.
+	// The main feature description of the AI agent.
 	//
 	// example:
 	//
 	// Automatically performs root cause analysis on alerts, generates analysis reports, and sends notifications
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The English feature description of the AI Agent.
+	// The English feature description of the AI agent.
 	//
 	// example:
 	//
 	// Automatically performs root cause analysis on alerts, generates reports, and notifies.
 	DescriptionEn *string `json:"descriptionEn,omitempty" xml:"descriptionEn,omitempty"`
-	// The primary display name of the AI Agent.
+	// The primary display name of the AI agent.
 	//
 	// example:
 	//
 	// Intelligent Root Cause Analysis Agent
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The English display name of the AI Agent.
+	// The English display name of the AI agent.
 	//
 	// example:
 	//
 	// RCA Agent
 	NameEn *string `json:"nameEn,omitempty" xml:"nameEn,omitempty"`
-	// The maximum rate for delivering events to the AI Agent, in events per minute.
+	// The maximum rate for delivering events to the AI agent, in events per minute.
 	//
 	// example:
 	//
 	// 5000
 	RateLimitPerMin *int32 `json:"rateLimitPerMin,omitempty" xml:"rateLimitPerMin,omitempty"`
-	// The source of the AI Agent registration record. SYSTEM indicates a system-level registration.
+	// The source of the AI agent registration record. `SYSTEM` indicates a system-level registration.
 	//
 	// example:
 	//
 	// SYSTEM
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The registration status of the AI Agent. ACTIVE indicates that the AI Agent is enabled.
+	// The registration status of the AI agent. `ACTIVE` indicates that the AI agent is enabled.
 	//
 	// example:
 	//
 	// ACTIVE
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The unique identifier of the AI Agent.
+	// The unique identifier of the AI agent.
 	//
 	// example:
 	//

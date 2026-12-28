@@ -20,21 +20,29 @@ type iDescribeNotificationTargetsRequest interface {
 }
 
 type DescribeNotificationTargetsRequest struct {
+	// The channel address used to filter notification targets. When an address is provided, `channelType` must also be specified. Email channels use email addresses, SMS and call channels use phone numbers, and webhook channels use webhook URLs.
+	//
 	// example:
 	//
 	// ops@example.com
 	Address *string `json:"address,omitempty" xml:"address,omitempty"`
+	// The channel type used to filter notification targets. If not specified, both contacts and webhooks are queried. Valid values: `EMAIL` (email), `SMS` (text message), `CALL` (phone call), `WEBHOOK` (custom webhook), `DINGTALK` (DingTalk chatbot), `FEISHU` (Lark chatbot), `WECHAT` (WeCom chatbot), and `SLACK` (Slack).
+	//
 	// example:
 	//
 	// EMAIL
 	ChannelType *string `json:"channelType,omitempty" xml:"channelType,omitempty"`
+	// The maximum number of notification targets to return. Valid values: 1 to 100. Default value: 20.
+	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	// The name used for fuzzy matching of notification targets. If both `name` and `address` are specified, the results must meet both filter conditions.
+	//
 	// example:
 	//
-	// 运维
+	// Operations
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 }
 

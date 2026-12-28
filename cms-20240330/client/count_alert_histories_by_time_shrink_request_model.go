@@ -46,19 +46,19 @@ type iCountAlertHistoriesByTimeShrinkRequest interface {
 }
 
 type CountAlertHistoriesByTimeShrinkRequest struct {
-	// The ID of the alert rule used to filter historical records.
+	// The ID of the alert rule used to filter the history of a specific rule.
 	//
 	// example:
 	//
 	// rule-abc123
 	AlertRuleId *string `json:"alertRuleId,omitempty" xml:"alertRuleId,omitempty"`
-	// The business source, such as CI--CloudInsight.
+	// The business source, such as CI for CloudInsight.
 	//
 	// example:
 	//
 	// ecs
 	BizSource *string `json:"bizSource,omitempty" xml:"bizSource,omitempty"`
-	// The keyword in the display name of the alert rule.
+	// The keyword used to filter the display name of the alert rule.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type CountAlertHistoriesByTimeShrinkRequest struct {
 	//
 	// 300
 	Interval *int32 `json:"interval,omitempty" xml:"interval,omitempty"`
-	// The tag filter conditions.
+	// The label filter conditions.
 	LabelFilterShrink *string `json:"labelFilter,omitempty" xml:"labelFilter,omitempty"`
 	// The latest alert level of the alert records.
 	//
@@ -90,41 +90,41 @@ type CountAlertHistoriesByTimeShrinkRequest struct {
 	//
 	// CRITICAL
 	MaxLevel *string `json:"maxLevel,omitempty" xml:"maxLevel,omitempty"`
-	// Filters the alert rule list. Only rules that contain at least one Notification Recipient specified in notifyTargets are included in the result list.
+	// The filter used for the alert rule list. Only rules that contain at least one Notification Recipient specified in notifyTargets are included in the result list.
 	NotificationFilterShrink *string `json:"notificationFilter,omitempty" xml:"notificationFilter,omitempty"`
-	// The filtering method for the monitored resource scope. If set to `true`, only alert records in the global monitoring scope are counted, and instance IDs are ignored. If set to `false`, the records are filtered by instance ID. In this case, you must also specify `observeResourceInstanceId`. Alerts triggered by global rules that match the instance conditions are also counted.
+	// The filtering method for the monitored resource scope. If you set this parameter to `true`, only alert records in the global monitoring scope are counted, and instance IDs are ignored. If you set this parameter to `false`, alert records are filtered by instance ID. In this case, you must also specify `observeResourceInstanceId`. Alert records triggered by global rules that meet the instance conditions are also counted.
 	ObserveResourceGlobalScope *bool `json:"observeResourceGlobalScope,omitempty" xml:"observeResourceGlobalScope,omitempty"`
-	// The IDs of the monitored resource instances used to filter alert history. Separate multiple IDs with commas (,). The system matches any of the specified instances. When you specify instance IDs, you must explicitly specify `observeResourceGlobalScope`. If `observeResourceGlobalScope` is set to `false`, the records are filtered by instance. If it is set to `true`, the instance IDs are ignored.
+	// The ID of the monitored resource instance used to filter the alert history. Separate multiple IDs with commas (,). The system matches any of the specified instances. When you specify instance IDs, you must explicitly specify `observeResourceGlobalScope`. If `observeResourceGlobalScope` is set to `false`, the system filters by instance. If it is set to `true`, the system ignores the instance IDs.
 	//
 	// example:
 	//
 	// demoapp001@demo
 	ObserveResourceInstanceId *string `json:"observeResourceInstanceId,omitempty" xml:"observeResourceInstanceId,omitempty"`
-	// The identifier of the monitored resource type used to filter alert history. For example, `apm.service` indicates the application monitoring service.
+	// The identifier of the monitored resource type used to filter the alert history. For example, `apm.service` indicates the application monitoring service.
 	//
 	// example:
 	//
 	// apm.service
 	ObserveResourceType *string `json:"observeResourceType,omitempty" xml:"observeResourceType,omitempty"`
-	// The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is 1 hour ago.
+	// The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is the time one hour ago.
 	//
 	// example:
 	//
 	// 1739866071668
 	StartTimeFrom *int64 `json:"startTimeFrom,omitempty" xml:"startTimeFrom,omitempty"`
-	// The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is the current time.
+	// The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is the current time.
 	//
 	// example:
 	//
 	// 1739866071668
 	StartTimeTo *int64 `json:"startTimeTo,omitempty" xml:"startTimeTo,omitempty"`
-	// The status used to filter alert history.
+	// The status used to filter the alert history.
 	//
 	// example:
 	//
 	// OK
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The name of the sub-grouping query field. If specified, the system groups and counts the data by this field.
+	// The name of the sub-grouping query field. If you specify this parameter, you can group and count the results by this field.
 	//
 	// example:
 	//

@@ -28,19 +28,19 @@ type ListEventMetaCacheKeysRequest struct {
 	//
 	// label
 	FieldType *string `json:"fieldType,omitempty" xml:"fieldType,omitempty"`
-	// The keyword used for fuzzy matching of key names. If omitted, all key names that meet other filter conditions are returned.
+	// The keyword used for fuzzy matching of key names. If omitted, key names that meet other filter conditions are returned.
 	//
 	// example:
 	//
 	// _cms_rule
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The maximum number of key names to return per page. Valid values: 1 to 200. Default value: 100. If a value greater than 200 is specified, 200 is used.
+	// The maximum number of key names to return per page. Valid values: 1 to 200. Default value: 100. If a value greater than 200 is specified, it is treated as 200.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination cursor. Omit this parameter for the first query. To query the next page, keep the filter conditions consistent and pass the nextToken value returned in the previous response as is.
+	// The pagination cursor. Omit this parameter for the first query. To query the next page, keep the filter conditions consistent and pass the nextToken value from the previous response exactly as it was returned.
 	//
 	// example:
 	//

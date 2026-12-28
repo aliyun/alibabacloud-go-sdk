@@ -16,7 +16,7 @@ type iCreateSubscriptionAndNotifyStrategyRequest interface {
 }
 
 type CreateSubscriptionAndNotifyStrategyRequest struct {
-	// The JSON configuration for creating the subscription and notification policy. `notifyStrategy` is used to configure the notification policy, and `subscription` is used to configure the associated primary subscription.
+	// The JSON configuration for creating a subscription and notification policy. `notifyStrategy` is used to configure the notification policy, and `subscription` is used to configure the associated primary subscription.
 	Body *SubscriptionAndNotifyStrategyForModify `json:"body,omitempty" xml:"body,omitempty"`
 	// The identifier of the workspace where the subscription and notification policy is to be created. Only letters, digits, underscores (`_`), and hyphens (`-`) are supported. The maximum length is 64 characters.
 	//

@@ -24,7 +24,7 @@ type iListIncidentEventsResponseBody interface {
 type ListIncidentEventsResponseBody struct {
 	// The list of events associated with the incident.
 	EventList []*IncidentEventForView `json:"eventList,omitempty" xml:"eventList,omitempty" type:"Repeated"`
-	// The maximum number of records returned for the current request.
+	// The maximum number of records returned for this request.
 	//
 	// example:
 	//

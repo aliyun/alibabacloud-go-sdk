@@ -22,7 +22,7 @@ type iListIncidentTimelinesResponseBody interface {
 }
 
 type ListIncidentTimelinesResponseBody struct {
-	// The maximum number of records returned for the current request.
+	// The maximum number of records returned for this request.
 	//
 	// example:
 	//

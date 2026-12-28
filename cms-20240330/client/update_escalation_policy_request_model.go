@@ -16,7 +16,10 @@ type iUpdateEscalationPolicyRequest interface {
 }
 
 type UpdateEscalationPolicyRequest struct {
+	// The update configuration for the incident escalation policy. For field definitions, see `IncidentEscalationPolicyForModify`.
 	Body *IncidentEscalationPolicyForModify `json:"body,omitempty" xml:"body,omitempty"`
+	// The name of the workspace to which the incident escalation policy to be updated belongs.
+	//
 	// This parameter is required.
 	//
 	// example:

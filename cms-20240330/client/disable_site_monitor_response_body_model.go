@@ -16,7 +16,10 @@ type iDisableSiteMonitorResponseBody interface {
 }
 
 type DisableSiteMonitorResponseBody struct {
+	// The result of disabling the site monitoring task, including the number of task records updated by this operation.
 	Data *DisableSiteMonitorResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+	// Id of the request
+	//
 	// example:
 	//
 	// 3B817A2E-6D54-4AC8-9D7B-2ACF5E71480C
@@ -59,6 +62,8 @@ func (s *DisableSiteMonitorResponseBody) Validate() error {
 }
 
 type DisableSiteMonitorResponseBodyData struct {
+	// The number of site monitoring task records updated by this disable operation.
+	//
 	// example:
 	//
 	// 1

@@ -33,6 +33,10 @@ type iGetThreadResponseBody interface {
 
 type GetThreadResponseBody struct {
 	// The attributes.
+	//
+	// example:
+	//
+	// {"missionName":"m-apm"}
 	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
 	// The creation time.
 	//
@@ -76,7 +80,7 @@ type GetThreadResponseBody struct {
 	//
 	// 2025-12-19T15:19:55.040403272+08:00
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
-	// The session variables.
+	// The session properties.
 	Variables *GetThreadResponseBodyVariables `json:"variables,omitempty" xml:"variables,omitempty" type:"Struct"`
 	// The version.
 	//

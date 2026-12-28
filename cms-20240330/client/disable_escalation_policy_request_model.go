@@ -14,6 +14,8 @@ type iDisableEscalationPolicyRequest interface {
 }
 
 type DisableEscalationPolicyRequest struct {
+	// The name of the workspace where the upgrade policy is located.
+	//
 	// example:
 	//
 	// default-cms-1234567890123456-cn-hangzhou

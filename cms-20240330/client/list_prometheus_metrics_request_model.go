@@ -22,13 +22,13 @@ type iListPrometheusMetricsRequest interface {
 }
 
 type ListPrometheusMetricsRequest struct {
-	// The language. Default value: zh. Valid values: zh, en.
+	// The locale. Default value: zh. Valid values: zh, en.
 	//
 	// example:
 	//
 	// zh
 	AliyunLang *string `json:"aliyunLang,omitempty" xml:"aliyunLang,omitempty"`
-	// The end time, in seconds. Default value: the current time. Limit: endTime - startTime <= 10 minutes.
+	// The end time in seconds. Default value: the current time. Limit: endTime - startTime <= 10 minutes.
 	//
 	// example:
 	//
@@ -49,7 +49,7 @@ type ListPrometheusMetricsRequest struct {
 	//
 	// rg-acfm3gn5i6bigbi
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The start time, in seconds. Default value: 10 minutes before the end time.
+	// The start time in seconds. Default value: 10 minutes before the end time.
 	//
 	// example:
 	//

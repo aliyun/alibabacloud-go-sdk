@@ -18,15 +18,15 @@ type iListTagKeysResponseBody interface {
 }
 
 type ListTagKeysResponseBody struct {
-	// The list of tag keys.
+	// The list of tag key information.
 	Keys []*ListTagKeysResponseBodyKeys `json:"keys,omitempty" xml:"keys,omitempty" type:"Repeated"`
-	// The maximum number of entries returned per page for this query.
+	// The maximum number of results returned per page for the current query.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token for the next query. Use this value as the nextToken in subsequent requests. An empty string indicates that no more results are available.
+	// The pagination token for the next page. Use this value as the nextToken in subsequent requests. An empty string indicates that no more results are available.
 	//
 	// example:
 	//

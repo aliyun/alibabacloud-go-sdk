@@ -34,7 +34,7 @@ type DescribeIntranetRegionsResponseBody struct {
 	//
 	// 12A3B4C5-6789-4D0E-9ABC-12DE3F456A7B
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the region query is successful. A value of `true` indicates success, and `false` indicates failure.
+	// Indicates whether the region query was successful. `true` indicates success, and `false` indicates failure.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 }
 

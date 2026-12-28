@@ -42,7 +42,7 @@ type GetMissionResponseBody struct {
 	Blueprint *GetMissionResponseBodyBlueprint `json:"blueprint,omitempty" xml:"blueprint,omitempty" type:"Struct"`
 	// The runtime configuration of the long-term task, including the execution plan, model configuration, and user-defined configuration.
 	Configuration *GetMissionResponseBodyConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty" type:"Struct"`
-	// The creation time of the long-term task, returned in the `YYYY-MM-DD HH:mm:ss` format.
+	// The creation time of the long-term task, returned in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -54,7 +54,7 @@ type GetMissionResponseBody struct {
 	//
 	// example:
 	//
-	// Periodically checks application error rates and response latencies, and summarizes anomalies
+	// Periodically check the application error rate and response latency, and summarize anomalies
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The name of the digital employee associated with the long-term task.
 	//
@@ -76,17 +76,17 @@ type GetMissionResponseBody struct {
 	//
 	// m-plain
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The notification recipient configuration for the long-term task, including CloudMonitor notification recipient IDs and IM connector receiving targets.
+	// The notification receiving configuration of the long-term task, including the CloudMonitor notification recipient IDs and IM connector receiving targets.
 	Notification *GetMissionResponseBodyNotification `json:"notification,omitempty" xml:"notification,omitempty" type:"Struct"`
 	// The notification policy configuration for the long-term task, including the associated region, workspace, and human-in-the-loop (HIL) notification channels.
 	NotificationPolicy *GetMissionResponseBodyNotificationPolicy `json:"notificationPolicy,omitempty" xml:"notificationPolicy,omitempty" type:"Struct"`
-	// The request ID for the current query, used to trace call records.
+	// The request ID of the query, used to trace the call record.
 	//
 	// example:
 	//
 	// 41A7F2BC-7C30-49A2-8E11-10AB32CD45EF
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The last update time of the long-term task, returned in the `YYYY-MM-DD HH:mm:ss` format.
+	// The last update time of the long-term task, returned in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -327,7 +327,7 @@ func (s *GetMissionResponseBodyBlueprint) Validate() error {
 }
 
 type GetMissionResponseBodyBlueprintCalendar struct {
-	// The concurrency policy configuration saved for the calendar blueprint. Valid values: `skip` and `queue`.
+	// The concurrent execution policy configuration saved for the calendar blueprint. Valid values: skip and queue.
 	//
 	// example:
 	//
@@ -343,7 +343,7 @@ type GetMissionResponseBodyBlueprintCalendar struct {
 	//
 	// example:
 	//
-	// Periodically checks the application health status based on calendar rules
+	// Periodically check the application health status according to calendar rules
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the calendar blueprint.
 	//
@@ -359,17 +359,17 @@ type GetMissionResponseBodyBlueprintCalendar struct {
 	//
 	// ca
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The scheduling priority configuration when the blueprint triggers a task.
+	// The scheduling priority configuration when the blueprint triggers an item.
 	//
 	// example:
 	//
 	// 1
 	Priority *int32 `json:"priority,omitempty" xml:"priority,omitempty"`
-	// The execution instruction passed to the digital employee when the blueprint triggers a task.
+	// The execution instructions provided to the digital employee when the blueprint triggers an item.
 	//
 	// example:
 	//
-	// Checks the application health status and records anomalies
+	// Check the application health status and record anomalies
 	Prompt *string `json:"prompt,omitempty" xml:"prompt,omitempty"`
 	// The iCalendar RRULE recurrence rule for calendar scheduling.
 	//
@@ -377,21 +377,21 @@ type GetMissionResponseBodyBlueprintCalendar struct {
 	//
 	// FREQ=DAILY
 	Rrule *string `json:"rrule,omitempty" xml:"rrule,omitempty"`
-	// Indicates whether the task is configured to run immediately when the schedule is created or enabled.
+	// Indicates whether to execute the item immediately when the schedule is created or enabled.
 	RunImmediately *bool `json:"runImmediately,omitempty" xml:"runImmediately,omitempty"`
-	// The scheduling time zone of the blueprint, represented as a `±HHMM` offset from UTC.
+	// The scheduling time zone of the blueprint, represented as a ±HHMM offset from UTC.
 	//
 	// example:
 	//
 	// +0800
 	TimeZone *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
-	// The timeout configuration in seconds for a single task triggered by the blueprint.
+	// The timeout configuration in seconds for a single item triggered by the blueprint.
 	//
 	// example:
 	//
 	// 120
 	TimeoutSeconds *int32 `json:"timeoutSeconds,omitempty" xml:"timeoutSeconds,omitempty"`
-	// The variable object passed to the task triggered by the blueprint, where both keys and values are strings.
+	// The variable object passed to the item triggered by the blueprint, where both keys and values are strings.
 	//
 	// example:
 	//
@@ -529,13 +529,17 @@ func (s *GetMissionResponseBodyBlueprintCalendar) Validate() error {
 }
 
 type GetMissionResponseBodyBlueprintCron struct {
-	// The concurrent execution policy of the blueprint. A value of `skip` indicates that the current trigger is skipped if a task is already running. A value of `queue` indicates that the task is queued.
+	// The concurrent execution policy of the blueprint. Valid values:
+	//
+	// - skip: Skips the current trigger if an item is already running.
+	//
+	// - queue: Queues the trigger for later execution.
 	//
 	// example:
 	//
 	// queue
 	ConcurrencyPolicy *string `json:"concurrencyPolicy,omitempty" xml:"concurrencyPolicy,omitempty"`
-	// The Cron expression used to determine the trigger time of the scheduled task.
+	// The Cron expression used to determine the trigger time of the scheduled item.
 	//
 	// example:
 	//
@@ -551,7 +555,7 @@ type GetMissionResponseBodyBlueprintCron struct {
 	//
 	// example:
 	//
-	// Checks application error logs and response latencies every hour
+	// Check the application error logs and response latency every hour
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the Cron blueprint.
 	//
@@ -567,33 +571,33 @@ type GetMissionResponseBodyBlueprintCron struct {
 	//
 	// id1
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The scheduling priority configuration when the blueprint triggers a task.
+	// The scheduling priority configuration when the blueprint triggers an item.
 	//
 	// example:
 	//
 	// 2
 	Priority *int32 `json:"priority,omitempty" xml:"priority,omitempty"`
-	// The execution instruction passed to the digital employee when the blueprint triggers a task.
+	// The execution instructions provided to the digital employee when the blueprint triggers an item.
 	//
 	// example:
 	//
 	// Summarize application errors and slow requests from the past hour
 	Prompt *string `json:"prompt,omitempty" xml:"prompt,omitempty"`
-	// Indicates whether the task is configured to run immediately when the schedule is created or enabled.
+	// Indicates whether to execute the item immediately when the schedule is created or enabled.
 	RunImmediately *bool `json:"runImmediately,omitempty" xml:"runImmediately,omitempty"`
-	// The scheduling time zone of the blueprint, represented as a `±HHMM` offset from UTC.
+	// The scheduling time zone of the blueprint, represented as a ±HHMM offset from UTC.
 	//
 	// example:
 	//
 	// +0000
 	TimeZone *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
-	// The timeout configuration in seconds for a single task triggered by the blueprint.
+	// The timeout configuration in seconds for a single item triggered by the blueprint.
 	//
 	// example:
 	//
 	// 60
 	TimeoutSeconds *int32 `json:"timeoutSeconds,omitempty" xml:"timeoutSeconds,omitempty"`
-	// The variable object passed to the task triggered by the blueprint, where both keys and values are strings.
+	// The variable object passed to the item triggered by the blueprint, where both keys and values are strings.
 	//
 	// example:
 	//
@@ -731,7 +735,7 @@ func (s *GetMissionResponseBodyBlueprintCron) Validate() error {
 }
 
 type GetMissionResponseBodyBlueprintEvent struct {
-	// The concurrency control policy for event triggers. Valid values: `skip` and `queue`.
+	// The concurrency control policy for event triggers. Valid values: skip and queue.
 	//
 	// example:
 	//
@@ -747,7 +751,7 @@ type GetMissionResponseBodyBlueprintEvent struct {
 	//
 	// example:
 	//
-	// Aggregates application error events and generates anomaly analysis
+	// Aggregate application error events and generate anomaly analysis
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the event blueprint.
 	//
@@ -763,49 +767,49 @@ type GetMissionResponseBodyBlueprintEvent struct {
 	//
 	// e1
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The name of the Simple Log Service Logstore where the custom event source is located, paired with `project`.
+	// The name of the Simple Log Service Logstore where the custom event source is located, paired with project.
 	//
 	// example:
 	//
 	// test-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The maximum number of event-triggered tasks allowed to run concurrently for the blueprint.
+	// The maximum number of event-triggered items allowed to run concurrently for the blueprint.
 	//
 	// example:
 	//
 	// 10
 	MaxConcurrency *int32 `json:"maxConcurrency,omitempty" xml:"maxConcurrency,omitempty"`
-	// The scheduling priority configuration when the blueprint triggers a task.
+	// The scheduling priority configuration when the blueprint triggers an item.
 	//
 	// example:
 	//
 	// 3
 	Priority *int32 `json:"priority,omitempty" xml:"priority,omitempty"`
-	// The name of the Simple Log Service project where the custom event source is located, paired with `logstore`.
+	// The name of the Simple Log Service project where the custom event source is located, paired with logstore.
 	//
 	// example:
 	//
 	// test-project
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The execution instruction passed to the digital employee when the blueprint triggers a task.
+	// The execution instructions provided to the digital employee when the blueprint triggers an item.
 	//
 	// example:
 	//
-	// Analyzes aggregated application error events and provides troubleshooting clues
+	// Analyze the aggregated application error events and provide troubleshooting clues
 	Prompt *string `json:"prompt,omitempty" xml:"prompt,omitempty"`
-	// The SPL filter statement executed before events enter the trigger log. It starts with `*` and can include filter conditions added through pipes.
+	// The SPL filtering statement executed before events enter the trigger log. It starts with 	- and can include filtering conditions added through pipes.
 	//
 	// example:
 	//
 	// 	- | where level = \"ERROR\"
 	Spl *string `json:"spl,omitempty" xml:"spl,omitempty"`
-	// The timeout configuration in seconds for the event blueprint. When triggered manually, it is used to check whether unfinished tasks exist within the specified time.
+	// The timeout configuration in seconds for the event blueprint. When triggered manually, it is used to check whether there are unfinished items within the specified time.
 	//
 	// example:
 	//
 	// 600
 	TimeoutSeconds *int32 `json:"timeoutSeconds,omitempty" xml:"timeoutSeconds,omitempty"`
-	// The variable object passed to the task triggered by the blueprint, where both keys and values are strings.
+	// The variable object passed to the item triggered by the blueprint, where both keys and values are strings.
 	//
 	// example:
 	//
@@ -967,7 +971,7 @@ func (s *GetMissionResponseBodyBlueprintEvent) Validate() error {
 }
 
 type GetMissionResponseBodyConfiguration struct {
-	// The reserved credit limit for the long-term task, echoed based on the saved configuration value.
+	// The reserved credit limit for the long-term task, echoed according to the saved configuration value.
 	//
 	// example:
 	//
@@ -979,9 +983,9 @@ type GetMissionResponseBodyConfiguration struct {
 	//
 	// {"reportLanguage":"zh-CN"}
 	CustomConfig map[string]interface{} `json:"customConfig,omitempty" xml:"customConfig,omitempty"`
-	// Specifies whether to enable a login-free sharing link for task report artifacts.
+	// Indicates whether to enable a login-free sharing link for task report artifacts.
 	EnableShareToken *bool `json:"enableShareToken,omitempty" xml:"enableShareToken,omitempty"`
-	// The model configuration, returned as a JSON string. When a model is specified, `provider` and `modelId` appear in pairs.
+	// The model configuration, returned as a JSON string. When a model is specified, provider and modelId appear in pairs.
 	//
 	// example:
 	//
@@ -993,11 +997,11 @@ type GetMissionResponseBodyConfiguration struct {
 	//
 	// # Application health inspection plan
 	//
-	// 1. Query application error logs, request volumes, and response latencies from the past hour in the task workspace, and record services with anomalies.
+	// 1. Query the application error logs, request volume, and response latency in the task workspace over the past hour, and record the services with anomalies.
 	//
-	// 2. Compare the anomalies with time series metrics from the same time period to organize the occurrence time, impact scope, and troubleshooting clues.
+	// 2. Compare the anomalies with the time series metrics in the same time period to organize the occurrence time, impact scope, and locating clues.
 	//
-	// 3. Summarize the inspection results, generate an inspection report, and send it to the configured notification recipients for this task
+	// 3. Summarize the inspection results and generate an inspection report, and send it to the notification recipients configured for this task
 	Plan *string `json:"plan,omitempty" xml:"plan,omitempty"`
 }
 
@@ -1059,7 +1063,7 @@ func (s *GetMissionResponseBodyConfiguration) Validate() error {
 }
 
 type GetMissionResponseBodyNotification struct {
-	// Reserved field. The IDs of voice notification recipients.
+	// Reserved field. The list of IDs of voice notification recipients.
 	Call []*string `json:"call,omitempty" xml:"call,omitempty" type:"Repeated"`
 	// The IM connector notification targets.
 	//
@@ -1067,19 +1071,19 @@ type GetMissionResponseBodyNotification struct {
 	//
 	// {"slack":[{"id":"C01EXAMPLE1","displayName":"On-call notification group","targetType":"group"}]}
 	Connector map[string][]*MissionConnectorTarget `json:"connector,omitempty" xml:"connector,omitempty"`
-	// Reserved field. The IDs of CloudMonitor contact groups.
+	// Reserved field. The list of IDs of CloudMonitor contact groups.
 	ContactGroup []*string `json:"contactGroup,omitempty" xml:"contactGroup,omitempty" type:"Repeated"`
 	// The list of CloudMonitor DingTalk chatbot IDs.
 	Dingtalk []*string `json:"dingtalk,omitempty" xml:"dingtalk,omitempty" type:"Repeated"`
-	// The IDs of CloudMonitor contacts configured with email addresses.
+	// The list of IDs of CloudMonitor contacts configured with email addresses.
 	Email []*string `json:"email,omitempty" xml:"email,omitempty" type:"Repeated"`
-	// The IDs of CloudMonitor Lark chatbots.
+	// The list of IDs of CloudMonitor Lark chatbots.
 	Feishu []*string `json:"feishu,omitempty" xml:"feishu,omitempty" type:"Repeated"`
 	// The list of CloudMonitor Slack bot IDs.
 	Slack []*string `json:"slack,omitempty" xml:"slack,omitempty" type:"Repeated"`
-	// The IDs of CloudMonitor contacts configured with phone numbers.
+	// The list of IDs of CloudMonitor contacts configured with phone numbers.
 	Sms []*string `json:"sms,omitempty" xml:"sms,omitempty" type:"Repeated"`
-	// The IDs of CloudMonitor custom webhook objects.
+	// The list of IDs of CloudMonitor custom webhook objects.
 	Webhook []*string `json:"webhook,omitempty" xml:"webhook,omitempty" type:"Repeated"`
 	// The list of CloudMonitor WeCom bot IDs.
 	Wechat []*string `json:"wechat,omitempty" xml:"wechat,omitempty" type:"Repeated"`
@@ -1194,13 +1198,13 @@ type GetMissionResponseBodyNotificationPolicy struct {
 	//
 	// {"slack":[{"id":"C02EXAMPLE2","displayName":"On-call confirmation group","targetType":"group"}]}
 	HilChannels map[string][]*MissionConnectorTarget `json:"hilChannels,omitempty" xml:"hilChannels,omitempty"`
-	// The ID of the region associated with the notification policy, paired with `workspace`.
+	// The ID of the region associated with the notification policy, paired with workspace.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The name of the observability workspace associated with the notification policy, paired with `region`.
+	// The name of the observability workspace associated with the notification policy, paired with region.
 	//
 	// example:
 	//

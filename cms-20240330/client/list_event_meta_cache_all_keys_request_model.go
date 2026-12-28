@@ -20,19 +20,19 @@ type iListEventMetaCacheAllKeysRequest interface {
 }
 
 type ListEventMetaCacheAllKeysRequest struct {
-	// The keyword used to filter cache keys by name. You can enter a partial key name.
+	// The keyword used to filter cache keys by name. You can specify a partial key name.
 	//
 	// example:
 	//
 	// _cms_rule
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The maximum number of cache keys to return for each type. Default value: 100. If you specify a value greater than 200, the value is processed as 200.
+	// The maximum number of cache keys to return for each type. Default value: 100. If you specify a value greater than 200, the value is treated as 200.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token. This operation ignores the provided token. You can omit this parameter when you call the operation.
+	// The pagination token. This operation ignores the specified token. You can omit this parameter when you call the operation.
 	//
 	// example:
 	//

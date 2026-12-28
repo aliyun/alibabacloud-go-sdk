@@ -22,7 +22,7 @@ type DeleteEscalationPolicyResponseBody struct {
 	//
 	// 6D9E4B18-C2A7-41F0-88B5-4E3D6CC1A280
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The ID of the deleted escalation policy, which is the same as the `uuid` in the request.
+	// The ID of the deleted escalation policy, which is the same as the uuid in the request.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type DeleteAlertRulesRequest struct {
 	//
 	// This parameter is required.
 	AlertRuleIds []*string `json:"alertRuleIds,omitempty" xml:"alertRuleIds,omitempty" type:"Repeated"`
-	// The partition key of the alert rules to delete. If you specify a partition key, the operation searches for and deletes the rules within the partition based on the alertRuleIds parameter. If you omit this parameter, the operation searches for the rules to delete based on the alertRuleIds parameter.
+	// The partition key of the alert rules to be deleted. If a partition key is specified, the operation searches for and deletes the rules based on alertRuleIds within the partition. If this parameter is omitted, the operation searches for the rules to be deleted based on alertRuleIds.
 	//
 	// example:
 	//

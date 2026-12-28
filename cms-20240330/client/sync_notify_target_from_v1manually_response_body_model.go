@@ -62,31 +62,31 @@ func (s *SyncNotifyTargetFromV1ManuallyResponseBody) Validate() error {
 }
 
 type SyncNotifyTargetFromV1ManuallyResponseBodyData struct {
-	// The contact group conflicts detected during this synchronization. The key is the contact group identifier `identifier`, and the value is the list of conflict records for the identifier.
+	// The contact group conflicts detected during this synchronization. The key is the contact group identifier, and the value is the list of conflict records for that identifier.
 	//
 	// example:
 	//
-	// {"group1":[{"identifier":"group1","name":"O&M contact group","source":"OBS"},{"identifier":"group1","name":"group1","source":"CMS"}]}
+	// {"group1":[{"identifier":"group1","name":"Operations Contact Group","source":"OBS"},{"identifier":"group1","name":"group1","source":"CMS"}]}
 	ConflictContactGroups map[string][]*MergeContactGroup `json:"conflictContactGroups,omitempty" xml:"conflictContactGroups,omitempty"`
-	// The contact conflicts detected during this synchronization. The key is the contact identifier `identifier`, and the value is the list of conflict records for the identifier.
+	// The contact conflicts detected during this synchronization. The key is the contact identifier, and the value is the list of conflict records for that identifier.
 	//
 	// example:
 	//
 	// {"contact1":[{"identifier":"contact1","name":"John ARMS","source":"ARMS"},{"identifier":"contact1","name":"John SLS","source":"SLS"}]}
 	ConflictContacts map[string][]*MergeContact `json:"conflictContacts,omitempty" xml:"conflictContacts,omitempty"`
-	// The identifier conflicts of duty schedules. The key is the duty schedule identifier `identifier`, and the value is the list of source schedules that share the same identifier with existing schedules in CloudMonitor 2.0.
+	// The identifier conflicts of duty schedules. The key is the duty schedule identifier, and the value is the list of source schedules that share the same identifier with existing schedules in CloudMonitor 2.0.
 	//
 	// example:
 	//
 	// {"ops-oncall":[{"identifier":"ops-oncall","name":"ops-oncall","source":"CMS"}]}
 	ConflictDuties map[string][]*MergeOncallSchedule `json:"conflictDuties,omitempty" xml:"conflictDuties,omitempty"`
-	// The notification robot conflicts detected during this synchronization. The key is the configuration identifier `identifier`, and the value is the list of conflict-related records for the identifier.
+	// The notification robot conflicts detected during this synchronization. The key is the configuration identifier, and the value is the list of conflict-related records for that identifier.
 	//
 	// example:
 	//
 	// {"robot-demo-1":[{"identifier":"robot-demo-1","name":"Cloud monitoring alert robot","source":"OBS"},{"identifier":"robot-demo-1","name":"ARMS alert robot","source":"ARMS"}]}
 	ConflictRobots map[string][]*MergeRobot `json:"conflictRobots,omitempty" xml:"conflictRobots,omitempty"`
-	// The custom webhook conflicts detected during this synchronization. The key is the configuration identifier `identifier`, and the value is the list of conflict-related records for the identifier.
+	// The custom webhook conflicts detected during this synchronization. The key is the configuration identifier, and the value is the list of conflict-related records for that identifier.
 	//
 	// example:
 	//

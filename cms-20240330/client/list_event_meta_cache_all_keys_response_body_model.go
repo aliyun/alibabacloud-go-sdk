@@ -20,7 +20,7 @@ type iListEventMetaCacheAllKeysResponseBody interface {
 }
 
 type ListEventMetaCacheAllKeysResponseBody struct {
-	// The lists of keys grouped by field type.
+	// The keys grouped by field type.
 	Data *ListEventMetaCacheAllKeysDataResult `json:"data,omitempty" xml:"data,omitempty"`
 	// The actual maximum number of cache keys applied to each type in the current query.
 	//

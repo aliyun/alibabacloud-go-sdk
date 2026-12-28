@@ -22,7 +22,7 @@ type EnableEscalationPolicyResponseBody struct {
   // 
   // 7C3A12F0-2B56-4C81-9E43-11D9B234568A
   RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-  // The ID of the enabled upgrade policy, which is the same as the `uuid` in the request path.
+  // The ID of the enabled upgrade policy, which is the same as the uuid in the request path.
   // 
   // example:
   // 

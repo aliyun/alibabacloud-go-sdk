@@ -18,11 +18,16 @@ type iDescribeNotificationTargetsResponseBody interface {
 }
 
 type DescribeNotificationTargetsResponseBody struct {
+	// Id of the request
+	//
 	// example:
 	//
 	// 81A7C20D-CED4-2B35-A518-6D7E92407483
-	RequestId *string                                           `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	Targets   []*DescribeNotificationTargetsResponseBodyTargets `json:"targets,omitempty" xml:"targets,omitempty" type:"Repeated"`
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// The list of notification targets returned in this query. Each target includes an identifier, a display name, and a list of channels.
+	Targets []*DescribeNotificationTargetsResponseBodyTargets `json:"targets,omitempty" xml:"targets,omitempty" type:"Repeated"`
+	// The number of notification targets returned in this request, which is equal to the number of elements in `targets`.
+	//
 	// example:
 	//
 	// 2
@@ -78,14 +83,19 @@ func (s *DescribeNotificationTargetsResponseBody) Validate() error {
 }
 
 type DescribeNotificationTargetsResponseBodyTargets struct {
+	// The list of notification channels returned in this query. If `channelType` is specified, only channels of that type are returned for each target.
 	Channels []*DescribeNotificationTargetsResponseBodyTargetsChannels `json:"channels,omitempty" xml:"channels,omitempty" type:"Repeated"`
+	// The identifier of the notification target. You can use this value to specify the receiving target when sending notifications.
+	//
 	// example:
 	//
 	// opscontact
 	Identifier *string `json:"identifier,omitempty" xml:"identifier,omitempty"`
+	// The display name of the notification target.
+	//
 	// example:
 	//
-	// 运维值班
+	// Operations Duty
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 }
 
@@ -138,15 +148,20 @@ func (s *DescribeNotificationTargetsResponseBodyTargets) Validate() error {
 }
 
 type DescribeNotificationTargetsResponseBodyTargetsChannels struct {
+	// The notification address of the channel. Email channels return email addresses, SMS and call channels return phone numbers, and webhook channels return webhook URLs.
+	//
 	// example:
 	//
 	// ops@example.com
 	Address *string `json:"address,omitempty" xml:"address,omitempty"`
+	// The type of the channel. The valid values are the same as the enum values of the `channelType` request parameter.
+	//
 	// example:
 	//
 	// EMAIL
 	ChannelType *string `json:"channelType,omitempty" xml:"channelType,omitempty"`
-	Verified    *bool   `json:"verified,omitempty" xml:"verified,omitempty"`
+	// Indicates whether the channel address is verified. This field is returned only for email, SMS, and call channels. A value of `true` indicates that the address is verified. A value of `false` indicates that the address is not verified.
+	Verified *bool `json:"verified,omitempty" xml:"verified,omitempty"`
 }
 
 func (s DescribeNotificationTargetsResponseBodyTargetsChannels) String() string {

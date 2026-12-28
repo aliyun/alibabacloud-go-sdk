@@ -16,7 +16,7 @@ type iEnableSiteMonitorResponseBody interface {
 }
 
 type EnableSiteMonitorResponseBody struct {
-  // The result of the start operation, including the number of site monitoring tasks updated in this operation.
+  // The result of the start operation, including the number of site monitoring tasks updated.
   Data *EnableSiteMonitorResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
   // Id of the request
   // 

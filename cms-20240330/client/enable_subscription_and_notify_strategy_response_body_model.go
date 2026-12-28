@@ -18,12 +18,15 @@ type iEnableSubscriptionAndNotifyStrategyResponseBody interface {
 }
 
 type EnableSubscriptionAndNotifyStrategyResponseBody struct {
+  // Id of the request
+  // 
   // example:
   // 
   // a5197a2c-3b8e-41d6-9f2c-6a907f34b528
   RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+  // Indicates whether the enable operation was successful. A value of `true` indicates success, and a value of `false` indicates failure.
   Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-  // 已启用的 SNS uuid
+  // The ID of the subscription and notification policy enabled in this request, which is the same as the `uuid` in the request path.
   // 
   // example:
   // 

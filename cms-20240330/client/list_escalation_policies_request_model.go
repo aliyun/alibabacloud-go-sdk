@@ -28,45 +28,39 @@ type iListEscalationPoliciesRequest interface {
 }
 
 type ListEscalationPoliciesRequest struct {
-	// The sort order. Valid values: asc (ascending order) and desc (descending order). If this parameter is omitted, the results are sorted in descending order.
+	// The sort order. Valid values: asc for ascending order and desc for descending order. If this parameter is not specified, the results are sorted in descending order.
 	//
 	// example:
 	//
 	// desc
 	Direction *string `json:"direction,omitempty" xml:"direction,omitempty"`
-	// Filters policies by enabling status. Valid values:
-	//
-	// - true: Enabled.
-	//
-	// - false: Disabled.
-	//
-	// If this parameter is omitted, policies are not filtered by enabling status.
+	// Filters the results by the enabling status of the policy. A value of true indicates that the policy is enabled, and a value of false indicates that the policy is disabled. If this parameter is not specified, the policies are not filtered by enabling status.
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The maximum number of entries to return per request. Default value: 20. If you specify a non-positive number, the value is treated as 20. If you specify a number greater than 100, the value is treated as 100.
+	// The maximum number of policies to return per request. Default value: 20. If you specify a non-positive number, the value 20 is used. If you specify a number greater than 100, the value 100 is used.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// Filters alert escalation policies by name using fuzzy match.
+	// Filters the alert escalation policies by name using fuzzy match.
 	//
 	// example:
 	//
 	// Production alert
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The pagination token. You can omit this parameter in the first request. To retrieve the next page, pass the nextToken value returned in the previous response.
+	// The pagination token. You can leave this parameter empty for the first query. To query the next page, pass the nextToken value returned in the previous response.
 	//
 	// example:
 	//
 	// ZXhhbXBsZS1jdXJzb3ItMQ==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The field by which to sort the results. Valid values: createTime (creation time), updateTime (update time), and enable (enabling status). If this parameter is omitted, the results are sorted by creation time.
+	// The field by which to sort the results. Valid values: createTime for creation time, updateTime for update time, and enable for enabling status. If this parameter is not specified, the results are sorted by creation time.
 	//
 	// example:
 	//
 	// updateTime
 	OrderBy *string `json:"orderBy,omitempty" xml:"orderBy,omitempty"`
-	// The ID of the alert escalation policy. Filters alert escalation policies by ID using exact match.
+	// The ID of the alert escalation policy. Filters the alert escalation policies by ID using exact match.
 	//
 	// example:
 	//

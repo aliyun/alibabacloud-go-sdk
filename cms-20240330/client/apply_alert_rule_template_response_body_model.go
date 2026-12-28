@@ -16,7 +16,7 @@ type iApplyAlertRuleTemplateResponseBody interface {
 }
 
 type ApplyAlertRuleTemplateResponseBody struct {
-	// The application result of the alert rule template. During synchronous execution, this includes rule processing statistics, processing details, and information about successfully applied templates.
+	// The application result of the alert rule template. For synchronous execution, this includes rule processing statistics, processing details, and information about successfully applied templates.
 	Data *ApplyAlertRuleTemplateResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// Id of the request
 	//
@@ -68,7 +68,7 @@ type ApplyAlertRuleTemplateResponseBodyData struct {
 	//
 	// 0
 	ConvertFailed *string `json:"convertFailed,omitempty" xml:"convertFailed,omitempty"`
-	// The list of template information corresponding to the alert rules that are successfully created or updated. This list is empty when no rules are successfully created or updated.
+	// The list of template information corresponding to the successfully created or updated alert rules. This list is empty if no rules are successfully created or updated.
 	Data []*AlertRuleTemplate `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The number of alert rules that failed to be applied.
 	//
@@ -84,7 +84,7 @@ type ApplyAlertRuleTemplateResponseBodyData struct {
 	//
 	// 0
 	Skipped *string `json:"skipped,omitempty" xml:"skipped,omitempty"`
-	// The number of alert rules that are successfully created.
+	// The number of successfully created alert rules.
 	//
 	// example:
 	//

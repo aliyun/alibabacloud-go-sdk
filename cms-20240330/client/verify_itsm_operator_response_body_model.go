@@ -16,7 +16,10 @@ type iVerifyItsmOperatorResponseBody interface {
 }
 
 type VerifyItsmOperatorResponseBody struct {
+	// The operator information returned after the verification code is verified. The information includes the operator name and operation token.
 	Data *VerifyItsmOperatorResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+	// Id of the request
+	//
 	// example:
 	//
 	// A1B2C3D4-E5F6-47A8-9B01-C2D3E4F56789
@@ -59,10 +62,14 @@ func (s *VerifyItsmOperatorResponseBody) Validate() error {
 }
 
 type VerifyItsmOperatorResponseBodyData struct {
+	// The name of the contact who passed the verification code check.
+	//
 	// example:
 	//
-	// 李明
+	// Li Ming
 	Operator *string `json:"operator,omitempty" xml:"operator,omitempty"`
+	// The operation token issued after the verification code is verified. This token is used to identify the operator in subsequent event operations.
+	//
 	// example:
 	//
 	// [REDACTED JWT]

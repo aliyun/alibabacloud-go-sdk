@@ -38,7 +38,7 @@ type iCountAlertRulesByFieldsShrinkRequest interface {
 }
 
 type CountAlertRulesByFieldsShrinkRequest struct {
-	// The business source, which is the monitoring type. The valid values are the same as the app codes in CloudMonitor 2.0.
+	// The business source (monitoring type). The valid values are the same as the app codes of CloudMonitor 2.0.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type CountAlertRulesByFieldsShrinkRequest struct {
 	//
 	// Container
 	DisplayNameKeyWord *string `json:"displayNameKeyWord,omitempty" xml:"displayNameKeyWord,omitempty"`
-	// Specifies whether the rule is enabled.
+	// The enabled status of the rule.
 	//
 	// example:
 	//
@@ -64,11 +64,11 @@ type CountAlertRulesByFieldsShrinkRequest struct {
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// The names of the fields used for aggregation. Valid values: status, level, workspace, enabled, and bizSource.
 	FieldListShrink *string `json:"fieldList,omitempty" xml:"fieldList,omitempty"`
-	// The filter condition for rule tags.
+	// The tag filter conditions for rules.
 	LabelFilterShrink *string `json:"labelFilter,omitempty" xml:"labelFilter,omitempty"`
 	// The filter list for notification recipients.
 	NotificationFilterShrink *string `json:"notificationFilter,omitempty" xml:"notificationFilter,omitempty"`
-	// Filters alert rules by the scope of monitored resources. A value of `true` includes only rules that monitor all resources. A value of `false` includes only rules that monitor specific resources, and you must also specify observeResourceInstanceId. If observeResourceInstanceId is specified, this parameter is processed as `false`.
+	// Filters alert rules by the scope of monitored resources. A value of `true` includes only rules that monitor all resources. A value of `false` includes only rules that monitor specified resources, and you must also specify `observeResourceInstanceId`. If `observeResourceInstanceId` is specified, this parameter is processed as `false`.
 	ObserveResourceGlobalScope *bool `json:"observeResourceGlobalScope,omitempty" xml:"observeResourceGlobalScope,omitempty"`
 	// Filters alert rules by resource instance ID. If specified, only rules that do not monitor all resources and include this ID in the monitored resource list are included in the statistics.
 	//

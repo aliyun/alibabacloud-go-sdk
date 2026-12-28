@@ -18,13 +18,13 @@ type iGetAddonAlertTemplatesRequest interface {
 }
 
 type GetAddonAlertTemplatesRequest struct {
-	// The add-on version.
+	// The version of the add-on.
 	//
 	// example:
 	//
 	// 1.2.29
 	AddonVersion *string `json:"addonVersion,omitempty" xml:"addonVersion,omitempty"`
-	// The language. Valid values: zh, en. Default value: zh.
+	// The language. Default value: zh. Valid values: zh, en.
 	//
 	// example:
 	//

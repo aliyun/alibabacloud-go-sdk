@@ -18,7 +18,7 @@ type iCountAlertRulesByFieldsResponseBody interface {
 }
 
 type CountAlertRulesByFieldsResponseBody struct {
-	// The key is the name of the field used for grouping.
+	// The key is the name of the group-by field.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type CountAlertRulesByFieldsResponseBody struct {
 	//
 	// 8FDE2569-626B-5176-9844-28877A*****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The total number of rules that meet the query conditions.
+	// The total number of rules that match the query conditions.
 	//
 	// example:
 	//

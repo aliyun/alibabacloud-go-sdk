@@ -14,7 +14,7 @@ type iGetArtifactRequest interface {
 }
 
 type GetArtifactRequest struct {
-	// The relative path of the artifact file to download from the root directory of the digital human files, including the file name. Use `/` to separate multiple directory levels. The path must not start with `/` or contain `..`.
+	// The path of the artifact file to download relative to the root directory of the digital worker files, including the file name. Use a forward slash (/) to separate multiple directory levels. The path cannot start with a forward slash (/) or contain two consecutive periods (..).
 	//
 	// This parameter is required.
 	//

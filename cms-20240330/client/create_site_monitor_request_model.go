@@ -38,7 +38,7 @@ type iCreateSiteMonitorRequest interface {
 }
 
 type CreateSiteMonitorRequest struct {
-	// The address of the monitored object. For HTTP probing, you can specify an HTTP or HTTPS URL.
+	// The address of the monitored object. For HTTP detection, specify an HTTP or HTTPS URL.
 	//
 	// This parameter is required.
 	//
@@ -46,29 +46,29 @@ type CreateSiteMonitorRequest struct {
 	//
 	// http://www.aliyun.com
 	Address *string `json:"address,omitempty" xml:"address,omitempty"`
-	// The detection point group used by the probing task. For example, `PC` indicates the PC client, and `FC` indicates VPC internal network probing.
+	// The detection point group used by the detection task. For example, `PC` indicates the PC client, and `FC` indicates internal network detection in a VPC.
 	//
 	// example:
 	//
 	// PC
 	AgentGroup *string `json:"agentGroup,omitempty" xml:"agentGroup,omitempty"`
-	// The custom probing period. You can set when to execute probing by day of the week, start and end hours, and time zone.
+	// The custom detection period. You can set when to perform detection by day of the week, start and end hours, and time zone.
 	CustomSchedule *CreateSiteMonitorRequestCustomSchedule `json:"customSchedule,omitempty" xml:"customSchedule,omitempty" type:"Struct"`
-	// The polling interval. For scheduled probing, the unit is determined by the server based on the value. For example, `1` indicates probing once per minute. For one-time public network probing, you can set this parameter to `0`. For VPC internal network probing, the interval must be a non-zero value.
+	// The detection interval. For scheduled detection, the unit is determined based on the numeric value. For example, `1` indicates detection once per minute. For one-time detection over the public network, you can set this parameter to `0`. For internal network detection in a VPC, the interval must be a non-zero value.
 	//
 	// example:
 	//
 	// 1
 	Interval *int32 `json:"interval,omitempty" xml:"interval,omitempty"`
-	// The unit of the polling interval. `min` indicates minutes, and `ms` indicates milliseconds. For scheduled probing, the actual unit is determined by the server based on the value of `interval`.
+	// The unit of the detection interval. `min` indicates minutes, and `ms` indicates milliseconds. For scheduled detection, the actual unit is determined by the server based on the value of interval.
 	//
 	// example:
 	//
 	// min
 	IntervalUnit *string `json:"intervalUnit,omitempty" xml:"intervalUnit,omitempty"`
-	// The list of detection points used for probing. Each detection point can be specified by city, carrier, and network type.
+	// The list of detection points used for detection. Each detection point can be specified by city, carrier, and network type.
 	IspCities []*CreateSiteMonitorRequestIspCities `json:"ispCities,omitempty" xml:"ispCities,omitempty" type:"Repeated"`
-	// The advanced options corresponding to the probe type. Pass a JSON object string. The options vary depending on `taskType`.
+	// The advanced options corresponding to the detection type. Specify a JSON object string. The options vary depending on taskType.
 	//
 	// example:
 	//
@@ -82,13 +82,13 @@ type CreateSiteMonitorRequest struct {
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
 	// The resource tags.
 	Tags []*CreateSiteMonitorRequestTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
-	// The labels of the site monitoring task. Pass a JSON object string consisting of string keys and values. When specifying a workspace, you must provide both `workspace` and `workspace_region`.
+	// The labels of the site monitoring task. Specify a JSON object string that consists of string keys and values. When you specify a workspace, you must provide both workspace and workspace_region.
 	//
 	// example:
 	//
 	// {"service":"website"}
 	TaskLabels *string `json:"taskLabels,omitempty" xml:"taskLabels,omitempty"`
-	// The name of the site monitoring task to be created.
+	// The name of the site monitoring task to create.
 	//
 	// This parameter is required.
 	//
@@ -96,7 +96,7 @@ type CreateSiteMonitorRequest struct {
 	//
 	// homepage_probe
 	TaskName *string `json:"taskName,omitempty" xml:"taskName,omitempty"`
-	// The type of probe to execute, such as `HTTP`.
+	// The type of detection to perform, such as `HTTP`.
 	//
 	// This parameter is required.
 	//
@@ -104,7 +104,7 @@ type CreateSiteMonitorRequest struct {
 	//
 	// HTTP
 	TaskType *string `json:"taskType,omitempty" xml:"taskType,omitempty"`
-	// The network configuration used for VPC internal network probing. When performing internal network probing, you must provide the region, VPC, vSwitch, and security group at the same time.
+	// The network configuration used for internal network detection in a VPC. When you perform internal network detection, you must specify the region, VPC, vSwitch, and security group.
 	VpcConfig *CreateSiteMonitorRequestVpcConfig `json:"vpcConfig,omitempty" xml:"vpcConfig,omitempty" type:"Struct"`
 }
 
@@ -266,21 +266,21 @@ func (s *CreateSiteMonitorRequest) Validate() error {
 }
 
 type CreateSiteMonitorRequestCustomSchedule struct {
-	// The list of days of the week when probing is executed. Specify the days by using day-of-week codes.
+	// The list of days of the week to perform detection, specified by using day-of-week codes.
 	Days []*int32 `json:"days,omitempty" xml:"days,omitempty" type:"Repeated"`
-	// The end time of the custom probing period, in hours.
+	// The end time of the custom detection period, in hours.
 	//
 	// example:
 	//
 	// 24
 	EndHour *int32 `json:"endHour,omitempty" xml:"endHour,omitempty"`
-	// The start time of the custom probing period, in hours.
+	// The start time of the custom detection period, in hours.
 	//
 	// example:
 	//
 	// 0
 	StartHour *int32 `json:"startHour,omitempty" xml:"startHour,omitempty"`
-	// The time zone used for the custom probing period.
+	// The time zone used for the custom detection period.
 	//
 	// example:
 	//
@@ -442,25 +442,25 @@ func (s *CreateSiteMonitorRequestTags) Validate() error {
 }
 
 type CreateSiteMonitorRequestVpcConfig struct {
-	// The ID of the Alibaba Cloud region where the VPC resources used for internal network probing are located.
+	// The ID of the Alibaba Cloud region where the VPC resources used for internal network detection are located.
 	//
 	// example:
 	//
 	// cn-beijing
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The ID of the security group used when connecting to the VPC for internal network probing.
+	// The ID of the security group used when connecting to the VPC for internal network detection.
 	//
 	// example:
 	//
 	// sg-2ze9r5p8k3m7x4n6q2da
 	SecurityGroupId *string `json:"securityGroupId,omitempty" xml:"securityGroupId,omitempty"`
-	// The ID of the virtual private cloud (VPC) used for internal network probing.
+	// The ID of the virtual private cloud (VPC) used for internal network detection.
 	//
 	// example:
 	//
 	// vpc-2ze7m3q9k4n6r8x2p5da
 	VpcId *string `json:"vpcId,omitempty" xml:"vpcId,omitempty"`
-	// The ID of the vSwitch used when connecting to the VPC for internal network probing.
+	// The ID of the vSwitch used when connecting to the VPC for internal network detection.
 	//
 	// example:
 	//

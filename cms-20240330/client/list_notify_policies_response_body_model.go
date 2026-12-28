@@ -22,7 +22,7 @@ type iListNotifyPoliciesResponseBody interface {
 }
 
 type ListNotifyPoliciesResponseBody struct {
-	// The maximum number of entries returned for this request.
+	// The maximum number of entries returned for the request.
 	//
 	// example:
 	//

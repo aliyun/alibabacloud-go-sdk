@@ -32,7 +32,7 @@ type ListTagKeysRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The paging token for the paged query. Leave this parameter empty for the first query. To query the next page, use the nextToken returned in the previous response and keep resourceType and category unchanged.
+	// The paging token for the paged query. Leave this parameter empty for the first request. To retrieve the next page, use the nextToken value returned in the previous response and keep the resourceType and category parameters unchanged.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iSyncAlertRulesByGroupResponseBody interface {
 }
 
 type SyncAlertRulesByGroupResponseBody struct {
-	// The list of alert rules that are created or updated in the current synchronization.
+	// The list of alert rules created or updated in this synchronization.
 	Data []*SyncAlertRulesByGroupResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// Id of the request
 	//
@@ -86,7 +86,7 @@ type SyncAlertRulesByGroupResponseBodyData struct {
 	//
 	// demo-cpu
 	Group *string `json:"group,omitempty" xml:"group,omitempty"`
-	// The severity level of the alert rule. For example, `WARNING` indicates a warning alert.
+	// The severity level of the alert rule. For example, `WARNING` indicates a warning.
 	//
 	// example:
 	//

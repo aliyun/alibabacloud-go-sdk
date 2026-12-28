@@ -22,7 +22,7 @@ type iListMissionsResponseBody interface {
 }
 
 type ListMissionsResponseBody struct {
-	// The maximum number of results returned per page in this query.
+	// The maximum number of items returned per page in this query.
 	//
 	// example:
 	//
@@ -30,19 +30,19 @@ type ListMissionsResponseBody struct {
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
 	// The list of missions returned on the current page.
 	Missions []*ListMissionsResponseBodyMissions `json:"missions,omitempty" xml:"missions,omitempty" type:"Repeated"`
-	// The pagination cursor for the next page. If more results are available, pass this value as is to the nextToken parameter in the next request. If no more results are available, an empty string is returned.
+	// The pagination cursor for the next page. If more results are available, pass this value as the nextToken parameter in the next request. If no more results are available, an empty string is returned.
 	//
 	// example:
 	//
 	// pY4F9_xA2-Vw1Q6R3s0nBA
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The request ID. You can use this ID to locate and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate and troubleshoot call issues.
 	//
 	// example:
 	//
 	// 7C3E1A5B-68E0-4D6C-92BB-8C7D6A1E5D20
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The total number of missions that meet the filter conditions and are visible to the caller across all pages.
+	// The total number of missions that meet the filter conditions and are visible to the caller, including all pages.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *ListMissionsResponseBody) Validate() error {
 }
 
 type ListMissionsResponseBodyMissions struct {
-	// The creation time of the mission in ISO 8601 format.
+	// The time when the mission was created. The time is in the ISO 8601 format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -137,7 +137,7 @@ type ListMissionsResponseBodyMissions struct {
 	//
 	// Routine inspection task
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The enabled status of the mission. A value of true indicates that the mission is enabled, and a value of false indicates that the mission is disabled.
+	// Indicates whether the mission is enabled. A value of true indicates that the mission is enabled. A value of false indicates that the mission is disabled.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// The resource name of the mission.
 	//
@@ -145,9 +145,9 @@ type ListMissionsResponseBodyMissions struct {
 	//
 	// plain-mission
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The notification policy of the mission, including the region, workspace, and human-in-the-loop (HIL) instant messaging notification channels.
+	// The notification policy of the mission, which includes the region, workspace, and human-in-the-loop (HIL) instant messaging notification channels.
 	NotificationPolicy *ListMissionsResponseBodyMissionsNotificationPolicy `json:"notificationPolicy,omitempty" xml:"notificationPolicy,omitempty" type:"Struct"`
-	// The last updated time of the mission in ISO 8601 format.
+	// The time when the mission was last updated. The time is in the ISO 8601 format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -155,7 +155,7 @@ type ListMissionsResponseBodyMissions struct {
 	//
 	// 2024-01-02T00:00:00Z
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
-	// The runtime variables of the mission. The variables are returned as an object consisting of variable names and string values.
+	// The runtime variables of the mission, returned as an object consisting of variable names and string values.
 	//
 	// example:
 	//
@@ -257,15 +257,15 @@ type ListMissionsResponseBodyMissionsNotificationPolicy struct {
 	//
 	// example:
 	//
-	// {"slack":[{"id":"C0123456789","displayName":"Routine inspection notification group","targetType":"group"}]}
+	// {"slack":[{"id":"C0123456789","displayName":"Inspection notification group","targetType":"group"}]}
 	HilChannels map[string][]*MissionConnectorTarget `json:"hilChannels,omitempty" xml:"hilChannels,omitempty"`
-	// The ID of the region used for the notification policy. An empty string is returned if no region is configured.
+	// The ID of the region used by the notification policy. An empty string is returned if it is not configured.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The name of the workspace used for the notification policy. An empty string is returned if no workspace is configured.
+	// The name of the workspace used by the notification policy. An empty string is returned if it is not configured.
 	//
 	// example:
 	//

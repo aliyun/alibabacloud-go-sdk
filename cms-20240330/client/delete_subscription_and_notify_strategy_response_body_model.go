@@ -26,7 +26,7 @@ type DeleteSubscriptionAndNotifyStrategyResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 	// Indicates whether the deletion operation is successful. A value of `true` indicates success, and a value of `false` indicates failure.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The UUID of the deleted subscription and notification policy. If the deletion is successful, the value is the same as the uuid request parameter.
+	// The UUID of the deleted subscription and notification policy. If the deletion is successful, the value is the same as the `uuid` request parameter.
 	//
 	// example:
 	//

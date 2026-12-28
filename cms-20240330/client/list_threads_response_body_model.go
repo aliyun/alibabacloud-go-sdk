@@ -50,7 +50,7 @@ type ListThreadsResponseBody struct {
 	ThreadId *string `json:"threadId,omitempty" xml:"threadId,omitempty"`
 	// The sessions.
 	Threads []*ListThreadsResponseBodyThreads `json:"threads,omitempty" xml:"threads,omitempty" type:"Repeated"`
-	// The total number of entries.
+	// The total count.
 	//
 	// example:
 	//

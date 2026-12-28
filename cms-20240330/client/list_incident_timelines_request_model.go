@@ -32,35 +32,35 @@ type iListIncidentTimelinesRequest interface {
 }
 
 type ListIncidentTimelinesRequest struct {
-	// Filters the timeline by the change type. Valid values:
+	// Filters the incident timeline records by change type. Valid values:
 	//
-	// - IncidentCreation: Creates an incident.
+	// - IncidentCreation: incident creation
 	//
-	// - EventAssociation: Associates an event.
+	// - EventAssociation: event association
 	//
-	// - IncidentAcknowledgement: Acknowledges an incident.
+	// - IncidentAcknowledgement: incident acknowledgement
 	//
-	// - IncidentResolution: Resolves an incident.
+	// - IncidentResolution: incident resolution
 	//
-	// - IncidentEscalation: Escalates an incident.
+	// - IncidentEscalation: incident escalation
 	//
-	// - NotificationSuppression: Suppresses notifications.
+	// - NotificationSuppression: notification suppression
 	//
-	// - IncidentReassignment: Reassigns the handler of an incident.
+	// - IncidentReassignment: incident reassignment
 	//
-	// - NoteCreation: Adds a note.
+	// - NoteCreation: note creation
 	//
-	// - SeverityChange: Changes the severity level.
+	// - SeverityChange: severity change
 	//
-	// - IncidentReopen: Reopens an incident.
+	// - IncidentReopen: incident reopening
 	//
-	// - IncidentClosure: Closes an incident.
+	// - IncidentClosure: incident closure
 	//
 	// example:
 	//
 	// NotificationSuppression
 	ChangeType *string `json:"changeType,omitempty" xml:"changeType,omitempty"`
-	// The end time of the query time range. The time is a UNIX timestamp in milliseconds and is inclusive. If you omit this parameter, the current server time is used. The maximum query time span is 30 days.
+	// The end time of the query time range. Use a millisecond-level UNIX timestamp. The end time is inclusive. If this parameter is omitted, the current server time is used. The maximum query time span is 30 days.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ListIncidentTimelinesRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token. You can omit this parameter when you query the first page. To query the next page, pass the nextToken value from the previous response.
+	// The pagination token. This parameter is optional when you query the first page. To query the next page, pass the nextToken value from the previous response.
 	//
 	// example:
 	//
@@ -90,19 +90,19 @@ type ListIncidentTimelinesRequest struct {
 	//
 	// contact-123
 	Operator *string `json:"operator,omitempty" xml:"operator,omitempty"`
-	// The start time of the query time range. The time is a UNIX timestamp in milliseconds and is inclusive. If you omit this parameter, the start time is 30 days before the end time.
+	// The start time of the query time range. Use a millisecond-level UNIX timestamp. The start time is inclusive. If this parameter is omitted, the time 30 days before the end time is used.
 	//
 	// example:
 	//
 	// 1784625093000
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// Filters the timeline by the title of the record. Specify the text included in the title.
+	// Filters the timeline records by title. Specify the text contained in the title.
 	//
 	// example:
 	//
 	// testLive
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// Filters the timeline by the operation source. A value of sys indicates a system operation, and a value of user indicates a user operation.
+	// Filters the incident timeline by operation source. sys indicates system operations, and user indicates user operations.
 	//
 	// example:
 	//

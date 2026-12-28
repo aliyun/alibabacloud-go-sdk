@@ -24,7 +24,7 @@ type ListTagValuesResponseBody struct {
 	//
 	// 10
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token for the next page. To query the next page, pass this value as is to the nextToken parameter in the request. If no next page exists, the value is an empty string.
+	// The pagination token for the next page. To query the next page, pass this value as the nextToken parameter in the request. If no next page exists, the value is an empty string.
 	//
 	// example:
 	//

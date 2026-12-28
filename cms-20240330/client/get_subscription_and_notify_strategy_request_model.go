@@ -16,7 +16,7 @@ type iGetSubscriptionAndNotifyStrategyRequest interface {
 }
 
 type GetSubscriptionAndNotifyStrategyRequest struct {
-	// The ID of the subscription and notification policy to be queried, which corresponds to the `uuid` field of the policy object.
+	// The ID of the subscription and notification policy to query, which corresponds to the uuid field of the policy object.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetSubscriptionAndNotifyStrategyRequest struct {
 	//
 	// b13a24657c2e4f30a9c85a60d2e4f173
 	Uuid *string `json:"uuid,omitempty" xml:"uuid,omitempty"`
-	// The identifier of the workspace where the policy resides.
+	// The identifier of the workspace where the policy is located.
 	//
 	// This parameter is required.
 	//

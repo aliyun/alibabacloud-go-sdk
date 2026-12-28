@@ -20,7 +20,7 @@ type iListEventMetaCacheValuesResponseBody interface {
 }
 
 type ListEventMetaCacheValuesResponseBody struct {
-	// The value list.
+	// The list of values.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type ListEventMetaCacheValuesResponseBody struct {
 	//
 	// 100
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination cursor used to query the next page. If this parameter is empty, the query is complete.
+	// The pagination token used to query the next page. An empty value indicates that the query is complete.
 	//
 	// example:
 	//

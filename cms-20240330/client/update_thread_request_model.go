@@ -18,14 +18,19 @@ type iUpdateThreadRequest interface {
 }
 
 type UpdateThreadRequest struct {
+	// The properties.
+	//
+	// example:
+	//
+	// {"scenario":"incident-review"}
 	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
-	// The status of the session.
+	// The session status.
 	//
 	// example:
 	//
 	// active
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The title of the session.
+	// The session title.
 	//
 	// example:
 	//

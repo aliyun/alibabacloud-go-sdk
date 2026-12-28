@@ -16,9 +16,9 @@ type iDeleteSiteMonitorResponseBody interface {
 }
 
 type DeleteSiteMonitorResponseBody struct {
-	// The deletion result, including the number of site monitoring task records affected by the deletion operation.
+	// The deletion result, which includes the number of site monitoring task records affected by the deletion operation.
 	Data *DeleteSiteMonitorResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The ID of the request, used to locate call logs and troubleshoot issues.
+	// The ID of the request. You can use this ID to locate call logs and troubleshoot issues.
 	//
 	// example:
 	//

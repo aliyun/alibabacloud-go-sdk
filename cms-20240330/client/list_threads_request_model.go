@@ -24,7 +24,7 @@ type iListThreadsRequest interface {
 }
 
 type ListThreadsRequest struct {
-	// The filter conditions for the query. If this parameter is not specified, all threads under the instance are queried.
+	// The filter conditions for the query. If this parameter is not specified, all topics under the instance are queried.
 	Filter []*ListThreadsRequestFilter `json:"filter,omitempty" xml:"filter,omitempty" type:"Repeated"`
 	// Specifies whether to include threads created by missions.
 	IncludeMission *bool `json:"includeMission,omitempty" xml:"includeMission,omitempty"`

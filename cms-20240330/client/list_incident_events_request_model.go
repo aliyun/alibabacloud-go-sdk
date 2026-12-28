@@ -50,19 +50,19 @@ type iListIncidentEventsRequest interface {
 }
 
 type ListIncidentEventsRequest struct {
-	// The array index used for filtering.
+	// Filters by array index.
 	//
 	// example:
 	//
 	// 0
 	ArrayIndex *string `json:"arrayIndex,omitempty" xml:"arrayIndex,omitempty"`
-	// The dimension. Valid values: 1 (bill ID), 2 (order number), 3 (approval ticket), and 4 (invoice title).
+	// The dimension. Valid values: `1` (bill ID), `2` (order number), `3` (approval ticket), or `4` (invoice title).
 	//
 	// example:
 	//
 	// [\"API\",\"ParentUid\"]
 	Dimension *string `json:"dimension,omitempty" xml:"dimension,omitempty"`
-	// The end time of the query time range, inclusive. Use a UNIX timestamp in milliseconds. The maximum time span between the start time and end time is 30 days.
+	// The end time of the query time range, inclusive. Use a UNIX timestamp in milliseconds. The maximum time range is 30 days.
 	//
 	// example:
 	//
@@ -74,17 +74,17 @@ type ListIncidentEventsRequest struct {
 	//
 	// Region\"
 	GroupBy *string `json:"groupBy,omitempty" xml:"groupBy,omitempty"`
-	// The UUID of the associated incident used for filtering.
+	// Filters by the UUID of the associated incident.
 	//
 	// example:
 	//
 	// a1b2c3d4-e5f6-7890-abcd-ef1234567890
 	IncidentUuid *string `json:"incidentUuid,omitempty" xml:"incidentUuid,omitempty"`
-	// Filters resources by labels. The available labels are described as follows:
+	// Filters resources by label. Existing labels are described as follows:
 	//
 	// - metricCategory: the description of the metric category.
 	//
-	// - alertEnable: specifies whether to enable alerting.
+	// - alertEnable: specifies whether alerting is required.
 	//
 	// - alertUnit: the recommended alert unit.
 	//
@@ -152,13 +152,13 @@ type ListIncidentEventsRequest struct {
 	//
 	// 1782864000000
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// Filters events by status. Valid values: `1` (alert event), `2` (one-time event), and `100` (alert recovery event).
+	// Filters by event status. Valid values: `1` (alert event), `2` (one-time event), or `100` (alert recovery event).
 	//
 	// example:
 	//
 	// 1
 	Status *int32 `json:"status,omitempty" xml:"status,omitempty"`
-	// The text index used for filtering.
+	// Filters by text index.
 	//
 	// example:
 	//

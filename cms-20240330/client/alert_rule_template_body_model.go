@@ -13,6 +13,8 @@ type iAlertRuleTemplateBody interface {
 	GetDescription() *string
 	SetLabels(v string) *AlertRuleTemplateBody
 	GetLabels() *string
+	SetResourceGroupId(v string) *AlertRuleTemplateBody
+	GetResourceGroupId() *string
 	SetRuleConfigs(v string) *AlertRuleTemplateBody
 	GetRuleConfigs() *string
 	SetScenes(v string) *AlertRuleTemplateBody
@@ -21,6 +23,8 @@ type iAlertRuleTemplateBody interface {
 	GetSchemaVersion() *string
 	SetStatus(v int32) *AlertRuleTemplateBody
 	GetStatus() *int32
+	SetTags(v []*Tag) *AlertRuleTemplateBody
+	GetTags() []*Tag
 	SetTemplateName(v string) *AlertRuleTemplateBody
 	GetTemplateName() *string
 }
@@ -38,6 +42,12 @@ type AlertRuleTemplateBody struct {
 	//
 	// {"env":"prod"}
 	Labels *string `json:"labels,omitempty" xml:"labels,omitempty"`
+	// 仅自定义 v2 模板支持。创建时可指定资源组，须通过前置鉴权确认；省略时由前置检查确定。更新已有模板时仅允许省略或传入原资源组，迁移资源组请使用 ChangeResourceGroup。不能通过 labels 设置或修改资源组。
+	//
+	// example:
+	//
+	// rg-example
+	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
 	// 规则配置，v2 wire JSON 对象字符串，顶层必须包含 datasourceConfig
 	//
 	// example:
@@ -62,6 +72,12 @@ type AlertRuleTemplateBody struct {
 	//
 	// 1
 	Status *int32 `json:"status,omitempty" xml:"status,omitempty"`
+	// 仅自定义 v2 模板支持。省略时不额外替换用户标签；空数组清空用户标签；非空数组替换整个用户标签集合。与 labels 同键不同值时返回参数错误。最多 20 个标签，key/value 最长 64 个字符；key 不得为空、重复、以 _ 开头或为 acs:rm:rgId。内部标签与资源组字段不作为用户标签返回。
+	//
+	// example:
+	//
+	// [{"key":"env","value":"prod"}]
+	Tags []*Tag `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
 	// 模板名称
 	//
 	// example:
@@ -86,6 +102,10 @@ func (s *AlertRuleTemplateBody) GetLabels() *string {
 	return s.Labels
 }
 
+func (s *AlertRuleTemplateBody) GetResourceGroupId() *string {
+	return s.ResourceGroupId
+}
+
 func (s *AlertRuleTemplateBody) GetRuleConfigs() *string {
 	return s.RuleConfigs
 }
@@ -102,6 +122,10 @@ func (s *AlertRuleTemplateBody) GetStatus() *int32 {
 	return s.Status
 }
 
+func (s *AlertRuleTemplateBody) GetTags() []*Tag {
+	return s.Tags
+}
+
 func (s *AlertRuleTemplateBody) GetTemplateName() *string {
 	return s.TemplateName
 }
@@ -113,6 +137,11 @@ func (s *AlertRuleTemplateBody) SetDescription(v string) *AlertRuleTemplateBody 
 
 func (s *AlertRuleTemplateBody) SetLabels(v string) *AlertRuleTemplateBody {
 	s.Labels = &v
+	return s
+}
+
+func (s *AlertRuleTemplateBody) SetResourceGroupId(v string) *AlertRuleTemplateBody {
+	s.ResourceGroupId = &v
 	return s
 }
 
@@ -136,11 +165,25 @@ func (s *AlertRuleTemplateBody) SetStatus(v int32) *AlertRuleTemplateBody {
 	return s
 }
 
+func (s *AlertRuleTemplateBody) SetTags(v []*Tag) *AlertRuleTemplateBody {
+	s.Tags = v
+	return s
+}
+
 func (s *AlertRuleTemplateBody) SetTemplateName(v string) *AlertRuleTemplateBody {
 	s.TemplateName = &v
 	return s
 }
 
 func (s *AlertRuleTemplateBody) Validate() error {
-	return dara.Validate(s)
+	if s.Tags != nil {
+		for _, item := range s.Tags {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }

@@ -20,7 +20,7 @@ type DisableAlertRulesRequest struct {
 	//
 	// This parameter is required.
 	AlertRuleIds []*string `json:"alertRuleIds,omitempty" xml:"alertRuleIds,omitempty" type:"Repeated"`
-	// The partition key of the target alert rule. If you specify a partition key, the operation searches for the rule to disable by alert rule ID and partition key. If this parameter is omitted or left empty, the operation searches for the rule by alert rule ID.
+	// The partition key of the target alert rules. If you specify a partition key, the operation searches for the rules to disable by alert rule ID and partition key. If you omit or leave this parameter empty, the operation searches for the rules by alert rule ID.
 	//
 	// example:
 	//

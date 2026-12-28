@@ -16,7 +16,7 @@ type iExportAlertRulesResponseBody interface {
 }
 
 type ExportAlertRulesResponseBody struct {
-  // The list of exported alert rules. Each element is a JSON object that represents a rule. If no rules are found, an empty array is returned.
+  // The list of exported alert rules. Each element is a JSON object of a rule. If no rules are matched, an empty array is returned.
   Data []interface{} `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
   // Id of the request
   // 

@@ -24,13 +24,13 @@ type CreateThreadRequest struct {
 	//
 	// {"source":"alibabacloud-starops-chat"}
 	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
-	// The session title.
+	// The title of the session.
 	//
 	// example:
 	//
 	// test
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The session properties.
+	// The session attributes.
 	Variables *CreateThreadRequestVariables `json:"variables,omitempty" xml:"variables,omitempty" type:"Struct"`
 }
 
@@ -79,13 +79,13 @@ func (s *CreateThreadRequest) Validate() error {
 }
 
 type CreateThreadRequestVariables struct {
-	// The Simple Log Service project name.
+	// The name of the Simple Log Service project.
 	//
 	// example:
 	//
 	// project
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The workspace name.
+	// The name of the workspace.
 	//
 	// example:
 	//

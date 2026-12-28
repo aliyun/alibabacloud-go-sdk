@@ -359,7 +359,7 @@ func (client *Client) AddMemories(workspace *string, memoryStoreName *string, re
 
 // Summary:
 //
-// Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.
+// Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.
 //
 // @param request - ApplyAlertRuleTemplateRequest
 //
@@ -432,7 +432,7 @@ func (client *Client) ApplyAlertRuleTemplateWithOptions(request *ApplyAlertRuleT
 
 // Summary:
 //
-// Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.
+// Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.
 //
 // @param request - ApplyAlertRuleTemplateRequest
 //
@@ -665,7 +665,7 @@ func (client *Client) CountAlertHistoriesByFields(request *CountAlertHistoriesBy
 
 // Summary:
 //
-// Aggregates the count distribution of historical alert events based on the specified time range and conditions.
+// Queries the count distribution of historical alert events based on a specified time range and conditions.
 //
 // @param tmpReq - CountAlertHistoriesByTimeRequest
 //
@@ -786,7 +786,7 @@ func (client *Client) CountAlertHistoriesByTimeWithOptions(tmpReq *CountAlertHis
 
 // Summary:
 //
-// Aggregates the count distribution of historical alert events based on the specified time range and conditions.
+// Queries the count distribution of historical alert events based on a specified time range and conditions.
 //
 // @param request - CountAlertHistoriesByTimeRequest
 //
@@ -933,7 +933,7 @@ func (client *Client) CountAlertRulesByFields(request *CountAlertRulesByFieldsRe
 
 // Summary:
 //
-// 统计单个集成接入事件量
+// Counts the number of integration access events for a specified integration access policy in a workspace over the last 24 hours.
 //
 // @param request - CountIntegrationEventRequest
 //
@@ -980,7 +980,7 @@ func (client *Client) CountIntegrationEventWithOptions(alertEventIntegrationPoli
 
 // Summary:
 //
-// 统计单个集成接入事件量
+// Counts the number of integration access events for a specified integration access policy in a workspace over the last 24 hours.
 //
 // @param request - CountIntegrationEventRequest
 //
@@ -2947,7 +2947,7 @@ func (client *Client) CreateEntityStore(workspaceName *string, request *CreateEn
 
 // Summary:
 //
-// 创建升级策略
+// Creates an event escalation policy in a specified workspace and returns the unique identifier of the newly created policy.
 //
 // @param request - CreateEscalationPolicyRequest
 //
@@ -2995,7 +2995,7 @@ func (client *Client) CreateEscalationPolicyWithOptions(request *CreateEscalatio
 
 // Summary:
 //
-// 创建升级策略
+// Creates an event escalation policy in a specified workspace and returns the unique identifier of the newly created policy.
 //
 // @param request - CreateEscalationPolicyRequest
 //
@@ -3005,6 +3005,108 @@ func (client *Client) CreateEscalationPolicy(request *CreateEscalationPolicyRequ
 	headers := make(map[string]*string)
 	_result = &CreateEscalationPolicyResponse{}
 	_body, _err := client.CreateEscalationPolicyWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates an evaluation task in a specified workspace and returns the task ID.
+//
+// @param request - CreateEvaluationTaskRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateEvaluationTaskResponse
+func (client *Client) CreateEvaluationTaskWithOptions(workspace *string, request *CreateEvaluationTaskRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateEvaluationTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Channel) {
+		body["channel"] = request.Channel
+	}
+
+	if !dara.IsNil(request.Config) {
+		body["config"] = request.Config
+	}
+
+	if !dara.IsNil(request.DataFilter) {
+		body["dataFilter"] = request.DataFilter
+	}
+
+	if !dara.IsNil(request.DataType) {
+		body["dataType"] = request.DataType
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.Evaluators) {
+		body["evaluators"] = request.Evaluators
+	}
+
+	if !dara.IsNil(request.RunStrategies) {
+		body["runStrategies"] = request.RunStrategies
+	}
+
+	if !dara.IsNil(request.Tags) {
+		body["tags"] = request.Tags
+	}
+
+	if !dara.IsNil(request.TaskMode) {
+		body["taskMode"] = request.TaskMode
+	}
+
+	if !dara.IsNil(request.TaskName) {
+		body["taskName"] = request.TaskName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateEvaluationTask"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/evaluation-task/" + dara.PercentEncode(dara.StringValue(workspace))),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateEvaluationTaskResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates an evaluation task in a specified workspace and returns the task ID.
+//
+// @param request - CreateEvaluationTaskRequest
+//
+// @return CreateEvaluationTaskResponse
+func (client *Client) CreateEvaluationTask(workspace *string, request *CreateEvaluationTaskRequest) (_result *CreateEvaluationTaskResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateEvaluationTaskResponse{}
+	_body, _err := client.CreateEvaluationTaskWithOptions(workspace, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3107,6 +3209,88 @@ func (client *Client) CreateIntegrationPolicy(request *CreateIntegrationPolicyRe
 	headers := make(map[string]*string)
 	_result = &CreateIntegrationPolicyResponse{}
 	_body, _err := client.CreateIntegrationPolicyWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a collection credential in a specified workspace.
+//
+// Description:
+//
+// A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create `system_initial` first. If the initial credential has been deleted, you can still create credentials with other names.
+//
+// Only the request ID is returned after a successful creation. Call `GetLicenseKey` to obtain the credential value. If the request times out, call `ListLicenseKeys` to verify the creation result first to avoid duplicate creation.
+//
+// @param request - CreateLicenseKeyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateLicenseKeyResponse
+func (client *Client) CreateLicenseKeyWithOptions(workspace *string, request *CreateLicenseKeyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateLicenseKeyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.KeyName) {
+		body["keyName"] = request.KeyName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateLicenseKey"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspace/" + dara.PercentEncode(dara.StringValue(workspace)) + "/licensekeys"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateLicenseKeyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a collection credential in a specified workspace.
+//
+// Description:
+//
+// A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create `system_initial` first. If the initial credential has been deleted, you can still create credentials with other names.
+//
+// Only the request ID is returned after a successful creation. Call `GetLicenseKey` to obtain the credential value. If the request times out, call `ListLicenseKeys` to verify the creation result first to avoid duplicate creation.
+//
+// @param request - CreateLicenseKeyRequest
+//
+// @return CreateLicenseKeyResponse
+func (client *Client) CreateLicenseKey(workspace *string, request *CreateLicenseKeyRequest) (_result *CreateLicenseKeyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateLicenseKeyResponse{}
+	_body, _err := client.CreateLicenseKeyWithOptions(workspace, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3366,6 +3550,108 @@ func (client *Client) CreateMemoryStore(workspace *string, request *CreateMemory
 	headers := make(map[string]*string)
 	_result = &CreateMemoryStoreResponse{}
 	_body, _err := client.CreateMemoryStoreWithOptions(workspace, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a long-term mission for a specified digital employee and configures execution blueprints triggered by schedules or events, runtime parameters, and notification targets.
+//
+// @param request - CreateMissionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateMissionResponse
+func (client *Client) CreateMissionWithOptions(request *CreateMissionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateMissionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Blueprint) {
+		body["blueprint"] = request.Blueprint
+	}
+
+	if !dara.IsNil(request.Configuration) {
+		body["configuration"] = request.Configuration
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DigitalEmployeeName) {
+		body["digitalEmployeeName"] = request.DigitalEmployeeName
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !dara.IsNil(request.Enabled) {
+		body["enabled"] = request.Enabled
+	}
+
+	if !dara.IsNil(request.Name) {
+		body["name"] = request.Name
+	}
+
+	if !dara.IsNil(request.Notification) {
+		body["notification"] = request.Notification
+	}
+
+	if !dara.IsNil(request.NotificationPolicy) {
+		body["notificationPolicy"] = request.NotificationPolicy
+	}
+
+	if !dara.IsNil(request.Variables) {
+		body["variables"] = request.Variables
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateMission"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/mission"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateMissionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a long-term mission for a specified digital employee and configures execution blueprints triggered by schedules or events, runtime parameters, and notification targets.
+//
+// @param request - CreateMissionRequest
+//
+// @return CreateMissionResponse
+func (client *Client) CreateMission(request *CreateMissionRequest) (_result *CreateMissionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateMissionResponse{}
+	_body, _err := client.CreateMissionWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4005,7 +4291,7 @@ func (client *Client) CreatePrometheusVirtualInstance(request *CreatePrometheusV
 
 // Summary:
 //
-// Creates a root cause analysis (RCA) task for an initiated digital employee conversation. Pass `incidentUuid` when initiating by event, and pass both `alertRuleId` and `transId` when initiating by alert.
+// Creates a root cause analysis (RCA) task for an initiated digital employee session. To initiate the task based on an event, pass incidentUuid. To initiate the task based on an alert, pass both alertRuleId and transId.
 //
 // @param request - CreateRcaTaskRequest
 //
@@ -4076,7 +4362,7 @@ func (client *Client) CreateRcaTaskWithOptions(request *CreateRcaTaskRequest, he
 
 // Summary:
 //
-// Creates a root cause analysis (RCA) task for an initiated digital employee conversation. Pass `incidentUuid` when initiating by event, and pass both `alertRuleId` and `transId` when initiating by alert.
+// Creates a root cause analysis (RCA) task for an initiated digital employee session. To initiate the task based on an event, pass incidentUuid. To initiate the task based on an alert, pass both alertRuleId and transId.
 //
 // @param request - CreateRcaTaskRequest
 //
@@ -4441,7 +4727,7 @@ func (client *Client) CreateServiceTask(workspace *string, serviceId *string, re
 
 // Summary:
 //
-// Creates a site monitoring task. You can configure the monitored object, task type, and polling interval.
+// Creates a site monitoring task and configures the monitored object, task type, and detection interval.
 //
 // @param request - CreateSiteMonitorRequest
 //
@@ -4536,7 +4822,7 @@ func (client *Client) CreateSiteMonitorWithOptions(request *CreateSiteMonitorReq
 
 // Summary:
 //
-// Creates a site monitoring task. You can configure the monitored object, task type, and polling interval.
+// Creates a site monitoring task and configures the monitored object, task type, and detection interval.
 //
 // @param request - CreateSiteMonitorRequest
 //
@@ -6598,6 +6884,66 @@ func (client *Client) DeleteEscalationPolicy(uuid *string, request *DeleteEscala
 
 // Summary:
 //
+// Deletes an evaluation task in a specified workspace.
+//
+// @param request - DeleteEvaluationTaskRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteEvaluationTaskResponse
+func (client *Client) DeleteEvaluationTaskWithOptions(workspace *string, taskId *string, request *DeleteEvaluationTaskRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteEvaluationTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteEvaluationTask"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/evaluation-task/" + dara.PercentEncode(dara.StringValue(workspace)) + "/" + dara.PercentEncode(dara.StringValue(taskId))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteEvaluationTaskResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes an evaluation task in a specified workspace.
+//
+// @param request - DeleteEvaluationTaskRequest
+//
+// @return DeleteEvaluationTaskResponse
+func (client *Client) DeleteEvaluationTask(workspace *string, taskId *string, request *DeleteEvaluationTaskRequest) (_result *DeleteEvaluationTaskResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteEvaluationTaskResponse{}
+	_body, _err := client.DeleteEvaluationTaskWithOptions(workspace, taskId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes an Integration Center policy.
 //
 // @param request - DeleteIntegrationPolicyRequest
@@ -6655,6 +7001,78 @@ func (client *Client) DeleteIntegrationPolicy(policyId *string, request *DeleteI
 	headers := make(map[string]*string)
 	_result = &DeleteIntegrationPolicyResponse{}
 	_body, _err := client.DeleteIntegrationPolicyWithOptions(policyId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.
+//
+// Description:
+//
+// *Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.*	- After the deletion takes effect, collection agents that use the original credential fail authentication.
+//
+// A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call `ListLicenseKeys` to check `isDefault`.
+//
+// @param request - DeleteLicenseKeyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteLicenseKeyResponse
+func (client *Client) DeleteLicenseKeyWithOptions(workspace *string, keyName *string, request *DeleteLicenseKeyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteLicenseKeyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteLicenseKey"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspace/" + dara.PercentEncode(dara.StringValue(workspace)) + "/licensekeys/" + dara.PercentEncode(dara.StringValue(keyName))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteLicenseKeyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.
+//
+// Description:
+//
+// *Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.*	- After the deletion takes effect, collection agents that use the original credential fail authentication.
+//
+// A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call `ListLicenseKeys` to check `isDefault`.
+//
+// @param request - DeleteLicenseKeyRequest
+//
+// @return DeleteLicenseKeyResponse
+func (client *Client) DeleteLicenseKey(workspace *string, keyName *string, request *DeleteLicenseKeyRequest) (_result *DeleteLicenseKeyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteLicenseKeyResponse{}
+	_body, _err := client.DeleteLicenseKeyWithOptions(workspace, keyName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8026,7 +8444,7 @@ func (client *Client) DeleteSubscription(subscriptionId *string, request *Delete
 
 // Summary:
 //
-// Deletes a specified subscription and notification policy based on the workspace identifier and policy UUID.
+// Deletes the specified subscription and notification policy based on the workspace identifier and policy UUID.
 //
 // @param request - DeleteSubscriptionAndNotifyStrategyRequest
 //
@@ -8077,7 +8495,7 @@ func (client *Client) DeleteSubscriptionAndNotifyStrategyWithOptions(request *De
 
 // Summary:
 //
-// Deletes a specified subscription and notification policy based on the workspace identifier and policy UUID.
+// Deletes the specified subscription and notification policy based on the workspace identifier and policy UUID.
 //
 // @param request - DeleteSubscriptionAndNotifyStrategyRequest
 //
@@ -8812,7 +9230,7 @@ func (client *Client) DescribeMetricMetaList(request *DescribeMetricMetaListRequ
 
 // Summary:
 //
-// 查询通知目标
+// Queries the contacts and webhook notification targets of the current user. You can filter the results by channel type and name, or by address after specifying a channel type.
 //
 // @param request - DescribeNotificationTargetsRequest
 //
@@ -8871,7 +9289,7 @@ func (client *Client) DescribeNotificationTargetsWithOptions(request *DescribeNo
 
 // Summary:
 //
-// 查询通知目标
+// Queries the contacts and webhook notification targets of the current user. You can filter the results by channel type and name, or by address after specifying a channel type.
 //
 // @param request - DescribeNotificationTargetsRequest
 //
@@ -8881,6 +9299,92 @@ func (client *Client) DescribeNotificationTargets(request *DescribeNotificationT
 	headers := make(map[string]*string)
 	_result = &DescribeNotificationTargetsResponse{}
 	_body, _err := client.DescribeNotificationTargetsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the metrics, system events, and inspection metadata of Alibaba Cloud services, and returns paginated results. You can filter the results by product code, metric namespace, and metric category.
+//
+// @param request - DescribeProductMetaRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeProductMetaResponse
+func (client *Client) DescribeProductMetaWithOptions(request *DescribeProductMetaRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DescribeProductMetaResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AliyunLang) {
+		query["aliyunLang"] = request.AliyunLang
+	}
+
+	if !dara.IsNil(request.Category) {
+		query["category"] = request.Category
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.Namespace) {
+		query["namespace"] = request.Namespace
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.ProductCode) {
+		query["productCode"] = request.ProductCode
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeProductMeta"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/describe-product-meta"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeProductMetaResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the metrics, system events, and inspection metadata of Alibaba Cloud services, and returns paginated results. You can filter the results by product code, metric namespace, and metric category.
+//
+// @param request - DescribeProductMetaRequest
+//
+// @return DescribeProductMetaResponse
+func (client *Client) DescribeProductMeta(request *DescribeProductMetaRequest) (_result *DescribeProductMetaResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DescribeProductMetaResponse{}
+	_body, _err := client.DescribeProductMetaWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8956,7 +9460,157 @@ func (client *Client) DescribeRegions(request *DescribeRegionsRequest) (_result 
 
 // Summary:
 //
-// Queries the vSwitches in a specified region and virtual private cloud (VPC), and returns whether each vSwitch supports internal network probing.
+// Queries the list of security groups available for internal network probing.
+//
+// @param request - DescribeSecurityGroupForIntranetSyntheticRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeSecurityGroupForIntranetSyntheticResponse
+func (client *Client) DescribeSecurityGroupForIntranetSyntheticWithOptions(request *DescribeSecurityGroupForIntranetSyntheticRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DescribeSecurityGroupForIntranetSyntheticResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeSecurityGroupForIntranetSynthetic"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/synthetics/intranet/securityGroup"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeSecurityGroupForIntranetSyntheticResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the list of security groups available for internal network probing.
+//
+// @param request - DescribeSecurityGroupForIntranetSyntheticRequest
+//
+// @return DescribeSecurityGroupForIntranetSyntheticResponse
+func (client *Client) DescribeSecurityGroupForIntranetSynthetic(request *DescribeSecurityGroupForIntranetSyntheticRequest) (_result *DescribeSecurityGroupForIntranetSyntheticResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DescribeSecurityGroupForIntranetSyntheticResponse{}
+	_body, _err := client.DescribeSecurityGroupForIntranetSyntheticWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取内网拨测可以使用的VPC列表
+//
+// @param request - DescribeVpcForIntranetSyntheticRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeVpcForIntranetSyntheticResponse
+func (client *Client) DescribeVpcForIntranetSyntheticWithOptions(request *DescribeVpcForIntranetSyntheticRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DescribeVpcForIntranetSyntheticResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.QueryAll) {
+		query["queryAll"] = request.QueryAll
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.VpcId) {
+		query["vpcId"] = request.VpcId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeVpcForIntranetSynthetic"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/synthetics/intranet/vpc"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeVpcForIntranetSyntheticResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取内网拨测可以使用的VPC列表
+//
+// @param request - DescribeVpcForIntranetSyntheticRequest
+//
+// @return DescribeVpcForIntranetSyntheticResponse
+func (client *Client) DescribeVpcForIntranetSynthetic(request *DescribeVpcForIntranetSyntheticRequest) (_result *DescribeVpcForIntranetSyntheticResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DescribeVpcForIntranetSyntheticResponse{}
+	_body, _err := client.DescribeVpcForIntranetSyntheticWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a list of vSwitches in a specified region and virtual private cloud (VPC), and returns whether each vSwitch is available for internal network probing.
 //
 // @param request - DescribeVswitchForIntranetSyntheticRequest
 //
@@ -8997,7 +9651,7 @@ func (client *Client) DescribeVswitchForIntranetSyntheticWithOptions(request *De
 
 // Summary:
 //
-// Queries the vSwitches in a specified region and virtual private cloud (VPC), and returns whether each vSwitch supports internal network probing.
+// Queries a list of vSwitches in a specified region and virtual private cloud (VPC), and returns whether each vSwitch is available for internal network probing.
 //
 // @param request - DescribeVswitchForIntranetSyntheticRequest
 //
@@ -9166,7 +9820,7 @@ func (client *Client) DisableAlertRules(request *DisableAlertRulesRequest) (_res
 
 // Summary:
 //
-// 暂停升级
+// Disables the upgrade policy in a specified workspace and returns the ID of the policy upon success.
 //
 // @param request - DisableEscalationPolicyRequest
 //
@@ -9213,7 +9867,7 @@ func (client *Client) DisableEscalationPolicyWithOptions(uuid *string, request *
 
 // Summary:
 //
-// 暂停升级
+// Disables the upgrade policy in a specified workspace and returns the ID of the policy upon success.
 //
 // @param request - DisableEscalationPolicyRequest
 //
@@ -9446,7 +10100,7 @@ func (client *Client) DisableNotifyStrategy(notifyStrategyId *string, request *D
 
 // Summary:
 //
-// 停止站点监控任务
+// Disables a single site monitoring task by task ID and pauses probing for the task.
 //
 // @param request - DisableSiteMonitorRequest
 //
@@ -9487,7 +10141,7 @@ func (client *Client) DisableSiteMonitorWithOptions(taskId *string, request *Dis
 
 // Summary:
 //
-// 停止站点监控任务
+// Disables a single site monitoring task by task ID and pauses probing for the task.
 //
 // @param request - DisableSiteMonitorRequest
 //
@@ -10134,7 +10788,7 @@ func (client *Client) EnableNotifyStrategy(notifyStrategyId *string, request *En
 
 // Summary:
 //
-// Starts the site monitoring task specified by taskId.
+// Starts the site monitoring task specified by `taskId`.
 //
 // @param request - EnableSiteMonitorRequest
 //
@@ -10175,7 +10829,7 @@ func (client *Client) EnableSiteMonitorWithOptions(taskId *string, request *Enab
 
 // Summary:
 //
-// Starts the site monitoring task specified by taskId.
+// Starts the site monitoring task specified by `taskId`.
 //
 // @param request - EnableSiteMonitorRequest
 //
@@ -10260,7 +10914,7 @@ func (client *Client) EnableSubscription(subscriptionId *string, request *Enable
 
 // Summary:
 //
-// # Enable SubscriptionAndNotifyStrategy
+// Enables the subscription and notification policies in a specified workspace.
 //
 // @param request - EnableSubscriptionAndNotifyStrategyRequest
 //
@@ -10307,7 +10961,7 @@ func (client *Client) EnableSubscriptionAndNotifyStrategyWithOptions(uuid *strin
 
 // Summary:
 //
-// # Enable SubscriptionAndNotifyStrategy
+// Enables the subscription and notification policies in a specified workspace.
 //
 // @param request - EnableSubscriptionAndNotifyStrategyRequest
 //
@@ -10555,7 +11209,7 @@ func (client *Client) ExecuteQuery(workspace *string, datasetName *string, reque
 
 // Summary:
 //
-// Exports CloudMonitor 2.0 alert rules in batches based on the specified list of alert rule IDs.
+// Performs a batch export of CloudMonitor 2.0 monitoring alert rules based on a specified list of alert rule IDs.
 //
 // @param tmpReq - ExportAlertRulesRequest
 //
@@ -10612,7 +11266,7 @@ func (client *Client) ExportAlertRulesWithOptions(tmpReq *ExportAlertRulesReques
 
 // Summary:
 //
-// Exports CloudMonitor 2.0 alert rules in batches based on the specified list of alert rule IDs.
+// Performs a batch export of CloudMonitor 2.0 monitoring alert rules based on a specified list of alert rule IDs.
 //
 // @param request - ExportAlertRulesRequest
 //
@@ -10856,6 +11510,88 @@ func (client *Client) GetAddonCodeTemplate(addonName *string, request *GetAddonC
 	headers := make(map[string]*string)
 	_result = &GetAddonCodeTemplateResponse{}
 	_body, _err := client.GetAddonCodeTemplateWithOptions(addonName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 插件metrics详情(Addon)
+//
+// Description:
+//
+// 获取Addon的指标信息。
+//
+// @param request - GetAddonMetricsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAddonMetricsResponse
+func (client *Client) GetAddonMetricsWithOptions(addonName *string, request *GetAddonMetricsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAddonMetricsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AliyunLang) {
+		query["aliyunLang"] = request.AliyunLang
+	}
+
+	if !dara.IsNil(request.EnvironmentType) {
+		query["environmentType"] = request.EnvironmentType
+	}
+
+	if !dara.IsNil(request.Version) {
+		query["version"] = request.Version
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAddonMetrics"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/addons/" + dara.PercentEncode(dara.StringValue(addonName)) + "/metrics"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAddonMetricsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 插件metrics详情(Addon)
+//
+// Description:
+//
+// 获取Addon的指标信息。
+//
+// @param request - GetAddonMetricsRequest
+//
+// @return GetAddonMetricsResponse
+func (client *Client) GetAddonMetrics(addonName *string, request *GetAddonMetricsRequest) (_result *GetAddonMetricsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAddonMetricsResponse{}
+	_body, _err := client.GetAddonMetricsWithOptions(addonName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11349,7 +12085,7 @@ func (client *Client) GetAlertRuleTemplateArmsCount(request *GetAlertRuleTemplat
 
 // Summary:
 //
-// Downloads a specified file and returns the file content based on the digital human name and the relative path of the artifact file.
+// Downloads a specified file and returns its content based on the digital worker name and the relative path of the artifact file.
 //
 // @param request - GetArtifactRequest
 //
@@ -11413,7 +12149,7 @@ func (client *Client) GetArtifactWithOptions(name *string, request *GetArtifactR
 
 // Summary:
 //
-// Downloads a specified file and returns the file content based on the digital human name and the relative path of the artifact file.
+// Downloads a specified file and returns its content based on the digital worker name and the relative path of the artifact file.
 //
 // @param request - GetArtifactRequest
 //
@@ -12569,7 +13305,7 @@ func (client *Client) GetEntityStoreData(workspace *string, request *GetEntitySt
 
 // Summary:
 //
-// Retrieves the upgrade policy.
+// Retrieves an upgrade policy.
 //
 // @param request - GetEscalationPolicyRequest
 //
@@ -12616,7 +13352,7 @@ func (client *Client) GetEscalationPolicyWithOptions(uuid *string, request *GetE
 
 // Summary:
 //
-// Retrieves the upgrade policy.
+// Retrieves an upgrade policy.
 //
 // @param request - GetEscalationPolicyRequest
 //
@@ -12626,6 +13362,66 @@ func (client *Client) GetEscalationPolicy(uuid *string, request *GetEscalationPo
 	headers := make(map[string]*string)
 	_result = &GetEscalationPolicyResponse{}
 	_body, _err := client.GetEscalationPolicyWithOptions(uuid, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of an evaluation task in a specified workspace, including the task status, evaluators, and run strategies.
+//
+// @param request - GetEvaluationTaskRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetEvaluationTaskResponse
+func (client *Client) GetEvaluationTaskWithOptions(workspace *string, taskId *string, request *GetEvaluationTaskRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetEvaluationTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetEvaluationTask"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/evaluation-task/" + dara.PercentEncode(dara.StringValue(workspace)) + "/" + dara.PercentEncode(dara.StringValue(taskId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetEvaluationTaskResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of an evaluation task in a specified workspace, including the task status, evaluators, and run strategies.
+//
+// @param request - GetEvaluationTaskRequest
+//
+// @return GetEvaluationTaskResponse
+func (client *Client) GetEvaluationTask(workspace *string, taskId *string, request *GetEvaluationTaskRequest) (_result *GetEvaluationTaskResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetEvaluationTaskResponse{}
+	_body, _err := client.GetEvaluationTaskWithOptions(workspace, taskId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12838,6 +13634,78 @@ func (client *Client) GetIntegrationVersionForCS(request *GetIntegrationVersionF
 	headers := make(map[string]*string)
 	_result = &GetIntegrationVersionForCSResponse{}
 	_body, _err := client.GetIntegrationVersionForCSWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of an access credential in a specified workspace, including the plaintext credential.
+//
+// Description:
+//
+// The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns `NotFound.LicenseKey`.
+//
+// **The `licenseKey` in the response is the plaintext credential.*	- Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call `ListLicenseKeys`.
+//
+// @param request - GetLicenseKeyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetLicenseKeyResponse
+func (client *Client) GetLicenseKeyWithOptions(workspace *string, keyName *string, request *GetLicenseKeyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetLicenseKeyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetLicenseKey"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspace/" + dara.PercentEncode(dara.StringValue(workspace)) + "/licensekeys/" + dara.PercentEncode(dara.StringValue(keyName))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetLicenseKeyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of an access credential in a specified workspace, including the plaintext credential.
+//
+// Description:
+//
+// The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns `NotFound.LicenseKey`.
+//
+// **The `licenseKey` in the response is the plaintext credential.*	- Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call `ListLicenseKeys`.
+//
+// @param request - GetLicenseKeyRequest
+//
+// @return GetLicenseKeyResponse
+func (client *Client) GetLicenseKey(workspace *string, keyName *string, request *GetLicenseKeyRequest) (_result *GetLicenseKeyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetLicenseKeyResponse{}
+	_body, _err := client.GetLicenseKeyWithOptions(workspace, keyName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13281,7 +14149,7 @@ func (client *Client) GetMemoryStore(workspace *string, memoryStoreName *string,
 
 // Summary:
 //
-// Queries the details of a long-term task (Mission) by name, including associated digital workers, scheduling blueprints, runtime configurations, and notification configurations.
+// Queries the details of a long-term mission by name, including the associated digital workers, scheduling blueprints, runtime configurations, and notification configurations.
 //
 // @param request - GetMissionRequest
 //
@@ -13322,7 +14190,7 @@ func (client *Client) GetMissionWithOptions(name *string, request *GetMissionReq
 
 // Summary:
 //
-// Queries the details of a long-term task (Mission) by name, including associated digital workers, scheduling blueprints, runtime configurations, and notification configurations.
+// Queries the details of a long-term mission by name, including the associated digital workers, scheduling blueprints, runtime configurations, and notification configurations.
 //
 // @param request - GetMissionRequest
 //
@@ -15057,6 +15925,156 @@ func (client *Client) GetWorkspace(workspaceName *string, request *GetWorkspaceR
 
 // Summary:
 //
+// Imports alert rules in JSON or PrometheusRule YAML format in batches into a CloudMonitor 2.0 workspace and returns the import statistics and processing results for each rule.
+//
+// @param request - ImportAlertRulesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ImportAlertRulesResponse
+func (client *Client) ImportAlertRulesWithOptions(request *ImportAlertRulesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ImportAlertRulesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Format) {
+		query["format"] = request.Format
+	}
+
+	if !dara.IsNil(request.ImportMode) {
+		query["importMode"] = request.ImportMode
+	}
+
+	if !dara.IsNil(request.RuleConfig) {
+		query["ruleConfig"] = request.RuleConfig
+	}
+
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Body) {
+		body["body"] = request.Body
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ImportAlertRules"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/alertRules/action/import"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ImportAlertRulesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Imports alert rules in JSON or PrometheusRule YAML format in batches into a CloudMonitor 2.0 workspace and returns the import statistics and processing results for each rule.
+//
+// @param request - ImportAlertRulesRequest
+//
+// @return ImportAlertRulesResponse
+func (client *Client) ImportAlertRules(request *ImportAlertRulesRequest) (_result *ImportAlertRulesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ImportAlertRulesResponse{}
+	_body, _err := client.ImportAlertRulesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Initializes alert resources for a CloudMonitor workspace.
+//
+// @param request - InitCmsAlertResourcesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return InitCmsAlertResourcesResponse
+func (client *Client) InitCmsAlertResourcesWithOptions(request *InitCmsAlertResourcesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *InitCmsAlertResourcesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("InitCmsAlertResources"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/cms/alert/init"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &InitCmsAlertResourcesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Initializes alert resources for a CloudMonitor workspace.
+//
+// @param request - InitCmsAlertResourcesRequest
+//
+// @return InitCmsAlertResourcesResponse
+func (client *Client) InitCmsAlertResources(request *InitCmsAlertResourcesRequest) (_result *InitCmsAlertResourcesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &InitCmsAlertResourcesResponse{}
+	_body, _err := client.InitCmsAlertResourcesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Initializes the synthetic monitoring resources in a workspace.
 //
 // @param request - InitializeSyntheticsResourcesRequest
@@ -15403,7 +16421,7 @@ func (client *Client) ListAggTaskGroups(instanceId *string, request *ListAggTask
 
 // Summary:
 //
-// Performs a paging query for available AI Agent registration records for selection when you subscribe to events.
+// Performs a paging query for available AI agent registration records for selection when you subscribe to events.
 //
 // @param request - ListAiAgentRegistrationsRequest
 //
@@ -15458,7 +16476,7 @@ func (client *Client) ListAiAgentRegistrationsWithOptions(request *ListAiAgentRe
 
 // Summary:
 //
-// Performs a paging query for available AI Agent registration records for selection when you subscribe to events.
+// Performs a paging query for available AI agent registration records for selection when you subscribe to events.
 //
 // @param request - ListAiAgentRegistrationsRequest
 //
@@ -16223,7 +17241,7 @@ func (client *Client) ListAlertRobots(request *ListAlertRobotsRequest) (_result 
 
 // Summary:
 //
-// Queries a list of alert rule templates.
+// Queries alert rule templates.
 //
 // @param request - ListAlertRuleTemplatesRequest
 //
@@ -16286,7 +17304,7 @@ func (client *Client) ListAlertRuleTemplatesWithOptions(request *ListAlertRuleTe
 
 // Summary:
 //
-// Queries a list of alert rule templates.
+// Queries alert rule templates.
 //
 // @param request - ListAlertRuleTemplatesRequest
 //
@@ -16606,6 +17624,72 @@ func (client *Client) ListArtifacts(name *string, request *ListArtifactsRequest)
 	headers := make(map[string]*string)
 	_result = &ListArtifactsResponse{}
 	_body, _err := client.ListArtifactsWithOptions(name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the regions supported by synthetic monitoring.
+//
+// @param request - ListAvailableRegionsForSyntheticsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAvailableRegionsForSyntheticsResponse
+func (client *Client) ListAvailableRegionsForSyntheticsWithOptions(request *ListAvailableRegionsForSyntheticsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAvailableRegionsForSyntheticsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.RelatedService) {
+		query["relatedService"] = request.RelatedService
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAvailableRegionsForSynthetics"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/synthetics/regions"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAvailableRegionsForSyntheticsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the regions supported by synthetic monitoring.
+//
+// @param request - ListAvailableRegionsForSyntheticsRequest
+//
+// @return ListAvailableRegionsForSyntheticsResponse
+func (client *Client) ListAvailableRegionsForSynthetics(request *ListAvailableRegionsForSyntheticsRequest) (_result *ListAvailableRegionsForSyntheticsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListAvailableRegionsForSyntheticsResponse{}
+	_body, _err := client.ListAvailableRegionsForSyntheticsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17517,7 +18601,197 @@ func (client *Client) ListDigitalEmployeeSkills(name *string, request *ListDigit
 
 // Summary:
 //
-// Performs a paged query of alert upgrade policies in a specified workspace. Supports paging and filtering by policy name, policy ID, and enabling status.
+// Lists digital employees.
+//
+// Description:
+//
+// Lists digital employees.
+//
+// @param tmpReq - ListDigitalEmployeesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDigitalEmployeesResponse
+func (client *Client) ListDigitalEmployeesWithOptions(tmpReq *ListDigitalEmployeesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListDigitalEmployeesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListDigitalEmployeesShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Tags) {
+		request.TagsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Tags, dara.String("tags"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Channel) {
+		query["channel"] = request.Channel
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		query["displayName"] = request.DisplayName
+	}
+
+	if !dara.IsNil(request.EmployeeType) {
+		query["employeeType"] = request.EmployeeType
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["name"] = request.Name
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.ResourceGroupId) {
+		query["resourceGroupId"] = request.ResourceGroupId
+	}
+
+	if !dara.IsNil(request.TagsShrink) {
+		query["tags"] = request.TagsShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListDigitalEmployees"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digital-employee"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListDigitalEmployeesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists digital employees.
+//
+// Description:
+//
+// Lists digital employees.
+//
+// @param request - ListDigitalEmployeesRequest
+//
+// @return ListDigitalEmployeesResponse
+func (client *Client) ListDigitalEmployees(request *ListDigitalEmployeesRequest) (_result *ListDigitalEmployeesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListDigitalEmployeesResponse{}
+	_body, _err := client.ListDigitalEmployeesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query of endpoint connectors in a workspace with paging enabled, and supports filtering by connector type and name.
+//
+// @param request - ListEndpointConnectorsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListEndpointConnectorsResponse
+func (client *Client) ListEndpointConnectorsWithOptions(request *ListEndpointConnectorsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListEndpointConnectorsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["name"] = request.Name
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListEndpointConnectors"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/endpoint-connectors"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListEndpointConnectorsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query of endpoint connectors in a workspace with paging enabled, and supports filtering by connector type and name.
+//
+// @param request - ListEndpointConnectorsRequest
+//
+// @return ListEndpointConnectorsResponse
+func (client *Client) ListEndpointConnectors(request *ListEndpointConnectorsRequest) (_result *ListEndpointConnectorsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListEndpointConnectorsResponse{}
+	_body, _err := client.ListEndpointConnectorsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query for the alert escalation policies in a specified workspace. Supports filtering by policy name, policy ID, and enabling status.
 //
 // @param request - ListEscalationPoliciesRequest
 //
@@ -17592,7 +18866,7 @@ func (client *Client) ListEscalationPoliciesWithOptions(request *ListEscalationP
 
 // Summary:
 //
-// Performs a paged query of alert upgrade policies in a specified workspace. Supports paging and filtering by policy name, policy ID, and enabling status.
+// Performs a paging query for the alert escalation policies in a specified workspace. Supports filtering by policy name, policy ID, and enabling status.
 //
 // @param request - ListEscalationPoliciesRequest
 //
@@ -17602,6 +18876,104 @@ func (client *Client) ListEscalationPolicies(request *ListEscalationPoliciesRequ
 	headers := make(map[string]*string)
 	_result = &ListEscalationPoliciesResponse{}
 	_body, _err := client.ListEscalationPoliciesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query of evaluation tasks and returns the task list and paging information.
+//
+// @param request - ListEvaluationTasksRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListEvaluationTasksResponse
+func (client *Client) ListEvaluationTasksWithOptions(request *ListEvaluationTasksRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListEvaluationTasksResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Channel) {
+		query["channel"] = request.Channel
+	}
+
+	if !dara.IsNil(request.DataType) {
+		query["dataType"] = request.DataType
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["status"] = request.Status
+	}
+
+	if !dara.IsNil(request.Tags) {
+		query["tags"] = request.Tags
+	}
+
+	if !dara.IsNil(request.TaskMode) {
+		query["taskMode"] = request.TaskMode
+	}
+
+	if !dara.IsNil(request.TaskName) {
+		query["taskName"] = request.TaskName
+	}
+
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListEvaluationTasks"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/evaluation-tasks"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListEvaluationTasksResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query of evaluation tasks and returns the task list and paging information.
+//
+// @param request - ListEvaluationTasksRequest
+//
+// @return ListEvaluationTasksResponse
+func (client *Client) ListEvaluationTasks(request *ListEvaluationTasksRequest) (_result *ListEvaluationTasksResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListEvaluationTasksResponse{}
+	_body, _err := client.ListEvaluationTasksWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17763,11 +19135,11 @@ func (client *Client) ListEventLabelCacheValues(request *ListEventLabelCacheValu
 
 // Summary:
 //
-// Queries event metadata cache keys, grouped by label, annotation, and resource tag. The number of keys returned per group is limited by maxResults.
+// Queries event metadata cache keys and groups them by label (`label`), annotation (`annotation`), and resource tag (`resourceTag`). The number of keys returned for each group is limited by maxResults.
 //
 // Description:
 //
-// Returns the lists of keys for all field types (label, annotation, and resource.tag) at once, grouped by type. This is suitable for loading all autocomplete options on the frontend.
+// Returns lists of keys for all field types (label, annotation, and resource.tag) at once, grouped by type. This operation is suitable for loading all autocomplete options on the frontend.
 //
 // @param request - ListEventMetaCacheAllKeysRequest
 //
@@ -17826,11 +19198,11 @@ func (client *Client) ListEventMetaCacheAllKeysWithOptions(request *ListEventMet
 
 // Summary:
 //
-// Queries event metadata cache keys, grouped by label, annotation, and resource tag. The number of keys returned per group is limited by maxResults.
+// Queries event metadata cache keys and groups them by label (`label`), annotation (`annotation`), and resource tag (`resourceTag`). The number of keys returned for each group is limited by maxResults.
 //
 // Description:
 //
-// Returns the lists of keys for all field types (label, annotation, and resource.tag) at once, grouped by type. This is suitable for loading all autocomplete options on the frontend.
+// Returns lists of keys for all field types (label, annotation, and resource.tag) at once, grouped by type. This operation is suitable for loading all autocomplete options on the frontend.
 //
 // @param request - ListEventMetaCacheAllKeysRequest
 //
@@ -17849,11 +19221,11 @@ func (client *Client) ListEventMetaCacheAllKeys(request *ListEventMetaCacheAllKe
 
 // Summary:
 //
-// Queries the key names in the event metadata cache by field type, with support for workspace filtering, keyword fuzzy matching, and pagination.
+// Queries the key names in the event metadata cache by field type. Supports filtering by workspace, fuzzy matching by keyword, and pagination.
 //
 // Description:
 //
-// Queries the key list of user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.
+// Queries the list of keys for user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.
 //
 // @param request - ListEventMetaCacheKeysRequest
 //
@@ -17916,11 +19288,11 @@ func (client *Client) ListEventMetaCacheKeysWithOptions(request *ListEventMetaCa
 
 // Summary:
 //
-// Queries the key names in the event metadata cache by field type, with support for workspace filtering, keyword fuzzy matching, and pagination.
+// Queries the key names in the event metadata cache by field type. Supports filtering by workspace, fuzzy matching by keyword, and pagination.
 //
 // Description:
 //
-// Queries the key list of user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.
+// Queries the list of keys for user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.
 //
 // @param request - ListEventMetaCacheKeysRequest
 //
@@ -17939,11 +19311,11 @@ func (client *Client) ListEventMetaCacheKeys(request *ListEventMetaCacheKeysRequ
 
 // Summary:
 //
-// Queries the values in the event metadata cache by field type and key name, with support for pagination and fuzzy search.
+// Queries a list of values in the event metadata cache by field type and key name, supporting pagination and fuzzy search.
 //
 // Description:
 //
-// Queries the values for a specified key in user event metadata by field type and key, with support for pagination and fuzzy search.
+// Queries a list of values for a specified key in user event metadata by field type and key. Pagination and fuzzy search are supported.
 //
 // @param request - ListEventMetaCacheValuesRequest
 //
@@ -18010,11 +19382,11 @@ func (client *Client) ListEventMetaCacheValuesWithOptions(request *ListEventMeta
 
 // Summary:
 //
-// Queries the values in the event metadata cache by field type and key name, with support for pagination and fuzzy search.
+// Queries a list of values in the event metadata cache by field type and key name, supporting pagination and fuzzy search.
 //
 // Description:
 //
-// Queries the values for a specified key in user event metadata by field type and key, with support for pagination and fuzzy search.
+// Queries a list of values for a specified key in user event metadata by field type and key. Pagination and fuzzy search are supported.
 //
 // @param request - ListEventMetaCacheValuesRequest
 //
@@ -18033,11 +19405,11 @@ func (client *Client) ListEventMetaCacheValues(request *ListEventMetaCacheValues
 
 // Summary:
 //
-// Queries the events associated with an incident.
+// Queries the list of incident events.
 //
 // Description:
 //
-// Queries the events associated with a specified incident.
+// Queries the list of events associated with a specified incident.
 //
 // @param request - ListIncidentEventsRequest
 //
@@ -18156,11 +19528,11 @@ func (client *Client) ListIncidentEventsWithOptions(request *ListIncidentEventsR
 
 // Summary:
 //
-// Queries the events associated with an incident.
+// Queries the list of incident events.
 //
 // Description:
 //
-// Queries the events associated with a specified incident.
+// Queries the list of events associated with a specified incident.
 //
 // @param request - ListIncidentEventsRequest
 //
@@ -18183,7 +19555,7 @@ func (client *Client) ListIncidentEvents(request *ListIncidentEventsRequest) (_r
 //
 // Description:
 //
-// Queries the timeline of a specified incident. If no time range is specified, the timeline of the last 30 days is queried by default.
+// Queries the timeline of a specified incident. If no time range is specified, the last 30 days are queried by default.
 //
 // @param request - ListIncidentTimelinesRequest
 //
@@ -18270,7 +19642,7 @@ func (client *Client) ListIncidentTimelinesWithOptions(request *ListIncidentTime
 //
 // Description:
 //
-// Queries the timeline of a specified incident. If no time range is specified, the timeline of the last 30 days is queried by default.
+// Queries the timeline of a specified incident. If no time range is specified, the last 30 days are queried by default.
 //
 // @param request - ListIncidentTimelinesRequest
 //
@@ -18642,6 +20014,118 @@ func (client *Client) ListIntegrationPolicyAddons(policyId *string, request *Lis
 	headers := make(map[string]*string)
 	_result = &ListIntegrationPolicyAddonsResponse{}
 	_body, _err := client.ListIntegrationPolicyAddonsWithOptions(policyId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the collection tasks of a collector. If a collection task name is specified, queries the collection targets of the task.
+//
+// @param tmpReq - ListIntegrationPolicyCollectorJobTargetsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListIntegrationPolicyCollectorJobTargetsResponse
+func (client *Client) ListIntegrationPolicyCollectorJobTargetsWithOptions(tmpReq *ListIntegrationPolicyCollectorJobTargetsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListIntegrationPolicyCollectorJobTargetsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListIntegrationPolicyCollectorJobTargetsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Labels) {
+		request.LabelsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Labels, dara.String("labels"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BindResourceId) {
+		query["bindResourceId"] = request.BindResourceId
+	}
+
+	if !dara.IsNil(request.CollectorName) {
+		query["collectorName"] = request.CollectorName
+	}
+
+	if !dara.IsNil(request.CollectorReleaseName) {
+		query["collectorReleaseName"] = request.CollectorReleaseName
+	}
+
+	if !dara.IsNil(request.IntegrationPolicyId) {
+		query["integrationPolicyId"] = request.IntegrationPolicyId
+	}
+
+	if !dara.IsNil(request.JobName) {
+		query["jobName"] = request.JobName
+	}
+
+	if !dara.IsNil(request.JobNameFilter) {
+		query["jobNameFilter"] = request.JobNameFilter
+	}
+
+	if !dara.IsNil(request.LabelsShrink) {
+		query["labels"] = request.LabelsShrink
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.State) {
+		query["state"] = request.State
+	}
+
+	if !dara.IsNil(request.TargetIp) {
+		query["targetIp"] = request.TargetIp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListIntegrationPolicyCollectorJobTargets"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/collector/job-targets"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListIntegrationPolicyCollectorJobTargetsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the collection tasks of a collector. If a collection task name is specified, queries the collection targets of the task.
+//
+// @param request - ListIntegrationPolicyCollectorJobTargetsRequest
+//
+// @return ListIntegrationPolicyCollectorJobTargetsResponse
+func (client *Client) ListIntegrationPolicyCollectorJobTargets(request *ListIntegrationPolicyCollectorJobTargetsRequest) (_result *ListIntegrationPolicyCollectorJobTargetsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListIntegrationPolicyCollectorJobTargetsResponse{}
+	_body, _err := client.ListIntegrationPolicyCollectorJobTargetsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19211,6 +20695,88 @@ func (client *Client) ListIntegrationPolicyStorageRequirements(policyId *string,
 
 // Summary:
 //
+// Lists the collection credentials in a specified workspace without returning the 
+//
+// Description:
+//
+// Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential.
+//
+// Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
+//
+// @param request - ListLicenseKeysRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListLicenseKeysResponse
+func (client *Client) ListLicenseKeysWithOptions(workspace *string, request *ListLicenseKeysRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListLicenseKeysResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListLicenseKeys"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspace/" + dara.PercentEncode(dara.StringValue(workspace)) + "/licensekeys"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListLicenseKeysResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the collection credentials in a specified workspace without returning the credential plaintext.
+//
+// Description:
+//
+// Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential.
+//
+// Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
+//
+// @param request - ListLicenseKeysRequest
+//
+// @return ListLicenseKeysResponse
+func (client *Client) ListLicenseKeys(workspace *string, request *ListLicenseKeysRequest) (_result *ListLicenseKeysResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListLicenseKeysResponse{}
+	_body, _err := client.ListLicenseKeysWithOptions(workspace, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries a list of silence policies.
 //
 // Description:
@@ -19559,7 +21125,7 @@ func (client *Client) ListMemoryStores(workspace *string, request *ListMemorySto
 
 // Summary:
 //
-// Executes a paged query for missions visible to the invoker, supporting paging and exact filtering by digital employee name.
+// Performs a paged query for missions that you can invoke, supporting paging and exact filtering by digital employee name.
 //
 // @param request - ListMissionsRequest
 //
@@ -19614,7 +21180,7 @@ func (client *Client) ListMissionsWithOptions(request *ListMissionsRequest, head
 
 // Summary:
 //
-// Executes a paged query for missions visible to the invoker, supporting paging and exact filtering by digital employee name.
+// Performs a paged query for missions that you can invoke, supporting paging and exact filtering by digital employee name.
 //
 // @param request - ListMissionsRequest
 //
@@ -19633,11 +21199,11 @@ func (client *Client) ListMissions(request *ListMissionsRequest) (_result *ListM
 
 // Summary:
 //
-// Lists notification policies.
+// Lists the notification policies.
 //
 // Description:
 //
-// Queries notification policies in a specified workspace by using paging and supports fuzzy filtering by name. The response contains a list of NotifyPolicySummary lightweight views.
+// Queries notification policies in a specified workspace with paging and supports fuzzy filtering by name. The response returns a list of NotifyPolicySummary lightweight views.
 //
 // @param request - ListNotifyPoliciesRequest
 //
@@ -19704,11 +21270,11 @@ func (client *Client) ListNotifyPoliciesWithOptions(request *ListNotifyPoliciesR
 
 // Summary:
 //
-// Lists notification policies.
+// Lists the notification policies.
 //
 // Description:
 //
-// Queries notification policies in a specified workspace by using paging and supports fuzzy filtering by name. The response contains a list of NotifyPolicySummary lightweight views.
+// Queries notification policies in a specified workspace with paging and supports fuzzy filtering by name. The response returns a list of NotifyPolicySummary lightweight views.
 //
 // @param request - ListNotifyPoliciesRequest
 //
@@ -19718,6 +21284,104 @@ func (client *Client) ListNotifyPolicies(request *ListNotifyPoliciesRequest) (_r
 	headers := make(map[string]*string)
 	_result = &ListNotifyPoliciesResponse{}
 	_body, _err := client.ListNotifyPoliciesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries notification policies.
+//
+// @param request - ListNotifyStrategiesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListNotifyStrategiesResponse
+func (client *Client) ListNotifyStrategiesWithOptions(request *ListNotifyStrategiesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListNotifyStrategiesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Direction) {
+		query["direction"] = request.Direction
+	}
+
+	if !dara.IsNil(request.Enable) {
+		query["enable"] = request.Enable
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.NotifyStrategyId) {
+		query["notifyStrategyId"] = request.NotifyStrategyId
+	}
+
+	if !dara.IsNil(request.NotifyStrategyIds) {
+		query["notifyStrategyIds"] = request.NotifyStrategyIds
+	}
+
+	if !dara.IsNil(request.NotifyStrategyName) {
+		query["notifyStrategyName"] = request.NotifyStrategyName
+	}
+
+	if !dara.IsNil(request.OrderBy) {
+		query["orderBy"] = request.OrderBy
+	}
+
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListNotifyStrategies"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/notifyStrategies"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListNotifyStrategiesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries notification policies.
+//
+// @param request - ListNotifyStrategiesRequest
+//
+// @return ListNotifyStrategiesResponse
+func (client *Client) ListNotifyStrategies(request *ListNotifyStrategiesRequest) (_result *ListNotifyStrategiesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListNotifyStrategiesResponse{}
+	_body, _err := client.ListNotifyStrategiesWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19963,7 +21627,7 @@ func (client *Client) ListPipelines(workspace *string, request *ListPipelinesReq
 
 // Summary:
 //
-// Retrieves a list of Prometheus clusters.
+// Queries a list of Prometheus clusters.
 //
 // Description:
 //
@@ -20036,7 +21700,7 @@ func (client *Client) ListPrometheusClustersWithOptions(tmpReq *ListPrometheusCl
 
 // Summary:
 //
-// Retrieves a list of Prometheus clusters.
+// Queries a list of Prometheus clusters.
 //
 // Description:
 //
@@ -20537,7 +22201,7 @@ func (client *Client) ListPrometheusVirtualInstances(request *ListPrometheusVirt
 
 // Summary:
 //
-// Queries root cause analysis (RCA) tasks in a specified workspace. Provide a task ID to query a single task. Pagination is supported when querying by incident ID, or by specifying both an alert rule ID and an alert flow ID.
+// Queries root cause analysis (RCA) tasks in a specified workspace. Specify a task ID to query a single task. Pagination is supported when querying by incident ID or by specifying both an alert rule ID and an alert flow ID.
 //
 // @param request - ListRcaTasksRequest
 //
@@ -20608,7 +22272,7 @@ func (client *Client) ListRcaTasksWithOptions(request *ListRcaTasksRequest, head
 
 // Summary:
 //
-// Queries root cause analysis (RCA) tasks in a specified workspace. Provide a task ID to query a single task. Pagination is supported when querying by incident ID, or by specifying both an alert rule ID and an alert flow ID.
+// Queries root cause analysis (RCA) tasks in a specified workspace. Specify a task ID to query a single task. Pagination is supported when querying by incident ID or by specifying both an alert rule ID and an alert flow ID.
 //
 // @param request - ListRcaTasksRequest
 //
@@ -20898,6 +22562,106 @@ func (client *Client) ListServices(workspace *string, request *ListServicesReque
 	headers := make(map[string]*string)
 	_result = &ListServicesResponse{}
 	_body, _err := client.ListServicesWithOptions(workspace, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists site monitoring resources.
+//
+// @param tmpReq - ListSiteMonitorsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListSiteMonitorsResponse
+func (client *Client) ListSiteMonitorsWithOptions(tmpReq *ListSiteMonitorsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListSiteMonitorsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListSiteMonitorsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Tags) {
+		request.TagsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Tags, dara.String("tags"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.ResourceGroupId) {
+		query["resourceGroupId"] = request.ResourceGroupId
+	}
+
+	if !dara.IsNil(request.TagsShrink) {
+		query["tags"] = request.TagsShrink
+	}
+
+	if !dara.IsNil(request.TaskId) {
+		query["taskId"] = request.TaskId
+	}
+
+	if !dara.IsNil(request.TaskLabels) {
+		query["taskLabels"] = request.TaskLabels
+	}
+
+	if !dara.IsNil(request.TaskState) {
+		query["taskState"] = request.TaskState
+	}
+
+	if !dara.IsNil(request.TaskType) {
+		query["taskType"] = request.TaskType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListSiteMonitors"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/siteMonitors"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListSiteMonitorsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists site monitoring resources.
+//
+// @param request - ListSiteMonitorsRequest
+//
+// @return ListSiteMonitorsResponse
+func (client *Client) ListSiteMonitors(request *ListSiteMonitorsRequest) (_result *ListSiteMonitorsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListSiteMonitorsResponse{}
+	_body, _err := client.ListSiteMonitorsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21346,6 +23110,92 @@ func (client *Client) ListTagValues(request *ListTagValuesRequest) (_result *Lis
 	headers := make(map[string]*string)
 	_result = &ListTagValuesResponse{}
 	_body, _err := client.ListTagValuesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query for the nodes to execute in a specified mission. Supports paging, filtering by blueprint, status, and trigger time, and returns the total number of matched nodes and the node count for each status.
+//
+// @param request - ListTasksRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListTasksResponse
+func (client *Client) ListTasksWithOptions(name *string, request *ListTasksRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListTasksResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BlueprintId) {
+		query["blueprintId"] = request.BlueprintId
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["endTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["startTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListTasks"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/mission/" + dara.PercentEncode(dara.StringValue(name)) + "/tasks"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListTasksResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query for the nodes to execute in a specified mission. Supports paging, filtering by blueprint, status, and trigger time, and returns the total number of matched nodes and the node count for each status.
+//
+// @param request - ListTasksRequest
+//
+// @return ListTasksResponse
+func (client *Client) ListTasks(name *string, request *ListTasksRequest) (_result *ListTasksResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListTasksResponse{}
+	_body, _err := client.ListTasksWithOptions(name, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22102,7 +23952,7 @@ func (client *Client) OpenCmsService(request *OpenCmsServiceRequest) (_result *O
 
 // Summary:
 //
-// Partially updates a CloudMonitor 2.0 alert rule. You do not need to specify all fields of the rule. Only the fields with specified values are updated, and the fields without specified values remain unchanged.
+// Partially updates an alert rule in CloudMonitor 2.0. You do not need to specify all fields of the rule. After the API call, only the fields with specified values are updated. Fields without specified values remain unchanged.
 //
 // @param request - PatchAlertRuleRequest
 //
@@ -22187,7 +24037,7 @@ func (client *Client) PatchAlertRuleWithOptions(alertRuleId *string, request *Pa
 
 // Summary:
 //
-// Partially updates a CloudMonitor 2.0 alert rule. You do not need to specify all fields of the rule. Only the fields with specified values are updated, and the fields without specified values remain unchanged.
+// Partially updates an alert rule in CloudMonitor 2.0. You do not need to specify all fields of the rule. After the API call, only the fields with specified values are updated. Fields without specified values remain unchanged.
 //
 // @param request - PatchAlertRuleRequest
 //
@@ -22451,7 +24301,7 @@ func (client *Client) ProxyApiForMemberAccount(proxyApi *string, memberAccountId
 
 // Summary:
 //
-// Executes handling commands such as claiming, unclaiming, or closing a specified event, or queries event details or a list of events based on the command.
+// Executes handling commands such as claiming, unclaiming, or closing a specified event, or queries event details or lists based on the command.
 //
 // @param request - PutIncidentCommandRequest
 //
@@ -22510,7 +24360,7 @@ func (client *Client) PutIncidentCommandWithOptions(uuid *string, request *PutIn
 
 // Summary:
 //
-// Executes handling commands such as claiming, unclaiming, or closing a specified event, or queries event details or a list of events based on the command.
+// Executes handling commands such as claiming, unclaiming, or closing a specified event, or queries event details or lists based on the command.
 //
 // @param request - PutIncidentCommandRequest
 //
@@ -23419,7 +25269,7 @@ func (client *Client) SendItsmVerifyCode(request *SendItsmVerifyCodeRequest) (_r
 
 // Summary:
 //
-// Synchronizes alert rules in batches by group. The system creates or updates the rules in the provided list and deletes existing rules in the group that are not included in the list.
+// Synchronizes alert rules in batches for a specified group. The system creates or updates the rules in the list and deletes existing rules in the group that are not listed.
 //
 // @param request - SyncAlertRulesByGroupRequest
 //
@@ -23482,7 +25332,7 @@ func (client *Client) SyncAlertRulesByGroupWithOptions(request *SyncAlertRulesBy
 
 // Summary:
 //
-// Synchronizes alert rules in batches by group. The system creates or updates the rules in the provided list and deletes existing rules in the group that are not included in the list.
+// Synchronizes alert rules in batches for a specified group. The system creates or updates the rules in the list and deletes existing rules in the group that are not listed.
 //
 // @param request - SyncAlertRulesByGroupRequest
 //
@@ -23567,7 +25417,7 @@ func (client *Client) SyncNotifyTargetFromV1(request *SyncNotifyTargetFromV1Requ
 
 // Summary:
 //
-// Manually synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0 and returns the merged recipients and detected conflicts.
+// Manually synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0, and returns the merged recipients and detected conflicts.
 //
 // @param request - SyncNotifyTargetFromV1ManuallyRequest
 //
@@ -23608,7 +25458,7 @@ func (client *Client) SyncNotifyTargetFromV1ManuallyWithOptions(request *SyncNot
 
 // Summary:
 //
-// Manually synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0 and returns the merged recipients and detected conflicts.
+// Manually synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0, and returns the merged recipients and detected conflicts.
 //
 // @param request - SyncNotifyTargetFromV1ManuallyRequest
 //
@@ -23692,6 +25542,98 @@ func (client *Client) TagResources(request *TagResourcesRequest) (_result *TagRe
 	headers := make(map[string]*string)
 	_result = &TagResourcesResponse{}
 	_body, _err := client.TagResourcesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Cancels the application of a Runbook alert rule template and deletes the delivered alert rules that match the template in a specified workspace.
+//
+// @param request - UnapplyAlertRuleTemplateRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UnapplyAlertRuleTemplateResponse
+func (client *Client) UnapplyAlertRuleTemplateWithOptions(request *UnapplyAlertRuleTemplateRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UnapplyAlertRuleTemplateResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Async) {
+		query["async"] = request.Async
+	}
+
+	if !dara.IsNil(request.BizType) {
+		query["bizType"] = request.BizType
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.SourceType) {
+		query["sourceType"] = request.SourceType
+	}
+
+	if !dara.IsNil(request.Uuid) {
+		query["uuid"] = request.Uuid
+	}
+
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Body) {
+		body["body"] = request.Body
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UnapplyAlertRuleTemplate"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/alertRuleTemplate/unapplyAlertRuleTemplate"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UnapplyAlertRuleTemplateResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Cancels the application of a Runbook alert rule template and deletes the delivered alert rules that match the template in a specified workspace.
+//
+// @param request - UnapplyAlertRuleTemplateRequest
+//
+// @return UnapplyAlertRuleTemplateResponse
+func (client *Client) UnapplyAlertRuleTemplate(request *UnapplyAlertRuleTemplateRequest) (_result *UnapplyAlertRuleTemplateResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UnapplyAlertRuleTemplateResponse{}
+	_body, _err := client.UnapplyAlertRuleTemplateWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24466,7 +26408,7 @@ func (client *Client) UpdateAlertRobot(robotId *string, request *UpdateAlertRobo
 
 // Summary:
 //
-// Fully updates a CloudMonitor 2.0 alert rule. You must specify values for all updatable fields of the alert rule when you call this operation. Fields for which no values are provided are set to empty.
+// Fully updates a CloudMonitor 2.0 alert rule. When you call this operation, you must provide values for all updatable fields of the alert rule. Fields for which no values are provided are set to null.
 //
 // @param request - UpdateAlertRuleRequest
 //
@@ -24551,7 +26493,7 @@ func (client *Client) UpdateAlertRuleWithOptions(alertRuleId *string, request *U
 
 // Summary:
 //
-// Fully updates a CloudMonitor 2.0 alert rule. You must specify values for all updatable fields of the alert rule when you call this operation. Fields for which no values are provided are set to empty.
+// Fully updates a CloudMonitor 2.0 alert rule. When you call this operation, you must provide values for all updatable fields of the alert rule. Fields for which no values are provided are set to null.
 //
 // @param request - UpdateAlertRuleRequest
 //
@@ -24561,6 +26503,76 @@ func (client *Client) UpdateAlertRule(alertRuleId *string, request *UpdateAlertR
 	headers := make(map[string]*string)
 	_result = &UpdateAlertRuleResponse{}
 	_body, _err := client.UpdateAlertRuleWithOptions(alertRuleId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Synchronizes ARMS alert rule templates of the current user to CloudMonitor 2.0 by creating new templates and updating existing ones, and returns the synchronization statistics.
+//
+// @param request - UpdateAlertRuleTemplateArmsSyncRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAlertRuleTemplateArmsSyncResponse
+func (client *Client) UpdateAlertRuleTemplateArmsSyncWithOptions(request *UpdateAlertRuleTemplateArmsSyncRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateAlertRuleTemplateArmsSyncResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Lang) {
+		query["lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.SyncRegionId) {
+		query["syncRegionId"] = request.SyncRegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAlertRuleTemplateArmsSync"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/alertruleTemplate/arms/sync"),
+		Method:      dara.String("PATCH"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateAlertRuleTemplateArmsSyncResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Synchronizes ARMS alert rule templates of the current user to CloudMonitor 2.0 by creating new templates and updating existing ones, and returns the synchronization statistics.
+//
+// @param request - UpdateAlertRuleTemplateArmsSyncRequest
+//
+// @return UpdateAlertRuleTemplateArmsSyncResponse
+func (client *Client) UpdateAlertRuleTemplateArmsSync(request *UpdateAlertRuleTemplateArmsSyncRequest) (_result *UpdateAlertRuleTemplateArmsSyncResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateAlertRuleTemplateArmsSyncResponse{}
+	_body, _err := client.UpdateAlertRuleTemplateArmsSyncWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25516,7 +27528,7 @@ func (client *Client) UpdateDigitalEmployeeSkill(name *string, skillName *string
 
 // Summary:
 //
-// 更新升级策略
+// Updates an incident escalation policy in a specified workspace.
 //
 // @param request - UpdateEscalationPolicyRequest
 //
@@ -25564,7 +27576,7 @@ func (client *Client) UpdateEscalationPolicyWithOptions(uuid *string, request *U
 
 // Summary:
 //
-// 更新升级策略
+// Updates an incident escalation policy in a specified workspace.
 //
 // @param request - UpdateEscalationPolicyRequest
 //
@@ -25574,6 +27586,100 @@ func (client *Client) UpdateEscalationPolicy(uuid *string, request *UpdateEscala
 	headers := make(map[string]*string)
 	_result = &UpdateEscalationPolicyResponse{}
 	_body, _err := client.UpdateEscalationPolicyWithOptions(uuid, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the configuration of an evaluation task in a specified workspace.
+//
+// @param request - UpdateEvaluationTaskRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateEvaluationTaskResponse
+func (client *Client) UpdateEvaluationTaskWithOptions(workspace *string, taskId *string, request *UpdateEvaluationTaskRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateEvaluationTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Channel) {
+		body["channel"] = request.Channel
+	}
+
+	if !dara.IsNil(request.Config) {
+		body["config"] = request.Config
+	}
+
+	if !dara.IsNil(request.DataFilter) {
+		body["dataFilter"] = request.DataFilter
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.Evaluators) {
+		body["evaluators"] = request.Evaluators
+	}
+
+	if !dara.IsNil(request.RunStrategies) {
+		body["runStrategies"] = request.RunStrategies
+	}
+
+	if !dara.IsNil(request.Status) {
+		body["status"] = request.Status
+	}
+
+	if !dara.IsNil(request.Tags) {
+		body["tags"] = request.Tags
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateEvaluationTask"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/evaluation-task/" + dara.PercentEncode(dara.StringValue(workspace)) + "/" + dara.PercentEncode(dara.StringValue(taskId))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateEvaluationTaskResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the configuration of an evaluation task in a specified workspace.
+//
+// @param request - UpdateEvaluationTaskRequest
+//
+// @return UpdateEvaluationTaskResponse
+func (client *Client) UpdateEvaluationTask(workspace *string, taskId *string, request *UpdateEvaluationTaskRequest) (_result *UpdateEvaluationTaskResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateEvaluationTaskResponse{}
+	_body, _err := client.UpdateEvaluationTaskWithOptions(workspace, taskId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25994,7 +28100,7 @@ func (client *Client) UpdateMemoryStore(workspace *string, memoryStoreName *stri
 
 // Summary:
 //
-// 更新 Mission
+// Updates a mission.
 //
 // @param request - UpdateMissionRequest
 //
@@ -26073,7 +28179,7 @@ func (client *Client) UpdateMissionWithOptions(name *string, request *UpdateMiss
 
 // Summary:
 //
-// 更新 Mission
+// Updates a mission.
 //
 // @param request - UpdateMissionRequest
 //
@@ -27517,7 +29623,7 @@ func (client *Client) UpsertUmodelData(workspace *string, request *UpsertUmodelD
 
 // Summary:
 //
-// 验证手机号码验证码
+// Verifies the text message verification code of the operator in the CloudMonitor Event Center and returns the operator name and operation token upon successful verification.
 //
 // @param request - VerifyItsmOperatorRequest
 //
@@ -27580,7 +29686,7 @@ func (client *Client) VerifyItsmOperatorWithOptions(request *VerifyItsmOperatorR
 
 // Summary:
 //
-// 验证手机号码验证码
+// Verifies the text message verification code of the operator in the CloudMonitor Event Center and returns the operator name and operation token upon successful verification.
 //
 // @param request - VerifyItsmOperatorRequest
 //

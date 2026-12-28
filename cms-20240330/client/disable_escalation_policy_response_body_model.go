@@ -16,10 +16,14 @@ type iDisableEscalationPolicyResponseBody interface {
 }
 
 type DisableEscalationPolicyResponseBody struct {
+	// Id of the request
+	//
 	// example:
 	//
 	// 01A2BC34-56DE-4789-ABCD-EF0123456789
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// The ID of the successfully disabled upgrade policy, which is the same as the `uuid` in the request path.
+	//
 	// example:
 	//
 	// 7c4f2a19b6e84d50a3f18c2790d5e6ba

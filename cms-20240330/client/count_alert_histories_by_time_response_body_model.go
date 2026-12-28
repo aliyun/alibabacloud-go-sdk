@@ -16,7 +16,7 @@ type iCountAlertHistoriesByTimeResponseBody interface {
 }
 
 type CountAlertHistoriesByTimeResponseBody struct {
-	// The list of time series statistical data. Each element represents the data at a specific time point.
+	// The list of time series statistical data. Each element represents the data at a specific point in time.
 	Data []*CountAlertHistoriesByTimeResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -66,7 +66,7 @@ func (s *CountAlertHistoriesByTimeResponseBody) Validate() error {
 }
 
 type CountAlertHistoriesByTimeResponseBodyData struct {
-	// The value of the sub-grouping query field. If the value is null, it represents the total count at the time point.
+	// The value of the sub-grouping query field. If the value is null, it represents the total count at this point in time.
 	//
 	// example:
 	//

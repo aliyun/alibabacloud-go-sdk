@@ -30,13 +30,13 @@ type ListEventMetaCacheValuesRequest struct {
 	//
 	// label
 	FieldType *string `json:"fieldType,omitempty" xml:"fieldType,omitempty"`
-	// The metadata key name for which to query the value list.
+	// The metadata key for which to query the list of values.
 	//
 	// example:
 	//
 	// _cms_rule_id
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// The keyword used for fuzzy matching of metadata values.
+	// The keyword used to fuzzy match metadata values.
 	//
 	// example:
 	//
@@ -48,13 +48,13 @@ type ListEventMetaCacheValuesRequest struct {
 	//
 	// 100
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination cursor. Do not specify this parameter for the first request. To query subsequent pages, specify the nextToken value returned in the previous response.
+	// The pagination token. Do not specify this parameter for the first request. To query the next page, specify the `nextToken` value returned in the previous response.
 	//
 	// example:
 	//
 	// eyJ0eXBlIjoiZ3JvdXBieSIsImN1cnNvciI6InJ1bGUteHl6LTQ1NiJ9
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The workspace ID. If this parameter is not specified, the query is performed across workspaces.
+	// The workspace ID. If not specified, the query is performed across workspaces.
 	//
 	// example:
 	//

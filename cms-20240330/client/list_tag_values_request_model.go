@@ -22,7 +22,15 @@ type iListTagValuesRequest interface {
 }
 
 type ListTagValuesRequest struct {
-	// The tag category used for filtering. Valid values: all for all tags, custom for custom tags, and system for system tags. Default value: all.
+	// The tag category used for filtering. Valid values:
+	//
+	// - all: All tags.
+	//
+	// - custom: Custom tags.
+	//
+	// - system: System tags.
+	//
+	// Default value: all.
 	//
 	// example:
 	//
@@ -42,7 +50,7 @@ type ListTagValuesRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token. This parameter is optional for the first query. To query the next page, pass the nextToken value returned in the previous response as is, and keep the resourceType, key, and category parameters unchanged.
+	// The pagination token. This parameter is optional for the first query. To query the next page, pass the nextToken value from the previous response as is, and keep the resourceType, key, and category parameters unchanged.
 	//
 	// example:
 	//

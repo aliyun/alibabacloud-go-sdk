@@ -14,6 +14,8 @@ type iEnableSubscriptionAndNotifyStrategyRequest interface {
 }
 
 type EnableSubscriptionAndNotifyStrategyRequest struct {
+  // The name of the workspace where the policies to be enabled reside. The name can contain only letters, digits, underscores (`_`), and hyphens (`-`), and can be up to 64 characters in length.
+  // 
   // This parameter is required.
   // 
   // example:

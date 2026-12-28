@@ -33,6 +33,8 @@ type iAlertRuleTemplate interface {
 	GetNamespace() *string
 	SetProductCategory(v string) *AlertRuleTemplate
 	GetProductCategory() *string
+	SetResourceGroupId(v string) *AlertRuleTemplate
+	GetResourceGroupId() *string
 	SetRuleConfigs(v string) *AlertRuleTemplate
 	GetRuleConfigs() *string
 	SetScenes(v string) *AlertRuleTemplate
@@ -45,6 +47,8 @@ type iAlertRuleTemplate interface {
 	GetStatus() *int32
 	SetSubType(v string) *AlertRuleTemplate
 	GetSubType() *string
+	SetTags(v []*Tag) *AlertRuleTemplate
+	GetTags() []*Tag
 	SetTemplateName(v string) *AlertRuleTemplate
 	GetTemplateName() *string
 	SetUserId(v string) *AlertRuleTemplate
@@ -60,7 +64,7 @@ type AlertRuleTemplate struct {
 	//
 	// METRIC_SET
 	AlertType *string `json:"alertType,omitempty" xml:"alertType,omitempty"`
-	// The number of rules that have been applied from this template.
+	// The number of applied rules.
 	//
 	// example:
 	//
@@ -72,7 +76,7 @@ type AlertRuleTemplate struct {
 	//
 	// ALERT
 	BizType *string `json:"bizType,omitempty" xml:"bizType,omitempty"`
-	// The data source, in JSON string format.
+	// The data source (JSON string).
 	//
 	// example:
 	//
@@ -82,15 +86,15 @@ type AlertRuleTemplate struct {
 	//
 	// example:
 	//
-	// Triggers an alert when the CPU usage of an ECS instance exceeds the threshold
+	// Triggers an alert when the CPU utilization of an ECS instance exceeds the threshold
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The creation time, in UNIX millisecond timestamp format.
+	// The creation time (UNIX timestamp in milliseconds).
 	//
 	// example:
 	//
 	// 1700000000000
 	GmtCreate *int64 `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The last modified time, in UNIX millisecond timestamp format.
+	// The last modification time (UNIX timestamp in milliseconds).
 	//
 	// example:
 	//
@@ -102,13 +106,13 @@ type AlertRuleTemplate struct {
 	//
 	// 1001
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// Indicates whether the template is a system template. Valid values: 1: yes. 0: no.
+	// Specifies whether the template is a system template. Valid values: 1: Yes. 0: No.
 	//
 	// example:
 	//
 	// 1
 	IsSystem *int32 `json:"isSystem,omitempty" xml:"isSystem,omitempty"`
-	// The labels, in JSON string format.
+	// The labels (JSON string).
 	//
 	// example:
 	//
@@ -126,7 +130,13 @@ type AlertRuleTemplate struct {
 	//
 	// ecs
 	ProductCategory *string `json:"productCategory,omitempty" xml:"productCategory,omitempty"`
-	// The rule configurations, in JSON string format.
+	// The resource group to which the custom v2 template belongs, projected from labels. This field is not returned for system or runbook templates.
+	//
+	// example:
+	//
+	// rg-example
+	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
+	// The rule configurations (JSON string).
 	//
 	// example:
 	//
@@ -150,7 +160,7 @@ type AlertRuleTemplate struct {
 	//
 	// SYSTEM
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The template status. Valid values: 1: enabled. 0: disabled.
+	// The template status. Valid values: 1: Enabled. 0: Disabled.
 	//
 	// example:
 	//
@@ -162,13 +172,15 @@ type AlertRuleTemplate struct {
 	//
 	// THRESHOLD
 	SubType *string `json:"subType,omitempty" xml:"subType,omitempty"`
+	// The user tags for custom v2 templates, projected from labels. This field does not include tags with the _ prefix or acs:rm:rgId. This field is not returned for system or runbook templates.
+	Tags []*Tag `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
 	// The template name.
 	//
 	// example:
 	//
-	// ECS CPU Usage Alert Template
+	// ECS CPU utilization alert template
 	TemplateName *string `json:"templateName,omitempty" xml:"templateName,omitempty"`
-	// The ID of the user to whom the template belongs.
+	// The ID of the owner user.
 	//
 	// example:
 	//
@@ -238,6 +250,10 @@ func (s *AlertRuleTemplate) GetProductCategory() *string {
 	return s.ProductCategory
 }
 
+func (s *AlertRuleTemplate) GetResourceGroupId() *string {
+	return s.ResourceGroupId
+}
+
 func (s *AlertRuleTemplate) GetRuleConfigs() *string {
 	return s.RuleConfigs
 }
@@ -260,6 +276,10 @@ func (s *AlertRuleTemplate) GetStatus() *int32 {
 
 func (s *AlertRuleTemplate) GetSubType() *string {
 	return s.SubType
+}
+
+func (s *AlertRuleTemplate) GetTags() []*Tag {
+	return s.Tags
 }
 
 func (s *AlertRuleTemplate) GetTemplateName() *string {
@@ -334,6 +354,11 @@ func (s *AlertRuleTemplate) SetProductCategory(v string) *AlertRuleTemplate {
 	return s
 }
 
+func (s *AlertRuleTemplate) SetResourceGroupId(v string) *AlertRuleTemplate {
+	s.ResourceGroupId = &v
+	return s
+}
+
 func (s *AlertRuleTemplate) SetRuleConfigs(v string) *AlertRuleTemplate {
 	s.RuleConfigs = &v
 	return s
@@ -364,6 +389,11 @@ func (s *AlertRuleTemplate) SetSubType(v string) *AlertRuleTemplate {
 	return s
 }
 
+func (s *AlertRuleTemplate) SetTags(v []*Tag) *AlertRuleTemplate {
+	s.Tags = v
+	return s
+}
+
 func (s *AlertRuleTemplate) SetTemplateName(v string) *AlertRuleTemplate {
 	s.TemplateName = &v
 	return s
@@ -380,5 +410,14 @@ func (s *AlertRuleTemplate) SetUuid(v string) *AlertRuleTemplate {
 }
 
 func (s *AlertRuleTemplate) Validate() error {
-	return dara.Validate(s)
+	if s.Tags != nil {
+		for _, item := range s.Tags {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }

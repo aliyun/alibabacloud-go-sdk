@@ -16,10 +16,14 @@ type iCountIntegrationEventResponseBody interface {
 }
 
 type CountIntegrationEventResponseBody struct {
+	// The number of access event records for the specified integration access policy over the last 24 hours. The value is `0` if no matching records are found or if the event count query fails.
+	//
 	// example:
 	//
 	// 0
 	Data *int32 `json:"data,omitempty" xml:"data,omitempty"`
+	// Id of the request
+	//
 	// example:
 	//
 	// 12AB34CD-56EF-4789-9ABC-0123456789AB

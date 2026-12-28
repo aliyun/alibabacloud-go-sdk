@@ -120,7 +120,7 @@ func (s *ListPrometheusClustersResponseBody) Validate() error {
 }
 
 type ListPrometheusClustersResponseBodyPrometheusClusters struct {
-	// The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.
+	// The time when the instance was created. The time is in UTC+0 and formatted as yyyy-MM-ddTHH:mmZ.
 	//
 	// example:
 	//
@@ -134,9 +134,9 @@ type ListPrometheusClustersResponseBodyPrometheusClusters struct {
 	EtlVersion *string `json:"etlVersion,omitempty" xml:"etlVersion,omitempty"`
 	// The billing method. Valid values:
 	//
-	// - POSTPAY: pay-as-you-go based on metric volume.
+	// - POSTPAY: Pay-as-you-go based on the number of metrics.
 	//
-	// - POSTPAY_GB: pay-as-you-go based on write volume.
+	// - POSTPAY_GB: Pay-as-you-go based on the amount of written data.
 	//
 	// example:
 	//

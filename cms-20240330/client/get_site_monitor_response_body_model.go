@@ -16,7 +16,7 @@ type iGetSiteMonitorResponseBody interface {
 }
 
 type GetSiteMonitorResponseBody struct {
-	// The unique identifier of the API request, which can be used to locate the call.
+	// The unique identifier of the API request. You can use it to trace the call.
 	//
 	// example:
 	//
@@ -62,27 +62,27 @@ func (s *GetSiteMonitorResponseBody) Validate() error {
 }
 
 type GetSiteMonitorResponseBodySiteMonitor struct {
-	// The target address for task probing. HTTP(S) probing uses a URL, and PING probing uses a domain name or an IP address.
+	// The target address for task probing. HTTP(S) probes use URLs, and PING probes use domain names or IP addresses.
 	//
 	// example:
 	//
 	// www.aliyun.com
 	Address *string `json:"address,omitempty" xml:"address,omitempty"`
-	// The type of detection points used by the task. For example, `PC` indicates PC-based detection.
+	// The type of detection points used by the task. For example, PC indicates PC-based detection.
 	//
 	// example:
 	//
 	// PC
 	AgentGroup *string `json:"agentGroup,omitempty" xml:"agentGroup,omitempty"`
-	// The scheduling configuration for executing probing on specified days of the week and daily time periods.
+	// The scheduling configuration for executing probes on specified days of the week and daily time slots.
 	CustomSchedule *GetSiteMonitorResponseBodySiteMonitorCustomSchedule `json:"customSchedule,omitempty" xml:"customSchedule,omitempty" type:"Struct"`
-	// The probing interval value configured for the task. The `intervalUnit` parameter returns the unit marker.
+	// The probing interval value configured for the task. The intervalUnit field returns the unit marker.
 	//
 	// example:
 	//
 	// 5
 	Interval *int32 `json:"interval,omitempty" xml:"interval,omitempty"`
-	// The unit marker of the probing interval returned by the API operation. `min` indicates minutes, and `ms` indicates milliseconds.
+	// The unit marker of the probing interval returned by the API. min indicates minutes, and ms indicates milliseconds.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type GetSiteMonitorResponseBodySiteMonitor struct {
 	//
 	// {"diagnosis_ping":false,"failure_rate":0.5,"ping_num":13,"diagnosis_mtr":false,"hops":30,"traceroute":0}
 	Option *string `json:"option,omitempty" xml:"option,omitempty"`
-	// The region of the resource.
+	// The resource region.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type GetSiteMonitorResponseBodySiteMonitor struct {
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
 	// The resource tags.
 	Tags []*GetSiteMonitorResponseBodySiteMonitorTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
-	// The returned ID of the site monitoring task, which corresponds to the `taskId` in the request path.
+	// The returned ID of the site monitoring task, which corresponds to the taskId in the request path.
 	//
 	// example:
 	//
@@ -122,19 +122,19 @@ type GetSiteMonitorResponseBodySiteMonitor struct {
 	//
 	// test_customScheduleTask
 	TaskName *string `json:"taskName,omitempty" xml:"taskName,omitempty"`
-	// The status code of the site monitoring task. For example, `1` indicates that the task is enabled.
+	// The status code of the site monitoring task. For example, 1 indicates that the task is enabled.
 	//
 	// example:
 	//
 	// 1
 	TaskState *int32 `json:"taskState,omitempty" xml:"taskState,omitempty"`
-	// The probing type of the site monitoring task. For example, `PING` indicates Ping probing.
+	// The probe type of the site monitoring task. For example, PING indicates a Ping probe.
 	//
 	// example:
 	//
 	// PING
 	TaskType *string `json:"taskType,omitempty" xml:"taskType,omitempty"`
-	// The internal network probing configuration in a VPC, including the VPC, vSwitch, security group, and region.
+	// The internal network probing configuration for the VPC, including the VPC, vSwitch, security group, and region.
 	VpcConfig *GetSiteMonitorResponseBodySiteMonitorVpcConfig `json:"vpcConfig,omitempty" xml:"vpcConfig,omitempty" type:"Struct"`
 }
 
@@ -314,15 +314,15 @@ func (s *GetSiteMonitorResponseBodySiteMonitor) Validate() error {
 }
 
 type GetSiteMonitorResponseBodySiteMonitorCustomSchedule struct {
-	// The list of day numbers of the week when probing is executed.
+	// The list of day numbers in a week when probes are executed.
 	Days []*int32 `json:"days,omitempty" xml:"days,omitempty" type:"Repeated"`
-	// The end hour of the daily probing period, interpreted in the time zone specified by `timeZone`.
+	// The end hour of the daily probing period, interpreted in the time zone specified by timeZone.
 	//
 	// example:
 	//
 	// 9
 	EndHour *int32 `json:"endHour,omitempty" xml:"endHour,omitempty"`
-	// The start hour of the daily probing period, interpreted in the time zone specified by `timeZone`.
+	// The start hour of the daily probing period, interpreted in the time zone specified by timeZone.
 	//
 	// example:
 	//
@@ -409,7 +409,7 @@ type GetSiteMonitorResponseBodySiteMonitorIspCities struct {
 	//
 	// Alibaba
 	IspName *string `json:"ispName,omitempty" xml:"ispName,omitempty"`
-	// The node type of the detection point. For example, `IDC` indicates a data center detection node.
+	// The node type of the detection point. For example, IDC indicates a data center detection node.
 	//
 	// example:
 	//

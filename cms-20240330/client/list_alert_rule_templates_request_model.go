@@ -38,7 +38,7 @@ type ListAlertRuleTemplatesRequest struct {
 	//
 	// CMS_ENT
 	BizSource *string `json:"bizSource,omitempty" xml:"bizSource,omitempty"`
-	// Specifies whether to include the detailed information of the templates. If you set this parameter to false, only the alertTemplateId, displayNameCn, displayNameEn, descriptionCn, and descriptionEn fields are returned.
+	// Specifies whether to include the detailed information of the templates. If this parameter is set to false, only the alertTemplateId, displayNameCn, displayNameEn, descriptionCn, and descriptionEn fields are returned.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ListAlertRuleTemplatesRequest struct {
 	//
 	// 50
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The page number to query. The value is a string and starts from 1. When you query the next page based on the previous response, pass the page number before the first hyphen in the nextToken value of the response.
+	// The page number to query. The value starts from 1 and is passed as a string. When you query the next page based on the previous response, pass the page number before the first hyphen in the nextToken value of the response.
 	//
 	// example:
 	//

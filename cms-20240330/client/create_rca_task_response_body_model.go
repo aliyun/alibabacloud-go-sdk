@@ -16,7 +16,7 @@ type iCreateRcaTaskResponseBody interface {
 }
 
 type CreateRcaTaskResponseBody struct {
-	// The information about the newly created root cause analysis node, including the node ID, node status, and associated digital employee session information.
+	// The information about the newly created root cause analysis task, including the task ID, task status, and associated digital employee session information.
 	Data *CreateRcaTaskResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// Id of the request
 	//
@@ -62,7 +62,7 @@ func (s *CreateRcaTaskResponseBody) Validate() error {
 }
 
 type CreateRcaTaskResponseBodyData struct {
-	// The title of the digital employee conversation. This field is populated when the operation retrieves the title.
+	// The title of the digital employee session. This field is populated when the operation retrieves the title.
 	//
 	// example:
 	//
@@ -74,13 +74,13 @@ type CreateRcaTaskResponseBodyData struct {
 	//
 	// 1767225600000
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The name of the digital employee associated with the task, which is the same as `digitalEmployeeName` in the request.
+	// The name of the digital employee associated with the task, which is the same as digitalEmployeeName in the request.
 	//
 	// example:
 	//
 	// apsara-ops
 	DigitalEmployeeName *string `json:"digitalEmployeeName,omitempty" xml:"digitalEmployeeName,omitempty"`
-	// The status of the root cause analysis task. For example, `analyzing` indicates that the analysis is in progress, and `failed` indicates that the analysis failed.
+	// The status of the root cause analysis task. For example, analyzing indicates that the analysis is in progress, and failed indicates that the analysis failed.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type CreateRcaTaskResponseBodyData struct {
 	//
 	// bdfd2cad-e0f2-4cc1-9f6c-8a03900d0401
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// The ID of the digital employee conversation associated with the task, which is the same as `threadId` in the request.
+	// The ID of the digital employee session associated with the task, which is the same as threadId in the request.
 	//
 	// example:
 	//

@@ -40,7 +40,7 @@ type ListPrometheusClustersShrinkRequest struct {
 	//
 	// 00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The name of the instance. Partial matching is supported.
+	// The name of the instance. Partial match is supported.
 	//
 	// if can be null:
 	// true
