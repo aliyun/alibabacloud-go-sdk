@@ -20823,7 +20823,11 @@ func (client *Client) DescribeSnapshotPackageWithContext(ctx context.Context, re
 
 // Summary:
 //
-// 查询快照的预热信息。例如快照预热状态、预热保留时长、并发创盘个数等。
+// Queries the warm-up information of snapshots, such as the warm-up status, warm-up retention period, and the number of concurrent disk creations.
+//
+// Description:
+//
+// Before calling this operation, read [Snapshot warm-up](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch) carefully.
 //
 // @param request - DescribeSnapshotWarmupsRequest
 //

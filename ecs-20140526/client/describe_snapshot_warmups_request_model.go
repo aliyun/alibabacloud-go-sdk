@@ -26,14 +26,26 @@ type iDescribeSnapshotWarmupsRequest interface {
 }
 
 type DescribeSnapshotWarmupsRequest struct {
+	// The maximum number of entries per page in a paging query. Maximum value: 100.
+	//
+	// Default value:
+	//
+	// - If you do not specify a value in the Settings or the specified value is less than 10, the default value is 10.
+	//
+	// - If the specified value is greater than 100, the default value is 100.
+	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The pagination token. Set the value to the NextToken value returned from the previous API call.
+	//
 	// example:
 	//
 	// caeba0bbb2be03f84eb48b699f0a****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The region ID. You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeregions) operation to query the most recent region list.
+	//
 	// This parameter is required.
 	//
 	// example:
@@ -41,14 +53,33 @@ type DescribeSnapshotWarmupsRequest struct {
 	// cn-hangzhou
 	RegionId        *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The snapshot IDs. Array length: 1 to 10.
+	//
 	// example:
 	//
-	// s-bp67acfmxazb4p****
+	// ["s-bp67acfmxazb4p****"]
 	SnapshotId []*string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty" type:"Repeated"`
+	// The warm-up status. Valid values:
+	//
+	// - Enabling: The warm-up is being enabled.
+	//
+	// - Progressing: The warm-up is in progress.
+	//
+	// - Enabled: The warm-up is completed.
+	//
+	// - Disabling: The warm-up is being disabled.
+	//
+	// - Disabled: The warm-up is disabled.
+	//
 	// example:
 	//
 	// Enabled
-	Status *string   `json:"Status,omitempty" xml:"Status,omitempty"`
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The zone IDs. Array length: 1 to 10.
+	//
+	// example:
+	//
+	// ["cn-hangzhou-h"]
 	ZoneId []*string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty" type:"Repeated"`
 }
 
