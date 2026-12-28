@@ -17756,7 +17756,7 @@ func (client *Client) SetWebAuthnConfigurationWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Disassociates the TOTP from a specified user.
+// Unbinds the TOTP of a specified user.
 //
 // @param request - UnbindTotpAuthenticatorRequest
 //
@@ -17773,6 +17773,10 @@ func (client *Client) UnbindTotpAuthenticatorWithContext(ctx context.Context, re
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.InstanceId) {
 		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.TotpAuthenticatorId) {
+		query["TotpAuthenticatorId"] = request.TotpAuthenticatorId
 	}
 
 	if !dara.IsNil(request.UserId) {
