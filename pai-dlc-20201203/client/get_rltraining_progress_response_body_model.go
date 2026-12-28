@@ -69,15 +69,15 @@ type GetRLTrainingProgressResponseBody struct {
 	// if can be null:
 	// true
 	Eval *RLProgressEval `json:"Eval,omitempty" xml:"Eval,omitempty"`
-	// The fatal errors. Up to 5 errors are included, and sandbox business noise is excluded.
+	// The fatal errors. A maximum of 5 errors are returned, and sandbox business noise is excluded.
 	Fatal []*RLProgressFatal `json:"Fatal,omitempty" xml:"Fatal,omitempty" type:"Repeated"`
-	// Indicates whether master-0 has logs within the window. If the value is false, other fields use default values.
+	// Indicates whether master-0 has logs within the query window. If the value is false, other fields use default values.
 	//
 	// example:
 	//
 	// true
 	Found *bool `json:"Found,omitempty" xml:"Found,omitempty"`
-	// Indicates whether no fatal errors are found. If Fatal is empty, the value is true.
+	// Indicates whether no fatal errors are found. The value is true if the Fatal field is empty.
 	//
 	// example:
 	//
@@ -118,13 +118,13 @@ type GetRLTrainingProgressResponseBody struct {
 	// if can be null:
 	// true
 	Rollout *RLProgressRollout `json:"Rollout,omitempty" xml:"Rollout,omitempty"`
-	// The current server time in UNIX seconds, used by the frontend to calculate the time since the last log.
+	// The current server time in UNIX seconds, used by the frontend to calculate the time elapsed since the last log.
 	//
 	// example:
 	//
 	// 1787475398
 	ServerNow *int64 `json:"ServerNow,omitempty" xml:"ServerNow,omitempty"`
-	// The soft alerts for slow inference. Up to 20 details are included.
+	// The soft alerts for slow inference. A maximum of 20 details are returned.
 	//
 	// if can be null:
 	// true
@@ -138,7 +138,7 @@ type GetRLTrainingProgressResponseBody struct {
 	//
 	// [{\"Index\": \"Group0-Stage0\", \"StageInfo\": {\"Status\": \"FAIL\", \"EndTime\": 0, \"Jobs\": [{\"Id\": 477917255}], \"Name\": u\"\u9636\u6bb51\", \"StartTime\": 1784858533000}, \"Name\": u\"\u9636\u6bb51\"}]
 	Stages *RLProgressStages `json:"Stages,omitempty" xml:"Stages,omitempty"`
-	// The step progress. Pace is calculated based on the difference between two adjacent step markers. ETA = (Total - Current) × Pace.
+	// The step progress. Pace is calculated by the difference between two adjacent step markers. ETA = (Total - Current) × Pace.
 	//
 	// if can be null:
 	// true
@@ -159,7 +159,7 @@ type GetRLTrainingProgressResponseBody struct {
 	//
 	// disagg
 	TrainMode *string `json:"TrainMode,omitempty" xml:"TrainMode,omitempty"`
-	// The internal status of the trainer, such as mini-batch, micro-batch, or parameter synchronization.
+	// The internal status of the trainer, including mini-batch, micro-batch, and parameter synchronization.
 	//
 	// if can be null:
 	// true

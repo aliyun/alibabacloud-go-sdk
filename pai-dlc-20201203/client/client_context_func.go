@@ -320,7 +320,7 @@ func (client *Client) CreateRayHistoryServerWithContext(ctx context.Context, req
 //
 // - This API operation sends a specific signal to one or more pods of a specified job.
 //
-// - After the signal is sent, the API immediately returns a `SignalId`. The actual signal delivery is processed by a background worker.
+// - After the signal is sent, the API operation immediately returns a `SignalId`. The actual signal delivery is processed by background workers.
 //
 // - You can query the signal status by calling the `GetSignal` or `ListSignals` operation.
 //
@@ -965,9 +965,9 @@ func (client *Client) GetJobPagedEventsWithContext(ctx context.Context, JobId *s
 //
 // Description:
 //
-// Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+// Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
 //
-//	Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
+//	Notice: The total length of parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - GetJobPagedLogsRequest
 //
@@ -1314,7 +1314,7 @@ func (client *Client) GetPodContextEventsWithContext(ctx context.Context, JobId 
 
 // Summary:
 //
-// Queries the context logs of a specific log entry.
+// Queries the context logs of a specified log entry.
 //
 // @param request - GetPodContextLogsRequest
 //
@@ -1578,7 +1578,7 @@ func (client *Client) GetPodPagedEventsWithContext(ctx context.Context, JobId *s
 
 // Summary:
 //
-// Retrieves paginated logs for a specified pod.
+// Retrieves a segment of logs for a specified pod in a paginated manner.
 //
 // @param request - GetPodPagedLogsRequest
 //
@@ -1665,11 +1665,11 @@ func (client *Client) GetPodPagedLogsWithContext(ctx context.Context, JobId *str
 
 // Summary:
 //
-// Retrieves the RL trajectory flow analysis of a DLC job.
+// Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.
 //
 // Description:
 //
-// Retrieves the RL trajectory flow analysis of a DLC job.
+// Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.
 //
 // @param request - GetRLFlowAnalysisRequest
 //
@@ -1692,6 +1692,10 @@ func (client *Client) GetRLFlowAnalysisWithContext(ctx context.Context, JobId *s
 
 	if !dara.IsNil(request.StartTime) {
 		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.TrajectoryKind) {
+		query["TrajectoryKind"] = request.TrajectoryKind
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -1779,11 +1783,11 @@ func (client *Client) GetRLLogContextWithContext(ctx context.Context, JobId *str
 
 // Summary:
 //
-// Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+// Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
 //
 // Description:
 //
-// Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+// Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
 //
 // @param request - GetRLSampleRequest
 //
@@ -1842,7 +1846,7 @@ func (client *Client) GetRLSampleWithContext(ctx context.Context, JobId *string,
 
 // Summary:
 //
-// Retrieves the RL training progress of a DLC job.
+// Retrieves the reinforcement learning (RL) training progress of a Deep Learning Containers (DLC) job.
 //
 // Description:
 //
@@ -2066,7 +2070,7 @@ func (client *Client) GetRayHistoryServerWithContext(ctx context.Context, RayHis
 //
 // ## Request description
 //
-// You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.
+// This API allows you to retrieve the details of a signal specified by `JobId` and `SignalId`, including the signal status and delivery scope. Note that the returned result no longer contains the raw result structure for each pod. Instead, it uses the `Status`, `Reason`, and `Message` fields to indicate the overall signal processing status.
 //
 // @param request - GetSignalRequest
 //
@@ -2526,7 +2530,7 @@ func (client *Client) ListJobTemplatesWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
+// Queries a list of jobs with support for pagination, sorting, and conditional filtering.
 //
 // @param tmpReq - ListJobsRequest
 //
@@ -2760,6 +2764,10 @@ func (client *Client) ListRLSamplesWithContext(ctx context.Context, JobId *strin
 		query["StartTime"] = request.StartTime
 	}
 
+	if !dara.IsNil(request.TrajectoryKind) {
+		query["TrajectoryKind"] = request.TrajectoryKind
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Headers: headers,
 		Query:   openapiutil.Query(query),
@@ -2786,11 +2794,11 @@ func (client *Client) ListRLSamplesWithContext(ctx context.Context, JobId *strin
 
 // Summary:
 //
-// Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+// Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.
 //
 // Description:
 //
-// Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+// Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.
 //
 // @param request - ListRLTrajectoriesRequest
 //
@@ -2968,13 +2976,13 @@ func (client *Client) ListRayHistoryServersWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries all signal records for a specified job.
+// Queries all signal records of a specified job.
 //
 // Description:
 //
-// ## Request description
+// ## Operation description
 //
-// You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.
+// You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can also use query parameters to further filter or sort the results.
 //
 // @param request - ListSignalsRequest
 //
@@ -3154,6 +3162,57 @@ func (client *Client) ListTensorboardsWithContext(ctx context.Context, request *
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListTensorboardsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Restarts a DLC job in place.
+//
+// @param request - RestartJobRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RestartJobResponse
+func (client *Client) RestartJobWithContext(ctx context.Context, request *RestartJobRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RestartJobResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.JobId) {
+		body["JobId"] = request.JobId
+	}
+
+	if !dara.IsNil(request.Reason) {
+		body["Reason"] = request.Reason
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RestartJob"),
+		Version:     dara.String("2020-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/restart"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RestartJobResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -3432,11 +3491,11 @@ func (client *Client) StopTensorboardWithContext(ctx context.Context, Tensorboar
 
 // Summary:
 //
-// Adds tags to resources.
+// Creates and attaches tags to resources.
 //
 // Description:
 //
-// Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
+// Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
 //
 // @param request - TagResourcesRequest
 //
@@ -3495,7 +3554,7 @@ func (client *Client) TagResourcesWithContext(ctx context.Context, request *TagR
 
 // Summary:
 //
-// Disassociates tags from the specified resources.
+// Removes tags from a specified list of resources.
 //
 // @param tmpReq - UntagResourcesRequest
 //

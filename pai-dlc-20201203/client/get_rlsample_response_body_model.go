@@ -50,7 +50,7 @@ type GetRLSampleResponseBody struct {
 	//
 	// 14
 	SampleIndex *string `json:"SampleIndex,omitempty" xml:"SampleIndex,omitempty"`
-	// The total number of returned events.
+	// The number of returned events.
 	//
 	// example:
 	//

@@ -22,19 +22,19 @@ type iListRLTrajectoriesRequest interface {
 }
 
 type ListRLTrajectoriesRequest struct {
-	// The end time of the query window in UTC RFC3339 format. Default value: the current time.
+	// The end time of the query window in UTC RFC3339 format. Default value: now.
 	//
 	// example:
 	//
 	// 2026-08-07T00:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The page number. Pages start from 1. This parameter must be specified together with PageSize. If neither is specified, the default values PageNumber=1 and PageSize=10 are used.
+	// The page number, starting from 1. This parameter must be provided together with PageSize. If neither is provided, the default pagination settings are used: PageNumber=1 and PageSize=10.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Maximum value: 1000. This parameter must be specified together with PageNumber. If neither is specified, the default value 10 is used.
+	// The number of entries per page. Maximum value: 1000. This parameter must be provided together with PageNumber. If neither is provided, the default value is 10.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type ListRLTrajectoriesRequest struct {
 	//
 	// 3afcfbdf-3956-4ab2-b9cb-f9c204b8fc9c
 	PromptUid *string `json:"PromptUid,omitempty" xml:"PromptUid,omitempty"`
-	// The start time of the query window in UTC RFC3339 format. Default value: EndTime minus 7 days.
+	// The start time of the query window in UTC RFC3339 format. Default value: EndTime-7d.
 	//
 	// example:
 	//

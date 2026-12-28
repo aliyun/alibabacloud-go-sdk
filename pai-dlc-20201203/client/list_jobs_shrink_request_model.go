@@ -108,13 +108,13 @@ type ListJobsShrinkRequest struct {
 	//
 	// local
 	Caller *string `json:"Caller,omitempty" xml:"Caller,omitempty"`
-	// The keyword used for full text search in the node description.
+	// The keyword used for full-text search in the job description.
 	//
 	// example:
 	//
 	// This is a training job
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the job. Supports fuzzy match. The match is case-insensitive and does not support wildcards. For example, if you enter test, it matches test-job1, job-test, job-test2, or job-Test, but does not match job-t1. Default value: empty, which indicates any job name.
+	// The job name. Supports fuzzy match. The match is case-insensitive and does not support wildcards. For example, if you enter test, it can match test-job1, job-test, job-test2, or job-Test, but cannot match job-t1. Default value: empty, which indicates any job name.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type ListJobsShrinkRequest struct {
 	//
 	// wildcard
 	DisplayNameSearchMode *string `json:"DisplayNameSearchMode,omitempty" xml:"DisplayNameSearchMode,omitempty"`
-	// Specifies whether to filter jobs that run on specified nodes.
+	// Filters jobs based on whether they are configured to run on specified nodes.
 	//
 	// example:
 	//
@@ -144,7 +144,7 @@ type ListJobsShrinkRequest struct {
 	//
 	// false
 	FromAllWorkspaces *bool `json:"FromAllWorkspaces,omitempty" xml:"FromAllWorkspaces,omitempty"`
-	// Retrieves by using a full-text index in the image (images) field. Supports Chinese and English tokenization.
+	// Performs a full-text search in the image (images) field. Chinese and English tokenization is supported.
 	//
 	// example:
 	//
@@ -162,7 +162,7 @@ type ListJobsShrinkRequest struct {
 	//
 	// dlc123abc
 	JobIds *string `json:"JobIds,omitempty" xml:"JobIds,omitempty"`
-	// The type of the job. Default value: empty, which indicates all types. Valid values:
+	// The job type. Default value: empty, which indicates all types. Valid values:
 	//
 	// - TFJob
 	//
@@ -178,7 +178,7 @@ type ListJobsShrinkRequest struct {
 	//
 	// TFJob
 	JobType *string `json:"JobType,omitempty" xml:"JobType,omitempty"`
-	// The name of the field used for numeric range filtering. This parameter must be used together with NumericRangeMin and NumericRangeMax.
+	// The field name for numeric range filtering. This parameter must be used together with NumericRangeMin and NumericRangeMax.
 	//
 	// example:
 	//
@@ -206,27 +206,27 @@ type ListJobsShrinkRequest struct {
 	//
 	// desc
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The information about off-peak resources. Valid values:
+	// The off-peak resource information. Valid values:
 	//
 	// - ForbiddenQuotaOverSold
 	//
 	// - ForceQuotaOverSold
 	//
-	// - AcceptQuotaOverSold-true: true indicates that the job actually used off-peak resources.
+	// - AcceptQuotaOverSold-true (true indicates that the job actually used off-peak resources)
 	//
-	// - AcceptQuotaOverSold-false: false indicates that the job actually used guaranteed resources.
+	// - AcceptQuotaOverSold-false (false indicates that the job actually used guaranteed resources)
 	//
 	// example:
 	//
 	// ForbiddenQuotaOverSold
 	OversoldInfo *string `json:"OversoldInfo,omitempty" xml:"OversoldInfo,omitempty"`
-	// The page number to return in a paged query. Pages start from 1. Default value: 1.
+	// The page number for the paging query. The starting value is 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of jobs to return on each page.
+	// The number of jobs to return per page.
 	//
 	// example:
 	//
@@ -244,13 +244,13 @@ type ListJobsShrinkRequest struct {
 	//
 	// PostPaid
 	PaymentType *string `json:"PaymentType,omitempty" xml:"PaymentType,omitempty"`
-	// The pipeline ID used to filter jobs.
+	// Filters jobs created by the specified pipeline ID.
 	//
 	// example:
 	//
 	// flow-*******
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// Retrieves by using a full-text index in the node failed reason (reason) field. Supports Chinese and English tokenization.
+	// Performs a full-text search in the job failure reason (reason) field. Chinese and English tokenization is supported.
 	//
 	// example:
 	//
@@ -262,13 +262,13 @@ type ListJobsShrinkRequest struct {
 	//
 	// r*****
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The list of resource IDs used to filter jobs.
+	// Filters jobs by the list of resource IDs.
 	//
 	// example:
 	//
 	// r1,r2
 	ResourceIds *string `json:"ResourceIds,omitempty" xml:"ResourceIds,omitempty"`
-	// The name of the resource quota used to filter the job list. Supports fuzzy match. Wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.
+	// Filters the job list by the resource quota name. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.
 	//
 	// example:
 	//
@@ -308,7 +308,7 @@ type ListJobsShrinkRequest struct {
 	//
 	// - Queuing
 	//
-	// - Bidding (currently only for Lingjun spot jobs)
+	// - Bidding (currently only applicable to Lingjun spot jobs)
 	//
 	// - EnvPreparing
 	//
@@ -340,31 +340,31 @@ type ListJobsShrinkRequest struct {
 	//
 	// {"app":"recommandation"}
 	TagsShrink *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// The template ID used to filter jobs created by the specified template.
+	// The template ID, used to filter jobs created by the specified template.
 	//
 	// example:
 	//
 	// tmlabc123
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The time field used for StartTime and EndTime filtering. Default value: the creation time.
+	// Specifies the time field used for StartTime and EndTime filtering. Default value: creation time.
 	//
 	// example:
 	//
 	// GmtFinishTime
 	TimeRangeField *string `json:"TimeRangeField,omitempty" xml:"TimeRangeField,omitempty"`
-	// Retrieves by using a full-text index in the user command (user_command) field. Supports Chinese and English tokenization.
+	// Performs a full-text search in the user command (user_command) field. Chinese and English tokenization is supported.
 	//
 	// example:
 	//
 	// python train.py
 	UserCommandSearch *string `json:"UserCommandSearch,omitempty" xml:"UserCommandSearch,omitempty"`
-	// The user ID of the job submitter used to filter the job list.
+	// Filters the job list by the user ID of the job submitter.
 	//
 	// example:
 	//
 	// 20**************
 	UserIdForFilter *string `json:"UserIdForFilter,omitempty" xml:"UserIdForFilter,omitempty"`
-	// The username of the job submitter used to filter the job list. Supports fuzzy match. Wildcards are not supported. Default value: empty, which indicates that the username is not filtered.
+	// Filters the job list by the username of the job submitter. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the username is not filtered.
 	//
 	// example:
 	//

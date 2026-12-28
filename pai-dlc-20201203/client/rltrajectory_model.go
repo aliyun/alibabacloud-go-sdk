@@ -20,31 +20,25 @@ type iRLTrajectory interface {
 }
 
 type RLTrajectory struct {
-	// The latest event millisecond UNIX timestamp.
+	// The timestamp of the latest event in milliseconds.
 	//
 	// example:
 	//
 	// 1787293215480
 	LatestTimestampMs *int64 `json:"LatestTimestampMs,omitempty" xml:"LatestTimestampMs,omitempty"`
-	// The trajectory ordinal number.
+	// The trajectory index.
 	//
 	// example:
 	//
 	// 2
 	SampleIndex *string `json:"SampleIndex,omitempty" xml:"SampleIndex,omitempty"`
-	// The desired state. Valid values:
-	//
-	// - trained: Training is complete.
-	//
-	// - Empty string: In progress.
-	//
-	// The current frame does not perform oversampling, so discarded and cancelled do not occur.
+	// A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates a discarded trajectory, and cancelled indicates a canceled trajectory. An empty string indicates that the terminal state is not yet recorded.
 	//
 	// example:
 	//
 	// trained
 	TerminalState *string `json:"TerminalState,omitempty" xml:"TerminalState,omitempty"`
-	// The number of trace rows.
+	// The number of trace lines.
 	//
 	// example:
 	//

@@ -20,11 +20,11 @@ type iUntagResourcesRequest interface {
 }
 
 type UntagResourcesRequest struct {
-	// Specifies whether to disassociate all tags from the instance. Valid values:
+	// Specifies whether to remove all tags from the instance. Valid values:
 	//
-	// - true: Disassociates all tags from the instance.
+	// - true: Removes all tags from the instance.
 	//
-	// - false: Does not disassociate all tags from the instance.
+	// - false: Does not remove all tags from the instance.
 	//
 	// Default value: false.
 	//
@@ -32,7 +32,7 @@ type UntagResourcesRequest struct {
 	//
 	// false
 	All *string `json:"All,omitempty" xml:"All,omitempty"`
-	// The resource IDs. A maximum of 50 items are supported.
+	// The IDs of the resources. A maximum of 50 sub-items are supported.
 	//
 	// This parameter is required.
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
@@ -44,7 +44,7 @@ type UntagResourcesRequest struct {
 	//
 	// Job
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tag keys. A maximum of 20 items are supported.
+	// The tag keys. A maximum of 20 sub-items are supported.
 	TagKey []*string `json:"TagKey,omitempty" xml:"TagKey,omitempty" type:"Repeated"`
 }
 

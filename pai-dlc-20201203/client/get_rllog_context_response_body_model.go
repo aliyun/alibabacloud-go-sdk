@@ -24,7 +24,7 @@ type iGetRLLogContextResponseBody interface {
 }
 
 type GetRLLogContextResponseBody struct {
-	// The index of the anchor line in Lines. This value is empty if the fallback path does not match the anchor line, and Lines contains all lines in the window.
+	// The index of the anchor line in Lines. This value is empty if the fallback path does not match the anchor line, in which case Lines contains all lines in the window.
 	//
 	// example:
 	//
@@ -36,9 +36,9 @@ type GetRLLogContextResponseBody struct {
 	//
 	// dlc-20210126170216-xxxxxxxx
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The context log lines in ascending order of time.
+	// The context lines in ascending order of time.
 	Lines []*RLLogContextLine `json:"Lines,omitempty" xml:"Lines,omitempty" type:"Repeated"`
-	// The log location mode, which can be agent_collect_time for the exact path or raw_time_cluster for the fallback path.
+	// The log location method, which can be agent_collect_time for the exact path or raw_time_cluster for the fallback path.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type GetRLLogContextResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the number of raw lines in the fallback path reaches the upper limit of 5,000.
+	// Specifies whether the number of original lines in the fallback path has reached the upper limit of 5,000.
 	//
 	// example:
 	//

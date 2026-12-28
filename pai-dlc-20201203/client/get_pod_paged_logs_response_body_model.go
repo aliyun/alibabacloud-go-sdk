@@ -44,7 +44,7 @@ type GetPodPagedLogsResponseBody struct {
 	//
 	// pytorch
 	Container *string `json:"Container,omitempty" xml:"Container,omitempty"`
-	// The information about the containers that may be involved in the node.
+	// The container information associated with the node.
 	ContainerInfo *ContainerInfo `json:"ContainerInfo,omitempty" xml:"ContainerInfo,omitempty"`
 	// The end time of the current log query. The time is in UTC.
 	//
@@ -64,7 +64,7 @@ type GetPodPagedLogsResponseBody struct {
 	//
 	// 109
 	LatestLogOffset *int32 `json:"LatestLogOffset,omitempty" xml:"LatestLogOffset,omitempty"`
-	// The list of DLC job logs returned in the current query.
+	// The list of DLC job logs returned in this query.
 	Logs []*LogInfo `json:"Logs,omitempty" xml:"Logs,omitempty" type:"Repeated"`
 	// The number of log lines returned in the current query.
 	//
@@ -72,7 +72,7 @@ type GetPodPagedLogsResponseBody struct {
 	//
 	// 100
 	MaxLines *int32 `json:"MaxLines,omitempty" xml:"MaxLines,omitempty"`
-	// The ID of the task node to which the queried logs belong.
+	// The ID of the task node to which the logs to be queried belong.
 	//
 	// example:
 	//
@@ -80,17 +80,17 @@ type GetPodPagedLogsResponseBody struct {
 	PodId *string `json:"PodId,omitempty" xml:"PodId,omitempty"`
 	// The list of requested pod UIDs.
 	PodUids []*string `json:"PodUids,omitempty" xml:"PodUids,omitempty" type:"Repeated"`
-	// The request ID used for troubleshooting and diagnostics.
+	// The request ID, which is used for troubleshooting and diagnostics.
 	//
 	// example:
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Specifies whether the logs are sorted in descending order. Valid values:
+	// Indicates whether the logs are sorted in descending order. Valid values:
 	//
-	// - **true**: The logs are sorted in descending order.
+	//   - **true**: The logs are sorted in descending order.
 	//
-	// - **false**: The logs are sorted in ascending order.
+	//   - **false**: The logs are sorted in ascending order.
 	Reverse *bool `json:"Reverse,omitempty" xml:"Reverse,omitempty"`
 	// The start time of the current log query. The time is in UTC.
 	//

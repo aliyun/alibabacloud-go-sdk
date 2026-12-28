@@ -9,6 +9,8 @@ type iGetRLFlowAnalysisResponseBody interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetEvalOnly(v bool) *GetRLFlowAnalysisResponseBody
+	GetEvalOnly() *bool
 	SetFound(v bool) *GetRLFlowAnalysisResponseBody
 	GetFound() *bool
 	SetFunnel(v []*RLFlowFunnelStage) *GetRLFlowAnalysisResponseBody
@@ -42,13 +44,19 @@ type iGetRLFlowAnalysisResponseBody interface {
 }
 
 type GetRLFlowAnalysisResponseBody struct {
-	// Indicates whether trajectory data exists within the query window.
+	// Indicates whether the result uses the evaluation process. If TrajectoryKind is set to eval, this parameter is true even if no matching trajectories are found. If TrajectoryKind is omitted or left empty, this parameter is true only when the query window contains only evaluation trajectories.
+	//
+	// example:
+	//
+	// true
+	EvalOnly *bool `json:"EvalOnly,omitempty" xml:"EvalOnly,omitempty"`
+	// Indicates whether trajectory data exists within the window.
 	//
 	// example:
 	//
 	// true
 	Found *bool `json:"Found,omitempty" xml:"Found,omitempty"`
-	// The 6-level funnel: traj → dispatch → run → push → selected → trained.
+	// The trajectory flow funnel with six levels: traj, dispatch, run, push, selected, and trained.
 	Funnel []*RLFlowFunnelStage `json:"Funnel,omitempty" xml:"Funnel,omitempty" type:"Repeated"`
 	// The count of in-flight trajectories by milestone, sorted by Count in descending order.
 	InflightByMilestone []*RLFlowMilestoneCount `json:"InflightByMilestone,omitempty" xml:"InflightByMilestone,omitempty" type:"Repeated"`
@@ -58,7 +66,7 @@ type GetRLFlowAnalysisResponseBody struct {
 	//
 	// dlc-20210126170216-xxxxxxx
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The offset of the Megatron global_step relative to the FORM_BATCH batch_id. Valid values: 0 or 1.
+	// The offset of the Megatron global_step relative to the FORM_BATCH batch_id. Valid values: 0 and 1.
 	//
 	// example:
 	//
@@ -81,7 +89,7 @@ type GetRLFlowAnalysisResponseBody struct {
 	// if can be null:
 	// true
 	Sankey *RLFlowSankey `json:"Sankey,omitempty" xml:"Sankey,omitempty"`
-	// The time source of steps. A value of progress indicates that the time is extracted from the step markers in the task logs. A value of trace indicates that the time is grouped by global_step in the trace. An empty value indicates that no step data is available.
+	// The time source for steps. A value of progress indicates that the time is obtained from the step markers in the node logs. A value of trace indicates that the time is aligned with the global_step in the trace. An empty value indicates that no step data is available.
 	//
 	// example:
 	//
@@ -89,7 +97,7 @@ type GetRLFlowAnalysisResponseBody struct {
 	StepSource *string `json:"StepSource,omitempty" xml:"StepSource,omitempty"`
 	// The step production-consumption view.
 	Steps []*RLFlowStep `json:"Steps,omitempty" xml:"Steps,omitempty" type:"Repeated"`
-	// The top 100 in-flight stuck points, sorted by IdleSec in descending order.
+	// The top 100 in-flight bottlenecks sorted by IdleSec in descending order.
 	Stuck []*RLFlowStuckItem `json:"Stuck,omitempty" xml:"Stuck,omitempty" type:"Repeated"`
 	// The total statistics.
 	//
@@ -100,9 +108,9 @@ type GetRLFlowAnalysisResponseBody struct {
 	//
 	// {\"Sampled\": 0, \"Uids\": 0, \"Inflight\": 0, \"Trained\": 0, \"Trajs\": 0, \"Rewarded\": 0}
 	Totals *RLFlowTotals `json:"Totals,omitempty" xml:"Totals,omitempty"`
-	// The percentile statistics for the duration in seconds of 8 stages.
+	// The percentile statistics for the duration in seconds of eight stages.
 	Transitions []*RLFlowTransition `json:"Transitions,omitempty" xml:"Transitions,omitempty" type:"Repeated"`
-	// The distribution of generation turns.
+	// The generation turn distribution.
 	//
 	// if can be null:
 	// true
@@ -128,6 +136,10 @@ func (s GetRLFlowAnalysisResponseBody) String() string {
 
 func (s GetRLFlowAnalysisResponseBody) GoString() string {
 	return s.String()
+}
+
+func (s *GetRLFlowAnalysisResponseBody) GetEvalOnly() *bool {
+	return s.EvalOnly
 }
 
 func (s *GetRLFlowAnalysisResponseBody) GetFound() *bool {
@@ -188,6 +200,11 @@ func (s *GetRLFlowAnalysisResponseBody) GetTurns() *RLFlowTurns {
 
 func (s *GetRLFlowAnalysisResponseBody) GetWaste() *RLFlowWaste {
 	return s.Waste
+}
+
+func (s *GetRLFlowAnalysisResponseBody) SetEvalOnly(v bool) *GetRLFlowAnalysisResponseBody {
+	s.EvalOnly = &v
+	return s
 }
 
 func (s *GetRLFlowAnalysisResponseBody) SetFound(v bool) *GetRLFlowAnalysisResponseBody {

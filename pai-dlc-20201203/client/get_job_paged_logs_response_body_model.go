@@ -36,9 +36,9 @@ type iGetJobPagedLogsResponseBody interface {
 }
 
 type GetJobPagedLogsResponseBody struct {
-	// The information about the containers that may be associated with the node.
+	// The information about containers that may be associated with the node.
 	ContainerInfo *ContainerInfo `json:"ContainerInfo,omitempty" xml:"ContainerInfo,omitempty"`
-	// The names of the containers whose logs are filtered. Separate multiple container names with commas (,).
+	// The names of the containers used to filter logs. Separate multiple container names with commas (,).
 	//
 	// example:
 	//
@@ -72,17 +72,17 @@ type GetJobPagedLogsResponseBody struct {
 	MaxLines *int32 `json:"MaxLines,omitempty" xml:"MaxLines,omitempty"`
 	// The list of requested pod IDs.
 	Pods []*string `json:"Pods,omitempty" xml:"Pods,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The ID of the request, which is used for diagnostics and troubleshooting.
 	//
 	// example:
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Specifies whether the logs are sorted in descending order. Valid values:
+	// Indicates whether the logs are sorted in descending order. Valid values:
 	//
-	// - **true**: The logs are sorted in descending order.
+	//   - **true**: The logs are sorted in descending order.
 	//
-	// - **false**: The logs are sorted in ascending order.
+	//   - **false**: The logs are sorted in ascending order.
 	//
 	// example:
 	//

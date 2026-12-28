@@ -32,13 +32,13 @@ type ListRLTrajectoriesResponseBody struct {
 	//
 	// dlc********
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The effective page number. If pagination parameters are not specified, the default value 1 is used.
+	// The effective page number. If pagination parameters are not provided, the default value 1 is used.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The effective number of entries per page. If pagination parameters are not specified, the default value 10 is used.
+	// The effective number of entries per page. If pagination parameters are not provided, the default value 10 is used.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type ListRLTrajectoriesResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of trajectories under the UID before pagination. This is an exact value, unless Truncated is true, in which case it represents a lower bound.
+	// The total number of trajectories under the specified UID before pagination. This is an exact value and represents a lower bound only when Truncated is true.
 	//
 	// example:
 	//

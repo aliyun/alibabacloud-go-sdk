@@ -20,7 +20,7 @@ type iGetRLTrajectoryRequest interface {
 }
 
 type GetRLTrajectoryRequest struct {
-	// The end time of the query window in UTC RFC 3339 format. Default value: now.
+	// The end time of the query window in UTC RFC 3339 format. Default value: the current time.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type GetRLTrajectoryRequest struct {
 	//
 	// 14
 	SampleIndex *string `json:"SampleIndex,omitempty" xml:"SampleIndex,omitempty"`
-	// The start time of the query window in UTC RFC 3339 format. Default value: EndTime-7d.
+	// The start time of the query window in UTC RFC 3339 format. Default value: 7 days before the end time.
 	//
 	// example:
 	//

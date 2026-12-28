@@ -18,13 +18,13 @@ type iGetRLLogContextRequest interface {
 }
 
 type GetRLLogContextRequest struct {
-	// The text of the anchor log. The fallback path locates the log by prefix matching. This value is from Fatal[].RawMessage.
+	// The text of the anchor log. The fallback path locates the log by prefix matching. This value is obtained from Fatal[].RawMessage.
 	//
 	// example:
 	//
 	// [rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 GiB
 	AnchorMessage *string `json:"AnchorMessage,omitempty" xml:"AnchorMessage,omitempty"`
-	// The timestamp of the anchor log line in UTC RFC3339 format with second precision.
+	// The time of the anchor log line in UTC RFC 3339 format with second precision.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type GetRLLogContextRequest struct {
 	//
 	// 2026-08-05T16:36:55Z
 	AnchorTime *string `json:"AnchorTime,omitempty" xml:"AnchorTime,omitempty"`
-	// The agent_collect_time of the anchor line as a nanosecond string. This value is from Fatal[].CollectNs. If this parameter is provided, the exact path is used.
+	// The agent_collect_time of the anchor line as a nanosecond string. This value is obtained from Fatal[].CollectNs. If provided, the exact path is used.
 	//
 	// example:
 	//

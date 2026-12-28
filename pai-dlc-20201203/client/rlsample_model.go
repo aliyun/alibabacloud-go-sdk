@@ -40,13 +40,13 @@ type RLSample struct {
 	//
 	// TRAIN_UPDATE
 	LatestStage *string `json:"LatestStage,omitempty" xml:"LatestStage,omitempty"`
-	// The latest sample_status.
+	// The latest sample status.
 	//
 	// example:
 	//
 	// COMPLETE
 	LatestStatus *string `json:"LatestStatus,omitempty" xml:"LatestStatus,omitempty"`
-	// The millisecond timestamp of the latest event.
+	// The timestamp of the latest event in milliseconds.
 	//
 	// example:
 	//
@@ -58,19 +58,19 @@ type RLSample struct {
 	//
 	// 321fa56f-e1e5-4eb3-8047-db7a230c9a75
 	PromptUid *string `json:"PromptUid,omitempty" xml:"PromptUid,omitempty"`
-	// The trajectory ordinal number (numeric string).
+	// The trajectory index (numeric string).
 	//
 	// example:
 	//
 	// 2
 	SampleIndex *string `json:"SampleIndex,omitempty" xml:"SampleIndex,omitempty"`
-	// The desired state. Valid values: trained (training completed) and empty string (in progress). The current frame does not perform oversampling, so discarded and cancelled do not occur.
+	// A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates that the trajectory is discarded, and cancelled indicates that the trajectory is canceled. An empty string indicates that the terminal state has not been recorded.
 	//
 	// example:
 	//
 	// trained
 	TerminalState *string `json:"TerminalState,omitempty" xml:"TerminalState,omitempty"`
-	// The number of trace rows for the trajectory, including B/C type allocations.
+	// The number of event records associated with the trajectory.
 	//
 	// example:
 	//
