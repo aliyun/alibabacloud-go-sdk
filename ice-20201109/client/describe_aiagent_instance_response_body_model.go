@@ -64,7 +64,7 @@ func (s *DescribeAIAgentInstanceResponseBody) Validate() error {
 type DescribeAIAgentInstanceResponseBodyInstance struct {
 	// The template configuration of the agent.
 	AgentConfig *AIAgentConfig `json:"AgentConfig,omitempty" xml:"AgentConfig,omitempty"`
-	// The PSTN call details. This parameter may be empty if the call has not ended.
+	// The PSTN call details. This may be empty if the call has not ended.
 	CallInfo *AIAgentCallInfo `json:"CallInfo,omitempty" xml:"CallInfo,omitempty"`
 	// The URL of the call log.
 	//
@@ -78,7 +78,7 @@ type DescribeAIAgentInstanceResponseBodyInstance struct {
 	//
 	// 2025-07-18T06:39:08.000+00:00
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The modification time (UTC).
+	// The update time (UTC).
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type DescribeAIAgentInstanceResponseBodyInstance struct {
 	//
 	// 955535**************
 	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
-	// The status of the agent instance, such as Finished and Executing.
+	// The status of the agent instance, such as Finished or Executing.
 	//
 	// example:
 	//

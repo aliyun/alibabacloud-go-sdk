@@ -32,13 +32,13 @@ type iAddAdInsertionRequest interface {
 }
 
 type AddAdInsertionRequest struct {
-	// Specifies whether to pass through ad markers. Default value: OFF.
+	// Specifies whether ad marker passthrough is enabled. Valid values: ON and OFF. Default value: OFF.
 	//
 	// example:
 	//
 	// ON
 	AdMarkerPassthrough *string `json:"AdMarkerPassthrough,omitempty" xml:"AdMarkerPassthrough,omitempty"`
-	// The URL of the ad decision server. The URL supports the HTTP and HTTPS protocols. It can be up to 2,048 characters in length.
+	// The ad decision server URL. It supports the HTTP and HTTPS protocols and can be up to 2,048 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -46,25 +46,25 @@ type AddAdInsertionRequest struct {
 	//
 	// http://ads.com/ad1?param1=[palyer_params.p1]
 	AdsUrl *string `json:"AdsUrl,omitempty" xml:"AdsUrl,omitempty"`
-	// The CDN prefix for ad segments. The URL supports the HTTP and HTTPS protocols. It can be up to 512 characters in length.
+	// The CDN prefix for ad segments. It supports the HTTP and HTTPS protocols and can be up to 512 characters in length.
 	//
 	// example:
 	//
 	// http://cdn.com/
 	CdnAdSegmentUrlPrefix *string `json:"CdnAdSegmentUrlPrefix,omitempty" xml:"CdnAdSegmentUrlPrefix,omitempty"`
-	// The CDN prefix for video content segments. The URL supports the HTTP and HTTPS protocols. It can be up to 512 characters in length.
+	// The CDN prefix for video content segments. It supports the HTTP and HTTPS protocols and can be up to 512 characters in length.
 	//
 	// example:
 	//
 	// http://cdn.com/
 	CdnContentSegmentUrlPrefix *string `json:"CdnContentSegmentUrlPrefix,omitempty" xml:"CdnContentSegmentUrlPrefix,omitempty"`
-	// The client token that is used to ensure idempotence. The token must be unique for each request to prevent duplicate submissions. It can be up to 200 characters in length.
+	// The client token that is used to ensure idempotency. Each submission must use a unique token to prevent duplicate form submissions. It can be up to 200 characters in length.
 	//
 	// example:
 	//
 	// ****0311a423d11a5f7dee713535****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The dynamic configuration aliases. The value is a JSON string. You can add up to 20 player_params.{name} entries. The name part can be up to 150 characters in length. Under each player_params.xxx, you can add up to 50 key-value pairs. The key can be up to 150 characters in length, and the value can be up to 500 characters in length. Example:
+	// The dynamic configuration aliases. This parameter is a JSON string. You can add up to 20 player_params.{name} entries. The name part can be up to 150 characters in length. Under each player_params.xxx, you can add up to 50 key-value pairs. The key can be up to 150 characters in length, and the value can be up to 500 characters in length. Example:
 	//
 	// {
 	//
@@ -80,7 +80,7 @@ type AddAdInsertionRequest struct {
 	//
 	// { "player_params.p1": { "1": "abc" } }
 	ConfigAliases *string `json:"ConfigAliases,omitempty" xml:"ConfigAliases,omitempty"`
-	// The prefix of the content URL. The URL supports the HTTP and HTTPS protocols. It can be up to 512 characters in length.
+	// The content URL prefix. It supports the HTTP and HTTPS protocols and can be up to 512 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -88,7 +88,7 @@ type AddAdInsertionRequest struct {
 	//
 	// https://source.com/
 	ContentUrlPrefix *string `json:"ContentUrlPrefix,omitempty" xml:"ContentUrlPrefix,omitempty"`
-	// The name of the configuration. The name must be unique within the same account. It can be up to 128 characters in length and must match the regular expression [A-Za-z0-9_-]+.
+	// The configuration name. The name must be unique within the same account. It can be up to 128 characters in length and can contain only letters, digits, underscores (_), and hyphens (-).
 	//
 	// This parameter is required.
 	//
@@ -96,13 +96,13 @@ type AddAdInsertionRequest struct {
 	//
 	// my_ad
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The personalization threshold. Unit: seconds. Default value: 8.
+	// The personalization configuration threshold. Unit: seconds. Default value: 8.
 	//
 	// example:
 	//
 	// 5
 	PersonalizationThreshold *int32 `json:"PersonalizationThreshold,omitempty" xml:"PersonalizationThreshold,omitempty"`
-	// The URL of the slate ad. The URL supports the HTTP and HTTPS protocols and only MP4 files (.mp4). It can be up to 2,048 characters in length.
+	// The slate ad URL. It supports the HTTP and HTTPS protocols and only MP4 files (.mp4). It can be up to 2,048 characters in length.
 	//
 	// example:
 	//

@@ -26,7 +26,11 @@ type ListCustomizedVoiceJobsResponseBody struct {
 	//
 	// ******3B-0E1A-586A-AC29-742247******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.
+	// Indicates whether the operation is successful. Valid values:
+	//
+	// - true: Successful.
+	//
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -81,7 +85,7 @@ func (s *ListCustomizedVoiceJobsResponseBody) Validate() error {
 type ListCustomizedVoiceJobsResponseBodyData struct {
 	// The list of voice cloning tasks.
 	CustomizedVoiceJobList []*ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList `json:"CustomizedVoiceJobList,omitempty" xml:"CustomizedVoiceJobList,omitempty" type:"Repeated"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -131,7 +135,7 @@ func (s *ListCustomizedVoiceJobsResponseBodyData) Validate() error {
 type ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList struct {
 	// The time when the task was created.
 	//
-	// - The time is in UTC.
+	// - The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -177,15 +181,15 @@ type ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList struct {
 	//
 	// story
 	Scenario *string `json:"Scenario,omitempty" xml:"Scenario,omitempty"`
-	// The task status. Valid values:
+	// The status of the task. Valid values:
 	//
 	// - Initialization: Initialized.
 	//
-	// - AudioDetecting: Audio detection in progress.
+	// - AudioDetecting: Detecting audio.
 	//
-	// - PreTraining: Submitted and pending training.
+	// - PreTraining: Submitted for training and pending.
 	//
-	// - Training: Training in progress.
+	// - Training: Training.
 	//
 	// - Success: Training succeeded.
 	//
@@ -195,11 +199,13 @@ type ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList struct {
 	//
 	// Success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The voice type. Valid values:
+	// The type of the voice. Valid values:
 	//
-	//   - Basic: Basic Edition.
+	// - Basic: Basic Edition.
 	//
-	//   - Standard: Standard Edition.
+	// - Standard: Standard Edition.
+	//
+	// - CosyVoice: CosyVoice Edition.
 	//
 	// example:
 	//

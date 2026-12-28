@@ -36,13 +36,13 @@ type ListAIAgentInstanceRequest struct {
 	//
 	// 2023-01-02T00:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The page number. Default value: 1. Valid values: 1 to 100.
+	// The page number. Valid values: 1 to 100. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Default value: 10. Valid values: 0 to 100.
+	// The number of entries per page. Valid values: 0 to 100. Default value: 10.
 	//
 	// example:
 	//

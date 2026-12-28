@@ -36,43 +36,47 @@ type iChannel interface {
 }
 
 type Channel struct {
-	// Specifies whether to enable access control.
+	// Specifies whether access control is enabled.
 	//
 	// example:
 	//
 	// true
 	AccessPolicy *bool `json:"AccessPolicy,omitempty" xml:"AccessPolicy,omitempty"`
-	// The token for accessing the channel.
+	// The authentication token for channel playback.
+	//
+	// This field takes effect when access control is enabled (AccessPolicy is set to **true**). The token carried in the playback request must exactly match this field. Otherwise, authentication fails. If AccessPolicy is set to **false**, no validation is performed.
+	//
+	// Limits: The value cannot be empty. It supports only uppercase and lowercase letters, digits, and the following characters: - . : + @ = % _. The length cannot exceed 64 characters.
 	//
 	// example:
 	//
-	// xxxxx
+	// token-xxxxx
 	AccessToken *string `json:"AccessToken,omitempty" xml:"AccessToken,omitempty"`
-	// The ARN of the channel.
+	// The ARN of the resource.
 	//
 	// example:
 	//
 	// acs:ims:mediaweaver:<regionId>:<userId>:channel/myChannel
 	Arn *string `json:"Arn,omitempty" xml:"Arn,omitempty"`
-	// The name of the channel.
+	// The channel name.
 	//
 	// example:
 	//
 	// MyChannel
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The tier of the channel.
+	// The channel tier.
 	//
 	// example:
 	//
 	// basic
 	ChannelTier *string `json:"ChannelTier,omitempty" xml:"ChannelTier,omitempty"`
-	// The source location of the filler slate.
+	// The filler source location name.
 	//
 	// example:
 	//
 	// MySourceLocation
 	FillerSourceLocationName *string `json:"FillerSourceLocationName,omitempty" xml:"FillerSourceLocationName,omitempty"`
-	// The source name of the filler slate.
+	// The filler source name.
 	//
 	// example:
 	//
@@ -84,13 +88,13 @@ type Channel struct {
 	//
 	// 2024-01-15T03:44:16Z
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The modification time.
+	// The modification date.
 	//
 	// example:
 	//
 	// 2024-09-01T10:09Z
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The output configurations.
+	// The output configuration list.
 	OutPutConfigList []*ChannelOutPutConfigList `json:"OutPutConfigList,omitempty" xml:"OutPutConfigList,omitempty" type:"Repeated"`
 	// The playback mode.
 	//
@@ -98,7 +102,7 @@ type Channel struct {
 	//
 	// loop
 	PlaybackMode *string `json:"PlaybackMode,omitempty" xml:"PlaybackMode,omitempty"`
-	// The state of the channel.
+	// The channel state.
 	//
 	// example:
 	//
@@ -236,7 +240,7 @@ func (s *Channel) Validate() error {
 }
 
 type ChannelOutPutConfigList struct {
-	// The name of the channel.
+	// The channel name.
 	//
 	// example:
 	//
@@ -266,7 +270,7 @@ type ChannelOutPutConfigList struct {
 	//
 	// https://xxxxx.com/xxx.m3u8
 	PlaybackUrl *string `json:"PlaybackUrl,omitempty" xml:"PlaybackUrl,omitempty"`
-	// The name of the source group.
+	// The source group name.
 	//
 	// example:
 	//

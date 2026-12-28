@@ -4137,6 +4137,50 @@ func (client *Client) DeleteCustomTemplateWithContext(ctx context.Context, reque
 
 // Summary:
 //
+// Deletes a user\\"s custom voice.
+//
+// @param request - DeleteCustomizedVoiceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteCustomizedVoiceResponse
+func (client *Client) DeleteCustomizedVoiceWithContext(ctx context.Context, request *DeleteCustomizedVoiceRequest, runtime *dara.RuntimeOptions) (_result *DeleteCustomizedVoiceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.VoiceId) {
+		query["VoiceId"] = request.VoiceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteCustomizedVoice"),
+		Version:     dara.String("2020-11-09"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteCustomizedVoiceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes a voice cloning task that is not in the "Training" or "Training Succeeded" state.
 //
 // @param request - DeleteCustomizedVoiceJobRequest
@@ -6129,7 +6173,7 @@ func (client *Client) DeleteYikeAssetMediaInfosWithContext(ctx context.Context, 
 //
 // - **Feature description**: This operation queries the details of a specified agent instance.
 //
-// - **Scenarios**: You can call this operation to obtain required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.
+// - **Scenarios**: Call this operation to obtain the required data when you need to monitor or analyze the performance of an agent during a call, or debug the agent configuration.
 //
 // @param request - DescribeAIAgentInstanceRequest
 //
@@ -10691,13 +10735,13 @@ func (client *Client) ListAIAgentDialoguesWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries a list of AI agent instances. You can retrieve all agent instances or those that meet specified conditions.
+// Queries a list of AI agent instances. You can retrieve all instances or filter them based on specified conditions.
 //
 // Description:
 //
-// Queries a list of AI agent instances based on a specified agent ID (`AIAgentId`), an optional time range (`StartTime` and `EndTime`), page size (`PageSize`), and page number (`PageNumber`). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.
+// This operation allows you to query a list of AI agent instances based on a specified agent ID (AIAgentId), and optional time range (StartTime and EndTime), page size (PageSize), and page number (PageNumber). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.
 //
-//	Notice: Default values for pagination parameters: PageSize is 10 and PageNumber is 1.</notice>
+//	Notice: Default values for pagination parameters: PageSize is 10, and PageNumber is 1.
 //
 // @param request - ListAIAgentInstanceRequest
 //
@@ -18711,9 +18755,9 @@ func (client *Client) SubmitCopyrightJobWithContext(ctx context.Context, tmpReq 
 //
 // Description:
 //
-// - During training, you can call the [GetCustomizedVoiceJob - Query a voice cloning job](https://help.aliyun.com/document_detail/2384473.html) operation to check the job completion and training status.
+// - During training, you can call the [GetCustomizedVoiceJob - Query voice cloning jobs](https://help.aliyun.com/document_detail/2384473.html) operation to check whether the current job is completed and obtain information such as the training status.
 //
-// - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit the job, a job ID is returned. The job is not completed immediately and is queued for asynchronous execution in the background. You can call [Query a voice cloning job](https://help.aliyun.com/document_detail/2384473.html) to query the job status and obtain the final result.
+// - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, a job ID is returned. The job is not completed at this point and enters the background queue for asynchronous execution. You can query the job status by calling [Query voice cloning jobs](https://help.aliyun.com/document_detail/2384473.html) to obtain the final result.
 //
 // - Note that each account supports a maximum of 30 cloned voices per region. Quota increases are not supported at this time.
 //

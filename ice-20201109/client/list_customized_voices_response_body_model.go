@@ -18,7 +18,7 @@ type iListCustomizedVoicesResponseBody interface {
 }
 
 type ListCustomizedVoicesResponseBody struct {
-	// The returned result.
+	// The returned data.
 	Data *ListCustomizedVoicesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -85,7 +85,7 @@ func (s *ListCustomizedVoicesResponseBody) Validate() error {
 type ListCustomizedVoicesResponseBodyData struct {
 	// The list of personalized voices.
 	CustomizedVoiceList []*ListCustomizedVoicesResponseBodyDataCustomizedVoiceList `json:"CustomizedVoiceList,omitempty" xml:"CustomizedVoiceList,omitempty" type:"Repeated"`
-	// The total number of entries.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -133,7 +133,7 @@ func (s *ListCustomizedVoicesResponseBodyData) Validate() error {
 }
 
 type ListCustomizedVoicesResponseBodyDataCustomizedVoiceList struct {
-	// The ID of the demo audio media asset.
+	// The media asset ID of the demo audio.
 	//
 	// example:
 	//
@@ -169,9 +169,11 @@ type ListCustomizedVoicesResponseBodyDataCustomizedVoiceList struct {
 	Scenario *string `json:"Scenario,omitempty" xml:"Scenario,omitempty"`
 	// The voice type. Valid values:
 	//
-	//   - Basic: Basic edition.
+	//   - Basic: Basic Edition.
 	//
-	//   - Standard: Standard edition.
+	//   - Standard: Standard Edition.
+	//
+	//   - CosyVoice: CosyVoice Edition.
 	//
 	// example:
 	//

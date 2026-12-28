@@ -62,13 +62,13 @@ func (s *AddAdInsertionResponseBody) Validate() error {
 }
 
 type AddAdInsertionResponseBodyConfig struct {
-	// Indicates whether ad markers are passed through.
+	// Indicates whether ad marker passthrough is enabled.
 	//
 	// example:
 	//
 	// ON
 	AdMarkerPassthrough *string `json:"AdMarkerPassthrough,omitempty" xml:"AdMarkerPassthrough,omitempty"`
-	// The URL of the ad decision server.
+	// The ad decision server URL.
 	//
 	// example:
 	//
@@ -82,19 +82,19 @@ type AddAdInsertionResponseBodyConfig struct {
 	//
 	// { "player_params.p1": { "1": "abc" } }
 	ConfigAliases *string `json:"ConfigAliases,omitempty" xml:"ConfigAliases,omitempty"`
-	// The prefix of the content URL.
+	// The content URL prefix.
 	//
 	// example:
 	//
 	// https://source.com/
 	ContentUrlPrefix *string `json:"ContentUrlPrefix,omitempty" xml:"ContentUrlPrefix,omitempty"`
-	// The time when the configuration was created. The time follows the ISO 8601 standard and is in UTC (ending with Z).
+	// The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2024-06-13T08:26:09Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the configuration was last modified.
+	// The last modified time.
 	//
 	// example:
 	//
@@ -108,13 +108,13 @@ type AddAdInsertionResponseBodyConfig struct {
 	//
 	// my_ad
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The personalization threshold.
+	// The personalization configuration threshold.
 	//
 	// example:
 	//
 	// 5
 	PersonalizationThreshold *int32 `json:"PersonalizationThreshold,omitempty" xml:"PersonalizationThreshold,omitempty"`
-	// The URL of the slate ad.
+	// The slate ad URL.
 	//
 	// example:
 	//
