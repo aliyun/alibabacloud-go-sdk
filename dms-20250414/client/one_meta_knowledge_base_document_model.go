@@ -44,37 +44,37 @@ type OneMetaKnowledgeBaseDocument struct {
 	//
 	// abc
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The number of chunks.
+	// The number of knowledge chunks.
 	//
 	// example:
 	//
 	// 123
 	DocsCount *int32 `json:"DocsCount,omitempty" xml:"DocsCount,omitempty"`
-	// The name of the document loader.
+	// The document loader name.
 	//
 	// example:
 	//
 	// ADBPGLoader
 	DocumentLoaderName *string `json:"DocumentLoaderName,omitempty" xml:"DocumentLoaderName,omitempty"`
-	// The file extension.
+	// The document extension type.
 	//
 	// example:
 	//
 	// md
 	FileExt *string `json:"FileExt,omitempty" xml:"FileExt,omitempty"`
-	// The file size, in bytes.
+	// The document size in bytes.
 	//
 	// example:
 	//
 	// 20307
 	FileSize *int64 `json:"FileSize,omitempty" xml:"FileSize,omitempty"`
-	// When the document was created.
+	// The document creation time.
 	//
 	// example:
 	//
 	// 2026-04-22 22:59:35
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// When the document was last modified.
+	// The document modification time.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type OneMetaKnowledgeBaseDocument struct {
 	//
 	// kb-***
 	KbUuid *string `json:"KbUuid,omitempty" xml:"KbUuid,omitempty"`
-	// Keywords extracted from the document.
+	// The document keywords.
 	//
 	// example:
 	//
@@ -98,29 +98,29 @@ type OneMetaKnowledgeBaseDocument struct {
 	//
 	// test.md
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The document status. Valid values are:
+	// The document status. Valid values:
 	//
-	// - **0**: Complete.
+	// - **0**: The document is parsed.
 	//
-	// - **-1**: Unprocessed.
+	// - **-1**: The document is not parsed.
 	//
-	// - **-2**: Parsing.
+	// - **-2**: The document is being parsed.
 	//
-	// - **-3**: Failed.
+	// - **-3**: The document parsing failed.
 	//
-	// - **-4**: Canceled.
+	// - **-4**: The document parsing is canceled.
 	//
 	// example:
 	//
 	// 0
 	State *int32 `json:"State,omitempty" xml:"State,omitempty"`
-	// The summary of the document.
+	// The document summary.
 	//
 	// example:
 	//
 	// This is a test document.
 	Summary *string `json:"Summary,omitempty" xml:"Summary,omitempty"`
-	// The name of the text splitter.
+	// The document tokenizer name.
 	//
 	// example:
 	//

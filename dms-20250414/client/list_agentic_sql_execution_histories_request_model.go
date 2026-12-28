@@ -36,37 +36,37 @@ type iListAgenticSqlExecutionHistoriesRequest interface {
 }
 
 type ListAgenticSqlExecutionHistoriesRequest struct {
-	// The ID of the actor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own execution history and the execution history of their agents, while an agent queries only its own execution history. If you specify this parameter, exact match is applied, and the value must be the ID of the current user or an agent owned by the current user.
+	// The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own executions and those of their agents, while an agent queries only its own executions. If you specify this parameter, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.
 	//
 	// example:
 	//
 	// usr_10001
 	ActorId *string `json:"ActorId,omitempty" xml:"ActorId,omitempty"`
-	// The name of the actor for exact match.
+	// The name of the executor for exact matching.
 	//
 	// example:
 	//
 	// demo-user
 	ActorName *string `json:"ActorName,omitempty" xml:"ActorName,omitempty"`
-	// The type of the actor for exact match. Valid values: HUMAN and AGENT.
+	// The type of the executor for exact matching. Valid values: HUMAN and AGENT.
 	//
 	// example:
 	//
 	// HUMAN
 	ActorType *string `json:"ActorType,omitempty" xml:"ActorType,omitempty"`
-	// The catalog UUID for exact match. You can obtain it by calling ListAgenticCatalog or SearchAgenticCatalog.
+	// The catalog UUID for exact matching. You can obtain this value by calling ListAgenticCatalog or SearchAgenticCatalog.
 	//
 	// example:
 	//
 	// mc-HZ-OfjcNc2z***
 	CatalogUuid *string `json:"CatalogUuid,omitempty" xml:"CatalogUuid,omitempty"`
-	// The database UUID for exact match. You can obtain it by calling ListAgenticDatabase or SearchAgenticDatabase.
+	// The database UUID for exact matching. You can obtain this value by calling ListAgenticDatabase or SearchAgenticDatabase.
 	//
 	// example:
 	//
 	// md-HZ-fp9K7r***
 	DatabaseUuid *string `json:"DatabaseUuid,omitempty" xml:"DatabaseUuid,omitempty"`
-	// The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default end time is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.
+	// The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default value is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.
 	//
 	// example:
 	//
@@ -78,13 +78,7 @@ type ListAgenticSqlExecutionHistoriesRequest struct {
 	//
 	// 1
 	Page *int32 `json:"Page,omitempty" xml:"Page,omitempty"`
-	// The execution scenario for exact match. Valid values:
-	//
-	// - AGENT_QUERY: The agent directly executes the SQL statement.
-	//
-	// - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
-	//
-	// If you do not specify this parameter, both scenarios are queried.
+	// The execution scenario for exact matching. Valid values: AGENT_QUERY, which indicates that an agent directly executes the SQL statement, and WORKFLOW_QUERY, which indicates that the SQL statement is asynchronously executed through a workflow. If you do not specify this parameter, both scenarios are queried.
 	//
 	// example:
 	//
@@ -96,13 +90,13 @@ type ListAgenticSqlExecutionHistoriesRequest struct {
 	//
 	// 20
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The keyword for fuzzy matching against the original SQL statement.
+	// The keyword for fuzzy matching based on the original SQL statement.
 	//
 	// example:
 	//
 	// SELECT
 	SqlKeyword *string `json:"SqlKeyword,omitempty" xml:"SqlKeyword,omitempty"`
-	// The SQL type for exact match.
+	// The SQL type for exact matching.
 	//
 	// example:
 	//

@@ -4773,7 +4773,7 @@ func (client *Client) ListAgenticSecurityPoliciesWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
+// Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
 //
 // @param request - ListAgenticSqlExecutionHistoriesRequest
 //

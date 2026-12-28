@@ -20,25 +20,25 @@ type iDataMountInfo interface {
 }
 
 type DataMountInfo struct {
-	// The name of the mount directory. The actual mount path is prefixed with /Workspace/data/.
+	// The directory where data is mounted. The actual mount directory is prefixed with /Workspace/data/.
 	//
 	// example:
 	//
 	// image
 	MountFolderName *string `json:"MountFolderName,omitempty" xml:"MountFolderName,omitempty"`
-	// The name of the OSS bucket.
+	// The OSS bucket.
 	//
 	// example:
 	//
 	// test-bucket
 	OssBucket *string `json:"OssBucket,omitempty" xml:"OssBucket,omitempty"`
-	// The prefix. If this parameter is not specified, the root directory is used.
+	// The path prefix. The root directory is queried by default.
 	//
 	// example:
 	//
 	// /prod
 	Prefix *string `json:"Prefix,omitempty" xml:"Prefix,omitempty"`
-	// Whether to mount the data volume as read-only.
+	// Specifies whether the data volume is read-only.
 	//
 	// Default value: false.
 	//

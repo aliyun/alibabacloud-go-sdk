@@ -44,11 +44,7 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBody struct {
 	//
 	// 34E01EDD-6A16-4CF0-9541-C644D1BE01AA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
-	//
-	// - true: The request is successful.
-	//
-	// - false: The request fails.
+	// Indicates whether the request is successful. true indicates success, and false indicates failure.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 	// The total number of entries that meet the conditions.
 	//
@@ -146,11 +142,7 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// demo-user
 	ActorName *string `json:"ActorName,omitempty" xml:"ActorName,omitempty"`
-	// The type of the actor. Valid values:
-	//
-	// - HUMAN: User.
-	//
-	// - AGENT: Agent.
+	// The type of the actor. HUMAN indicates a user, and AGENT indicates an agent.
 	//
 	// example:
 	//
@@ -162,7 +154,7 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// 0
 	AffectedRows *int64 `json:"AffectedRows,omitempty" xml:"AffectedRows,omitempty"`
-	// The ID of the user to whom the agent belongs, starting with usr_.
+	// The ID of the user to which the agent belongs, starting with usr_.
 	//
 	// example:
 	//
@@ -180,13 +172,13 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// user_test_api
 	ApiName *string `json:"ApiName,omitempty" xml:"ApiName,omitempty"`
-	// The catalog UUID to which this execution belongs.
+	// The catalog UUID to which the current execution belongs.
 	//
 	// example:
 	//
 	// mc-HZ-OfjcNc2z***
 	CatalogUuid *string `json:"CatalogUuid,omitempty" xml:"CatalogUuid,omitempty"`
-	// The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when the IP address is not recorded.
+	// The IP address of the client that initiates the execution, excluding the port. This field is empty in workflow scenarios or when not recorded.
 	//
 	// example:
 	//
@@ -204,43 +196,43 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// demo_db
 	DatabaseSearchName *string `json:"DatabaseSearchName,omitempty" xml:"DatabaseSearchName,omitempty"`
-	// The database UUID to which this execution belongs.
+	// The database UUID to which the current execution belongs.
 	//
 	// example:
 	//
 	// md-HZ-fp9K7r***
 	DatabaseUuid *string `json:"DatabaseUuid,omitempty" xml:"DatabaseUuid,omitempty"`
-	// The error message returned when the execution fails.
+	// The error message when the execution fails.
 	//
 	// example:
 	//
 	// syntax error
 	Error *string `json:"Error,omitempty" xml:"Error,omitempty"`
-	// The actual SQL statement executed.
+	// The actually executed SQL statement.
 	//
 	// example:
 	//
 	// SELECT 1
 	ExecutedSql *string `json:"ExecutedSql,omitempty" xml:"ExecutedSql,omitempty"`
-	// The execution status. Valid values:
-	//
-	// - SUCCESS: The execution is successful.
-	//
-	// - FAILED: The execution fails.
-	//
-	// - BLOCKED: The execution is intercepted or not actually executed.
+	// The execution status. SUCCESS indicates success, FAILED indicates failure, and BLOCKED indicates that the execution was blocked or not actually executed.
 	//
 	// example:
 	//
 	// SUCCESS
 	ExecutionStatus *string `json:"ExecutionStatus,omitempty" xml:"ExecutionStatus,omitempty"`
+	// The client network type of the current execution. Valid values: public, private, and internal. This field is empty when not recorded or unidentifiable, and is not inferred from the client IP address.
+	//
+	// example:
+	//
+	// public
+	NetworkType *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
 	// The original SQL statement.
 	//
 	// example:
 	//
 	// SELECT 1
 	OriginalSql *string `json:"OriginalSql,omitempty" xml:"OriginalSql,omitempty"`
-	// The query ID of this execution.
+	// The query ID of the current execution.
 	//
 	// example:
 	//
@@ -252,11 +244,7 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// 1
 	ReturnedRows *int64 `json:"ReturnedRows,omitempty" xml:"ReturnedRows,omitempty"`
-	// The execution scenario. Valid values:
-	//
-	// - AGENT_QUERY: The agent directly executes the SQL statement.
-	//
-	// - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
+	// The execution scenario. AGENT_QUERY indicates that the agent directly executes the SQL statement, and WORKFLOW_QUERY indicates that the SQL statement is asynchronously executed through a workflow.
 	//
 	// example:
 	//
@@ -268,7 +256,7 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// SELECT
 	SqlType *string `json:"SqlType,omitempty" xml:"SqlType,omitempty"`
-	// The execution start time. Format: yyyy-MM-dd HH:mm:ss.
+	// The execution start time, in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -348,6 +336,10 @@ func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) GetExecutedSql(
 
 func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) GetExecutionStatus() *string {
 	return s.ExecutionStatus
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) GetNetworkType() *string {
+	return s.NetworkType
 }
 
 func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) GetOriginalSql() *string {
@@ -450,6 +442,11 @@ func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) SetExecutedSql(
 
 func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) SetExecutionStatus(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData {
 	s.ExecutionStatus = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) SetNetworkType(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData {
+	s.NetworkType = &v
 	return s
 }
 

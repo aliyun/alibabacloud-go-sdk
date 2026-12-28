@@ -189,7 +189,7 @@ type DescribeDataAgentUserPermissionsResponseBodyDataRowColumnPermissions struct
 	DatabaseKey *string `json:"DatabaseKey,omitempty" xml:"DatabaseKey,omitempty"`
 	// The list of column names that are denied access in this row and column permission record. Wildcard `*` is supported. An empty value indicates that this list is not configured.
 	DeniedColumns []*string `json:"DeniedColumns,omitempty" xml:"DeniedColumns,omitempty" type:"Repeated"`
-	// The row filter condition for this row and column permission. For example, `month=\"b\"` indicates filtering by the month field. An empty value indicates that no row filtering is performed.
+	// The row filter condition for this row and column permission. For example, `month=\"b\"` indicates filtering by the month field. An empty value indicates that no row filtering is applied.
 	//
 	// example:
 	//

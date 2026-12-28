@@ -22,31 +22,31 @@ type iOneMetaKnowledgeBaseChunk interface {
 }
 
 type OneMetaKnowledgeBaseChunk struct {
-	// The time when the chunk was last modified.
+	// The knowledge chunk modification time.
 	//
 	// example:
 	//
 	// 2026-04-20 15:51:27
 	ChunkMtime *string `json:"ChunkMtime,omitempty" xml:"ChunkMtime,omitempty"`
-	// The title of the chunk.
+	// The knowledge chunk title.
 	//
 	// example:
 	//
 	// titile1
 	ChunkTitle *string `json:"ChunkTitle,omitempty" xml:"ChunkTitle,omitempty"`
-	// The content of the chunk.
+	// The knowledge chunk content.
 	//
 	// example:
 	//
 	// abc
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The name of the document.
+	// The document name.
 	//
 	// example:
 	//
 	// test.md
 	DocName *string `json:"DocName,omitempty" xml:"DocName,omitempty"`
-	// The unique identifier for the chunk.
+	// The knowledge chunk ID.
 	//
 	// example:
 	//
