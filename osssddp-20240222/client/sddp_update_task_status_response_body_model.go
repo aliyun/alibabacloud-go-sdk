@@ -16,13 +16,13 @@ type iSddpUpdateTaskStatusResponseBody interface {
 }
 
 type SddpUpdateTaskStatusResponseBody struct {
-	// The unique identifier of the request. You can use the ID to query call records.
+	// The unique ID of the request. You can use the ID to query call records.
 	//
 	// example:
 	//
 	// 7C1D2A98-8B6C-4213-9139-861EDF84EE39
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the task status has been updated. A value of true indicates that the request was successfully processed.
+	// Indicates whether the task status is updated. A value of true indicates that the request is successfully processed.
 	Updated *bool `json:"Updated,omitempty" xml:"Updated,omitempty"`
 }
 

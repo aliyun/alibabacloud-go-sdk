@@ -18,16 +18,22 @@ type iSddpListFileCategoriesRequest interface {
 }
 
 type SddpListFileCategoriesRequest struct {
+	// A compatibility parameter. The file category list is universal within the specified region. Passing this value does not filter the list by bucket.
+	//
 	// example:
 	//
 	// example-archive
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
+	// The ID of the OSS region to which the bucket belongs. Specify this region when you call the operation.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	BucketRegionId *string `json:"BucketRegionId,omitempty" xml:"BucketRegionId,omitempty"`
+	// The language for localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.
+	//
 	// example:
 	//
 	// zh_cn

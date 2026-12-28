@@ -9,6 +9,8 @@ type iSddpGetBucketStatisticsRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAsyncQuery(v bool) *SddpGetBucketStatisticsRequest
+	GetAsyncQuery() *bool
 	SetBucketName(v string) *SddpGetBucketStatisticsRequest
 	GetBucketName() *string
 	SetBucketRegionId(v string) *SddpGetBucketStatisticsRequest
@@ -18,6 +20,8 @@ type iSddpGetBucketStatisticsRequest interface {
 }
 
 type SddpGetBucketStatisticsRequest struct {
+	// Specifies whether to query asynchronously. The default value is synchronous query. If you set this parameter to true and the SyncStatus is Processing, poll the operation with the same parameters.
+	AsyncQuery *bool `json:"AsyncQuery,omitempty" xml:"AsyncQuery,omitempty"`
 	// The name of the OSS bucket.
 	//
 	// This parameter is required.
@@ -50,6 +54,10 @@ func (s SddpGetBucketStatisticsRequest) GoString() string {
 	return s.String()
 }
 
+func (s *SddpGetBucketStatisticsRequest) GetAsyncQuery() *bool {
+	return s.AsyncQuery
+}
+
 func (s *SddpGetBucketStatisticsRequest) GetBucketName() *string {
 	return s.BucketName
 }
@@ -60,6 +68,11 @@ func (s *SddpGetBucketStatisticsRequest) GetBucketRegionId() *string {
 
 func (s *SddpGetBucketStatisticsRequest) GetLang() *string {
 	return s.Lang
+}
+
+func (s *SddpGetBucketStatisticsRequest) SetAsyncQuery(v bool) *SddpGetBucketStatisticsRequest {
+	s.AsyncQuery = &v
+	return s
 }
 
 func (s *SddpGetBucketStatisticsRequest) SetBucketName(v string) *SddpGetBucketStatisticsRequest {

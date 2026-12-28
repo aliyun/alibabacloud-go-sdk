@@ -16,7 +16,14 @@ type iSddpCheckServiceLinkedRoleResponseBody interface {
 }
 
 type SddpCheckServiceLinkedRoleResponseBody struct {
+	// Indicates whether the service-linked role exists. Valid values:
+	//
+	// - true: The role exists.
+	//
+	// - false: The role does not exist.
 	Exists *bool `json:"Exists,omitempty" xml:"Exists,omitempty"`
+	// The unique identifier of the request.
+	//
 	// example:
 	//
 	// 7C1D2A98-8B6C-4213-9139-861EDF84EE39

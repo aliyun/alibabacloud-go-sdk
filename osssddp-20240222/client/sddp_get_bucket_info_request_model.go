@@ -26,13 +26,13 @@ type SddpGetBucketInfoRequest struct {
 	//
 	// example-archive
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The region hint used to query bucket metadata. If you omit this parameter, the region where the service is deployed is used.
+	// The region hint used to query bucket metadata. If omitted, the region where the service is deployed is used.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	BucketRegionId *string `json:"BucketRegionId,omitempty" xml:"BucketRegionId,omitempty"`
-	// The language for localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
+	// The language for localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.
 	//
 	// example:
 	//

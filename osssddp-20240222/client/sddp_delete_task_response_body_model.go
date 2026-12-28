@@ -18,7 +18,7 @@ type iSddpDeleteTaskResponseBody interface {
 type SddpDeleteTaskResponseBody struct {
 	// Indicates whether the deletion request is processed. A value of true indicates that the corresponding task is deleted or did not exist.
 	Deleted *bool `json:"Deleted,omitempty" xml:"Deleted,omitempty"`
-	// The ID of the request. You can use the ID to query call records.
+	// The unique ID of the request. You can use this ID to query call records.
 	//
 	// example:
 	//

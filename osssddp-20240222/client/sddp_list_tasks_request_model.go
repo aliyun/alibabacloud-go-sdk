@@ -36,19 +36,19 @@ type SddpListTasksRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The language of the localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.
+	// The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
 	//
 	// example:
 	//
 	// zh_cn
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The task name used for fuzzy match. The task name typically corresponds to the bucket name.
+	// The keyword used to filter tasks by fuzzy match on the task name. The task name usually corresponds to the bucket name.
 	//
 	// example:
 	//
 	// example
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+	// The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//

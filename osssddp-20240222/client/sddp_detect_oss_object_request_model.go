@@ -30,7 +30,7 @@ type SddpDetectOssObjectRequest struct {
 	//
 	// example-archive
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The ID of the region where the OSS bucket resides. Specify this region when you call this operation.
+	// The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type SddpDetectOssObjectRequest struct {
 	//
 	// reports/2026/summary.pdf
 	ObjectKey *string `json:"ObjectKey,omitempty" xml:"ObjectKey,omitempty"`
-	// Omit this parameter when you submit a task for the first time. Specify the ResultId returned by the submit operation when you query the results.
+	// Omit this parameter when you submit a task for the first time. When you query the results, specify the ResultId returned by the submit operation.
 	//
 	// example:
 	//

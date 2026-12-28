@@ -18,7 +18,7 @@ type iSddpListRegionResponseBody interface {
 type SddpListRegionResponseBody struct {
 	// The list of regions that contain synchronized OSS buckets.
 	RegionList []*SddpListRegionResponseBodyRegionList `json:"RegionList,omitempty" xml:"RegionList,omitempty" type:"Repeated"`
-	// The unique identifier of the request, which can be used to query call records.
+	// The unique identifier of the request.
 	//
 	// example:
 	//

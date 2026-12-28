@@ -22,33 +22,33 @@ type iSddpDetectOssObjectResponseBody interface {
 }
 
 type SddpDetectOssObjectResponseBody struct {
-	// The cause returned when the identification task fails.
+	// The cause returned when the recognition task fails.
 	//
 	// example:
 	//
 	// The file scan timed out. Please submit a new scan.
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The unique identifier of the request. You can use the ID to query call records.
+	// The unique identifier of the request. You can use this ID to query call records.
 	//
 	// example:
 	//
 	// 7C1D2A98-8B6C-4213-9139-861EDF84EE39
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The single-file identification results. This parameter is returned only when State is SUCCESS.
+	// The single-file recognition results. This parameter is returned only when State is SUCCESS.
 	Result *SddpDetectOssObjectResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
-	// The result ID of the identification task. Pass this ID back as the ResultId request parameter when you query the results.
+	// The result ID of the recognition task. Pass this value back as the ResultId request parameter when you query the results.
 	//
 	// example:
 	//
 	// 6ba7b811-9dad-41d1-80b4-00c04fd430c8
 	ResultId *string `json:"ResultId,omitempty" xml:"ResultId,omitempty"`
-	// The asynchronous status of the single-file identification task. This status determines whether to continue querying the results. Valid values:
+	// The asynchronous status of the single-file recognition task. This parameter determines whether to continue querying the results. Valid values:
 	//
 	// - `PROCESSING`: The task is submitted or being processed. Retain the ResultId and continue to query the results by using the same region, bucket, and object name.
 	//
-	// - `SUCCESS`: The identification task is complete. Read Result to obtain the hit data and risk level.
+	// - `SUCCESS`: The recognition task is complete. Read Result to obtain the hit data and risk level.
 	//
-	// - `FAILED`: The identification task failed. Read ErrorMessage and check object access or file format, or resubmit the task based on the cause.
+	// - `FAILED`: The recognition task failed. Read ErrorMessage to check object access and file format, or resubmit the task based on the cause.
 	//
 	// example:
 	//
@@ -125,13 +125,13 @@ type SddpDetectOssObjectResponseBodyResult struct {
 	//
 	// example-archive
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The file format ID determined by the identification engine.
+	// The file format ID determined by the recognition engine.
 	//
 	// example:
 	//
 	// 1
 	Category *int64 `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The file category code. You can call SddpListFileCategories to obtain this code.
+	// The file category code. You can obtain this code by calling the SddpListFileCategories operation.
 	//
 	// example:
 	//
@@ -143,7 +143,7 @@ type SddpDetectOssObjectResponseBodyResult struct {
 	//
 	// 57a449cbbe0cdd5ce7ef446aa96fbda1
 	FileMd5 *string `json:"FileMd5,omitempty" xml:"FileMd5,omitempty"`
-	// Specifies whether sensitive data is identified. A value of true indicates that sensitive data is identified.
+	// Indicates whether sensitive data is recognized. A value of true indicates that sensitive data is recognized.
 	IsSensitive *bool `json:"IsSensitive,omitempty" xml:"IsSensitive,omitempty"`
 	// The MIME type of the object.
 	//
@@ -163,7 +163,7 @@ type SddpDetectOssObjectResponseBodyResult struct {
 	//
 	// 3
 	RiskLevelId *int64 `json:"RiskLevelId,omitempty" xml:"RiskLevelId,omitempty"`
-	// The number of identification rules hit by the object.
+	// The number of recognition rules hit by the object.
 	//
 	// example:
 	//
@@ -175,15 +175,15 @@ type SddpDetectOssObjectResponseBodyResult struct {
 	//
 	// 12
 	SensitiveCount *int32 `json:"SensitiveCount,omitempty" xml:"SensitiveCount,omitempty"`
-	// The hit sensitive data entries, including the identification rules and hit information.
+	// The sensitive data entries that are hit, including the recognition rules and hit information.
 	SensitiveData []*SddpDetectOssObjectResponseBodyResultSensitiveData `json:"SensitiveData,omitempty" xml:"SensitiveData,omitempty" type:"Repeated"`
-	// The size of the object. Unit: bytes.
+	// The size of the object, in bytes.
 	//
 	// example:
 	//
 	// 1048576
 	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The ID of the identification template used for OSS.
+	// The ID of the recognition template used by OSS.
 	//
 	// example:
 	//
@@ -350,7 +350,7 @@ type SddpDetectOssObjectResponseBodyResultSensitiveData struct {
 	//
 	// Email address
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the identification rule associated with the hit entry.
+	// The ID of the recognition rule associated with the hit entry.
 	//
 	// example:
 	//

@@ -28,7 +28,7 @@ type SddpGetTaskRequest struct {
 	//
 	// example-archive
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The ID of the OSS region to which the bucket belongs. Specify this region when you call the operation.
+	// The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type SddpGetTaskRequest struct {
 	//
 	// cn-hangzhou
 	BucketRegionId *string `json:"BucketRegionId,omitempty" xml:"BucketRegionId,omitempty"`
-	// The ID of the recognition task. If specified, it must match the task in the specified region and bucket.
+	// The ID of the recognition task. If specified, the ID must match the task in the specified region and bucket.
 	//
 	// example:
 	//

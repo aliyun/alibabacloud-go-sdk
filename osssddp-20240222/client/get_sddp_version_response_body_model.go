@@ -16,7 +16,7 @@ type iGetSddpVersionResponseBody interface {
 }
 
 type GetSddpVersionResponseBody struct {
-	// The Sensitive Data Discovery and Protection version number.
+	// The version number of Sensitive Data Discovery and Protection (SDDP).
 	//
 	// example:
 	//

@@ -28,13 +28,13 @@ type SddpBatchCreateTasksResponseBody struct {
 	FailedCount *int32 `json:"FailedCount,omitempty" xml:"FailedCount,omitempty"`
 	// The processing results of each bucket, returned in the same order as the input in BucketList.
 	Items []*SddpBatchCreateTasksResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The unique identifier of the request. You can use this ID to query the call records.
+	// The unique identifier of the request, which can be used to query the call history.
 	//
 	// example:
 	//
 	// 7C1D2A98-8B6C-4213-9139-861EDF84EE39
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The number of successfully processed buckets, including buckets for which an existing task ID is returned.
+	// The number of buckets that were successfully processed, including buckets for which an existing task ID is returned.
 	//
 	// example:
 	//
@@ -106,21 +106,21 @@ type SddpBatchCreateTasksResponseBodyItems struct {
 	//
 	// example-archive
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The error code returned when the processing of the bucket fails.
+	// The error code returned when the bucket fails to be processed.
 	//
 	// example:
 	//
 	// oss_task_create_failed
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The error message returned when the processing of the bucket fails.
+	// The error message returned when the bucket fails to be processed.
 	//
 	// example:
 	//
 	// The OSS task could not be created. Please retry.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Indicates whether the bucket is processed. A value of true indicates that a task ID is returned. A value of false indicates that the processing failed.
+	// Indicates whether the bucket was successfully processed. A value of true indicates that a task ID is returned. A value of false indicates that the processing failed.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The task ID returned when the processing is successful. You can use this ID to query or manage the task for the bucket.
+	// The task ID returned when the processing is successful. You can use it to query or manage the task for the bucket.
 	//
 	// example:
 	//

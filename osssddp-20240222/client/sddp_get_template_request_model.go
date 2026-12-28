@@ -14,7 +14,7 @@ type iSddpGetTemplateRequest interface {
 }
 
 type SddpGetTemplateRequest struct {
-	// The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
+	// The language of the localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.
 	//
 	// example:
 	//

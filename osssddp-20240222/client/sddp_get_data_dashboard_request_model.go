@@ -9,6 +9,8 @@ type iSddpGetDataDashboardRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAsyncQuery(v bool) *SddpGetDataDashboardRequest
+	GetAsyncQuery() *bool
 	SetBucketName(v string) *SddpGetDataDashboardRequest
 	GetBucketName() *string
 	SetBucketRegionId(v string) *SddpGetDataDashboardRequest
@@ -18,7 +20,9 @@ type iSddpGetDataDashboardRequest interface {
 }
 
 type SddpGetDataDashboardRequest struct {
-	// A compatibility parameter. The region-level dashboard queries the entire region by default. Passing this value does not filter the results by bucket.
+	// Specifies whether to query asynchronously. The default value is synchronous query. If you set this parameter to true and the SyncStatus is Processing, poll the API with the same parameters.
+	AsyncQuery *bool `json:"AsyncQuery,omitempty" xml:"AsyncQuery,omitempty"`
+	// A compatibility parameter. The region-level dashboard queries the entire region by default. Passing this value does not filter results by bucket.
 	//
 	// example:
 	//
@@ -32,7 +36,7 @@ type SddpGetDataDashboardRequest struct {
 	//
 	// cn-hangzhou
 	BucketRegionId *string `json:"BucketRegionId,omitempty" xml:"BucketRegionId,omitempty"`
-	// The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
+	// The language of the localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.
 	//
 	// example:
 	//
@@ -48,6 +52,10 @@ func (s SddpGetDataDashboardRequest) GoString() string {
 	return s.String()
 }
 
+func (s *SddpGetDataDashboardRequest) GetAsyncQuery() *bool {
+	return s.AsyncQuery
+}
+
 func (s *SddpGetDataDashboardRequest) GetBucketName() *string {
 	return s.BucketName
 }
@@ -58,6 +66,11 @@ func (s *SddpGetDataDashboardRequest) GetBucketRegionId() *string {
 
 func (s *SddpGetDataDashboardRequest) GetLang() *string {
 	return s.Lang
+}
+
+func (s *SddpGetDataDashboardRequest) SetAsyncQuery(v bool) *SddpGetDataDashboardRequest {
+	s.AsyncQuery = &v
+	return s
 }
 
 func (s *SddpGetDataDashboardRequest) SetBucketName(v string) *SddpGetDataDashboardRequest {

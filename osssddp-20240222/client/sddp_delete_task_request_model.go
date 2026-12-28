@@ -28,7 +28,7 @@ type SddpDeleteTaskRequest struct {
 	//
 	// example-archive
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The ID of the region where the OSS bucket resides. Select this region when you call the operation.
+	// The ID of the region where the OSS bucket resides. Specify this region when you call the API operation.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type SddpDeleteTaskRequest struct {
 	//
 	// 452801
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The language of the localized text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.
+	// The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
 	//
 	// example:
 	//

@@ -16,7 +16,10 @@ type iSddpListFileCategoriesResponseBody interface {
 }
 
 type SddpListFileCategoriesResponseBody struct {
+	// The list of file categories.
 	FileCategoryList []*SddpListFileCategoriesResponseBodyFileCategoryList `json:"FileCategoryList,omitempty" xml:"FileCategoryList,omitempty" type:"Repeated"`
+	// The unique identifier of the request. You can use it to query call records.
+	//
 	// example:
 	//
 	// 7C1D2A98-8B6C-4213-9139-861EDF84EE39
@@ -63,13 +66,17 @@ func (s *SddpListFileCategoriesResponseBody) Validate() error {
 }
 
 type SddpListFileCategoriesResponseBodyFileCategoryList struct {
+	// The file category code. You can obtain it by calling SddpListFileCategories.
+	//
 	// example:
 	//
 	// 3
 	Code *int64 `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The name of the file category.
+	//
 	// example:
 	//
-	// 文档
+	// Document
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 }
 

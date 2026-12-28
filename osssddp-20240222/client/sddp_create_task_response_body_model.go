@@ -16,13 +16,13 @@ type iSddpCreateTaskResponseBody interface {
 }
 
 type SddpCreateTaskResponseBody struct {
-	// The ID of the identification task returned after the task is created. If the task already exists, the existing task ID is returned.
+	// The ID of the detection task returned after the task is created. If the task already exists, the ID of the existing task is returned.
 	//
 	// example:
 	//
 	// 452801
 	Content *int64 `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The unique identifier of the request. You can use the ID to query call records.
+	// The unique identifier of the request. You can use this ID to query the call history.
 	//
 	// example:
 	//

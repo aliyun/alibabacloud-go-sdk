@@ -44,13 +44,13 @@ type SddpUpdateTaskStatusRequest struct {
 	//
 	// 452801
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
+	// The language of the localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.
 	//
 	// example:
 	//
 	// zh_cn
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Sets the scheduling status of the periodic task. A value of `1` indicates enabling or resuming, and subsequent tasks are scheduled based on the original cycle. A value of `2` indicates pausing, which temporarily stops scanning. Pausing prevents subsequent periodic scheduling and stops subtasks that are still being created or running.
+	// Sets the scheduling status of the periodic task. A value of `1` indicates that the task is enabled or resumed, and subsequent tasks are scheduled based on the original cycle. A value of `2` indicates that the task is paused to temporarily stop scanning. Pausing prevents subsequent periodic runs and stops subtasks that are still being created or running.
 	//
 	// This parameter is required.
 	//

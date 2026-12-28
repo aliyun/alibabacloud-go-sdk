@@ -14,6 +14,8 @@ type iSddpCheckServiceLinkedRoleRequest interface {
 }
 
 type SddpCheckServiceLinkedRoleRequest struct {
+	// The language of the localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.
+	//
 	// example:
 	//
 	// zh_cn

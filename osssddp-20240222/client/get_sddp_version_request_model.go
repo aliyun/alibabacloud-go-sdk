@@ -14,7 +14,7 @@ type iGetSddpVersionRequest interface {
 }
 
 type GetSddpVersionRequest struct {
-	// The idempotency parameter. **[Deprecated]**
+	// The idempotence parameter. **[Deprecated]**
 	//
 	// example:
 	//

@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// Queries the Sensitive Data Discovery and Protection (SDDP) version information of the user.
+// Queries the version information of Sensitive Data Discovery and Protection (SDDP).
 //
 // @param request - GetSddpVersionRequest
 //
@@ -53,7 +53,7 @@ func (client *Client) GetSddpVersionWithContext(ctx context.Context, request *Ge
 
 // Summary:
 //
-// Creates multiple OSS console identification tasks.
+// Creates multiple OSS console recognition tasks.
 //
 // @param request - SddpBatchCreateTasksRequest
 //
@@ -125,11 +125,11 @@ func (client *Client) SddpBatchCreateTasksWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// 检查数安服务关联角色
+// Checks whether a service-linked role for Sensitive Data Discovery and Protection has been created for the current account.
 //
 // Description:
 //
-// 角色不存在时 Exists 返回 false。可调用 SddpCreateServiceLinkedRole 创建角色。
+// If the role does not exist, Exists returns false. Call SddpCreateServiceLinkedRole to create the role.
 //
 // @param request - SddpCheckServiceLinkedRoleRequest
 //
@@ -221,11 +221,11 @@ func (client *Client) SddpCreateServiceLinkedRoleWithContext(ctx context.Context
 
 // Summary:
 //
-// Creates a periodic sensitive data identification task for a specified OSS bucket and returns the task ID.
+// Creates a periodic sensitive data detection task for a specified OSS bucket and returns the task ID.
 //
 // Description:
 //
-// The scan configuration applies to the bucket specified in the request. If the bucket already has a task of this type, the operation returns the existing task ID. You can call SddpGetTask to query the task, or call SddpModifyTask to modify the scan scope and scheduling configuration.
+// The scan configuration applies to the bucket specified in the request. If the bucket already has a task of this type, the operation returns the existing task ID. You can call SddpGetTask to query the task or call SddpModifyTask to modify the scan scope and scheduling configuration.
 //
 // @param request - SddpCreateTaskRequest
 //
@@ -301,7 +301,7 @@ func (client *Client) SddpCreateTaskWithContext(ctx context.Context, request *Sd
 //
 // Description:
 //
-// Deleting a task also clears its associated subtasks and execution records. If the bucket does not have a corresponding task, the API operation still returns a success response. To temporarily stop scheduling, use SddpUpdateTaskStatus.
+// Deleting a task also clears associated subtasks and execution records. If the bucket does not have a corresponding task, the API operation still returns a success response. To temporarily suspend scheduling, use SddpUpdateTaskStatus.
 //
 // @param request - SddpDeleteTaskRequest
 //
@@ -357,7 +357,7 @@ func (client *Client) SddpDeleteTaskWithContext(ctx context.Context, request *Sd
 
 // Summary:
 //
-// Performs an asynchronous commit for sensitive data detection on a specified OSS object, or queries the detection results of a commit by result ID.
+// Initiates an asynchronous commit for sensitive data recognition on a specified OSS object, or queries the recognition results of a previous commit by result ID.
 //
 // Description:
 //
@@ -421,11 +421,11 @@ func (client *Client) SddpDetectOssObjectWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries the name and actual region of a specified Object Storage Service (OSS) bucket in the current account.
+// Queries the name and actual region of a specified OSS bucket in the current account.
 //
 // Description:
 //
-// This operation queries bucket metadata from OSS by using a service-linked role. Use the returned RegionId to call subsequent recognition task or dashboard operations.
+// This operation queries bucket metadata from OSS by using a service-linked role. Use the returned RegionId to call subsequent recognition tasks or dashboard operations.
 //
 // @param request - SddpGetBucketInfoRequest
 //
@@ -481,7 +481,7 @@ func (client *Client) SddpGetBucketInfoWithContext(ctx context.Context, request 
 //
 // Description:
 //
-// Calculated based on the OSS recognition results in the specified region, where each object is subject to the latest recognition result. Usage is calculated in UTC+8, comparing the cumulative total of the current month with the previous full calendar month. The unit of textDetectSize is bytes, and the units of aiTextUsed and aiImageUsed are the number of calls. If available is false, the usage data is temporarily unavailable.
+// Calculated based on the OSS recognition results in the specified region, where each object is subject to its latest recognition result. Usage is calculated in UTC+8, comparing the cumulative usage of the current month with that of the previous full calendar month. The unit of textDetectSize is bytes, and the units of aiTextUsed and aiImageUsed are the number of calls. If available is false, the usage data is temporarily unavailable.
 //
 // @param request - SddpGetBucketStatisticsRequest
 //
@@ -496,6 +496,10 @@ func (client *Client) SddpGetBucketStatisticsWithContext(ctx context.Context, re
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.AsyncQuery) {
+		query["AsyncQuery"] = request.AsyncQuery
+	}
+
 	if !dara.IsNil(request.BucketName) {
 		query["BucketName"] = request.BucketName
 	}
@@ -533,11 +537,11 @@ func (client *Client) SddpGetBucketStatisticsWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the Object Storage Service (OSS) recognition overview for a specified region under the current account, including asset counts, rule hits, file categorization, trends, and recognition usage.
+// Queries the OSS recognition overview for a specified region of the current account, including asset counts, rule hits, file categorization, trends, and recognition usage.
 //
 // Description:
 //
-// Calculates data based on OSS recognition results in the specified region. Each object uses its latest recognition result. The aggregation scope is the specified region. Usage is calculated in UTC+8, comparing the cumulative total of the current month with the previous full calendar month. The unit of textDetectSize is bytes, and the units of aiTextUsed and aiImageUsed are API calls. If available is false, usage data is temporarily unavailable.
+// Calculates data based on OSS recognition results in the specified region. Each object is evaluated based on its latest recognition result. The aggregation scope is the specified region. Usage is calculated in UTC+8, comparing the cumulative usage of the current month with that of the previous full calendar month. The unit of textDetectSize is bytes. The units of aiTextUsed and aiImageUsed are API calls. If available is false, usage data is temporarily unavailable.
 //
 // @param request - SddpGetDataDashboardRequest
 //
@@ -552,6 +556,10 @@ func (client *Client) SddpGetDataDashboardWithContext(ctx context.Context, reque
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.AsyncQuery) {
+		query["AsyncQuery"] = request.AsyncQuery
+	}
+
 	if !dara.IsNil(request.BucketName) {
 		query["BucketName"] = request.BucketName
 	}
@@ -653,7 +661,7 @@ func (client *Client) SddpGetObjectWithContext(ctx context.Context, request *Sdd
 //
 // Description:
 //
-// Locates a recognition task by region and bucket. If no corresponding task has been created, the task details are empty. If an ID is provided, it must match the task of the specified bucket.
+// Locates a recognition task by region and bucket. If no corresponding task is created, the task details are empty. If an ID is provided, it must match the task of the specified bucket.
 //
 // @param request - SddpGetTaskRequest
 //
@@ -709,11 +717,11 @@ func (client *Client) SddpGetTaskWithContext(ctx context.Context, request *SddpG
 
 // Summary:
 //
-// Queries the categories, recognition models, and model switches of the built-in new national standard recognition template for OSS in the current account.
+// Queries the categories, recognition models, and model switches of the built-in new national standard recognition template for OSS for the current account.
 //
 // Description:
 //
-// Returns the categories and recognition models in the built-in OSS template. You can use the model ID to call SddpUpdateTemplateRuleStatus to modify the model switch or the AI recognition switch.
+// Returns the categories and recognition models in the fixed OSS template. You can call SddpUpdateTemplateRuleStatus by using a model ID to modify the model switch or the AI recognition switch.
 //
 // @param request - SddpGetTemplateRequest
 //
@@ -757,11 +765,11 @@ func (client *Client) SddpGetTemplateWithContext(ctx context.Context, request *S
 
 // Summary:
 //
-// Queries OSS buckets that have been synchronized in a specified region by using paging, and filters the results by name and Data Security Center authorization status.
+// Performs a paging query of OSS buckets that have been synchronized in a specified region and filters the results by name and Data Security Center authorization status.
 //
 // Description:
 //
-// The authorization status is based on whether a recognition task exists for the bucket. Paused tasks still retain authorization. For newly created buckets, you can call SddpSyncAssets to trigger asset synchronization and then query the synchronized records.
+// The authorization status is based on whether an OSS identification task exists for the bucket. Paused tasks still retain authorization. For newly created buckets, you can call SddpSyncAssets to trigger asset synchronization and then query the synchronized records.
 //
 // @param request - SddpListBucketStatusRequest
 //
@@ -825,11 +833,11 @@ func (client *Client) SddpListBucketStatusWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// 查询 OSS 地域识别看板：listBuckets
+// Performs a paging query to retrieve OSS buckets that have recognition results in a specified region, including the number of objects, the highest risk level, and the latest scan time.
 //
 // Description:
 //
-// 根据指定地域的 OSS 识别结果计算，每个对象以最新一次识别结果为准。筛选在按 Bucket 聚合之后应用。分页偏移量（CurrentPage 减 1 后乘以 PageSize）不得超过 1000000。
+// Calculates based on the OSS recognition results in the specified region. Each object is subject to its latest recognition result. Filters are applied after aggregation by bucket. The pagination offset, which is calculated by subtracting 1 from CurrentPage and then multiplying by PageSize, must not exceed 1,000,000.
 //
 // @param request - SddpListDashboardBucketsRequest
 //
@@ -844,6 +852,10 @@ func (client *Client) SddpListDashboardBucketsWithContext(ctx context.Context, r
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.AsyncQuery) {
+		query["AsyncQuery"] = request.AsyncQuery
+	}
+
 	if !dara.IsNil(request.BucketName) {
 		query["BucketName"] = request.BucketName
 	}
@@ -901,11 +913,11 @@ func (client *Client) SddpListDashboardBucketsWithContext(ctx context.Context, r
 
 // Summary:
 //
-// 查询 OSS 地域识别看板：listFileCategories
+// Queries the file category codes and names that can be used to filter OSS object recognition results.
 //
 // Description:
 //
-// 将返回的 Code 用作 SddpListObjects 的 FileCategoryCode，可按文件分类筛选对象。
+// Use the returned Code as the FileCategoryCode for SddpListObjects to filter objects by file category.
 //
 // @param request - SddpListFileCategoriesRequest
 //
@@ -957,11 +969,11 @@ func (client *Client) SddpListFileCategoriesWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Performs a paged query on the object recognition results of a specified Object Storage Service (OSS) bucket, supporting paging and filtering by object name, risk level, rule, or file categorization.
+// Performs a paged query on the object recognition results of a specified Object Storage Service (OSS) bucket. Supports paging. You can filter the results by object name, risk level, rule, or file categorization.
 //
 // Description:
 //
-// The results are calculated based on the OSS recognition results in the specified region. Each object is subject to its latest recognition result. If no sort field is specified, the results are sorted in descending order of scan time, and objects with the same scan time are sorted in ascending order of object name. If Truncated is true, you can add 1 to CurrentPage to query the next page. The pagination offset, which is calculated by subtracting 1 from CurrentPage and then multiplying the result by PageSize, cannot exceed 1,000,000.
+// The results are calculated based on the OSS recognition results in the specified region. For each object, the latest recognition result prevails. If no sort field is specified, the results are sorted in descending order by scan time. Objects with the same scan time are sorted in ascending order by object name. If Truncated is true, you can add 1 to CurrentPage to query the next page. The pagination offset, which is calculated by subtracting 1 from CurrentPage and then multiplying the result by PageSize, must not exceed 1,000,000.
 //
 // @param request - SddpListObjectsRequest
 //
@@ -1041,11 +1053,11 @@ func (client *Client) SddpListObjectsWithContext(ctx context.Context, request *S
 
 // Summary:
 //
-// Queries the regions where OSS assets of the current account are synchronized and the number of buckets in each region.
+// Queries the regions where OSS assets of the current account are synchronized, and the number of buckets in each region.
 //
 // Description:
 //
-// The results are sorted in descending order of the number of buckets. If the number of buckets is the same, the results are sorted in ascending order of region ID. Regions that are not synchronized to asset records do not appear in the results.
+// Results are sorted in descending order by bucket count. If the bucket count is the same, results are sorted in ascending order by region ID. Regions without synchronized asset records are not included in the results.
 //
 // @param request - SddpListRegionRequest
 //
@@ -1089,7 +1101,7 @@ func (client *Client) SddpListRegionWithContext(ctx context.Context, request *Sd
 
 // Summary:
 //
-// Performs a paging query of Object Storage Service (OSS) epoch identification nodes in a specified region and allows filtering by node name.
+// Queries OSS epoch identification nodes in a specified region by paging. You can filter the results by node name.
 //
 // @param request - SddpListTasksRequest
 //
@@ -1149,11 +1161,11 @@ func (client *Client) SddpListTasksWithContext(ctx context.Context, request *Sdd
 
 // Summary:
 //
-// Modifies the periodic identification task of a specified OSS bucket, including the scheduling cycle, scan scope, and scan concurrency.
+// Modifies the periodic identification task for a specified OSS bucket, including the scheduling cycle, scan scope, and scan concurrency.
 //
 // Description:
 //
-// The bucket must already have an identification task. The request must include the complete periodic configuration and scan scope. To pause or resume the task, call SddpUpdateTaskStatus.
+// The bucket must have an existing identification task. The request must include the complete periodic configuration and scan scope. To pause or resume the task, call SddpUpdateTaskStatus.
 //
 // @param request - SddpModifyTaskRequest
 //
@@ -1229,11 +1241,11 @@ func (client *Client) SddpModifyTaskWithContext(ctx context.Context, request *Sd
 
 // Summary:
 //
-// Asynchronously triggers the synchronization of Object Storage Service (OSS) bucket assets for the current account. After the request is accepted, you can query the synchronized asset records.
+// Triggers asynchronous OSS bucket asset synchronization for the current account. You can query the synchronized asset records after the request is accepted.
 //
 // Description:
 //
-// Accepted indicates that the synchronization request is accepted. You can call SddpListRegion to view the regions of existing assets and then call SddpListBucketStatus to query the buckets in each region.
+// Accepted indicates that the synchronization request is accepted. You can call SddpListRegion to view the regions of existing assets, and then call SddpListBucketStatus to query the buckets in each region.
 //
 // @param request - SddpSyncAssetsRequest
 //
@@ -1281,7 +1293,7 @@ func (client *Client) SddpSyncAssetsWithContext(ctx context.Context, request *Sd
 //
 // Description:
 //
-// Pausing prevents subsequent periodic scheduling and stops subtasks that are still being created or running. After resumption, subsequent tasks continue to be scheduled based on the original cycle.
+// Pausing prevents subsequent periodic runs and stops subtasks that are still being created or running. After resumption, subsequent tasks continue to be scheduled based on the original cycle.
 //
 // @param request - SddpUpdateTaskStatusRequest
 //
@@ -1345,7 +1357,7 @@ func (client *Client) SddpUpdateTaskStatusWithContext(ctx context.Context, reque
 //
 // Description:
 //
-// Use SddpGetTemplate to obtain the model ID whose CategoryType is 1. Specify at least one of Status and LlmStatus. If you specify only one of them, the other switch retains its existing settings.
+// Call SddpGetTemplate to obtain the model ID whose CategoryType is 1. You must specify at least one of Status and LlmStatus. If you specify only one of them, the other switch retains its existing setting.
 //
 // @param request - SddpUpdateTemplateRuleStatusRequest
 //
@@ -1401,7 +1413,7 @@ func (client *Client) SddpUpdateTemplateRuleStatusWithContext(ctx context.Contex
 
 // Summary:
 //
-// Upgrades the Sensitive Data Discovery and Protection (SDDP) version.
+// Upgrades the Sensitive Data Protection version.
 //
 // @param request - UpgradeSddpVersionRequest
 //

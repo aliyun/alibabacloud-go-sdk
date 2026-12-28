@@ -16,7 +16,7 @@ type iUpgradeSddpVersionResponseBody interface {
 }
 
 type UpgradeSddpVersionResponseBody struct {
-	// The Sensitive Data Discovery and Protection version number.
+	// The version number of Sensitive Data Protection.
 	//
 	// example:
 	//

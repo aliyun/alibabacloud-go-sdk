@@ -22,7 +22,7 @@ type iSddpListBucketStatusResponseBody interface {
 }
 
 type SddpListBucketStatusResponseBody struct {
-	// The current page number returned.
+	// The current page number.
 	//
 	// example:
 	//
@@ -30,19 +30,19 @@ type SddpListBucketStatusResponseBody struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The list of buckets that meet the filtering conditions for region, name, and authorization status.
 	Items []*SddpListBucketStatusResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The number of records per page used for the current pagination.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique identifier of the request, which can be used to query call records.
+	// The unique ID of the request. You can use the ID to query call records.
 	//
 	// example:
 	//
 	// 7C1D2A98-8B6C-4213-9139-861EDF84EE39
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of records that meet the current query conditions.
+	// The total number of entries that meet the query conditions.
 	//
 	// example:
 	//
@@ -117,7 +117,11 @@ func (s *SddpListBucketStatusResponseBody) Validate() error {
 }
 
 type SddpListBucketStatusResponseBodyItems struct {
-	// The Data Security Center authorization status of the bucket. A value of `1` indicates that a recognition task is created, and the authorization is retained even if the task is paused. A value of `0` indicates that no recognition task is created.
+	// The Data Security Center authorization status of the bucket. Valid values:
+	//
+	// - 1: An identification task is created. The authorization is retained even if the task is paused.
+	//
+	// - 0: No identification task is created.
 	//
 	// example:
 	//
@@ -129,13 +133,13 @@ type SddpListBucketStatusResponseBodyItems struct {
 	//
 	// example-archive
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The ID of the OSS region.
+	// The OSS region ID.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The capacity of the synchronized bucket, in bytes. This parameter is empty if the capacity has not been synchronized.
+	// The capacity of the synchronized bucket, in bytes. This parameter is empty if the capacity is not synchronized.
 	//
 	// example:
 	//
