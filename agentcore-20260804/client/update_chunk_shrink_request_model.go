@@ -20,7 +20,7 @@ type UpdateChunkShrinkRequest struct {
 	//
 	// This parameter is required.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`
-	// Required when modifying the content. Used for idempotent retries of asynchronous editing. Not used as a query parameter for GetAsset. If the same token is used with different parameters, IdempotencyConflict is returned. Can be omitted when only modifying the enabled status, and no asynchronous receipt is created.
+	// Required when modifying the content. It is used for idempotent retries of asynchronous editing and is not used as a query parameter for GetAsset. If the same token is used with different parameters, IdempotencyConflict is returned. This parameter can be omitted when only the enabled status is modified, and no asynchronous receipt is created.
 	//
 	// example:
 	//

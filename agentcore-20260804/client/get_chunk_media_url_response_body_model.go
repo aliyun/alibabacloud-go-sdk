@@ -30,7 +30,7 @@ type GetChunkMediaUrlResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The media download information returned when the request is successful, including the signed download URL, URL expiration time, and MIME type of the media file.
+	// The media download information returned when the request is successful, including the signed download URL, the expiration time of the URL, and the MIME type of the media file.
 	Data *GetChunkMediaUrlResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code of the request. Returns 200 if the request is successful.
 	//
@@ -50,7 +50,7 @@ type GetChunkMediaUrlResponseBody struct {
 	//
 	// A23AD6DE-D1F6-54D7-B3C6-7E0653A61D5C
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the download URL is successfully obtained. A value of true indicates success, and a value of false indicates failure.
+	// Indicates whether the download URL is successfully obtained. true indicates success, and false indicates failure.
 	//
 	// example:
 	//

@@ -19,6 +19,8 @@ type iListCredentialsRequest interface {
 	GetNameLike() *string
 	SetNextToken(v string) *ListCredentialsRequest
 	GetNextToken() *string
+	SetSkip(v int32) *ListCredentialsRequest
+	GetSkip() *int32
 }
 
 type ListCredentialsRequest struct {
@@ -40,18 +42,24 @@ type ListCredentialsRequest struct {
 	//
 	// credentialxxx
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The fuzzy match condition for filtering credentials by name.
+	// The filter condition for fuzzy matching by credential name.
 	//
 	// example:
 	//
 	// model
 	NameLike *string `json:"nameLike,omitempty" xml:"nameLike,omitempty"`
-	// The cursor for querying the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned in the previous response.
+	// The cursor for querying the next page. Do not specify this parameter in the first call. In subsequent calls, specify the nextToken value returned in the previous response.
 	//
 	// example:
 	//
 	// 10
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	// The number of records to skip during a paging query. For example, a value of 10 indicates that the first 10 records are skipped and the response starts from the 11th record.
+	//
+	// example:
+	//
+	// 10
+	Skip *int32 `json:"skip,omitempty" xml:"skip,omitempty"`
 }
 
 func (s ListCredentialsRequest) String() string {
@@ -82,6 +90,10 @@ func (s *ListCredentialsRequest) GetNextToken() *string {
 	return s.NextToken
 }
 
+func (s *ListCredentialsRequest) GetSkip() *int32 {
+	return s.Skip
+}
+
 func (s *ListCredentialsRequest) SetCredentialType(v string) *ListCredentialsRequest {
 	s.CredentialType = &v
 	return s
@@ -104,6 +116,11 @@ func (s *ListCredentialsRequest) SetNameLike(v string) *ListCredentialsRequest {
 
 func (s *ListCredentialsRequest) SetNextToken(v string) *ListCredentialsRequest {
 	s.NextToken = &v
+	return s
+}
+
+func (s *ListCredentialsRequest) SetSkip(v int32) *ListCredentialsRequest {
+	s.Skip = &v
 	return s
 }
 

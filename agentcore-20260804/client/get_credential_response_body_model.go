@@ -146,13 +146,13 @@ type GetCredentialResponseBodyData struct {
 	//
 	// {"apiKey":"****************"}
 	CredentialMetadata *string `json:"credentialMetadata,omitempty" xml:"credentialMetadata,omitempty"`
-	// The credential type. Valid values: apiKey (API key) and mcpHeader (MCP request header).
+	// The credential type. Supported values are apiKey (API key) and mcpHeader (MCP request header).
 	//
 	// example:
 	//
 	// apiKey
 	CredentialType *string `json:"credentialType,omitempty" xml:"credentialType,omitempty"`
-	// The credential description. The length cannot exceed 256 characters.
+	// The credential description. The description can be up to 256 characters in length.
 	//
 	// example:
 	//
@@ -172,13 +172,13 @@ type GetCredentialResponseBodyData struct {
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
 	// The list of MCP services to which the credential applies.
 	ResourceRefs []*GetCredentialResponseBodyDataResourceRefs `json:"resourceRefs,omitempty" xml:"resourceRefs,omitempty" type:"Repeated"`
-	// The applicable scope of the credential. ALL indicates the entire scope, and SPECIFIED indicates specified MCP services.
+	// The applicable scope of the credential. ALL indicates all scopes, and SPECIFIED indicates specified MCP services.
 	//
 	// example:
 	//
 	// ALL
 	ResourceScope *string `json:"resourceScope,omitempty" xml:"resourceScope,omitempty"`
-	// The time of the last modification. The time is in UTC and follows the RFC 3339 format.
+	// The last update time. The time is in UTC and follows the RFC 3339 format.
 	//
 	// example:
 	//

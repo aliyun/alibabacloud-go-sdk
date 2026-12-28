@@ -47,7 +47,7 @@ func (s *UpdateChunksRequest) Validate() error {
 }
 
 type UpdateChunksRequestBody struct {
-	// The list of chunks. 1 to 100 items are supported, and chunkSeq must be unique. All tokens are validated and write targets are fixed based on the published results read at the start of the request.
+	// 1 to 100 items. chunkSeq must be unique. All tokens are validated and write targets are fixed based on the published results read at the start of the request.
 	//
 	// This parameter is required.
 	Chunks []*UpdateChunksRequestBodyChunks `json:"chunks,omitempty" xml:"chunks,omitempty" type:"Repeated"`
@@ -84,7 +84,7 @@ func (s *UpdateChunksRequestBody) Validate() error {
 }
 
 type UpdateChunksRequestBodyChunks struct {
-	// The logical sequence number of the chunk within the asset, starting from 1. This number must be returned together with the chunkToken of the item.
+	// The logical sequence number of the chunk within the asset, starting from 1. This number must be passed back together with the chunkToken of the item.
 	//
 	// This parameter is required.
 	//
@@ -92,7 +92,7 @@ type UpdateChunksRequestBodyChunks struct {
 	//
 	// 1
 	ChunkSeq *int32 `json:"chunkSeq,omitempty" xml:"chunkSeq,omitempty"`
-	// The chunk token returned by the query. Pass this value back as is. If the token has expired at the start of the request, Chunk.VersionConflict is returned.
+	// The chunkToken returned by the query, passed back as is. If the token has expired at the start of the request, Chunk.VersionConflict is returned.
 	//
 	// This parameter is required.
 	//
@@ -100,7 +100,7 @@ type UpdateChunksRequestBodyChunks struct {
 	//
 	// ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 	ChunkToken *string `json:"chunkToken,omitempty" xml:"chunkToken,omitempty"`
-	// Specifies whether to enable the chunk. Valid values:
+	// Specifies whether the chunk is enabled. Valid values:
 	//
 	// - true: Enabled.
 	//

@@ -30,7 +30,7 @@ type UpdateMcpResponseBody struct {
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// For the VIRTUAL type, the update status, revision number, and publish task ID are returned. For a standard MCP, the original empty data response is retained.
+	// The update result.
 	Data *UpdateMcpResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -126,31 +126,31 @@ func (s *UpdateMcpResponseBody) Validate() error {
 }
 
 type UpdateMcpResponseBodyData struct {
-	// The currently applied revision number of the virtual MCP.
+	// The applied revision.
 	//
 	// example:
 	//
 	// 1
 	AppliedRevision *int64 `json:"appliedRevision,omitempty" xml:"appliedRevision,omitempty"`
-	// The ID of the MCP service updated in this request.
+	// The MCP service ID.
 	//
 	// example:
 	//
 	// mcp-server-virtual-1
 	McpServerId *string `json:"mcpServerId,omitempty" xml:"mcpServerId,omitempty"`
-	// The ID of the most recent publish task for the virtual MCP.
+	// The publish task ID.
 	//
 	// example:
 	//
 	// task-1234567890
 	OperationTaskId *string `json:"operationTaskId,omitempty" xml:"operationTaskId,omitempty"`
-	// The target revision number of the virtual MCP.
+	// The target revision.
 	//
 	// example:
 	//
 	// 2
 	Revision *int64 `json:"revision,omitempty" xml:"revision,omitempty"`
-	// The resource status after the update is accepted. The UPDATING status does not indicate that the update has taken effect.
+	// The resource status.
 	//
 	// example:
 	//

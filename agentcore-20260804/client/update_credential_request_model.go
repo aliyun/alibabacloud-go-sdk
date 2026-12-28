@@ -68,7 +68,7 @@ type UpdateCredentialRequestBody struct {
 	//
 	// {"apiKey":"sk-example-value"}
 	CredentialMetadata *string `json:"credentialMetadata,omitempty" xml:"credentialMetadata,omitempty"`
-	// The new description of the credential. The description can be up to 256 characters in length. If omitted, the original description is retained. You can update the description independently of the credential content or application scope.
+	// The new credential description. The description can be up to 256 characters in length. If omitted, the original description is retained. You can update the description independently of the credential content or application scope.
 	//
 	// example:
 	//

@@ -36,7 +36,7 @@ type ListMcpsRequest struct {
 	//
 	// Knowledge base
 	CustomTag *string `json:"customTag,omitempty" xml:"customTag,omitempty"`
-	// Specifies whether to return the full configuration of the virtual MCP. Default value: false. If this parameter is set to false, only the revision number, status, source, and number of tools are returned. To obtain the full configuration, call GetMcp or explicitly set this parameter to true.
+	// Specifies whether to return the full configuration of the virtual MCP.
 	//
 	// example:
 	//
@@ -72,13 +72,13 @@ type ListMcpsRequest struct {
 	//
 	// blur
 	SearchType *string `json:"searchType,omitempty" xml:"searchType,omitempty"`
-	// Filters the results by MCP type. If this parameter is not specified, all types are returned.
+	// Filters the results by MCP type. If omitted, all types are returned.
 	//
 	// example:
 	//
 	// VIRTUAL
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// Specifies whether the service is still subject to the official template usage constraints.
+	// Specifies whether the service is still constrained by the official template usage.
 	UsageActive *bool `json:"usageActive,omitempty" xml:"usageActive,omitempty"`
 }
 

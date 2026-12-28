@@ -30,7 +30,7 @@ type SearchKnowledgeBaseResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// Contains only published results that the caller is authorized to access.
+	// The published results that the caller has permission to access.
 	Data *SearchKnowledgeBaseResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The actual HTTP status code.
 	//
@@ -44,7 +44,7 @@ type SearchKnowledgeBaseResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -126,9 +126,9 @@ func (s *SearchKnowledgeBaseResponseBody) Validate() error {
 }
 
 type SearchKnowledgeBaseResponseBodyData struct {
-	// The final authorized and published candidates, which may be fewer than topK. Backend failures return an error rather than faking success with empty results.
+	// The final authorized and published candidates. The number of candidates may be less than topK. If a backend failure occurs, an error is returned instead of a fake success with empty results.
 	Chunks []*SearchKnowledgeBaseResponseBodyDataChunks `json:"chunks,omitempty" xml:"chunks,omitempty" type:"Repeated"`
-	// Specifies the actual final ranking stage: keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.
+	// The actual final ranking stage, which can be keyword, vector, rrf, weighted, or rerank. This does not replace the score details.
 	//
 	// example:
 	//
@@ -203,83 +203,83 @@ type SearchKnowledgeBaseResponseBodyDataChunks struct {
 	//
 	// guide.pdf
 	AssetName *string `json:"assetName,omitempty" xml:"assetName,omitempty"`
-	// The 1-based logical sequence number within the published asset.
+	// The logical sequence number starting from 1 within the published asset.
 	//
 	// example:
 	//
 	// 1
 	ChunkSeq *int32 `json:"chunkSeq,omitempty" xml:"chunkSeq,omitempty"`
-	// An opaque token to be passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is returned if it has expired. It does not track concurrently published new results after pure start-stop operations, and must not be parsed or generated manually.
+	// The opaque token passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start-stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.
 	//
 	// example:
 	//
 	// ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 	ChunkToken *string `json:"chunkToken,omitempty" xml:"chunkToken,omitempty"`
-	// TEXT 表示正文，IMAGE 表示独立图片或文档中的图片，AUDIO 和 VIDEO 表示音视频片段。省略时按 TEXT 处理。
+	// The type of the chunk. TEXT indicates body text, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video segments. If omitted, it is processed as TEXT.
 	//
 	// example:
 	//
 	// IMAGE
 	ChunkType *string `json:"chunkType,omitempty" xml:"chunkType,omitempty"`
-	// The chunk content that has passed permission, enablement status, and published version validations.
+	// The chunk content that has passed the permission, enablement status, and published version validations.
 	//
 	// example:
 	//
 	// Welcome to the product
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// OCR 为识别文字，CAPTION 为图注，OCR_AND_CAPTION 为两者合并，ASR 为转写，SUBTITLE 为字幕，MIXED 为多来源，NONE 为无文字。
+	// The source of the text. Valid values: OCR for recognized text, CAPTION for image captions, OCR_AND_CAPTION for a combination of both, ASR for transcribed text, SUBTITLE for subtitles, MIXED for multiple sources, and NONE for no text.
 	//
 	// example:
 	//
 	// OCR
 	ContentSource *string `json:"contentSource,omitempty" xml:"contentSource,omitempty"`
-	// 签名地址对应媒体文件的 MIME 类型。
+	// The MIME type of the media file corresponding to the signed URL.
 	//
 	// example:
 	//
 	// video/mp4
 	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
-	// 媒体签名地址过期的 UTC 时间。
+	// The UTC time when the signed media URL expires.
 	//
 	// example:
 	//
 	// 2026-12-17T10:00:45Z
 	ExpiresAt *string `json:"expiresAt,omitempty" xml:"expiresAt,omitempty"`
-	// The file name that matches the published original file. It is not affected by changes to the asset display name.
+	// The file name that matches the published original file, which is not affected by changes to the asset display name.
 	//
 	// example:
 	//
 	// guide.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// 文档页码、段落、整图或音视频起止时间。
+	// The location of the chunk, such as the document page number, paragraph, full image, or the start and end time of an audio or video segment.
 	Location *SearchKnowledgeBaseResponseBodyDataChunksLocation `json:"location,omitempty" xml:"location,omitempty" type:"Struct"`
-	// 有效期 15 分钟。拥有目标知识库 agentcore:GetChunkMediaUrl 权限的用户可将此令牌原样传给 GetChunkMediaUrl，获取该切片的媒体签名地址。过期后请重新查询。
+	// The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission on the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.
 	//
 	// example:
 	//
 	// mt-example
 	MediaToken *string `json:"mediaToken,omitempty" xml:"mediaToken,omitempty"`
-	// URL 模式直返的媒体签名地址，有效期 15 分钟，以 expiresAt 为准。请勿持久保存或写入日志。
+	// The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to the expiresAt field. Do not persist or log this URL.
 	//
 	// example:
 	//
 	// https://example.com/media/clip.mp4
 	MediaUrl *string `json:"mediaUrl,omitempty" xml:"mediaUrl,omitempty"`
-	// The ranking score interpreted by scoreType. It is not guaranteed to be normalized and cannot be directly compared across different modes or queries.
+	// The ranking score interpreted by scoreType. Normalization is not guaranteed, and scores cannot be directly compared across different modes or queries.
 	//
 	// example:
 	//
 	// 0.0325
 	Score *float64 `json:"score,omitempty" xml:"score,omitempty"`
-	// Retains the detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages not involved are not returned.
+	// The detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages that are not involved are not returned.
 	Scores *SearchKnowledgeBaseResponseBodyDataChunksScores `json:"scores,omitempty" xml:"scores,omitempty" type:"Struct"`
-	// The source location, such as p.3 for PDF pages, s.2 for PPT slides, or a worksheet name. It is not returned if it cannot be mapped.
+	// The source location, such as p.3 for a PDF page, s.2 for a PPT slide, or a worksheet name. This field is not returned if the location cannot be mapped.
 	//
 	// example:
 	//
 	// p.3
 	SourceLocation *string `json:"sourceLocation,omitempty" xml:"sourceLocation,omitempty"`
-	// The title hierarchy to which the matched chunk belongs. It is not returned if it cannot be located.
+	// The title hierarchy to which the matched chunk belongs. This field is not returned if the hierarchy cannot be located.
 	//
 	// example:
 	//
@@ -463,61 +463,61 @@ func (s *SearchKnowledgeBaseResponseBodyDataChunks) Validate() error {
 }
 
 type SearchKnowledgeBaseResponseBodyDataChunksLocation struct {
-	// 相对于页面左上角，依次为左、上、右、下边界，无法定位时省略。
+	// The left, top, right, and bottom boundaries relative to the upper-left corner of the page. This field is omitted if the image cannot be located.
 	//
 	// example:
 	//
 	// [50,80,850,620]
 	BoxPx []*int32 `json:"boxPx,omitempty" xml:"boxPx,omitempty" type:"Repeated"`
-	// 相对原始媒体起点的毫秒数。
+	// The start time of the segment in milliseconds relative to the beginning of the original media.
 	//
 	// example:
 	//
 	// 768000
 	EndMs *int64 `json:"endMs,omitempty" xml:"endMs,omitempty"`
-	// 图片在对应位置的序号，从 1 开始。
+	// The sequence number of the image at the corresponding location, starting from 1.
 	//
 	// example:
 	//
 	// 1
 	Figure *int32 `json:"figure,omitempty" xml:"figure,omitempty"`
-	// page 表示页，slide 表示幻灯片，paragraph 表示段落，image 表示整图，time 表示时间区间。
+	// The location type, where page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
 	//
 	// example:
 	//
 	// page
 	Kind *string `json:"kind,omitempty" xml:"kind,omitempty"`
-	// 视觉检索命中视频画面的毫秒位置。
+	// The timestamp in milliseconds of the video frame matched by visual retrieval.
 	//
 	// example:
 	//
 	// 754000
 	MatchedFrameMs *int64 `json:"matchedFrameMs,omitempty" xml:"matchedFrameMs,omitempty"`
-	// 从 1 开始，仅在 kind 为 page 时返回。
+	// The page number starting from 1. This field is returned only when kind is page.
 	//
 	// example:
 	//
 	// 3
 	Page *int32 `json:"page,omitempty" xml:"page,omitempty"`
-	// 依次为宽和高，无法定位页面时省略。
+	// The width and height of the page in pixels. This field is omitted if the page cannot be located.
 	//
 	// example:
 	//
 	// [1200,1600]
 	PageSizePx []*int32 `json:"pageSizePx,omitempty" xml:"pageSizePx,omitempty" type:"Repeated"`
-	// 从 1 开始，仅在 kind 为 paragraph 时返回。
+	// The paragraph number starting from 1. This field is returned only when kind is paragraph.
 	//
 	// example:
 	//
 	// 5
 	Paragraph *int32 `json:"paragraph,omitempty" xml:"paragraph,omitempty"`
-	// 从 1 开始，仅在 kind 为 slide 时返回。
+	// The slide number starting from 1. This field is returned only when kind is slide.
 	//
 	// example:
 	//
 	// 2
 	Slide *int32 `json:"slide,omitempty" xml:"slide,omitempty"`
-	// 相对原始媒体起点的毫秒数。
+	// The start time of the segment in milliseconds relative to the beginning of the original media.
 	//
 	// example:
 	//
@@ -628,31 +628,31 @@ func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) Validate() error {
 }
 
 type SearchKnowledgeBaseResponseBodyDataChunksScores struct {
-	// The normalized score for the fusion stage. It is not returned if this stage is not involved.
+	// The normalized score of the fusion stage. This score is not returned if the stage is not involved.
 	//
 	// example:
 	//
 	// 0.85
 	Fusion *float64 `json:"fusion,omitempty" xml:"fusion,omitempty"`
-	// The normalized score for the keyword channel. It is not returned if this stage is not involved.
+	// The normalized score of the keyword channel. This score is not returned if the channel is not involved.
 	//
 	// example:
 	//
 	// 0.8
 	Keyword *float64 `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The normalized score for the reranking stage. It is not returned if this stage is not involved.
+	// The normalized score of the reranking stage. This score is not returned if the stage is not involved.
 	//
 	// example:
 	//
 	// 0.92
 	Rerank *float64 `json:"rerank,omitempty" xml:"rerank,omitempty"`
-	// The normalized score for the vector channel. It is not returned if this stage is not involved.
+	// The normalized score of the vector channel. This field is not returned if the vector stage is not involved.
 	//
 	// example:
 	//
 	// 0.9
 	Vector *float64 `json:"vector,omitempty" xml:"vector,omitempty"`
-	// 图文模型的视觉向量通道归一化分数，仅视觉向量命中时返回。
+	// The normalized score of the visual vector channel for the image-text model. This score is returned only when a visual vector match occurs.
 	//
 	// example:
 	//

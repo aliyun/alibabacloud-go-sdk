@@ -30,7 +30,7 @@ type CreateCredentialResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The information about the created credential.
+	// The created credential information.
 	Data *CreateCredentialResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -156,7 +156,7 @@ type CreateCredentialResponseBodyData struct {
 	//
 	// API key used to call the model service in the production environment
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.
+	// The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
 	//
 	// example:
 	//
@@ -323,7 +323,7 @@ type CreateCredentialResponseBodyDataResourceRefs struct {
 	//
 	// my-mcp-service
 	ResourceName *string `json:"resourceName,omitempty" xml:"resourceName,omitempty"`
-	// The resource type. Currently, only mcpServer is supported, which indicates an MCP service.
+	// The resource type. Set this parameter to mcpServer, which indicates an MCP service.
 	//
 	// example:
 	//

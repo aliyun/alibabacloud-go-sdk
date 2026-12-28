@@ -62,7 +62,7 @@ func (s *CreateCredentialRequest) Validate() error {
 }
 
 type CreateCredentialRequestBody struct {
-	// The credential content, submitted as a JSON string. For the apiKey type, it contains only a non-empty apiKey. For the mcpHeader type, it contains a non-empty headers array, and each item contains a name and a value.
+	// The credential content, submitted as a JSON string. For the apiKey type, it contains only a non-empty apiKey. For the mcpHeader type, it contains a non-empty headers array, where each item contains a name and a value.
 	//
 	// This parameter is required.
 	//
@@ -84,7 +84,7 @@ type CreateCredentialRequestBody struct {
 	//
 	// API key used to call the model service in the production environment
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.
+	// The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
 	//
 	// This parameter is required.
 	//
@@ -190,7 +190,7 @@ type CreateCredentialRequestBodyResourceRefs struct {
 	//
 	// my-mcp-service
 	ResourceName *string `json:"resourceName,omitempty" xml:"resourceName,omitempty"`
-	// The resource type. Currently, only mcpServer is supported, which indicates an MCP service.
+	// The resource type. Set this parameter to mcpServer, which indicates an MCP service.
 	//
 	// example:
 	//

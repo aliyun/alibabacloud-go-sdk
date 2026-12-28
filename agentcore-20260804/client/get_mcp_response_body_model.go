@@ -134,11 +134,11 @@ type GetMcpResponseBodyData struct {
 	//
 	// 1
 	AppliedRevision *int64 `json:"appliedRevision,omitempty" xml:"appliedRevision,omitempty"`
-	// The applied sources and tool selection.
+	// The applied source and tool selection.
 	AppliedVirtualConfig *GetMcpResponseBodyDataAppliedVirtualConfig `json:"appliedVirtualConfig,omitempty" xml:"appliedVirtualConfig,omitempty" type:"Struct"`
-	// The backend authentication configuration. enabled specifies whether the configuration is enabled. directProxy specifies the custom authentication header for the direct proxy. httpToMcp specifies the list of OpenAPI credentials for HTTP_TO_MCP.
+	// The backend authentication configuration. The enabled field specifies whether authentication is enabled. directProxy specifies custom authentication headers for direct proxy. httpToMcp specifies the list of OpenAPI credentials for HTTP_TO_MCP.
 	Auth *GetMcpResponseBodyDataAuth `json:"auth,omitempty" xml:"auth,omitempty" type:"Struct"`
-	// The saved legacy or modern backend policy, which is separate from the transport indicated by the protocol and does not indicate verification. This field is not saved for newly created CODE_PACKAGE. For historical CODE_PACKAGE, the existing value does not control Function Compute session affinity or gateway protocol. For the actual protocol, refer to OriginProbe.LastResult.ActualConfiguration.BackendMcpProtocol. This field returns null for historically unspecified values and HTTP_TO_MCP.
+	// The backend MCP protocol strategy.
 	//
 	// example:
 	//
@@ -152,29 +152,31 @@ type GetMcpResponseBodyData struct {
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
 	// The custom tags. Multiple tags are supported.
 	CustomTags []*string `json:"customTags,omitempty" xml:"customTags,omitempty" type:"Repeated"`
-	// The deployment configuration for code-deployed MCP.
+	// The deployment configuration for the code-deployed MCP.
 	DeploymentConfig *GetMcpResponseBodyDataDeploymentConfig `json:"deploymentConfig,omitempty" xml:"deploymentConfig,omitempty" type:"Struct"`
 	// The description.
 	//
 	// example:
 	//
-	// A sample description used to illustrate the purpose of the resource
+	// A sample description used to explain the purpose of the resource
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The MCP endpoint that can be called by users or agents. It is empty before deployment is completed.
+	// The MCP endpoint that can be called by users or agents. This field is empty before the deployment is completed.
 	//
 	// example:
 	//
 	// https://example.com/mcp
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// The name of the Function Compute function corresponding to the CODE_PACKAGE MCP. This field is empty before the deployment is complete, and is also empty for other types.
+	// The name of the Function Compute function corresponding to the CODE_PACKAGE MCP. This field is empty before deployment is complete or for other types.
 	//
 	// example:
 	//
 	// agentcore-mcp-example
 	FunctionName *string `json:"functionName,omitempty" xml:"functionName,omitempty"`
-	// The validation progress, end time, failure cause, and tool details for the current target assembly. For batch submissions, the items field contains only the results for the current MCP. After a new assembly is saved, the old validation details are no longer returned.
+	// The header pass-through configuration for direct connection MCP.
+	HeaderPassthrough *GetMcpResponseBodyDataHeaderPassthrough `json:"headerPassthrough,omitempty" xml:"headerPassthrough,omitempty" type:"Struct"`
+	// The details of the last tool validation.
 	LastValidation *GetMcpResponseBodyDataLastValidation `json:"lastValidation,omitempty" xml:"lastValidation,omitempty" type:"Struct"`
-	// The ID of the last tool validation for the current target assembly.
+	// The ID of the last tool validation.
 	//
 	// example:
 	//
@@ -182,7 +184,7 @@ type GetMcpResponseBodyData struct {
 	LastValidationId *string `json:"lastValidationId,omitempty" xml:"lastValidationId,omitempty"`
 	// The MCP source marketplace template.
 	MarketSource *GetMcpResponseBodyDataMarketSource `json:"marketSource,omitempty" xml:"marketSource,omitempty" type:"Struct"`
-	// The server-side configuration of the MCP.
+	// The MCP server configuration.
 	//
 	// example:
 	//
@@ -200,29 +202,29 @@ type GetMcpResponseBodyData struct {
 	//
 	// mcp-example
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The official usage tag, which is managed by the server.
+	// The official usage tag managed by the server.
 	//
 	// example:
 	//
 	// KNOWLEDGE_BASE
 	OfficialTag *string `json:"officialTag,omitempty" xml:"officialTag,omitempty"`
-	// Reuses the read-only progress of existing release tasks. It does not change the primary status of the resource and is empty when there is no historical operation information.
+	// The publish operation progress.
 	Operation *GetMcpResponseBodyDataOperation `json:"operation,omitempty" xml:"operation,omitempty" type:"Struct"`
-	// The ID of the most recent virtual MCP publishing task. You can use this ID to query and locate the results of the asynchronous publishing task.
+	// The ID of the publish task.
 	//
 	// example:
 	//
 	// task-1234567890
 	OperationTaskId *string `json:"operationTaskId,omitempty" xml:"operationTaskId,omitempty"`
-	// Returns the minimal origin verification summary of the most recent task only for code deployment. It is empty for direct connection and HTTP to MCP. Queries do not trigger probing.
+	// The origin server probe summary.
 	OriginProbe *GetMcpResponseBodyDataOriginProbe `json:"originProbe,omitempty" xml:"originProbe,omitempty" type:"Struct"`
-	// The optional saved metadata for the origin MCP protocol date display, in YYYY-MM-DD format. It can be specified during creation and modified during updates. If omitted during an update, the current value is retained. This field only saves and displays information. It is not a software version, does not restrict the external gateway protocol, does not control backend requests, and does not indicate that real-time verification has passed. It returns null if omitted during creation and not updated, if historically missing, or for HTTP_TO_MCP. There is no default value.
+	// The origin server MCP protocol date version.
 	//
 	// example:
 	//
 	// 2025-03-26
 	OriginProtocolVersion *string `json:"originProtocolVersion,omitempty" xml:"originProtocolVersion,omitempty"`
-	// PUBLIC indicates public access. CONTROLLED indicates that access is controlled based on permission rules.
+	// The access permission mode. PUBLIC indicates public access. CONTROLLED indicates that access is controlled based on permission rules.
 	//
 	// example:
 	//
@@ -234,7 +236,7 @@ type GetMcpResponseBodyData struct {
 	//
 	// SSE
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// Read-only. Records the image URI and digest retrieved from Function Compute (FC) for the active deployment. The deployment still uses the tag specified in deploymentConfig.containerConfiguration.image. This field is not used as an input parameter for deployment. It is empty if the deployment is not yet active or the image digest has not been obtained.
+	// The immutable address of the current active image.
 	//
 	// example:
 	//
@@ -264,7 +266,7 @@ type GetMcpResponseBodyData struct {
 	//
 	// Resource processing completed
 	StatusReason *string `json:"statusReason,omitempty" xml:"statusReason,omitempty"`
-	// The security reason code for the virtual MCP publishing failure.
+	// The reason code for the publish failure.
 	//
 	// example:
 	//
@@ -276,7 +278,7 @@ type GetMcpResponseBodyData struct {
 	//
 	// {"type":"object"}
 	SwaggerConfig *string `json:"swaggerConfig,omitempty" xml:"swaggerConfig,omitempty"`
-	// The template schema for the bound version of the usage MCP. This field is not returned for regular MCPs.
+	// The template schema for the bound version of the usage MCP. This is not returned for regular MCPs.
 	Template *GetMcpResponseBodyDataTemplate `json:"template,omitempty" xml:"template,omitempty" type:"Struct"`
 	// The number of selected tools.
 	//
@@ -290,7 +292,7 @@ type GetMcpResponseBodyData struct {
 	//
 	// file
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The last update time of the MCP, in ISO 8601 UTC format.
+	// The time when the MCP was last updated, in ISO 8601 UTC format.
 	//
 	// example:
 	//
@@ -304,7 +306,7 @@ type GetMcpResponseBodyData struct {
 	Url *string `json:"url,omitempty" xml:"url,omitempty"`
 	// Specifies whether the MCP is still subject to the usage constraints of the official template.
 	UsageActive *bool `json:"usageActive,omitempty" xml:"usageActive,omitempty"`
-	// The target sources and tool selection.
+	// The target source and tool selection.
 	VirtualConfig *GetMcpResponseBodyDataVirtualConfig `json:"virtualConfig,omitempty" xml:"virtualConfig,omitempty" type:"Struct"`
 }
 
@@ -358,6 +360,10 @@ func (s *GetMcpResponseBodyData) GetEndpoint() *string {
 
 func (s *GetMcpResponseBodyData) GetFunctionName() *string {
 	return s.FunctionName
+}
+
+func (s *GetMcpResponseBodyData) GetHeaderPassthrough() *GetMcpResponseBodyDataHeaderPassthrough {
+	return s.HeaderPassthrough
 }
 
 func (s *GetMcpResponseBodyData) GetLastValidation() *GetMcpResponseBodyDataLastValidation {
@@ -523,6 +529,11 @@ func (s *GetMcpResponseBodyData) SetFunctionName(v string) *GetMcpResponseBodyDa
 	return s
 }
 
+func (s *GetMcpResponseBodyData) SetHeaderPassthrough(v *GetMcpResponseBodyDataHeaderPassthrough) *GetMcpResponseBodyData {
+	s.HeaderPassthrough = v
+	return s
+}
+
 func (s *GetMcpResponseBodyData) SetLastValidation(v *GetMcpResponseBodyDataLastValidation) *GetMcpResponseBodyData {
 	s.LastValidation = v
 	return s
@@ -674,6 +685,11 @@ func (s *GetMcpResponseBodyData) Validate() error {
 			return err
 		}
 	}
+	if s.HeaderPassthrough != nil {
+		if err := s.HeaderPassthrough.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.LastValidation != nil {
 		if err := s.LastValidation.Validate(); err != nil {
 			return err
@@ -708,7 +724,7 @@ func (s *GetMcpResponseBodyData) Validate() error {
 }
 
 type GetMcpResponseBodyDataAppliedVirtualConfig struct {
-	// Required for virtual MCPs. Specify 1 to 10 different source MCPs.
+	// The source MCPs selected by the virtual MCP.
 	Sources []*GetMcpResponseBodyDataAppliedVirtualConfigSources `json:"sources,omitempty" xml:"sources,omitempty" type:"Repeated"`
 }
 
@@ -743,13 +759,13 @@ func (s *GetMcpResponseBodyDataAppliedVirtualConfig) Validate() error {
 }
 
 type GetMcpResponseBodyDataAppliedVirtualConfigSources struct {
-	// Required for virtual MCPs. The ID of the source MCP in the current workspace.
+	// Required for virtual MCP: the source MCP ID of the current workspace.
 	//
 	// example:
 	//
 	// mcp-server-source-1
 	McpServerId *string `json:"mcpServerId,omitempty" xml:"mcpServerId,omitempty"`
-	// Required for virtual MCPs. The manually selected tools. Specify at least one tool for each source, up to 100 tools across all sources.
+	// Required for virtual MCP: the manually selected tools. At least one tool must be selected per source, and up to 100 tools can be selected across all sources.
 	Tools []*GetMcpResponseBodyDataAppliedVirtualConfigSourcesTools `json:"tools,omitempty" xml:"tools,omitempty" type:"Repeated"`
 }
 
@@ -793,13 +809,13 @@ func (s *GetMcpResponseBodyDataAppliedVirtualConfigSources) Validate() error {
 }
 
 type GetMcpResponseBodyDataAppliedVirtualConfigSourcesTools struct {
-	// Required for virtual MCPs. The definition digest obtained from the ListMcpTools operation or the validation result of the source MCP. The client passes this value back as is without calculating it. This value is used only to manually update the validation baseline and does not freeze the runtime schema.
+	// Required for virtual MCP: the SHA-256 definition digest returned by ListMcpTools or validation results.
 	//
 	// example:
 	//
 	// e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 	ExpectedDigest *string `json:"expectedDigest,omitempty" xml:"expectedDigest,omitempty"`
-	// Required for virtual MCPs. The name of the source tool.
+	// Required for virtual MCP: the source tool name.
 	//
 	// example:
 	//
@@ -838,14 +854,26 @@ func (s *GetMcpResponseBodyDataAppliedVirtualConfigSourcesTools) Validate() erro
 }
 
 type GetMcpResponseBodyDataAuth struct {
-	// The caller API key authentication configuration for the code-deployed MCP.
+	// The authentication method for direct connection.
+	//
+	// example:
+	//
+	// OAUTH2
+	AuthenticationType *string `json:"authenticationType,omitempty" xml:"authenticationType,omitempty"`
+	// The caller API Key authentication configuration for code deployment MCP.
 	CodePackage *GetMcpResponseBodyDataAuthCodePackage `json:"codePackage,omitempty" xml:"codePackage,omitempty" type:"Struct"`
-	// The authentication configuration for the direct proxy.
+	// The authentication configuration for direct proxy.
 	DirectProxy *GetMcpResponseBodyDataAuthDirectProxy `json:"directProxy,omitempty" xml:"directProxy,omitempty" type:"Struct"`
 	// Specifies whether the configuration is enabled.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The list of authentication configurations for HTTP_TO_MCP.
+	// The list of HTTP-to-MCP authentication configurations.
 	HttpToMcp []*GetMcpResponseBodyDataAuthHttpToMcp `json:"httpToMcp,omitempty" xml:"httpToMcp,omitempty" type:"Repeated"`
+	// The ID of the OAuth2 credential.
+	//
+	// example:
+	//
+	// cred-123456789d3c4efbbc7db5677856744a
+	Oauth2CredentialId *string `json:"oauth2CredentialId,omitempty" xml:"oauth2CredentialId,omitempty"`
 }
 
 func (s GetMcpResponseBodyDataAuth) String() string {
@@ -854,6 +882,10 @@ func (s GetMcpResponseBodyDataAuth) String() string {
 
 func (s GetMcpResponseBodyDataAuth) GoString() string {
 	return s.String()
+}
+
+func (s *GetMcpResponseBodyDataAuth) GetAuthenticationType() *string {
+	return s.AuthenticationType
 }
 
 func (s *GetMcpResponseBodyDataAuth) GetCodePackage() *GetMcpResponseBodyDataAuthCodePackage {
@@ -870,6 +902,15 @@ func (s *GetMcpResponseBodyDataAuth) GetEnabled() *bool {
 
 func (s *GetMcpResponseBodyDataAuth) GetHttpToMcp() []*GetMcpResponseBodyDataAuthHttpToMcp {
 	return s.HttpToMcp
+}
+
+func (s *GetMcpResponseBodyDataAuth) GetOauth2CredentialId() *string {
+	return s.Oauth2CredentialId
+}
+
+func (s *GetMcpResponseBodyDataAuth) SetAuthenticationType(v string) *GetMcpResponseBodyDataAuth {
+	s.AuthenticationType = &v
+	return s
 }
 
 func (s *GetMcpResponseBodyDataAuth) SetCodePackage(v *GetMcpResponseBodyDataAuthCodePackage) *GetMcpResponseBodyDataAuth {
@@ -889,6 +930,11 @@ func (s *GetMcpResponseBodyDataAuth) SetEnabled(v bool) *GetMcpResponseBodyDataA
 
 func (s *GetMcpResponseBodyDataAuth) SetHttpToMcp(v []*GetMcpResponseBodyDataAuthHttpToMcp) *GetMcpResponseBodyDataAuth {
 	s.HttpToMcp = v
+	return s
+}
+
+func (s *GetMcpResponseBodyDataAuth) SetOauth2CredentialId(v string) *GetMcpResponseBodyDataAuth {
+	s.Oauth2CredentialId = &v
 	return s
 }
 
@@ -916,13 +962,13 @@ func (s *GetMcpResponseBodyDataAuth) Validate() error {
 }
 
 type GetMcpResponseBodyDataAuthCodePackage struct {
-	// The API key used to verify MCP callers.
+	// The API key used to authenticate the MCP caller.
 	//
 	// example:
 	//
 	// example-api-key
 	ApiKey *string `json:"apiKey,omitempty" xml:"apiKey,omitempty"`
-	// The name of the request header that carries the API key.
+	// The name of the request header that carries the API Key.
 	//
 	// example:
 	//
@@ -1012,7 +1058,7 @@ type GetMcpResponseBodyDataAuthHttpToMcp struct {
 	//
 	// example-credential
 	Credential *string `json:"credential,omitempty" xml:"credential,omitempty"`
-	// The ID of the authentication scheme.
+	// The authentication scheme ID.
 	//
 	// example:
 	//
@@ -1100,9 +1146,9 @@ type GetMcpResponseBodyDataDeploymentConfig struct {
 	//
 	// The MCP entry access control.
 	AccessControl *GetMcpResponseBodyDataDeploymentConfigAccessControl `json:"accessControl,omitempty" xml:"accessControl,omitempty" type:"Struct"`
-	// The Agent identity configuration.
+	// The agent identity configuration.
 	AgentIdentityConfiguration *GetMcpResponseBodyDataDeploymentConfigAgentIdentityConfiguration `json:"agentIdentityConfiguration,omitempty" xml:"agentIdentityConfiguration,omitempty" type:"Struct"`
-	// The artifact type. Code indicates a ZIP code package, and Container indicates a custom container.
+	// The artifact type. Code indicates a ZIP code package. Container indicates a custom container.
 	//
 	// example:
 	//
@@ -1338,7 +1384,7 @@ func (s *GetMcpResponseBodyDataDeploymentConfig) Validate() error {
 type GetMcpResponseBodyDataDeploymentConfigAccessControl struct {
 	// Deprecated
 	//
-	// The ID of the AgentCore credential referenced when mode is set to CREDENTIAL.
+	// The AgentCore credential referenced when the mode is CREDENTIAL.
 	//
 	// example:
 	//
@@ -1350,7 +1396,7 @@ type GetMcpResponseBodyDataDeploymentConfigAccessControl struct {
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// Deprecated
 	//
-	// The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
+	// The access control mode. ANONYMOUS indicates anonymous access. CREDENTIAL indicates the use of AgentCore access credentials.
 	//
 	// example:
 	//
@@ -1398,21 +1444,21 @@ func (s *GetMcpResponseBodyDataDeploymentConfigAccessControl) Validate() error {
 }
 
 type GetMcpResponseBodyDataDeploymentConfigAgentIdentityConfiguration struct {
-	// Specifies whether authorization is enabled.
+	// Specifies whether to enable authorization.
 	AuthorizationEnabled *bool `json:"authorizationEnabled,omitempty" xml:"authorizationEnabled,omitempty"`
-	// The ARN of the credential provider.
+	// The credential provider ARN.
 	//
 	// example:
 	//
 	// acs:agentidentity:cn-hangzhou:1234567890123456:provider/example
 	CredentialProviderArn *string `json:"credentialProviderArn,omitempty" xml:"credentialProviderArn,omitempty"`
-	// The type of the credential provider.
+	// The credential provider type.
 	//
 	// example:
 	//
 	// oauth2
 	CredentialProviderType *string `json:"credentialProviderType,omitempty" xml:"credentialProviderType,omitempty"`
-	// Specifies whether Agent identity is enabled.
+	// Specifies whether to enable agent identity.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -1473,19 +1519,19 @@ type GetMcpResponseBodyDataDeploymentConfigCodeConfiguration struct {
 	CodePackageToken *string `json:"codePackageToken,omitempty" xml:"codePackageToken,omitempty"`
 	// The complete startup command, passed sequentially by parameter boundaries. For example, when using supergateway to start a stdio MCP, pass supergateway, --stdio, the complete subcommand, and the remaining parameters.
 	Command []*string `json:"command,omitempty" xml:"command,omitempty" type:"Repeated"`
-	// The code package runtime. Valid values: python3.13, nodejs22, and java17.
+	// The runtime environment for the code package, such as python3.13, nodejs22, or java17.
 	//
 	// example:
 	//
 	// python3.13
 	Language *string `json:"language,omitempty" xml:"language,omitempty"`
-	// The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This prefix matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. This parameter must be provided together with ossObjectName and is mutually exclusive with codePackageToken. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries, and the platform does not store a copy.
+	// The name of the customer-owned OSS bucket.
 	//
 	// example:
 	//
 	// agentcore-my-bucket-hz
 	OssBucketName *string `json:"ossBucketName,omitempty" xml:"ossBucketName,omitempty"`
-	// The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and cannot start with / or \. This parameter must be provided together with ossBucketName. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries.
+	// The object key of the code package in the customer-owned OSS bucket.
 	//
 	// example:
 	//
@@ -1551,7 +1597,7 @@ func (s *GetMcpResponseBodyDataDeploymentConfigCodeConfiguration) Validate() err
 }
 
 type GetMcpResponseBodyDataDeploymentConfigContainerConfiguration struct {
-	// The ACR instance ID.
+	// The ID of the ACR instance.
 	//
 	// example:
 	//
@@ -1559,29 +1605,29 @@ type GetMcpResponseBodyDataDeploymentConfigContainerConfiguration struct {
 	AcrInstanceId *string `json:"acrInstanceId,omitempty" xml:"acrInstanceId,omitempty"`
 	// The startup command.
 	Command []*string `json:"command,omitempty" xml:"command,omitempty" type:"Repeated"`
-	// The container entrypoint parameters.
+	// The entrypoint arguments for the container.
 	Entrypoint []*string `json:"entrypoint,omitempty" xml:"entrypoint,omitempty" type:"Repeated"`
-	// The container image URI.
+	// The address of the container image.
 	//
 	// example:
 	//
 	// registry.cn-hangzhou.aliyuncs.com/example/mcp:1.0.0
 	Image *string `json:"image,omitempty" xml:"image,omitempty"`
-	// The image registry type.
+	// The type of the image registry.
 	//
 	// example:
 	//
 	// ACR
 	ImageRegistryType *string `json:"imageRegistryType,omitempty" xml:"imageRegistryType,omitempty"`
-	// The MCP runtime mode. Custom containers must currently expose the standard MCP themselves. Set the value to SELF_HOSTED.
+	// The MCP runtime mode. Custom containers must currently expose the standard MCP themselves. The value is SELF_HOSTED.
 	//
 	// example:
 	//
 	// SELF_HOSTED
 	McpRuntimeMode *string `json:"mcpRuntimeMode,omitempty" xml:"mcpRuntimeMode,omitempty"`
-	// The custom image registry configuration. This configuration takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for image pulling.
+	// The configuration of the custom image registry.
 	RegistryConfig *GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig `json:"registryConfig,omitempty" xml:"registryConfig,omitempty" type:"Struct"`
-	// The container source type. Currently fixed to CONTAINER_IMAGE.
+	// The container source type. Currently, this value is fixed as CONTAINER_IMAGE.
 	//
 	// example:
 	//
@@ -1679,11 +1725,11 @@ func (s *GetMcpResponseBodyDataDeploymentConfigContainerConfiguration) Validate(
 }
 
 type GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig struct {
-	// The image registry authentication configuration. Specify this field when the image registry requires username and password authentication.
+	// The authentication configuration for the image registry.
 	AuthConfig *GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig `json:"authConfig,omitempty" xml:"authConfig,omitempty" type:"Struct"`
-	// The TLS certificate verification configuration for the image registry.
+	// The certificate configuration for the image registry.
 	CertConfig *GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig `json:"certConfig,omitempty" xml:"certConfig,omitempty" type:"Struct"`
-	// The network configuration for image pulling. Specify this field only when the image registry is accessible only within a VPC. Function Compute (FC) pulls images through this network.
+	// The network configuration for pulling images.
 	NetworkConfig *GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig `json:"networkConfig,omitempty" xml:"networkConfig,omitempty" type:"Struct"`
 }
 
@@ -1742,13 +1788,13 @@ func (s *GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryCon
 }
 
 type GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig struct {
-	// The image registry password. The password is encrypted and stored on the server, and is not returned in query responses. Omit this field during updates to retain the existing password.
+	// The password for the image registry.
 	//
 	// example:
 	//
 	// example-password
 	Password *string `json:"password,omitempty" xml:"password,omitempty"`
-	// The image registry username.
+	// The username for the image registry.
 	//
 	// example:
 	//
@@ -1787,19 +1833,13 @@ func (s *GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryCon
 }
 
 type GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig struct {
-	// Specifies whether to skip the verification of the image registry TLS certificate. Valid values:
-	//
-	// - true: The verification is skipped.
-	//
-	// - false: The verification is not skipped.
-	//
-	// Default value: false.
+	// Specifies whether to skip certificate verification.
 	//
 	// example:
 	//
 	// false
 	Insecure *bool `json:"insecure,omitempty" xml:"insecure,omitempty"`
-	// The Base64-encoded root CA certificate of the image registry, used to verify self-signed certificates.
+	// The root certificate.
 	//
 	// example:
 	//
@@ -1838,19 +1878,19 @@ func (s *GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryCon
 }
 
 type GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig struct {
-	// The ID of the security group used to pull images.
+	// The ID of the security group.
 	//
 	// example:
 	//
 	// sg-example
 	SecurityGroupId *string `json:"securityGroupId,omitempty" xml:"securityGroupId,omitempty"`
-	// The ID of the vSwitch used to pull images.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
 	// vsw-example
 	VSwitchId *string `json:"vSwitchId,omitempty" xml:"vSwitchId,omitempty"`
-	// The ID of the VPC where the image registry is located.
+	// VPC ID
 	//
 	// example:
 	//
@@ -1898,7 +1938,7 @@ func (s *GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryCon
 }
 
 type GetMcpResponseBodyDataDeploymentConfigHookConfiguration struct {
-	// The ordered list of hooks. The system executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the array order.
+	// Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order of the array.
 	Hooks []*GetMcpResponseBodyDataDeploymentConfigHookConfigurationHooks `json:"hooks,omitempty" xml:"hooks,omitempty" type:"Repeated"`
 }
 
@@ -1933,35 +1973,35 @@ func (s *GetMcpResponseBodyDataDeploymentConfigHookConfiguration) Validate() err
 }
 
 type GetMcpResponseBodyDataDeploymentConfigHookConfigurationHooks struct {
-	// The API version of the hook.
+	// The hook API version.
 	//
 	// example:
 	//
 	// 1.0
 	ApiVersion *string `json:"apiVersion,omitempty" xml:"apiVersion,omitempty"`
-	// The description of the hook.
+	// The hook description.
 	//
 	// example:
 	//
-	// Record MCP tool invoke
+	// Log MCP tool invocation
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Specifies whether the hook is enabled.
+	// Specifies whether to enable the hook.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The event that triggers the hook.
+	// The hook event.
 	//
 	// example:
 	//
 	// PRE_CALL_TOOL
 	Event *string `json:"event,omitempty" xml:"event,omitempty"`
-	// The request headers of the hook.
+	// The hook request headers.
 	Headers map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
-	// The timeout period of the hook, in milliseconds.
+	// The hook timeout in milliseconds.
 	//
 	// example:
 	//
 	// 3000
 	Timeout *int32 `json:"timeout,omitempty" xml:"timeout,omitempty"`
-	// The callback URL of the hook.
+	// The hook callback URL.
 	//
 	// example:
 	//
@@ -2049,7 +2089,7 @@ type GetMcpResponseBodyDataDeploymentConfigLogConfiguration struct {
 	EnableInstanceMetrics *bool `json:"enableInstanceMetrics,omitempty" xml:"enableInstanceMetrics,omitempty"`
 	// Specifies whether to collect request metrics.
 	EnableRequestMetrics *bool `json:"enableRequestMetrics,omitempty" xml:"enableRequestMetrics,omitempty"`
-	// The Function Compute log splitting start rule.
+	// The start rule for Function Compute log splitting.
 	//
 	// example:
 	//
@@ -2133,25 +2173,25 @@ type GetMcpResponseBodyDataDeploymentConfigMcpConfiguration struct {
 	//
 	// /mcp
 	EndpointPath *string `json:"endpointPath,omitempty" xml:"endpointPath,omitempty"`
-	// The number of concurrent sessions per instance. This value is currently fixed at 1.
+	// The maximum number of concurrent sessions per instance. Currently fixed at 1.
 	//
 	// example:
 	//
 	// 1
 	SessionConcurrencyPerInstance *int32 `json:"sessionConcurrencyPerInstance,omitempty" xml:"sessionConcurrencyPerInstance,omitempty"`
-	// The session idle timeout in seconds. Default value: 1800.
+	// The session idle timeout, in seconds. Default value: 1800.
 	//
 	// example:
 	//
 	// 1800
 	SessionIdleTimeoutSeconds *int32 `json:"sessionIdleTimeoutSeconds,omitempty" xml:"sessionIdleTimeoutSeconds,omitempty"`
-	// The maximum session lifetime in seconds. Default value: 21600.
+	// The maximum session lifetime, in seconds. Default value: 21600.
 	//
 	// example:
 	//
 	// 21600
 	SessionMaxLifetimeSeconds *int32 `json:"sessionMaxLifetimeSeconds,omitempty" xml:"sessionMaxLifetimeSeconds,omitempty"`
-	// Applies only to StreamableHTTP. The default value is STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP.
+	// The session mode.
 	//
 	// example:
 	//
@@ -2217,7 +2257,7 @@ func (s *GetMcpResponseBodyDataDeploymentConfigMcpConfiguration) Validate() erro
 }
 
 type GetMcpResponseBodyDataDeploymentConfigNasConfiguration struct {
-	// The user group ID.
+	// The group ID.
 	//
 	// example:
 	//
@@ -2290,7 +2330,7 @@ type GetMcpResponseBodyDataDeploymentConfigNasConfigurationMountPoints struct {
 	//
 	// /mnt/data
 	MountDir *string `json:"mountDir,omitempty" xml:"mountDir,omitempty"`
-	// The NAS service address.
+	// The NAS server address.
 	//
 	// example:
 	//
@@ -2344,7 +2384,7 @@ type GetMcpResponseBodyDataDeploymentConfigNetworkConfiguration struct {
 	//
 	// PUBLIC
 	NetworkMode *string `json:"networkMode,omitempty" xml:"networkMode,omitempty"`
-	// The security group ID.
+	// The ID of the security group.
 	//
 	// example:
 	//
@@ -2450,13 +2490,13 @@ type GetMcpResponseBodyDataDeploymentConfigOssMountConfigurationMountPoints stru
 	//
 	// example-bucket
 	BucketName *string `json:"bucketName,omitempty" xml:"bucketName,omitempty"`
-	// The path in the OSS bucket.
+	// The OSS bucket path.
 	//
 	// example:
 	//
 	// /data
 	BucketPath *string `json:"bucketPath,omitempty" xml:"bucketPath,omitempty"`
-	// The OSS service endpoint.
+	// The OSS endpoint.
 	//
 	// example:
 	//
@@ -2530,15 +2570,15 @@ func (s *GetMcpResponseBodyDataDeploymentConfigOssMountConfigurationMountPoints)
 }
 
 type GetMcpResponseBodyDataDeploymentConfigParameterTransformConfiguration struct {
-	// Specifies whether parameter transformation and result enhancement are enabled.
+	// Specifies whether to enable parameter transformation and result enhancement.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The reserved reference to the parameter transformation and result enhancement rule set.
+	// The reserved reference for the parameter transformation and result enhancement rule set.
 	//
 	// example:
 	//
 	// rules-1
 	RuleSetId *string `json:"ruleSetId,omitempty" xml:"ruleSetId,omitempty"`
-	// The version of the transformation rule.
+	// The transformation rule version.
 	//
 	// example:
 	//
@@ -2586,7 +2626,7 @@ func (s *GetMcpResponseBodyDataDeploymentConfigParameterTransformConfiguration) 
 }
 
 type GetMcpResponseBodyDataDeploymentConfigProxyConfiguration struct {
-	// Specifies whether the MCP proxy is enabled.
+	// Specifies whether to enable the MCP proxy.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -2612,13 +2652,13 @@ func (s *GetMcpResponseBodyDataDeploymentConfigProxyConfiguration) Validate() er
 }
 
 type GetMcpResponseBodyDataDeploymentConfigRuntimeConfiguration struct {
-	// The CPU specification, in cores. Default value: 0.25.
+	// The CPU size, in cores. Default value: 0.25.
 	//
 	// example:
 	//
 	// 0.25
 	Cpu *float64 `json:"cpu,omitempty" xml:"cpu,omitempty"`
-	// The temporary disk size, in MB. Valid values: 512 and 10240.
+	// The ephemeral disk size, in MB. Valid values: 512 and 10240.
 	//
 	// example:
 	//
@@ -2626,7 +2666,7 @@ type GetMcpResponseBodyDataDeploymentConfigRuntimeConfiguration struct {
 	DiskSize *int32 `json:"diskSize,omitempty" xml:"diskSize,omitempty"`
 	// The environment variables.
 	EnvironmentVariables map[string]*string `json:"environmentVariables,omitempty" xml:"environmentVariables,omitempty"`
-	// The ARN of the RAM role used when user code accesses downstream Alibaba Cloud resources.
+	// The ARN of the RAM role used by user code to access downstream Alibaba Cloud resources.
 	//
 	// example:
 	//
@@ -2638,7 +2678,7 @@ type GetMcpResponseBodyDataDeploymentConfigRuntimeConfiguration struct {
 	//
 	// 200
 	InstanceConcurrency *int32 `json:"instanceConcurrency,omitempty" xml:"instanceConcurrency,omitempty"`
-	// The memory specification, in MB. Default value: 512.
+	// The memory size, in MB. Default value: 512.
 	//
 	// example:
 	//
@@ -2742,56 +2782,71 @@ func (s *GetMcpResponseBodyDataDeploymentConfigRuntimeConfiguration) Validate() 
 	return dara.Validate(s)
 }
 
+type GetMcpResponseBodyDataHeaderPassthrough struct {
+	// Specifies whether to enable request header pass-through for direct connection MCP. A value of true indicates that the request headers specified in headerNames are passed through. A value of false indicates that pass-through is disabled. This switch is independent of the backend authentication switch.
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	// The names of the headers to be passed through.
+	HeaderNames []*string `json:"headerNames,omitempty" xml:"headerNames,omitempty" type:"Repeated"`
+}
+
+func (s GetMcpResponseBodyDataHeaderPassthrough) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetMcpResponseBodyDataHeaderPassthrough) GoString() string {
+	return s.String()
+}
+
+func (s *GetMcpResponseBodyDataHeaderPassthrough) GetEnabled() *bool {
+	return s.Enabled
+}
+
+func (s *GetMcpResponseBodyDataHeaderPassthrough) GetHeaderNames() []*string {
+	return s.HeaderNames
+}
+
+func (s *GetMcpResponseBodyDataHeaderPassthrough) SetEnabled(v bool) *GetMcpResponseBodyDataHeaderPassthrough {
+	s.Enabled = &v
+	return s
+}
+
+func (s *GetMcpResponseBodyDataHeaderPassthrough) SetHeaderNames(v []*string) *GetMcpResponseBodyDataHeaderPassthrough {
+	s.HeaderNames = v
+	return s
+}
+
+func (s *GetMcpResponseBodyDataHeaderPassthrough) Validate() error {
+	return dara.Validate(s)
+}
+
 type GetMcpResponseBodyDataLastValidation struct {
-	// The time when the validation was submitted, in UTC ISO 8601 format.
+	// The submission time of the validation, in UTC ISO 8601 format.
 	//
 	// example:
 	//
 	// 2026-11-25T10:00:00Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// Returned only when the status is FAILED. Valid values:
-	//
-	// - Workspace.NotFound: The workspace no longer exists during execution.
-	//
-	// - ValidationFailed: An exception occurred during task execution.
-	//
-	// Source MCP read failures are returned through items.sources.reasonCode, and the corresponding task status is PARTIAL_FAILED.
+	// The reason code for the task failure.
 	//
 	// example:
 	//
 	// ValidationFailed
 	FailureCode *string `json:"failureCode,omitempty" xml:"failureCode,omitempty"`
-	// The secure reason description returned only when the status is FAILED. It does not contain internal exceptions, credentials, or upstream raw responses. When querying a failed task, the API itself still returns a success response. You must read data.status and this field to obtain the failure details.
+	// The description of the reason for the task failure.
 	//
 	// example:
 	//
 	// Failed to validate virtual MCP tools.
 	FailureMessage *string `json:"failureMessage,omitempty" xml:"failureMessage,omitempty"`
-	// Returned only when the status is COMPLETED, PARTIAL_FAILED, FAILED, or CANCELED. The time is in UTC ISO 8601 format. This field is not returned when the status is PENDING, RUNNING, or PAUSED.
+	// The completion time of the validation, in UTC ISO 8601 format.
 	//
 	// example:
 	//
 	// 2026-11-25T10:00:05Z
 	FinishedAt *string `json:"finishedAt,omitempty" xml:"finishedAt,omitempty"`
-	// The itemized validation report for the selected tools. It does not automatically modify the selection or enumerate new unselected tools. New candidate tools are obtained through the ListMcpTools operation of the source MCP.
+	// The itemized validation report. Tool selection is not modified.
 	Items []*GetMcpResponseBodyDataLastValidationItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The status of the validation task. Valid values:
-	//
-	// - PENDING: Waiting to be executed.
-	//
-	// - RUNNING: Executing, including waiting for retries.
-	//
-	// - PAUSED: Paused and not yet finished.
-	//
-	// - COMPLETED: The check is finished, but CHANGED or REMOVED items may still exist.
-	//
-	// - PARTIAL_FAILED: UNKNOWN items exist, and all sources may be unreadable. Successful items are not guaranteed.
-	//
-	// - FAILED: The task execution failed.
-	//
-	// - CANCELED: The task is canceled.
-	//
-	// The terminal states are COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED. The internal SUCCESS state is mapped to COMPLETED or PARTIAL_FAILED and is not directly returned.
+	// The status of the validation task.
 	//
 	// example:
 	//
@@ -2890,7 +2945,7 @@ func (s *GetMcpResponseBodyDataLastValidation) Validate() error {
 }
 
 type GetMcpResponseBodyDataLastValidationItems struct {
-	// The virtual MCP revision number read by the server when the validation is submitted.
+	// The revision number checked in this validation.
 	//
 	// example:
 	//
@@ -2898,7 +2953,7 @@ type GetMcpResponseBodyDataLastValidationItems struct {
 	CheckedRevision *int64 `json:"checkedRevision,omitempty" xml:"checkedRevision,omitempty"`
 	// The results returned by source.
 	Sources []*GetMcpResponseBodyDataLastValidationItemsSources `json:"sources,omitempty" xml:"sources,omitempty" type:"Repeated"`
-	// The ID of the checked virtual MCP, used to associate with the mcpIds in the request.
+	// The ID of the checked virtual MCP.
 	//
 	// example:
 	//
@@ -2963,19 +3018,19 @@ type GetMcpResponseBodyDataLastValidationItemsSources struct {
 	//
 	// 2026-11-25T10:00:03Z
 	CheckedAt *string `json:"checkedAt,omitempty" xml:"checkedAt,omitempty"`
-	// The ID of the source MCP.
+	// The source MCP ID.
 	//
 	// example:
 	//
 	// mcp-server-source-1
 	McpServerId *string `json:"mcpServerId,omitempty" xml:"mcpServerId,omitempty"`
-	// The reason code indicating why the source is unreadable. A read failure is not treated as a tool deletion.
+	// The reason code for an unreadable source. Read failures are not treated as tool deletions.
 	//
 	// example:
 	//
 	// SourceUnavailable
 	ReasonCode *string `json:"reasonCode,omitempty" xml:"reasonCode,omitempty"`
-	// The read status of the source. Valid values: AVAILABLE and UNKNOWN.
+	// The read status of the source: AVAILABLE or UNKNOWN.
 	//
 	// example:
 	//
@@ -3061,7 +3116,7 @@ func (s *GetMcpResponseBodyDataLastValidationItemsSources) Validate() error {
 }
 
 type GetMcpResponseBodyDataLastValidationItemsSourcesTools struct {
-	// The current definition. This field is not returned if the read fails or the tool does not exist.
+	// The current definition. This field is not returned if reading fails or the tool does not exist.
 	CurrentDefinition *GetMcpResponseBodyDataLastValidationItemsSourcesToolsCurrentDefinition `json:"currentDefinition,omitempty" xml:"currentDefinition,omitempty" type:"Struct"`
 	// The digest of the current definition.
 	//
@@ -3075,13 +3130,13 @@ type GetMcpResponseBodyDataLastValidationItemsSourcesTools struct {
 	//
 	// get-current-time
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The digest saved at the time of selection.
+	// The digest saved when the tool was selected.
 	//
 	// example:
 	//
 	// e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 	SavedDigest *string `json:"savedDigest,omitempty" xml:"savedDigest,omitempty"`
-	// The status of the tool: UNCHANGED, CHANGED, REMOVED, or UNKNOWN. The status is compared with the digest baseline at the time of saving. CHANGED does not necessarily mean that the current schema of the gateway is out of sync. UNKNOWN indicates a read failure and must not be treated as a deletion.
+	// The tool status. Valid values: UNCHANGED, CHANGED, REMOVED, and UNKNOWN.
 	//
 	// example:
 	//
@@ -3152,13 +3207,13 @@ func (s *GetMcpResponseBodyDataLastValidationItemsSourcesTools) Validate() error
 }
 
 type GetMcpResponseBodyDataLastValidationItemsSourcesToolsCurrentDefinition struct {
-	// The JSON schema for input parameters.
+	// The JSON Schema for input parameters.
 	//
 	// example:
 	//
 	// {"type":"object","properties":{}}
 	InputSchema *string `json:"inputSchema,omitempty" xml:"inputSchema,omitempty"`
-	// The JSON schema for output results.
+	// The JSON Schema for output results.
 	//
 	// example:
 	//
@@ -3227,7 +3282,7 @@ func (s *GetMcpResponseBodyDataLastValidationItemsSourcesToolsCurrentDefinition)
 }
 
 type GetMcpResponseBodyDataMarketSource struct {
-	// The ID of the MCP marketplace template.
+	// The MCP marketplace template ID.
 	//
 	// example:
 	//
@@ -3257,33 +3312,33 @@ func (s *GetMcpResponseBodyDataMarketSource) Validate() error {
 }
 
 type GetMcpResponseBodyDataOperation struct {
-	// The desensitized error of the current release operation. Gateway or formal link failures after the origin passes are expressed by this field.
+	// The publish error.
 	Error *GetMcpResponseBodyDataOperationError `json:"error,omitempty" xml:"error,omitempty" type:"Struct"`
-	// The identifier of the current or most recent release operation.
+	// The publish operation ID.
 	//
 	// example:
 	//
 	// 3541f1af-87cc-45d1-a28e-94ec5633b931
 	OperationId *string `json:"operationId,omitempty" xml:"operationId,omitempty"`
-	// Compute deployment, origin verification, summary saving, gateway release, ingress credential synchronization, formal link verification, or deployment submission. Old tasks retain their original stage semantics.
+	// The publish stage.
 	//
 	// example:
 	//
 	// VALIDATE_ORIGIN
 	Stage *string `json:"stage,omitempty" xml:"stage,omitempty"`
-	// PENDING, RUNNING, SUCCEEDED, or FAILED.
+	// The operation status.
 	//
 	// example:
 	//
 	// RUNNING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// Currently PUBLISH.
+	// The operation type.
 	//
 	// example:
 	//
 	// PUBLISH
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The time in ISO 8601 UTC format.
+	// The operation update time.
 	//
 	// example:
 	//
@@ -3363,27 +3418,27 @@ func (s *GetMcpResponseBodyDataOperation) Validate() error {
 }
 
 type GetMcpResponseBodyDataOperationError struct {
-	// Returns only bounded diagnostic codes and does not return the original error body from the origin.
+	// The diagnostic error code.
 	//
 	// example:
 	//
 	// PROBE_TIMEOUT
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The trimmed and desensitized necessary diagnostics, which do not include credentials or original responses.
+	// The diagnostic message.
 	//
 	// example:
 	//
 	// The probe deadline was exceeded.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// Indicates whether it is suitable to retry according to the restricted policy. It does not trigger automatic retries.
+	// Indicates whether the error is retryable.
 	Retryable *bool `json:"retryable,omitempty" xml:"retryable,omitempty"`
-	// MAGIC, ROUTER, NETWORK, ORIGIN, or UNKNOWN. It is determined solely based on actual evidence.
+	// The error source.
 	//
 	// example:
 	//
 	// UNKNOWN
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The detection or release stage where the error occurred.
+	// The error stage.
 	//
 	// example:
 	//
@@ -3449,7 +3504,7 @@ func (s *GetMcpResponseBodyDataOperationError) Validate() error {
 }
 
 type GetMcpResponseBodyDataOriginProbe struct {
-	// Returned only for CODE_PACKAGE. It is cleared when a new task starts and is empty if no verification has been performed or if the old task did not perform verification. If a subsequent release fails, this summary is retained, which does not indicate real-time health or the active version status.
+	// The latest origin server probe summary.
 	LastResult *GetMcpResponseBodyDataOriginProbeLastResult `json:"lastResult,omitempty" xml:"lastResult,omitempty" type:"Struct"`
 }
 
@@ -3480,23 +3535,23 @@ func (s *GetMcpResponseBodyDataOriginProbe) Validate() error {
 }
 
 type GetMcpResponseBodyDataOriginProbeLastResult struct {
-	// The actual configuration confirmed by evidence in this verification. It is empty when no confirmed information is available and is not inferred from the expected configuration.
+	// The actual protocol combination.
 	ActualConfiguration *GetMcpResponseBodyDataOriginProbeLastResultActualConfiguration `json:"actualConfiguration,omitempty" xml:"actualConfiguration,omitempty" type:"Struct"`
-	// Empty upon success. It only saves the desensitized diagnostics required for this verification.
+	// The probe error.
 	Error *GetMcpResponseBodyDataOriginProbeLastResultError `json:"error,omitempty" xml:"error,omitempty" type:"Struct"`
-	// The time of this origin verification, in ISO 8601 UTC format.
+	// The probe time.
 	//
 	// example:
 	//
 	// 2026-11-19T08:30:00Z
 	ProbedAt *string `json:"probedAt,omitempty" xml:"probedAt,omitempty"`
-	// CONNECT, DISCOVER, INITIALIZE, SESSION_CHECK, CLEANUP, or COMPLETE.
+	// The probe stage.
 	//
 	// example:
 	//
 	// COMPLETE
 	Stage *string `json:"stage,omitempty" xml:"stage,omitempty"`
-	// SUCCESS or FAILED. The status is SUCCESS if the protocol and applicable session checks pass. Not declaring any capabilities does not affect the passing status.
+	// The probe result.
 	//
 	// example:
 	//
@@ -3572,25 +3627,25 @@ func (s *GetMcpResponseBodyDataOriginProbeLastResult) Validate() error {
 }
 
 type GetMcpResponseBodyDataOriginProbeLastResultActualConfiguration struct {
-	// The verified legacy or modern policy. It is empty when unconfirmed.
+	// The actual backend MCP protocol strategy.
 	//
 	// example:
 	//
 	// modern
 	BackendMcpProtocol *string `json:"backendMcpProtocol,omitempty" xml:"backendMcpProtocol,omitempty"`
-	// The verified SSE or StreamableHTTP. It is empty when unconfirmed.
+	// The actual MCP transport.
 	//
 	// example:
 	//
 	// StreamableHTTP
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// The actual negotiated or selected and verified date version. It is empty when unconfirmed.
+	// The actual MCP protocol version.
 	//
 	// example:
 	//
 	// 2025-03-26
 	ProtocolVersion *string `json:"protocolVersion,omitempty" xml:"protocolVersion,omitempty"`
-	// STATEFUL, STATELESS, or NOT_APPLICABLE. It is empty when unconfirmed.
+	// The actual session mode.
 	//
 	// example:
 	//
@@ -3647,27 +3702,27 @@ func (s *GetMcpResponseBodyDataOriginProbeLastResultActualConfiguration) Validat
 }
 
 type GetMcpResponseBodyDataOriginProbeLastResultError struct {
-	// Returns only bounded diagnostic codes and does not return the original error body from the origin.
+	// The diagnostic error code.
 	//
 	// example:
 	//
 	// PROBE_TIMEOUT
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The trimmed and desensitized necessary diagnostics, which do not include credentials or original responses.
+	// The diagnostic message.
 	//
 	// example:
 	//
 	// The probe deadline was exceeded.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// Indicates whether it is suitable to retry according to the restricted policy. It does not trigger automatic retries.
+	// Indicates whether the error is retryable.
 	Retryable *bool `json:"retryable,omitempty" xml:"retryable,omitempty"`
-	// MAGIC, ROUTER, NETWORK, ORIGIN, or UNKNOWN. It is determined solely based on actual evidence.
+	// The error source.
 	//
 	// example:
 	//
 	// UNKNOWN
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The detection or release stage where the error occurred.
+	// The error stage.
 	//
 	// example:
 	//
@@ -3745,19 +3800,19 @@ type GetMcpResponseBodyDataTemplate struct {
 	//
 	// 1.1.0
 	LatestTemplateVersion *string `json:"latestTemplateVersion,omitempty" xml:"latestTemplateVersion,omitempty"`
-	// The version of the template schema.
+	// The template schema version.
 	//
 	// example:
 	//
 	// 1.0
 	SchemaVersion *string `json:"schemaVersion,omitempty" xml:"schemaVersion,omitempty"`
-	// The input schema of the template, represented as a JSON Schema string.
+	// The template input schema, represented as a JSON Schema string.
 	//
 	// example:
 	//
 	// {"type":"object","properties":{"addresses":{"type":"array","items":{"type":"string"}}}}
 	TemplateInputSchema *string `json:"templateInputSchema,omitempty" xml:"templateInputSchema,omitempty"`
-	// Specifies whether an updated template version is available.
+	// Indicates whether an updated template version is available.
 	UpdateAvailable *bool `json:"updateAvailable,omitempty" xml:"updateAvailable,omitempty"`
 }
 
@@ -3819,7 +3874,7 @@ func (s *GetMcpResponseBodyDataTemplate) Validate() error {
 }
 
 type GetMcpResponseBodyDataVirtualConfig struct {
-	// Required for virtual MCPs. Specify 1 to 10 different source MCPs.
+	// The source MCPs selected by the virtual MCP.
 	Sources []*GetMcpResponseBodyDataVirtualConfigSources `json:"sources,omitempty" xml:"sources,omitempty" type:"Repeated"`
 }
 
@@ -3854,13 +3909,13 @@ func (s *GetMcpResponseBodyDataVirtualConfig) Validate() error {
 }
 
 type GetMcpResponseBodyDataVirtualConfigSources struct {
-	// Required for virtual MCPs. The ID of the source MCP in the current workspace.
+	// Required for virtual MCP: the source MCP ID of the current workspace.
 	//
 	// example:
 	//
 	// mcp-server-source-1
 	McpServerId *string `json:"mcpServerId,omitempty" xml:"mcpServerId,omitempty"`
-	// Required for virtual MCPs. The manually selected tools. Specify at least one tool for each source, up to 100 tools across all sources.
+	// Required for virtual MCP: the manually selected tools. At least one tool must be selected per source, and up to 100 tools can be selected across all sources.
 	Tools []*GetMcpResponseBodyDataVirtualConfigSourcesTools `json:"tools,omitempty" xml:"tools,omitempty" type:"Repeated"`
 }
 
@@ -3904,13 +3959,13 @@ func (s *GetMcpResponseBodyDataVirtualConfigSources) Validate() error {
 }
 
 type GetMcpResponseBodyDataVirtualConfigSourcesTools struct {
-	// Required for virtual MCPs. The definition digest obtained from the ListMcpTools operation or the validation result of the source MCP. The client passes this value back as is without calculating it. This value is used only to manually update the validation baseline and does not freeze the runtime schema.
+	// Required for virtual MCP: the SHA-256 definition digest returned by ListMcpTools or validation results.
 	//
 	// example:
 	//
 	// e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 	ExpectedDigest *string `json:"expectedDigest,omitempty" xml:"expectedDigest,omitempty"`
-	// Required for virtual MCPs. The name of the source tool.
+	// Required for virtual MCP: the source tool name.
 	//
 	// example:
 	//

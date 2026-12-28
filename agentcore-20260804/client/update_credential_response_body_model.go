@@ -126,7 +126,7 @@ func (s *UpdateCredentialResponseBody) Validate() error {
 }
 
 type UpdateCredentialResponseBodyData struct {
-	// The creation time, in UTC format compliant with RFC 3339.
+	// The creation time in UTC format based on RFC 3339.
 	//
 	// example:
 	//
@@ -156,7 +156,7 @@ type UpdateCredentialResponseBodyData struct {
 	//
 	// API key used to call the model service in the production environment
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
+	// The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
 	//
 	// example:
 	//
@@ -168,7 +168,7 @@ type UpdateCredentialResponseBodyData struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The list of MCP services to which the credential applies.
+	// The list of MCP services applicable to the credential.
 	ResourceRefs []*UpdateCredentialResponseBodyDataResourceRefs `json:"resourceRefs,omitempty" xml:"resourceRefs,omitempty" type:"Repeated"`
 	// The application scope of the credential. ALL indicates all scopes, and SPECIFIED indicates the specified MCP services.
 	//
@@ -176,7 +176,7 @@ type UpdateCredentialResponseBodyData struct {
 	//
 	// ALL
 	ResourceScope *string `json:"resourceScope,omitempty" xml:"resourceScope,omitempty"`
-	// The time of the last modification, in UTC format compliant with RFC 3339.
+	// The time of the last modification in UTC format based on RFC 3339.
 	//
 	// example:
 	//

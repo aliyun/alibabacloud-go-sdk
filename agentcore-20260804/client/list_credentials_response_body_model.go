@@ -187,7 +187,7 @@ type ListCredentialsResponseBodyItems struct {
 	//
 	// 2
 	BoundAgentsCounts *int32 `json:"boundAgentsCounts,omitempty" xml:"boundAgentsCounts,omitempty"`
-	// The creation time. The time is in UTC and follows the RFC 3339 format.
+	// The creation time in UTC format based on RFC 3339.
 	//
 	// example:
 	//
@@ -199,7 +199,7 @@ type ListCredentialsResponseBodyItems struct {
 	//
 	// cred-123456
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
-	// The desensitized credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
+	// The desensitized result of the credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
 	//
 	// example:
 	//
@@ -215,7 +215,7 @@ type ListCredentialsResponseBodyItems struct {
 	//
 	// example:
 	//
-	// API key used to call model services in the production environment
+	// API key used to call the model service in the production environment
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
 	//
@@ -231,13 +231,13 @@ type ListCredentialsResponseBodyItems struct {
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
 	// The list of MCP services to which the credential applies.
 	ResourceRefs []*ListCredentialsResponseBodyItemsResourceRefs `json:"resourceRefs,omitempty" xml:"resourceRefs,omitempty" type:"Repeated"`
-	// The applicable scope of the credential. A value of ALL indicates all scopes, and a value of SPECIFIED indicates specified MCP services.
+	// The application scope of the credential. A value of ALL indicates all scopes, and a value of SPECIFIED indicates specified MCP services.
 	//
 	// example:
 	//
 	// ALL
 	ResourceScope *string `json:"resourceScope,omitempty" xml:"resourceScope,omitempty"`
-	// The time of the last modification. The time is in UTC and follows the RFC 3339 format.
+	// The time of the last modification in UTC format based on RFC 3339.
 	//
 	// example:
 	//
