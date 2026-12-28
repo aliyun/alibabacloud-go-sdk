@@ -56,7 +56,7 @@ type PromptAgentSessionResponseBody struct {
 	//
 	// {"sessionId":"0123456789abcdef0123456789abcdef","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"You should first check whether the list is empty."}},"_meta":{"offset":12,"eventEpoch":"epoch-example","promptId":"prompt-example"}}
 	Params interface{} `json:"Params,omitempty" xml:"Params,omitempty"`
-	// The request diagnostic identifier. This identifier is not guaranteed to be included in every frame. You should also retain the diagnostic information in the response headers.
+	// The request diagnostic identifier. This field is not guaranteed to be included in every frame. You should also retain the diagnostic information in the response headers.
 	//
 	// example:
 	//

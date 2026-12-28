@@ -30,7 +30,7 @@ type PromptAgentSessionShrinkRequest struct {
 	//
 	// 2.0
 	Jsonrpc *string `json:"Jsonrpc,omitempty" xml:"Jsonrpc,omitempty"`
-	// The structure of the business parameters. For core nested fields, refer to the supplementary instructions.
+	// The business parameter structure. For core nested fields, see the supplementary description.
 	//
 	// This parameter is required.
 	//

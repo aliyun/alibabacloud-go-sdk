@@ -10,6 +10,156 @@ import (
 
 // Summary:
 //
+// Saves the business identity mappings for employees in batches.
+//
+// Description:
+//
+// - Saves or clears the business system user ID mappings for members under a specified data source permission integration in batches (used to bind execution RAM roles in MaxCompute or DLF scenarios), and automatically synchronizes the mappings incrementally to the managed identity mapping table of the target database.
+//
+// - The request must provide either `IntegrationId` or `ConnectorId`. If `UserSourceId` is omitted, the mappings are written to the default business identity system of the current database by default.
+//
+// - `Bindings` supports 1 to 500 records per request. Each record must provide exactly one of `EmployeeId`, `Email`, or `PrincipalId` (none or multiple are not allowed). Different entries in the same batch can use different identification methods.
+//
+// - When using `EmployeeId` or `Email` for identification, `PrincipalType` can be omitted (defaults to `User`). When using `RamRole`, it can only be used with `PrincipalId` for identification.
+//
+// - The server performs identification and uniqueness checks on the entire batch of records before writing. If any entry fails identification or is ambiguous, the entire batch is rejected, and no partial writes occur.
+//
+// - Omitting `CustomerUserId` or passing an empty string for a record clears the binding relationship of the member in the target business identity system.
+//
+// ## Request example
+//
+// ```json
+//
+// {
+//
+//	"IntegrationId": "dpint_01j8example001",
+//
+//	"UserSourceId": "dpus_01j8example001",
+//
+//	"Bindings": [
+//
+//	  {
+//
+//	    "EmployeeId": "084102",
+//
+//	    "CustomerUserId": "emp_001"
+//
+//	  },
+//
+//	  {
+//
+//	    "Email": "lisi@example.com",
+//
+//	    "CustomerUserId": "emp_002"
+//
+//	  },
+//
+//	  {
+//
+//	    "PrincipalType": "User",
+//
+//	    "PrincipalId": "ada-1000000000000003",
+//
+//	    "CustomerUserId": ""
+//
+//	  }
+//
+//	]
+//
+// }
+//
+// ```
+//
+// ## Normal response example
+//
+// ```json
+//
+// {
+//
+//	"Success": true,
+//
+//	"UpdatedCount": 2,
+//
+//	"ClearedCount": 1,
+//
+//	"UnchangedCount": 0,
+//
+//	"SyncResult": {
+//
+//	  "Synced": true,
+//
+//	  "EngineUser": "",
+//
+//	  "Error": ""
+//
+//	},
+//
+//	"RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+//
+// }
+//
+// ```
+//
+// @param tmpReq - BatchSaveDataPermissionCustomerIdentitiesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchSaveDataPermissionCustomerIdentitiesResponse
+func (client *Client) BatchSaveDataPermissionCustomerIdentitiesWithContext(ctx context.Context, tmpReq *BatchSaveDataPermissionCustomerIdentitiesRequest, runtime *dara.RuntimeOptions) (_result *BatchSaveDataPermissionCustomerIdentitiesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &BatchSaveDataPermissionCustomerIdentitiesShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Bindings) {
+		request.BindingsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Bindings, dara.String("Bindings"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BindingsShrink) {
+		body["Bindings"] = request.BindingsShrink
+	}
+
+	if !dara.IsNil(request.ConnectorId) {
+		body["ConnectorId"] = request.ConnectorId
+	}
+
+	if !dara.IsNil(request.IntegrationId) {
+		body["IntegrationId"] = request.IntegrationId
+	}
+
+	if !dara.IsNil(request.UserSourceId) {
+		body["UserSourceId"] = request.UserSourceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("BatchSaveDataPermissionCustomerIdentities"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &BatchSaveDataPermissionCustomerIdentitiesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Stops a session execution or cancels a specified turn.
 //
 // Description:
@@ -798,6 +948,150 @@ func (client *Client) DeleteDashboardWithContext(ctx context.Context, request *D
 
 // Summary:
 //
+// Deletes authorization data for a permission granularity.
+//
+// Description:
+//
+// - Deletes authorization data from the managed authorization table of a specified permission granularity. You can clear all authorization rows for specific users by specifying CustomerUserIds, or delete rows individually by specifying the exact composite key (CustomerUserId, Dimensions) in Rows.
+//
+// - You must provide at least one of CustomerUserIds and Rows, and you can provide both. A single request supports up to 1,000 user IDs and 1,000 exact deletion rows.
+//
+// - The delete operation is idempotent. If the records to be deleted do not exist, the operation returns a success response and the records are not counted in DeletedCount.
+//
+// - If the optional parameter IntegrationId is provided, the server additionally verifies the ownership relationship between GranularityId and the permission integration.
+//
+// ## Additional request parameter descriptions.
+//
+// ### Rows[].Dimensions
+//
+// | Name | Type | Description | Example |
+//
+// | --- | --- | --- | --- |
+//
+// | `<Dimension code>` | any | Required. The key must correspond one-to-one with Slots[].Key in the permission granularity definition, and the value must match the target authorization row. | `"East China"` |
+//
+// ## Sample request
+//
+// ```json
+//
+// {
+//
+//	"IntegrationId": "dpint_01j8example001",
+//
+//	"GranularityId": "dpgran_01j8example001",
+//
+//	"CustomerUserIds": [
+//
+//	  "emp_002"
+//
+//	],
+//
+//	"Rows": [
+//
+//	  {
+//
+//	    "CustomerUserId": "emp_001",
+//
+//	    "Dimensions": {
+//
+//	      "region_code": "East China",
+//
+//	      "brand_id": 1001
+//
+//	    }
+//
+//	  }
+//
+//	]
+//
+// }
+//
+// ```
+//
+// ## Sample success response
+//
+// ```json
+//
+// {
+//
+//	"Success": true,
+//
+//	"GranularityId": "dpgran_01j8example001",
+//
+//	"DeletedCount": 2,
+//
+//	"TotalCount": 23,
+//
+//	"RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+//
+// }
+//
+// ```
+//
+// @param tmpReq - DeleteDataPermissionGranularityRowsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteDataPermissionGranularityRowsResponse
+func (client *Client) DeleteDataPermissionGranularityRowsWithContext(ctx context.Context, tmpReq *DeleteDataPermissionGranularityRowsRequest, runtime *dara.RuntimeOptions) (_result *DeleteDataPermissionGranularityRowsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &DeleteDataPermissionGranularityRowsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.CustomerUserIds) {
+		request.CustomerUserIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.CustomerUserIds, dara.String("CustomerUserIds"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Rows) {
+		request.RowsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Rows, dara.String("Rows"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CustomerUserIdsShrink) {
+		body["CustomerUserIds"] = request.CustomerUserIdsShrink
+	}
+
+	if !dara.IsNil(request.GranularityId) {
+		body["GranularityId"] = request.GranularityId
+	}
+
+	if !dara.IsNil(request.IntegrationId) {
+		body["IntegrationId"] = request.IntegrationId
+	}
+
+	if !dara.IsNil(request.RowsShrink) {
+		body["Rows"] = request.RowsShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteDataPermissionGranularityRows"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteDataPermissionGranularityRowsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Soft-deletes a skill that the current caller has permission to modify.
 //
 // Description:
@@ -1571,15 +1865,15 @@ func (client *Client) GetWorkflowGlobalEnvWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the session summary by paging for the caller to select or resume existing sessions.
+// Performs a paging query for session summaries, which the caller can invoke to select or resume existing sessions.
 //
 // Description:
 //
-// You can filter sessions by agent name. Omit Params.NextToken on the first page. When querying subsequent pages, keep the filter conditions and page size unchanged, and pass the JsonRpcResponse.Result.NextToken returned from the previous page as is to Params.NextToken. Pagination ends when the token is not returned or is empty.
+// You can filter sessions by agent name. Omit `Params.NextToken` for the first page. To continue querying, keep the filter conditions and page size unchanged, and pass the `JsonRpcResponse.Result.NextToken` returned from the previous page as is to `Params.NextToken`. Pagination ends when it is not returned or is empty.
 //
-// The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use GetAgentSession to query details or LoadAgentSession to load history.
+// The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use `GetAgentSession` to query details or `LoadAgentSession` to load history.
 //
-// Params in the request, and JsonRpcResponse and Result in the response are explicit objects. The pagination field MaxResults is of type integer<int32>, and NextToken is of type string. SessionList retains the any type. For session summary fields, see the supplementary description.
+// `Params` in the request, and `JsonRpcResponse` and `Result` in the response are explicit objects. The pagination field `MaxResults` is of the `integer<int32>` type, and `NextToken` is of the `string` type. `SessionList` retains the `any` type. For session summary fields, see the supplementary description.
 //
 // @param tmpReq - ListAgentSessionsRequest
 //
@@ -1853,6 +2147,366 @@ func (client *Client) ListDashboardsWithContext(ctx context.Context, request *Li
 
 // Summary:
 //
+// Queries the employee business identity mapping list.
+//
+// Description:
+//
+// - Performs a paged query to retrieve the mapping records and statistical summary of members (including platform users and RAM roles) and business system user IDs under a specified data source permission integration.
+//
+// - You must specify either IntegrationId or ConnectorId in the request. If UserSourceId is omitted, the default business identity system of the current database is queried.
+//
+// - Supports combined filtering by organization group (GroupId), attach status (MappingStatus), and keyword (Keyword). The results also expose the associated employee ID (EmployeeId) and corporate mailbox (Email) of the members through synchronization to facilitate automated reconciliation.
+//
+// - When paging, pass the NextToken returned from the previous page and keep the other filter conditions unchanged. An empty character string for the returned NextToken indicates the last page.
+//
+// ## Request example
+//
+// ```json
+//
+// {
+//
+//	"IntegrationId": "dpint_01j8example001",
+//
+//	"UserSourceId": "dpus_01j8example001",
+//
+//	"MappingStatus": "mapped",
+//
+//	"MaxResults": 20
+//
+// }
+//
+// ```
+//
+// ## Successful response example
+//
+// ```json
+//
+// {
+//
+//	"Items": [
+//
+//	  {
+//
+//	    "PrincipalType": "User",
+//
+//	    "PrincipalId": "ada-1000000000000001",
+//
+//	    "DisplayName": "Zhang San",
+//
+//	    "EmployeeId": "084102",
+//
+//	    "Email": "zhangsan@example.com",
+//
+//	    "DepartmentNames": [
+//
+//	      "East China Sales Department",
+//
+//	      "Retail Operations Group"
+//
+//	    ],
+//
+//	    "EngineUser": "ada_u_01j8example001",
+//
+//	    "UserSourceId": "dpus_01j8example001",
+//
+//	    "CustomerUserId": "emp_001",
+//
+//	    "UserSourceBindings": [
+//
+//	      {
+//
+//	        "UserSourceId": "dpus_01j8example001",
+//
+//	        "UserSourceName": "Retail ERP Account System",
+//
+//	        "CustomerUserId": "emp_001",
+//
+//	        "Revision": 3
+//
+//	      }
+//
+//	    ],
+//
+//	    "AuthorizedTableCount": 5,
+//
+//	    "Revision": 3
+//
+//	  }
+//
+//	],
+//
+//	"Summary": {
+//
+//	  "TotalCount": 120,
+//
+//	  "MappedCount": 98,
+//
+//	  "UnmappedCount": 22
+//
+//	},
+//
+//	"MaxResults": 20,
+//
+//	"NextToken": "",
+//
+//	"RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+//
+// }
+//
+// ```
+//
+// @param request - ListDataPermissionCustomerIdentitiesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDataPermissionCustomerIdentitiesResponse
+func (client *Client) ListDataPermissionCustomerIdentitiesWithContext(ctx context.Context, request *ListDataPermissionCustomerIdentitiesRequest, runtime *dara.RuntimeOptions) (_result *ListDataPermissionCustomerIdentitiesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ConnectorId) {
+		query["ConnectorId"] = request.ConnectorId
+	}
+
+	if !dara.IsNil(request.GroupId) {
+		query["GroupId"] = request.GroupId
+	}
+
+	if !dara.IsNil(request.IntegrationId) {
+		query["IntegrationId"] = request.IntegrationId
+	}
+
+	if !dara.IsNil(request.Keyword) {
+		query["Keyword"] = request.Keyword
+	}
+
+	if !dara.IsNil(request.MappingStatus) {
+		query["MappingStatus"] = request.MappingStatus
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.UserSourceId) {
+		query["UserSourceId"] = request.UserSourceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListDataPermissionCustomerIdentities"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListDataPermissionCustomerIdentitiesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the authorization data list for a permission granularity.
+//
+// Description:
+//
+// - Performs a paged query to retrieve the authorization data details for a specified permission granularity in the managed authorization table of the destination database, and returns the permission dimension definitions (`Slots`), managed table name (`ManagedTableName`), and total row count (`TotalCount`) for the granularity.
+//
+// - Supports exact filtering by `CustomerUserId` or fuzzy search by `Keyword` across business system user IDs, dimension values, and remarks.
+//
+// - When paginating, pass the `NextToken` returned from the previous page and keep the filter conditions unchanged. An empty string for `NextToken` indicates that the last page is reached.
+//
+// ## Additional response parameter descriptions
+//
+// ### `Rows[].Dimensions`
+//
+// | Name | Type | Description | Example |
+//
+// | --- | --- | --- | --- |
+//
+// | `<Dimension code>` | any | The key corresponds one-to-one with `Slots[].Key` of the current granularity. The value is text (`DataType=text`, which can be `*` when `AllowWildcard=true` is enabled) or a 64-bit integer (`DataType=bigint`). | `"East China"` |
+//
+// ## Request example
+//
+// ```json
+//
+// {
+//
+//	"GranularityId": "dpgran_01j8example001",
+//
+//	"CustomerUserId": "emp_001",
+//
+//	"MaxResults": 20
+//
+// }
+//
+// ```
+//
+// ## Sample success response
+//
+// ```json
+//
+// {
+//
+//	"GranularityId": "dpgran_01j8example001",
+//
+//	"ManagedTableName": "ada_security.perm_dpgran_01j8example001",
+//
+//	"Slots": [
+//
+//	  {
+//
+//	    "Key": "region_code",
+//
+//	    "Label": "Sales region",
+//
+//	    "DataType": "text",
+//
+//	    "AllowWildcard": true
+//
+//	  },
+//
+//	  {
+//
+//	    "Key": "brand_id",
+//
+//	    "Label": "Brand ID",
+//
+//	    "DataType": "bigint",
+//
+//	    "AllowWildcard": false
+//
+//	  }
+//
+//	],
+//
+//	"Rows": [
+//
+//	  {
+//
+//	    "CustomerUserId": "emp_001",
+//
+//	    "MatchedPrincipals": [
+//
+//	      {
+//
+//	        "PrincipalType": "User",
+//
+//	        "PrincipalId": "ada-1000000000000001",
+//
+//	        "DisplayName": "Zhang San"
+//
+//	      }
+//
+//	    ],
+//
+//	    "Dimensions": {
+//
+//	      "region_code": "East China",
+//
+//	      "brand_id": 1001
+//
+//	    },
+//
+//	    "Remark": "Store authorization for the East China region",
+//
+//	    "LastRequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789",
+//
+//	    "UpdatedAtMs": 1788332400000
+//
+//	  }
+//
+//	],
+//
+//	"TotalCount": 1,
+//
+//	"MaxResults": 20,
+//
+//	"NextToken": "",
+//
+//	"RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+//
+// }
+//
+// ```
+//
+// @param request - ListDataPermissionGranularityRowsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDataPermissionGranularityRowsResponse
+func (client *Client) ListDataPermissionGranularityRowsWithContext(ctx context.Context, request *ListDataPermissionGranularityRowsRequest, runtime *dara.RuntimeOptions) (_result *ListDataPermissionGranularityRowsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CustomerUserId) {
+		query["CustomerUserId"] = request.CustomerUserId
+	}
+
+	if !dara.IsNil(request.GranularityId) {
+		query["GranularityId"] = request.GranularityId
+	}
+
+	if !dara.IsNil(request.Keyword) {
+		query["Keyword"] = request.Keyword
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListDataPermissionGranularityRows"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListDataPermissionGranularityRowsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the list of operator tasks.
 //
 // Description:
@@ -2093,7 +2747,7 @@ func (client *Client) ListSkillsWithContext(ctx context.Context, request *ListSk
 //
 // - A standard load requires only the session ID. It returns the configuration, history, and output to be continuously received. The response is SSE, not a standard JSON message list.
 //
-// - When resuming from a stream interruption, pass back the actually received cursor, event epoch, and turn ID. History and incremental data may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.
+// - When resuming from a disconnection, pass back the actually received cursor, event epoch, and turn ID. History and increments may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.
 //
 // - During the load process, you may receive pending approvals or questions again. Use the interaction notification that is still valid for this session to call ReplyAgentSession.
 //
@@ -2118,7 +2772,7 @@ func (client *Client) LoadAgentSessionWithSSECtx(ctx context.Context, tmpReq *Lo
 //
 // - A standard load requires only the session ID. It returns the configuration, history, and output to be continuously received. The response is SSE, not a standard JSON message list.
 //
-// - When resuming from a stream interruption, pass back the actually received cursor, event epoch, and turn ID. History and incremental data may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.
+// - When resuming from a disconnection, pass back the actually received cursor, event epoch, and turn ID. History and increments may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.
 //
 // - During the load process, you may receive pending approvals or questions again. Use the interaction notification that is still valid for this session to call ReplyAgentSession.
 //
@@ -2186,9 +2840,9 @@ func (client *Client) LoadAgentSessionWithContext(ctx context.Context, tmpReq *L
 //
 // - Pass the session ID returned by CreateAgentSession to Params.sessionId and place the user text in Params.prompt.
 //
-// - When an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&A notification, submit your choice or answer through ReplyAgentSession before continuing to read the original stream.
+// - If an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&A notification, submit the selection or answer through ReplyAgentSession before you continue reading the original stream.
 //
-// - A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting duplicate prompts may generate new messages, and duplicate Id values are not deduplicated.
+// - A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting a prompt repeatedly may generate new messages. Duplicate Id values are not deduplicated.
 //
 // @param tmpReq - PromptAgentSessionRequest
 //
@@ -2209,9 +2863,9 @@ func (client *Client) PromptAgentSessionWithSSECtx(ctx context.Context, tmpReq *
 //
 // - Pass the session ID returned by CreateAgentSession to Params.sessionId and place the user text in Params.prompt.
 //
-// - When an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&A notification, submit your choice or answer through ReplyAgentSession before continuing to read the original stream.
+// - If an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&A notification, submit the selection or answer through ReplyAgentSession before you continue reading the original stream.
 //
-// - A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting duplicate prompts may generate new messages, and duplicate Id values are not deduplicated.
+// - A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting a prompt repeatedly may generate new messages. Duplicate Id values are not deduplicated.
 //
 // @param tmpReq - PromptAgentSessionRequest
 //
@@ -2323,6 +2977,162 @@ func (client *Client) PublishDashboardVersionWithContext(ctx context.Context, re
 		BodyType:    dara.String("json"),
 	}
 	_result = &PublishDashboardVersionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Overwrites the authorization data for a user at a specified permission granularity.
+//
+// Description:
+//
+// - Overwrites all authorization data for a specified business system user ID (`CustomerUserId`) at the permission granularity with the target full set. This is applicable to scenarios such as employee transfers, permission changes, or permission revocation upon resignation.
+//
+// - `Rows` supports 0 to 2,000 rows per request. Passing an empty array `[]` clears all authorization data for the user at this permission granularity.
+//
+// - The `Dimensions` of each row must contain all dimension codes defined for the permission granularity, and the value types and wildcard configurations must meet the granularity definition. If any row fails validation, the entire overwrite operation is rejected, and the original authorization data remains unchanged.
+//
+// - If the optional parameter `IntegrationId` is provided, the server additionally verifies the ownership relationship between `GranularityId` and the permission integration.
+//
+// ## Additional request parameter descriptions.
+//
+// ### `Rows[].Dimensions`
+//
+// | Name | Type | Description | Example |
+//
+// | --- | --- | --- | --- |
+//
+// | `<Dimension code>` | any | Required. The key must correspond one-to-one with `Slots[].Key` in the permission granularity definition. For `text` dimensions, pass a non-empty string (pass `*` when wildcards are enabled). For `bigint` dimensions, pass a 64-bit integer. | `"East China"` |
+//
+// ## Sample request
+//
+// ```json
+//
+// {
+//
+//	"IntegrationId": "dpint_01j8example001",
+//
+//	"GranularityId": "dpgran_01j8example001",
+//
+//	"CustomerUserId": "emp_001",
+//
+//	"Rows": [
+//
+//	  {
+//
+//	    "Dimensions": {
+//
+//	      "region_code": "East China",
+//
+//	      "brand_id": 1001
+//
+//	    },
+//
+//	    "Remark": "All brands in East China region"
+//
+//	  },
+//
+//	  {
+//
+//	    "Dimensions": {
+//
+//	      "region_code": "South China",
+//
+//	      "brand_id": 1002
+//
+//	    },
+//
+//	    "Remark": "South China region collaboration"
+//
+//	  }
+//
+//	]
+//
+// }
+//
+// ```
+//
+// ## Sample success response
+//
+// ```json
+//
+// {
+//
+//	"Success": true,
+//
+//	"GranularityId": "dpgran_01j8example001",
+//
+//	"CustomerUserId": "emp_001",
+//
+//	"PreviousRowCount": 1,
+//
+//	"CurrentRowCount": 2,
+//
+//	"AddedCount": 1,
+//
+//	"RemovedCount": 0,
+//
+//	"RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+//
+// }
+//
+// ```
+//
+// @param tmpReq - ReplaceDataPermissionUserGranularityRowsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ReplaceDataPermissionUserGranularityRowsResponse
+func (client *Client) ReplaceDataPermissionUserGranularityRowsWithContext(ctx context.Context, tmpReq *ReplaceDataPermissionUserGranularityRowsRequest, runtime *dara.RuntimeOptions) (_result *ReplaceDataPermissionUserGranularityRowsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ReplaceDataPermissionUserGranularityRowsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Rows) {
+		request.RowsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Rows, dara.String("Rows"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CustomerUserId) {
+		body["CustomerUserId"] = request.CustomerUserId
+	}
+
+	if !dara.IsNil(request.GranularityId) {
+		body["GranularityId"] = request.GranularityId
+	}
+
+	if !dara.IsNil(request.IntegrationId) {
+		body["IntegrationId"] = request.IntegrationId
+	}
+
+	if !dara.IsNil(request.RowsShrink) {
+		body["Rows"] = request.RowsShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ReplaceDataPermissionUserGranularityRows"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ReplaceDataPermissionUserGranularityRowsResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -2931,6 +3741,154 @@ func (client *Client) UpdateSkillWithContext(ctx context.Context, request *Updat
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdateSkillResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Incrementally writes authorization data for a permission granularity.
+//
+// Description:
+//
+// - Incrementally inserts or updates authorization data rows in the managed authorization table for a specified permission granularity. The write operation is idempotent based on the composite key of `CustomerUserId` and all permission dimension values.
+//
+// - The `Rows` parameter supports 1 to 1,000 rows per request. The `Dimensions` field in each row must contain all dimension codes defined for the permission granularity, and the value types must match the dimension definitions. Pass a string for `text` dimensions and a 64-bit integer for `bigint` dimensions. You can pass `*` only for `text` dimensions where `AllowWildcard` is set to `true`.
+//
+// - If the optional `IntegrationId` parameter is provided, the server additionally verifies the ownership relationship between the `GranularityId` and the permission integration.
+//
+// - If any row has a missing dimension, a type mismatch, or a `*` value for a dimension where wildcards are not enabled, the entire batch request returns a parameter error and no data is written to the database.
+//
+// ## Additional request parameter descriptions.
+//
+// ### `Rows[].Dimensions`
+//
+// | Name | Type | Description | Example |
+//
+// | --- | --- | --- | --- |
+//
+// | `<Dimension code>` | any | Required. The key must correspond one-to-one with `Slots[].Key` in the permission granularity definition. Pass a non-empty string for `text` dimensions (you can pass `*` if wildcards are enabled) and a 64-bit integer for `bigint` dimensions. | `"East China"` |
+//
+// ## Request example
+//
+// ```json
+//
+// {
+//
+//	"IntegrationId": "dpint_01j8example001",
+//
+//	"GranularityId": "dpgran_01j8example001",
+//
+//	"Rows": [
+//
+//	  {
+//
+//	    "CustomerUserId": "emp_001",
+//
+//	    "Dimensions": {
+//
+//	      "region_code": "East China",
+//
+//	      "brand_id": 1001
+//
+//	    },
+//
+//	    "Remark": "Store authorization for the East China region"
+//
+//	  },
+//
+//	  {
+//
+//	    "CustomerUserId": "emp_002",
+//
+//	    "Dimensions": {
+//
+//	      "region_code": "*",
+//
+//	      "brand_id": 1002
+//
+//	    },
+//
+//	    "Remark": "Brand manager for all regions"
+//
+//	  }
+//
+//	]
+//
+// }
+//
+// ```
+//
+// ## Success response example
+//
+// ```json
+//
+// {
+//
+//	"Success": true,
+//
+//	"GranularityId": "dpgran_01j8example001",
+//
+//	"UpsertedCount": 2,
+//
+//	"TotalCount": 25,
+//
+//	"RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+//
+// }
+//
+// ```
+//
+// @param tmpReq - UpsertDataPermissionGranularityRowsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpsertDataPermissionGranularityRowsResponse
+func (client *Client) UpsertDataPermissionGranularityRowsWithContext(ctx context.Context, tmpReq *UpsertDataPermissionGranularityRowsRequest, runtime *dara.RuntimeOptions) (_result *UpsertDataPermissionGranularityRowsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpsertDataPermissionGranularityRowsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Rows) {
+		request.RowsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Rows, dara.String("Rows"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.GranularityId) {
+		body["GranularityId"] = request.GranularityId
+	}
+
+	if !dara.IsNil(request.IntegrationId) {
+		body["IntegrationId"] = request.IntegrationId
+	}
+
+	if !dara.IsNil(request.RowsShrink) {
+		body["Rows"] = request.RowsShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpsertDataPermissionGranularityRows"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpsertDataPermissionGranularityRowsResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

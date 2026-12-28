@@ -18,13 +18,13 @@ type iListAgentSessionsShrinkRequest interface {
 }
 
 type ListAgentSessionsShrinkRequest struct {
-	// The correlation identifier for this call. This identifier is echoed in the response and does not provide idempotency guarantees.
+	// The correlation identifier for this call. It is echoed in the response and does not provide idempotency guarantees.
 	//
 	// example:
 	//
 	// request-001
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The JSON-RPC protocol version. Set this parameter to 2.0.
+	// The JSON-RPC protocol version. Set the value to `2.0`.
 	//
 	// example:
 	//

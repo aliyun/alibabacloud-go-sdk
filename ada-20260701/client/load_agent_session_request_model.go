@@ -18,7 +18,7 @@ type iLoadAgentSessionRequest interface {
 }
 
 type LoadAgentSessionRequest struct {
-	// The client call identifier used to associate the current response. It does not provide idempotency guarantees.
+	// The client call identifier used to associate the current response. It does not provide idempotence guarantees.
 	//
 	// example:
 	//

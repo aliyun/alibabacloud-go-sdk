@@ -18,13 +18,13 @@ type iListAgentSessionsRequest interface {
 }
 
 type ListAgentSessionsRequest struct {
-	// The correlation identifier for this call. This identifier is echoed in the response and does not provide idempotency guarantees.
+	// The correlation identifier for this call. It is echoed in the response and does not provide idempotency guarantees.
 	//
 	// example:
 	//
 	// request-001
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The JSON-RPC protocol version. Set this parameter to 2.0.
+	// The JSON-RPC protocol version. Set the value to `2.0`.
 	//
 	// example:
 	//
@@ -85,7 +85,7 @@ func (s *ListAgentSessionsRequest) Validate() error {
 }
 
 type ListAgentSessionsRequestParams struct {
-	// Optional. Filters sessions by agent name. The maximum length is 64 characters.
+	// Optional. Filters sessions by agent name. The maximum length is 64.
 	//
 	// example:
 	//
@@ -97,7 +97,7 @@ type ListAgentSessionsRequestParams struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The NextToken returned from the previous page. Do not pass this parameter on the first page. In the first phase, the default uses a native opaque cursor. Keep the same filter conditions and pass the token back as is.
+	// The NextToken returned in the previous response. Do not specify this parameter for the first page. In Phase 1, native opaque cursors are used by default. Keep the same filter conditions and pass the token back unchanged.
 	//
 	// example:
 	//
