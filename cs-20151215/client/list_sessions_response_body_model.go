@@ -20,7 +20,7 @@ type iListSessionsResponseBody interface {
 }
 
 type ListSessionsResponseBody struct {
-	// The maximum number of sessions returned per page for this query.
+	// The maximum number of sessions to return per page for this query.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ func (s *ListSessionsResponseBody) Validate() error {
 }
 
 type ListSessionsResponseBodySessions struct {
-	// The session summary. The content varies depending on the session source and may be empty if no summary is generated.
+	// The session summary. The content varies based on the session source and may be empty if no summary is generated.
 	//
 	// example:
 	//
@@ -112,13 +112,13 @@ type ListSessionsResponseBodySessions struct {
 	//
 	// c0123456789abcdef0123456789abcdef
 	ClusterId *string `json:"cluster_id,omitempty" xml:"cluster_id,omitempty"`
-	// The session context. The specific content varies depending on the session scenario.
+	// The session context. The specific content varies based on the session scenario.
 	//
 	// example:
 	//
 	// {"cluster_id":"c0123456789abcdef0123456789abcdef"}
 	Context map[string]interface{} `json:"context,omitempty" xml:"context,omitempty"`
-	// The time when the session was created, in RFC 3339 format and the UTC time zone.
+	// The time when the session was created. The time follows the RFC 3339 standard and is displayed in UTC.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type ListSessionsResponseBodySessions struct {
 	//
 	// agent
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The ID of the session.
+	// The session ID, which is used to identify a session.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type ListSessionsResponseBodySessions struct {
 	//
 	// Query cluster status
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The time when the session was last updated, in RFC 3339 format and the UTC time zone.
+	// The time when the session was last updated. The time follows the RFC 3339 standard and is displayed in UTC.
 	//
 	// example:
 	//

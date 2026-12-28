@@ -30,7 +30,7 @@ type ListSessionsRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"max_results,omitempty" xml:"max_results,omitempty"`
-	// The pagination token. Omit this parameter for the first request. To retrieve the next page, keep the filter conditions unchanged and pass the next token returned in the previous response.
+	// The pagination token. Omit this parameter for the first query. To query the next page, keep the filter conditions unchanged and pass the next_token returned from the previous request as is.
 	//
 	// example:
 	//

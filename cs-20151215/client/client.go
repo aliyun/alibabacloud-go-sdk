@@ -2897,6 +2897,66 @@ func (client *Client) DeletePolicyInstance(clusterId *string, policyName *string
 
 // Summary:
 //
+// Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.
+//
+// @param request - DeleteSessionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteSessionResponse
+func (client *Client) DeleteSessionWithOptions(SessionID *string, request *DeleteSessionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteSessionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteSession"),
+		Version:     dara.String("2015-12-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/intelligence/sessions/" + dara.PercentEncode(dara.StringValue(SessionID))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteSessionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.
+//
+// @param request - DeleteSessionRequest
+//
+// @return DeleteSessionResponse
+func (client *Client) DeleteSession(SessionID *string, request *DeleteSessionRequest) (_result *DeleteSessionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteSessionResponse{}
+	_body, _err := client.DeleteSessionWithOptions(SessionID, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes an orchestration template that is no longer needed.
 //
 // @param headers - map
@@ -5575,6 +5635,136 @@ func (client *Client) DescribeResourcesDeleteProtection(ClusterId *string, Resou
 	headers := make(map[string]*string)
 	_result = &DescribeResourcesDeleteProtectionResponse{}
 	_body, _err := client.DescribeResourcesDeleteProtectionWithOptions(ClusterId, ResourceType, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.
+//
+// @param request - DescribeSessionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeSessionResponse
+func (client *Client) DescribeSessionWithOptions(SessionID *string, request *DescribeSessionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DescribeSessionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeSession"),
+		Version:     dara.String("2015-12-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/intelligence/sessions/" + dara.PercentEncode(dara.StringValue(SessionID))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeSessionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.
+//
+// @param request - DescribeSessionRequest
+//
+// @return DescribeSessionResponse
+func (client *Client) DescribeSession(SessionID *string, request *DescribeSessionRequest) (_result *DescribeSessionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DescribeSessionResponse{}
+	_body, _err := client.DescribeSessionWithOptions(SessionID, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.
+//
+// @param request - DescribeSessionMessagesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeSessionMessagesResponse
+func (client *Client) DescribeSessionMessagesWithOptions(SessionID *string, request *DescribeSessionMessagesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DescribeSessionMessagesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["max_results"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["next_token"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeSessionMessages"),
+		Version:     dara.String("2015-12-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/intelligence/sessions/" + dara.PercentEncode(dara.StringValue(SessionID)) + "/messages"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeSessionMessagesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.
+//
+// @param request - DescribeSessionMessagesRequest
+//
+// @return DescribeSessionMessagesResponse
+func (client *Client) DescribeSessionMessages(SessionID *string, request *DescribeSessionMessagesRequest) (_result *DescribeSessionMessagesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DescribeSessionMessagesResponse{}
+	_body, _err := client.DescribeSessionMessagesWithOptions(SessionID, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
