@@ -13,6 +13,8 @@ type iListTlsInspectRulesRequest interface {
 	GetAssociationStatus() *string
 	SetCurrentPage(v int32) *ListTlsInspectRulesRequest
 	GetCurrentPage() *int32
+	SetInspectMode(v string) *ListTlsInspectRulesRequest
+	GetInspectMode() *string
 	SetPageSize(v int32) *ListTlsInspectRulesRequest
 	GetPageSize() *int32
 	SetSource(v string) *ListTlsInspectRulesRequest
@@ -30,7 +32,7 @@ type iListTlsInspectRulesRequest interface {
 }
 
 type ListTlsInspectRulesRequest struct {
-	// The firewall association status of the TLS inspection policy. Valid values:
+	// The association status of the firewall for the TLS inspection policy. Valid values:
 	//
 	// - **associated**: Associated.
 	//
@@ -40,13 +42,25 @@ type ListTlsInspectRulesRequest struct {
 	//
 	// associated
 	AssociationStatus *string `json:"AssociationStatus,omitempty" xml:"AssociationStatus,omitempty"`
-	// The page number for paging during a paged query. Default value: 1.
+	// The page number for the paging query. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The Settings for paging in a paged query, specifying the number of entries to return on each page. Default value: 20, which indicates 20 entries per page. Maximum value: 50.
+	// The TLS inspection mode. Valid values:
+	//
+	// - **offload**: TLS offload decryption inspection (default).
+	//
+	// - **certOnly**: Certificate inspection only. Service traffic is not decrypted.
+	//
+	// example:
+	//
+	// offload
+	InspectMode *string `json:"InspectMode,omitempty" xml:"InspectMode,omitempty"`
+	// The settings for the number of entries to return per page in a paging query.
+	//
+	// Default value: 20, which indicates 20 entries per page. Maximum value: 50.
 	//
 	// example:
 	//
@@ -110,6 +124,10 @@ func (s *ListTlsInspectRulesRequest) GetCurrentPage() *int32 {
 	return s.CurrentPage
 }
 
+func (s *ListTlsInspectRulesRequest) GetInspectMode() *string {
+	return s.InspectMode
+}
+
 func (s *ListTlsInspectRulesRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
@@ -145,6 +163,11 @@ func (s *ListTlsInspectRulesRequest) SetAssociationStatus(v string) *ListTlsInsp
 
 func (s *ListTlsInspectRulesRequest) SetCurrentPage(v int32) *ListTlsInspectRulesRequest {
 	s.CurrentPage = &v
+	return s
+}
+
+func (s *ListTlsInspectRulesRequest) SetInspectMode(v string) *ListTlsInspectRulesRequest {
+	s.InspectMode = &v
 	return s
 }
 

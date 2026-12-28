@@ -16,7 +16,7 @@ type iCreateTlsInspectRuleResponseBody interface {
 }
 
 type CreateTlsInspectRuleResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

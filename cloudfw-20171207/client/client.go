@@ -153,7 +153,7 @@ func (client *Client) AddAclBackupData(request *AddAclBackupDataRequest) (_resul
 //
 // ## QPS limit
 //
-// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable rate.
+// The QPS limit per user for this API operation is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
 //
 // @param tmpReq - AddAddressBookRequest
 //
@@ -267,7 +267,7 @@ func (client *Client) AddAddressBookWithOptions(tmpReq *AddAddressBookRequest, r
 //
 // ## QPS limit
 //
-// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable rate.
+// The QPS limit per user for this API operation is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
 //
 // @param request - AddAddressBookRequest
 //
@@ -2379,6 +2379,10 @@ func (client *Client) CreateTlsInspectRuleWithOptions(request *CreateTlsInspectR
 		query["Domains"] = request.Domains
 	}
 
+	if !dara.IsNil(request.EchAction) {
+		query["EchAction"] = request.EchAction
+	}
+
 	if !dara.IsNil(request.ExcludeBuiltInDomains) {
 		query["ExcludeBuiltInDomains"] = request.ExcludeBuiltInDomains
 	}
@@ -2389,6 +2393,10 @@ func (client *Client) CreateTlsInspectRuleWithOptions(request *CreateTlsInspectR
 
 	if !dara.IsNil(request.HandshakeFailPolicy) {
 		query["HandshakeFailPolicy"] = request.HandshakeFailPolicy
+	}
+
+	if !dara.IsNil(request.InspectMode) {
+		query["InspectMode"] = request.InspectMode
 	}
 
 	if !dara.IsNil(request.SniVerifyMode) {
@@ -4955,9 +4963,9 @@ func (client *Client) DeleteSecurityProxy(request *DeleteSecurityProxyRequest) (
 //
 // Description:
 //
-// - If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.
+// - If this TLS inspection policy is associated with a firewall instance, you must dissociate it before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate it.
 //
-// - Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.
+// - Deleting a TLS inspection policy also deletes the TLS inspection scopes under this policy.
 //
 // @param request - DeleteTlsInspectRuleRequest
 //
@@ -5005,9 +5013,9 @@ func (client *Client) DeleteTlsInspectRuleWithOptions(request *DeleteTlsInspectR
 //
 // Description:
 //
-// - If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.
+// - If this TLS inspection policy is associated with a firewall instance, you must dissociate it before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate it.
 //
-// - Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.
+// - Deleting a TLS inspection policy also deletes the TLS inspection scopes under this policy.
 //
 // @param request - DeleteTlsInspectRuleRequest
 //
@@ -6840,11 +6848,11 @@ func (client *Client) DescribeAclWhitelist(request *DescribeAclWhitelistRequest)
 //
 // Description:
 //
-// This operation is used to query the details of access control policy address books.
+// This operation is generally used to query the details of access control policy address books.
 //
-// ## QPS limit
+// ## QPS limits
 //
-// The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
+// The QPS limit per user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke APIs at a reasonable rate.
 //
 // @param tmpReq - DescribeAddressBookRequest
 //
@@ -6926,11 +6934,11 @@ func (client *Client) DescribeAddressBookWithOptions(tmpReq *DescribeAddressBook
 //
 // Description:
 //
-// This operation is used to query the details of access control policy address books.
+// This operation is generally used to query the details of access control policy address books.
 //
-// ## QPS limit
+// ## QPS limits
 //
-// The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
+// The QPS limit per user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke APIs at a reasonable rate.
 //
 // @param request - DescribeAddressBookRequest
 //
@@ -8486,11 +8494,11 @@ func (client *Client) DescribeDownloadTaskType(request *DescribeDownloadTaskType
 //
 // Description:
 //
-// Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.
+// Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned through paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet firewall (InternetFirewall) is queried by default. To query VPC firewalls, set this parameter to VpcFirewall.
 //
-// ## QPS limits
+// ## QPS limit
 //
-// The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.
+// The QPS limit per user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Invoke the API at a reasonable frequency.
 //
 // @param request - DescribeEventLogRequest
 //
@@ -8523,6 +8531,10 @@ func (client *Client) DescribeEventLogWithOptions(request *DescribeEventLogReque
 
 	if !dara.IsNil(request.FirewallType) {
 		query["FirewallType"] = request.FirewallType
+	}
+
+	if !dara.IsNil(request.HandleRes) {
+		query["HandleRes"] = request.HandleRes
 	}
 
 	if !dara.IsNil(request.Lang) {
@@ -8598,11 +8610,11 @@ func (client *Client) DescribeEventLogWithOptions(request *DescribeEventLogReque
 //
 // Description:
 //
-// Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.
+// Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned through paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet firewall (InternetFirewall) is queried by default. To query VPC firewalls, set this parameter to VpcFirewall.
 //
-// ## QPS limits
+// ## QPS limit
 //
-// The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.
+// The QPS limit per user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Invoke the API at a reasonable frequency.
 //
 // @param request - DescribeEventLogRequest
 //
@@ -21642,6 +21654,10 @@ func (client *Client) ListTlsInspectRulesWithOptions(request *ListTlsInspectRule
 		query["CurrentPage"] = request.CurrentPage
 	}
 
+	if !dara.IsNil(request.InspectMode) {
+		query["InspectMode"] = request.InspectMode
+	}
+
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
 	}
@@ -21879,9 +21895,9 @@ func (client *Client) ListWebFilterTemplates(request *ListWebFilterTemplatesRequ
 //
 // This operation is typically used to modify an address book.
 //
-// ## Rate limits
+// ## QPS limits
 //
-// The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
+// The QPS limit for a single user calling this operation is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // @param tmpReq - ModifyAddressBookRequest
 //
@@ -22001,9 +22017,9 @@ func (client *Client) ModifyAddressBookWithOptions(tmpReq *ModifyAddressBookRequ
 //
 // This operation is typically used to modify an address book.
 //
-// ## Rate limits
+// ## QPS limits
 //
-// The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
+// The QPS limit for a single user calling this operation is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // @param request - ModifyAddressBookRequest
 //
@@ -26975,6 +26991,10 @@ func (client *Client) UpdateTlsInspectRuleWithOptions(request *UpdateTlsInspectR
 		query["Domains"] = request.Domains
 	}
 
+	if !dara.IsNil(request.EchAction) {
+		query["EchAction"] = request.EchAction
+	}
+
 	if !dara.IsNil(request.ExcludeBuiltInDomains) {
 		query["ExcludeBuiltInDomains"] = request.ExcludeBuiltInDomains
 	}
@@ -26985,6 +27005,10 @@ func (client *Client) UpdateTlsInspectRuleWithOptions(request *UpdateTlsInspectR
 
 	if !dara.IsNil(request.HandshakeFailPolicy) {
 		query["HandshakeFailPolicy"] = request.HandshakeFailPolicy
+	}
+
+	if !dara.IsNil(request.InspectMode) {
+		query["InspectMode"] = request.InspectMode
 	}
 
 	if !dara.IsNil(request.SniVerifyMode) {

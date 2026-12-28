@@ -103,15 +103,33 @@ type ListTlsInspectRulesResponseBodyTlsInspectRules struct {
 	//
 	// enable
 	CertVerifyMode *string `json:"CertVerifyMode,omitempty" xml:"CertVerifyMode,omitempty"`
-	// The matching mode for the custom domain name list. Valid values: exclusion (excludes the domain names in the list and performs TLS decryption only for the remaining domain names) and inclusion (performs TLS decryption only for the domain names in the list). An empty list does not exclude any custom domain names in exclusion mode, and does not decrypt any domain names in inclusion mode.
+	// The matching mode for the custom domain name list. Valid values: exclusion (excludes the domain names in the list and performs TLS offloading only for the remaining domain names) and inclusion (performs TLS offloading only for the domain names in the list). An empty list does not exclude any custom domain names in exclusion mode, and does not offload any domain names in inclusion mode.
 	//
 	// example:
 	//
 	// exclusion
 	DomainMatchMode *string `json:"DomainMatchMode,omitempty" xml:"DomainMatchMode,omitempty"`
-	// The list of custom domain names configured for the policy, which are included or excluded based on DomainMatchMode. A maximum of 1,000 domain names can be configured. An empty list indicates that no custom domain names are configured.
+	// The list of custom domain names configured for the policy. The domain names are included or excluded based on DomainMatchMode. A maximum of 1,000 domain names can be configured. An empty list indicates that no custom domain names are configured.
 	Domains []*string `json:"Domains,omitempty" xml:"Domains,omitempty" type:"Repeated"`
-	// Specifies whether to add built-in domain names to the TLS decryption exclusion list. Valid values: true (excludes built-in domain names) and false (does not automatically exclude built-in domain names). This parameter takes effect only when DomainMatchMode is set to exclusion.
+	// The handling method of the policy for TLS connections that use Encrypted Client Hello (ECH). Valid values:
+	//
+	// - **block**: Blocks the connection.
+	//
+	// - **bypass**: Allows the connection and skips TLS inspection.
+	//
+	// When InspectMode is set to offload, only block is supported.
+	//
+	// example:
+	//
+	// block
+	EchAction *string `json:"EchAction,omitempty" xml:"EchAction,omitempty"`
+	// Specifies whether to add built-in domain names to the TLS offloading exclusion list. Valid values:
+	//
+	// - **true**: Excludes built-in domain names.
+	//
+	// - **false**: Does not automatically exclude built-in domain names.
+	//
+	// This parameter takes effect only when DomainMatchMode is set to exclusion.
 	ExcludeBuiltInDomains *bool `json:"ExcludeBuiltInDomains,omitempty" xml:"ExcludeBuiltInDomains,omitempty"`
 	// The bypass validity period after a TLS handshake failure, in seconds. Valid values: 0 to 3153600000. When HandshakeFailPolicy is set to businessFirst, this value must be greater than 0.
 	//
@@ -119,25 +137,35 @@ type ListTlsInspectRulesResponseBodyTlsInspectRules struct {
 	//
 	// 3600
 	HandshakeFailBypassTtl *int64 `json:"HandshakeFailBypassTtl,omitempty" xml:"HandshakeFailBypassTtl,omitempty"`
-	// The handling method for TLS handshake failures of the policy. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and does not perform TLS decryption for subsequent requests within the bypass validity period).
+	// The handling method for TLS handshake failures of the policy. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and skips TLS offloading for subsequent requests within the bypass validity period).
 	//
 	// example:
 	//
 	// businessFirst
 	HandshakeFailPolicy *string `json:"HandshakeFailPolicy,omitempty" xml:"HandshakeFailPolicy,omitempty"`
+	// The TLS inspection mode. Valid values:
+	//
+	// - **offload**: TLS offload decryption inspection.
+	//
+	// - **certOnly**: Certificate inspection only. Service traffic is not decrypted.
+	//
+	// example:
+	//
+	// offload
+	InspectMode *string `json:"InspectMode,omitempty" xml:"InspectMode,omitempty"`
 	// The timestamp when the policy was modified.
 	//
 	// example:
 	//
 	// 17550***59
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The firewall product to which the TLS inspection policy belongs. Valid values: cfw (Cloud Firewall) and afw (Agent firewall).
+	// The firewall product to which the TLS inspection policy belongs. Valid values: cfw (Cloud Firewall) and afw (Agent Firewall).
 	//
 	// example:
 	//
 	// cfw
 	Product *string `json:"Product,omitempty" xml:"Product,omitempty"`
-	// The verification mode for the consistency between the SNI and the server certificate of the policy. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when they are inconsistent), and strict (disconnects the session when they are inconsistent). The strict mode requires CertVerifyMode to be set to enable.
+	// The verification mode for the consistency between the SNI and the server certificate of the policy. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when inconsistent), and strict (disconnects the session when inconsistent). The strict mode requires CertVerifyMode to be set to enable.
 	//
 	// example:
 	//
@@ -145,7 +173,7 @@ type ListTlsInspectRulesResponseBodyTlsInspectRules struct {
 	SniVerifyMode *string `json:"SniVerifyMode,omitempty" xml:"SniVerifyMode,omitempty"`
 	// The list of source IP addresses for all TLS inspection scopes under the current policy.
 	Source []*string `json:"Source,omitempty" xml:"Source,omitempty" type:"Repeated"`
-	// The number of TLS inspection policy quotas consumed by the current policy, which is the sum of the quotas consumed by each scope in the policy. The number of quotas consumed by a single scope = Number of source addresses (IP addresses) × Number of destination addresses (CIDR blocks) × Number of source port ranges × Number of destination port ranges.
+	// The number of TLS inspection policy specifications consumed by the current policy. This value is the sum of the specifications consumed by each scope in the policy. The number of specifications consumed by a single scope = Number of source addresses (IP addresses) × Number of destination addresses (CIDR blocks) × Number of source port ranges × Number of destination port ranges.
 	//
 	// example:
 	//
@@ -213,6 +241,10 @@ func (s *ListTlsInspectRulesResponseBodyTlsInspectRules) GetDomains() []*string 
 	return s.Domains
 }
 
+func (s *ListTlsInspectRulesResponseBodyTlsInspectRules) GetEchAction() *string {
+	return s.EchAction
+}
+
 func (s *ListTlsInspectRulesResponseBodyTlsInspectRules) GetExcludeBuiltInDomains() *bool {
 	return s.ExcludeBuiltInDomains
 }
@@ -223,6 +255,10 @@ func (s *ListTlsInspectRulesResponseBodyTlsInspectRules) GetHandshakeFailBypassT
 
 func (s *ListTlsInspectRulesResponseBodyTlsInspectRules) GetHandshakeFailPolicy() *string {
 	return s.HandshakeFailPolicy
+}
+
+func (s *ListTlsInspectRulesResponseBodyTlsInspectRules) GetInspectMode() *string {
+	return s.InspectMode
 }
 
 func (s *ListTlsInspectRulesResponseBodyTlsInspectRules) GetModifyTime() *int64 {
@@ -291,6 +327,11 @@ func (s *ListTlsInspectRulesResponseBodyTlsInspectRules) SetDomains(v []*string)
 	return s
 }
 
+func (s *ListTlsInspectRulesResponseBodyTlsInspectRules) SetEchAction(v string) *ListTlsInspectRulesResponseBodyTlsInspectRules {
+	s.EchAction = &v
+	return s
+}
+
 func (s *ListTlsInspectRulesResponseBodyTlsInspectRules) SetExcludeBuiltInDomains(v bool) *ListTlsInspectRulesResponseBodyTlsInspectRules {
 	s.ExcludeBuiltInDomains = &v
 	return s
@@ -303,6 +344,11 @@ func (s *ListTlsInspectRulesResponseBodyTlsInspectRules) SetHandshakeFailBypassT
 
 func (s *ListTlsInspectRulesResponseBodyTlsInspectRules) SetHandshakeFailPolicy(v string) *ListTlsInspectRulesResponseBodyTlsInspectRules {
 	s.HandshakeFailPolicy = &v
+	return s
+}
+
+func (s *ListTlsInspectRulesResponseBodyTlsInspectRules) SetInspectMode(v string) *ListTlsInspectRulesResponseBodyTlsInspectRules {
+	s.InspectMode = &v
 	return s
 }
 

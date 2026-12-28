@@ -17,12 +17,16 @@ type iCreateTlsInspectRuleRequest interface {
 	GetDomainMatchMode() *string
 	SetDomains(v []*string) *CreateTlsInspectRuleRequest
 	GetDomains() []*string
+	SetEchAction(v string) *CreateTlsInspectRuleRequest
+	GetEchAction() *string
 	SetExcludeBuiltInDomains(v bool) *CreateTlsInspectRuleRequest
 	GetExcludeBuiltInDomains() *bool
 	SetHandshakeFailBypassTtl(v string) *CreateTlsInspectRuleRequest
 	GetHandshakeFailBypassTtl() *string
 	SetHandshakeFailPolicy(v string) *CreateTlsInspectRuleRequest
 	GetHandshakeFailPolicy() *string
+	SetInspectMode(v string) *CreateTlsInspectRuleRequest
+	GetInspectMode() *string
 	SetSniVerifyMode(v string) *CreateTlsInspectRuleRequest
 	GetSniVerifyMode() *string
 	SetTlsInspectRuleDescription(v string) *CreateTlsInspectRuleRequest
@@ -36,8 +40,6 @@ type CreateTlsInspectRuleRequest struct {
 	//
 	// > You can call the ListTlsInspectCACertificates operation to query existing PCA certificates. If you do not have a PCA certificate, you can purchase one from Certificate Management Service.
 	//
-	// This parameter is required.
-	//
 	// example:
 	//
 	// C3E91391-16CD-1BFC-A133-******D429
@@ -48,7 +50,7 @@ type CreateTlsInspectRuleRequest struct {
 	//
 	// enable
 	CertVerifyMode *string `json:"CertVerifyMode,omitempty" xml:"CertVerifyMode,omitempty"`
-	// The matching mode for Domains. Valid values: exclusion (excludes the domain names in the list and performs TLS decryption only for the remaining domain names) and inclusion (performs TLS decryption only for the domain names in the list). Default value: exclusion. An empty list does not exclude any custom domain names in exclusion mode and does not decrypt any domain names in inclusion mode. Built-in excluded domain names are controlled by ExcludeBuiltInDomains.
+	// The matching mode for Domains. Valid values: exclusion (excludes the domain names in the list and performs TLS offloading only for the remaining domain names) and inclusion (performs TLS offloading only for the domain names in the list). Default value: exclusion. An empty list does not exclude any custom domain names in exclusion mode and does not offload any domain names in inclusion mode. Built-in excluded domain names are controlled by ExcludeBuiltInDomains.
 	//
 	// example:
 	//
@@ -56,7 +58,19 @@ type CreateTlsInspectRuleRequest struct {
 	DomainMatchMode *string `json:"DomainMatchMode,omitempty" xml:"DomainMatchMode,omitempty"`
 	// The list of custom domain names for TLS inspection. The domain names are included or excluded based on DomainMatchMode. Default value: an empty list. You can specify up to 1,000 domain names. Exact duplicates are not allowed. Regular domain names, wildcard domain names prefixed with *., and a single 	- to match all domain names are supported.
 	Domains []*string `json:"Domains,omitempty" xml:"Domains,omitempty" type:"Repeated"`
-	// Specifies whether to add built-in domain names to the TLS decryption exclusion list. Valid values: true (excludes built-in domain names) and false (does not automatically exclude built-in domain names). Default value: true. This parameter takes effect only when DomainMatchMode is set to exclusion.
+	// The action that the policy takes on TLS connections that use Encrypted Client Hello (ECH). Valid values:
+	//
+	// - **block**: Blocks the connection (default).
+	//
+	// - **bypass**: Allows the connection and skips TLS inspection.
+	//
+	// When InspectMode is set to offload, the only valid value is block.
+	//
+	// example:
+	//
+	// block
+	EchAction *string `json:"EchAction,omitempty" xml:"EchAction,omitempty"`
+	// Specifies whether to add built-in domain names to the TLS offloading exclusion list. Valid values: true (excludes built-in domain names) and false (does not automatically exclude built-in domain names). Default value: true. This parameter takes effect only when DomainMatchMode is set to exclusion.
 	ExcludeBuiltInDomains *bool `json:"ExcludeBuiltInDomains,omitempty" xml:"ExcludeBuiltInDomains,omitempty"`
 	// The bypass validity period after a TLS handshake failure. Unit: seconds. Valid values: 0 to 3153600000. Default value: 0. If HandshakeFailPolicy is set to businessFirst, this value must be greater than 0.
 	//
@@ -64,31 +78,41 @@ type CreateTlsInspectRuleRequest struct {
 	//
 	// 3600
 	HandshakeFailBypassTtl *string `json:"HandshakeFailBypassTtl,omitempty" xml:"HandshakeFailBypassTtl,omitempty"`
-	// The processing policy after a TLS handshake failure. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and does not perform TLS decryption for subsequent requests within the bypass validity period). Default value: securityFirst. If this parameter is set to businessFirst, HandshakeFailBypassTtl must be greater than 0.
+	// The processing policy after a TLS handshake failure. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and does not perform TLS offloading for subsequent requests within the bypass validity period). Default value: securityFirst. If this parameter is set to businessFirst, HandshakeFailBypassTtl must be greater than 0.
 	//
 	// example:
 	//
 	// businessFirst
 	HandshakeFailPolicy *string `json:"HandshakeFailPolicy,omitempty" xml:"HandshakeFailPolicy,omitempty"`
+	// The TLS inspection pattern. Valid values:
+	//
+	// - **offload**: TLS uninstall and decryption inspection (default).
+	//
+	// - **certOnly**: Inspects only certificates without decrypting service traffic.
+	//
+	// example:
+	//
+	// offload
+	InspectMode *string `json:"InspectMode,omitempty" xml:"InspectMode,omitempty"`
 	// The consistency verification mode between the SNI and the server certificate. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when they are inconsistent), and strict (disconnects the session when they are inconsistent). Default value: disable. If this parameter is set to strict, CertVerifyMode must be set to enable.
 	//
 	// example:
 	//
 	// strict
 	SniVerifyMode *string `json:"SniVerifyMode,omitempty" xml:"SniVerifyMode,omitempty"`
-	// The description of the policy. The maximum length is 256 bytes.
+	// The description of the policy. The description can be up to 256 bytes in length.
 	//
 	// example:
 	//
-	// Description 1
+	// Description1
 	TlsInspectRuleDescription *string `json:"TlsInspectRuleDescription,omitempty" xml:"TlsInspectRuleDescription,omitempty"`
-	// The policy name. The maximum length is 256 bytes.
+	// Policy Name of the policy. Policy Name can be up to 256 bytes in length.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Policy 1
+	// Policy1
 	TlsInspectRuleName *string `json:"TlsInspectRuleName,omitempty" xml:"TlsInspectRuleName,omitempty"`
 }
 
@@ -116,6 +140,10 @@ func (s *CreateTlsInspectRuleRequest) GetDomains() []*string {
 	return s.Domains
 }
 
+func (s *CreateTlsInspectRuleRequest) GetEchAction() *string {
+	return s.EchAction
+}
+
 func (s *CreateTlsInspectRuleRequest) GetExcludeBuiltInDomains() *bool {
 	return s.ExcludeBuiltInDomains
 }
@@ -126,6 +154,10 @@ func (s *CreateTlsInspectRuleRequest) GetHandshakeFailBypassTtl() *string {
 
 func (s *CreateTlsInspectRuleRequest) GetHandshakeFailPolicy() *string {
 	return s.HandshakeFailPolicy
+}
+
+func (s *CreateTlsInspectRuleRequest) GetInspectMode() *string {
+	return s.InspectMode
 }
 
 func (s *CreateTlsInspectRuleRequest) GetSniVerifyMode() *string {
@@ -160,6 +192,11 @@ func (s *CreateTlsInspectRuleRequest) SetDomains(v []*string) *CreateTlsInspectR
 	return s
 }
 
+func (s *CreateTlsInspectRuleRequest) SetEchAction(v string) *CreateTlsInspectRuleRequest {
+	s.EchAction = &v
+	return s
+}
+
 func (s *CreateTlsInspectRuleRequest) SetExcludeBuiltInDomains(v bool) *CreateTlsInspectRuleRequest {
 	s.ExcludeBuiltInDomains = &v
 	return s
@@ -172,6 +209,11 @@ func (s *CreateTlsInspectRuleRequest) SetHandshakeFailBypassTtl(v string) *Creat
 
 func (s *CreateTlsInspectRuleRequest) SetHandshakeFailPolicy(v string) *CreateTlsInspectRuleRequest {
 	s.HandshakeFailPolicy = &v
+	return s
+}
+
+func (s *CreateTlsInspectRuleRequest) SetInspectMode(v string) *CreateTlsInspectRuleRequest {
+	s.InspectMode = &v
 	return s
 }
 

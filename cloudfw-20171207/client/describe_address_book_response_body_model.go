@@ -22,7 +22,7 @@ type iDescribeAddressBookResponseBody interface {
 }
 
 type DescribeAddressBookResponseBody struct {
-	// The list of address books.
+	// The address books.
 	Acls []*DescribeAddressBookResponseBodyAcls `json:"Acls,omitempty" xml:"Acls,omitempty" type:"Repeated"`
 	// The page number of the current page.
 	//
@@ -129,11 +129,31 @@ type DescribeAddressBookResponseBodyAcls struct {
 	//
 	// ack-cluster-connector-name
 	AckClusterConnectorName *string `json:"AckClusterConnectorName,omitempty" xml:"AckClusterConnectorName,omitempty"`
-	// The list of pod labels in the ACK cluster.
+	// The list of ACK cluster pod labels.
 	AckLabels []*DescribeAddressBookResponseBodyAclsAckLabels `json:"AckLabels,omitempty" xml:"AckLabels,omitempty" type:"Repeated"`
-	// The list of pod namespaces in the ACK cluster.
+	// The list of ACK cluster pod namespaces.
 	AckNamespaces []*string `json:"AckNamespaces,omitempty" xml:"AckNamespaces,omitempty" type:"Repeated"`
-	// The address list of the address book.
+	// The list of addresses in the address book.
+	//
+	// When GroupType is `port`:
+	//
+	// - Elements are uniformly formatted as `start port/end port`. A single port is returned as an identical range. For example, if you enter `443`, `443/443` is returned. If you enter `80`, `80/80` is returned, regardless of whether a range format was used during input.
+	//
+	// - Elements are returned in ascending order of start ports. **The order is not guaranteed to match the input order**. Multiple ranges with the same start port are returned adjacently, and their relative order is not guaranteed by the API.
+	//
+	// - Equivalent formats (such as `80` and `80/80`) are deduplicated, and only one entry is returned.
+	//
+	// Input and readback comparison examples:
+	//
+	// | Input AddressList | Returned AddressList |
+	//
+	// | --- | --- |
+	//
+	// | `443,8100/8110` | `["443/443","8100/8110"]` |
+	//
+	// | `8100/8110,443,9,1000,80,80/80,80/90` | `["9/9","80/80","80/90","443/443","1000/1000","8100/8110"]` |
+	//
+	// When comparing port sets, callers must use set semantics (ignore element order and normalize single ports to the `start/end` format before comparison). Do not rely on element order or original formats. Otherwise, differences may be detected even when the content remains unchanged.
 	AddressList []*string `json:"AddressList,omitempty" xml:"AddressList,omitempty" type:"Repeated"`
 	// The number of addresses in the address book.
 	//
@@ -141,17 +161,13 @@ type DescribeAddressBookResponseBodyAcls struct {
 	//
 	// 2
 	AddressListCount *int32 `json:"AddressListCount,omitempty" xml:"AddressListCount,omitempty"`
-	// The address list of the address book that includes descriptions for individual addresses.
+	// The list of addresses with single address descriptions in the address book.
 	Addresses []*DescribeAddressBookResponseBodyAclsAddresses `json:"Addresses,omitempty" xml:"Addresses,omitempty" type:"Repeated"`
-	// The list of member accounts for the asset address book.
+	// The list of member accounts in the asset address book.
 	AssetMemberUids []*int64 `json:"AssetMemberUids,omitempty" xml:"AssetMemberUids,omitempty" type:"Repeated"`
 	// The list of regions and resource types for the asset address book.
 	AssetRegionResourceTypes []*DescribeAddressBookResponseBodyAclsAssetRegionResourceTypes `json:"AssetRegionResourceTypes,omitempty" xml:"AssetRegionResourceTypes,omitempty" type:"Repeated"`
-	// Indicates whether the public IP addresses of ECS instances that match new tags are automatically added to the address book. Valid values:
-	//
-	// - **0**: The public IP addresses are not automatically added.
-	//
-	// - **1**: The public IP addresses are automatically added.
+	// Specifies whether to automatically add the public IP addresses of ECS instances that match new tags to the address book. This includes newly purchased ECS instances with tags configured and ECS instances with modified tags.
 	//
 	// example:
 	//
@@ -187,7 +203,7 @@ type DescribeAddressBookResponseBodyAcls struct {
 	//
 	// 3
 	ReferenceCount *int32 `json:"ReferenceCount,omitempty" xml:"ReferenceCount,omitempty"`
-	// The region of the ACK cluster connector to which the address book belongs when GroupType is an ACK address book.
+	// The region of the ACK cluster connector to which the address book belongs when GroupType is set to an ACK address book.
 	//
 	// example:
 	//
@@ -195,11 +211,7 @@ type DescribeAddressBookResponseBodyAcls struct {
 	RegionNo *string `json:"RegionNo,omitempty" xml:"RegionNo,omitempty"`
 	// The list of ECS tags.
 	TagList []*DescribeAddressBookResponseBodyAclsTagList `json:"TagList,omitempty" xml:"TagList,omitempty" type:"Repeated"`
-	// The relationship between multiple ECS tags. Valid values:
-	//
-	// - **or**: The relationship between multiple tags is OR. The public IP address of an ECS instance that matches any tag is added to the address book.
-	//
-	// - **and**: The relationship between multiple tags is AND. The public IP address of an ECS instance that matches all tags is added to the address book.
+	// The relationship between multiple ECS tags.
 	//
 	// example:
 	//
@@ -418,13 +430,13 @@ func (s *DescribeAddressBookResponseBodyAcls) Validate() error {
 }
 
 type DescribeAddressBookResponseBodyAclsAckLabels struct {
-	// The key of the pod label in the ACK cluster.
+	// The key of the ACK cluster pod label.
 	//
 	// example:
 	//
 	// app
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of the pod label in the ACK cluster.
+	// The value of the ACK cluster pod label.
 	//
 	// example:
 	//
@@ -463,13 +475,13 @@ func (s *DescribeAddressBookResponseBodyAclsAckLabels) Validate() error {
 }
 
 type DescribeAddressBookResponseBodyAclsAddresses struct {
-	// The address information of the address book.
+	// The address information in the address book.
 	//
 	// example:
 	//
 	// 192.168.0.1/32
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
-	// The description of the individual address.
+	// The single address description.
 	//
 	// example:
 	//
@@ -508,7 +520,7 @@ func (s *DescribeAddressBookResponseBodyAclsAddresses) Validate() error {
 }
 
 type DescribeAddressBookResponseBodyAclsAssetRegionResourceTypes struct {
-	// The region ID of the asset.
+	// The ID of the asset region.
 	//
 	// example:
 	//
@@ -601,103 +613,103 @@ func (s *DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResourceType
 }
 
 type DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResourceTypeIpv4 struct {
-	// The asset type: AIGatewayEIP.
+	// The AIGatewayEIP asset type.
 	//
 	// example:
 	//
 	// false
 	AiGatewayEIP *bool `json:"AiGatewayEIP,omitempty" xml:"AiGatewayEIP,omitempty"`
-	// The asset type: AlbEIP.
+	// The AlbEIP asset type.
 	//
 	// example:
 	//
 	// false
 	AlbEIP *bool `json:"AlbEIP,omitempty" xml:"AlbEIP,omitempty"`
-	// The asset type: ApigEIP.
+	// The ApigEIP asset type.
 	//
 	// example:
 	//
 	// false
 	ApiGatewayEIP *bool `json:"ApiGatewayEIP,omitempty" xml:"ApiGatewayEIP,omitempty"`
-	// The asset type: BastionHostEgressIP.
+	// The BastionHostEgressIP asset type.
 	//
 	// example:
 	//
 	// false
 	BastionHostEgressIP *bool `json:"BastionHostEgressIP,omitempty" xml:"BastionHostEgressIP,omitempty"`
-	// The asset type: BastionHostIP.
+	// The BastionHostIP asset type.
 	//
 	// example:
 	//
 	// false
 	BastionHostIP *bool `json:"BastionHostIP,omitempty" xml:"BastionHostIP,omitempty"`
-	// The asset type: BastionHostIngressIP.
+	// The BastionHostIngressIP asset type.
 	//
 	// example:
 	//
 	// false
 	BastionHostIngressIP *bool `json:"BastionHostIngressIP,omitempty" xml:"BastionHostIngressIP,omitempty"`
-	// The asset type: EIP.
+	// The EIP asset type.
 	//
 	// example:
 	//
 	// false
 	EIP *bool `json:"EIP,omitempty" xml:"EIP,omitempty"`
-	// The asset type: EcsEIP.
+	// The EcsEIP asset type.
 	//
 	// example:
 	//
 	// false
 	EcsEIP *bool `json:"EcsEIP,omitempty" xml:"EcsEIP,omitempty"`
-	// The asset type: EcsPublicIP.
+	// The EcsPublicIP asset type.
 	//
 	// example:
 	//
 	// false
 	EcsPublicIP *bool `json:"EcsPublicIP,omitempty" xml:"EcsPublicIP,omitempty"`
-	// The asset type: EniEIP.
+	// The EniEIP asset type.
 	//
 	// example:
 	//
 	// false
 	EniEIP *bool `json:"EniEIP,omitempty" xml:"EniEIP,omitempty"`
-	// The asset type: GaEIP.
+	// The GaEIP asset type.
 	//
 	// example:
 	//
 	// false
 	GaEIP *bool `json:"GaEIP,omitempty" xml:"GaEIP,omitempty"`
-	// The asset type: HAVIP.
+	// The HAVIP asset type.
 	//
 	// example:
 	//
 	// false
 	HAVIP *bool `json:"HAVIP,omitempty" xml:"HAVIP,omitempty"`
-	// The asset type: NatEIP.
+	// The NatEIP asset type.
 	//
 	// example:
 	//
 	// false
 	NatEIP *bool `json:"NatEIP,omitempty" xml:"NatEIP,omitempty"`
-	// The asset type: NatPublicIP.
+	// The NatPublicIP asset type.
 	//
 	// example:
 	//
 	// false
 	NatPublicIP *bool `json:"NatPublicIP,omitempty" xml:"NatPublicIP,omitempty"`
-	// The asset type: NlbEIP.
+	// The NlbEIP asset type.
 	//
 	// example:
 	//
 	// false
 	NlbEIP *bool `json:"NlbEIP,omitempty" xml:"NlbEIP,omitempty"`
-	// The asset type: SlbEIP.
+	// The SlbEIP asset type.
 	//
 	// example:
 	//
 	// true
 	SlbEIP *bool `json:"SlbEIP,omitempty" xml:"SlbEIP,omitempty"`
-	// The asset type: SlbPublicIP.
+	// The SlbPublicIP asset type.
 	//
 	// example:
 	//
@@ -871,49 +883,49 @@ func (s *DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResourceType
 }
 
 type DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResourceTypeIpv6 struct {
-	// The asset type: AIGatewayEIPv6.
+	// The AIGatewayEIPv6 asset type.
 	//
 	// example:
 	//
 	// false
 	AiGatewayEIPv6 *bool `json:"AiGatewayEIPv6,omitempty" xml:"AiGatewayEIPv6,omitempty"`
-	// The asset type: AlbIPv6.
+	// The AlbIPv6 asset type.
 	//
 	// example:
 	//
 	// false
 	AlbIPv6 *bool `json:"AlbIPv6,omitempty" xml:"AlbIPv6,omitempty"`
-	// The asset type: ApigEIPv6.
+	// The ApigEIPv6 asset type.
 	//
 	// example:
 	//
 	// false
 	ApiGatewayEIPv6 *bool `json:"ApiGatewayEIPv6,omitempty" xml:"ApiGatewayEIPv6,omitempty"`
-	// The asset type: EcsIPv6.
+	// The EcsIPv6 asset type.
 	//
 	// example:
 	//
 	// false
 	EcsIPv6 *bool `json:"EcsIPv6,omitempty" xml:"EcsIPv6,omitempty"`
-	// The asset type: EniEIPv6.
+	// The EniEIPv6 asset type.
 	//
 	// example:
 	//
 	// false
 	EniEIPv6 *bool `json:"EniEIPv6,omitempty" xml:"EniEIPv6,omitempty"`
-	// The asset type: GaEIPv6.
+	// The GaEIPv6 asset type.
 	//
 	// example:
 	//
 	// false
 	GaEIPv6 *bool `json:"GaEIPv6,omitempty" xml:"GaEIPv6,omitempty"`
-	// The asset type: NlbIPv6.
+	// The NlbIPv6 asset type.
 	//
 	// example:
 	//
 	// false
 	NlbIPv6 *bool `json:"NlbIPv6,omitempty" xml:"NlbIPv6,omitempty"`
-	// The asset type: SlbIPv6.
+	// The SlbIPv6 asset type.
 	//
 	// example:
 	//

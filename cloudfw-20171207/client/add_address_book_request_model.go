@@ -40,9 +40,9 @@ type iAddAddressBookRequest interface {
 }
 
 type AddAddressBookRequest struct {
-	// The ID of the ACK cluster connector. You can obtain the value from the following operation:
+	// The ID of the ACK cluster connector. You can obtain the value from the following API operation:
 	//
-	// - [DescribeAckClusterConnectors](~~DescribeAckClusterConnectors~~): Queries the list of ACK cluster connectors.
+	// - [DescribeAckClusterConnectors](~~DescribeAckClusterConnectors~~): Lists ACK cluster connectors.
 	//
 	// example:
 	//
@@ -50,21 +50,23 @@ type AddAddressBookRequest struct {
 	AckClusterConnectorId *string `json:"AckClusterConnectorId,omitempty" xml:"AckClusterConnectorId,omitempty"`
 	// The list of ACK cluster pod labels.
 	//
-	// > A maximum of 10 labels are supported.
+	// > A maximum of 10 labels can be specified.
 	AckLabels []*AddAddressBookRequestAckLabels `json:"AckLabels,omitempty" xml:"AckLabels,omitempty" type:"Repeated"`
 	// The list of ACK cluster pod namespaces.
 	//
-	// > A maximum of 10 namespaces are supported.
+	// > A maximum of 10 namespaces can be specified.
 	AckNamespaces []*string `json:"AckNamespaces,omitempty" xml:"AckNamespaces,omitempty" type:"Repeated"`
-	// The list of addresses in the address book. Separate multiple addresses with commas (,). For each address element, separate the address and the description with a space.
+	// The list of addresses in the address book. Separate multiple addresses with commas (,). In each address element, separate the address and the description with a space.
 	//
 	// > This parameter is required when GroupType is set to `ip`, `port`, or `domain`.
 	//
-	// - When GroupType is set to `ip`, enter IP addresses in the address list. Example: 192.0.XX.XX/32 Development CIDR block,10.0.0.X/24,192.0.XX.XX/24 Test CIDR block.
+	// - When GroupType is set to `ip`, enter IP addresses in the address list. Example: 192.0.XX.XX/32 Development CIDR block, 10.0.0.X/24, 192.0.XX.XX/24 Test CIDR block.
 	//
-	// - When GroupType is set to `port`, enter ports or port ranges in the address list. Example: 80 HTTP port,100/200,3306 Database port.
+	// - When GroupType is set to `port`, enter ports or port ranges in the address list. Example: 80 HTTP port, 100/200, 3306 Database port.
 	//
-	// - When GroupType is set to `domain`, enter domain names in the address list. Example: example.com Test domain name,aliyundoc.com,www.aliyun.com Alibaba Cloud official website.
+	//   A single port is equivalent to a port range with the same start and end ports. For example, `80` and `80/80` represent the same port. Duplicate or equivalent formats in the same request are deduplicated, and only one is retained. Ports are stored in the `Start port/End port` format. When you query a single port, a range with the same start and end ports is returned. For example, if you enter `80`, DescribeAddressBook returns `80/80`.
+	//
+	// - When GroupType is set to `domain`, enter domain names in the address list. Example: example.com Test domain name, aliyundoc.com, www.aliyun.com Alibaba Cloud official website.
 	//
 	// example:
 	//
@@ -74,7 +76,7 @@ type AddAddressBookRequest struct {
 	AssetMemberUids []*int64 `json:"AssetMemberUids,omitempty" xml:"AssetMemberUids,omitempty" type:"Repeated"`
 	// The asset address book, region, and resource type list.
 	AssetRegionResourceTypes []*AddAddressBookRequestAssetRegionResourceTypes `json:"AssetRegionResourceTypes,omitempty" xml:"AssetRegionResourceTypes,omitempty" type:"Repeated"`
-	// Specifies whether the address book is automatically updated to include the public IP addresses of Elastic Compute Service (ECS) instances that match new labels.
+	// Specifies whether it is set to automatically add the public IP addresses of Elastic Compute Service (ECS) instances that match a new label to the address book.
 	//
 	// example:
 	//
@@ -120,7 +122,7 @@ type AddAddressBookRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// The list of ECS tags.
 	TagList []*AddAddressBookRequestTagList `json:"TagList,omitempty" xml:"TagList,omitempty" type:"Repeated"`
-	// The relationship between multiple ECS tags to be matched.
+	// The relationship among multiple ECS tags to be matched.
 	//
 	// example:
 	//
@@ -702,49 +704,49 @@ func (s *AddAddressBookRequestAssetRegionResourceTypesResourceTypeIpv4) Validate
 }
 
 type AddAddressBookRequestAssetRegionResourceTypesResourceTypeIpv6 struct {
-	// The AIGatewayEIPv6 asset type.
+	// The asset type: AIGatewayEIPv6.
 	//
 	// example:
 	//
 	// false
 	AiGatewayEIPv6 *bool `json:"AiGatewayEIPv6,omitempty" xml:"AiGatewayEIPv6,omitempty"`
-	// The AlbIPv6 asset type.
+	// The asset type: AlbIPv6.
 	//
 	// example:
 	//
 	// false
 	AlbIPv6 *bool `json:"AlbIPv6,omitempty" xml:"AlbIPv6,omitempty"`
-	// The ApigEIPv6 asset type.
+	// The asset type: ApigEIPv6.
 	//
 	// example:
 	//
 	// false
 	ApiGatewayEIPv6 *bool `json:"ApiGatewayEIPv6,omitempty" xml:"ApiGatewayEIPv6,omitempty"`
-	// The EcsIPv6 asset type.
+	// The asset type: EcsIPv6.
 	//
 	// example:
 	//
 	// false
 	EcsIPv6 *bool `json:"EcsIPv6,omitempty" xml:"EcsIPv6,omitempty"`
-	// The EniEIPv6 asset type.
+	// The asset type: EniEIPv6.
 	//
 	// example:
 	//
 	// false
 	EniEIPv6 *bool `json:"EniEIPv6,omitempty" xml:"EniEIPv6,omitempty"`
-	// The GaEIPv6 asset type.
+	// The asset type: GaEIPv6.
 	//
 	// example:
 	//
 	// false
 	GaEIPv6 *bool `json:"GaEIPv6,omitempty" xml:"GaEIPv6,omitempty"`
-	// The NlbIPv6 asset type.
+	// The asset type: NlbIPv6.
 	//
 	// example:
 	//
 	// false
 	NlbIPv6 *bool `json:"NlbIPv6,omitempty" xml:"NlbIPv6,omitempty"`
-	// The SlbIPv6 asset type.
+	// The asset type: SlbIPv6.
 	//
 	// example:
 	//

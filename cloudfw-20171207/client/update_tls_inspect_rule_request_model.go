@@ -19,12 +19,16 @@ type iUpdateTlsInspectRuleRequest interface {
 	GetDomainMatchMode() *string
 	SetDomains(v []*string) *UpdateTlsInspectRuleRequest
 	GetDomains() []*string
+	SetEchAction(v string) *UpdateTlsInspectRuleRequest
+	GetEchAction() *string
 	SetExcludeBuiltInDomains(v bool) *UpdateTlsInspectRuleRequest
 	GetExcludeBuiltInDomains() *bool
 	SetHandshakeFailBypassTtl(v string) *UpdateTlsInspectRuleRequest
 	GetHandshakeFailBypassTtl() *string
 	SetHandshakeFailPolicy(v string) *UpdateTlsInspectRuleRequest
 	GetHandshakeFailPolicy() *string
+	SetInspectMode(v string) *UpdateTlsInspectRuleRequest
+	GetInspectMode() *string
 	SetSniVerifyMode(v string) *UpdateTlsInspectRuleRequest
 	GetSniVerifyMode() *string
 	SetTlsInspectRuleDescription(v string) *UpdateTlsInspectRuleRequest
@@ -52,29 +56,29 @@ type UpdateTlsInspectRuleRequest struct {
 	//
 	// enable
 	CertVerifyMode *string `json:"CertVerifyMode,omitempty" xml:"CertVerifyMode,omitempty"`
-	// Specifies whether to clear the custom domain name list. Valid values:
-	//
-	// - true: Clears the list.
-	//
-	// - false: Does not actively clear the list, and updates it based on the Domains parameter.
-	//
-	// Default value: false. If this parameter is set to true, a non-empty Domains list must not be passed at the same time. This parameter does not modify DomainMatchMode or the built-in domain name exclusion settings.
+	// Specifies whether to clear the custom domain name list. Valid values: true (clears the list) and false (does not actively clear the list, and updates the list based on the Domains parameter). Default value: false. If this parameter is set to true, a non-empty Domains list must not be passed at the same time. This parameter does not modify DomainMatchMode or the built-in domain name exclusion settings.
 	ClearDomains *bool `json:"ClearDomains,omitempty" xml:"ClearDomains,omitempty"`
-	// The matching mode for Domains. Valid values: exclusion (excludes the domain names in the list and performs TLS offloading only on the remaining domain names) and inclusion (performs TLS offloading only on the domain names in the list). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to exclusion. An empty list does not exclude any custom domain names in exclusion mode, and does not offload any domain names in inclusion mode.
+	// The matching mode for Domains. Valid values: exclusion (excludes the domain names in the list and performs TLS offloading only for the remaining domain names) and inclusion (performs TLS offloading only for the domain names in the list). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to exclusion. An empty list does not exclude any custom domain names in exclusion mode, and does not offload any domain names in inclusion mode.
 	//
 	// example:
 	//
 	// exclusion
 	DomainMatchMode *string `json:"DomainMatchMode,omitempty" xml:"DomainMatchMode,omitempty"`
-	// The list of custom domain names for TLS inspection. The domain names are included or excluded based on DomainMatchMode. If this parameter is not specified, the original list is retained. If an empty list is passed, the list is cleared. A maximum of 1,000 domain names are allowed, and exact duplicates are not permitted. If ClearDomains is set to true, a non-empty list must not be passed.
+	// The list of custom domain names for TLS inspection. The domain names are included or excluded based on DomainMatchMode. If this parameter is not specified, the original list is retained. If an empty list is passed, the list is cleared. A maximum of 1,000 domain names are supported, and exact duplicates are not allowed. If ClearDomains is set to true, a non-empty list must not be passed.
 	Domains []*string `json:"Domains,omitempty" xml:"Domains,omitempty" type:"Repeated"`
-	// Specifies whether to add built-in domain names to the TLS offloading exclusion list. Valid values:
+	// The processing method of the policy for TLS connections that use Encrypted Client Hello (ECH). Valid values:
 	//
-	// - true: Excludes built-in domain names.
+	// - **block**: Blocks the connection (default).
 	//
-	// - false: Does not automatically exclude built-in domain names.
+	// - **bypass**: Allows the connection and skips TLS inspection.
 	//
-	// If this parameter is not specified, the original value is retained. This parameter takes effect only when DomainMatchMode is set to exclusion.
+	// When InspectMode is set to offload, the only valid value is block.
+	//
+	// example:
+	//
+	// block
+	EchAction *string `json:"EchAction,omitempty" xml:"EchAction,omitempty"`
+	// Specifies whether to add built-in domain names to the TLS offloading exclusion list. Valid values: true (excludes built-in domain names) and false (does not automatically exclude built-in domain names). If this parameter is not specified, the original value is retained. This parameter takes effect only when DomainMatchMode is set to exclusion.
 	ExcludeBuiltInDomains *bool `json:"ExcludeBuiltInDomains,omitempty" xml:"ExcludeBuiltInDomains,omitempty"`
 	// The bypass validity period after a TLS handshake failure, in seconds. Valid values: 0 to 3153600000. If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is processed as 0. If HandshakeFailPolicy is set to businessFirst, this value must be greater than 0.
 	//
@@ -82,19 +86,29 @@ type UpdateTlsInspectRuleRequest struct {
 	//
 	// 3600
 	HandshakeFailBypassTtl *string `json:"HandshakeFailBypassTtl,omitempty" xml:"HandshakeFailBypassTtl,omitempty"`
-	// The processing policy after a TLS handshake failure. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and skips TLS offloading for subsequent requests within the bypass validity period). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to securityFirst. If this parameter is set to businessFirst, HandshakeFailBypassTtl must be greater than 0.
+	// The processing policy after a TLS handshake failure. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and does not perform TLS offloading for subsequent requests within the bypass validity period). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to securityFirst. If this parameter is set to businessFirst, HandshakeFailBypassTtl must be greater than 0.
 	//
 	// example:
 	//
 	// businessFirst
 	HandshakeFailPolicy *string `json:"HandshakeFailPolicy,omitempty" xml:"HandshakeFailPolicy,omitempty"`
-	// The consistency verification mode between the SNI and the server certificate. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when inconsistent), and strict (disconnects the session when inconsistent). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to disable. If this parameter is set to strict, CertVerifyMode must be set to enable.
+	// The TLS inspection pattern. Valid values:
+	//
+	// - **offload**: TLS uninstall and decryption inspection (default).
+	//
+	// - **certOnly**: Inspects only the certificate and does not decrypt service traffic.
+	//
+	// example:
+	//
+	// offload
+	InspectMode *string `json:"InspectMode,omitempty" xml:"InspectMode,omitempty"`
+	// The consistency verification mode between the Server Name Indication (SNI) and the server certificate. Valid values: disable (disables verification), enable (returns the Subject Alternative Name (SAN) information in the certificate to the client if they are inconsistent), and strict (disconnects the session if they are inconsistent). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to disable. If this parameter is set to strict, CertVerifyMode must be set to enable.
 	//
 	// example:
 	//
 	// strict
 	SniVerifyMode *string `json:"SniVerifyMode,omitempty" xml:"SniVerifyMode,omitempty"`
-	// The description of the policy, which can be up to 256 bytes in length.
+	// The description of the policy. The maximum length is 256 bytes.
 	//
 	// example:
 	//
@@ -110,7 +124,7 @@ type UpdateTlsInspectRuleRequest struct {
 	//
 	// tir-ed0db721f*****ab262
 	TlsInspectRuleId *string `json:"TlsInspectRuleId,omitempty" xml:"TlsInspectRuleId,omitempty"`
-	// The policy name, which can be up to 256 bytes in length.
+	// The Policy Name. The maximum length is 256 bytes.
 	//
 	// example:
 	//
@@ -156,6 +170,10 @@ func (s *UpdateTlsInspectRuleRequest) GetDomains() []*string {
 	return s.Domains
 }
 
+func (s *UpdateTlsInspectRuleRequest) GetEchAction() *string {
+	return s.EchAction
+}
+
 func (s *UpdateTlsInspectRuleRequest) GetExcludeBuiltInDomains() *bool {
 	return s.ExcludeBuiltInDomains
 }
@@ -166,6 +184,10 @@ func (s *UpdateTlsInspectRuleRequest) GetHandshakeFailBypassTtl() *string {
 
 func (s *UpdateTlsInspectRuleRequest) GetHandshakeFailPolicy() *string {
 	return s.HandshakeFailPolicy
+}
+
+func (s *UpdateTlsInspectRuleRequest) GetInspectMode() *string {
+	return s.InspectMode
 }
 
 func (s *UpdateTlsInspectRuleRequest) GetSniVerifyMode() *string {
@@ -213,6 +235,11 @@ func (s *UpdateTlsInspectRuleRequest) SetDomains(v []*string) *UpdateTlsInspectR
 	return s
 }
 
+func (s *UpdateTlsInspectRuleRequest) SetEchAction(v string) *UpdateTlsInspectRuleRequest {
+	s.EchAction = &v
+	return s
+}
+
 func (s *UpdateTlsInspectRuleRequest) SetExcludeBuiltInDomains(v bool) *UpdateTlsInspectRuleRequest {
 	s.ExcludeBuiltInDomains = &v
 	return s
@@ -225,6 +252,11 @@ func (s *UpdateTlsInspectRuleRequest) SetHandshakeFailBypassTtl(v string) *Updat
 
 func (s *UpdateTlsInspectRuleRequest) SetHandshakeFailPolicy(v string) *UpdateTlsInspectRuleRequest {
 	s.HandshakeFailPolicy = &v
+	return s
+}
+
+func (s *UpdateTlsInspectRuleRequest) SetInspectMode(v string) *UpdateTlsInspectRuleRequest {
+	s.InspectMode = &v
 	return s
 }
 

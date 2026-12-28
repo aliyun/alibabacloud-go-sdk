@@ -113,7 +113,7 @@ type DescribeEventLogResponseBodyDataList struct {
 	//
 	// - **VNC**
 	//
-	// - **ANY*	- (all application types)
+	// - **ANY**: All application types.
 	//
 	// example:
 	//
@@ -137,7 +137,7 @@ type DescribeEventLogResponseBodyDataList struct {
 	//
 	// - **5**: Other.
 	//
-	// - **6**: Information leak.
+	// - **6**: Information leakage.
 	//
 	// - **7**: DoS attack.
 	//
@@ -147,7 +147,7 @@ type DescribeEventLogResponseBodyDataList struct {
 	//
 	// - **10**: Trojan backdoor.
 	//
-	// - **11**: Virus and worm.
+	// - **11**: Virus or worm.
 	//
 	// - **12**: Mining behavior.
 	//
@@ -179,13 +179,31 @@ type DescribeEventLogResponseBodyDataList struct {
 	//
 	// 80
 	DstPort *int32 `json:"DstPort,omitempty" xml:"DstPort,omitempty"`
-	// The matched content.
+	// The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.
+	//
+	// example:
+	//
+	// failed
+	HandleMsg *string `json:"HandleMsg,omitempty" xml:"HandleMsg,omitempty"`
+	// The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.
+	//
+	// example:
+	//
+	// failed
+	HandleRes *string `json:"HandleRes,omitempty" xml:"HandleRes,omitempty"`
+	// The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.
+	//
+	// example:
+	//
+	// failed
+	HandshakeMsg *string `json:"HandshakeMsg,omitempty" xml:"HandshakeMsg,omitempty"`
+	// The hit content.
 	//
 	// example:
 	//
 	// www.example.com
 	HitContent *string `json:"HitContent,omitempty" xml:"HitContent,omitempty"`
-	// The match type.
+	// The hit type.
 	//
 	// example:
 	//
@@ -237,7 +255,7 @@ type DescribeEventLogResponseBodyDataList struct {
 	//
 	// 0
 	RuleSource *int64 `json:"RuleSource,omitempty" xml:"RuleSource,omitempty"`
-	// The Server Name Indication (SNI) used when the TLS connection is established.
+	// The SNI used when the TLS connection is established.
 	//
 	// example:
 	//
@@ -273,7 +291,7 @@ type DescribeEventLogResponseBodyDataList struct {
 	//
 	// BAD_PACKET_LENGTH
 	SslErrorMsg *string `json:"SslErrorMsg,omitempty" xml:"SslErrorMsg,omitempty"`
-	// The TLS handshake result. For example, success indicates that the handshake is successful.
+	// The TLS handshake result. For example, success indicates a successful handshake.
 	//
 	// example:
 	//
@@ -297,13 +315,13 @@ type DescribeEventLogResponseBodyDataList struct {
 	//
 	// http://example.com/task3%DF\"
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
-	// The severity level of the intrusion prevention event. Valid values:
+	// The security level of the intrusion prevention event. Valid values:
 	//
-	// - **1**: Low.
+	// - **1**: Low risk.
 	//
-	// - **2**: Medium.
+	// - **2**: Medium risk.
 	//
-	// - **3**: High.
+	// - **3**: High risk.
 	//
 	// example:
 	//
@@ -341,6 +359,18 @@ func (s *DescribeEventLogResponseBodyDataList) GetDstIP() *string {
 
 func (s *DescribeEventLogResponseBodyDataList) GetDstPort() *int32 {
 	return s.DstPort
+}
+
+func (s *DescribeEventLogResponseBodyDataList) GetHandleMsg() *string {
+	return s.HandleMsg
+}
+
+func (s *DescribeEventLogResponseBodyDataList) GetHandleRes() *string {
+	return s.HandleRes
+}
+
+func (s *DescribeEventLogResponseBodyDataList) GetHandshakeMsg() *string {
+	return s.HandshakeMsg
 }
 
 func (s *DescribeEventLogResponseBodyDataList) GetHitContent() *string {
@@ -446,6 +476,21 @@ func (s *DescribeEventLogResponseBodyDataList) SetDstIP(v string) *DescribeEvent
 
 func (s *DescribeEventLogResponseBodyDataList) SetDstPort(v int32) *DescribeEventLogResponseBodyDataList {
 	s.DstPort = &v
+	return s
+}
+
+func (s *DescribeEventLogResponseBodyDataList) SetHandleMsg(v string) *DescribeEventLogResponseBodyDataList {
+	s.HandleMsg = &v
+	return s
+}
+
+func (s *DescribeEventLogResponseBodyDataList) SetHandleRes(v string) *DescribeEventLogResponseBodyDataList {
+	s.HandleRes = &v
+	return s
+}
+
+func (s *DescribeEventLogResponseBodyDataList) SetHandshakeMsg(v string) *DescribeEventLogResponseBodyDataList {
+	s.HandshakeMsg = &v
 	return s
 }
 

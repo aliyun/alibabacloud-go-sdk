@@ -52,13 +52,15 @@ type ModifyAddressBookShrinkRequest struct {
 	//
 	// > A maximum of 10 namespaces are supported.
 	AckNamespaces []*string `json:"AckNamespaces,omitempty" xml:"AckNamespaces,omitempty" type:"Repeated"`
-	// The list of addresses in the address book. Separate multiple addresses with commas (,). Separate the address and description of an address element with a space. You must configure this parameter when GroupType is set to **ip**, **port**, or **domain**.
+	// The list of addresses in the address book. Separate multiple addresses with commas (,). Separate the address and its description with a space in each address element. You must configure this parameter when GroupType is set to **ip**, **port**, or **domain**.
 	//
-	// - When GroupType is set to **ip**, enter IP addresses in the address list. Example: 1.2.XX.XX/32 Development CIDR block,10.0.0.X/24,1.2.XX.XX/24 Test CIDR block.
+	// - When GroupType is set to **ip**, enter IP addresses in the address list. Example: 1.2.XX.XX/32 Development CIDR block, 10.0.0.X/24, 1.2.XX.XX/24 Test CIDR block.
 	//
-	// - When GroupType is set to **port**, enter ports or port ranges in the address list. Example: 80/80 HTTP port,100/200,3306 Database port.
+	// - When GroupType is set to **port**, enter ports or port ranges in the address list. Example: 80 HTTP port, 100/200, 3306 Database port.
 	//
-	// - When GroupType is set to **domain**, enter domain names in the address list. Example: demo1.aliyun.com Test domain name,demo2.aliyun.com,www.aliyun.com Alibaba Cloud official website.
+	//   A single port is equivalent to a port range with the same start and end port. **80*	- and **80/80*	- represent the same port. In Cover mode, duplicate or equivalent entries are deduplicated, and only one entry is retained. In Append mode, appending an existing equivalent port results in a duplicate error. Ports are uniformly stored in the **start port/end port*	- format. When queried, a single port is returned as an interval with the same start and end port. For example, if you enter **80**, DescribeAddressBook returns **80/80**.
+	//
+	// - When GroupType is set to **domain**, enter domain names in the address list. Example: demo1.aliyun.com Test domain name, demo2.aliyun.com, www.aliyun.com Alibaba Cloud official website.
 	//
 	// example:
 	//
@@ -68,7 +70,7 @@ type ModifyAddressBookShrinkRequest struct {
 	AssetMemberUidsShrink *string `json:"AssetMemberUids,omitempty" xml:"AssetMemberUids,omitempty"`
 	// The asset address book, regions, and resource types.
 	AssetRegionResourceTypesShrink *string `json:"AssetRegionResourceTypes,omitempty" xml:"AssetRegionResourceTypes,omitempty"`
-	// Specifies whether the public IP addresses of Elastic Compute Service (ECS) instances that match a new tag are automatically added to the address book.
+	// Specifies whether the feature is enabled to automatically add the public IP addresses of Elastic Compute Service (ECS) instances that match new labels to the address book.
 	//
 	// example:
 	//
@@ -88,7 +90,7 @@ type ModifyAddressBookShrinkRequest struct {
 	//
 	// bj-001
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The dry run mode.
+	// Specifies whether to perform a dry run.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The name of the address book.
 	//
@@ -116,9 +118,9 @@ type ModifyAddressBookShrinkRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The modification mode.
 	//
-	// > When GroupType is set to **ip**, **ipv6**, **port**, or **domain**, if you do not configure this parameter, the **Cover*	- mode is used by default to modify the address book.
+	// > When GroupType is set to **ip**, **ipv6**, **port**, or **domain**, if this parameter is not configured, the **Cover*	- mode is used by default to modify the address book.
 	//
-	// > <notice>When GroupType is set to **tag**, this parameter must be left empty.</notice>
+	// 	Notice: When GroupType is set to **tag**, this parameter must be left empty.</notice>
 	//
 	// example:
 	//

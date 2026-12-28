@@ -19,6 +19,8 @@ type iDescribeEventLogRequest interface {
 	GetEndTime() *string
 	SetFirewallType(v string) *DescribeEventLogRequest
 	GetFirewallType() *string
+	SetHandleRes(v string) *DescribeEventLogRequest
+	GetHandleRes() *string
 	SetLang(v string) *DescribeEventLogRequest
 	GetLang() *string
 	SetLogType(v string) *DescribeEventLogRequest
@@ -54,7 +56,7 @@ type DescribeEventLogRequest struct {
 	//
 	// - **5**: Other.
 	//
-	// - **6**: Information leak.
+	// - **6**: Information leakage.
 	//
 	// - **7**: DoS attack.
 	//
@@ -64,25 +66,25 @@ type DescribeEventLogRequest struct {
 	//
 	// - **10**: Trojan backdoor.
 	//
-	// - **11**: Virus and worm.
+	// - **11**: Virus or worm.
 	//
 	// - **12**: Mining behavior.
 	//
 	// - **13**: Reverse shell.
 	//
-	// > If you do not specify this parameter, events of all attack types are queried.
+	// > If you do not specify this parameter, all attack types are queried.
 	//
 	// example:
 	//
 	// 13
 	AttackType *int64 `json:"AttackType,omitempty" xml:"AttackType,omitempty"`
-	// The page number.
+	// The page number for a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *string `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The destination IP address to query. If you specify this parameter, the intrusion prevention events that involve this destination IP address are queried.
+	// The destination IP address to query. If you specify this parameter, the system queries intrusion prevention events that involve this destination IP address.
 	//
 	// example:
 	//
@@ -100,7 +102,7 @@ type DescribeEventLogRequest struct {
 	//
 	// - **VpcFirewall**: VPC firewall.
 	//
-	// - **InternetFirewall*	- (default): Internet border firewall.
+	// - **InternetFirewall*	- (default): Internet firewall.
 	//
 	// example:
 	//
@@ -114,6 +116,12 @@ type DescribeEventLogRequest struct {
 	//
 	// ]
 	FirewallType *string `json:"FirewallType,omitempty" xml:"FirewallType,omitempty"`
+	// Filters logs precisely by TLS handshake result. This parameter takes effect only when LogType is set to tls and is ignored for other types. Valid values: bypass, alert, and failed. If you do not specify this parameter, records of the bypass, alert, and failed types are returned. Normal traffic with a successful handshake (success) is not returned.
+	//
+	// example:
+	//
+	// pass
+	HandleRes *string `json:"HandleRes,omitempty" xml:"HandleRes,omitempty"`
 	// The language in which you want to receive messages.
 	//
 	// example:
@@ -126,7 +134,7 @@ type DescribeEventLogRequest struct {
 	//
 	// 1
 	LogType *string `json:"LogType,omitempty" xml:"LogType,omitempty"`
-	// The number of entries to return on each page.
+	// The number of entries to return per page.
 	//
 	// Default value: **6**, which indicates that 6 entries are returned on each page. Maximum value: **10**.
 	//
@@ -146,7 +154,7 @@ type DescribeEventLogRequest struct {
 	//
 	// - **2**: Block.
 	//
-	// > If you do not specify this parameter, events in all defense statuses are queried.
+	// > If you do not specify this parameter, all defense statuses are queried.
 	//
 	// example:
 	//
@@ -166,7 +174,7 @@ type DescribeEventLogRequest struct {
 	//
 	// 60.182.79.XXX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The source IP address to query. If you specify this parameter, the intrusion prevention events that involve this source IP address are queried.
+	// The source IP address to query. If you specify this parameter, the system queries intrusion prevention events that involve this source IP address.
 	//
 	// example:
 	//
@@ -214,6 +222,10 @@ func (s *DescribeEventLogRequest) GetEndTime() *string {
 
 func (s *DescribeEventLogRequest) GetFirewallType() *string {
 	return s.FirewallType
+}
+
+func (s *DescribeEventLogRequest) GetHandleRes() *string {
+	return s.HandleRes
 }
 
 func (s *DescribeEventLogRequest) GetLang() *string {
@@ -278,6 +290,11 @@ func (s *DescribeEventLogRequest) SetEndTime(v string) *DescribeEventLogRequest 
 
 func (s *DescribeEventLogRequest) SetFirewallType(v string) *DescribeEventLogRequest {
 	s.FirewallType = &v
+	return s
+}
+
+func (s *DescribeEventLogRequest) SetHandleRes(v string) *DescribeEventLogRequest {
+	s.HandleRes = &v
 	return s
 }
 
