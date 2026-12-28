@@ -9,6 +9,54 @@ import (
 
 // Summary:
 //
+// Activates the corresponding alert notification method by using the site identifier and verification code.
+//
+// @param request - ActiveContactChannelRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ActiveContactChannelResponse
+func (client *Client) ActiveContactChannelWithContext(ctx context.Context, request *ActiveContactChannelRequest, runtime *dara.RuntimeOptions) (_result *ActiveContactChannelResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ActiveCode) {
+		query["ActiveCode"] = request.ActiveCode
+	}
+
+	if !dara.IsNil(request.Channel) {
+		query["Channel"] = request.Channel
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ActiveContactChannel"),
+		Version:     dara.String("2019-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ActiveContactChannelResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Attaches tags to a specified application group.
 //
 // Description:
@@ -1495,7 +1543,7 @@ func (client *Client) CreateSiteMonitorWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// 用户在云监控注册其他云的AK信息
+// Registers third-party cloud access keys in CloudMonitor, creates an access record, and returns the record ID and desensitized key information.
 //
 // @param request - CreateUserCloudAccessRequest
 //
@@ -1637,6 +1685,50 @@ func (client *Client) CursorWithContext(ctx context.Context, tmpReq *CursorReque
 		BodyType:    dara.String("json"),
 	}
 	_result = &CursorResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Dissociates an alert from a notification policy.
+//
+// @param request - DeleteAlertStrategyRelationRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteAlertStrategyRelationResponse
+func (client *Client) DeleteAlertStrategyRelationWithContext(ctx context.Context, request *DeleteAlertStrategyRelationRequest, runtime *dara.RuntimeOptions) (_result *DeleteAlertStrategyRelationResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AlertName) {
+		query["AlertName"] = request.AlertName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteAlertStrategyRelation"),
+		Version:     dara.String("2019-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteAlertStrategyRelationResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -2813,7 +2905,7 @@ func (client *Client) DeleteMonitoringAgentProcessWithContext(ctx context.Contex
 
 // Summary:
 //
-// Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+// Deletes a specified resource report task based on the task UUID. The API rejects the deletion if the task is running or has succeeded.
 //
 // @param request - DeleteResourceReportTaskRequest
 //
@@ -3433,6 +3525,50 @@ func (client *Client) DescribeAlertLogListWithContext(ctx context.Context, reque
 		BodyType:    dara.String("json"),
 	}
 	_result = &DescribeAlertLogListResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries association records by alert rule name to retrieve the corresponding notification policy UUID.
+//
+// @param request - DescribeAlertStrategyRelationAttributeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeAlertStrategyRelationAttributeResponse
+func (client *Client) DescribeAlertStrategyRelationAttributeWithContext(ctx context.Context, request *DescribeAlertStrategyRelationAttributeRequest, runtime *dara.RuntimeOptions) (_result *DescribeAlertStrategyRelationAttributeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AlertName) {
+		query["AlertName"] = request.AlertName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeAlertStrategyRelationAttribute"),
+		Version:     dara.String("2019-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeAlertStrategyRelationAttributeResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -4645,6 +4781,66 @@ func (client *Client) DescribeHybridMonitorTaskListWithContext(ctx context.Conte
 		BodyType:    dara.String("json"),
 	}
 	_result = &DescribeHybridMonitorTaskListResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query on instances protected by an intelligent protection task. You can filter the instances by task ID, instance ID, and protection type, and retrieve the protection status of each instance.
+//
+// @param request - DescribeIntelligentGuardTaskInstanceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeIntelligentGuardTaskInstanceResponse
+func (client *Client) DescribeIntelligentGuardTaskInstanceWithContext(ctx context.Context, request *DescribeIntelligentGuardTaskInstanceRequest, runtime *dara.RuntimeOptions) (_result *DescribeIntelligentGuardTaskInstanceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.GuardType) {
+		query["GuardType"] = request.GuardType
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.TaskId) {
+		query["TaskId"] = request.TaskId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeIntelligentGuardTaskInstance"),
+		Version:     dara.String("2019-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeIntelligentGuardTaskInstanceResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -6339,6 +6535,62 @@ func (client *Client) DescribeMonitoringConfigWithContext(ctx context.Context, r
 
 // Summary:
 //
+// Lists alert policies.
+//
+// @param request - DescribeNotificationStrategyListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeNotificationStrategyListResponse
+func (client *Client) DescribeNotificationStrategyListWithContext(ctx context.Context, request *DescribeNotificationStrategyListRequest, runtime *dara.RuntimeOptions) (_result *DescribeNotificationStrategyListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.Page) {
+		query["Page"] = request.Page
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Uuid) {
+		query["Uuid"] = request.Uuid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeNotificationStrategyList"),
+		Version:     dara.String("2019-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeNotificationStrategyListResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Call the DescribeProductResourceTagKeyList operation to query all tag keys of cloud resources in a specified region.
 //
 // @param request - DescribeProductResourceTagKeyListRequest
@@ -8012,7 +8264,7 @@ func (client *Client) EnableSiteMonitorsWithContext(ctx context.Context, request
 
 // Summary:
 //
-// 获取拨测使用的文件的上传URL
+// Retrieves the OSS pre-signed upload URL for a synthetic monitoring file and returns the file name generated by the server.
 //
 // @param request - GetSyntheticFileUploadURLRequest
 //
@@ -8865,6 +9117,54 @@ func (client *Client) OpenCmsServiceWithContext(ctx context.Context, request *Op
 		BodyType:    dara.String("json"),
 	}
 	_result = &OpenCmsServiceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// upsert 报警通知策略关联
+//
+// @param request - PutAlertStrategyRelationRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return PutAlertStrategyRelationResponse
+func (client *Client) PutAlertStrategyRelationWithContext(ctx context.Context, request *PutAlertStrategyRelationRequest, runtime *dara.RuntimeOptions) (_result *PutAlertStrategyRelationResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AlertName) {
+		query["AlertName"] = request.AlertName
+	}
+
+	if !dara.IsNil(request.StrategyUuid) {
+		query["StrategyUuid"] = request.StrategyUuid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("PutAlertStrategyRelation"),
+		Version:     dara.String("2019-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &PutAlertStrategyRelationResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -10265,7 +10565,7 @@ func (client *Client) RemoveTagsWithContext(ctx context.Context, request *Remove
 
 // Summary:
 //
-// Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+// Checks and registers the uploaded CA certificate file for site monitoring after the file is uploaded.
 //
 // @param request - ReportSyntheticFileUploadedRequest
 //

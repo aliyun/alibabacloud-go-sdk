@@ -22,7 +22,7 @@ type iDescribeSiteMonitorExecutionPackageRequest interface {
 }
 
 type DescribeSiteMonitorExecutionPackageRequest struct {
-	// The end time of the query interval, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data from the last 10 minutes is queried.
+	// The end time of the query time range, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data of the last 10 minutes is queried.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type DescribeSiteMonitorExecutionPackageRequest struct {
 	//
 	// 192.0.2.24
 	ProbeIp *string `json:"ProbeIp,omitempty" xml:"ProbeIp,omitempty"`
-	// The start time of the query interval, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data from the last 10 minutes is queried.
+	// The start time of the query time range, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data of the last 10 minutes is queried.
 	//
 	// example:
 	//

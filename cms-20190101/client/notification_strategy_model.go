@@ -36,19 +36,60 @@ type iNotificationStrategy interface {
 }
 
 type NotificationStrategy struct {
-	CreateTime        *string                                `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	Description       *string                                `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The creation time.
+	//
+	// example:
+	//
+	// 1735689600000
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The description.
+	//
+	// example:
+	//
+	// Sends critical alerts in the production environment to on-call personnel
+	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The escalation settings.
 	EscalationSetting *NotificationStrategyEscalationSetting `json:"EscalationSetting,omitempty" xml:"EscalationSetting,omitempty" type:"Struct"`
-	FilterSetting     *NotificationStrategyFilterSetting     `json:"FilterSetting,omitempty" xml:"FilterSetting,omitempty" type:"Struct"`
-	GroupingSetting   *NotificationStrategyGroupingSetting   `json:"GroupingSetting,omitempty" xml:"GroupingSetting,omitempty" type:"Struct"`
+	// The filter settings.
+	FilterSetting *NotificationStrategyFilterSetting `json:"FilterSetting,omitempty" xml:"FilterSetting,omitempty" type:"Struct"`
+	// The grouping settings.
+	GroupingSetting *NotificationStrategyGroupingSetting `json:"GroupingSetting,omitempty" xml:"GroupingSetting,omitempty" type:"Struct"`
+	// The name.
+	//
 	// This parameter is required.
-	Name           *string                             `json:"Name,omitempty" xml:"Name,omitempty"`
-	Product        *string                             `json:"Product,omitempty" xml:"Product,omitempty"`
+	//
+	// example:
+	//
+	// Production environment alert notification
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The associated product.
+	//
+	// example:
+	//
+	// Cms
+	Product *string `json:"Product,omitempty" xml:"Product,omitempty"`
+	// The push settings.
 	PushingSetting *NotificationStrategyPushingSetting `json:"PushingSetting,omitempty" xml:"PushingSetting,omitempty" type:"Struct"`
-	RouteSetting   *NotificationStrategyRouteSetting   `json:"RouteSetting,omitempty" xml:"RouteSetting,omitempty" type:"Struct"`
-	UpdateTime     *string                             `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	UserId         *string                             `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	Uuid           *string                             `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
+	// The routing settings.
+	RouteSetting *NotificationStrategyRouteSetting `json:"RouteSetting,omitempty" xml:"RouteSetting,omitempty" type:"Struct"`
+	// The update time.
+	//
+	// example:
+	//
+	// 1735776000000
+	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
+	// The user ID.
+	//
+	// example:
+	//
+	// 123456789012****
+	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
+	// The universally unique identifier (UUID) of the notification policy.
+	//
+	// example:
+	//
+	// a85cf0de7b5042cf91e368c97b026be4
+	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
 }
 
 func (s NotificationStrategy) String() string {
@@ -197,12 +238,38 @@ func (s *NotificationStrategy) Validate() error {
 }
 
 type NotificationStrategyEscalationSetting struct {
-	AutoResolveMin  *int64                                                 `json:"AutoResolveMin,omitempty" xml:"AutoResolveMin,omitempty"`
-	CustomChannels  []*NotificationStrategyEscalationSettingCustomChannels `json:"CustomChannels,omitempty" xml:"CustomChannels,omitempty" type:"Repeated"`
-	EscalationLevel *string                                                `json:"EscalationLevel,omitempty" xml:"EscalationLevel,omitempty"`
-	EscalationUuid  *string                                                `json:"EscalationUuid,omitempty" xml:"EscalationUuid,omitempty"`
-	Range           *string                                                `json:"Range,omitempty" xml:"Range,omitempty"`
-	RetriggerMin    *int64                                                 `json:"RetriggerMin,omitempty" xml:"RetriggerMin,omitempty"`
+	// The auto-resolve duration in minutes.
+	//
+	// example:
+	//
+	// 100
+	AutoResolveMin *int64 `json:"AutoResolveMin,omitempty" xml:"AutoResolveMin,omitempty"`
+	// The custom notification channels.
+	CustomChannels []*NotificationStrategyEscalationSettingCustomChannels `json:"CustomChannels,omitempty" xml:"CustomChannels,omitempty" type:"Repeated"`
+	// The minimum escalation level.
+	//
+	// example:
+	//
+	// CRITICAL
+	EscalationLevel *string `json:"EscalationLevel,omitempty" xml:"EscalationLevel,omitempty"`
+	// The UUID of the escalation rule.
+	//
+	// example:
+	//
+	// 3b59e0423b444d729f8e2a1bc4400001
+	EscalationUuid *string `json:"EscalationUuid,omitempty" xml:"EscalationUuid,omitempty"`
+	// The data range.
+	//
+	// example:
+	//
+	// GROUPPED
+	Range *string `json:"Range,omitempty" xml:"Range,omitempty"`
+	// The retrigger interval in minutes.
+	//
+	// example:
+	//
+	// 10
+	RetriggerMin *int64 `json:"RetriggerMin,omitempty" xml:"RetriggerMin,omitempty"`
 }
 
 func (s NotificationStrategyEscalationSetting) String() string {
@@ -281,10 +348,22 @@ func (s *NotificationStrategyEscalationSetting) Validate() error {
 }
 
 type NotificationStrategyEscalationSettingCustomChannels struct {
+	// The channel type.
+	//
 	// This parameter is required.
-	ChannelType  *string   `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
-	Severities   []*string `json:"Severities,omitempty" xml:"Severities,omitempty" type:"Repeated"`
-	TemplateUuid *string   `json:"TemplateUuid,omitempty" xml:"TemplateUuid,omitempty"`
+	//
+	// example:
+	//
+	// MAIL
+	ChannelType *string `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
+	// The severity list.
+	Severities []*string `json:"Severities,omitempty" xml:"Severities,omitempty" type:"Repeated"`
+	// The UUID of the notification template.
+	//
+	// example:
+	//
+	// 811cd1300d02443daf6802fd11700002
+	TemplateUuid *string `json:"TemplateUuid,omitempty" xml:"TemplateUuid,omitempty"`
 }
 
 func (s NotificationStrategyEscalationSettingCustomChannels) String() string {
@@ -327,7 +406,9 @@ func (s *NotificationStrategyEscalationSettingCustomChannels) Validate() error {
 }
 
 type NotificationStrategyFilterSetting struct {
+	// The blacklist.
 	BlackList [][]*NotificationStrategyFilterSettingBlackList `json:"BlackList,omitempty" xml:"BlackList,omitempty" type:"Repeated"`
+	// The whitelist.
 	WhiteList [][]*NotificationStrategyFilterSettingWhiteList `json:"WhiteList,omitempty" xml:"WhiteList,omitempty" type:"Repeated"`
 }
 
@@ -362,11 +443,29 @@ func (s *NotificationStrategyFilterSetting) Validate() error {
 }
 
 type NotificationStrategyFilterSettingBlackList struct {
+	// The filter field.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// severity
 	Field *string `json:"Field,omitempty" xml:"Field,omitempty"`
+	// The filter type.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// EQ
 	Op *string `json:"Op,omitempty" xml:"Op,omitempty"`
+	// The filter data.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// INFO
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 
@@ -410,11 +509,29 @@ func (s *NotificationStrategyFilterSettingBlackList) Validate() error {
 }
 
 type NotificationStrategyFilterSettingWhiteList struct {
+	// The filter field.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// severity
 	Field *string `json:"Field,omitempty" xml:"Field,omitempty"`
+	// The filter type.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// EQ
 	Op *string `json:"Op,omitempty" xml:"Op,omitempty"`
+	// The filter data.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// CRITICAL
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 
@@ -458,11 +575,28 @@ func (s *NotificationStrategyFilterSettingWhiteList) Validate() error {
 }
 
 type NotificationStrategyGroupingSetting struct {
-	EnableRawAlertDispatching *bool                                               `json:"EnableRawAlertDispatching,omitempty" xml:"EnableRawAlertDispatching,omitempty"`
-	GroupingItems             []*NotificationStrategyGroupingSettingGroupingItems `json:"GroupingItems,omitempty" xml:"GroupingItems,omitempty" type:"Repeated"`
-	PeriodMin                 *int32                                              `json:"PeriodMin,omitempty" xml:"PeriodMin,omitempty"`
-	SilenceSec                *int32                                              `json:"SilenceSec,omitempty" xml:"SilenceSec,omitempty"`
-	Times                     *int32                                              `json:"Times,omitempty" xml:"Times,omitempty"`
+	// Specifies whether to enable direct forwarding of raw alert data.
+	EnableRawAlertDispatching *bool `json:"EnableRawAlertDispatching,omitempty" xml:"EnableRawAlertDispatching,omitempty"`
+	// The grouping items.
+	GroupingItems []*NotificationStrategyGroupingSettingGroupingItems `json:"GroupingItems,omitempty" xml:"GroupingItems,omitempty" type:"Repeated"`
+	// The check period in minutes.
+	//
+	// example:
+	//
+	// 5
+	PeriodMin *int32 `json:"PeriodMin,omitempty" xml:"PeriodMin,omitempty"`
+	// The silence duration in seconds.
+	//
+	// example:
+	//
+	// 100
+	SilenceSec *int32 `json:"SilenceSec,omitempty" xml:"SilenceSec,omitempty"`
+	// The number of triggers.
+	//
+	// example:
+	//
+	// 1
+	Times *int32 `json:"Times,omitempty" xml:"Times,omitempty"`
 }
 
 func (s NotificationStrategyGroupingSetting) String() string {
@@ -532,8 +666,14 @@ func (s *NotificationStrategyGroupingSetting) Validate() error {
 }
 
 type NotificationStrategyGroupingSettingGroupingItems struct {
+	// The grouping keys.
 	Keys []*string `json:"Keys,omitempty" xml:"Keys,omitempty" type:"Repeated"`
-	Type *string   `json:"Type,omitempty" xml:"Type,omitempty"`
+	// The grouping type.
+	//
+	// example:
+	//
+	// CONTENT
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s NotificationStrategyGroupingSettingGroupingItems) String() string {
@@ -567,10 +707,26 @@ func (s *NotificationStrategyGroupingSettingGroupingItems) Validate() error {
 }
 
 type NotificationStrategyPushingSetting struct {
-	PushingDataFormat *string   `json:"PushingDataFormat,omitempty" xml:"PushingDataFormat,omitempty"`
-	Range             *string   `json:"Range,omitempty" xml:"Range,omitempty"`
-	TargetUuids       []*string `json:"TargetUuids,omitempty" xml:"TargetUuids,omitempty" type:"Repeated"`
-	TemplateUuid      *string   `json:"TemplateUuid,omitempty" xml:"TemplateUuid,omitempty"`
+	// The push message format.
+	//
+	// example:
+	//
+	// LEGACY
+	PushingDataFormat *string `json:"PushingDataFormat,omitempty" xml:"PushingDataFormat,omitempty"`
+	// The data range.
+	//
+	// example:
+	//
+	// RAW
+	Range *string `json:"Range,omitempty" xml:"Range,omitempty"`
+	// The list of push target UUIDs.
+	TargetUuids []*string `json:"TargetUuids,omitempty" xml:"TargetUuids,omitempty" type:"Repeated"`
+	// The UUID of the template.
+	//
+	// example:
+	//
+	// 315bf288b63c469a868401e50de00003
+	TemplateUuid *string `json:"TemplateUuid,omitempty" xml:"TemplateUuid,omitempty"`
 }
 
 func (s NotificationStrategyPushingSetting) String() string {
@@ -622,6 +778,7 @@ func (s *NotificationStrategyPushingSetting) Validate() error {
 }
 
 type NotificationStrategyRouteSetting struct {
+	// The list of routing branches.
 	Routes []*NotificationStrategyRouteSettingRoutes `json:"Routes,omitempty" xml:"Routes,omitempty" type:"Repeated"`
 }
 
@@ -656,8 +813,14 @@ func (s *NotificationStrategyRouteSetting) Validate() error {
 }
 
 type NotificationStrategyRouteSettingRoutes struct {
-	Conditions     []*NotificationStrategyRouteSettingRoutesConditions `json:"Conditions,omitempty" xml:"Conditions,omitempty" type:"Repeated"`
-	EscalationUuid *string                                             `json:"EscalationUuid,omitempty" xml:"EscalationUuid,omitempty"`
+	// The routing conditions.
+	Conditions []*NotificationStrategyRouteSettingRoutesConditions `json:"Conditions,omitempty" xml:"Conditions,omitempty" type:"Repeated"`
+	// The route notification configuration.
+	//
+	// example:
+	//
+	// 40598c7555df49a38f89494911c00004
+	EscalationUuid *string `json:"EscalationUuid,omitempty" xml:"EscalationUuid,omitempty"`
 }
 
 func (s NotificationStrategyRouteSettingRoutes) String() string {
@@ -700,8 +863,23 @@ func (s *NotificationStrategyRouteSettingRoutes) Validate() error {
 }
 
 type NotificationStrategyRouteSettingRoutesConditions struct {
+	// The field.
+	//
+	// example:
+	//
+	// severity
 	Field *string `json:"Field,omitempty" xml:"Field,omitempty"`
-	Op    *string `json:"Op,omitempty" xml:"Op,omitempty"`
+	// The comparison operator.
+	//
+	// example:
+	//
+	// EQ
+	Op *string `json:"Op,omitempty" xml:"Op,omitempty"`
+	// The comparison value.
+	//
+	// example:
+	//
+	// CRITICAL
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

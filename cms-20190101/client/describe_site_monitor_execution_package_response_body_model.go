@@ -20,13 +20,13 @@ type iDescribeSiteMonitorExecutionPackageResponseBody interface {
 type DescribeSiteMonitorExecutionPackageResponseBody struct {
 	// The data returned for the packet capture query, which includes a list of download links for the packet capture files.
 	Data *DescribeSiteMonitorExecutionPackageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request, which is used to troubleshoot issues.
+	// The ID of the request. You can use the ID to troubleshoot issues.
 	//
 	// example:
 	//
 	// A701C2B3-945D-472A-93CB-5EF617D890AB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API request was processed successfully. A value of true indicates success, and a value of false indicates failure. The download links for the packet capture files are returned in Data.Urls.
+	// Indicates whether the request was processed successfully. A value of true indicates success, and a value of false indicates failure. The download links for the packet capture files are returned in Data.Urls.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -110,7 +110,7 @@ func (s *DescribeSiteMonitorExecutionPackageResponseBodyData) Validate() error {
 }
 
 type DescribeSiteMonitorExecutionPackageResponseBodyDataUrls struct {
-	// The download link for the packet capture file.
+	// The download link for a packet capture file.
 	//
 	// example:
 	//

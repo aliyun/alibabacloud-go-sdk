@@ -20,13 +20,13 @@ type iDeleteUserCloudAccessResponseBody interface {
 }
 
 type DeleteUserCloudAccessResponseBody struct {
-	// The business return code. `200` is returned if the deletion is successful.
+	// The business return code. `200` is returned if the deletion succeeds.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The operation result message. `success` is returned if the deletion is successful, and an error message is returned if the deletion fails.
+	// The operation result message. `success` is returned if the deletion succeeds, and an error message is returned if the deletion fails.
 	//
 	// example:
 	//

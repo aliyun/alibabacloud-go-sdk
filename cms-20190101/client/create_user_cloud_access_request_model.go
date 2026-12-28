@@ -26,40 +26,54 @@ type iCreateUserCloudAccessRequest interface {
 }
 
 type CreateUserCloudAccessRequest struct {
+	// The description of the third-party cloud access record. The description must not contain an AccessKey ID or AccessKey Secret.
+	//
 	// example:
 	//
-	// AWS 业务监控接入
+	// AWS business monitoring access
 	CloudAccessDesc *string `json:"CloudAccessDesc,omitempty" xml:"CloudAccessDesc,omitempty"`
+	// The AccessKey ID issued by the third-party cloud, paired with CloudAccessSecret.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// AKIAIOSFODNN****MPLE
 	CloudAccessKey *string `json:"CloudAccessKey,omitempty" xml:"CloudAccessKey,omitempty"`
+	// The AccessKey Secret of the third-party cloud, paired with CloudAccessKey.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// wJalrXUtnFEMI/K7MD****bPxRfiCYEXAMPLEKEY
 	CloudAccessSecret *string `json:"CloudAccessSecret,omitempty" xml:"CloudAccessSecret,omitempty"`
+	// The identifier of the third-party cloud vendor. `aws` indicates Amazon Web Services.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// aws
 	CloudType *string `json:"CloudType,omitempty" xml:"CloudType,omitempty"`
+	// The identifier of the third-party cloud user, used to distinguish different access identities.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	CloudUserId *string `json:"CloudUserId,omitempty" xml:"CloudUserId,omitempty"`
+	// The region ID of the Alibaba Cloud KMS master key. The CloudMonitor monitoring service invokes KMS in this region to generate a data key (DK).
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	KmsKeyRegion *string `json:"KmsKeyRegion,omitempty" xml:"KmsKeyRegion,omitempty"`
+	// The key ID of the Alibaba Cloud KMS master key used to protect the data key (DK). The data key (DK) is used to encrypt the third-party cloud access keys.
+	//
 	// example:
 	//
 	// d2083c5a-4b76-4a9e-****-8a21f26fe930

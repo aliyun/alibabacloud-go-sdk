@@ -38,7 +38,7 @@ type DeleteResourceReportTaskResponseBody struct {
 	//
 	// 63A4D7F2-BC91-4E28-9D37-A18F5B20C6E4
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the deletion was successful. A value of `true` indicates that the deletion was successful, and a value of `false` indicates that the deletion failed.
+	// Indicates whether the deletion is successful. A value of `true` indicates that the deletion is successful, and a value of `false` indicates that the deletion fails.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

@@ -16,7 +16,17 @@ type iAlertStrategyRelation interface {
 }
 
 type AlertStrategyRelation struct {
-	AlertName    *string `json:"AlertName,omitempty" xml:"AlertName,omitempty"`
+	// The name of the alert rule.
+	//
+	// example:
+	//
+	// ecs-demo-cpu-001
+	AlertName *string `json:"AlertName,omitempty" xml:"AlertName,omitempty"`
+	// The UUID of the notification policy.
+	//
+	// example:
+	//
+	// a85cf0de7b5042cf91e368c97b026be4
 	StrategyUuid *string `json:"StrategyUuid,omitempty" xml:"StrategyUuid,omitempty"`
 }
 
