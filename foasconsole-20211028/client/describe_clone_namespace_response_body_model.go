@@ -26,7 +26,7 @@ type iDescribeCloneNamespaceResponseBody interface {
 }
 
 type DescribeCloneNamespaceResponseBody struct {
-	// The list of namespace cloning records.
+	// The list of project namespace cloning records.
 	CloneNamespaces []*DescribeCloneNamespaceResponseBodyCloneNamespaces `json:"CloneNamespaces,omitempty" xml:"CloneNamespaces,omitempty" type:"Repeated"`
 	// The current page number.
 	//
@@ -151,13 +151,13 @@ type DescribeCloneNamespaceResponseBodyCloneNamespaces struct {
 	//
 	// example:
 	//
-	// Failed to create a snapshot for the streaming job
+	// Unexpected error
 	Failure *string `json:"Failure,omitempty" xml:"Failure,omitempty"`
-	// The namespace cloning configuration.
+	// The project namespace cloning configuration.
 	NamespaceCloneConf *DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneConf `json:"NamespaceCloneConf,omitempty" xml:"NamespaceCloneConf,omitempty" type:"Struct"`
 	// The renaming and job status information during the cloning process.
 	NamespaceCloneContext *DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContext `json:"NamespaceCloneContext,omitempty" xml:"NamespaceCloneContext,omitempty" type:"Struct"`
-	// The ID of the namespace cloning record.
+	// The ID of the project namespace cloning record.
 	//
 	// example:
 	//
@@ -165,7 +165,7 @@ type DescribeCloneNamespaceResponseBodyCloneNamespaces struct {
 	NamespaceCloneId *string `json:"NamespaceCloneId,omitempty" xml:"NamespaceCloneId,omitempty"`
 	// The cloning progress for each resource kind.
 	NamespaceCloneProgress []*DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneProgress `json:"NamespaceCloneProgress,omitempty" xml:"NamespaceCloneProgress,omitempty" type:"Repeated"`
-	// The ID of the source workspace instance.
+	// The instance ID of the source workspace.
 	//
 	// example:
 	//
@@ -177,7 +177,7 @@ type DescribeCloneNamespaceResponseBodyCloneNamespaces struct {
 	//
 	// flink-source
 	SourceInstanceName *string `json:"SourceInstanceName,omitempty" xml:"SourceInstanceName,omitempty"`
-	// The name of the source namespace.
+	// The name of the source project namespace.
 	//
 	// example:
 	//
@@ -201,7 +201,7 @@ type DescribeCloneNamespaceResponseBodyCloneNamespaces struct {
 	//
 	// INIT
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The ID of the target workspace instance.
+	// The instance ID of the target workspace.
 	//
 	// example:
 	//
@@ -213,7 +213,7 @@ type DescribeCloneNamespaceResponseBodyCloneNamespaces struct {
 	//
 	// flink-target
 	TargetInstanceName *string `json:"TargetInstanceName,omitempty" xml:"TargetInstanceName,omitempty"`
-	// The name of the target namespace.
+	// The name of the target project namespace.
 	//
 	// example:
 	//
@@ -499,7 +499,7 @@ type DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContext stru
 	//
 	// example:
 	//
-	// CATALOG
+	// {"CATALOG":[{"OriginalName":"example-catalog","NewName":"example-catalog-copy"}]}
 	RenamedMetaData map[string][]*CloneNamespacesNamespaceCloneContextRenamedMetaDataValue `json:"RenamedMetaData,omitempty" xml:"RenamedMetaData,omitempty"`
 	// The job information for stateful and stateless cloning.
 	StateCloneContext *DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextStateCloneContext `json:"StateCloneContext,omitempty" xml:"StateCloneContext,omitempty" type:"Struct"`
@@ -596,13 +596,13 @@ func (s *DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextS
 }
 
 type DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextStateCloneContextDeploymentsWithState struct {
-	// The ID of the job in the target namespace.
+	// The ID of the job in the target project namespace.
 	//
 	// example:
 	//
 	// 58718c99-3b29-4c5e-93bb-c9fc4ec7****
 	TargetId *string `json:"TargetId,omitempty" xml:"TargetId,omitempty"`
-	// The name of the job in the target namespace.
+	// The name of the job in the target project namespace.
 	//
 	// example:
 	//
@@ -641,13 +641,13 @@ func (s *DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextS
 }
 
 type DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextStateCloneContextDeploymentsWithoutState struct {
-	// The ID of the job in the target namespace.
+	// The ID of the job in the target project namespace.
 	//
 	// example:
 	//
 	// 58718c99-3b29-4c5e-93bb-c9fc4ec6****
 	TargetId *string `json:"TargetId,omitempty" xml:"TargetId,omitempty"`
-	// The name of the job in the target namespace.
+	// The name of the job in the target project namespace.
 	//
 	// example:
 	//
@@ -742,7 +742,7 @@ type DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneProgressClon
 	//
 	// example:
 	//
-	// catalog-1
+	// {"catalog-1":"Unexpected error"}
 	Failures map[string]*string `json:"Failures,omitempty" xml:"Failures,omitempty"`
 	// The resource count of successfully cloned resources.
 	//
@@ -750,7 +750,7 @@ type DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneProgressClon
 	//
 	// 3
 	Success *int32 `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of cloned resources for the resource kind.
+	// The total number of resources for the resource kind.
 	//
 	// example:
 	//

@@ -28,7 +28,7 @@ type StageWithWeight struct {
 	//
 	// example:
 	//
-	// 开通监控服务
+	// Enable the monitoring service
 	StepName *string `json:"StepName,omitempty" xml:"StepName,omitempty"`
 	// The weight of the stage in the overall progress.
 	//

@@ -18,7 +18,7 @@ type iGetFlinkAiServiceResponseBody interface {
 }
 
 type GetFlinkAiServiceResponseBody struct {
-	// The data transfer object of the Flink AI service.
+	// The data transfer object for the Flink AI service.
 	FlinkAiServiceDTO *GetFlinkAiServiceResponseBodyFlinkAiServiceDTO `json:"FlinkAiServiceDTO,omitempty" xml:"FlinkAiServiceDTO,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -79,7 +79,17 @@ func (s *GetFlinkAiServiceResponseBody) Validate() error {
 }
 
 type GetFlinkAiServiceResponseBodyFlinkAiServiceDTO struct {
-	// Indicates whether deletion protection is enabled.
+	// The billing method. Valid values:
+	//
+	//  	- POSTPAID: Pay-as-you-go by token.
+	//
+	//  	- POSTPAID_CREDIT: Pay-as-you-go by credit.
+	//
+	// example:
+	//
+	// POSTPAID_CREDIT
+	BillingMode *string `json:"BillingMode,omitempty" xml:"BillingMode,omitempty"`
+	// Indicates whether release protection is enabled.
 	//
 	// example:
 	//
@@ -89,7 +99,7 @@ type GetFlinkAiServiceResponseBodyFlinkAiServiceDTO struct {
 	//
 	// - CLOSED: Closed or not activated.
 	//
-	// - WAITING: Waiting for activation after successful payment.
+	// - WAITING: Waiting (waiting for activation after successful payment).
 	//
 	// - OPENING: Activating.
 	//
@@ -115,7 +125,7 @@ type GetFlinkAiServiceResponseBodyFlinkAiServiceDTO struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The activation time of the AI service. The value is a UNIX timestamp in milliseconds.
+	// The activation time of the AI service, in timestamp format (milliseconds).
 	//
 	// example:
 	//
@@ -129,6 +139,10 @@ func (s GetFlinkAiServiceResponseBodyFlinkAiServiceDTO) String() string {
 
 func (s GetFlinkAiServiceResponseBodyFlinkAiServiceDTO) GoString() string {
 	return s.String()
+}
+
+func (s *GetFlinkAiServiceResponseBodyFlinkAiServiceDTO) GetBillingMode() *string {
+	return s.BillingMode
 }
 
 func (s *GetFlinkAiServiceResponseBodyFlinkAiServiceDTO) GetDeletionProtection() *bool {
@@ -149,6 +163,11 @@ func (s *GetFlinkAiServiceResponseBodyFlinkAiServiceDTO) GetRegion() *string {
 
 func (s *GetFlinkAiServiceResponseBodyFlinkAiServiceDTO) GetResourceCreateTime() *int64 {
 	return s.ResourceCreateTime
+}
+
+func (s *GetFlinkAiServiceResponseBodyFlinkAiServiceDTO) SetBillingMode(v string) *GetFlinkAiServiceResponseBodyFlinkAiServiceDTO {
+	s.BillingMode = &v
+	return s
 }
 
 func (s *GetFlinkAiServiceResponseBodyFlinkAiServiceDTO) SetDeletionProtection(v bool) *GetFlinkAiServiceResponseBodyFlinkAiServiceDTO {

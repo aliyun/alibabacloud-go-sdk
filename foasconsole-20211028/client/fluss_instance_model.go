@@ -50,7 +50,7 @@ type iFlussInstance interface {
 }
 
 type FlussInstance struct {
-	// The running state information of the cluster.
+	// The running status information of the cluster.
 	ClusterState *ClusterState `json:"ClusterState,omitempty" xml:"ClusterState,omitempty"`
 	// The status of the Fluss cluster.
 	//
@@ -58,13 +58,13 @@ type FlussInstance struct {
 	//
 	// RUNNING
 	ClusterStatus *string `json:"ClusterStatus,omitempty" xml:"ClusterStatus,omitempty"`
-	// The console access URL of the Fluss instance.
+	// The console URL of the Fluss instance.
 	//
 	// example:
 	//
 	// https://fluss.console.aliyun.com
 	ConsoleUrl *string `json:"ConsoleUrl,omitempty" xml:"ConsoleUrl,omitempty"`
-	// The disk size of a single TabletServer node, in GiB.
+	// The disk capacity of a single TabletServer node, in GiB.
 	//
 	// example:
 	//
@@ -90,25 +90,25 @@ type FlussInstance struct {
 	//
 	// NORMAL
 	OrderState *string `json:"OrderState,omitempty" xml:"OrderState,omitempty"`
-	// The ID of the region where the instance resides.
+	// The region ID of the instance.
 	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The creation time of the instance, represented as a UNIX timestamp in milliseconds.
+	// The time when the instance was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1629879567394
 	ResourceCreateTime *int64 `json:"ResourceCreateTime,omitempty" xml:"ResourceCreateTime,omitempty"`
-	// The time when the instance expires, represented as a UNIX timestamp in milliseconds.
+	// The time when the instance expires. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1637337600000
 	ResourceExpiredTime *int64 `json:"ResourceExpiredTime,omitempty" xml:"ResourceExpiredTime,omitempty"`
-	// The TabletServer node specifications.
+	// The node specifications of the TabletServer.
 	//
 	// example:
 	//
@@ -126,13 +126,13 @@ type FlussInstance struct {
 	//
 	// 4 RCU
 	TabletServerType *string `json:"TabletServerType,omitempty" xml:"TabletServerType,omitempty"`
-	// The upper limit of elastic compute resources for the lake-stream synchronization service, in CUs.
+	// The maximum number of elastic compute resources for the tiering service, in CUs.
 	//
 	// example:
 	//
 	// 100
 	TieringPostCu *int64 `json:"TieringPostCu,omitempty" xml:"TieringPostCu,omitempty"`
-	// The base compute resource count for the lake-stream synchronization service, in CUs.
+	// The baseline compute resource count for the lake-stream synchronization service, in CUs.
 	//
 	// example:
 	//

@@ -38,7 +38,7 @@ type iCloneNamespaceShrinkRequest interface {
 }
 
 type CloneNamespaceShrinkRequest struct {
-	// Specifies whether to clone stream jobs with their state.
+	// Specifies whether to clone stream jobs with state.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type CloneNamespaceShrinkRequest struct {
 	//
 	// SKIP
 	RunningStreamDeploymentCloneMode *string `json:"RunningStreamDeploymentCloneMode,omitempty" xml:"RunningStreamDeploymentCloneMode,omitempty"`
-	// The list of resource types to clone.
+	// The list of resource types selected for cloning.
 	SelectedCloneTypesShrink *string `json:"SelectedCloneTypes,omitempty" xml:"SelectedCloneTypes,omitempty"`
 	// The ID of the source workspace.
 	//

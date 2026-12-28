@@ -22,7 +22,7 @@ type ModifyInstanceMetadataResponseBody struct {
 	//
 	// A1B2C3D4-E5F6-4718-9012-1234567890AB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

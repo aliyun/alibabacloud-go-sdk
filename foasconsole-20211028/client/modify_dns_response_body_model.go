@@ -24,7 +24,7 @@ type ModifyDnsResponseBody struct {
 	//
 	// A1B2C3D4-E5F6-4718-9012-1234567890AB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned data for the domain name configuration modification.
+	// The returned data for the domain name configuration update.
 	//
 	// example:
 	//

@@ -38,7 +38,7 @@ type CancelCloneNamespaceResponseBody struct {
 	//
 	// A1B2C3D4-E5F6-4718-9012-1234567890AB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request to stop the cloning task was successfully submitted.
+	// Indicates whether the request to stop cloning was successfully submitted.
 	Result *bool `json:"Result,omitempty" xml:"Result,omitempty"`
 }
 

@@ -36,70 +36,18 @@ type iTokenUsageDetailDTO interface {
 }
 
 type TokenUsageDetailDTO struct {
-	// The associated items of the intelligent assistant, such as jobs and deployments.
-	BizObjects []*TokenUsageDetailDTOBizObjects `json:"BizObjects,omitempty" xml:"BizObjects,omitempty" type:"Repeated"`
-	// namespace
-	//
-	// example:
-	//
-	// test-default
-	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The time when the request is initiated, in epoch milliseconds.
-	//
-	// example:
-	//
-	// 1790651783392
-	OccurredAt *int64 `json:"OccurredAt,omitempty" xml:"OccurredAt,omitempty"`
-	// The inspection configuration.
-	ScopeConfig *TokenUsageDetailDTOScopeConfig `json:"ScopeConfig,omitempty" xml:"ScopeConfig,omitempty" type:"Struct"`
-	// The inspection type.
-	//
-	// example:
-	//
-	// TAG
-	ScopeType *string `json:"ScopeType,omitempty" xml:"ScopeType,omitempty"`
-	// The session ID shared across multiple requests in the same session.
-	//
-	// example:
-	//
-	// conv_1790651642778_azcvjyh
-	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
-	// The request status.
-	//
-	// example:
-	//
-	// SUCCESS
-	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The number of jobs covered by the inspection.
-	//
-	// example:
-	//
-	// 12
-	TotalJobs *int32 `json:"TotalJobs,omitempty" xml:"TotalJobs,omitempty"`
-	// The number of tokens consumed by this request.
-	//
-	// example:
-	//
-	// 1287
-	TotalTokens *int64 `json:"TotalTokens,omitempty" xml:"TotalTokens,omitempty"`
-	// The request trigger type, such as cron or manual.
-	//
-	// example:
-	//
-	// CRON
-	TriggerSource *string `json:"TriggerSource,omitempty" xml:"TriggerSource,omitempty"`
-	// The token consumption scenario.
-	//
-	// example:
-	//
-	// ai_assistant
-	UsageType *string `json:"UsageType,omitempty" xml:"UsageType,omitempty"`
-	// workspace
-	//
-	// example:
-	//
-	// c278e83dff5b41
-	Workspace *string `json:"Workspace,omitempty" xml:"Workspace,omitempty"`
+	BizObjects    []*TokenUsageDetailDTOBizObjects `json:"BizObjects,omitempty" xml:"BizObjects,omitempty" type:"Repeated"`
+	Namespace     *string                          `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
+	OccurredAt    *int64                           `json:"OccurredAt,omitempty" xml:"OccurredAt,omitempty"`
+	ScopeConfig   *TokenUsageDetailDTOScopeConfig  `json:"ScopeConfig,omitempty" xml:"ScopeConfig,omitempty" type:"Struct"`
+	ScopeType     *string                          `json:"ScopeType,omitempty" xml:"ScopeType,omitempty"`
+	SessionId     *string                          `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
+	Status        *string                          `json:"Status,omitempty" xml:"Status,omitempty"`
+	TotalJobs     *int32                           `json:"TotalJobs,omitempty" xml:"TotalJobs,omitempty"`
+	TotalTokens   *int64                           `json:"TotalTokens,omitempty" xml:"TotalTokens,omitempty"`
+	TriggerSource *string                          `json:"TriggerSource,omitempty" xml:"TriggerSource,omitempty"`
+	UsageType     *string                          `json:"UsageType,omitempty" xml:"UsageType,omitempty"`
+	Workspace     *string                          `json:"Workspace,omitempty" xml:"Workspace,omitempty"`
 }
 
 func (s TokenUsageDetailDTO) String() string {
@@ -237,23 +185,8 @@ func (s *TokenUsageDetailDTO) Validate() error {
 }
 
 type TokenUsageDetailDTOBizObjects struct {
-	// The ID of the associated item.
-	//
-	// example:
-	//
-	// 4c9102f7-51d2-4494-9ea2-468e3c407ad8
-	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The type of the associated item.
-	//
-	// example:
-	//
-	// deployment
+	Id   *string `json:"Id,omitempty" xml:"Id,omitempty"`
 	Kind *string `json:"Kind,omitempty" xml:"Kind,omitempty"`
-	// The name of the associated item.
-	//
-	// example:
-	//
-	// deployemnt-draft
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 }
 
@@ -297,10 +230,8 @@ func (s *TokenUsageDetailDTOBizObjects) Validate() error {
 }
 
 type TokenUsageDetailDTOScopeConfig struct {
-	// The list of deployments selected for inspection.
-	DeploymentIds []*string `json:"DeploymentIds,omitempty" xml:"DeploymentIds,omitempty" type:"Repeated"`
-	// The tag configuration selected for inspection.
-	Tags map[string][]*string `json:"Tags,omitempty" xml:"Tags,omitempty"`
+	DeploymentIds []*string            `json:"DeploymentIds,omitempty" xml:"DeploymentIds,omitempty" type:"Repeated"`
+	Tags          map[string][]*string `json:"Tags,omitempty" xml:"Tags,omitempty"`
 }
 
 func (s TokenUsageDetailDTOScopeConfig) String() string {

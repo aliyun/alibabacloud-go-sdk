@@ -20,7 +20,7 @@ type GetFlinkAiServiceRequest struct {
 	//
 	// example:
 	//
-	// cn-hangzhou
+	// cn-beijing
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
 }
 

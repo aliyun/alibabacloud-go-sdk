@@ -14,7 +14,7 @@ type iBuyLxCommodityRequest interface {
 }
 
 type BuyLxCommodityRequest struct {
-	// The parameters for ordering Lingxiao resources.
+	// The request parameters for purchasing Lingxiao resources.
 	BuyLxCommodityRequest *BuyLxCommodityRequestBuyLxCommodityRequest `json:"BuyLxCommodityRequest,omitempty" xml:"BuyLxCommodityRequest,omitempty" type:"Struct"`
 }
 
@@ -51,7 +51,7 @@ type BuyLxCommodityRequestBuyLxCommodityRequest struct {
 	//
 	// RESOURCE_UDR
 	CommodityName *string `json:"CommodityName,omitempty" xml:"CommodityName,omitempty"`
-	// The order quantity.
+	// The purchase quantity.
 	//
 	// This parameter is required.
 	//
@@ -77,7 +77,7 @@ type BuyLxCommodityRequestBuyLxCommodityRequest struct {
 	//
 	// 1
 	Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The subscription cycle.
+	// The billing cycle.
 	//
 	// example:
 	//

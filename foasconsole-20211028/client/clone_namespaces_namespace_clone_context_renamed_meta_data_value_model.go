@@ -22,7 +22,7 @@ type CloneNamespacesNamespaceCloneContextRenamedMetaDataValue struct {
 	//
 	// example-catalog
 	OriginalName *string `json:"OriginalName,omitempty" xml:"OriginalName,omitempty"`
-	// The new name of the metadata object in the target namespace.
+	// The new name of the metadata object in the target project namespace.
 	//
 	// example:
 	//

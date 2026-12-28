@@ -18,7 +18,7 @@ type iModifyInstanceMonitorTypeResponseBody interface {
 }
 
 type ModifyInstanceMonitorTypeResponseBody struct {
-	// The request ID for updating the monitoring type.
+	// The request ID for the monitoring type update.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type ModifyInstanceMonitorTypeResponseBody struct {
 	//
 	// A1B2C3D4-E5F6-4718-9012-1234567890AB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

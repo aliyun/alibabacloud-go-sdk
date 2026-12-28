@@ -28,7 +28,7 @@ type FlussResourceSpec struct {
 	//
 	// 900
 	DiskSizeInGB *int64 `json:"DiskSizeInGB,omitempty" xml:"DiskSizeInGB,omitempty"`
-	// The node specifications of the TabletServer.
+	// The TabletServer node specifications.
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type FlussResourceSpec struct {
 	//
 	// 3
 	SlaveNum *int64 `json:"SlaveNum,omitempty" xml:"SlaveNum,omitempty"`
-	// The maximum number of elastic compute resources for the lake-stream synchronization service, in CUs.
+	// The maximum amount of elastic compute resources for the lake-streaming synchronization service, in CUs.
 	//
 	// example:
 	//
 	// 100
 	TieringPostCu *int64 `json:"TieringPostCu,omitempty" xml:"TieringPostCu,omitempty"`
-	// The baseline resource count of the lake-stream synchronization service, in CUs.
+	// The baseline compute resource count for the lake-streaming synchronization service, in CUs.
 	//
 	// example:
 	//

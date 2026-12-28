@@ -56,7 +56,7 @@ func (client *Client) BuyLxCommodityWithContext(ctx context.Context, request *Bu
 
 // Summary:
 //
-// Cancels cross-workspace project replication.
+// Cancels cross-workspace project space replication.
 //
 // @param request - CancelCloneNamespaceRequest
 //
@@ -946,7 +946,7 @@ func (client *Client) DeleteNamespaceWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// Queries the details of namespace cloning history for a workspace.
+// Queries the historical project namespace cloning details for a workspace.
 //
 // @param request - DescribeCloneNamespaceRequest
 //
@@ -1222,7 +1222,7 @@ func (client *Client) DescribeSupportedZonesWithContext(ctx context.Context, req
 //
 // Retrieves the status of the Flink AI service.
 //
-// > **AI and agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+// > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
 //
 // @param request - GetFlinkAiServiceRequest
 //
@@ -1236,13 +1236,13 @@ func (client *Client) GetFlinkAiServiceWithContext(ctx context.Context, request 
 			return _result, _err
 		}
 	}
-	body := map[string]interface{}{}
+	query := map[string]interface{}{}
 	if !dara.IsNil(request.Region) {
-		body["Region"] = request.Region
+		query["Region"] = request.Region
 	}
 
 	req := &openapiutil.OpenApiRequest{
-		Body: openapiutil.ParseToMap(body),
+		Query: openapiutil.Query(query),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetFlinkAiService"),
@@ -1678,7 +1678,7 @@ func (client *Client) ModifyInstanceMetadataWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Updates the monitoring type.
+// Modifies the monitoring type.
 //
 // @param request - ModifyInstanceMonitorTypeRequest
 //
@@ -1734,7 +1734,7 @@ func (client *Client) ModifyInstanceMonitorTypeWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Scales the resources of a workspace.
+// Scales the resources of a workspace up or down.
 //
 // Description:
 //
@@ -2130,7 +2130,7 @@ func (client *Client) ModifyPrepayNamespaceSpecWithContext(ctx context.Context, 
 //
 // Activates the Flink AI service.
 //
-// > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+// > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
 //
 // @param request - OpenFlinkAiServiceRequest
 //
@@ -2144,13 +2144,17 @@ func (client *Client) OpenFlinkAiServiceWithContext(ctx context.Context, request
 			return _result, _err
 		}
 	}
-	body := map[string]interface{}{}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BillingMode) {
+		query["BillingMode"] = request.BillingMode
+	}
+
 	if !dara.IsNil(request.Region) {
-		body["Region"] = request.Region
+		query["Region"] = request.Region
 	}
 
 	req := &openapiutil.OpenApiRequest{
-		Body: openapiutil.ParseToMap(body),
+		Query: openapiutil.Query(query),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("OpenFlinkAiService"),

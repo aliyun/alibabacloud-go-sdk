@@ -18,7 +18,7 @@ type iCancelCloneNamespaceRequest interface {
 }
 
 type CancelCloneNamespaceRequest struct {
-	// The ID of the source workspace. Set this parameter to the SourceInstanceId value specified when the cloning task was initiated.
+	// The ID of the source workspace. Specify the SourceInstanceId used when the cloning was initiated.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type CancelCloneNamespaceRequest struct {
 	//
 	// f-cn-wwo36qj****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the source project workspace. Set this parameter to the SourceNamespace value specified when the cloning task was initiated.
+	// The name of the source project space. Specify the SourceNamespace used when the cloning was initiated.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type CancelCloneNamespaceRequest struct {
 	//
 	// di-59084344584****
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The region ID of the cloning task.
+	// The ID of the region where the cloning task resides.
 	//
 	// This parameter is required.
 	//

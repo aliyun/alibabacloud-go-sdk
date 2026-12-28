@@ -28,15 +28,15 @@ type iModifyInstanceSpecRequest interface {
 }
 
 type ModifyInstanceSpecRequest struct {
-	// Specifies whether the workspace has cross-zone high-availability resources.
+	// Specifies whether the workspace has zone-disaster recovery resources.
 	//
 	// example:
 	//
 	// true
 	Ha *bool `json:"Ha,omitempty" xml:"Ha,omitempty"`
-	// The description of the cross-zone high-availability resources.
+	// The description of zone-disaster recovery resources.
 	HaResourceSpec *ModifyInstanceSpecRequestHaResourceSpec `json:"HaResourceSpec,omitempty" xml:"HaResourceSpec,omitempty" type:"Struct"`
-	// The vSwitch group in the secondary zone for cross-zone high availability.
+	// The vSwitch group in the secondary zone for zone-disaster recovery.
 	HaVSwitchIds []*string `json:"HaVSwitchIds,omitempty" xml:"HaVSwitchIds,omitempty" type:"Repeated"`
 	// The instance ID of the order.
 	//
@@ -46,6 +46,8 @@ type ModifyInstanceSpecRequest struct {
 	//
 	// f-cn-wwo36qj4g06
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The coupon code used for this workspace specification change.
+	//
 	// example:
 	//
 	// mock-promotion-code
@@ -62,6 +64,12 @@ type ModifyInstanceSpecRequest struct {
 	//
 	// This parameter is required.
 	ResourceSpec *ModifyInstanceSpecRequestResourceSpec `json:"ResourceSpec,omitempty" xml:"ResourceSpec,omitempty" type:"Struct"`
+	// Specifies whether to use a coupon for this workspace specification change. Valid values:
+	//
+	// - true: Uses a coupon.
+	//
+	// - false: Does not use a coupon.
+	//
 	// example:
 	//
 	// true
