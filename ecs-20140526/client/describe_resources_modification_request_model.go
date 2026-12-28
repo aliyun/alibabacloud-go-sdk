@@ -42,15 +42,15 @@ type iDescribeResourcesModificationRequest interface {
 type DescribeResourcesModificationRequest struct {
 	// The list of conditions.
 	Conditions []*string `json:"Conditions,omitempty" xml:"Conditions,omitempty" type:"Repeated"`
-	// The number of vCPU kernel of the target instance type. For valid values, see [Instance family](https://help.aliyun.com/document_detail/25378.html).
+	// The number of vCPUs of the target instance type. For valid values, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
 	//
-	// This parameter takes effect only when DestinationResource is set to InstanceType.
+	// This parameter is valid only when the DestinationResource parameter is set to InstanceType.
 	//
 	// example:
 	//
 	// 2
 	Cores *int32 `json:"Cores,omitempty" xml:"Cores,omitempty"`
-	// The type of resource that you want to change. Valid values:
+	// The type of the resource to be changed. Valid values:
 	//
 	//
 	//
@@ -58,7 +58,7 @@ type DescribeResourcesModificationRequest struct {
 	//
 	// - SystemDisk: system disk type.
 	//
-	//   If you set this parameter to SystemDisk, you must also specify the InstanceType parameter to indicate the disk type required by the target instance type.
+	//   If this parameter is set to SystemDisk, you must also specify the InstanceType parameter. This indicates the cloud disk types required by the destination instance type.
 	//
 	// This parameter is required.
 	//
@@ -66,23 +66,23 @@ type DescribeResourcesModificationRequest struct {
 	//
 	// InstanceType
 	DestinationResource *string `json:"DestinationResource,omitempty" xml:"DestinationResource,omitempty"`
-	// The target instance type. For more information, see [Instance family](https://help.aliyun.com/document_detail/25378.html). You can also invoke [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) to query the most recent instance type list.
+	// The target instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html). You can also call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the latest instance types.
 	//
-	// If DestinationResource is set to SystemDisk, you must also specify the InstanceType parameter to indicate the disk type required by the target instance type.
+	// If the DestinationResource parameter is set to SystemDisk, you must also specify the InstanceType parameter. This specifies the disk category required by the target instance type.
 	//
 	// example:
 	//
 	// ecs.g7.large
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The memory size of the target instance type. Unit: GiB. For valid values, see [Instance family](https://help.aliyun.com/document_detail/25378.html).
+	// The memory size of the target instance type, in GiB. For valid values, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
 	//
-	// This parameter takes effect only when DestinationResource is set to InstanceType.
+	// This parameter is valid only when DestinationResource is set to InstanceType.
 	//
 	// example:
 	//
 	// 8.0
 	Memory *float32 `json:"Memory,omitempty" xml:"Memory,omitempty"`
-	// Specifies whether cross-cluster upgrade or downgrade of instance types is supported. Valid values:
+	// Specifies whether to allow the instance type to be upgraded across zones. Valid values:
 	//
 	//
 	//
@@ -92,27 +92,27 @@ type DescribeResourcesModificationRequest struct {
 	//
 	// Default value: false.
 	//
-	// If the MigrateAcrossZone parameter is set to true and you upgrade or downgrade the Elastic Compute Service instance based on the returned information, take note of the following items:
+	// When the parameter MigrateAcrossZone is set to true, take note of the following items after you upgrade the Elastic Compute Service server based on the returned information:
 	//
 	//
 	//
-	// - VPC-type instances: For [retired instance types](https://help.aliyun.com/document_detail/55263.html), when a non-I/O optimized instance is changed to an I/O optimized instance, the disk device names and software authorization codes of the server are changed. For Linux instances, basic disks (cloud) are identified as xvda or xvdb, and ultra disks (cloud_efficiency) and standard SSDs (cloud_ssd) are identified as vda or vdb.
+	// - VPC-connected instances: For [retired instance types](https://help.aliyun.com/document_detail/55263.html), when an Upgrade/Downgrade is performed to change a non-I/O optimized instance to an I/O optimized instance, the cloud disk device names and software authorization codes of the Elastic Compute Service server change. For Linux instances, basic disks (cloud) are identified as xvda or xvdb, and ultra disks (cloud_efficiency) and standard SSDs (cloud_ssd) are identified as vda or vdb.
 	//
 	// example:
 	//
 	// true
 	MigrateAcrossZone *bool `json:"MigrateAcrossZone,omitempty" xml:"MigrateAcrossZone,omitempty"`
-	// The type of the Upgrade/Downgrade operation.
+	// The operation type for changing the resource configuration.
 	//
 	// - Valid values for subscription resources:
 	//
-	//     - Upgrade: upgrades resources.
+	//     - Upgrade: upgrades the resource.
 	//
-	//     - Downgrade: downgrades resources.
+	//     - Downgrade: downgrades the resource.
 	//
-	//     - RenewDowngrade: downgrades resources upon renewal.
+	//     - RenewDowngrade: decrease the quota upon renewal.
 	//
-	//     - RenewModify: renewal with specification change for an expired instance.
+	//     - RenewModify: Upgrade/Downgrade upon renewal for an expired instance.
 	//
 	// - Valid value for pay-as-you-go resources: Upgrade.
 	//
@@ -124,7 +124,7 @@ type DescribeResourcesModificationRequest struct {
 	OperationType *string `json:"OperationType,omitempty" xml:"OperationType,omitempty"`
 	OwnerAccount  *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the instance whose specification or system disk type you want to change. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+	// The region ID of the instance to be changed. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
 	//
 	// This parameter is required.
 	//
@@ -142,9 +142,9 @@ type DescribeResourcesModificationRequest struct {
 	ResourceId           *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The ID of the target zone.
+	// The ID of the destination zone.
 	//
-	// Specify this parameter when you want to change the instance type across zones.
+	// Specify this parameter when you need to change the instance type across zones.
 	//
 	// example:
 	//

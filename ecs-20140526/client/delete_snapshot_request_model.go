@@ -9,6 +9,8 @@ type iDeleteSnapshotRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetDryRun(v bool) *DeleteSnapshotRequest
+	GetDryRun() *bool
 	SetForce(v bool) *DeleteSnapshotRequest
 	GetForce() *bool
 	SetOwnerAccount(v string) *DeleteSnapshotRequest
@@ -24,11 +26,17 @@ type iDeleteSnapshotRequest interface {
 }
 
 type DeleteSnapshotRequest struct {
-	// Specifies whether to force delete a snapshot that has been used to create a disk. Valid values:
+	// Specifies whether to only perform a dry run for this request. Valid values: - true: sends a check request, and the operation is not actually performed. Check items include whether required parameters are specified, the request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned. - false (default): sends a normal request, and the request is directly executed after the check succeeds.
 	//
-	// - true: Force deletes the snapshot. After the snapshot is force deleted, the disk cannot be reinitialized.
+	// example:
 	//
-	// - false: Does not force delete the snapshot.
+	// false
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	// Specifies whether to force delete a snapshot that has been used to create a cloud disk. Valid values:
+	//
+	// - true: force deletes the snapshot. After the snapshot is force deleted, the cloud disk cannot be reinitialized.
+	//
+	// - false: does not force delete the snapshot.
 	//
 	// Default value: false.
 	//
@@ -58,6 +66,10 @@ func (s DeleteSnapshotRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DeleteSnapshotRequest) GetDryRun() *bool {
+	return s.DryRun
+}
+
 func (s *DeleteSnapshotRequest) GetForce() *bool {
 	return s.Force
 }
@@ -80,6 +92,11 @@ func (s *DeleteSnapshotRequest) GetResourceOwnerId() *int64 {
 
 func (s *DeleteSnapshotRequest) GetSnapshotId() *string {
 	return s.SnapshotId
+}
+
+func (s *DeleteSnapshotRequest) SetDryRun(v bool) *DeleteSnapshotRequest {
+	s.DryRun = &v
+	return s
 }
 
 func (s *DeleteSnapshotRequest) SetForce(v bool) *DeleteSnapshotRequest {

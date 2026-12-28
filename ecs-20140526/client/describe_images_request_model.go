@@ -68,11 +68,11 @@ type iDescribeImagesRequest interface {
 }
 
 type DescribeImagesRequest struct {
-	// The scenario in which the image is to be used. Valid values:
+	// The scenario in which the image is used. Valid values:
 	//
-	// - CreateEcs (default): instance creation.
+	// - CreateEcs (default): Create an instance.
 	//
-	// - ChangeOS: system disk replacement or operating system replacement.
+	// - ChangeOS: Replace the system disk or operating system.
 	//
 	// example:
 	//
@@ -80,23 +80,23 @@ type DescribeImagesRequest struct {
 	ActionType *string `json:"ActionType,omitempty" xml:"ActionType,omitempty"`
 	// The architecture of the image. Valid values:
 	//
-	// - i386.
+	// - i386
 	//
-	// - x86_64.
+	// - x86_64
 	//
-	// - arm64.
+	// - arm64
 	//
 	// example:
 	//
 	// i386
 	Architecture *string `json:"Architecture,omitempty" xml:"Architecture,omitempty"`
-	// Specifies whether to perform only a dry run, without performing the actual request.
+	// Specifies whether to only perform a dry run for this request.
 	//
 	//
 	//
-	// - true: Only a dry run is performed. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user is granted the required authorization, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned. No request is sent.
+	// - true: Sends a check request and does not query resources. The check items include whether the AccessKey pair is valid, whether the Resource Access Management (RAM) user has authorization, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the error code DryRunOperation is returned.
 	//
-	// - false: A normal request is sent. If the check succeeds, a 2XX HTTP status code is returned and the resource status is queried directly.
+	// - false: Sends a normal request. If the check succeeds, a 2XX HTTP status code is returned and resources are directly queried.
 	//
 	// Default value: false.
 	//
@@ -104,13 +104,13 @@ type DescribeImagesRequest struct {
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The list of filter conditions when querying resources.
+	// The list of filter conditions used when querying resources.
 	Filter []*DescribeImagesRequestFilter `json:"Filter,omitempty" xml:"Filter,omitempty" type:"Repeated"`
-	// The name of the image family. You can set this parameter to filter images that belong to the specified image family.
+	// The name of the image family. You can set this parameter to filter images that belong to the specified image family when you query images.
 	//
-	// Default value: empty.
+	// Default value: null.
 	//
-	// > For information about image families associated with Alibaba Cloud public images, see [Overview of public images](https://help.aliyun.com/document_detail/108393.html).
+	// > For information about the image families associated with official Alibaba Cloud images, see [Overview of public images](https://help.aliyun.com/document_detail/108393.html).
 	//
 	// example:
 	//
@@ -120,11 +120,11 @@ type DescribeImagesRequest struct {
 	//
 	// <details>
 	//
-	// <summary>Naming rules for image IDs</summary>
+	// <summary>Naming conventions for image IDs</summary>
 	//
-	// - Public images: Named by operating system version, architecture, language, and release date. For example, the image ID for Windows Server 2008 R2 Enterprise Edition, 64-bit English system is win2008r2_64_ent_sp1_en-us_40G_alibase_20190318.vhd.
+	// - Public images: Named based on the operating system version, architecture, language, and release date. For example, the image ID for the 64-bit English version of Windows Server 2008 R2 Enterprise Edition is win2008r2_64_ent_sp1_en-us_40G_alibase_20190318.vhd.
 	//
-	// - Custom images, shared images, Alibaba Cloud Marketplace images, and community images: Start with m.
+	// - Custom images, shared images, Alibaba Cloud Marketplace images, and community images: The image ID starts with the letter m.
 	//
 	// </details>
 	//
@@ -140,27 +140,27 @@ type DescribeImagesRequest struct {
 	ImageName *string `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
 	// The source of the image. Valid values:
 	//
-	// - system: Images provided by Alibaba Cloud that are not published through Alibaba Cloud Marketplace. This is different from the concept of "public images" in the console.
+	// - system: Images provided by Alibaba Cloud that are not published in Alibaba Cloud Marketplace. This is different from the concept of public images in the console.
 	//
 	// - self: Custom images that you created.
 	//
-	// - others: Includes shared images (images directly shared with you by other Alibaba Cloud users) and community images (images that any Alibaba Cloud user has fully shared publicly). Note the following:
+	// - others: Shared images and community images. Shared images are images that are directly shared with you by other Alibaba Cloud users. Community images are custom images that are publicly shared by any Alibaba Cloud user. Take note of the following items:
 	//
-	//     - To find community images, IsPublic must be set to true.
+	//     - When you search for community images, you must set IsPublic to true.
 	//
-	//     - To find shared images, IsPublic must be set to false or left empty.
+	//     - When you search for shared images, you must set IsPublic to false or leave it empty.
 	//
-	// - marketplace: Images published by Alibaba Cloud or third-party independent software vendors (ISVs) in Alibaba Cloud Marketplace. These images must be purchased together with ECS. Check the billing details of Alibaba Cloud Marketplace images on your own.
+	// - marketplace: Images published by Alibaba Cloud or third-party independent software vendors (ISVs) in Alibaba Cloud Marketplace. These images must be purchased together with ECS instances. Check the billing details of Alibaba Cloud Marketplace images.
 	//
-	// Default value: empty.
+	// Default value: null.
 	//
-	// > An empty value indicates that images with the system, self, and others values are returned.
+	// > A null value indicates that the results include images whose source is system, self, or others.
 	//
 	// example:
 	//
 	// self
 	ImageOwnerAlias *string `json:"ImageOwnerAlias,omitempty" xml:"ImageOwnerAlias,omitempty"`
-	// The Alibaba Cloud account ID to which the image belongs. This parameter takes effect only when you query shared images or community images.
+	// The Alibaba Cloud account ID of the image. This parameter takes effect only when you query shared images and community images.
 	//
 	// example:
 	//
@@ -174,9 +174,9 @@ type DescribeImagesRequest struct {
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
 	// Specifies whether to query published community images. Valid values:
 	//
-	// - true: Queries published community images. When you set this parameter to true, ImageOwnerAlias must be set to others.
+	// - true: Queries published community images. When you set this parameter to true, you must set ImageOwnerAlias to others.
 	//
-	// - false: Queries image types other than community images. The specific types depend on the value of ImageOwnerAlias.
+	// - false: Queries image types other than community images. The specific image types depend on the value of the ImageOwnerAlias parameter.
 	//
 	// Default value: false.
 	//
@@ -198,9 +198,9 @@ type DescribeImagesRequest struct {
 	IsSupportIoOptimized *bool `json:"IsSupportIoOptimized,omitempty" xml:"IsSupportIoOptimized,omitempty"`
 	// The operating system type of the image. Valid values:
 	//
-	// - windows.
+	// - windows
 	//
-	// - linux.
+	// - linux
 	//
 	// example:
 	//
@@ -208,9 +208,9 @@ type DescribeImagesRequest struct {
 	OSType       *string `json:"OSType,omitempty" xml:"OSType,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number of the resources.
+	// The page number of the image list.
 	//
-	// Minimum value: 1.
+	// Starting value: 1.
 	//
 	// Default value: 1.
 	//
@@ -218,7 +218,7 @@ type DescribeImagesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for paging queries. Settings this parameter to specify the number of entries to return on each page.
+	// The number of entries per page in a paged query.
 	//
 	// Maximum value: 100.
 	//
@@ -228,7 +228,7 @@ type DescribeImagesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID of the image. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+	// The region ID of the image. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
 	//
 	// This parameter is required.
 	//
@@ -236,7 +236,7 @@ type DescribeImagesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group to which the custom image belongs. When you use this parameter to filter resources, the resource count cannot exceed 1000.
+	// The ID of the enterprise resource group to which the custom image belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
 	//
 	// > Filtering by the default resource group is not supported.
 	//
@@ -246,37 +246,37 @@ type DescribeImagesRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// Specifies whether the subscription image has exceeded its usage period.
+	// Specifies whether the subscription image has expired.
 	//
 	// example:
 	//
 	// false
 	ShowExpired *bool `json:"ShowExpired,omitempty" xml:"ShowExpired,omitempty"`
-	// The ID of the snapshot used to create the custom image.
+	// The ID of the snapshot that is used to create the custom image.
 	//
 	// example:
 	//
 	// s-bp17ot2q7x72ggtw****
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
-	// The status of the image. Valid values:
+	// The status of the images to query. Valid values:
 	//
 	// - Creating: The image is being created.
 	//
-	// - Waiting: The image is waiting in a multi-task queue.
+	// - Waiting: The image is queued for multiple tasks.
 	//
-	// - Available: The image is available.
+	// - Available: The image is available for use.
 	//
-	// - UnAvailable: The image is unavailable.
+	// - UnAvailable: The image is unavailable for use.
 	//
 	// - CreateFailed: The image failed to be created.
 	//
 	// - Deprecated: The image is deprecated.
 	//
-	// - ALL: All image statuses.
+	// - ALL: all statuses.
 	//
-	// Default value: Available. When Usable is used, Status is required and has no default value.
+	// Default value: Available. The Status parameter is required and has no default value only when the Usable parameter is used.
 	//
-	// > This parameter supports multiple values at the same time, separated by commas (,). When the value is set to ALL, images in all statuses are queried. ALL cannot be used together with other status values.
+	// > This parameter supports multiple specific status values at the same time. Separate the values with commas (,). When this parameter is set to ALL, images in all statuses are queried. ALL cannot be used together with other status values.
 	//
 	// example:
 	//
@@ -286,17 +286,17 @@ type DescribeImagesRequest struct {
 	Tag []*DescribeImagesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// Specifies whether the image is available.
 	//
-	// > An available image indicates that the image can be used immediately to create an instance. For more availability scenarios, see [Image instant availability](https://help.aliyun.com/document_detail/3044728.html).
+	// > An available image can be immediately used to create an instance. For more information about available scenarios, see [Image instant access](https://help.aliyun.com/document_detail/3044728.html).
 	//
 	// example:
 	//
 	// true
 	Usable *bool `json:"Usable,omitempty" xml:"Usable,omitempty"`
-	// Specifies whether the image is running on ECS instances. Valid values:
+	// Specifies whether the image is running on an ECS instance. Valid values:
 	//
-	// - instance: The image is in use by ECS instances.
+	// - instance: The image is running and is used by an ECS instance.
 	//
-	// - none: The image is idle and not used by any ECS instances.
+	// - none: The image is idle and is not used by any ECS instance.
 	//
 	// example:
 	//
@@ -587,15 +587,15 @@ func (s *DescribeImagesRequest) Validate() error {
 }
 
 type DescribeImagesRequestFilter struct {
-	// The filter key when querying resources. Valid values:
+	// The filter key used when querying resources. Valid values:
 	//
-	// - When this parameter is set to `CreationStartTime`, you can query resources created after the specified time point (`Filter.N.Value`).
+	// - When this parameter is set to `CreationStartTime`, you can query the resources created after the specified point in time (`Filter.N.Value`).
 	//
-	// - When this parameter is set to `CreationEndTime`, you can query resources created before the specified time point (`Filter.N.Value`).
+	// - When this parameter is set to `CreationEndTime`, you can query the resources created before the specified point in time (`Filter.N.Value`).
 	//
-	// - When this parameter is set to `NetworkType`, you can query resources of the specified network type.
+	// - When this parameter is set to `NetworkType`, you can query the resources of the specified network type.
 	//
-	// - When this parameter is set to any of `CpuOnlineUpgrade`, `CpuOnlineDowngrade`, `MemoryOnlineUpgrade`, or `MemoryOnlineDowngrade`, you can query the CPU or memory hot-plugging support of the specified image.
+	// - When this parameter is set to `CpuOnlineUpgrade`, `CpuOnlineDowngrade`, `MemoryOnlineUpgrade`, or `MemoryOnlineDowngrade`, you can query the hot-plug support status of the CPU or memory for the specified image.
 	//
 	// Default value: null.
 	//
@@ -603,11 +603,11 @@ type DescribeImagesRequestFilter struct {
 	//
 	// CreationStartTime
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The filter value when querying resources.
+	// The filter value used when querying resources.
 	//
-	// - When `Filter.N.Key` is set to `CreationStartTime` or `CreationEndTime`, the format is `yyyy-MM-ddTHH:mmZ`, using the UTC+0 time zone.
+	// - When `Filter.N.Key` is set to `CreationStartTime` or `CreationEndTime`, the format is `yyyy-MM-ddTHH:mmZ`. The time is displayed in UTC+0.
 	//
-	// - When `Filter.N.Key` is set to `NetworkType`, valid network type values include `vpc` and `classic`.
+	// - When `Filter.N.Key` is set to `NetworkType`, you can specify the network type with values such as `vpc` and `classic`.
 	//
 	// - When `Filter.N.Key` is set to `CpuOnlineUpgrade`, `CpuOnlineDowngrade`, `MemoryOnlineUpgrade`, or `MemoryOnlineDowngrade`, valid values are `supported` and `unsupported`.
 	//
@@ -652,7 +652,7 @@ func (s *DescribeImagesRequestFilter) Validate() error {
 type DescribeImagesRequestTag struct {
 	// The tag key of the image. Valid values of N: 1 to 20.
 	//
-	// When you use a single tag to filter resources, the resource count with this tag cannot exceed 1000. When you use multiple tags to filter resources, the resource count that are attached to all specified tags cannot exceed 1000. If the resource count exceeds 1000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query resources.
+	// When you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the resource count of resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
 	//
 	// example:
 	//
