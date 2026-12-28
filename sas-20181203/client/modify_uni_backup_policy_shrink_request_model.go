@@ -23,6 +23,8 @@ type iModifyUniBackupPolicyShrinkRequest interface {
 	GetPolicyName() *string
 	SetPolicyStatus(v string) *ModifyUniBackupPolicyShrinkRequest
 	GetPolicyStatus() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyUniBackupPolicyShrinkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRetention(v int32) *ModifyUniBackupPolicyShrinkRequest
 	GetRetention() *int32
 	SetSpeedLimiter(v int64) *ModifyUniBackupPolicyShrinkRequest
@@ -30,7 +32,7 @@ type iModifyUniBackupPolicyShrinkRequest interface {
 }
 
 type ModifyUniBackupPolicyShrinkRequest struct {
-	// The username of the database account.
+	// The name of the database account.
 	//
 	// example:
 	//
@@ -50,7 +52,7 @@ type ModifyUniBackupPolicyShrinkRequest struct {
 	//
 	// - **type**: the unit of the interval.
 	//
-	// - **days**: the days of the week on which the backup is performed.
+	// - **days**: the days of the week when the backup is performed.
 	//
 	// example:
 	//
@@ -64,15 +66,15 @@ type ModifyUniBackupPolicyShrinkRequest struct {
 	//
 	// - **type**: the unit of the interval.
 	//
-	// - **days**: the days of the week on which the backup is performed.
+	// - **days**: the days of the week when the backup is performed.
 	//
 	// example:
 	//
 	// {"interval":1,"planType":"daily","startTime":"23:30:00"}
 	IncPlanShrink *string `json:"IncPlan,omitempty" xml:"IncPlan,omitempty"`
-	// The ID of the anti-ransomware backup policy for databases.
+	// The ID of the database anti-ransomware backup policy.
 	//
-	// >You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
+	// > You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -80,7 +82,7 @@ type ModifyUniBackupPolicyShrinkRequest struct {
 	//
 	// 123
 	PolicyId *int64 `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-	// The name of the anti-ransomware backup policy for databases.
+	// The name of the database anti-ransomware backup policy.
 	//
 	// example:
 	//
@@ -96,13 +98,21 @@ type ModifyUniBackupPolicyShrinkRequest struct {
 	//
 	// enabled
 	PolicyStatus *string `json:"PolicyStatus,omitempty" xml:"PolicyStatus,omitempty"`
-	// The number of days for which backup snapshots are retained.
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The retention period of backup snapshots, in days.
 	//
 	// example:
 	//
 	// 7
 	Retention *int32 `json:"Retention,omitempty" xml:"Retention,omitempty"`
-	// The network bandwidth throttling for backup network bandwidth. Unit: bytes.
+	// The network bandwidth throttling for backups. Unit: bytes.
 	//
 	// example:
 	//
@@ -146,6 +156,10 @@ func (s *ModifyUniBackupPolicyShrinkRequest) GetPolicyStatus() *string {
 	return s.PolicyStatus
 }
 
+func (s *ModifyUniBackupPolicyShrinkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyUniBackupPolicyShrinkRequest) GetRetention() *int32 {
 	return s.Retention
 }
@@ -186,6 +200,11 @@ func (s *ModifyUniBackupPolicyShrinkRequest) SetPolicyName(v string) *ModifyUniB
 
 func (s *ModifyUniBackupPolicyShrinkRequest) SetPolicyStatus(v string) *ModifyUniBackupPolicyShrinkRequest {
 	s.PolicyStatus = &v
+	return s
+}
+
+func (s *ModifyUniBackupPolicyShrinkRequest) SetResourceDirectoryAccountId(v int64) *ModifyUniBackupPolicyShrinkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

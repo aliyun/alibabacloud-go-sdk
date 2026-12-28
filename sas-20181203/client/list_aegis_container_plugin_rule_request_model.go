@@ -42,11 +42,11 @@ type ListAegisContainerPluginRuleRequest struct {
 	//
 	// ```
 	//
-	// **- name**: The condition name. Supported conditions:
+	// **- name**: The name of the condition. Valid values:
 	//
-	// - **ruleName**: The rule name.
+	// - **ruleName**: The name of the rule.
 	//
-	// **- value**: The condition value.
+	// **- value**: The value of the condition.
 	//
 	// example:
 	//
@@ -60,11 +60,11 @@ type ListAegisContainerPluginRuleRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies the language type for requests and responses. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
@@ -78,15 +78,19 @@ type ListAegisContainerPluginRuleRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The rule type. Valid values:
+	// The type of the rule. Valid values:
 	//
-	// - **0**: custom
+	// - **0**: Custom.
 	//
-	// - **1**: built-in
+	// - **1**: Built-in.
 	//
 	// example:
 	//

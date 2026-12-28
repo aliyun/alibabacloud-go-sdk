@@ -28,15 +28,24 @@ type DeleteHoneypotProbeRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The probe ID. You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+	// The ID of the probe.
+	//
+	// > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 95f0f79c-f7e9-4b09-a6e3-95a4cb6d****
-	ProbeId                    *string `json:"ProbeId,omitempty" xml:"ProbeId,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ProbeId *string `json:"ProbeId,omitempty" xml:"ProbeId,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteHoneypotProbeRequest) String() string {

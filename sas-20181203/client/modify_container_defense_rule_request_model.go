@@ -34,14 +34,21 @@ type ModifyContainerDefenseRuleRequest struct {
 	//
 	// example:
 	//
-	// 防御规则。
-	Description                *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The action specified in the rule. Valid values:
+	// Defense rule
+	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
 	//
-	// - **1**: alert
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
-	// - **2**: block
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The action of the rule. Valid values:
+	//
+	// - **1**: Alert.
+	//
+	// - **2**: Block.
 	//
 	// example:
 	//
@@ -49,7 +56,9 @@ type ModifyContainerDefenseRuleRequest struct {
 	RuleAction *int32 `json:"RuleAction,omitempty" xml:"RuleAction,omitempty"`
 	// The ID of the rule.
 	//
-	// > You can call the [ListContainerDefenseRule](https://help.aliyun.com/document_detail/2590599.html) operation to query the IDs of rules.
+	// > You can call the [ListContainerDefenseRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
+	//
+	// > Note: This parameter is actually required. If it is not provided, the API returns a 400 error.
 	//
 	// example:
 	//
@@ -61,11 +70,11 @@ type ModifyContainerDefenseRuleRequest struct {
 	//
 	// text-001
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The status of the rule. Valid values:
+	// The status of the rule switch. Valid values:
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
 	// example:
 	//
@@ -73,15 +82,17 @@ type ModifyContainerDefenseRuleRequest struct {
 	RuleSwitch *int32 `json:"RuleSwitch,omitempty" xml:"RuleSwitch,omitempty"`
 	// The type of the rule. Valid values:
 	//
-	// - 1: system rule
+	// - 1: System rule
 	//
-	// - 2: custom rule
+	// - 2: User rule
 	//
 	// example:
 	//
 	// 1
 	RuleType *int32 `json:"RuleType,omitempty" xml:"RuleType,omitempty"`
-	// The effective scope of the rule.
+	// The list of effective scopes for the rule.
+	//
+	// > Note: This parameter is actually required. If it is not provided, the API returns a 400 error.
 	Scope []*ModifyContainerDefenseRuleRequestScope `json:"Scope,omitempty" xml:"Scope,omitempty" type:"Repeated"`
 	// The whitelist.
 	Whitelist *ModifyContainerDefenseRuleRequestWhitelist `json:"Whitelist,omitempty" xml:"Whitelist,omitempty" type:"Struct"`
@@ -197,23 +208,23 @@ func (s *ModifyContainerDefenseRuleRequest) Validate() error {
 type ModifyContainerDefenseRuleRequestScope struct {
 	// Specifies whether to include all namespaces. Valid values:
 	//
-	// - **0**: no
+	// - **0**: No.
 	//
-	// - **1**: yes
+	// - **1**: Yes.
 	//
 	// example:
 	//
 	// 1
 	AllNamespace *int32 `json:"AllNamespace,omitempty" xml:"AllNamespace,omitempty"`
-	// The ID of the cluster on which the rule takes effect.
+	// The ID of the cluster where the rule takes effect.
 	//
-	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// c54b***1501
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The namespaces.
+	// The list of namespaces.
 	Namespaces []*string `json:"Namespaces,omitempty" xml:"Namespaces,omitempty" type:"Repeated"`
 }
 
@@ -259,13 +270,11 @@ func (s *ModifyContainerDefenseRuleRequestScope) Validate() error {
 type ModifyContainerDefenseRuleRequestWhitelist struct {
 	// Deprecated
 	//
-	// The hash values of the files that need to be added to the whitelist.
-	//
-	// > This parameter is not supported.
+	// The file hash.	Notice: This parameter is not supported.
 	Hash []*string `json:"Hash,omitempty" xml:"Hash,omitempty" type:"Repeated"`
-	// The images that need to be added to the whitelist.
+	// The image to be added to the whitelist.
 	Image []*string `json:"Image,omitempty" xml:"Image,omitempty" type:"Repeated"`
-	// The paths to the files that need to be added to the whitelist.
+	// The list of file paths added to the whitelist.
 	Path []*string `json:"Path,omitempty" xml:"Path,omitempty" type:"Repeated"`
 }
 

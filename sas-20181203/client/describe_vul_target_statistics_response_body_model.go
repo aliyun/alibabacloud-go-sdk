@@ -22,25 +22,25 @@ type iDescribeVulTargetStatisticsResponseBody interface {
 }
 
 type DescribeVulTargetStatisticsResponseBody struct {
-	// The page number of the current page when paging is used in a paged query.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page when paging is used in a paged query.
+	// The maximum number of entries returned per page in a paging query.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 23AD0BD2-8771-5647-819E-6BA51E212F80
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The statistics of vulnerability configurations.
+	// The statistical results of the vulnerability configurations.
 	TargetStats []*DescribeVulTargetStatisticsResponseBodyTargetStats `json:"TargetStats,omitempty" xml:"TargetStats,omitempty" type:"Repeated"`
 	// The total number of entries returned.
 	//
@@ -119,27 +119,27 @@ func (s *DescribeVulTargetStatisticsResponseBody) Validate() error {
 type DescribeVulTargetStatisticsResponseBodyTargetStats struct {
 	// The list of target servers for the assets.
 	Targets []*DescribeVulTargetStatisticsResponseBodyTargetStatsTargets `json:"Targets,omitempty" xml:"Targets,omitempty" type:"Repeated"`
-	// The total number of assets returned.
+	// The total number of queried assets.
 	//
 	// example:
 	//
 	// 1
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The number of servers on which the configuration takes effect.
+	// The number of servers to which the configuration applies.
 	//
 	// example:
 	//
 	// 1
 	UuidCount *int32 `json:"UuidCount,omitempty" xml:"UuidCount,omitempty"`
-	// The type of vulnerability to query. Valid values:
+	// The type of the vulnerability to query. Valid values:
 	//
-	// - cve: Linux software vulnerability
+	// - cve: Linux vulnerability
 	//
-	// - sys: Windows system vulnerability
+	// - sys: Windows vulnerability
 	//
 	// - cms: Web-CMS vulnerability
 	//
-	// - emg: emergency vulnerability.
+	// - emg: Emergency vulnerability
 	//
 	// example:
 	//
@@ -205,17 +205,17 @@ func (s *DescribeVulTargetStatisticsResponseBodyTargetStats) Validate() error {
 }
 
 type DescribeVulTargetStatisticsResponseBodyTargetStatsTargets struct {
-	// The type of configuration effect. Valid values:
+	// The configuration application type. Valid values:
 	//
-	// - **add**: The configuration takes effect on the server.
+	// - **add**: Applies to the server.
 	//
-	// - **del**: The configuration does not take effect on the server.
+	// - **del**: Does not apply to the server.
 	//
 	// example:
 	//
 	// add
 	Flag *string `json:"Flag,omitempty" xml:"Flag,omitempty"`
-	// The group ID or UUID of the asset on which the configuration takes effect.
+	// The group ID or UUID of the asset to which the configuration applies.
 	//
 	// example:
 	//
@@ -223,9 +223,9 @@ type DescribeVulTargetStatisticsResponseBodyTargetStatsTargets struct {
 	Target *string `json:"Target,omitempty" xml:"Target,omitempty"`
 	// The target type. Valid values:
 	//
-	// - **uuid**: asset.
+	// - **uuid**: asset
 	//
-	// - **groupId**: server group.
+	// - **groupId**: server group
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iGetMaliciousFileWhitelistConfigResponseBody interface {
 }
 
 type GetMaliciousFileWhitelistConfigResponseBody struct {
-	// The result code. A value of **200*	- indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.
+	// The result code. A value of **200*	- indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type GetMaliciousFileWhitelistConfigResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The data details.
 	Data *GetMaliciousFileWhitelistConfigResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The HTTP status code returned for the request. A status code of 200 indicates that the request was sent successfully.
+	// The HTTP status code returned for the request. A status code of 200 indicates that the request was successful.
 	//
 	// example:
 	//
@@ -52,9 +52,9 @@ type GetMaliciousFileWhitelistConfigResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the API call was successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: success
 	//
-	// - **false**: The call failed.
+	// - **false**: failure
 	//
 	// example:
 	//
@@ -136,7 +136,7 @@ func (s *GetMaliciousFileWhitelistConfigResponseBody) Validate() error {
 type GetMaliciousFileWhitelistConfigResponseBodyData struct {
 	// The number of effective assets.
 	//
-	// > Note: This field has a value only when TargetType is SELECTION_KEY.
+	// > Note: This field has a value only when the targetType is SELECTION_KEY.
 	//
 	// example:
 	//
@@ -144,7 +144,7 @@ type GetMaliciousFileWhitelistConfigResponseBodyData struct {
 	Count *string `json:"Count,omitempty" xml:"Count,omitempty"`
 	// The alerting name. Valid values:
 	//
-	// - ALL: all Alarm Metrics.
+	// - ALL: all Alarm Metrics
 	//
 	// example:
 	//
@@ -180,9 +180,9 @@ type GetMaliciousFileWhitelistConfigResponseBodyData struct {
 	//
 	// 1
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The evaluation operator of the rule. Valid values:
+	// The rule evaluation operator. Valid values:
 	//
-	// - strEqual: string equality.
+	// - strEqual: string equality
 	//
 	// example:
 	//
@@ -190,7 +190,7 @@ type GetMaliciousFileWhitelistConfigResponseBodyData struct {
 	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
 	// The business source. Valid values:
 	//
-	// - agentless: agentless detection.
+	// - agentless: agentless detection
 	//
 	// example:
 	//
@@ -198,19 +198,19 @@ type GetMaliciousFileWhitelistConfigResponseBodyData struct {
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The effective target type. Valid values:
 	//
-	// - ALL: all assets.
+	// - ALL: all assets
 	//
-	// - SELECTION_KEY: assets selected by the asset selection component.
+	// - SELECTION_KEY: assets selected by using the asset selection component
 	//
 	// example:
 	//
 	// ALL
 	TargetType *string `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
-	// The effective target scope. Valid values:
+	// The target effective scope. Valid values:
 	//
-	// - ALL: all assets.
+	// - ALL: all assets
 	//
-	// - Other values: the key of the asset scope selected by the asset selection component.
+	// - Other: the key of the asset scope selected by the asset selection component
 	//
 	// example:
 	//

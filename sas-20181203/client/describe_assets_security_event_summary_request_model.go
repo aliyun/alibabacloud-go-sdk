@@ -26,7 +26,7 @@ type iDescribeAssetsSecurityEventSummaryRequest interface {
 type DescribeAssetsSecurityEventSummaryRequest struct {
 	// The ID of the container cluster to query.
 	//
-	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to retrieve this parameter.
+	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -34,33 +34,33 @@ type DescribeAssetsSecurityEventSummaryRequest struct {
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
 	// The container search field. Valid values:
 	//
-	// - **instanceId**: instance ID of the container instance
+	// - **instanceId**: the container instance ID
 	//
-	// - **clusterId**: instance ID of the cluster
+	// - **clusterId**: the cluster ID
 	//
-	// - **regionId**: the region of the container
+	// - **regionId**: the container region
 	//
-	// - **clusterName**: the name of the cluster
+	// - **clusterName**: the cluster name
 	//
-	// - **image**: the name of the image
+	// - **image**: the image name
 	//
-	// - **imageRepoName**: the name of the image repository
+	// - **imageRepoName**: the image repository name
 	//
-	// - **imageRepoNamespace**: the namespace of the image repository
+	// - **imageRepoNamespace**: the image repository namespace
 	//
-	// - **imageRepoTag**: the tag of the image repository
+	// - **imageRepoTag**: the image repository tag
 	//
-	// - **imageDigest**: the digest of the image
+	// - **imageDigest**: the image digest
 	//
-	// - **clusterType**: the type of the cluster
+	// - **clusterType**: the cluster type
 	//
 	// - **hostIp**: the public IP address
 	//
 	// - **pod**: the pod
 	//
-	// - **podIp**: the IP address of the pod
+	// - **podIp**: the pod IP address
 	//
-	// - **containerId**: instance ID of the container
+	// - **containerId**: the container ID
 	//
 	// - **vulStatus**: whether the container has vulnerabilities
 	//
@@ -70,7 +70,7 @@ type DescribeAssetsSecurityEventSummaryRequest struct {
 	//
 	// - **riskLevel**: the risk level of the container
 	//
-	// - **containerScope**: the type of the container
+	// - **containerScope**: the container type
 	//
 	// example:
 	//
@@ -81,9 +81,16 @@ type DescribeAssetsSecurityEventSummaryRequest struct {
 	// example:
 	//
 	// arms-prom-operator
-	ContainerFieldValue        *string `json:"ContainerFieldValue,omitempty" xml:"ContainerFieldValue,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	ContainerFieldValue *string `json:"ContainerFieldValue,omitempty" xml:"ContainerFieldValue,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The source IP address.
 	//
 	// example:

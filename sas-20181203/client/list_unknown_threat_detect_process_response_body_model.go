@@ -305,7 +305,7 @@ func (s *ListUnknownThreatDetectProcessResponseBodyDataTags) Validate() error {
 }
 
 type ListUnknownThreatDetectProcessResponseBodyPageInfo struct {
-	// The number of entries on the current page.
+	// The number of entries returned on the current page.
 	//
 	// example:
 	//
@@ -317,7 +317,7 @@ type ListUnknownThreatDetectProcessResponseBodyPageInfo struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page in a paging query.
+	// The maximum number of entries returned per page in a paging query.
 	//
 	// example:
 	//

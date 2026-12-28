@@ -32,9 +32,9 @@ type ListMaliciousFileWhitelistConfigsRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The alert name. Valid values:
+	// The alerting name. Valid values:
 	//
-	// - ALL: all alert types
+	// - ALL: all Alarm Metric types
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListMaliciousFileWhitelistConfigsRequest struct {
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
 	// Deprecated
 	//
-	// The event IDs.
+	// The event ID.
 	//
 	// 	Notice: **[Deprecated]**</notice>
 	//
@@ -60,12 +60,16 @@ type ListMaliciousFileWhitelistConfigsRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page in a paging query. Default value: 20.
+	// Specifies the maximum number of entries to return on each page during paging in a paged query. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts of the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

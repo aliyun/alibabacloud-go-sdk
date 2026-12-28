@@ -18,7 +18,7 @@ type iGetAegisContainerPluginRuleCriteriaRequest interface {
 }
 
 type GetAegisContainerPluginRuleCriteriaRequest struct {
-	// The language type for requesting and receiving messages. Valid values:
+	// The language of the request and response messages. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -27,9 +27,16 @@ type GetAegisContainerPluginRuleCriteriaRequest struct {
 	// example:
 	//
 	// zh
-	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The matching condition value of the plugin.
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The value of the matching condition for the plug-in.
 	//
 	// example:
 	//

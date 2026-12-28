@@ -24,37 +24,37 @@ type iDescribeWarningMachinesResponseBody interface {
 }
 
 type DescribeWarningMachinesResponseBody struct {
-	// The number of entries returned on the current page.
+	// The number of server entries returned on the current page in a paging query.
 	//
 	// example:
 	//
 	// 10
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the returned page.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries returned per page. Default value: **10**.
+	// The number of server entries returned per page in a paging query. Default value: **10**, which indicates that 10 server entries are returned per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request, which is used to locate and troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 6E4CBE87-E887-5AF1-86D2-78EB4AA3E771
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of returned server entries.
 	//
 	// example:
 	//
 	// 1
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The information about the servers.
+	// The details of the servers.
 	WarningMachines []*DescribeWarningMachinesResponseBodyWarningMachines `json:"WarningMachines,omitempty" xml:"WarningMachines,omitempty" type:"Repeated"`
 }
 
@@ -134,37 +134,37 @@ func (s *DescribeWarningMachinesResponseBody) Validate() error {
 }
 
 type DescribeWarningMachinesResponseBodyWarningMachines struct {
-	// The type of cloud product assets.
+	// The type of the cloud service asset.
 	//
-	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the types of cloud product assets.
+	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud service asset.
 	//
 	// example:
 	//
 	// 0
 	AssetType *string `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
-	// The edition of Security Center that is authorized to protect the asset. Valid values:
+	// The authorization version of the asset. Valid values:
 	//
-	// 	- **1**: Basic edition
+	// - **1**: Free Edition
 	//
-	// 	- **6**: Anti-virus edition
+	// - **6**: Anti-virus Edition
 	//
-	// 	- **5**: Advanced edition
+	// - **5**: Advanced Edition
 	//
-	// 	- **3**: Enterprise edition
+	// - **3**: Enterprise Edition
 	//
-	// 	- **7**: Ultimate edition
+	// - **7**: Ultimate Edition
 	//
-	// 	- **10**: Value-added Plan edition
+	// - **10**: Value-added Service Edition
 	//
 	// example:
 	//
 	// 7
 	AuthVersion *int32 `json:"AuthVersion,omitempty" xml:"AuthVersion,omitempty"`
-	// Indicates whether Security Center is authorized to protect the asset. Valid values:
+	// Specifies whether the asset is bound to an authorization. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The asset is bound to an authorization.
 	//
-	// 	- **false**
+	// - **false**: The asset is not bound to an authorization.
 	//
 	// example:
 	//
@@ -176,25 +176,25 @@ type DescribeWarningMachinesResponseBodyWarningMachines struct {
 	//
 	// 48a6d9a92435a13ad573372c3f3c63b7e04d106458141df9f92155709d******
 	ContainerId *string `json:"ContainerId,omitempty" xml:"ContainerId,omitempty"`
-	// The name of the container.
+	// The container name.
 	//
 	// example:
 	//
 	// redis
 	ContainerName *string `json:"ContainerName,omitempty" xml:"ContainerName,omitempty"`
-	// The number of **high-risk*	- items on the server.
+	// The number of **high-risk*	- check items on the server.
 	//
 	// example:
 	//
 	// 10
 	HighWarningCount *int32 `json:"HighWarningCount,omitempty" xml:"HighWarningCount,omitempty"`
-	// The server ID.
+	// The instance ID of the server.
 	//
 	// example:
 	//
 	// i-m5ee8b9nr3h30mhb****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the server.
+	// The name of the server instance.
 	//
 	// example:
 	//
@@ -212,55 +212,55 @@ type DescribeWarningMachinesResponseBodyWarningMachines struct {
 	//
 	// 1.2.XX.XX
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
-	// The number of **low-risk*	- items on the server.
+	// The number of **low-risk*	- check items on the server.
 	//
 	// example:
 	//
 	// 3
 	LowWarningCount *int32 `json:"LowWarningCount,omitempty" xml:"LowWarningCount,omitempty"`
-	// The number of **medium-risk*	- items on the server.
+	// The number of **medium-risk*	- check items on the server.
 	//
 	// example:
 	//
 	// 2
 	MediumWarningCount *int32 `json:"MediumWarningCount,omitempty" xml:"MediumWarningCount,omitempty"`
-	// Indicates whether the agent is online. Valid values:
+	// Specifies whether the client is online. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Online.
 	//
-	// 	- **false**
+	// - **false**: Offline.
 	//
 	// example:
 	//
 	// true
 	Online *bool `json:"Online,omitempty" xml:"Online,omitempty"`
-	// The number of the check items that passed the baseline check on the server.
+	// The number of check items that the server passed.
 	//
 	// example:
 	//
 	// 10
 	PassCount *int32 `json:"PassCount,omitempty" xml:"PassCount,omitempty"`
-	// Indicates whether a port on the server is accessible over the Internet. Valid values:
+	// Specifies whether the server has ports exposed to the Internet. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The server has ports exposed to the Internet.
 	//
-	// 	- **false**
+	// - **false**: The server does not have ports exposed to the Internet.
 	//
 	// example:
 	//
 	// true
 	PortOpen *bool `json:"PortOpen,omitempty" xml:"PortOpen,omitempty"`
-	// The ID of the region in which the server is deployed.
+	// The region ID of the server.
 	//
 	// example:
 	//
 	// cn-qingdao
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The verification status of the risk item after the risk item is fixed. Valid values:
+	// The verification status of the risk item after the baseline check risk item is fixed. Valid values:
 	//
-	// 	- **1**: complete
+	// - **1**: Completed
 	//
-	// 	- **2**: verifying
+	// - **2**: Verifying
 	//
 	// example:
 	//

@@ -23,8 +23,15 @@ type GetClusterCheckSummaryRequest struct {
 	// example:
 	//
 	// c3aaf6c8085f84791882eef200cd2****
-	ClusterId                  *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetClusterCheckSummaryRequest) String() string {

@@ -87,7 +87,7 @@ type DescribeWebLockConfigListResponseBodyConfigList struct {
 	//
 	// - **block**: Block
 	//
-	// - **audit**: Alert
+	// - **audit**: Alerting
 	//
 	// example:
 	//
@@ -99,25 +99,25 @@ type DescribeWebLockConfigListResponseBodyConfigList struct {
 	//
 	// /www/tmp/
 	Dir *string `json:"Dir,omitempty" xml:"Dir,omitempty"`
-	// The directories excluded from tamper-proofing protection.
+	// The directories excluded from web tamper-proofing.
 	//
-	// > This parameter is returned when the protection pattern **Mode*	- is set to **blacklist**.
+	// > This parameter is returned only when the protection pattern **Mode*	- is set to **blacklist**.
 	//
 	// example:
 	//
 	// /home/admin/tomcat
 	ExclusiveDir *string `json:"ExclusiveDir,omitempty" xml:"ExclusiveDir,omitempty"`
-	// The files excluded from tamper-proofing protection.
+	// The files excluded from web tamper-proofing.
 	//
-	// > This parameter is returned when the protection pattern **Mode*	- is set to **blacklist**.
+	// > This parameter is returned only when the protection pattern **Mode*	- is set to **blacklist**.
 	//
 	// example:
 	//
 	// /home/admin/tomcat/localhost.log
 	ExclusiveFile *string `json:"ExclusiveFile,omitempty" xml:"ExclusiveFile,omitempty"`
-	// The file types excluded from tamper-proofing protection.
+	// The file types excluded from web tamper-proofing.
 	//
-	// > This parameter is returned when the protection pattern **Mode*	- is set to **blacklist**.
+	// > This parameter is returned only when the protection pattern **Mode*	- is set to **blacklist**.
 	//
 	// example:
 	//
@@ -129,17 +129,17 @@ type DescribeWebLockConfigListResponseBodyConfigList struct {
 	//
 	// 11
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The files protected by tamper-proofing.
+	// The files protected by web tamper-proofing.
 	//
-	// > This parameter is returned when the protection pattern **Mode*	- is set to **whitelist**.
+	// > This parameter is returned only when the protection pattern **Mode*	- is set to **whitelist**.
 	//
 	// example:
 	//
 	// /home/admin/tomcat/aaa.log
 	InclusiveFile *string `json:"InclusiveFile,omitempty" xml:"InclusiveFile,omitempty"`
-	// The file types protected by tamper-proofing.
+	// The file types protected by web tamper-proofing.
 	//
-	// > This parameter is returned when the protection pattern **Mode*	- is set to **whitelist**.
+	// > This parameter is returned only when the protection pattern **Mode*	- is set to **whitelist**.
 	//
 	// example:
 	//
@@ -153,9 +153,9 @@ type DescribeWebLockConfigListResponseBodyConfigList struct {
 	LocalBackupDir *string `json:"LocalBackupDir,omitempty" xml:"LocalBackupDir,omitempty"`
 	// The web tamper-proofing protection pattern. Valid values:
 	//
-	// - **whitelist**: Whitelist mode. Protects the added protected directories and file types.
+	// - **whitelist**: whitelist mode. Protects the added protected directories and file types.
 	//
-	// - **blacklist**: Blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.
+	// - **blacklist**: blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directories.
 	//
 	// example:
 	//

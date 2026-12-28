@@ -22,7 +22,7 @@ type iUpdateImageEventOperationResponseBody interface {
 }
 
 type UpdateImageEventOperationResponseBody struct {
-	// The status code returned by the API request.
+	// The status code returned.
 	//
 	// example:
 	//
@@ -36,13 +36,13 @@ type UpdateImageEventOperationResponseBody struct {
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 7532B7EE-7CE7-5F4D-BF04-B12447DD****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status of the request response. Valid values:
+	// The status of the response. Valid values:
 	//
 	// - **true**: The request was successful.
 	//
@@ -117,7 +117,7 @@ func (s *UpdateImageEventOperationResponseBody) Validate() error {
 }
 
 type UpdateImageEventOperationResponseBodyData struct {
-	// The ID of the alert handling rule, which is the same as the alert handling rule ID in the request parameters.
+	// The ID of the alert handling rule, which is the same as the ID specified in the request.
 	//
 	// example:
 	//

@@ -32,7 +32,7 @@ type iDescribeOnceTaskLeafRecordPageRequest interface {
 }
 
 type DescribeOnceTaskLeafRecordPageRequest struct {
-	// The number of the current page when paging in a paged query.
+	// The number of the current page in a paging query.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type DescribeOnceTaskLeafRecordPageRequest struct {
 	//
 	// 1668064495000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Specifies the maximum number of entries to return on each page when paging in a paged query. Default value: 20.
+	// The maximum number of entries to return per page in a paging query. Default value: 20.
 	//
 	// This parameter is required.
 	//
@@ -61,7 +61,14 @@ type DescribeOnceTaskLeafRecordPageRequest struct {
 	// example:
 	//
 	// true
-	RelateInfo                 *bool  `json:"RelateInfo,omitempty" xml:"RelateInfo,omitempty"`
+	RelateInfo *bool `json:"RelateInfo,omitempty" xml:"RelateInfo,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source of the request.
 	//
@@ -77,7 +84,7 @@ type DescribeOnceTaskLeafRecordPageRequest struct {
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The list of statuses.
 	StatusList []*string `json:"StatusList,omitempty" xml:"StatusList,omitempty" type:"Repeated"`
-	// The ID of the task to query.
+	// The ID of the task to retrieve.
 	//
 	// example:
 	//
@@ -85,9 +92,9 @@ type DescribeOnceTaskLeafRecordPageRequest struct {
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 	// The task type. Valid values:
 	//
-	// - **IMAGE_SCAN**: Image scanning.
+	// - **IMAGE_SCAN**: image scanning.
 	//
-	// - **IMAGE_REGISTRY_PULL**: Image asset synchronization.
+	// - **IMAGE_REGISTRY_PULL**: image asset synchronization.
 	//
 	// This parameter is required.
 	//

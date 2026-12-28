@@ -90,13 +90,13 @@ type DescribeRestoreJobsResponseBodyPageInfo struct {
 	//
 	// 2
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The current page number.
+	// The current page number in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of restoration tasks displayed on each page. Default value: **10**, which indicates that 10 restoration tasks are displayed per page.
+	// The number of restoration tasks to return per page in a paging query. Default value: **10**, which indicates that 10 restoration tasks are displayed on each page.
 	//
 	// example:
 	//
@@ -231,7 +231,7 @@ type DescribeRestoreJobsResponseBodyRestoreJobs struct {
 	//
 	// 1583299054
 	Eta *int64 `json:"Eta,omitempty" xml:"Eta,omitempty"`
-	// The directories excluded from the files to be restored. These directories are specified when the anti-ransomware protection policy is created, which are the directories that do not need to be protected.
+	// The directories excluded from the restored files. These directories are specified when the anti-ransomware protection policy is created and represent the directories that do not need to be protected.
 	//
 	// example:
 	//
@@ -255,7 +255,7 @@ type DescribeRestoreJobsResponseBodyRestoreJobs struct {
 	//
 	// 2021-04-25T19:11Z
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The original directory of the files to be restored. This directory is specified when the anti-ransomware protection policy is created, which is the directory to be protected.
+	// The original directory of the restored files. This directory is specified when the anti-ransomware protection policy is created and represents the directory to be protected.
 	//
 	// example:
 	//
@@ -327,11 +327,11 @@ type DescribeRestoreJobsResponseBodyRestoreJobs struct {
 	//
 	// Restore
 	RestoreName *string `json:"RestoreName,omitempty" xml:"RestoreName,omitempty"`
-	// The type of the files to be restored. Valid values:
+	// The type of the restored file. Valid values:
 	//
-	// - **ECS_FILE**: files from Elastic Compute Service (ECS) servers.
+	// - **ECS_FILE**: Files from Elastic Compute Service (ECS) servers.
 	//
-	// - **FILE**: files from on-premises servers.
+	// - **FILE**: Files from local servers.
 	//
 	// example:
 	//
@@ -343,7 +343,7 @@ type DescribeRestoreJobsResponseBodyRestoreJobs struct {
 	//
 	// a3992de83f529b844135fe795d949181735a7d20e0ac8539485c61b7983e618f
 	SnapshotHash *string `json:"SnapshotHash,omitempty" xml:"SnapshotHash,omitempty"`
-	// The ID of the snapshot hash value that stores the backup data when the server data is backed up.
+	// The ID of the snapshot that stores the backup data when the server data is backed up.
 	//
 	// example:
 	//
@@ -361,7 +361,7 @@ type DescribeRestoreJobsResponseBodyRestoreJobs struct {
 	//
 	// ["/home/admin","\\\\servername\\sharename"]
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The ID of the anti-ransomware client that generates the backup data.
+	// The ID of the anti-ransomware client that generated the backup data.
 	//
 	// example:
 	//
@@ -387,11 +387,11 @@ type DescribeRestoreJobsResponseBodyRestoreJobs struct {
 	//
 	// - **PARTIAL_COMPLETE**: The restoration task is partially completed.
 	//
-	// - **CREATED**: The restoration task is created but has not started.
+	// - **CREATED**: The restoration task is created but not started.
 	//
 	// - **EXPIRED**: The restoration task is not updated.
 	//
-	// - **QUEUED**: The restoration task is queued.
+	// - **QUEUED**: The restoration task is queued for startup.
 	//
 	// - **CLIENT_DELETED**: The anti-ransomware client is deleted, and the task failed.
 	//

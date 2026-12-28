@@ -22,7 +22,7 @@ type iDeleteImageEventOperationResponseBody interface {
 }
 
 type DeleteImageEventOperationResponseBody struct {
-	// The status code of the API call.
+	// The status code.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type DeleteImageEventOperationResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *DeleteImageEventOperationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The message returned in the response.
+	// The returned message.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type DeleteImageEventOperationResponseBody struct {
 	//
 	// A3D7C47D-3F11-57BB-90E8-E5C20C61****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call was successful. Valid values:
+	// Indicates whether the API call is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: Successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: Failed.
 	//
 	// example:
 	//

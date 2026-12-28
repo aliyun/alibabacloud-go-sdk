@@ -28,19 +28,19 @@ type iListKspmInstancesRequest interface {
 type ListKspmInstancesRequest struct {
 	// The list of asset type information for Kubernetes assets.
 	CloudAssetTypes []*ListKspmInstancesRequestCloudAssetTypes `json:"CloudAssetTypes,omitempty" xml:"CloudAssetTypes,omitempty" type:"Repeated"`
-	// Specifies the conditions for searching assets. This parameter is in JSON format and is case-sensitive. It includes the following fields:
+	// Sets the conditions for searching assets. This parameter is in JSON format and is case-sensitive. It includes the following fields:
 	//
 	// - **name**: the search field.
 	//
 	// - **value**: the value of the search field.
 	//
-	// - **logicalExp**: the logical relationship between multiple conditions. Valid values:
+	// - **logicalExp**: the logical relationship between multiple search conditions. Valid values:
 	//
-	//     - **OR**: The conditions have an **OR*	- logical relationship.
+	//     - **OR**: The conditions are connected by the OR operator.
 	//
-	//     - **AND**: The conditions have an **AND*	- logical relationship.
+	//     - **AND**: The conditions are connected by the AND operator.
 	//
-	// > You can search by region, instance name, instance ID, alert status, risk status, and tags.
+	// > You can search for assets by region, instance name, instance ID, alert status, risk status, and tag.
 	//
 	// example:
 	//
@@ -52,17 +52,17 @@ type ListKspmInstancesRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies the logical relationship between multiple search conditions. Valid values:
+	// Sets the logical relationship between multiple search conditions. Valid values:
 	//
-	// - **OR**: The search conditions have an **OR*	- logical relationship.
+	// - **OR**: The conditions are connected by the OR operator.
 	//
-	// - **AND**: The search conditions have an **AND*	- logical relationship.
+	// - **AND**: The conditions are connected by the AND operator.
 	//
 	// example:
 	//
 	// OR
 	LogicalExp *string `json:"LogicalExp,omitempty" xml:"LogicalExp,omitempty"`
-	// The maximum number of entries to return on each page in a paged query. Default value: 20.
+	// The maximum number of entries to return on each page for paging in a paged query. Default value: 20.
 	//
 	// example:
 	//
@@ -73,8 +73,15 @@ type ListKspmInstancesRequest struct {
 	// example:
 	//
 	// cn-hangzhou
-	RegionId                   *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the member accounts of the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListKspmInstancesRequest) String() string {
@@ -162,7 +169,7 @@ func (s *ListKspmInstancesRequest) Validate() error {
 }
 
 type ListKspmInstancesRequestCloudAssetTypes struct {
-	// The subtype of the product. The asset type and subtype. Valid values:
+	// The subtype of the asset. Valid values:
 	//
 	// - **0**: Workload
 	//

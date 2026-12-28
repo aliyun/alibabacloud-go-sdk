@@ -16,11 +16,15 @@ type iInstallAegisForLingjunShrinkRequest interface {
 }
 
 type InstallAegisForLingjunShrinkRequest struct {
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The list of UUIDs that uniquely identify the Lingjun bare metal instances.
+	// The list of UUIDs that uniquely identify Lingjun bare metal instances.
 	UuidsShrink *string `json:"Uuids,omitempty" xml:"Uuids,omitempty"`
 }
 

@@ -19,6 +19,8 @@ type iUpdateHoneypotPresetRequest interface {
 	GetMeta() *string
 	SetPresetName(v string) *UpdateHoneypotPresetRequest
 	GetPresetName() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateHoneypotPresetRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type UpdateHoneypotPresetRequest struct {
@@ -38,7 +40,7 @@ type UpdateHoneypotPresetRequest struct {
 	//
 	// f75eddce-e9d3-4a88-af95-b10b6f65xxxx
 	HoneypotPresetId *string `json:"HoneypotPresetId,omitempty" xml:"HoneypotPresetId,omitempty"`
-	// The language of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language type for requests and responses. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -48,13 +50,13 @@ type UpdateHoneypotPresetRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The custom parameters of the honeypot template. The value is a JSON string. It includes the following fields:
+	// The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:
 	//
-	// - **portrait_option**: social tracing
+	// - **portrait_option**: Social tracing
 	//
-	// - **burp**: Burp countermeasure
+	// - **burp**: Burp countermeasures
 	//
-	// - **trojan_git**: Git countermeasure
+	// - **trojan_git**: Git countermeasures
 	//
 	// example:
 	//
@@ -66,6 +68,14 @@ type UpdateHoneypotPresetRequest struct {
 	//
 	// apc_web_python
 	PresetName *string `json:"PresetName,omitempty" xml:"PresetName,omitempty"`
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s UpdateHoneypotPresetRequest) String() string {
@@ -96,6 +106,10 @@ func (s *UpdateHoneypotPresetRequest) GetPresetName() *string {
 	return s.PresetName
 }
 
+func (s *UpdateHoneypotPresetRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateHoneypotPresetRequest) SetHoneypotImageName(v string) *UpdateHoneypotPresetRequest {
 	s.HoneypotImageName = &v
 	return s
@@ -118,6 +132,11 @@ func (s *UpdateHoneypotPresetRequest) SetMeta(v string) *UpdateHoneypotPresetReq
 
 func (s *UpdateHoneypotPresetRequest) SetPresetName(v string) *UpdateHoneypotPresetRequest {
 	s.PresetName = &v
+	return s
+}
+
+func (s *UpdateHoneypotPresetRequest) SetResourceDirectoryAccountId(v int64) *UpdateHoneypotPresetRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

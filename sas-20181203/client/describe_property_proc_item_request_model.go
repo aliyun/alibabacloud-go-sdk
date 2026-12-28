@@ -22,7 +22,7 @@ type iDescribePropertyProcItemRequest interface {
 }
 
 type DescribePropertyProcItemRequest struct {
-	// The current page number for a paging query.
+	// The page number of the current page returned during paging for a paged query.
 	//
 	// example:
 	//
@@ -40,12 +40,19 @@ type DescribePropertyProcItemRequest struct {
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The maximum number of entries to return per page for a paging query.
+	// The maximum number of entries to return per page during paging for a paged query.
 	//
 	// example:
 	//
 	// 10
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 

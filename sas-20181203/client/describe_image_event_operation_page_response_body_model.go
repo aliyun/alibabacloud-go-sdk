@@ -36,17 +36,17 @@ type DescribeImageEventOperationPageResponseBody struct {
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// A3D7C47D-3F11-57BB-90E8-E5C20C61****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: The API call was successful.
+	// - **true**: The request is successful.
 	//
-	// - **false**: The API call failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
@@ -119,7 +119,7 @@ func (s *DescribeImageEventOperationPageResponseBody) Validate() error {
 type DescribeImageEventOperationPageResponseBodyData struct {
 	// The list of alert handling rules.
 	List []*DescribeImageEventOperationPageResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// The paged query parameters.
+	// The query parameter for paging in a paged query.
 	PageInfo *DescribeImageEventOperationPageResponseBodyDataPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
 }
 
@@ -168,33 +168,33 @@ func (s *DescribeImageEventOperationPageResponseBodyData) Validate() error {
 }
 
 type DescribeImageEventOperationPageResponseBodyDataList struct {
-	// The rule conditions in JSON format. Valid keys:
+	// The rule conditions. The value is in JSON format. Valid keys:
 	//
-	// - **condition**: the matching condition.
+	// - **condition**: The matching condition.
 	//
-	// - **type**: the matching type.
+	// - **type**: The matching type.
 	//
-	// - **value**: the matching value.
+	// - **value**: The matching value.
 	//
 	// example:
 	//
 	// [{\"condition\": \"MD5\", \"type\": \"equals\", \"value\": \"0083a31cc0083a31ccf7c10367a6e783e\"}]
 	Conditions *string `json:"Conditions,omitempty" xml:"Conditions,omitempty"`
-	// The keyword of the alert metric.
+	// The keyword of the alert item.
 	//
 	// example:
 	//
 	// PEM
 	EventKey *string `json:"EventKey,omitempty" xml:"EventKey,omitempty"`
-	// The name of the alert metric.
+	// The name of the alert item.
 	//
 	// example:
 	//
 	// PEM
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// The alerting type. Valid values:
+	// The alerting Alarm Metric. Valid values:
 	//
-	// - **sensitiveFile**: sensitive file tampering.
+	// - **sensitiveFile**: Sensitive files.
 	//
 	// example:
 	//
@@ -210,21 +210,21 @@ type DescribeImageEventOperationPageResponseBodyDataList struct {
 	//
 	// example:
 	//
-	// 已检查该告警。
+	// The alert has been checked
 	Note *string `json:"Note,omitempty" xml:"Note,omitempty"`
 	// The operation code. Valid values:
 	//
-	// - **whitelist**: whitelist.
+	// - **whitelist**: Whitelist.
 	//
 	// example:
 	//
 	// whitelist
 	OperationCode *string `json:"OperationCode,omitempty" xml:"OperationCode,omitempty"`
-	// The rule scope in JSON format. Valid keys:
+	// The rule scope. The value is in JSON format. Valid keys:
 	//
-	// - **type**: the scope type.
+	// - **type**: The scope type.
 	//
-	// - **value**: the scope value.
+	// - **value**: The scope value.
 	//
 	// example:
 	//
@@ -232,9 +232,9 @@ type DescribeImageEventOperationPageResponseBodyDataList struct {
 	Scenarios *string `json:"Scenarios,omitempty" xml:"Scenarios,omitempty"`
 	// The source of the alert handling rule. Valid values:
 	//
-	// - **default**: image
+	// - **default**: Image.
 	//
-	// - **agentless**: agentless.
+	// - **agentless**: Agentless.
 	//
 	// example:
 	//
@@ -336,13 +336,13 @@ func (s *DescribeImageEventOperationPageResponseBodyDataList) Validate() error {
 }
 
 type DescribeImageEventOperationPageResponseBodyDataPageInfo struct {
-	// The number of the page to return in a paged query.
+	// The page number of the current page in a paged query with paging.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries to return on each page in a paged query.
+	// The maximum number of entries to return on each page in a paged query with paging.
 	//
 	// example:
 	//

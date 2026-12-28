@@ -84,19 +84,19 @@ func (s *DescribeSyncAssetTaskListResponseBody) Validate() error {
 }
 
 type DescribeSyncAssetTaskListResponseBodyPageInfo struct {
-	// The number of IDC scan tasks on the current page.
+	// The number of IDC scan tasks displayed on the current page.
 	//
 	// example:
 	//
 	// 10
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The current page number during paging in a paged query.
+	// The current page number during paging for a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of IDC scan nodes returned per page in a paged query. Default value: 20, which indicates that 20 configurations for automatically fixable vulnerabilities are displayed on each page during paging.
+	// The number of IDC scan nodes returned per page during paging for a paged query. Default value: 20, which indicates that 20 auto-fixable vulnerability configurations are displayed on each page.
 	//
 	// example:
 	//
@@ -159,7 +159,7 @@ func (s *DescribeSyncAssetTaskListResponseBodyPageInfo) Validate() error {
 }
 
 type DescribeSyncAssetTaskListResponseBodyTaskRecords struct {
-	// The number of assets discovered by the task.
+	// The number of assets discovered by this task.
 	//
 	// example:
 	//
@@ -177,7 +177,7 @@ type DescribeSyncAssetTaskListResponseBodyTaskRecords struct {
 	//
 	// 100
 	ProcessRate *int32 `json:"ProcessRate,omitempty" xml:"ProcessRate,omitempty"`
-	// The ID of the root task.
+	// The root task ID.
 	//
 	// example:
 	//
@@ -189,13 +189,13 @@ type DescribeSyncAssetTaskListResponseBodyTaskRecords struct {
 	//
 	// 1653965680000
 	TaskEndTime *int64 `json:"TaskEndTime,omitempty" xml:"TaskEndTime,omitempty"`
-	// The name of the task.
+	// The task name.
 	//
 	// example:
 	//
 	// IDC_PROBE_SCAN-1.1.1..124-lse_ubuntu_test1
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The actual start timestamp of the task, in milliseconds.
+	// The actual start timestamp of the task. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -219,7 +219,7 @@ type DescribeSyncAssetTaskListResponseBodyTaskRecords struct {
 	//
 	// SUCCESS
 	TaskStatus *string `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
-	// The type of the task. The value is fixed as **IDC_PROBE_SCAN**, which indicates an IDC scan task.
+	// The task type. The value is fixed as **IDC_PROBE_SCAN**, which indicates an IDC scan task.
 	//
 	// example:
 	//

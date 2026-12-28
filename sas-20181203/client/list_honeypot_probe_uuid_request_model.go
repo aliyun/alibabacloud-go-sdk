@@ -20,9 +20,7 @@ type iListHoneypotProbeUuidRequest interface {
 }
 
 type ListHoneypotProbeUuidRequest struct {
-	// The ID of the management node.
-	//
-	// > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
+	// The ID of the control node. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
 	//
 	// example:
 	//
@@ -38,18 +36,20 @@ type ListHoneypotProbeUuidRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The probe type. Valid values:
+	// The type of the probe. Valid values:
 	//
 	// - **host_probe**: host probe
 	//
 	// - **vpc_black_hole_probe**: VPC blackhole probe
 	//
-	// This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400).
+	// This parameter is required. If it is not specified, the service returns InvalidParam (HTTP 400).
 	//
 	// example:
 	//
 	// host_probe
 	ProbeType *string `json:"ProbeType,omitempty" xml:"ProbeType,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

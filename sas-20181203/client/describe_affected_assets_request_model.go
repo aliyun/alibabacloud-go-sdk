@@ -26,27 +26,30 @@ type DescribeAffectedAssetsRequest struct {
 	//
 	// 1
 	Current *string `json:"Current,omitempty" xml:"Current,omitempty"`
-	// The severity level. Separate multiple values with commas (,). Valid values:
+	// The urgency levels. Separate multiple values with commas. Valid values:
 	//
-	// - serious: urgent
+	// - serious: Urgent.
 	//
-	// - suspicious: suspicious
+	// - suspicious: Suspicious.
 	//
-	// - remind: reminder.
+	// - remind: Reminder.
 	//
 	// example:
 	//
 	// serious,suspicious,remind
 	Levels *string `json:"Levels,omitempty" xml:"Levels,omitempty"`
-	// The maximum number of entries per page in a paginated query. Default value: 20. If this parameter is left empty, 20 entries are returned.
-	//
-	// >Do not leave PageSize empty.
+	// Specifies the maximum number of entries to return on each page for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Specify a value for this paging parameter.
 	//
 	// example:
 	//
 	// 10
-	PageSize                   *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeAffectedAssetsRequest) String() string {

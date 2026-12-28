@@ -18,11 +18,11 @@ type iDescribeBinarySecurityPoliciesResponseBody interface {
 }
 
 type DescribeBinarySecurityPoliciesResponseBody struct {
-	// The information about security policies.
+	// The security policy information.
 	BinarySecurityPolicies []*DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies `json:"BinarySecurityPolicies,omitempty" xml:"BinarySecurityPolicies,omitempty" type:"Repeated"`
 	// The pagination information.
 	PageInfo *DescribeBinarySecurityPoliciesResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
@@ -84,35 +84,35 @@ func (s *DescribeBinarySecurityPoliciesResponseBody) Validate() error {
 }
 
 type DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies struct {
-	// The information about clusters.
+	// The cluster information.
 	Clusters []*DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPoliciesClusters `json:"Clusters,omitempty" xml:"Clusters,omitempty" type:"Repeated"`
-	// The name of the policy.
+	// The policy name.
 	//
 	// example:
 	//
 	// logtail
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The content of the policy. The value is in the JSON format. A key supports the following values:
+	// The policy content in JSON format. Valid keys:
 	//
-	// 	- **policyMode**: the type of the policy. Default value: requireAttestor.
+	// - **policyMode**: the policy type. Default value: requireAttestor.
 	//
-	// 	- **requiredAttestors**: the required witnesses.
+	// - **requiredAttestors**: the required attestors.
 	//
 	// example:
 	//
 	// {\"PolicyMode\":\"requireAttestor\",\"RequiredAttestors\":[\"test-xcs-04-11-hhht\"]}
 	Policy map[string]interface{} `json:"Policy,omitempty" xml:"Policy,omitempty"`
-	// The description.
+	// The remark.
 	//
 	// example:
 	//
 	// test
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The status of the policy. Valid values:
+	// The policy status. Valid values:
 	//
-	// 	- **enabled**
+	// - **enabled**: Enabled.
 	//
-	// 	- **disabled**
+	// - **disabled**: Disabled.
 	//
 	// example:
 	//
@@ -187,7 +187,7 @@ func (s *DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies) Valid
 }
 
 type DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPoliciesClusters struct {
-	// The ID of the cluster.
+	// The cluster ID.
 	//
 	// example:
 	//
@@ -228,25 +228,25 @@ func (s *DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPoliciesCluster
 }
 
 type DescribeBinarySecurityPoliciesResponseBodyPageInfo struct {
-	// The number of entries returned on each page.
+	// The total number of entries returned in a paging query.
 	//
 	// example:
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number.
+	// The page number of the current page returned in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries per page.
+	// The maximum number of entries per page returned in a paging query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries returned in a paging query.
 	//
 	// example:
 	//

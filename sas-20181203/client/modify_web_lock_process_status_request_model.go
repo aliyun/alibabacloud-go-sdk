@@ -15,6 +15,8 @@ type iModifyWebLockProcessStatusRequest interface {
 	GetOperateInfo() *string
 	SetProcessPath(v []*string) *ModifyWebLockProcessStatusRequest
 	GetProcessPath() []*string
+	SetResourceDirectoryAccountId(v int64) *ModifyWebLockProcessStatusRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v int32) *ModifyWebLockProcessStatusRequest
 	GetStatus() *int32
 	SetUuid(v string) *ModifyWebLockProcessStatusRequest
@@ -22,17 +24,17 @@ type iModifyWebLockProcessStatusRequest interface {
 }
 
 type ModifyWebLockProcessStatusRequest struct {
-	// The identity is simultaneous processing of servers that have the same process. Valid values:
+	// Specifies whether to simultaneously process servers that run the same process. Valid values:
 	//
-	// - **0**: Do not use simultaneous processing.
+	// - **0**: No.
 	//
-	// - **1**: Use simultaneous processing.
+	// - **1**: Yes.
 	//
 	// example:
 	//
 	// 1
 	DealAll *int32 `json:"DealAll,omitempty" xml:"DealAll,omitempty"`
-	// The operation parameters for batch setting the tamper-proofing process status. The value is in JSON format.
+	// The operation parameters passed when you set the status of tamper-proofing processes in batches. The parameters are passed in JSON format.
 	//
 	// example:
 	//
@@ -40,6 +42,14 @@ type ModifyWebLockProcessStatusRequest struct {
 	OperateInfo *string `json:"OperateInfo,omitempty" xml:"OperateInfo,omitempty"`
 	// The list of process paths.
 	ProcessPath []*string `json:"ProcessPath,omitempty" xml:"ProcessPath,omitempty" type:"Repeated"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The status of the tamper-proofing process. Valid values:
 	//
 	// - **0**: Remove from the whitelist.
@@ -50,7 +60,7 @@ type ModifyWebLockProcessStatusRequest struct {
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The UUID of the server for which you want to set the tamper-proofing process status.
+	// The UUID of the server for which you want to set the tamper-proofing process status. This parameter is required. If this parameter is not provided, the service returns HTTP 400, error code -101, and the error message "illegal parameter, param is uuid".
 	//
 	// example:
 	//
@@ -78,6 +88,10 @@ func (s *ModifyWebLockProcessStatusRequest) GetProcessPath() []*string {
 	return s.ProcessPath
 }
 
+func (s *ModifyWebLockProcessStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyWebLockProcessStatusRequest) GetStatus() *int32 {
 	return s.Status
 }
@@ -98,6 +112,11 @@ func (s *ModifyWebLockProcessStatusRequest) SetOperateInfo(v string) *ModifyWebL
 
 func (s *ModifyWebLockProcessStatusRequest) SetProcessPath(v []*string) *ModifyWebLockProcessStatusRequest {
 	s.ProcessPath = v
+	return s
+}
+
+func (s *ModifyWebLockProcessStatusRequest) SetResourceDirectoryAccountId(v int64) *ModifyWebLockProcessStatusRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

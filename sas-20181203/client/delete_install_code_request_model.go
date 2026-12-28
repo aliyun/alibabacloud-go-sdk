@@ -25,8 +25,15 @@ type DeleteInstallCodeRequest struct {
 	// example:
 	//
 	// 1q****
-	CaptchaCode                *string `json:"CaptchaCode,omitempty" xml:"CaptchaCode,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	CaptchaCode *string `json:"CaptchaCode,omitempty" xml:"CaptchaCode,omitempty"`
+	// The ID of the member accounts in the resource folder. The member account is an Alibaba Cloud account.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteInstallCodeRequest) String() string {

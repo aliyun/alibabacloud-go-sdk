@@ -26,7 +26,7 @@ type iListHoneypotResponseBody interface {
 }
 
 type ListHoneypotResponseBody struct {
-	// The result code. A value of **200*	- indicates success, and other values indicate failure. You can use this field to identify the cause of the failure.
+	// The status code. A value of **200*	- indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListHoneypotResponseBody struct {
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
 	// The list of honeypots.
 	List []*ListHoneypotResponseBodyList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// The error message.
+	// The detailed information about the error code.
 	//
 	// example:
 	//
@@ -54,11 +54,11 @@ type ListHoneypotResponseBody struct {
 	//
 	// C80AFF1F-CC20-502C-A4D4-F5433E529B69
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call is successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: The API call is successful.
+	// - **true**: The request is successful.
 	//
-	// - **false**: The API call failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
@@ -198,7 +198,7 @@ type ListHoneypotResponseBodyList struct {
 	//
 	// c94eff5b-ea48-4805-8b7f-e04d3509b117
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The ID of the custom honeypot parameter.
+	// The ID of the custom parameter for the honeypot.
 	//
 	// example:
 	//
@@ -302,19 +302,19 @@ func (s *ListHoneypotResponseBodyList) Validate() error {
 }
 
 type ListHoneypotResponseBodyPageInfo struct {
-	// The number of entries on the current page.
+	// The number of entries returned on the current page.
 	//
 	// example:
 	//
 	// 2
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page when paging is used.
+	// The page number of the current page in paging queries.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries to return on each page when paging is used.
+	// The maximum number of entries to return on each page in paging queries.
 	//
 	// example:
 	//

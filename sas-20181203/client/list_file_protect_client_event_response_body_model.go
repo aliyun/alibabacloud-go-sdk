@@ -128,7 +128,7 @@ type ListFileProtectClientEventResponseBodyEventList struct {
 	//
 	// 1694576692000
 	HandleTime *int64 `json:"HandleTime,omitempty" xml:"HandleTime,omitempty"`
-	// The ID of the event.
+	// The event ID.
 	//
 	// example:
 	//
@@ -168,13 +168,13 @@ type ListFileProtectClientEventResponseBodyEventList struct {
 	//
 	// - **RENAME**: File rename.
 	//
-	// - **CHOWN**: Change of file owner and group.
+	// - **CHOWN**: File owner and group change.
 	//
 	// example:
 	//
 	// DELETE
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	// The type of the operating system. Valid values:
+	// The operating system type. Valid values:
 	//
 	// - **windows**: Windows.
 	//
@@ -190,7 +190,7 @@ type ListFileProtectClientEventResponseBodyEventList struct {
 	//
 	// c:/*Unity*
 	ProcPath *string `json:"ProcPath,omitempty" xml:"ProcPath,omitempty"`
-	// The permissions of the process.
+	// The process permissions.
 	//
 	// example:
 	//
@@ -208,7 +208,7 @@ type ListFileProtectClientEventResponseBodyEventList struct {
 	//
 	// test
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The action of the rule. Valid values:
+	// The rule action. Valid values:
 	//
 	// - **block**: Block.
 	//
@@ -224,7 +224,7 @@ type ListFileProtectClientEventResponseBodyEventList struct {
 	//
 	// test-rule-1
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The status of the event. Valid values:
+	// The event status. Valid values:
 	//
 	// - 0: Unhandled.
 	//

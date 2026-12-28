@@ -20,12 +20,19 @@ type iDeleteBackupSnapshotRequest interface {
 }
 
 type DeleteBackupSnapshotRequest struct {
-	// The backup regions.
+	// The list of backup regions.
 	BackupRegionIdList []*string `json:"BackupRegionIdList,omitempty" xml:"BackupRegionIdList,omitempty" type:"Repeated"`
-	// The backup snapshots.
-	BackupSnapshotList         []*DeleteBackupSnapshotRequestBackupSnapshotList `json:"BackupSnapshotList,omitempty" xml:"BackupSnapshotList,omitempty" type:"Repeated"`
-	ResourceDirectoryAccountId *int64                                           `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// Specifies whether to retain the latest snapshot. Valid values:
+	// The list of backup snapshots.
+	BackupSnapshotList []*DeleteBackupSnapshotRequestBackupSnapshotList `json:"BackupSnapshotList,omitempty" xml:"BackupSnapshotList,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// Specifies whether to retain the latest snapshot.
 	//
 	// - **true**: Yes.
 	//
@@ -97,7 +104,7 @@ func (s *DeleteBackupSnapshotRequest) Validate() error {
 type DeleteBackupSnapshotRequestBackupSnapshotList struct {
 	// The ID of the backup client.
 	//
-	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
+	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query this parameter.
 	//
 	// This parameter is required.
 	//
@@ -115,11 +122,11 @@ type DeleteBackupSnapshotRequestBackupSnapshotList struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The region of the Security Center instance. Valid values:
 	//
-	// - **cn-hangzhou**: China (Hangzhou)
+	// - **cn-hangzhou**: Hangzhou
 	//
 	// - **ap-southeast-1**: Singapore
 	//
-	// - **cn-beijing**: China (Beijing)
+	// - **cn-beijing**: Beijing
 	//
 	// This parameter is required.
 	//
@@ -127,9 +134,9 @@ type DeleteBackupSnapshotRequestBackupSnapshotList struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the snapshot to delete.
+	// The ID of the snapshot to be deleted.
 	//
-	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
+	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query this parameter.
 	//
 	// This parameter is required.
 	//
@@ -139,13 +146,13 @@ type DeleteBackupSnapshotRequestBackupSnapshotList struct {
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
 	// The type of the data source. Valid values:
 	//
-	// - **ECS_FILE**: backup snapshots of ECS files.
+	// - **ECS_FILE**: backup snapshots of ECS files
 	//
-	// - **OSS**: backup snapshots of Alibaba Cloud OSS.
+	// - **OSS**: backup snapshots of Alibaba Cloud OSS
 	//
-	// - **NAS**: backup snapshots of Alibaba Cloud NAS.
+	// - **NAS**: backup snapshots of Alibaba Cloud NAS
 	//
-	// - **OTS_TABLE**: backup snapshots of Alibaba Cloud Tablestore.
+	// - **OTS_TABLE**: backup snapshots of Alibaba Cloud Tablestore
 	//
 	// This parameter is required.
 	//
@@ -155,7 +162,7 @@ type DeleteBackupSnapshotRequestBackupSnapshotList struct {
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
 	// The ID of the backup vault for the restoration task.
 	//
-	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
+	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query this parameter.
 	//
 	// This parameter is required.
 	//

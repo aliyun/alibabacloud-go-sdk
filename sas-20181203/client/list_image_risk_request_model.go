@@ -32,13 +32,15 @@ type ListImageRiskRequest struct {
 	//
 	// e****
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The ID of the container cluster to query. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the value of this parameter.
+	// The ID of the container cluster to query.
+	//
+	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to retrieve the value of this parameter.
 	//
 	// example:
 	//
 	// c80f79959fd724a888e1187779b13****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The page number of the current page in a paging query.
+	// The page number of the current page when paging in a paged query.
 	//
 	// example:
 	//
@@ -56,12 +58,16 @@ type ListImageRiskRequest struct {
 	//
 	// kube-sy****
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The maximum number of entries to return on each page in a paging query. Default value: 20.
+	// The maximum number of entries to return on each page when paging in a paged query. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve the value of this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

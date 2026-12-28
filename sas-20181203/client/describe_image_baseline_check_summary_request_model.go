@@ -32,50 +32,57 @@ type iDescribeImageBaselineCheckSummaryRequest interface {
 type DescribeImageBaselineCheckSummaryRequest struct {
 	// The ID of the container cluster to query.
 	//
-	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
 	// c60b77fe62093480db6164a3c2fa5****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The query condition of the baseline.
+	// The query condition for baselines.
 	//
 	// example:
 	//
 	// Unauthorized access
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
-	// The query type of the baselines to query. Valid values:
+	// The query type for the baselines to query. Valid values:
 	//
 	// - **BaselineNameAlias**: baseline name
 	//
-	// - **BaselineClassAlias**: baseline category.
+	// - **BaselineClassAlias**: baseline category
 	//
 	// example:
 	//
 	// BaselineNameAlias
 	CriteriaType *string `json:"CriteriaType,omitempty" xml:"CriteriaType,omitempty"`
-	// The page number to display from the returned results. Minimum value: **1**. Default value: **1**, which indicates that the first page is displayed.
+	// The page number of the page to return. Pages start from page **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The language type for requests and responses. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries per page in a paged query. Default value: **20**.
+	// The maximum number of entries to return on each page during paging in a paged query. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The risk level of the baselines to query. Separate multiple levels with commas (,). Valid values:
 	//
@@ -83,13 +90,13 @@ type DescribeImageBaselineCheckSummaryRequest struct {
 	//
 	// - **medium**: medium risk
 	//
-	// - **low**: low risk.
+	// - **low**: low risk
 	//
 	// example:
 	//
 	// high
 	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
-	// The collection of scan ranges.
+	// The scan ranges.
 	ScanRange []*string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty" type:"Repeated"`
 }
 

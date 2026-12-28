@@ -26,17 +26,17 @@ type iDescribeImageRepoDetailListRequest interface {
 }
 
 type DescribeImageRepoDetailListRequest struct {
-	// Specifies the conditions for searching assets. This parameter is in JSON format and includes the following fields:
+	// Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:
 	//
-	// - **name**: The search field.
+	// - **name**: the search criterion.
 	//
-	// - **value**: The value of the search field.
+	// - **value**: the value of the search criterion.
 	//
-	// - **logicalExp**: The logical relationship among multiple search field values. Valid values:
+	// - **logicalExp**: the logical relationship among multiple search criterion values. Valid values:
 	//
-	//     - **OR**: Indicates an OR relationship among multiple search field values.
+	//     - **OR**: The logical relationship among multiple search criterion values is **OR**.
 	//
-	//     - **AND**: Indicates an AND relationship among multiple search field values.
+	//     - **AND**: The logical relationship among multiple search criterion values is **AND**.
 	//
 	// > You can call the [DescribeImageRepoCriteria](~~DescribeImageRepoCriteria~~) operation to query the supported search conditions.
 	//
@@ -44,30 +44,37 @@ type DescribeImageRepoDetailListRequest struct {
 	//
 	// [{"name":"vulStatus","value":"YES","logicalExp":"AND"}]
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
-	// The page number of the page to return. Default value: **1**.
+	// The number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies the logical relationship among multiple search conditions. Valid values:
+	// Sets the logical relationship among multiple search conditions. Valid values:
 	//
-	// - **OR**: Indicates an OR relationship among multiple search conditions.
+	// - **OR**: The logical relationship among multiple conditions is **OR**.
 	//
-	// - **AND**: Indicates an AND relationship among multiple search conditions.
+	// - **AND**: The logical relationship among multiple conditions is **AND**.
 	//
 	// example:
 	//
 	// OR
 	LogicalExp *string `json:"LogicalExp,omitempty" xml:"LogicalExp,omitempty"`
-	// The maximum number of entries to return on each page in paging. The default number of entries per page is 20. If this parameter is left empty, 20 entries are returned by default.
+	// The maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
 	//
-	// > Specify a value for this parameter.
+	// > Do not leave PageSize empty.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The sort field. Valid values: HAS_RISK_IMAGE_COUNT, VUL_COUNT, and HC_COUNT. If this parameter is not specified, the repositories are sorted in descending order of repository name.
 	//
@@ -75,7 +82,7 @@ type DescribeImageRepoDetailListRequest struct {
 	//
 	// HAS_RISK_IMAGE_COUNT
 	SortField *string `json:"SortField,omitempty" xml:"SortField,omitempty"`
-	// The sort order. Valid values: ASC and DESC. Default value: DESC when SortField is specified.
+	// The sort order. Valid values: ASC and DESC. If SortField is specified, the default value is DESC.
 	//
 	// example:
 	//

@@ -36,7 +36,9 @@ type ModifyBinarySecurityPolicyRequest struct {
 	//
 	// [{\"Namespaces\":[\"default\"],\"ClusterId\":\"c9f5b93a8da8f4341b77***********\"},{\"Namespaces\":[\"default\"],\"ClusterId\":\"cc12429dbb8f644f690b0***********\"}]
 	Clusters *string `json:"Clusters,omitempty" xml:"Clusters,omitempty"`
-	// The policy name. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
+	// The policy name.
+	//
+	// This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400).
 	//
 	// example:
 	//
@@ -54,12 +56,18 @@ type ModifyBinarySecurityPolicyRequest struct {
 	//
 	// {\"PolicyMode\":\"requireAttestor\",\"RequiredAttestors\":[\"test-xcs-04-11-****\"]}
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
-	// The remark. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
+	// The remark.
+	//
+	// This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400).
 	//
 	// example:
 	//
 	// Remark
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
@@ -77,7 +85,7 @@ type ModifyBinarySecurityPolicyRequest struct {
 	//
 	// - **disabled**: disables the mitigation policies.
 	//
-	// This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
+	// This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400).
 	//
 	// example:
 	//

@@ -30,20 +30,27 @@ type GetServerlessAuthSummaryRequest struct {
 	//
 	// - **RunD**
 	//
-	// - **ECI**.
+	// - **ECI**
 	//
 	// example:
 	//
 	// RunD
-	MachineType                *string `json:"MachineType,omitempty" xml:"MachineType,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	MachineType *string `json:"MachineType,omitempty" xml:"MachineType,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The cloud service to which the resource belongs. Valid values:
 	//
 	// - **ASK**
 	//
 	// - **SAE**
 	//
-	// - **ACS**.
+	// - **ACS**
 	//
 	// example:
 	//

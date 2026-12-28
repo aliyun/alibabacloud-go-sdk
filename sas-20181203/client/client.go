@@ -2737,7 +2737,7 @@ func (client *Client) BindAuthToMachine(request *BindAuthToMachineRequest) (_res
 
 // Summary:
 //
-// Connects servers to a proxy server. After you create a cluster and deploy the proxy server, you can add servers as clients to the proxy cluster. This enables the servers to connect to Security Center through the proxy for protection.
+// Connects servers to a proxy server. After you create a cluster and deploy the proxy server, you can add servers as clients to the proxy cluster to protect the servers by using Security Center through the proxy.
 //
 // @param request - BindHybridProxyRequest
 //
@@ -2785,7 +2785,7 @@ func (client *Client) BindHybridProxyWithOptions(request *BindHybridProxyRequest
 
 // Summary:
 //
-// Connects servers to a proxy server. After you create a cluster and deploy the proxy server, you can add servers as clients to the proxy cluster. This enables the servers to connect to Security Center through the proxy for protection.
+// Connects servers to a proxy server. After you create a cluster and deploy the proxy server, you can add servers as clients to the proxy cluster to protect the servers by using Security Center through the proxy.
 //
 // @param request - BindHybridProxyRequest
 //
@@ -3625,7 +3625,7 @@ func (client *Client) CheckTrialFixCount(request *CheckTrialFixCountRequest) (_r
 
 // Summary:
 //
-// Checks whether the user has Elastic Compute Service (ECS) assets.
+// Checks whether the user has ECS assets.
 //
 // @param request - CheckUserHasEcsRequest
 //
@@ -3673,7 +3673,7 @@ func (client *Client) CheckUserHasEcsWithOptions(request *CheckUserHasEcsRequest
 
 // Summary:
 //
-// Checks whether the user has Elastic Compute Service (ECS) assets.
+// Checks whether the user has ECS assets.
 //
 // @param request - CheckUserHasEcsRequest
 //
@@ -5651,33 +5651,33 @@ func (client *Client) CreateFileDeepAnalyze(request *CreateFileDeepAnalyzeReques
 
 // Summary:
 //
-// Pushes a file to the cloud for detection.
+// Submits a file to the cloud for detection.
 //
 // Description:
 //
-// This operation pushes a file to the cloud for detection.
+// This operation submits a file to the cloud for detection.
 //
 // ### File upload methods
 //
-// File upload methods support pre-upload and download URLs.
+// You can upload a file in advance or provide a download URL.
 //
-// If you use the pre-upload method, confirm that the file is successfully uploaded before you invoke this operation. For more information about the file upload method, refer to the CreateFileDetectUploadUrl operation.
+// If you upload a file in advance, confirm that the file is successfully uploaded before you invoke this operation. For more information about how to upload a file, see the CreateFileDetectUploadUrl operation.
 //
-// If you use the download URL method, pass a download URL that supports public network access by using the DownloadUrl parameter.
+// If you provide a download URL, specify a download URL that supports public network access in the DownloadUrl parameter.
 //
 // ### Unique file identifier
 //
-// All file detection-related operations include the HashKey parameter, which indicates the unique identifier of the file to be detected and is used to query the detection result.
+// All file detection operations include the HashKey parameter, which specifies the unique identifier of the file to be detected. You can use this identifier to query the detection results.
 //
-// Calculate the HashKey before you call the operation. Only the MD5 or SHA-256 hash of the complete file content is supported.
+// Calculate the HashKey value before you call the operation. Only the MD5 or SHA-256 hash value of the complete file content is supported.
 //
-// You can calculate the MD5 or SHA-256 hash of the file content by performing the following steps:
+// You can calculate the MD5 or SHA-256 hash value of the file content by performing the following steps:
 //
-// 1. Use the MD5 or SHA-256 algorithm to encrypt the data and generate a 128-bit or 256-bit hash value. Available tool libraries include the MessageDigest tool in Java and the hashlib library in Python.
+// 1. Use the MD5 or SHA-256 algorithm to encrypt the data and generate a 128-bit or 256-bit hash value. You can use existing tool libraries such as the MessageDigest tool in Java or the hashlib library in Python.
 //
-// 2. Encode the generated hash value into a hexadecimal string. Available tool libraries include the Codec tool in Java and the hex function in Python. Make sure that the final generated string is a combination of digits and lowercase English letters. An MD5 hash is 32 characters long, and a SHA-256 hash is 64 characters long.
+// 2. Encode the generated hash value into a hexadecimal string. You can use existing tool libraries such as the Codec tool in Java or the hex function in Python. Make sure that the final string consists of digits and lowercase letters. An MD5 hash value contains 32 characters, and a SHA-256 hash value contains 64 characters.
 //
-// Note: The push and query operations for a single detection task must use the same HashKey. Otherwise, the detection cannot be pushed and the result cannot be queried correctly.
+// Note: You must use the same HashKey value for the submission and query operations of a single detection task. Otherwise, the file cannot be submitted for detection and the detection results cannot be queried.
 //
 // @param request - CreateFileDetectRequest
 //
@@ -5753,33 +5753,33 @@ func (client *Client) CreateFileDetectWithOptions(request *CreateFileDetectReque
 
 // Summary:
 //
-// Pushes a file to the cloud for detection.
+// Submits a file to the cloud for detection.
 //
 // Description:
 //
-// This operation pushes a file to the cloud for detection.
+// This operation submits a file to the cloud for detection.
 //
 // ### File upload methods
 //
-// File upload methods support pre-upload and download URLs.
+// You can upload a file in advance or provide a download URL.
 //
-// If you use the pre-upload method, confirm that the file is successfully uploaded before you invoke this operation. For more information about the file upload method, refer to the CreateFileDetectUploadUrl operation.
+// If you upload a file in advance, confirm that the file is successfully uploaded before you invoke this operation. For more information about how to upload a file, see the CreateFileDetectUploadUrl operation.
 //
-// If you use the download URL method, pass a download URL that supports public network access by using the DownloadUrl parameter.
+// If you provide a download URL, specify a download URL that supports public network access in the DownloadUrl parameter.
 //
 // ### Unique file identifier
 //
-// All file detection-related operations include the HashKey parameter, which indicates the unique identifier of the file to be detected and is used to query the detection result.
+// All file detection operations include the HashKey parameter, which specifies the unique identifier of the file to be detected. You can use this identifier to query the detection results.
 //
-// Calculate the HashKey before you call the operation. Only the MD5 or SHA-256 hash of the complete file content is supported.
+// Calculate the HashKey value before you call the operation. Only the MD5 or SHA-256 hash value of the complete file content is supported.
 //
-// You can calculate the MD5 or SHA-256 hash of the file content by performing the following steps:
+// You can calculate the MD5 or SHA-256 hash value of the file content by performing the following steps:
 //
-// 1. Use the MD5 or SHA-256 algorithm to encrypt the data and generate a 128-bit or 256-bit hash value. Available tool libraries include the MessageDigest tool in Java and the hashlib library in Python.
+// 1. Use the MD5 or SHA-256 algorithm to encrypt the data and generate a 128-bit or 256-bit hash value. You can use existing tool libraries such as the MessageDigest tool in Java or the hashlib library in Python.
 //
-// 2. Encode the generated hash value into a hexadecimal string. Available tool libraries include the Codec tool in Java and the hex function in Python. Make sure that the final generated string is a combination of digits and lowercase English letters. An MD5 hash is 32 characters long, and a SHA-256 hash is 64 characters long.
+// 2. Encode the generated hash value into a hexadecimal string. You can use existing tool libraries such as the Codec tool in Java or the hex function in Python. Make sure that the final string consists of digits and lowercase letters. An MD5 hash value contains 32 characters, and a SHA-256 hash value contains 64 characters.
 //
-// Note: The push and query operations for a single detection task must use the same HashKey. Otherwise, the detection cannot be pushed and the result cannot be queried correctly.
+// Note: You must use the same HashKey value for the submission and query operations of a single detection task. Otherwise, the file cannot be submitted for detection and the detection results cannot be queried.
 //
 // @param request - CreateFileDetectRequest
 //
@@ -6437,7 +6437,7 @@ func (client *Client) CreateHoneypot(request *CreateHoneypotRequest) (_result *C
 //
 // Description:
 //
-// Before you create a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.
+// Before creating a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.
 //
 // @param request - CreateHoneypotNodeRequest
 //
@@ -6501,7 +6501,7 @@ func (client *Client) CreateHoneypotNodeWithOptions(request *CreateHoneypotNodeR
 //
 // Description:
 //
-// Before you create a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.
+// Before creating a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.
 //
 // @param request - CreateHoneypotNodeRequest
 //
@@ -7925,7 +7925,7 @@ func (client *Client) CreateOrUpdateAutoTagRule(request *CreateOrUpdateAutoTagRu
 
 // Summary:
 //
-// Creates or modifies a DingTalk chatbot that sends notifications.
+// Creates or modifies DingTalk chatbot notification configurations.
 //
 // @param request - CreateOrUpdateDingTalkRequest
 //
@@ -7997,7 +7997,7 @@ func (client *Client) CreateOrUpdateDingTalkWithOptions(request *CreateOrUpdateD
 
 // Summary:
 //
-// Creates or modifies a DingTalk chatbot that sends notifications.
+// Creates or modifies DingTalk chatbot notification configurations.
 //
 // @param request - CreateOrUpdateDingTalkRequest
 //
@@ -8983,15 +8983,15 @@ func (client *Client) CreateSuspEventNote(request *CreateSuspEventNoteRequest) (
 
 // Summary:
 //
-// Creates a database ransomware mitigation policy.
+// Creates a database anti-ransomware policy.
 //
 // Description:
 //
-// Before you call this operation, you can choose one of the following paths:
+// Before calling this operation, choose one of the following methods:
 //
-// - If DatabaseAddByUser is not set to true, you must first install the Security Center agent on the ECS instance, call StartDiscoverDatabaseTask to initiate database discovery, and then call DescribeUniBackupDatabase to confirm that the target database has been discovered.
+// - If DatabaseAddByUser is not set to true, install the Security Center agent on the ECS instance, call StartDiscoverDatabaseTask to initiate database discovery, and then call DescribeUniBackupDatabase to verify that the target database is discovered.
 //
-// - If DatabaseAddByUser is set to true, you can manually register the database.
+// - If DatabaseAddByUser is set to true, manually register the database.
 //
 // @param tmpReq - CreateUniBackupPolicyRequest
 //
@@ -9093,15 +9093,15 @@ func (client *Client) CreateUniBackupPolicyWithOptions(tmpReq *CreateUniBackupPo
 
 // Summary:
 //
-// Creates a database ransomware mitigation policy.
+// Creates a database anti-ransomware policy.
 //
 // Description:
 //
-// Before you call this operation, you can choose one of the following paths:
+// Before calling this operation, choose one of the following methods:
 //
-// - If DatabaseAddByUser is not set to true, you must first install the Security Center agent on the ECS instance, call StartDiscoverDatabaseTask to initiate database discovery, and then call DescribeUniBackupDatabase to confirm that the target database has been discovered.
+// - If DatabaseAddByUser is not set to true, install the Security Center agent on the ECS instance, call StartDiscoverDatabaseTask to initiate database discovery, and then call DescribeUniBackupDatabase to verify that the target database is discovered.
 //
-// - If DatabaseAddByUser is set to true, you can manually register the database.
+// - If DatabaseAddByUser is set to true, manually register the database.
 //
 // @param request - CreateUniBackupPolicyRequest
 //
@@ -9119,7 +9119,7 @@ func (client *Client) CreateUniBackupPolicy(request *CreateUniBackupPolicyReques
 
 // Summary:
 //
-// Creates a database anti-ransomware recovery task.
+// Creates a database anti-ransomware restoration task.
 //
 // @param request - CreateUniRestorePlanRequest
 //
@@ -9191,7 +9191,7 @@ func (client *Client) CreateUniRestorePlanWithOptions(request *CreateUniRestoreP
 
 // Summary:
 //
-// Creates a database anti-ransomware recovery task.
+// Creates a database anti-ransomware restoration task.
 //
 // @param request - CreateUniRestorePlanRequest
 //
@@ -9361,7 +9361,7 @@ func (client *Client) CreateUserClaw(request *CreateUserClawRequest) (_result *C
 
 // Summary:
 //
-// Saves the risk level settings for baseline checks of a user.
+// Saves the risk level settings for user baseline checks.
 //
 // @param request - CreateUserSettingRequest
 //
@@ -9413,7 +9413,7 @@ func (client *Client) CreateUserSettingWithOptions(request *CreateUserSettingReq
 
 // Summary:
 //
-// Saves the risk level settings for baseline checks of a user.
+// Saves the risk level settings for user baseline checks.
 //
 // @param request - CreateUserSettingRequest
 //
@@ -9918,7 +9918,7 @@ func (client *Client) DeleteAttestor(request *DeleteAttestorRequest) (_result *D
 
 // Summary:
 //
-// Deletes a rule in the system configuration, feature settings, multi-cloud configuration management, or asset management rule features of Security Center.
+// Deletes an asset auto-tagging rule by using the system configuration, feature settings, multi-cloud configuration management, and asset management rule features of Security Center.
 //
 // @param request - DeleteAutoTagRulesRequest
 //
@@ -9966,7 +9966,7 @@ func (client *Client) DeleteAutoTagRulesWithOptions(request *DeleteAutoTagRulesR
 
 // Summary:
 //
-// Deletes a rule in the system configuration, feature settings, multi-cloud configuration management, or asset management rule features of Security Center.
+// Deletes an asset auto-tagging rule by using the system configuration, feature settings, multi-cloud configuration management, and asset management rule features of Security Center.
 //
 // @param request - DeleteAutoTagRulesRequest
 //
@@ -10840,7 +10840,7 @@ func (client *Client) DeleteContainerPluginRule(request *DeleteContainerPluginRu
 
 // Summary:
 //
-// Deletes the blocking records for specific IP addresses on one or more user-defined servers.
+// Deletes the blocking records of specific IP addresses on one or more custom servers.
 //
 // @param request - DeleteCustomBlockRecordRequest
 //
@@ -10892,7 +10892,7 @@ func (client *Client) DeleteCustomBlockRecordWithOptions(request *DeleteCustomBl
 
 // Summary:
 //
-// Deletes the blocking records for specific IP addresses on one or more user-defined servers.
+// Deletes the blocking records of specific IP addresses on one or more custom servers.
 //
 // @param request - DeleteCustomBlockRecordRequest
 //
@@ -11750,7 +11750,7 @@ func (client *Client) DeleteHoneypotProbe(request *DeleteHoneypotProbeRequest) (
 
 // Summary:
 //
-// Deletes the probe service.
+// Deletes a probe service.
 //
 // @param request - DeleteHoneypotProbeBindRequest
 //
@@ -11806,7 +11806,7 @@ func (client *Client) DeleteHoneypotProbeBindWithOptions(request *DeleteHoneypot
 
 // Summary:
 //
-// Deletes the probe service.
+// Deletes a probe service.
 //
 // @param request - DeleteHoneypotProbeBindRequest
 //
@@ -12364,7 +12364,7 @@ func (client *Client) DeleteInterceptionTarget(request *DeleteInterceptionTarget
 
 // Summary:
 //
-// Deletes Kubernetes access information.
+// Deletes the Kubernetes access information.
 //
 // @param request - DeleteK8sAccessInfoRequest
 //
@@ -12428,7 +12428,7 @@ func (client *Client) DeleteK8sAccessInfoWithOptions(request *DeleteK8sAccessInf
 
 // Summary:
 //
-// Deletes Kubernetes access information.
+// Deletes the Kubernetes access information.
 //
 // @param request - DeleteK8sAccessInfoRequest
 //
@@ -12652,11 +12652,13 @@ func (client *Client) DeleteMaliciousNote(request *DeleteMaliciousNoteRequest) (
 
 // Summary:
 //
-// Deletes a Security Center monitoring account from the multi-account security management feature.
+// Deletes a Security Center monitoring account from the multi-account management feature.
 //
 // Description:
 //
-// To call this operation, you must use the management account of the resource directory or the delegated administrator account of Security Center. Before you use this operation for the first time, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory. The account to be deleted must already exist in the resource directory. You can call ListAccountsInResourceDirectory to query member accounts.
+// Use the management account of a resource directory or a delegated administrator account of Security Center to call this operation.
+//
+// Before using this operation for the first time, call the EnableServiceAccessResourceDirectory operation to enable the multi-account management feature. The account to be deleted must already exist in the resource directory. You can call the ListAccountsInResourceDirectory operation to query member accounts.
 //
 // @param request - DeleteMonitorAccountRequest
 //
@@ -12704,11 +12706,13 @@ func (client *Client) DeleteMonitorAccountWithOptions(request *DeleteMonitorAcco
 
 // Summary:
 //
-// Deletes a Security Center monitoring account from the multi-account security management feature.
+// Deletes a Security Center monitoring account from the multi-account management feature.
 //
 // Description:
 //
-// To call this operation, you must use the management account of the resource directory or the delegated administrator account of Security Center. Before you use this operation for the first time, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory. The account to be deleted must already exist in the resource directory. You can call ListAccountsInResourceDirectory to query member accounts.
+// Use the management account of a resource directory or a delegated administrator account of Security Center to call this operation.
+//
+// Before using this operation for the first time, call the EnableServiceAccessResourceDirectory operation to enable the multi-account management feature. The account to be deleted must already exist in the resource directory. You can call the ListAccountsInResourceDirectory operation to query member accounts.
 //
 // @param request - DeleteMonitorAccountRequest
 //
@@ -13411,11 +13415,11 @@ func (client *Client) DeleteSuspEventNode(request *DeleteSuspEventNodeRequest) (
 
 // Summary:
 //
-// Deletes custom labels bound to assets.
+// Deletes the custom tags bound to assets.
 //
 // Description:
 //
-// Asset labels are classified into asset importance labels and custom labels. When you call this operation, only custom labels bound to assets can be deleted. Asset importance labels cannot be deleted.
+// Asset tags are categorized into importance tags and custom tags. This operation only deletes custom tags bound to assets and does not support deleting importance tags.
 //
 // @param request - DeleteTagWithUuidRequest
 //
@@ -13463,11 +13467,11 @@ func (client *Client) DeleteTagWithUuidWithOptions(request *DeleteTagWithUuidReq
 
 // Summary:
 //
-// Deletes custom labels bound to assets.
+// Deletes the custom tags bound to assets.
 //
 // Description:
 //
-// Asset labels are classified into asset importance labels and custom labels. When you call this operation, only custom labels bound to assets can be deleted. Asset importance labels cannot be deleted.
+// Asset tags are categorized into importance tags and custom tags. This operation only deletes custom tags bound to assets and does not support deleting importance tags.
 //
 // @param request - DeleteTagWithUuidRequest
 //
@@ -13555,7 +13559,7 @@ func (client *Client) DeleteUniBackupPolicy(request *DeleteUniBackupPolicyReques
 
 // Summary:
 //
-// Deletes an intelligent behavior analytics process.
+// Deletes intelligent behavior analytics processes.
 //
 // @param request - DeleteUnknownThreatDetectProcessRequest
 //
@@ -13603,7 +13607,7 @@ func (client *Client) DeleteUnknownThreatDetectProcessWithOptions(request *Delet
 
 // Summary:
 //
-// Deletes an intelligent behavior analytics process.
+// Deletes intelligent behavior analytics processes.
 //
 // @param request - DeleteUnknownThreatDetectProcessRequest
 //
@@ -13815,7 +13819,7 @@ func (client *Client) DeleteVpcHoneyPot(request *DeleteVpcHoneyPotRequest) (_res
 
 // Summary:
 //
-// Deletes the auto-repair configurations for vulnerabilities in the task center in batches.
+// Deletes multiple auto-repair configurations for vulnerabilities in the task center.
 //
 // @param request - DeleteVulAutoRepairConfigRequest
 //
@@ -13871,7 +13875,7 @@ func (client *Client) DeleteVulAutoRepairConfigWithOptions(request *DeleteVulAut
 
 // Summary:
 //
-// Deletes the auto-repair configurations for vulnerabilities in the task center in batches.
+// Deletes multiple auto-repair configurations for vulnerabilities in the task center.
 //
 // @param request - DeleteVulAutoRepairConfigRequest
 //
@@ -14169,7 +14173,7 @@ func (client *Client) DescribeAccesskeyLeakList(request *DescribeAccesskeyLeakLi
 
 // Summary:
 //
-// Queries the list of affected assets from virus defense check results.
+// Queries the list of affected user assets in the virus defense check results.
 //
 // @param request - DescribeAffectedAssetsRequest
 //
@@ -14225,7 +14229,7 @@ func (client *Client) DescribeAffectedAssetsWithOptions(request *DescribeAffecte
 
 // Summary:
 //
-// Queries the list of affected assets from virus defense check results.
+// Queries the list of affected user assets in the virus defense check results.
 //
 // @param request - DescribeAffectedAssetsRequest
 //
@@ -14243,7 +14247,7 @@ func (client *Client) DescribeAffectedAssets(request *DescribeAffectedAssetsRequ
 
 // Summary:
 //
-// Queries the details of malicious files in an image.
+// Queries the details of malicious files in images.
 //
 // @param request - DescribeAffectedMaliciousFileImagesRequest
 //
@@ -14371,7 +14375,7 @@ func (client *Client) DescribeAffectedMaliciousFileImagesWithOptions(request *De
 
 // Summary:
 //
-// Queries the details of malicious files in an image.
+// Queries the details of malicious files in images.
 //
 // @param request - DescribeAffectedMaliciousFileImagesRequest
 //
@@ -14836,7 +14840,7 @@ func (client *Client) DescribeAllEntity(request *DescribeAllEntityRequest) (_res
 
 // Summary:
 //
-// Queries information about all server groups.
+// Queries the information of all server groups.
 //
 // @param request - DescribeAllGroupsRequest
 //
@@ -14880,7 +14884,7 @@ func (client *Client) DescribeAllGroupsWithOptions(request *DescribeAllGroupsReq
 
 // Summary:
 //
-// Queries information about all server groups.
+// Queries the information of all server groups.
 //
 // @param request - DescribeAllGroupsRequest
 //
@@ -15483,7 +15487,7 @@ func (client *Client) DescribeAssetSummary(request *DescribeAssetSummaryRequest)
 
 // Summary:
 //
-// Queries the number of Java processes in assets by using the Asset Fingerprints feature of Security Center.
+// Queries the number of Java processes on assets by using the Asset Fingerprints feature of Security Center.
 //
 // @param request - DescribeAssetsScaProcessNumRequest
 //
@@ -15535,7 +15539,7 @@ func (client *Client) DescribeAssetsScaProcessNumWithOptions(request *DescribeAs
 
 // Summary:
 //
-// Queries the number of Java processes in assets by using the Asset Fingerprints feature of Security Center.
+// Queries the number of Java processes on assets by using the Asset Fingerprints feature of Security Center.
 //
 // @param request - DescribeAssetsScaProcessNumRequest
 //
@@ -16092,7 +16096,7 @@ func (client *Client) DescribeAutoFixVulList(request *DescribeAutoFixVulListRequ
 
 // Summary:
 //
-// Retrieves the list of exported security alert archive data.
+// Retrieves the list of export tasks for archived security alert data.
 //
 // @param request - DescribeBackUpExportInfoRequest
 //
@@ -16152,7 +16156,7 @@ func (client *Client) DescribeBackUpExportInfoWithOptions(request *DescribeBackU
 
 // Summary:
 //
-// Retrieves the list of exported security alert archive data.
+// Retrieves the list of export tasks for archived security alert data.
 //
 // @param request - DescribeBackUpExportInfoRequest
 //
@@ -16334,7 +16338,7 @@ func (client *Client) DescribeBackupFiles(request *DescribeBackupFilesRequest) (
 
 // Summary:
 //
-// Queries the backup status of servers associated with an anti-ransomware backup policy.
+// Queries the server backup status of an anti-ransomware backup policy.
 //
 // @param request - DescribeBackupMachineStatusRequest
 //
@@ -16390,7 +16394,7 @@ func (client *Client) DescribeBackupMachineStatusWithOptions(request *DescribeBa
 
 // Summary:
 //
-// Queries the backup status of servers associated with an anti-ransomware backup policy.
+// Queries the server backup status of an anti-ransomware backup policy.
 //
 // @param request - DescribeBackupMachineStatusRequest
 //
@@ -16408,7 +16412,7 @@ func (client *Client) DescribeBackupMachineStatus(request *DescribeBackupMachine
 
 // Summary:
 //
-// Queries anti-ransomware mitigation policies.
+// Queries the anti-ransomware mitigation policy.
 //
 // @param request - DescribeBackupPoliciesRequest
 //
@@ -16472,7 +16476,7 @@ func (client *Client) DescribeBackupPoliciesWithOptions(request *DescribeBackupP
 
 // Summary:
 //
-// Queries anti-ransomware mitigation policies.
+// Queries the anti-ransomware mitigation policy.
 //
 // @param request - DescribeBackupPoliciesRequest
 //
@@ -16782,7 +16786,7 @@ func (client *Client) DescribeBinarySecurityPolicy(request *DescribeBinarySecuri
 
 // Summary:
 //
-// Queries the records of IP addresses blocked by the anti-brute-force policy. These records represent successful blocks based on the anti-brute-force policy configured by the user.
+// Queries the records of IP addresses blocked by the prevention policy for brute-force attacks, which represent successful interceptions based on user-configured policies.
 //
 // @param request - DescribeBruteForceRecordsRequest
 //
@@ -16854,7 +16858,7 @@ func (client *Client) DescribeBruteForceRecordsWithOptions(request *DescribeBrut
 
 // Summary:
 //
-// Queries the records of IP addresses blocked by the anti-brute-force policy. These records represent successful blocks based on the anti-brute-force policy configured by the user.
+// Queries the records of IP addresses blocked by the prevention policy for brute-force attacks, which represent successful interceptions based on user-configured policies.
 //
 // @param request - DescribeBruteForceRecordsRequest
 //
@@ -16872,7 +16876,7 @@ func (client *Client) DescribeBruteForceRecords(request *DescribeBruteForceRecor
 
 // Summary:
 //
-// Queries the statistics of IP address blocking policies that are used to defend against brute-force attacks and trigger alerts.
+// Queries the statistics information on the IP blocking policy against brute-force attacks in security alerting.
 //
 // @param request - DescribeBruteForceSummaryRequest
 //
@@ -16924,7 +16928,7 @@ func (client *Client) DescribeBruteForceSummaryWithOptions(request *DescribeBrut
 
 // Summary:
 //
-// Queries the statistics of IP address blocking policies that are used to defend against brute-force attacks and trigger alerts.
+// Queries the statistics information on the IP blocking policy against brute-force attacks in security alerting.
 //
 // @param request - DescribeBruteForceSummaryRequest
 //
@@ -17416,7 +17420,7 @@ func (client *Client) DescribeChartList(request *DescribeChartListRequest) (_res
 
 // Summary:
 //
-// Queries the number of high-risk weak password risks that exist in your assets.
+// Queries the number of high-risk weak password risks in your assets.
 //
 // @param request - DescribeCheckEcsWarningsRequest
 //
@@ -17464,7 +17468,7 @@ func (client *Client) DescribeCheckEcsWarningsWithOptions(request *DescribeCheck
 
 // Summary:
 //
-// Queries the number of high-risk weak password risks that exist in your assets.
+// Queries the number of high-risk weak password risks in your assets.
 //
 // @param request - DescribeCheckEcsWarningsRequest
 //
@@ -18227,7 +18231,7 @@ func (client *Client) DescribeClientConfStrategy(request *DescribeClientConfStra
 
 // Summary:
 //
-// Retrieves the category list of client issue diagnostics.
+// Retrieves the list of categories for client issue diagnostics.
 //
 // @param request - DescribeClientProblemTypeRequest
 //
@@ -18271,7 +18275,7 @@ func (client *Client) DescribeClientProblemTypeWithOptions(request *DescribeClie
 
 // Summary:
 //
-// Retrieves the category list of client issue diagnostics.
+// Retrieves the list of categories for client issue diagnostics.
 //
 // @param request - DescribeClientProblemTypeRequest
 //
@@ -19292,7 +19296,7 @@ func (client *Client) DescribeCommonOverallConfig(request *DescribeCommonOverall
 
 // Summary:
 //
-// Queries the configuration of defense switches.
+// Queries the configurations of protection switches.
 //
 // @param request - DescribeCommonOverallConfigListRequest
 //
@@ -19344,7 +19348,7 @@ func (client *Client) DescribeCommonOverallConfigListWithOptions(request *Descri
 
 // Summary:
 //
-// Queries the configuration of defense switches.
+// Queries the configurations of protection switches.
 //
 // @param request - DescribeCommonOverallConfigListRequest
 //
@@ -19498,7 +19502,7 @@ func (client *Client) DescribeCommonTargetResultList(request *DescribeCommonTarg
 
 // Summary:
 //
-// Queries the necessity information for fixing vulnerabilities that you follow.
+// Queries the remediation necessity of vulnerabilities of concern.
 //
 // @param request - DescribeConcernNecessityRequest
 //
@@ -19542,7 +19546,7 @@ func (client *Client) DescribeConcernNecessityWithOptions(request *DescribeConce
 
 // Summary:
 //
-// Queries the necessity information for fixing vulnerabilities that you follow.
+// Queries the remediation necessity of vulnerabilities of concern.
 //
 // @param request - DescribeConcernNecessityRequest
 //
@@ -19774,7 +19778,7 @@ func (client *Client) DescribeContainerFieldStatistics(request *DescribeContaine
 
 // Summary:
 //
-// Queries the details of container properties.
+// Queries the details of container attributes.
 //
 // @param request - DescribeContainerGroupedFieldDetailRequest
 //
@@ -19826,7 +19830,7 @@ func (client *Client) DescribeContainerGroupedFieldDetailWithOptions(request *De
 
 // Summary:
 //
-// Queries the details of container properties.
+// Queries the details of container attributes.
 //
 // @param request - DescribeContainerGroupedFieldDetailRequest
 //
@@ -20152,7 +20156,7 @@ func (client *Client) DescribeContainerServiceK8sClusterNamespaces(request *Desc
 
 // Summary:
 //
-// Queries a list of Container Service for Kubernetes (ACK) clusters.
+// Queries Kubernetes clusters.
 //
 // @param request - DescribeContainerServiceK8sClustersRequest
 //
@@ -20204,7 +20208,7 @@ func (client *Client) DescribeContainerServiceK8sClustersWithOptions(request *De
 
 // Summary:
 //
-// Queries a list of Container Service for Kubernetes (ACK) clusters.
+// Queries Kubernetes clusters.
 //
 // @param request - DescribeContainerServiceK8sClustersRequest
 //
@@ -20296,7 +20300,7 @@ func (client *Client) DescribeContainerStatistics(request *DescribeContainerStat
 
 // Summary:
 //
-// Retrieves the details of container assets by using an attribute.
+// Retrieves the container values based on the container column name.
 //
 // @param request - DescribeContainerTagsRequest
 //
@@ -20368,7 +20372,7 @@ func (client *Client) DescribeContainerTagsWithOptions(request *DescribeContaine
 
 // Summary:
 //
-// Retrieves the details of container assets by using an attribute.
+// Retrieves the container values based on the container column name.
 //
 // @param request - DescribeContainerTagsRequest
 //
@@ -20670,7 +20674,7 @@ func (client *Client) DescribeCustomBlockInstances(request *DescribeCustomBlockI
 
 // Summary:
 //
-// Queries interception records for IP addresses blocked due to brute-force attacks on one or more servers.
+// Queries the blocking records of brute-force attacks for blocked IP addresses defined on one or more servers.
 //
 // @param request - DescribeCustomBlockRecordsRequest
 //
@@ -20734,7 +20738,7 @@ func (client *Client) DescribeCustomBlockRecordsWithOptions(request *DescribeCus
 
 // Summary:
 //
-// Queries interception records for IP addresses blocked due to brute-force attacks on one or more servers.
+// Queries the blocking records of brute-force attacks for blocked IP addresses defined on one or more servers.
 //
 // @param request - DescribeCustomBlockRecordsRequest
 //
@@ -21044,7 +21048,7 @@ func (client *Client) DescribeCustomizedDictUploadInfo(request *DescribeCustomiz
 
 // Summary:
 //
-// Queries the target machines included in a custom policy.
+// Queries the target servers included in a custom policy.
 //
 // @param request - DescribeCustomizedStrategyTargetsRequest
 //
@@ -21092,7 +21096,7 @@ func (client *Client) DescribeCustomizedStrategyTargetsWithOptions(request *Desc
 
 // Summary:
 //
-// Queries the target machines included in a custom policy.
+// Queries the target servers included in a custom policy.
 //
 // @param request - DescribeCustomizedStrategyTargetsRequest
 //
@@ -21110,7 +21114,7 @@ func (client *Client) DescribeCustomizedStrategyTargets(request *DescribeCustomi
 
 // Summary:
 //
-// Queries the list of general-purpose scheduled nodes, including image scan, emergency vulnerability scanning, and virus scan nodes.
+// Queries the list of general scheduled tasks, including image scans, emergency vulnerability scanning, and virus scanning.
 //
 // @param request - DescribeCycleTaskListRequest
 //
@@ -21170,7 +21174,7 @@ func (client *Client) DescribeCycleTaskListWithOptions(request *DescribeCycleTas
 
 // Summary:
 //
-// Queries the list of general-purpose scheduled nodes, including image scan, emergency vulnerability scanning, and virus scan nodes.
+// Queries the list of general scheduled tasks, including image scans, emergency vulnerability scanning, and virus scanning.
 //
 // @param request - DescribeCycleTaskListRequest
 //
@@ -21188,7 +21192,7 @@ func (client *Client) DescribeCycleTaskList(request *DescribeCycleTaskListReques
 
 // Summary:
 //
-// Queries the data sources for DingTalk alert configurations. You can configure the scope of DingTalk alert notifications based on the data sources.
+// Queries the data sources for DingTalk alert configurations. You can use these data sources to configure the scope of DingTalk alert notifications.
 //
 // @param request - DescribeDataSourceRequest
 //
@@ -21244,7 +21248,7 @@ func (client *Client) DescribeDataSourceWithOptions(request *DescribeDataSourceR
 
 // Summary:
 //
-// Queries the data sources for DingTalk alert configurations. You can configure the scope of DingTalk alert notifications based on the data sources.
+// Queries the data sources for DingTalk alert configurations. You can use these data sources to configure the scope of DingTalk alert notifications.
 //
 // @param request - DescribeDataSourceRequest
 //
@@ -21262,7 +21266,7 @@ func (client *Client) DescribeDataSource(request *DescribeDataSourceRequest) (_r
 
 // Summary:
 //
-// Retrieves the keywords used to generate custom dictionaries for custom weak passwords.
+// Retrieves the keywords used to generate a custom dictionary for custom weak passwords.
 //
 // @param request - DescribeDefaultKeyInfoRequest
 //
@@ -21310,7 +21314,7 @@ func (client *Client) DescribeDefaultKeyInfoWithOptions(request *DescribeDefault
 
 // Summary:
 //
-// Retrieves the keywords used to generate custom dictionaries for custom weak passwords.
+// Retrieves the keywords used to generate a custom dictionary for custom weak passwords.
 //
 // @param request - DescribeDefaultKeyInfoRequest
 //
@@ -21690,7 +21694,7 @@ func (client *Client) DescribeDomainList(request *DescribeDomainListRequest) (_r
 
 // Summary:
 //
-// Queries security alert data from a website security report.
+// Queries the security alert data for website security reports.
 //
 // @param request - DescribeDomainSecureAlarmListRequest
 //
@@ -21746,7 +21750,7 @@ func (client *Client) DescribeDomainSecureAlarmListWithOptions(request *Describe
 
 // Summary:
 //
-// Queries security alert data from a website security report.
+// Queries the security alert data for website security reports.
 //
 // @param request - DescribeDomainSecureAlarmListRequest
 //
@@ -23398,7 +23402,7 @@ func (client *Client) DescribeFrontVulPatchList(request *DescribeFrontVulPatchLi
 
 // Summary:
 //
-// Queries the investigation and tracing graph of a Cloud Workload Protection Platform (CWPP) alert event to visually investigate and reconstruct the cyberattack process.
+// Queries the investigation and tracing graph for Cloud Workload Protection Platform (CWPP) alert events to visually investigate and reconstruct the cyberattack process.
 //
 // @param request - DescribeGraph4InvestigationOnlineRequest
 //
@@ -23462,7 +23466,7 @@ func (client *Client) DescribeGraph4InvestigationOnlineWithOptions(request *Desc
 
 // Summary:
 //
-// Queries the investigation and tracing graph of a Cloud Workload Protection Platform (CWPP) alert event to visually investigate and reconstruct the cyberattack process.
+// Queries the investigation and tracing graph for Cloud Workload Protection Platform (CWPP) alert events to visually investigate and reconstruct the cyberattack process.
 //
 // @param request - DescribeGraph4InvestigationOnlineRequest
 //
@@ -24434,7 +24438,7 @@ func (client *Client) DescribeHybridProxyLinkedClientList(request *DescribeHybri
 
 // Summary:
 //
-// Queries the list of proxy nodes that have been deployed in a specified proxy cluster by paging.
+// Queries the list of proxy nodes that have a deployment in a specified proxy cluster through paging in a paged query.
 //
 // @param request - DescribeHybridProxyListRequest
 //
@@ -24490,7 +24494,7 @@ func (client *Client) DescribeHybridProxyListWithOptions(request *DescribeHybrid
 
 // Summary:
 //
-// Queries the list of proxy nodes that have been deployed in a specified proxy cluster by paging.
+// Queries the list of proxy nodes that have a deployment in a specified proxy cluster through paging in a paged query.
 //
 // @param request - DescribeHybridProxyListRequest
 //
@@ -24574,7 +24578,7 @@ func (client *Client) DescribeHybridProxyPolicy(request *DescribeHybridProxyPoli
 
 // Summary:
 //
-// Queries the fuzzy match search conditions for asset properties that can be displayed when you query IDC assets discovered by scanning.
+// Queries the fuzzy match query conditions for asset properties that can be displayed when querying scanned IDC data center assets.
 //
 // @param request - DescribeIdcAssetCriteriaRequest
 //
@@ -24626,7 +24630,7 @@ func (client *Client) DescribeIdcAssetCriteriaWithOptions(request *DescribeIdcAs
 
 // Summary:
 //
-// Queries the fuzzy match search conditions for asset properties that can be displayed when you query IDC assets discovered by scanning.
+// Queries the fuzzy match query conditions for asset properties that can be displayed when querying scanned IDC data center assets.
 //
 // @param request - DescribeIdcAssetCriteriaRequest
 //
@@ -24992,7 +24996,7 @@ func (client *Client) DescribeImageBaselineCheckResult(request *DescribeImageBas
 
 // Summary:
 //
-// Queries the image baseline check list of image security scans.
+// Queries the image baseline check list for image security scans.
 //
 // @param request - DescribeImageBaselineCheckSummaryRequest
 //
@@ -25068,7 +25072,7 @@ func (client *Client) DescribeImageBaselineCheckSummaryWithOptions(request *Desc
 
 // Summary:
 //
-// Queries the image baseline check list of image security scans.
+// Queries the image baseline check list for image security scans.
 //
 // @param request - DescribeImageBaselineCheckSummaryRequest
 //
@@ -25160,7 +25164,7 @@ func (client *Client) DescribeImageBaselineDetail(request *DescribeImageBaseline
 
 // Summary:
 //
-// Queries the list of baseline check results by image.
+// Queries the baseline check results based on an image.
 //
 // @param request - DescribeImageBaselineItemListRequest
 //
@@ -25240,7 +25244,7 @@ func (client *Client) DescribeImageBaselineItemListWithOptions(request *Describe
 
 // Summary:
 //
-// Queries the list of baseline check results by image.
+// Queries the baseline check results based on an image.
 //
 // @param request - DescribeImageBaselineItemListRequest
 //
@@ -25418,7 +25422,7 @@ func (client *Client) DescribeImageBuildRiskByKey(request *DescribeImageBuildRis
 
 // Summary:
 //
-// Queries the summary of image build risks by using paging.
+// Queries the summary of image build risks by using paging in a paged query.
 //
 // @param request - DescribeImageBuildRiskListRequest
 //
@@ -25486,7 +25490,7 @@ func (client *Client) DescribeImageBuildRiskListWithOptions(request *DescribeIma
 
 // Summary:
 //
-// Queries the summary of image build risks by using paging.
+// Queries the summary of image build risks by using paging in a paged query.
 //
 // @param request - DescribeImageBuildRiskListRequest
 //
@@ -25644,7 +25648,7 @@ func (client *Client) DescribeImageEventOperationCondition(request *DescribeImag
 
 // Summary:
 //
-// Queries alerting handling rules by using paging.
+// Performs a paged query to retrieve the list of alerting handling rules with paging.
 //
 // @param request - DescribeImageEventOperationPageRequest
 //
@@ -25720,7 +25724,7 @@ func (client *Client) DescribeImageEventOperationPageWithOptions(request *Descri
 
 // Summary:
 //
-// Queries alerting handling rules by using paging.
+// Performs a paged query to retrieve the list of alerting handling rules with paging.
 //
 // @param request - DescribeImageEventOperationPageRequest
 //
@@ -26196,7 +26200,7 @@ func (client *Client) DescribeImageInstances(request *DescribeImageInstancesRequ
 
 // Summary:
 //
-// Queries the most recent image scan task.
+// Queries the most recent scan task for an image.
 //
 // @param request - DescribeImageLatestScanTaskRequest
 //
@@ -26244,7 +26248,7 @@ func (client *Client) DescribeImageLatestScanTaskWithOptions(request *DescribeIm
 
 // Summary:
 //
-// Queries the most recent image scan task.
+// Queries the most recent scan task for an image.
 //
 // @param request - DescribeImageLatestScanTaskRequest
 //
@@ -26738,7 +26742,7 @@ func (client *Client) DescribeImageRepoCriteria(request *DescribeImageRepoCriter
 
 // Summary:
 //
-// Retrieves a list of image repositories.
+// Queries a list of image repositories.
 //
 // @param request - DescribeImageRepoDetailListRequest
 //
@@ -26806,7 +26810,7 @@ func (client *Client) DescribeImageRepoDetailListWithOptions(request *DescribeIm
 
 // Summary:
 //
-// Retrieves a list of image repositories.
+// Queries a list of image repositories.
 //
 // @param request - DescribeImageRepoDetailListRequest
 //
@@ -29169,7 +29173,7 @@ func (client *Client) DescribeNsasSuspEventType(request *DescribeNsasSuspEventTy
 
 // Summary:
 //
-// Retrieves the information about offline servers.
+// Queries the information about offline servers.
 //
 // @param request - DescribeOfflineMachinesRequest
 //
@@ -29245,7 +29249,7 @@ func (client *Client) DescribeOfflineMachinesWithOptions(request *DescribeOfflin
 
 // Summary:
 //
-// Retrieves the information about offline servers.
+// Queries the information about offline servers.
 //
 // @param request - DescribeOfflineMachinesRequest
 //
@@ -29357,7 +29361,7 @@ func (client *Client) DescribeOnceTask(request *DescribeOnceTaskRequest) (_resul
 
 // Summary:
 //
-// Queries the details of subtasks for a one-time scan task result, including image scanning and image asset synchronization.
+// Retrieves the details of subtasks for a one-time scan task result, including image scanning and image asset synchronization.
 //
 // @param request - DescribeOnceTaskLeafRecordPageRequest
 //
@@ -29437,7 +29441,7 @@ func (client *Client) DescribeOnceTaskLeafRecordPageWithOptions(request *Describ
 
 // Summary:
 //
-// Queries the details of subtasks for a one-time scan task result, including image scanning and image asset synchronization.
+// Retrieves the details of subtasks for a one-time scan task result, including image scanning and image asset synchronization.
 //
 // @param request - DescribeOnceTaskLeafRecordPageRequest
 //
@@ -29939,7 +29943,7 @@ func (client *Client) DescribePropertyPortDetail(request *DescribePropertyPortDe
 
 // Summary:
 //
-// Retrieves all port information.
+// Retrieves information about all ports.
 //
 // @param request - DescribePropertyPortItemRequest
 //
@@ -29999,7 +30003,7 @@ func (client *Client) DescribePropertyPortItemWithOptions(request *DescribePrope
 
 // Summary:
 //
-// Retrieves all port information.
+// Retrieves information about all ports.
 //
 // @param request - DescribePropertyPortItemRequest
 //
@@ -30359,7 +30363,7 @@ func (client *Client) DescribePropertyScaDetail(request *DescribePropertyScaDeta
 
 // Summary:
 //
-// Queries the middleware list of Asset Fingerprints.
+// Queries the middleware list in Asset Fingerprints.
 //
 // @param request - DescribePropertyScaItemRequest
 //
@@ -30431,7 +30435,7 @@ func (client *Client) DescribePropertyScaItemWithOptions(request *DescribeProper
 
 // Summary:
 //
-// Queries the middleware list of Asset Fingerprints.
+// Queries the middleware list in Asset Fingerprints.
 //
 // @param request - DescribePropertyScaItemRequest
 //
@@ -30449,7 +30453,7 @@ func (client *Client) DescribePropertyScaItem(request *DescribePropertyScaItemRe
 
 // Summary:
 //
-// Queries the list of Java processes collected by the Asset Fingerprints feature of Security Center for your assets.
+// Queries the list of Java processes collected by the Asset Fingerprints feature of Security Center from your assets.
 //
 // @param request - DescribePropertyScaProcessDetailRequest
 //
@@ -30521,7 +30525,7 @@ func (client *Client) DescribePropertyScaProcessDetailWithOptions(request *Descr
 
 // Summary:
 //
-// Queries the list of Java processes collected by the Asset Fingerprints feature of Security Center for your assets.
+// Queries the list of Java processes collected by the Asset Fingerprints feature of Security Center from your assets.
 //
 // @param request - DescribePropertyScaProcessDetailRequest
 //
@@ -30539,7 +30543,7 @@ func (client *Client) DescribePropertyScaProcessDetail(request *DescribeProperty
 
 // Summary:
 //
-// Queries the configurations of scheduled tasks of asset fingerprint collection.
+// Queries the configuration of scheduled tasks for Asset Fingerprints.
 //
 // @param request - DescribePropertyScheduleConfigRequest
 //
@@ -30587,7 +30591,7 @@ func (client *Client) DescribePropertyScheduleConfigWithOptions(request *Describ
 
 // Summary:
 //
-// Queries the configurations of scheduled tasks of asset fingerprint collection.
+// Queries the configuration of scheduled tasks for Asset Fingerprints.
 //
 // @param request - DescribePropertyScheduleConfigRequest
 //
@@ -30863,11 +30867,11 @@ func (client *Client) DescribePropertyTypeScaItem(request *DescribePropertyTypeS
 
 // Summary:
 //
-// Retrieves the statistics information on the top 5 ports, processes, software, accounts, or middleware that appear most frequently in assets by using the Asset Fingerprints feature.
+// Queries the statistics information of the top 5 ports, processes, software, accounts, or middleware that appear most frequently in assets by using the Asset Fingerprints feature.
 //
 // Description:
 //
-// Only users of Security Center Enterprise Edition or Ultimate Edition can call this API operation.
+// Only users of Security Center Enterprise Edition or Ultimate Edition can call this operation.
 //
 // @param request - DescribePropertyUsageTopRequest
 //
@@ -30915,11 +30919,11 @@ func (client *Client) DescribePropertyUsageTopWithOptions(request *DescribePrope
 
 // Summary:
 //
-// Retrieves the statistics information on the top 5 ports, processes, software, accounts, or middleware that appear most frequently in assets by using the Asset Fingerprints feature.
+// Queries the statistics information of the top 5 ports, processes, software, accounts, or middleware that appear most frequently in assets by using the Asset Fingerprints feature.
 //
 // Description:
 //
-// Only users of Security Center Enterprise Edition or Ultimate Edition can call this API operation.
+// Only users of Security Center Enterprise Edition or Ultimate Edition can call this operation.
 //
 // @param request - DescribePropertyUsageTopRequest
 //
@@ -31043,7 +31047,7 @@ func (client *Client) DescribePropertyUserDetail(request *DescribePropertyUserDe
 
 // Summary:
 //
-// Retrieves the account information of an asset.
+// Retrieves the account information of assets.
 //
 // @param request - DescribePropertyUserItemRequest
 //
@@ -31103,7 +31107,7 @@ func (client *Client) DescribePropertyUserItemWithOptions(request *DescribePrope
 
 // Summary:
 //
-// Retrieves the account information of an asset.
+// Retrieves the account information of assets.
 //
 // @param request - DescribePropertyUserItemRequest
 //
@@ -31401,7 +31405,7 @@ func (client *Client) DescribeReportExport(request *DescribeReportExportRequest)
 
 // Summary:
 //
-// Queries the status of report contacts by using the system configuration and security report feature of Security Center.
+// Queries the status of report contacts for the security report feature in Security Center.
 //
 // @param request - DescribeReportRecipientStatusRequest
 //
@@ -31457,7 +31461,7 @@ func (client *Client) DescribeReportRecipientStatusWithOptions(request *Describe
 
 // Summary:
 //
-// Queries the status of report contacts by using the system configuration and security report feature of Security Center.
+// Queries the status of report contacts for the security report feature in Security Center.
 //
 // @param request - DescribeReportRecipientStatusRequest
 //
@@ -32406,7 +32410,7 @@ func (client *Client) DescribeSasLeftCondition(request *DescribeSasLeftCondition
 
 // Summary:
 //
-// Queries the status list of O&M plug-ins.
+// Queries the O&M plug-in status list.
 //
 // @param request - DescribeSasPmAgentListRequest
 //
@@ -32454,7 +32458,7 @@ func (client *Client) DescribeSasPmAgentListWithOptions(request *DescribeSasPmAg
 
 // Summary:
 //
-// Queries the status list of O&M plug-ins.
+// Queries the O&M plug-in status list.
 //
 // @param request - DescribeSasPmAgentListRequest
 //
@@ -32538,7 +32542,7 @@ func (client *Client) DescribeScanTaskProgress(request *DescribeScanTaskProgress
 
 // Summary:
 //
-// Queries the statistics of virus detection tasks.
+// Queries the node statistics information for virus detection.
 //
 // @param request - DescribeScanTaskStatisticsRequest
 //
@@ -32586,7 +32590,7 @@ func (client *Client) DescribeScanTaskStatisticsWithOptions(request *DescribeSca
 
 // Summary:
 //
-// Queries the statistics of virus detection tasks.
+// Queries the node statistics information for virus detection.
 //
 // @param request - DescribeScanTaskStatisticsRequest
 //
@@ -32999,7 +33003,7 @@ func (client *Client) DescribeSecurityEventMarkMissList(request *DescribeSecurit
 
 // Summary:
 //
-// Queries a list of alerting events that share the same IP rule or Alarm Metric as a specified alerting event when batch processing (that is, simultaneous processing of identical alerting) is selected.
+// Queries the list of alert events that share the same IP rule or alert type as a specified alert event when you select batch processing (that is, simultaneous processing of identical alerts).
 //
 // @param request - DescribeSecurityEventOperationStatusRequest
 //
@@ -33059,7 +33063,7 @@ func (client *Client) DescribeSecurityEventOperationStatusWithOptions(request *D
 
 // Summary:
 //
-// Queries a list of alerting events that share the same IP rule or Alarm Metric as a specified alerting event when batch processing (that is, simultaneous processing of identical alerting) is selected.
+// Queries the list of alert events that share the same IP rule or alert type as a specified alert event when you select batch processing (that is, simultaneous processing of identical alerts).
 //
 // @param request - DescribeSecurityEventOperationStatusRequest
 //
@@ -33077,7 +33081,7 @@ func (client *Client) DescribeSecurityEventOperationStatus(request *DescribeSecu
 
 // Summary:
 //
-// Queries the list of operations that you can perform on an alert event.
+// Queries the list of operations available for handling alert events.
 //
 // @param request - DescribeSecurityEventOperationsRequest
 //
@@ -33137,7 +33141,7 @@ func (client *Client) DescribeSecurityEventOperationsWithOptions(request *Descri
 
 // Summary:
 //
-// Queries the list of operations that you can perform on an alert event.
+// Queries the list of operations available for handling alert events.
 //
 // @param request - DescribeSecurityEventOperationsRequest
 //
@@ -33155,7 +33159,7 @@ func (client *Client) DescribeSecurityEventOperations(request *DescribeSecurityE
 
 // Summary:
 //
-// Queries the statistical values of each security check item and the daily statistical values in the trend chart of security check items.
+// Queries the statistics of each security check item and the daily statistics in the trend chart of security check items.
 //
 // @param request - DescribeSecurityStatInfoRequest
 //
@@ -33207,7 +33211,7 @@ func (client *Client) DescribeSecurityStatInfoWithOptions(request *DescribeSecur
 
 // Summary:
 //
-// Queries the statistical values of each security check item and the daily statistical values in the trend chart of security check items.
+// Queries the statistics of each security check item and the daily statistics in the trend chart of security check items.
 //
 // @param request - DescribeSecurityStatInfoRequest
 //
@@ -33225,7 +33229,7 @@ func (client *Client) DescribeSecurityStatInfo(request *DescribeSecurityStatInfo
 
 // Summary:
 //
-// Queries whether the service-linked role for Security Center is created.
+// Queries whether you have created the service-linked role for Security Center.
 //
 // @param request - DescribeServiceLinkedRoleStatusRequest
 //
@@ -33273,7 +33277,7 @@ func (client *Client) DescribeServiceLinkedRoleStatusWithOptions(request *Descri
 
 // Summary:
 //
-// Queries whether the service-linked role for Security Center is created.
+// Queries whether you have created the service-linked role for Security Center.
 //
 // @param request - DescribeServiceLinkedRoleStatusRequest
 //
@@ -33451,7 +33455,7 @@ func (client *Client) DescribeSimilarSecurityEvents(request *DescribeSimilarSecu
 
 // Summary:
 //
-// Queries the backup snapshots that are created for anti-ransomware.
+// Queries the information about anti-ransomware backup snapshots.
 //
 // @param request - DescribeSnapshotsRequest
 //
@@ -33531,7 +33535,7 @@ func (client *Client) DescribeSnapshotsWithOptions(request *DescribeSnapshotsReq
 
 // Summary:
 //
-// Queries the backup snapshots that are created for anti-ransomware.
+// Queries the information about anti-ransomware backup snapshots.
 //
 // @param request - DescribeSnapshotsRequest
 //
@@ -34347,7 +34351,7 @@ func (client *Client) DescribeStrategyExecDetail(request *DescribeStrategyExecDe
 
 // Summary:
 //
-// Queries the information about the assets to which a baseline check policy is applied.
+// Queries the information about the assets to which the baseline check policy is applied.
 //
 // @param request - DescribeStrategyTargetRequest
 //
@@ -34399,7 +34403,7 @@ func (client *Client) DescribeStrategyTargetWithOptions(request *DescribeStrateg
 
 // Summary:
 //
-// Queries the information about the assets to which a baseline check policy is applied.
+// Queries the information about the assets to which the baseline check policy is applied.
 //
 // @param request - DescribeStrategyTargetRequest
 //
@@ -34475,7 +34479,7 @@ func (client *Client) DescribeStrictEventName(request *DescribeStrictEventNameRe
 
 // Summary:
 //
-// Queries the security information about your assets. The information includes the security score and the numbers of protected and unprotected assets.
+// Queries the security score, the number of protected assets, and the number of unprotected assets.
 //
 // @param request - DescribeSummaryInfoRequest
 //
@@ -34523,7 +34527,7 @@ func (client *Client) DescribeSummaryInfoWithOptions(request *DescribeSummaryInf
 
 // Summary:
 //
-// Queries the security information about your assets. The information includes the security score and the numbers of protected and unprotected assets.
+// Queries the security score, the number of protected assets, and the number of unprotected assets.
 //
 // @param request - DescribeSummaryInfoRequest
 //
@@ -34809,7 +34813,7 @@ func (client *Client) DescribeSuspEventExportInfo(request *DescribeSuspEventExpo
 
 // Summary:
 //
-// Queries quarantined files in the quarantine box by paging.
+// Performs a paged query of quarantined files in the file quarantine by paging.
 //
 // @param request - DescribeSuspEventQuaraFilesRequest
 //
@@ -34885,7 +34889,7 @@ func (client *Client) DescribeSuspEventQuaraFilesWithOptions(request *DescribeSu
 
 // Summary:
 //
-// Queries quarantined files in the quarantine box by paging.
+// Performs a paged query of quarantined files in the file quarantine by paging.
 //
 // @param request - DescribeSuspEventQuaraFilesRequest
 //
@@ -34903,7 +34907,7 @@ func (client *Client) DescribeSuspEventQuaraFiles(request *DescribeSuspEventQuar
 
 // Summary:
 //
-// Queries the user settings for exceptions.
+// Retrieves the user configuration for anomaly events.
 //
 // @param request - DescribeSuspEventUserSettingRequest
 //
@@ -34959,7 +34963,7 @@ func (client *Client) DescribeSuspEventUserSettingWithOptions(request *DescribeS
 
 // Summary:
 //
-// Queries the user settings for exceptions.
+// Retrieves the user configuration for anomaly events.
 //
 // @param request - DescribeSuspEventUserSettingRequest
 //
@@ -35389,7 +35393,7 @@ func (client *Client) DescribeSuspiciousUUIDConfig(request *DescribeSuspiciousUU
 
 // Summary:
 //
-// Queries the IDC scan tasks for asset synchronization.
+// Queries the list of IDC scan tasks for asset synchronization.
 //
 // @param request - DescribeSyncAssetTaskListRequest
 //
@@ -35453,7 +35457,7 @@ func (client *Client) DescribeSyncAssetTaskListWithOptions(request *DescribeSync
 
 // Summary:
 //
-// Queries the IDC scan tasks for asset synchronization.
+// Queries the list of IDC scan tasks for asset synchronization.
 //
 // @param request - DescribeSyncAssetTaskListRequest
 //
@@ -35471,7 +35475,7 @@ func (client *Client) DescribeSyncAssetTaskList(request *DescribeSyncAssetTaskLi
 
 // Summary:
 //
-// Queries the details of an IDC scan task for an asset synchronization task.
+// Queries the details of an IDC scan task for asset synchronization.
 //
 // @param request - DescribeSyncAssetTaskLogDetailRequest
 //
@@ -35539,7 +35543,7 @@ func (client *Client) DescribeSyncAssetTaskLogDetailWithOptions(request *Describ
 
 // Summary:
 //
-// Queries the details of an IDC scan task for an asset synchronization task.
+// Queries the details of an IDC scan task for asset synchronization.
 //
 // @param request - DescribeSyncAssetTaskLogDetailRequest
 //
@@ -35623,7 +35627,7 @@ func (client *Client) DescribeTarget(request *DescribeTargetRequest) (_result *D
 
 // Summary:
 //
-// Queries the error logs of a failed image fix task.
+// Queries the error logs for a failed image fix task.
 //
 // @param request - DescribeTaskErrorLogRequest
 //
@@ -35671,7 +35675,7 @@ func (client *Client) DescribeTaskErrorLogWithOptions(request *DescribeTaskError
 
 // Summary:
 //
-// Queries the error logs of a failed image fix task.
+// Queries the error logs for a failed image fix task.
 //
 // @param request - DescribeTaskErrorLogRequest
 //
@@ -35689,7 +35693,7 @@ func (client *Client) DescribeTaskErrorLog(request *DescribeTaskErrorLogRequest)
 
 // Summary:
 //
-// Retrieves event statistics information.
+// Retrieves event statistics.
 //
 // @param request - DescribeTotalStatisticsRequest
 //
@@ -35745,7 +35749,7 @@ func (client *Client) DescribeTotalStatisticsWithOptions(request *DescribeTotalS
 
 // Summary:
 //
-// Retrieves event statistics information.
+// Retrieves event statistics.
 //
 // @param request - DescribeTotalStatisticsRequest
 //
@@ -35853,7 +35857,7 @@ func (client *Client) DescribeTraceInfoDetail(request *DescribeTraceInfoDetailRe
 
 // Summary:
 //
-// Queries the details of a trace node.
+// Queries the details of a tracing node.
 //
 // @param request - DescribeTraceInfoNodeRequest
 //
@@ -35929,7 +35933,7 @@ func (client *Client) DescribeTraceInfoNodeWithOptions(request *DescribeTraceInf
 
 // Summary:
 //
-// Queries the details of a trace node.
+// Queries the details of a tracing node.
 //
 // @param request - DescribeTraceInfoNodeRequest
 //
@@ -36573,7 +36577,7 @@ func (client *Client) DescribeUserSetting(request *DescribeUserSettingRequest) (
 
 // Summary:
 //
-// Queries the number of vulnerabilities by UUID.
+// Queries the vulnerability statistics by UUID.
 //
 // @param request - DescribeUuidVulNumClassifyStatisticRequest
 //
@@ -36625,7 +36629,7 @@ func (client *Client) DescribeUuidVulNumClassifyStatisticWithOptions(request *De
 
 // Summary:
 //
-// Queries the number of vulnerabilities by UUID.
+// Queries the vulnerability statistics by UUID.
 //
 // @param request - DescribeUuidVulNumClassifyStatisticRequest
 //
@@ -37029,11 +37033,11 @@ func (client *Client) DescribeVpcHoneyPotCriteria(request *DescribeVpcHoneyPotCr
 
 // Summary:
 //
-// Queries the list of honeypot probes in VPCs.
+// Queries the list of VPC honeypot probes.
 //
 // Description:
 //
-// If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns all VPCs regardless of whether honeypot instances are created in the VPCs.
+// If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns a list of all VPCs, regardless of whether honeypot instances are created in the VPCs.
 //
 // @param request - DescribeVpcHoneyPotListRequest
 //
@@ -37101,11 +37105,11 @@ func (client *Client) DescribeVpcHoneyPotListWithOptions(request *DescribeVpcHon
 
 // Summary:
 //
-// Queries the list of honeypot probes in VPCs.
+// Queries the list of VPC honeypot probes.
 //
 // Description:
 //
-// If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns all VPCs regardless of whether honeypot instances are created in the VPCs.
+// If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns a list of all VPCs, regardless of whether honeypot instances are created in the VPCs.
 //
 // @param request - DescribeVpcHoneyPotListRequest
 //
@@ -37325,7 +37329,7 @@ func (client *Client) DescribeVulCheckTaskStatusDetail(request *DescribeVulCheck
 
 // Summary:
 //
-// Queries vulnerability management configuration information.
+// Queries the vulnerability management configurations.
 //
 // @param request - DescribeVulConfigRequest
 //
@@ -37373,7 +37377,7 @@ func (client *Client) DescribeVulConfigWithOptions(request *DescribeVulConfigReq
 
 // Summary:
 //
-// Queries vulnerability management configuration information.
+// Queries the vulnerability management configurations.
 //
 // @param request - DescribeVulConfigRequest
 //
@@ -37391,7 +37395,7 @@ func (client *Client) DescribeVulConfig(request *DescribeVulConfigRequest) (_res
 
 // Summary:
 //
-// Queries the vulnerability prevention statistics of a Security Center user.
+// Queries the vulnerability prevention statistics for Security Center users.
 //
 // @param request - DescribeVulDefendCountStatisticsRequest
 //
@@ -37439,7 +37443,7 @@ func (client *Client) DescribeVulDefendCountStatisticsWithOptions(request *Descr
 
 // Summary:
 //
-// Queries the vulnerability prevention statistics of a Security Center user.
+// Queries the vulnerability prevention statistics for Security Center users.
 //
 // @param request - DescribeVulDefendCountStatisticsRequest
 //
@@ -37535,11 +37539,11 @@ func (client *Client) DescribeVulDetails(request *DescribeVulDetailsRequest) (_r
 
 // Summary:
 //
-// Retrieves the progress of a vulnerability export task.
+// Queries the progress of a vulnerability export task.
 //
 // Description:
 //
-// Returns a download link when the export task status is success.
+// A download link is returned when the status of the export task is success.
 //
 // @param request - DescribeVulExportInfoRequest
 //
@@ -37587,11 +37591,11 @@ func (client *Client) DescribeVulExportInfoWithOptions(request *DescribeVulExpor
 
 // Summary:
 //
-// Retrieves the progress of a vulnerability export task.
+// Queries the progress of a vulnerability export task.
 //
 // Description:
 //
-// Returns a download link when the export task status is success.
+// A download link is returned when the status of the export task is success.
 //
 // @param request - DescribeVulExportInfoRequest
 //
@@ -38089,7 +38093,7 @@ func (client *Client) DescribeVulTargetConfig(request *DescribeVulTargetConfigRe
 
 // Summary:
 //
-// Retrieves the list of vulnerability switch configurations.
+// Retrieves the vulnerability switch configurations.
 //
 // @param request - DescribeVulTargetStatisticsRequest
 //
@@ -38133,7 +38137,7 @@ func (client *Client) DescribeVulTargetStatisticsWithOptions(request *DescribeVu
 
 // Summary:
 //
-// Retrieves the list of vulnerability switch configurations.
+// Retrieves the vulnerability switch configurations.
 //
 // @param request - DescribeVulTargetStatisticsRequest
 //
@@ -38225,7 +38229,7 @@ func (client *Client) DescribeVulWhitelist(request *DescribeVulWhitelistRequest)
 
 // Summary:
 //
-// Queries the progress of an export task.
+// Queries the export progress.
 //
 // @param request - DescribeWarningExportInfoRequest
 //
@@ -38273,7 +38277,7 @@ func (client *Client) DescribeWarningExportInfoWithOptions(request *DescribeWarn
 
 // Summary:
 //
-// Queries the progress of an export task.
+// Queries the export progress.
 //
 // @param request - DescribeWarningExportInfoRequest
 //
@@ -38291,7 +38295,7 @@ func (client *Client) DescribeWarningExportInfo(request *DescribeWarningExportIn
 
 // Summary:
 //
-// Queries information about servers on which a baseline check is performed. The information includes the IDs of the servers, the statistics of a risk item, and the status of the risk item.
+// Queries the information about servers on which baseline checks are performed, including server IDs, statistics on detected risk items, and risk item statuses.
 //
 // @param request - DescribeWarningMachinesRequest
 //
@@ -38391,7 +38395,7 @@ func (client *Client) DescribeWarningMachinesWithOptions(request *DescribeWarnin
 
 // Summary:
 //
-// Queries information about servers on which a baseline check is performed. The information includes the IDs of the servers, the statistics of a risk item, and the status of the risk item.
+// Queries the information about servers on which baseline checks are performed, including server IDs, statistics on detected risk items, and risk item statuses.
 //
 // @param request - DescribeWarningMachinesRequest
 //
@@ -38409,7 +38413,7 @@ func (client *Client) DescribeWarningMachines(request *DescribeWarningMachinesRe
 
 // Summary:
 //
-// Queries the list of servers protected by web tamper-proofing.
+// Queries the list of servers that have web tamper-proofing enabled.
 //
 // @param request - DescribeWebLockBindListRequest
 //
@@ -38481,7 +38485,7 @@ func (client *Client) DescribeWebLockBindListWithOptions(request *DescribeWebLoc
 
 // Summary:
 //
-// Queries the list of servers protected by web tamper-proofing.
+// Queries the list of servers that have web tamper-proofing enabled.
 //
 // @param request - DescribeWebLockBindListRequest
 //
@@ -38855,7 +38859,7 @@ func (client *Client) DescribeWebLockFileChangeStatistics(request *DescribeWebLo
 
 // Summary:
 //
-// Queries events on web tamper proofing.
+// Queries web tamper-proofing events.
 //
 // @param request - DescribeWebLockFileEventsRequest
 //
@@ -38927,7 +38931,7 @@ func (client *Client) DescribeWebLockFileEventsWithOptions(request *DescribeWebL
 
 // Summary:
 //
-// Queries events on web tamper proofing.
+// Queries web tamper-proofing events.
 //
 // @param request - DescribeWebLockFileEventsRequest
 //
@@ -39069,7 +39073,7 @@ func (client *Client) DescribeWebLockInclusiveFileType(request *DescribeWebLockI
 
 // Summary:
 //
-// Queries the statistics on processes for web tamper proofing.
+// Queries the statistics of tamper-proofing processes.
 //
 // @param request - DescribeWebLockProcessBlockStatisticsRequest
 //
@@ -39121,7 +39125,7 @@ func (client *Client) DescribeWebLockProcessBlockStatisticsWithOptions(request *
 
 // Summary:
 //
-// Queries the statistics on processes for web tamper proofing.
+// Queries the statistics of tamper-proofing processes.
 //
 // @param request - DescribeWebLockProcessBlockStatisticsRequest
 //
@@ -39353,7 +39357,7 @@ func (client *Client) DescribeWebLockTotalFileChangeCount(request *DescribeWebLo
 
 // Summary:
 //
-// Queries custom web directories for security alerts.
+// Queries the custom web directories for security alerts.
 //
 // @param request - DescribeWebPathRequest
 //
@@ -39409,7 +39413,7 @@ func (client *Client) DescribeWebPathWithOptions(request *DescribeWebPathRequest
 
 // Summary:
 //
-// Queries custom web directories for security alerts.
+// Queries the custom web directories for security alerts.
 //
 // @param request - DescribeWebPathRequest
 //
@@ -39427,11 +39431,11 @@ func (client *Client) DescribeWebPath(request *DescribeWebPathRequest) (_result 
 
 // Summary:
 //
-// Queries the information about servers that can be added or are added to application whitelist policies.
+// Queries the configurable and configured server data for application whitelist policies.
 //
 // Description:
 //
-// The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in use, you can call this operation.
+// The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can still call this API operation.
 //
 // @param request - DescribeWhiteListAssetRequest
 //
@@ -39499,11 +39503,11 @@ func (client *Client) DescribeWhiteListAssetWithOptions(request *DescribeWhiteLi
 
 // Summary:
 //
-// Queries the information about servers that can be added or are added to application whitelist policies.
+// Queries the configurable and configured server data for application whitelist policies.
 //
 // Description:
 //
-// The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in use, you can call this operation.
+// The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can still call this API operation.
 //
 // @param request - DescribeWhiteListAssetRequest
 //
@@ -39599,11 +39603,11 @@ func (client *Client) DescribeWhiteListAuthorize(request *DescribeWhiteListAutho
 
 // Summary:
 //
-// Queries the servers on which an application whitelist policy takes effect.
+// Queries the servers to which the application whitelist policy is applied.
 //
 // Description:
 //
-// The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in-use, you can call this operation.
+// The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
 //
 // @param request - DescribeWhiteListEffectiveAssetsRequest
 //
@@ -39675,11 +39679,11 @@ func (client *Client) DescribeWhiteListEffectiveAssetsWithOptions(request *Descr
 
 // Summary:
 //
-// Queries the servers on which an application whitelist policy takes effect.
+// Queries the servers to which the application whitelist policy is applied.
 //
 // Description:
 //
-// The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in-use, you can call this operation.
+// The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
 //
 // @param request - DescribeWhiteListEffectiveAssetsRequest
 //
@@ -39889,7 +39893,7 @@ func (client *Client) DescribeWhiteListStrategyList(request *DescribeWhiteListSt
 //
 // Description:
 //
-// The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
+// The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this operation normally.
 //
 // @param request - DescribeWhiteListStrategyStatisticsRequest
 //
@@ -39957,7 +39961,7 @@ func (client *Client) DescribeWhiteListStrategyStatisticsWithOptions(request *De
 //
 // Description:
 //
-// The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
+// The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this operation normally.
 //
 // @param request - DescribeWhiteListStrategyStatisticsRequest
 //
@@ -39979,7 +39983,7 @@ func (client *Client) DescribeWhiteListStrategyStatistics(request *DescribeWhite
 //
 // Description:
 //
-// The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
+// The application whitelist is a public preview feature and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
 //
 // @param request - DescribeWhiteListStrategyUuidCountRequest
 //
@@ -40043,7 +40047,7 @@ func (client *Client) DescribeWhiteListStrategyUuidCountWithOptions(request *Des
 //
 // Description:
 //
-// The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
+// The application whitelist is a public preview feature and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
 //
 // @param request - DescribeWhiteListStrategyUuidCountRequest
 //
@@ -40135,11 +40139,11 @@ func (client *Client) DingTalkOnlineTest(request *DingTalkOnlineTestRequest) (_r
 
 // Summary:
 //
-// Disables the active IP blocking records for brute-force attacks.
+// Performs a shutdown of active IP blocking records for brute-force attacks.
 //
 // Description:
 //
-// Brute-force attack IP blocking records are automatically generated by the system when brute-force attacks are detected and cannot be created by using API operations. You can call the DescribeBruteForceRecords operation to query the existing records of the current account. The CreateCustomBlockRecord operation creates custom blocking records, which are a different type of data from brute-force attack blocking records and cannot be used as a substitute.
+// Brute-force blocking records are automatically generated by the system when brute-force attacks are detected and cannot be created by using API operations. You can call the DescribeBruteForceRecords operation to query existing records for the current account. The CreateCustomBlockRecord operation creates custom blocking records, which are a different type of data from brute-force blocking records and cannot be used as a substitute.
 //
 // @param request - DisableBruteForceRecordRequest
 //
@@ -40207,11 +40211,11 @@ func (client *Client) DisableBruteForceRecordWithOptions(request *DisableBruteFo
 
 // Summary:
 //
-// Disables the active IP blocking records for brute-force attacks.
+// Performs a shutdown of active IP blocking records for brute-force attacks.
 //
 // Description:
 //
-// Brute-force attack IP blocking records are automatically generated by the system when brute-force attacks are detected and cannot be created by using API operations. You can call the DescribeBruteForceRecords operation to query the existing records of the current account. The CreateCustomBlockRecord operation creates custom blocking records, which are a different type of data from brute-force attack blocking records and cannot be used as a substitute.
+// Brute-force blocking records are automatically generated by the system when brute-force attacks are detected and cannot be created by using API operations. You can call the DescribeBruteForceRecords operation to query existing records for the current account. The CreateCustomBlockRecord operation creates custom blocking records, which are a different type of data from brute-force blocking records and cannot be used as a substitute.
 //
 // @param request - DisableBruteForceRecordRequest
 //
@@ -40397,7 +40401,7 @@ func (client *Client) EnableBruteForceRecord(request *EnableBruteForceRecordRequ
 
 // Summary:
 //
-// Enables the recording of specific custom blocked IP addresses.
+// Enables custom blocking records for specific IP addresses.
 //
 // @param request - EnableCustomBlockRecordRequest
 //
@@ -40453,7 +40457,7 @@ func (client *Client) EnableCustomBlockRecordWithOptions(request *EnableCustomBl
 
 // Summary:
 //
-// Enables the recording of specific custom blocked IP addresses.
+// Enables custom blocking records for specific IP addresses.
 //
 // @param request - EnableCustomBlockRecordRequest
 //
@@ -41187,13 +41191,13 @@ func (client *Client) ExportSuspEvents(request *ExportSuspEventsRequest) (_resul
 //
 // Description:
 //
-// This operation exports vulnerability lists. You can use it to export lists of Linux software vulnerabilities, Windows system vulnerabilities, Web-CMS vulnerabilities, application vulnerabilities, and emergency vulnerabilities.
+// This operation exports vulnerability lists. It can be used to export the vulnerability lists of Linux software vulnerabilities, Windows system vulnerabilities, Web-CMS vulnerabilities, application vulnerabilities, and emergency vulnerabilities.
 //
-// This operation is used together with the DescribeVulExportInfo operation. After you use this operation to create a vulnerability export task, you can call the DescribeVulExportInfo operation and specify the ID of the vulnerability export task to view the progress of the export task.
+// This operation is used in conjunction with the DescribeVulExportInfo operation. After you call this operation to create a vulnerability export task, you can call the DescribeVulExportInfo operation and specify the ID of the vulnerability export task to view the progress of the vulnerability export task.
 //
 // ### QPS limit
 //
-// You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered, which may affect your business. Call this operation at a reasonable frequency.
+// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // @param request - ExportVulRequest
 //
@@ -41317,13 +41321,13 @@ func (client *Client) ExportVulWithOptions(request *ExportVulRequest, runtime *d
 //
 // Description:
 //
-// This operation exports vulnerability lists. You can use it to export lists of Linux software vulnerabilities, Windows system vulnerabilities, Web-CMS vulnerabilities, application vulnerabilities, and emergency vulnerabilities.
+// This operation exports vulnerability lists. It can be used to export the vulnerability lists of Linux software vulnerabilities, Windows system vulnerabilities, Web-CMS vulnerabilities, application vulnerabilities, and emergency vulnerabilities.
 //
-// This operation is used together with the DescribeVulExportInfo operation. After you use this operation to create a vulnerability export task, you can call the DescribeVulExportInfo operation and specify the ID of the vulnerability export task to view the progress of the export task.
+// This operation is used in conjunction with the DescribeVulExportInfo operation. After you call this operation to create a vulnerability export task, you can call the DescribeVulExportInfo operation and specify the ID of the vulnerability export task to view the progress of the vulnerability export task.
 //
 // ### QPS limit
 //
-// You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered, which may affect your business. Call this operation at a reasonable frequency.
+// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // @param request - ExportVulRequest
 //
@@ -41576,7 +41580,7 @@ func (client *Client) FindContainerNetworkConnect(request *FindContainerNetworkC
 
 // Summary:
 //
-// Completes guidance tasks for beginners to earn rewards.
+// Automatically claims rewards upon completing onboarding tasks.
 //
 // @param request - FinishGuidTaskRequest
 //
@@ -41624,7 +41628,7 @@ func (client *Client) FinishGuidTaskWithOptions(request *FinishGuidTaskRequest, 
 
 // Summary:
 //
-// Completes guidance tasks for beginners to earn rewards.
+// Automatically claims rewards upon completing onboarding tasks.
 //
 // @param request - FinishGuidTaskRequest
 //
@@ -41736,7 +41740,7 @@ func (client *Client) FixCheckWarnings(request *FixCheckWarningsRequest) (_resul
 //
 // Description:
 //
-// Before you call this operation, you must activate Container Service for Kubernetes (ACK) and have an available ACK cluster. You can call the DescribeContainerServiceK8sClusters operation to query the ClusterId of the ACK cluster.
+// Before calling this operation, you must activate Container Service for Kubernetes (ACK) and have an available ACK cluster. You can call the DescribeContainerServiceK8sClusters operation to query the ClusterId of the ACK cluster.
 //
 // @param request - GenerateClusterScannerWebhookYamlRequest
 //
@@ -41792,7 +41796,7 @@ func (client *Client) GenerateClusterScannerWebhookYamlWithOptions(request *Gene
 //
 // Description:
 //
-// Before you call this operation, you must activate Container Service for Kubernetes (ACK) and have an available ACK cluster. You can call the DescribeContainerServiceK8sClusters operation to query the ClusterId of the ACK cluster.
+// Before calling this operation, you must activate Container Service for Kubernetes (ACK) and have an available ACK cluster. You can call the DescribeContainerServiceK8sClusters operation to query the ClusterId of the ACK cluster.
 //
 // @param request - GenerateClusterScannerWebhookYamlRequest
 //
@@ -41810,7 +41814,7 @@ func (client *Client) GenerateClusterScannerWebhookYaml(request *GenerateCluster
 
 // Summary:
 //
-// Generates a custom dictionary of weak passwords for the baseline check feature.
+// Generates a custom weak password dictionary for baseline checks.
 //
 // @param request - GenerateDynamicDictRequest
 //
@@ -41870,7 +41874,7 @@ func (client *Client) GenerateDynamicDictWithOptions(request *GenerateDynamicDic
 
 // Summary:
 //
-// Generates a custom dictionary of weak passwords for the baseline check feature.
+// Generates a custom weak password dictionary for baseline checks.
 //
 // @param request - GenerateDynamicDictRequest
 //
@@ -42298,7 +42302,7 @@ func (client *Client) GetAccountLabel(request *GetAccountLabelRequest) (_result 
 //
 // Description:
 //
-// This operation is available only to users of the Ultimate edition of Security Center.
+// Only users of the Ultimate edition of Security Center can invoke this operation.
 //
 // @param request - GetAegisContainerPluginRuleRequest
 //
@@ -42358,7 +42362,7 @@ func (client *Client) GetAegisContainerPluginRuleWithOptions(request *GetAegisCo
 //
 // Description:
 //
-// This operation is available only to users of the Ultimate edition of Security Center.
+// Only users of the Ultimate edition of Security Center can invoke this operation.
 //
 // @param request - GetAegisContainerPluginRuleRequest
 //
@@ -42376,7 +42380,7 @@ func (client *Client) GetAegisContainerPluginRule(request *GetAegisContainerPlug
 
 // Summary:
 //
-// Queries the query conditions of container anti-tamper rules.
+// Retrieves the query conditions for container tamper-proofing rules.
 //
 // @param request - GetAegisContainerPluginRuleCriteriaRequest
 //
@@ -42428,7 +42432,7 @@ func (client *Client) GetAegisContainerPluginRuleCriteriaWithOptions(request *Ge
 
 // Summary:
 //
-// Queries the query conditions of container anti-tamper rules.
+// Retrieves the query conditions for container tamper-proofing rules.
 //
 // @param request - GetAegisContainerPluginRuleCriteriaRequest
 //
@@ -42516,11 +42520,11 @@ func (client *Client) GetAgentlessTaskCount(request *GetAgentlessTaskCountReques
 
 // Summary:
 //
-// Retrieves the risk statistics of resources for agentless detection in batches, querying 1 to 100 resources at a time.
+// Queries the risk statistics of 1 to 100 resources for agentless detection in batches.
 //
 // Description:
 //
-// Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys and does not aggregate the results of multiple resources. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
+// Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys, and the results for multiple resources are not aggregated. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
 //
 // @param request - GetAgentlessTaskCountBatchRequest
 //
@@ -42574,11 +42578,11 @@ func (client *Client) GetAgentlessTaskCountBatchWithOptions(request *GetAgentles
 
 // Summary:
 //
-// Retrieves the risk statistics of resources for agentless detection in batches, querying 1 to 100 resources at a time.
+// Queries the risk statistics of 1 to 100 resources for agentless detection in batches.
 //
 // Description:
 //
-// Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys and does not aggregate the results of multiple resources. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
+// Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys, and the results for multiple resources are not aggregated. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
 //
 // @param request - GetAgentlessTaskCountBatchRequest
 //
@@ -42786,7 +42790,7 @@ func (client *Client) GetAppNetwork(request *GetAppNetworkRequest) (_result *Get
 
 // Summary:
 //
-// Queries the details and extended information of a server asset by UUID.
+// Queries the details and extended information of a server asset based on the UUID.
 //
 // @param request - GetAssetDetailByUuidRequest
 //
@@ -42838,7 +42842,7 @@ func (client *Client) GetAssetDetailByUuidWithOptions(request *GetAssetDetailByU
 
 // Summary:
 //
-// Queries the details and extended information of a server asset by UUID.
+// Queries the details and extended information of a server asset based on the UUID.
 //
 // @param request - GetAssetDetailByUuidRequest
 //
@@ -43980,7 +43984,7 @@ func (client *Client) GetBuildRiskDefineRuleConfig(request *GetBuildRiskDefineRu
 
 // Summary:
 //
-// Queries the trial eligibility for Security Center.
+// Queries whether you are eligible for a Security Center trial.
 //
 // @param request - GetCanTrySasRequest
 //
@@ -44034,7 +44038,7 @@ func (client *Client) GetCanTrySasWithOptions(request *GetCanTrySasRequest, runt
 
 // Summary:
 //
-// Queries the trial eligibility for Security Center.
+// Queries whether you are eligible for a Security Center trial.
 //
 // @param request - GetCanTrySasRequest
 //
@@ -44484,7 +44488,7 @@ func (client *Client) GetCheckRiskStatistics(request *GetCheckRiskStatisticsRequ
 
 // Summary:
 //
-// Retrieves the sales information for cloud product configuration checks, including the number of authorized assets and consumed authorized assets.
+// Retrieves the sales information for cloud service configuration checks, including the number of purchased and consumed quotas.
 //
 // @param request - GetCheckSaleRequest
 //
@@ -44528,7 +44532,7 @@ func (client *Client) GetCheckSaleWithOptions(request *GetCheckSaleRequest, runt
 
 // Summary:
 //
-// Retrieves the sales information for cloud product configuration checks, including the number of authorized assets and consumed authorized assets.
+// Retrieves the sales information for cloud service configuration checks, including the number of purchased and consumed quotas.
 //
 // @param request - GetCheckSaleRequest
 //
@@ -47734,7 +47738,7 @@ func (client *Client) GetHoneypotPreset(request *GetHoneypotPresetRequest) (_res
 
 // Summary:
 //
-// Queries the details of a specified honeypot probe.
+// Retrieves the details of a specified honeypot probe.
 //
 // Description:
 //
@@ -47790,7 +47794,7 @@ func (client *Client) GetHoneypotProbeWithOptions(request *GetHoneypotProbeReque
 
 // Summary:
 //
-// Queries the details of a specified honeypot probe.
+// Retrieves the details of a specified honeypot probe.
 //
 // Description:
 //
@@ -47948,7 +47952,7 @@ func (client *Client) GetImageEventOperation(request *GetImageEventOperationRequ
 
 // Summary:
 //
-// Queries the number of image scans that are performed within the last several days.
+// Counts the number of image scans over a specified number of days.
 //
 // @param request - GetImageScanNumInPeriodRequest
 //
@@ -47996,7 +48000,7 @@ func (client *Client) GetImageScanNumInPeriodWithOptions(request *GetImageScanNu
 
 // Summary:
 //
-// Queries the number of image scans that are performed within the last several days.
+// Counts the number of image scans over a specified number of days.
 //
 // @param request - GetImageScanNumInPeriodRequest
 //
@@ -48018,11 +48022,7 @@ func (client *Client) GetImageScanNumInPeriod(request *GetImageScanNumInPeriodRe
 //
 // Description:
 //
-// Prerequisites: The Uuid must belong to an existing third-party cloud asset under the current account. You can query the asset by invoking the DescribeCloudCenterInstances operation, where the Vendor is not ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC or OUT assets. If you pass the UUID of such an asset, an IllegalParameter error is returned. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke AddInstallCode in advance. If the asset does not have a valid installation code, the system performs automatic creation and returns one.
-//
-// > Invoke the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
-//
-// Note: This operation supports only third-party cloud assets, such as assets from Tencent Cloud, Huawei Cloud, AWS, Azure, and Volcano Engine, where the Vendor is not ALIYUN, OUT, or IDC. If you pass the UUID of an Alibaba Cloud ECS instance, an on-premises IDC asset, or an OUT asset, an IllegalParameter error (HTTP 400, error code -101) is returned. You do not need to invoke AddInstallCode to create an installation code in advance. If the asset does not have a valid installation code, the system automatically creates one.
+// Before you begin: The UUID must belong to an existing third-party cloud vendor asset under the current account. You can invoke the DescribeCloudCenterInstances operation to query the asset. The Vendor parameter of the asset cannot be ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke the AddInstallCode operation in advance. If the asset does not have a valid installation code, the system automatically creates and returns one.
 //
 // @param request - GetInstallCodeForUuidRequest
 //
@@ -48070,11 +48070,7 @@ func (client *Client) GetInstallCodeForUuidWithOptions(request *GetInstallCodeFo
 //
 // Description:
 //
-// Prerequisites: The Uuid must belong to an existing third-party cloud asset under the current account. You can query the asset by invoking the DescribeCloudCenterInstances operation, where the Vendor is not ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC or OUT assets. If you pass the UUID of such an asset, an IllegalParameter error is returned. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke AddInstallCode in advance. If the asset does not have a valid installation code, the system performs automatic creation and returns one.
-//
-// > Invoke the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
-//
-// Note: This operation supports only third-party cloud assets, such as assets from Tencent Cloud, Huawei Cloud, AWS, Azure, and Volcano Engine, where the Vendor is not ALIYUN, OUT, or IDC. If you pass the UUID of an Alibaba Cloud ECS instance, an on-premises IDC asset, or an OUT asset, an IllegalParameter error (HTTP 400, error code -101) is returned. You do not need to invoke AddInstallCode to create an installation code in advance. If the asset does not have a valid installation code, the system automatically creates one.
+// Before you begin: The UUID must belong to an existing third-party cloud vendor asset under the current account. You can invoke the DescribeCloudCenterInstances operation to query the asset. The Vendor parameter of the asset cannot be ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke the AddInstallCode operation in advance. If the asset does not have a valid installation code, the system automatically creates and returns one.
 //
 // @param request - GetInstallCodeForUuidRequest
 //
@@ -48294,7 +48290,7 @@ func (client *Client) GetInterceptionRuleDetail(request *GetInterceptionRuleDeta
 
 // Summary:
 //
-// Queries the microsegmentation defense overview.
+// Queries the micro-segmentation defense overview.
 //
 // @param request - GetInterceptionSummaryRequest
 //
@@ -48346,7 +48342,7 @@ func (client *Client) GetInterceptionSummaryWithOptions(request *GetInterception
 
 // Summary:
 //
-// Queries the microsegmentation defense overview.
+// Queries the micro-segmentation defense overview.
 //
 // @param request - GetInterceptionSummaryRequest
 //
@@ -48364,7 +48360,7 @@ func (client *Client) GetInterceptionSummary(request *GetInterceptionSummaryRequ
 
 // Summary:
 //
-// Queries the information about a specified network object that is protected by the container firewall feature.
+// Queries the details of a network object protected by micro-segmentation (container firewall).
 //
 // @param request - GetInterceptionTargetDetailRequest
 //
@@ -48412,7 +48408,7 @@ func (client *Client) GetInterceptionTargetDetailWithOptions(request *GetInterce
 
 // Summary:
 //
-// Queries the information about a specified network object that is protected by the container firewall feature.
+// Queries the details of a network object protected by micro-segmentation (container firewall).
 //
 // @param request - GetInterceptionTargetDetailRequest
 //
@@ -48430,7 +48426,7 @@ func (client *Client) GetInterceptionTargetDetail(request *GetInterceptionTarget
 
 // Summary:
 //
-// Queries the running information of the latest scan task to determine whether the task is completed.
+// Queries the execution information of the latest scan task to determine whether the task is completed.
 //
 // @param request - GetLastOnceTaskInfoRequest
 //
@@ -48486,7 +48482,7 @@ func (client *Client) GetLastOnceTaskInfoWithOptions(request *GetLastOnceTaskInf
 
 // Summary:
 //
-// Queries the running information of the latest scan task to determine whether the task is completed.
+// Queries the execution information of the latest scan task to determine whether the task is completed.
 //
 // @param request - GetLastOnceTaskInfoRequest
 //
@@ -48504,7 +48500,7 @@ func (client *Client) GetLastOnceTaskInfo(request *GetLastOnceTaskInfoRequest) (
 
 // Summary:
 //
-// Retrieves the default synchronization region for synchronizing off-cloud assets.
+// Queries the default synchronization region for external cloud asset synchronization.
 //
 // @param request - GetLocalDefaultRegionRequest
 //
@@ -48552,7 +48548,7 @@ func (client *Client) GetLocalDefaultRegionWithOptions(request *GetLocalDefaultR
 
 // Summary:
 //
-// Retrieves the default synchronization region for synchronizing off-cloud assets.
+// Queries the default synchronization region for external cloud asset synchronization.
 //
 // @param request - GetLocalDefaultRegionRequest
 //
@@ -48702,7 +48698,7 @@ func (client *Client) GetMaliciousFileWhitelistConfig(request *GetMaliciousFileW
 
 // Summary:
 //
-// Queries the configurations of a module.
+// Retrieves module configuration information.
 //
 // @param request - GetModuleConfigRequest
 //
@@ -48750,7 +48746,7 @@ func (client *Client) GetModuleConfigWithOptions(request *GetModuleConfigRequest
 
 // Summary:
 //
-// Queries the configurations of a module.
+// Retrieves module configuration information.
 //
 // @param request - GetModuleConfigRequest
 //
@@ -48840,7 +48836,7 @@ func (client *Client) GetModuleConfigStatus(request *GetModuleConfigStatusReques
 
 // Summary:
 //
-// Retrieves the trial eligibility information for value-added modules of Security Center, including modules such as vulnerability fixing and threat detection and response.
+// Queries the trial eligibility information for the value-added modules of Security Center, including the vulnerability fixing and threat analysis and response modules.
 //
 // @param request - GetModuleTrialAuthInfoRequest
 //
@@ -48892,7 +48888,7 @@ func (client *Client) GetModuleTrialAuthInfoWithOptions(request *GetModuleTrialA
 
 // Summary:
 //
-// Retrieves the trial eligibility information for value-added modules of Security Center, including modules such as vulnerability fixing and threat detection and response.
+// Queries the trial eligibility information for the value-added modules of Security Center, including the vulnerability fixing and threat analysis and response modules.
 //
 // @param request - GetModuleTrialAuthInfoRequest
 //
@@ -48910,7 +48906,7 @@ func (client *Client) GetModuleTrialAuthInfo(request *GetModuleTrialAuthInfoRequ
 
 // Summary:
 //
-// Retrieves malicious file alert information.
+// Retrieves information about malicious file alerts.
 //
 // @param request - GetObjectScanEventRequest
 //
@@ -48962,7 +48958,7 @@ func (client *Client) GetObjectScanEventWithOptions(request *GetObjectScanEventR
 
 // Summary:
 //
-// Retrieves malicious file alert information.
+// Retrieves information about malicious file alerts.
 //
 // @param request - GetObjectScanEventRequest
 //
@@ -50492,7 +50488,7 @@ func (client *Client) GetServerlessAppAuthDetail(request *GetServerlessAppAuthDe
 
 // Summary:
 //
-// Retrieves the Serverless authorization overview.
+// Queries the Serverless authorization overview.
 //
 // @param request - GetServerlessAuthSummaryRequest
 //
@@ -50548,7 +50544,7 @@ func (client *Client) GetServerlessAuthSummaryWithOptions(request *GetServerless
 
 // Summary:
 //
-// Retrieves the Serverless authorization overview.
+// Queries the Serverless authorization overview.
 //
 // @param request - GetServerlessAuthSummaryRequest
 //
@@ -50698,7 +50694,7 @@ func (client *Client) GetStrategyTemplateDetail(request *GetStrategyTemplateDeta
 
 // Summary:
 //
-// Retrieves the list of authorized modules.
+// Retrieves the list of supported modules for authorization.
 //
 // @param request - GetSupportedModulesRequest
 //
@@ -50742,7 +50738,7 @@ func (client *Client) GetSupportedModulesWithOptions(request *GetSupportedModule
 
 // Summary:
 //
-// Retrieves the list of authorized modules.
+// Retrieves the list of supported modules for authorization.
 //
 // @param request - GetSupportedModulesRequest
 //
@@ -51999,7 +51995,7 @@ func (client *Client) HandleSimilarSecurityEvents(request *HandleSimilarSecurity
 
 // Summary:
 //
-// Handles alerts for behavior analytics.
+// Handles alerting for intelligent behavior analytics.
 //
 // @param request - HandleUnknownThreatDetectEventRequest
 //
@@ -52055,7 +52051,7 @@ func (client *Client) HandleUnknownThreatDetectEventWithOptions(request *HandleU
 
 // Summary:
 //
-// Handles alerts for behavior analytics.
+// Handles alerting for intelligent behavior analytics.
 //
 // @param request - HandleUnknownThreatDetectEventRequest
 //
@@ -52073,7 +52069,7 @@ func (client *Client) HandleUnknownThreatDetectEvent(request *HandleUnknownThrea
 
 // Summary:
 //
-// Adds risk items to the whitelist or removes risk items from the whitelist by specifying servers and risk items.
+// Adds risk items to or removes them from the whitelist by specifying the servers and check items to ignore.
 //
 // @param request - IgnoreCheckItemsRequest
 //
@@ -52149,7 +52145,7 @@ func (client *Client) IgnoreCheckItemsWithOptions(request *IgnoreCheckItemsReque
 
 // Summary:
 //
-// Adds risk items to the whitelist or removes risk items from the whitelist by specifying servers and risk items.
+// Adds risk items to or removes them from the whitelist by specifying the servers and check items to ignore.
 //
 // @param request - IgnoreCheckItemsRequest
 //
@@ -52622,9 +52618,9 @@ func (client *Client) InstallBackupClient(request *InstallBackupClientRequest) (
 //
 // Description:
 //
-// > Before installation, ensure that the Security Center agent on your server is online and that the server network can access Alibaba Cloud services.
+// > Before the installation, ensure that the Security Center agent on your server is online and that the server network can access Alibaba Cloud services.
 //
-// Before calling this operation, ensure that the Security Center agent is installed on the target server by calling OperateAgentClientInstall and is online as confirmed by DescribeAgentInstallStatus. If the agent is offline, this operation returns AgentNotOnline.
+// Before you call this operation, ensure that the Security Center agent is installed on the target server by calling OperateAgentClientInstall and that the agent is online as confirmed by calling DescribeAgentInstallStatus. If the agent is offline, this operation returns AgentNotOnline.
 //
 // @param request - InstallCloudMonitorRequest
 //
@@ -52692,9 +52688,9 @@ func (client *Client) InstallCloudMonitorWithOptions(request *InstallCloudMonito
 //
 // Description:
 //
-// > Before installation, ensure that the Security Center agent on your server is online and that the server network can access Alibaba Cloud services.
+// > Before the installation, ensure that the Security Center agent on your server is online and that the server network can access Alibaba Cloud services.
 //
-// Before calling this operation, ensure that the Security Center agent is installed on the target server by calling OperateAgentClientInstall and is online as confirmed by DescribeAgentInstallStatus. If the agent is offline, this operation returns AgentNotOnline.
+// Before you call this operation, ensure that the Security Center agent is installed on the target server by calling OperateAgentClientInstall and that the agent is online as confirmed by calling DescribeAgentInstallStatus. If the agent is offline, this operation returns AgentNotOnline.
 //
 // @param request - InstallCloudMonitorRequest
 //
@@ -52934,7 +52930,7 @@ func (client *Client) InstallUniBackupAgent(request *InstallUniBackupAgentReques
 
 // Summary:
 //
-// Adds a tamper-proofing process whitelist.
+// Adds processes to the tamper-proofing process whitelist.
 //
 // @param request - JoinWebLockProcessWhiteListRequest
 //
@@ -52986,7 +52982,7 @@ func (client *Client) JoinWebLockProcessWhiteListWithOptions(request *JoinWebLoc
 
 // Summary:
 //
-// Adds a tamper-proofing process whitelist.
+// Adds processes to the tamper-proofing process whitelist.
 //
 // @param request - JoinWebLockProcessWhiteListRequest
 //
@@ -53156,7 +53152,7 @@ func (client *Client) ListAegisContainerPluginRule(request *ListAegisContainerPl
 
 // Summary:
 //
-// Queries the Security Center client installation results for Lingjun bare metal instances.
+// Queries the installation results of the Security Center agent on Lingjun bare metal instances.
 //
 // @param tmpReq - ListAegisForLingjunStatusRequest
 //
@@ -53210,7 +53206,7 @@ func (client *Client) ListAegisForLingjunStatusWithOptions(tmpReq *ListAegisForL
 
 // Summary:
 //
-// Queries the Security Center client installation results for Lingjun bare metal instances.
+// Queries the installation results of the Security Center agent on Lingjun bare metal instances.
 //
 // @param request - ListAegisForLingjunStatusRequest
 //
@@ -53588,7 +53584,7 @@ func (client *Client) ListAgentlessRelateMalicious(request *ListAgentlessRelateM
 
 // Summary:
 //
-// Queries the list of vulnerable servers detected by agentless scanning.
+// Queries the list of servers with risks detected by agentless detection.
 //
 // @param request - ListAgentlessRiskUuidRequest
 //
@@ -53676,7 +53672,7 @@ func (client *Client) ListAgentlessRiskUuidWithOptions(request *ListAgentlessRis
 
 // Summary:
 //
-// Queries the list of vulnerable servers detected by agentless scanning.
+// Queries the list of servers with risks detected by agentless detection.
 //
 // @param request - ListAgentlessRiskUuidRequest
 //
@@ -53694,7 +53690,7 @@ func (client *Client) ListAgentlessRiskUuid(request *ListAgentlessRiskUuidReques
 
 // Summary:
 //
-// Queries a list of agentless scan tasks.
+// Queries a list of agentless detection tasks.
 //
 // @param tmpReq - ListAgentlessTaskRequest
 //
@@ -53808,7 +53804,7 @@ func (client *Client) ListAgentlessTaskWithOptions(tmpReq *ListAgentlessTaskRequ
 
 // Summary:
 //
-// Queries a list of agentless scan tasks.
+// Queries a list of agentless detection tasks.
 //
 // @param request - ListAgentlessTaskRequest
 //
@@ -53978,7 +53974,7 @@ func (client *Client) ListAssetCleanConfig(request *ListAssetCleanConfigRequest)
 
 // Summary:
 //
-// Retrieves the custom upgrade information for specified assets.
+// Retrieves a list of custom upgrade information for specified assets.
 //
 // @param request - ListAssetInfoPublishRequest
 //
@@ -54030,7 +54026,7 @@ func (client *Client) ListAssetInfoPublishWithOptions(request *ListAssetInfoPubl
 
 // Summary:
 //
-// Retrieves the custom upgrade information for specified assets.
+// Retrieves a list of custom upgrade information for specified assets.
 //
 // @param request - ListAssetInfoPublishRequest
 //
@@ -54336,7 +54332,7 @@ func (client *Client) ListAssetSelectionTargetSupportStatus(request *ListAssetSe
 
 // Summary:
 //
-// Retrieves a list of attack analysis events.
+// Queries a list of attack analysis events.
 //
 // @param request - ListAttackEventInfoRequest
 //
@@ -54416,7 +54412,7 @@ func (client *Client) ListAttackEventInfoWithOptions(request *ListAttackEventInf
 
 // Summary:
 //
-// Retrieves a list of attack analysis events.
+// Queries a list of attack analysis events.
 //
 // @param request - ListAttackEventInfoRequest
 //
@@ -56916,7 +56912,7 @@ func (client *Client) ListClusterCnnfStatusDetail(request *ListClusterCnnfStatus
 
 // Summary:
 //
-// Queries cluster interception rules.
+// Queries the cluster interception rules.
 //
 // @param request - ListClusterInterceptionConfigRequest
 //
@@ -56984,7 +56980,7 @@ func (client *Client) ListClusterInterceptionConfigWithOptions(request *ListClus
 
 // Summary:
 //
-// Queries cluster interception rules.
+// Queries the cluster interception rules.
 //
 // @param request - ListClusterInterceptionConfigRequest
 //
@@ -58010,7 +58006,7 @@ func (client *Client) ListFileProtectBindMachine(request *ListFileProtectBindMac
 
 // Summary:
 //
-// Queries the list of file protection events.
+// Queries the list of file tamper-proofing events.
 //
 // @param request - ListFileProtectClientEventRequest
 //
@@ -58050,7 +58046,7 @@ func (client *Client) ListFileProtectClientEventWithOptions(request *ListFilePro
 
 // Summary:
 //
-// Queries the list of file protection events.
+// Queries the list of file tamper-proofing events.
 //
 // @param request - ListFileProtectClientEventRequest
 //
@@ -58213,7 +58209,7 @@ func (client *Client) ListFileProtectClientRuleFileType(request *ListFileProtect
 
 // Summary:
 //
-// Queries a list of rules that match the specified conditions.
+// Queries a list of rules that meet the specified conditions.
 //
 // @param request - ListFileProtectEventRequest
 //
@@ -58309,7 +58305,7 @@ func (client *Client) ListFileProtectEventWithOptions(request *ListFileProtectEv
 
 // Summary:
 //
-// Queries a list of rules that match the specified conditions.
+// Queries a list of rules that meet the specified conditions.
 //
 // @param request - ListFileProtectEventRequest
 //
@@ -58327,7 +58323,7 @@ func (client *Client) ListFileProtectEvent(request *ListFileProtectEventRequest)
 
 // Summary:
 //
-// Retrieves a list of supported core file plugin statuses.
+// Retrieves the list of supported core file plugin statuses.
 //
 // @param request - ListFileProtectPluginStatusRequest
 //
@@ -58383,7 +58379,7 @@ func (client *Client) ListFileProtectPluginStatusWithOptions(request *ListFilePr
 
 // Summary:
 //
-// Retrieves a list of supported core file plugin statuses.
+// Retrieves the list of supported core file plugin statuses.
 //
 // @param request - ListFileProtectPluginStatusRequest
 //
@@ -58569,7 +58565,7 @@ func (client *Client) ListGroups(request *ListGroupsRequest) (_result *ListGroup
 
 // Summary:
 //
-// Queries the list of honeypots.
+// Queries a list of honeypots.
 //
 // @param request - ListHoneypotRequest
 //
@@ -58637,7 +58633,7 @@ func (client *Client) ListHoneypotWithOptions(request *ListHoneypotRequest, runt
 
 // Summary:
 //
-// Queries the list of honeypots.
+// Queries a list of honeypots.
 //
 // @param request - ListHoneypotRequest
 //
@@ -58975,7 +58971,7 @@ func (client *Client) ListHoneypotEventFlows(request *ListHoneypotEventFlowsRequ
 
 // Summary:
 //
-// Queries the intrusion events of honeypots.
+// Retrieves honeypot intrusion events.
 //
 // @param request - ListHoneypotEventsRequest
 //
@@ -59015,7 +59011,7 @@ func (client *Client) ListHoneypotEventsWithOptions(request *ListHoneypotEventsR
 
 // Summary:
 //
-// Queries the intrusion events of honeypots.
+// Retrieves honeypot intrusion events.
 //
 // @param request - ListHoneypotEventsRequest
 //
@@ -59731,7 +59727,7 @@ func (client *Client) ListInstanceCatalog(request *ListInstanceCatalogRequest) (
 
 // Summary:
 //
-// Queries the security risk levels of a list of instances.
+// Retrieves the security risk levels for a list of instances.
 //
 // @param request - ListInstanceRiskLevelsRequest
 //
@@ -59779,7 +59775,7 @@ func (client *Client) ListInstanceRiskLevelsWithOptions(request *ListInstanceRis
 
 // Summary:
 //
-// Queries the security risk levels of a list of instances.
+// Retrieves the security risk levels for a list of instances.
 //
 // @param request - ListInstanceRiskLevelsRequest
 //
@@ -59797,7 +59793,7 @@ func (client *Client) ListInstanceRiskLevels(request *ListInstanceRiskLevelsRequ
 
 // Summary:
 //
-// Retrieves the number of security issues for instances.
+// Queries the number of security issues for instances.
 //
 // @param request - ListInstanceRiskNumRequest
 //
@@ -59845,7 +59841,7 @@ func (client *Client) ListInstanceRiskNumWithOptions(request *ListInstanceRiskNu
 
 // Summary:
 //
-// Retrieves the number of security issues for instances.
+// Queries the number of security issues for instances.
 //
 // @param request - ListInstanceRiskNumRequest
 //
@@ -60547,11 +60543,11 @@ func (client *Client) ListMaliciousFileWhitelistConfigs(request *ListMaliciousFi
 
 // Summary:
 //
-// Queries the list of multi-account authorization assignments.
+// Queries the list of multi-account authorization assignments in multi-account authorization management.
 //
 // Description:
 //
-// You can search for assets by instance ID, instance name, VPC ID, region, or public IP address. You can also configure logical relationships between search conditions to find assets that match multiple criteria.
+// You can search for assets by instance ID, instance name, VPC ID, region, or public IP address. You can also configure logical relationships between search conditions to find assets that meet multiple criteria.
 //
 // @param request - ListMultiUserInstancesRequest
 //
@@ -60603,11 +60599,11 @@ func (client *Client) ListMultiUserInstancesWithOptions(request *ListMultiUserIn
 
 // Summary:
 //
-// Queries the list of multi-account authorization assignments.
+// Queries the list of multi-account authorization assignments in multi-account authorization management.
 //
 // Description:
 //
-// You can search for assets by instance ID, instance name, VPC ID, region, or public IP address. You can also configure logical relationships between search conditions to find assets that match multiple criteria.
+// You can search for assets by instance ID, instance name, VPC ID, region, or public IP address. You can also configure logical relationships between search conditions to find assets that meet multiple criteria.
 //
 // @param request - ListMultiUserInstancesRequest
 //
@@ -60837,7 +60833,7 @@ func (client *Client) ListOpaClusterStrategyNew(request *ListOpaClusterStrategyN
 
 // Summary:
 //
-// Queries the details of a one-click repair or rollback task for cloud platform configuration checks.
+// Queries the details of one-click repair or rollback tasks for cloud platform configuration checks.
 //
 // Description:
 //
@@ -60881,7 +60877,7 @@ func (client *Client) ListOperationCheckWithOptions(request *ListOperationCheckR
 
 // Summary:
 //
-// Queries the details of a one-click repair or rollback task for cloud platform configuration checks.
+// Queries the details of one-click repair or rollback tasks for cloud platform configuration checks.
 //
 // Description:
 //
@@ -61119,7 +61115,7 @@ func (client *Client) ListOperationProcessDetail(request *ListOperationProcessDe
 
 // Summary:
 //
-// Queries the list of repair and rollback tasks for Cloud Security Posture Management (CSPM).
+// Lists the repair and rollback tasks of Cloud Security Posture Management (CSPM).
 //
 // @param request - ListOperationTaskRequest
 //
@@ -61159,7 +61155,7 @@ func (client *Client) ListOperationTaskWithOptions(request *ListOperationTaskReq
 
 // Summary:
 //
-// Queries the list of repair and rollback tasks for Cloud Security Posture Management (CSPM).
+// Lists the repair and rollback tasks of Cloud Security Posture Management (CSPM).
 //
 // @param request - ListOperationTaskRequest
 //
@@ -61349,7 +61345,7 @@ func (client *Client) ListOssBucketScanInfo(request *ListOssBucketScanInfoReques
 
 // Summary:
 //
-// Queries the list of OSS file scan policy configurations.
+// Queries the OSS file scan policy configurations.
 //
 // @param request - ListOssScanConfigRequest
 //
@@ -61389,7 +61385,7 @@ func (client *Client) ListOssScanConfigWithOptions(request *ListOssScanConfigReq
 
 // Summary:
 //
-// Queries the list of OSS file scan policy configurations.
+// Queries the OSS file scan policy configurations.
 //
 // @param request - ListOssScanConfigRequest
 //
@@ -62063,7 +62059,7 @@ func (client *Client) ListRiskAttackSurfaceAssets(request *ListRiskAttackSurface
 
 // Summary:
 //
-// Queries the network objects based on which a specified cluster is protected.
+// Queries the protected network objects of a specified cluster.
 //
 // @param request - ListRuleTargetAllRequest
 //
@@ -62111,7 +62107,7 @@ func (client *Client) ListRuleTargetAllWithOptions(request *ListRuleTargetAllReq
 
 // Summary:
 //
-// Queries the network objects based on which a specified cluster is protected.
+// Queries the protected network objects of a specified cluster.
 //
 // @param request - ListRuleTargetAllRequest
 //
@@ -62347,7 +62343,7 @@ func (client *Client) ListSupportObjectSuffix(request *ListSupportObjectSuffixRe
 
 // Summary:
 //
-// Retrieves the details of system rule aggregations.
+// Queries the details of system rule clusters.
 //
 // @param request - ListSystemAggregationRulesRequest
 //
@@ -62387,7 +62383,7 @@ func (client *Client) ListSystemAggregationRulesWithOptions(request *ListSystemA
 
 // Summary:
 //
-// Retrieves the details of system rule aggregations.
+// Queries the details of system rule clusters.
 //
 // @param request - ListSystemAggregationRulesRequest
 //
@@ -62561,7 +62557,7 @@ func (client *Client) ListSystemClientRules(request *ListSystemClientRulesReques
 
 // Summary:
 //
-// Queries the clustering types of system defense rules.
+// Queries the cluster types of system defense rules.
 //
 // @param request - ListSystemRuleAggregationTypesRequest
 //
@@ -62601,7 +62597,7 @@ func (client *Client) ListSystemRuleAggregationTypesWithOptions(request *ListSys
 
 // Summary:
 //
-// Queries the clustering types of system defense rules.
+// Queries the cluster types of system defense rules.
 //
 // @param request - ListSystemRuleAggregationTypesRequest
 //
@@ -62619,7 +62615,7 @@ func (client *Client) ListSystemRuleAggregationTypes(request *ListSystemRuleAggr
 
 // Summary:
 //
-// Queries the release targets of a specified batch.
+// Queries the list of release targets for a specified batch.
 //
 // @param request - ListTargetByBatchRequest
 //
@@ -62679,7 +62675,7 @@ func (client *Client) ListTargetByBatchWithOptions(request *ListTargetByBatchReq
 
 // Summary:
 //
-// Queries the release targets of a specified batch.
+// Queries the list of release targets for a specified batch.
 //
 // @param request - ListTargetByBatchRequest
 //
@@ -62767,7 +62763,7 @@ func (client *Client) ListUnfinishedOnceTask(request *ListUnfinishedOnceTaskRequ
 
 // Summary:
 //
-// Queries a list of database backup records.
+// Queries the database backup records.
 //
 // @param request - ListUniBackupRecordRequest
 //
@@ -62831,7 +62827,7 @@ func (client *Client) ListUniBackupRecordWithOptions(request *ListUniBackupRecor
 
 // Summary:
 //
-// Queries a list of database backup records.
+// Queries the database backup records.
 //
 // @param request - ListUniBackupRecordRequest
 //
@@ -63143,7 +63139,7 @@ func (client *Client) ListUnknownThreatDetectMachine(request *ListUnknownThreatD
 
 // Summary:
 //
-// Queries the process list for intelligent behavior analytics.
+// Queries the list of processes for intelligent behavior analytics.
 //
 // @param request - ListUnknownThreatDetectProcessRequest
 //
@@ -63235,7 +63231,7 @@ func (client *Client) ListUnknownThreatDetectProcessWithOptions(request *ListUnk
 
 // Summary:
 //
-// Queries the process list for intelligent behavior analytics.
+// Queries the list of processes for intelligent behavior analytics.
 //
 // @param request - ListUnknownThreatDetectProcessRequest
 //
@@ -63253,7 +63249,7 @@ func (client *Client) ListUnknownThreatDetectProcess(request *ListUnknownThreatD
 
 // Summary:
 //
-// Queries the list of intelligent behavior analytics policies.
+// Queries the intelligent behavior analytics policy list.
 //
 // @param request - ListUnknownThreatDetectStrategyRequest
 //
@@ -63317,7 +63313,7 @@ func (client *Client) ListUnknownThreatDetectStrategyWithOptions(request *ListUn
 
 // Summary:
 //
-// Queries the list of intelligent behavior analytics policies.
+// Queries the intelligent behavior analytics policy list.
 //
 // @param request - ListUnknownThreatDetectStrategyRequest
 //
@@ -63413,7 +63409,7 @@ func (client *Client) ListUserClawInstance(request *ListUserClawInstanceRequest)
 
 // Summary:
 //
-// Retrieves the VPC data of users in a specified region by using the container assets and third-party image repository access features of Security Center.
+// Retrieves the VPC data of users in a specified region by using the container asset and third-party image repository integration features of Security Center.
 //
 // @param request - ListUserVpcRequest
 //
@@ -63461,7 +63457,7 @@ func (client *Client) ListUserVpcWithOptions(request *ListUserVpcRequest, runtim
 
 // Summary:
 //
-// Retrieves the VPC data of users in a specified region by using the container assets and third-party image repository access features of Security Center.
+// Retrieves the VPC data of users in a specified region by using the container asset and third-party image repository integration features of Security Center.
 //
 // @param request - ListUserVpcRequest
 //
@@ -63561,7 +63557,7 @@ func (client *Client) ListUuidsByAppId(request *ListUuidsByAppIdRequest) (_resul
 
 // Summary:
 //
-// Queries protected assets based on a web path.
+// Queries protected assets based on web paths.
 //
 // @param request - ListUuidsByWebPathRequest
 //
@@ -63621,7 +63617,7 @@ func (client *Client) ListUuidsByWebPathWithOptions(request *ListUuidsByWebPathR
 
 // Summary:
 //
-// Queries protected assets based on a web path.
+// Queries protected assets based on web paths.
 //
 // @param request - ListUuidsByWebPathRequest
 //
@@ -63639,7 +63635,7 @@ func (client *Client) ListUuidsByWebPath(request *ListUuidsByWebPathRequest) (_r
 
 // Summary:
 //
-// Queries the list of servers with virus scan alerts.
+// Queries the list of servers with trojan scan alerts.
 //
 // @param request - ListVirusScanMachineRequest
 //
@@ -63699,7 +63695,7 @@ func (client *Client) ListVirusScanMachineWithOptions(request *ListVirusScanMach
 
 // Summary:
 //
-// Queries the list of servers with virus scan alerts.
+// Queries the list of servers with trojan scan alerts.
 //
 // @param request - ListVirusScanMachineRequest
 //
@@ -63717,7 +63713,7 @@ func (client *Client) ListVirusScanMachine(request *ListVirusScanMachineRequest)
 
 // Summary:
 //
-// Queries the virus alerts detected by virus scans on a specific server.
+// Queries the virus alerts generated by virus scans on a specific server.
 //
 // @param request - ListVirusScanMachineEventRequest
 //
@@ -63781,7 +63777,7 @@ func (client *Client) ListVirusScanMachineEventWithOptions(request *ListVirusSca
 
 // Summary:
 //
-// Queries the virus alerts detected by virus scans on a specific server.
+// Queries the virus alerts generated by virus scans on a specific server.
 //
 // @param request - ListVirusScanMachineEventRequest
 //
@@ -63799,7 +63795,7 @@ func (client *Client) ListVirusScanMachineEvent(request *ListVirusScanMachineEve
 
 // Summary:
 //
-// Queries virus scan tasks that match the specified scan type, scan status, and machine information.
+// Queries virus scan tasks that meet specific conditions based on the scan type, scan status, and server information.
 //
 // @param request - ListVirusScanTaskRequest
 //
@@ -63899,7 +63895,7 @@ func (client *Client) ListVirusScanTaskWithOptions(request *ListVirusScanTaskReq
 
 // Summary:
 //
-// Queries virus scan tasks that match the specified scan type, scan status, and machine information.
+// Queries virus scan tasks that meet specific conditions based on the scan type, scan status, and server information.
 //
 // @param request - ListVirusScanTaskRequest
 //
@@ -63917,7 +63913,7 @@ func (client *Client) ListVirusScanTask(request *ListVirusScanTaskRequest) (_res
 
 // Summary:
 //
-// Queries the configurations of automatically fixable vulnerabilities.
+// Queries the configurations of auto-fixable vulnerabilities.
 //
 // @param request - ListVulAutoRepairConfigRequest
 //
@@ -63981,7 +63977,7 @@ func (client *Client) ListVulAutoRepairConfigWithOptions(request *ListVulAutoRep
 
 // Summary:
 //
-// Queries the configurations of automatically fixable vulnerabilities.
+// Queries the configurations of auto-fixable vulnerabilities.
 //
 // @param request - ListVulAutoRepairConfigRequest
 //
@@ -64469,11 +64465,11 @@ func (client *Client) ModifyAssetCleanConfig(request *ModifyAssetCleanConfigRequ
 //
 // Description:
 //
-// Modifies the group of servers. You can use this operation to modify the group of one or more servers. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to modify the group of servers.
+// This operation modifies the group of one or more servers. You can use this operation to change the group to which one or more servers belong. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to change the group of a server.
 //
 // ### QPS limit
 //
-// The single-user QPS limit for this operation is 10 calls per second. If the number of calls exceeds the limit, throttling is triggered, which may affect your business. Use this operation appropriately.
+// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
 //
 // @param request - ModifyAssetGroupRequest
 //
@@ -64529,11 +64525,11 @@ func (client *Client) ModifyAssetGroupWithOptions(request *ModifyAssetGroupReque
 //
 // Description:
 //
-// Modifies the group of servers. You can use this operation to modify the group of one or more servers. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to modify the group of servers.
+// This operation modifies the group of one or more servers. You can use this operation to change the group to which one or more servers belong. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to change the group of a server.
 //
 // ### QPS limit
 //
-// The single-user QPS limit for this operation is 10 calls per second. If the number of calls exceeds the limit, throttling is triggered, which may affect your business. Use this operation appropriately.
+// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
 //
 // @param request - ModifyAssetGroupRequest
 //
@@ -64551,7 +64547,7 @@ func (client *Client) ModifyAssetGroup(request *ModifyAssetGroupRequest) (_resul
 
 // Summary:
 //
-// Sets the importance level of assets.
+// Sets the importance level of an asset.
 //
 // @param request - ModifyAssetImportantRequest
 //
@@ -64599,7 +64595,7 @@ func (client *Client) ModifyAssetImportantWithOptions(request *ModifyAssetImport
 
 // Summary:
 //
-// Sets the importance level of assets.
+// Sets the importance level of an asset.
 //
 // @param request - ModifyAssetImportantRequest
 //
@@ -64707,7 +64703,7 @@ func (client *Client) ModifyAttestor(request *ModifyAttestorRequest) (_result *M
 
 // Summary:
 //
-// Sets the automatic deletion time for expired vulnerabilities.
+// Sets the automatic deletion time for invalid vulnerabilities.
 //
 // @param request - ModifyAutoDelConfigRequest
 //
@@ -64751,7 +64747,7 @@ func (client *Client) ModifyAutoDelConfigWithOptions(request *ModifyAutoDelConfi
 
 // Summary:
 //
-// Sets the automatic deletion time for expired vulnerabilities.
+// Sets the automatic deletion time for invalid vulnerabilities.
 //
 // @param request - ModifyAutoDelConfigRequest
 //
@@ -64869,7 +64865,7 @@ func (client *Client) ModifyBackupPolicy(request *ModifyBackupPolicyRequest) (_r
 
 // Summary:
 //
-// Starts or shutdown anti-ransomware protection policies.
+// Enables or disables the anti-ransomware mitigation policy.
 //
 // @param request - ModifyBackupPolicyStatusRequest
 //
@@ -64925,7 +64921,7 @@ func (client *Client) ModifyBackupPolicyStatusWithOptions(request *ModifyBackupP
 
 // Summary:
 //
-// Starts or shutdown anti-ransomware protection policies.
+// Enables or disables the anti-ransomware mitigation policy.
 //
 // @param request - ModifyBackupPolicyStatusRequest
 //
@@ -64943,7 +64939,7 @@ func (client *Client) ModifyBackupPolicyStatus(request *ModifyBackupPolicyStatus
 
 // Summary:
 //
-// Modifies the security policy for container image signing.
+// Modifies the container image signing security policy.
 //
 // @param request - ModifyBinarySecurityPolicyRequest
 //
@@ -65015,7 +65011,7 @@ func (client *Client) ModifyBinarySecurityPolicyWithOptions(request *ModifyBinar
 
 // Summary:
 //
-// Modifies the security policy for container image signing.
+// Modifies the container image signing security policy.
 //
 // @param request - ModifyBinarySecurityPolicyRequest
 //
@@ -65135,7 +65131,7 @@ func (client *Client) ModifyCheckRule(request *ModifyCheckRuleRequest) (_result 
 //
 // Description:
 //
-// Logs cannot be recovered after they are cleared. Perform log export and store the logs locally before calling this operation to clear the logs and release storage capacity.
+// Cleared logs cannot be recovered. Before calling this operation, perform log export and store the logs locally. Then, call this operation to clear the logs and release storage capacity.
 //
 // @param request - ModifyClearLogstoreStorageRequest
 //
@@ -65199,7 +65195,7 @@ func (client *Client) ModifyClearLogstoreStorageWithOptions(request *ModifyClear
 //
 // Description:
 //
-// Logs cannot be recovered after they are cleared. Perform log export and store the logs locally before calling this operation to clear the logs and release storage capacity.
+// Cleared logs cannot be recovered. Before calling this operation, perform log export and store the logs locally. Then, call this operation to clear the logs and release storage capacity.
 //
 // @param request - ModifyClearLogstoreStorageRequest
 //
@@ -65511,7 +65507,7 @@ func (client *Client) ModifyClientUserDefineRule(request *ModifyClientUserDefine
 
 // Summary:
 //
-// Modifies the authorization and authentication configuration of multi-cloud assets.
+// Modifies the authorization and authentication configurations for multi-cloud assets.
 //
 // @param request - ModifyCloudVendorAccountAKRequest
 //
@@ -65611,7 +65607,7 @@ func (client *Client) ModifyCloudVendorAccountAKWithOptions(request *ModifyCloud
 
 // Summary:
 //
-// Modifies the authorization and authentication configuration of multi-cloud assets.
+// Modifies the authorization and authentication configurations for multi-cloud assets.
 //
 // @param request - ModifyCloudVendorAccountAKRequest
 //
@@ -65777,7 +65773,7 @@ func (client *Client) ModifyClusterCnnfStatusUserConfirm(request *ModifyClusterC
 
 // Summary:
 //
-// Sets the urgency levels of vulnerabilities that the user is concerned about.
+// Sets the Settings for the vulnerability priority of interest to the user.
 //
 // @param request - ModifyConcernNecessityRequest
 //
@@ -65821,7 +65817,7 @@ func (client *Client) ModifyConcernNecessityWithOptions(request *ModifyConcernNe
 
 // Summary:
 //
-// Sets the urgency levels of vulnerabilities that the user is concerned about.
+// Sets the Settings for the vulnerability priority of interest to the user.
 //
 // @param request - ModifyConcernNecessityRequest
 //
@@ -65839,11 +65835,11 @@ func (client *Client) ModifyConcernNecessity(request *ModifyConcernNecessityRequ
 
 // Summary:
 //
-// Modifies a rule for non-image program defense.
+// Modifies the defense rules for non-image programs.
 //
 // Description:
 //
-// 修改规则时，需同时提供 **RuleId**（规则的唯一标识）和 **Scope**（规则生效范围），未提供时服务返回 HTTP 400 错误。
+// When you modify a rule, you must provide both **RuleId*	- (the unique identifier of the rule) and **Scope*	- (the effective scope of the rule). If either parameter is not provided, the service returns an HTTP 400 error.
 //
 // @param tmpReq - ModifyContainerDefenseRuleRequest
 //
@@ -65925,11 +65921,11 @@ func (client *Client) ModifyContainerDefenseRuleWithOptions(tmpReq *ModifyContai
 
 // Summary:
 //
-// Modifies a rule for non-image program defense.
+// Modifies the defense rules for non-image programs.
 //
 // Description:
 //
-// 修改规则时，需同时提供 **RuleId**（规则的唯一标识）和 **Scope**（规则生效范围），未提供时服务返回 HTTP 400 错误。
+// When you modify a rule, you must provide both **RuleId*	- (the unique identifier of the rule) and **Scope*	- (the effective scope of the rule). If either parameter is not provided, the service returns an HTTP 400 error.
 //
 // @param request - ModifyContainerDefenseRuleRequest
 //
@@ -66263,7 +66259,7 @@ func (client *Client) ModifyCreateVulWhitelist(request *ModifyCreateVulWhitelist
 
 // Summary:
 //
-// Modifies the record of a custom IP blocking rule.
+// Modifies the rule records for custom IP blocking.
 //
 // @param request - ModifyCustomBlockRecordRequest
 //
@@ -66327,7 +66323,7 @@ func (client *Client) ModifyCustomBlockRecordWithOptions(request *ModifyCustomBl
 
 // Summary:
 //
-// Modifies the record of a custom IP blocking rule.
+// Modifies the rule records for custom IP blocking.
 //
 // @param request - ModifyCustomBlockRecordRequest
 //
@@ -66345,7 +66341,7 @@ func (client *Client) ModifyCustomBlockRecord(request *ModifyCustomBlockRecordRe
 
 // Summary:
 //
-// Modifies the run epoch of periodic nodes, including image scan, emergency vulnerability scanning, and virus scan nodes.
+// Modifies the execution epoch of periodic nodes, including image scanning, emergency vulnerability scanning, and virus scanning.
 //
 // @param request - ModifyCycleTaskRequest
 //
@@ -66425,7 +66421,7 @@ func (client *Client) ModifyCycleTaskWithOptions(request *ModifyCycleTaskRequest
 
 // Summary:
 //
-// Modifies the run epoch of periodic nodes, including image scan, emergency vulnerability scanning, and virus scan nodes.
+// Modifies the execution epoch of periodic nodes, including image scanning, emergency vulnerability scanning, and virus scanning.
 //
 // @param request - ModifyCycleTaskRequest
 //
@@ -66973,7 +66969,7 @@ func (client *Client) ModifyIdcProbe(request *ModifyIdcProbeRequest) (_result *M
 
 // Summary:
 //
-// Updates the configurations of a scheduled image fix.
+// Modifies the scheduled image fix configuration.
 //
 // @param request - ModifyImageFixCycleConfigRequest
 //
@@ -66987,6 +66983,11 @@ func (client *Client) ModifyImageFixCycleConfigWithOptions(request *ModifyImageF
 			return _result, _err
 		}
 	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.ImageFixCycle) {
 		body["ImageFixCycle"] = request.ImageFixCycle
@@ -67005,7 +67006,8 @@ func (client *Client) ModifyImageFixCycleConfigWithOptions(request *ModifyImageF
 	}
 
 	req := &openapiutil.OpenApiRequest{
-		Body: openapiutil.ParseToMap(body),
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("ModifyImageFixCycleConfig"),
@@ -67029,7 +67031,7 @@ func (client *Client) ModifyImageFixCycleConfigWithOptions(request *ModifyImageF
 
 // Summary:
 //
-// Updates the configurations of a scheduled image fix.
+// Modifies the scheduled image fix configuration.
 //
 // @param request - ModifyImageFixCycleConfigRequest
 //
@@ -67135,7 +67137,7 @@ func (client *Client) ModifyImageRegistry(request *ModifyImageRegistryRequest) (
 
 // Summary:
 //
-// Modifies the anti-brute-force attacks rule for a specified server.
+// Invokes the ModifyInstanceAntiBruteForceRule operation to modify the rule against brute-force attacks for a specified server.
 //
 // @param request - ModifyInstanceAntiBruteForceRuleRequest
 //
@@ -67152,6 +67154,10 @@ func (client *Client) ModifyInstanceAntiBruteForceRuleWithOptions(request *Modif
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.NewRuleId) {
 		query["NewRuleId"] = request.NewRuleId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ResourceOwnerId) {
@@ -67191,7 +67197,7 @@ func (client *Client) ModifyInstanceAntiBruteForceRuleWithOptions(request *Modif
 
 // Summary:
 //
-// Modifies the anti-brute-force attacks rule for a specified server.
+// Invokes the ModifyInstanceAntiBruteForceRule operation to modify the rule against brute-force attacks for a specified server.
 //
 // @param request - ModifyInstanceAntiBruteForceRuleRequest
 //
@@ -67209,7 +67215,7 @@ func (client *Client) ModifyInstanceAntiBruteForceRule(request *ModifyInstanceAn
 
 // Summary:
 //
-// Modifies a container proactive defense interception rule.
+// Modifies the interception rules for container proactive defense.
 //
 // @param tmpReq - ModifyInterceptionRuleRequest
 //
@@ -67248,6 +67254,10 @@ func (client *Client) ModifyInterceptionRuleWithOptions(tmpReq *ModifyIntercepti
 
 	if !dara.IsNil(request.OrderIndex) {
 		query["OrderIndex"] = request.OrderIndex
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleId) {
@@ -67291,7 +67301,7 @@ func (client *Client) ModifyInterceptionRuleWithOptions(tmpReq *ModifyIntercepti
 
 // Summary:
 //
-// Modifies a container proactive defense interception rule.
+// Modifies the interception rules for container proactive defense.
 //
 // @param request - ModifyInterceptionRuleRequest
 //
@@ -67309,7 +67319,7 @@ func (client *Client) ModifyInterceptionRule(request *ModifyInterceptionRuleRequ
 
 // Summary:
 //
-// Modifies the switch status of container proactive defense interception policies.
+// Modifies the container active defense interception policy switch.
 //
 // @param request - ModifyInterceptionRuleSwitchRequest
 //
@@ -67326,6 +67336,10 @@ func (client *Client) ModifyInterceptionRuleSwitchWithOptions(request *ModifyInt
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterId) {
 		query["ClusterId"] = request.ClusterId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleIds) {
@@ -67361,7 +67375,7 @@ func (client *Client) ModifyInterceptionRuleSwitchWithOptions(request *ModifyInt
 
 // Summary:
 //
-// Modifies the switch status of container proactive defense interception policies.
+// Modifies the container active defense interception policy switch.
 //
 // @param request - ModifyInterceptionRuleSwitchRequest
 //
@@ -67379,7 +67393,7 @@ func (client *Client) ModifyInterceptionRuleSwitch(request *ModifyInterceptionRu
 
 // Summary:
 //
-// Modifies the network object information of a container firewall.
+// Modifies the object information of a container firewall network.
 //
 // @param request - ModifyInterceptionTargetRequest
 //
@@ -67404,6 +67418,10 @@ func (client *Client) ModifyInterceptionTargetWithOptions(request *ModifyInterce
 
 	if !dara.IsNil(request.Namespace) {
 		query["Namespace"] = request.Namespace
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TagList) {
@@ -67447,7 +67465,7 @@ func (client *Client) ModifyInterceptionTargetWithOptions(request *ModifyInterce
 
 // Summary:
 //
-// Modifies the network object information of a container firewall.
+// Modifies the object information of a container firewall network.
 //
 // @param request - ModifyInterceptionTargetRequest
 //
@@ -67543,7 +67561,7 @@ func (client *Client) ModifyLogMetaStatus(request *ModifyLogMetaStatusRequest) (
 
 // Summary:
 //
-// Modifies the basic configuration of logon security settings for a single asset.
+// Modifies the basic configuration information of logon security settings for a single asset.
 //
 // @param request - ModifyLoginBaseConfigRequest
 //
@@ -67560,6 +67578,10 @@ func (client *Client) ModifyLoginBaseConfigWithOptions(request *ModifyLoginBaseC
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Config) {
 		query["Config"] = request.Config
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Target) {
@@ -67595,7 +67617,7 @@ func (client *Client) ModifyLoginBaseConfigWithOptions(request *ModifyLoginBaseC
 
 // Summary:
 //
-// Modifies the basic configuration of logon security settings for a single asset.
+// Modifies the basic configuration information of logon security settings for a single asset.
 //
 // @param request - ModifyLoginBaseConfigRequest
 //
@@ -67613,7 +67635,7 @@ func (client *Client) ModifyLoginBaseConfig(request *ModifyLoginBaseConfigReques
 
 // Summary:
 //
-// Enables or disables the logon security settings for a specific asset.
+// Enables or disables logon security settings for basic asset information.
 //
 // @param request - ModifyLoginSwitchConfigRequest
 //
@@ -67630,6 +67652,10 @@ func (client *Client) ModifyLoginSwitchConfigWithOptions(request *ModifyLoginSwi
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Item) {
 		query["Item"] = request.Item
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Status) {
@@ -67661,7 +67687,7 @@ func (client *Client) ModifyLoginSwitchConfigWithOptions(request *ModifyLoginSwi
 
 // Summary:
 //
-// Enables or disables the logon security settings for a specific asset.
+// Enables or disables logon security settings for basic asset information.
 //
 // @param request - ModifyLoginSwitchConfigRequest
 //
@@ -67819,7 +67845,7 @@ func (client *Client) ModifyMonitorAccountsMode(request *ModifyMonitorAccountsMo
 
 // Summary:
 //
-// Modifies the notification configuration.
+// Modifies notification configurations.
 //
 // @param request - ModifyNoticeConfigRequest
 //
@@ -67852,6 +67878,10 @@ func (client *Client) ModifyNoticeConfigWithOptions(request *ModifyNoticeConfigR
 
 	if !dara.IsNil(request.Project) {
 		query["Project"] = request.Project
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Route) {
@@ -67891,7 +67921,7 @@ func (client *Client) ModifyNoticeConfigWithOptions(request *ModifyNoticeConfigR
 
 // Summary:
 //
-// Modifies the notification configuration.
+// Modifies notification configurations.
 //
 // @param request - ModifyNoticeConfigRequest
 //
@@ -68150,6 +68180,10 @@ func (client *Client) ModifyPostPayModuleSwitchWithOptions(tmpReq *ModifyPostPay
 		query["PostPayModuleSwitchObj"] = request.PostPayModuleSwitchObjShrink
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -68197,7 +68231,7 @@ func (client *Client) ModifyPostPayModuleSwitch(request *ModifyPostPayModuleSwit
 //
 // Description:
 //
-// The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation normally.
+// The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.
 //
 // @param request - ModifyProcessWhiteListRequest
 //
@@ -68218,6 +68252,10 @@ func (client *Client) ModifyProcessWhiteListWithOptions(request *ModifyProcessWh
 
 	if !dara.IsNil(request.Md5s) {
 		query["Md5s"] = request.Md5s
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -68261,7 +68299,7 @@ func (client *Client) ModifyProcessWhiteListWithOptions(request *ModifyProcessWh
 //
 // Description:
 //
-// The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation normally.
+// The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.
 //
 // @param request - ModifyProcessWhiteListRequest
 //
@@ -68279,7 +68317,7 @@ func (client *Client) ModifyProcessWhiteList(request *ModifyProcessWhiteListRequ
 
 // Summary:
 //
-// Modifies the collection frequency of asset fingerprints for an automatic periodic collection task.
+// Modifies the frequency of periodic automatic collection for Asset Fingerprints.
 //
 // @param request - ModifyPropertyScheduleConfigRequest
 //
@@ -68294,6 +68332,10 @@ func (client *Client) ModifyPropertyScheduleConfigWithOptions(request *ModifyPro
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ScheduleTime) {
 		query["ScheduleTime"] = request.ScheduleTime
 	}
@@ -68327,7 +68369,7 @@ func (client *Client) ModifyPropertyScheduleConfigWithOptions(request *ModifyPro
 
 // Summary:
 //
-// Modifies the collection frequency of asset fingerprints for an automatic periodic collection task.
+// Modifies the frequency of periodic automatic collection for Asset Fingerprints.
 //
 // @param request - ModifyPropertyScheduleConfigRequest
 //
@@ -68345,7 +68387,7 @@ func (client *Client) ModifyPropertyScheduleConfig(request *ModifyPropertySchedu
 
 // Summary:
 //
-// Sends a security check task to asset servers with one click.
+// Initiates a security check task for asset servers.
 //
 // @param request - ModifyPushAllTaskRequest
 //
@@ -68360,6 +68402,10 @@ func (client *Client) ModifyPushAllTaskWithOptions(request *ModifyPushAllTaskReq
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -68397,7 +68443,7 @@ func (client *Client) ModifyPushAllTaskWithOptions(request *ModifyPushAllTaskReq
 
 // Summary:
 //
-// Sends a security check task to asset servers with one click.
+// Initiates a security check task for asset servers.
 //
 // @param request - ModifyPushAllTaskRequest
 //
@@ -68489,7 +68535,7 @@ func (client *Client) ModifyRdGlobalConfig(request *ModifyRdGlobalConfigRequest)
 
 // Summary:
 //
-// Refreshes the list of processes that are associated with a Linux software vulnerability.
+// Refreshes the list of processes associated with Linux vulnerabilities.
 //
 // @param request - ModifyRefreshProcessInfoRequest
 //
@@ -68504,6 +68550,10 @@ func (client *Client) ModifyRefreshProcessInfoWithOptions(request *ModifyRefresh
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuid) {
 		query["Uuid"] = request.Uuid
 	}
@@ -68533,7 +68583,7 @@ func (client *Client) ModifyRefreshProcessInfoWithOptions(request *ModifyRefresh
 
 // Summary:
 //
-// Refreshes the list of processes that are associated with a Linux software vulnerability.
+// Refreshes the list of processes associated with Linux vulnerabilities.
 //
 // @param request - ModifyRefreshProcessInfoRequest
 //
@@ -68568,6 +68618,10 @@ func (client *Client) ModifySasContainerWebDefenseRuleWithOptions(request *Modif
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.PathConfDTOList) {
 		query["PathConfDTOList"] = request.PathConfDTOList
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleId) {
@@ -68621,7 +68675,7 @@ func (client *Client) ModifySasContainerWebDefenseRule(request *ModifySasContain
 
 // Summary:
 //
-// Edits the common filter conditions for host assets.
+// Modifies the common filter conditions for server assets.
 //
 // @param request - ModifySearchConditionRequest
 //
@@ -68642,6 +68696,10 @@ func (client *Client) ModifySearchConditionWithOptions(request *ModifySearchCond
 
 	if !dara.IsNil(request.Name) {
 		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -68677,7 +68735,7 @@ func (client *Client) ModifySearchConditionWithOptions(request *ModifySearchCond
 
 // Summary:
 //
-// Edits the common filter conditions for host assets.
+// Modifies the common filter conditions for server assets.
 //
 // @param request - ModifySearchConditionRequest
 //
@@ -69254,7 +69312,7 @@ func (client *Client) ModifyStrategy(request *ModifyStrategyRequest) (_result *M
 
 // Summary:
 //
-// Modifies the servers to which a baseline check policy is applied.
+// Modifies the server group to which a baseline check policy applies.
 //
 // @param request - ModifyStrategyTargetRequest
 //
@@ -69310,7 +69368,7 @@ func (client *Client) ModifyStrategyTargetWithOptions(request *ModifyStrategyTar
 
 // Summary:
 //
-// Modifies the servers to which a baseline check policy is applied.
+// Modifies the server group to which a baseline check policy applies.
 //
 // @param request - ModifyStrategyTargetRequest
 //
@@ -69328,7 +69386,7 @@ func (client *Client) ModifyStrategyTarget(request *ModifyStrategyTargetRequest)
 
 // Summary:
 //
-// Modifies the names of the tags that are added to assets, or modifies the tags for assets.
+// Modifies the tag name of an asset or the assets included under a specified tag.
 //
 // @param request - ModifyTagWithUuidRequest
 //
@@ -69345,6 +69403,10 @@ func (client *Client) ModifyTagWithUuidWithOptions(request *ModifyTagWithUuidReq
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.MachineTypes) {
 		query["MachineTypes"] = request.MachineTypes
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TagId) {
@@ -69388,7 +69450,7 @@ func (client *Client) ModifyTagWithUuidWithOptions(request *ModifyTagWithUuidReq
 
 // Summary:
 //
-// Modifies the names of the tags that are added to assets, or modifies the tags for assets.
+// Modifies the tag name of an asset or the assets included under a specified tag.
 //
 // @param request - ModifyTagWithUuidRequest
 //
@@ -69406,7 +69468,7 @@ func (client *Client) ModifyTagWithUuid(request *ModifyTagWithUuidRequest) (_res
 
 // Summary:
 //
-// Modifies an anti-ransomware backup policy for databases.
+// Modifies the anti-ransomware backup policy for a database.
 //
 // @param tmpReq - ModifyUniBackupPolicyRequest
 //
@@ -69459,6 +69521,10 @@ func (client *Client) ModifyUniBackupPolicyWithOptions(tmpReq *ModifyUniBackupPo
 		query["PolicyStatus"] = request.PolicyStatus
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Retention) {
 		query["Retention"] = request.Retention
 	}
@@ -69492,7 +69558,7 @@ func (client *Client) ModifyUniBackupPolicyWithOptions(tmpReq *ModifyUniBackupPo
 
 // Summary:
 //
-// Modifies an anti-ransomware backup policy for databases.
+// Modifies the anti-ransomware backup policy for a database.
 //
 // @param request - ModifyUniBackupPolicyRequest
 //
@@ -69581,7 +69647,7 @@ func (client *Client) ModifyVpcHoneyPot(request *ModifyVpcHoneyPotRequest) (_res
 
 // Summary:
 //
-// Modifies the vulnerability scanning toggle configuration.
+// Modifies the vulnerability scanning switch configuration.
 //
 // @param request - ModifyVulConfigRequest
 //
@@ -69637,7 +69703,7 @@ func (client *Client) ModifyVulConfigWithOptions(request *ModifyVulConfigRequest
 
 // Summary:
 //
-// Modifies the vulnerability scanning toggle configuration.
+// Modifies the vulnerability scanning switch configuration.
 //
 // @param request - ModifyVulConfigRequest
 //
@@ -69740,6 +69806,10 @@ func (client *Client) ModifyVulTargetConfigWithOptions(request *ModifyVulTargetC
 		query["Config"] = request.Config
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -69816,6 +69886,10 @@ func (client *Client) ModifyVulWhitelistTargetWithOptions(request *ModifyVulWhit
 
 	if !dara.IsNil(request.Reason) {
 		query["Reason"] = request.Reason
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -69924,6 +69998,10 @@ func (client *Client) ModifyWebLockCreateConfigWithOptions(request *ModifyWebLoc
 		query["Mode"] = request.Mode
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -69975,11 +70053,11 @@ func (client *Client) ModifyWebLockCreateConfig(request *ModifyWebLockCreateConf
 
 // Summary:
 //
-// Deletes a protected directory from a specified server.
+// Deletes the protected directory of a specified server.
 //
 // Description:
 //
-// After you delete a protected directory from a server, tamper-proofing no longer protects the files in the directory. The website information on your server may be maliciously tampered with. Proceed with caution.
+// After you delete the protected directory of a server, the web tamper-proofing feature no longer protects files in the directory. Website information on your server may be maliciously tampered with. Proceed with caution.
 //
 // @param request - ModifyWebLockDeleteConfigRequest
 //
@@ -70000,6 +70078,10 @@ func (client *Client) ModifyWebLockDeleteConfigWithOptions(request *ModifyWebLoc
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -70035,11 +70117,11 @@ func (client *Client) ModifyWebLockDeleteConfigWithOptions(request *ModifyWebLoc
 
 // Summary:
 //
-// Deletes a protected directory from a specified server.
+// Deletes the protected directory of a specified server.
 //
 // Description:
 //
-// After you delete a protected directory from a server, tamper-proofing no longer protects the files in the directory. The website information on your server may be maliciously tampered with. Proceed with caution.
+// After you delete the protected directory of a server, the web tamper-proofing feature no longer protects files in the directory. Website information on your server may be maliciously tampered with. Proceed with caution.
 //
 // @param request - ModifyWebLockDeleteConfigRequest
 //
@@ -70057,11 +70139,11 @@ func (client *Client) ModifyWebLockDeleteConfig(request *ModifyWebLockDeleteConf
 
 // Summary:
 //
-// Sets the status of a tamper-proofing process.
+// Sets the status of tamper-proofing processes.
 //
 // Description:
 //
-// 调用前需确保：目标服务器已安装云安全中心客户端并已接入云安全中心；已购买网页防篡改授权且已通过 BindAuthToMachine 绑定到目标服务器；网页防篡改防护已开启。可通过 DescribeWebLockBindList、DescribeWebLockProcessList 查询绑定关系与被拦截进程，前置条件不满足时本接口返回错误码 -108。
+// Before you invoke this operation, make sure that the Security Center agent is installed on the target server and connected to Security Center, you have purchased web tamper-proofing authorization and attached it to the target server by invoking BindAuthToMachine, and web tamper-proofing is enabled. You can invoke DescribeWebLockBindList and DescribeWebLockProcessList to query bindings and blocked processes. If the prerequisites are not met, this operation returns error code -108.
 //
 // @param request - ModifyWebLockProcessStatusRequest
 //
@@ -70086,6 +70168,10 @@ func (client *Client) ModifyWebLockProcessStatusWithOptions(request *ModifyWebLo
 
 	if !dara.IsNil(request.ProcessPath) {
 		query["ProcessPath"] = request.ProcessPath
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Status) {
@@ -70121,11 +70207,11 @@ func (client *Client) ModifyWebLockProcessStatusWithOptions(request *ModifyWebLo
 
 // Summary:
 //
-// Sets the status of a tamper-proofing process.
+// Sets the status of tamper-proofing processes.
 //
 // Description:
 //
-// 调用前需确保：目标服务器已安装云安全中心客户端并已接入云安全中心；已购买网页防篡改授权且已通过 BindAuthToMachine 绑定到目标服务器；网页防篡改防护已开启。可通过 DescribeWebLockBindList、DescribeWebLockProcessList 查询绑定关系与被拦截进程，前置条件不满足时本接口返回错误码 -108。
+// Before you invoke this operation, make sure that the Security Center agent is installed on the target server and connected to Security Center, you have purchased web tamper-proofing authorization and attached it to the target server by invoking BindAuthToMachine, and web tamper-proofing is enabled. You can invoke DescribeWebLockBindList and DescribeWebLockProcessList to query bindings and blocked processes. If the prerequisites are not met, this operation returns error code -108.
 //
 // @param request - ModifyWebLockProcessStatusRequest
 //
@@ -70143,11 +70229,11 @@ func (client *Client) ModifyWebLockProcessStatus(request *ModifyWebLockProcessSt
 
 // Summary:
 //
-// Refreshes the status of the web tamper proofing feature for a server.
+// Refreshes the web tamper-proofing protection status of a server.
 //
 // Description:
 //
-// If an exception occurs when you enable or disable the web tamper proofing feature for a server, you can call this operation to refresh the status of the web tamper proofing feature.
+// Refreshes the web tamper-proofing service status when an exception occurs during the enabling or disabling of web tamper-proofing.
 //
 // @param request - ModifyWebLockRefreshRequest
 //
@@ -70162,6 +70248,10 @@ func (client *Client) ModifyWebLockRefreshWithOptions(request *ModifyWebLockRefr
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuid) {
 		query["Uuid"] = request.Uuid
 	}
@@ -70191,11 +70281,11 @@ func (client *Client) ModifyWebLockRefreshWithOptions(request *ModifyWebLockRefr
 
 // Summary:
 //
-// Refreshes the status of the web tamper proofing feature for a server.
+// Refreshes the web tamper-proofing protection status of a server.
 //
 // Description:
 //
-// If an exception occurs when you enable or disable the web tamper proofing feature for a server, you can call this operation to refresh the status of the web tamper proofing feature.
+// Refreshes the web tamper-proofing service status when an exception occurs during the enabling or disabling of web tamper-proofing.
 //
 // @param request - ModifyWebLockRefreshRequest
 //
@@ -70213,13 +70303,13 @@ func (client *Client) ModifyWebLockRefresh(request *ModifyWebLockRefreshRequest)
 
 // Summary:
 //
-// Creates web tamper-proofing protection for a specified server and enables the protection.
+// Creates web tamper-proofing for a specified server and enables the protection.
 //
 // Description:
 //
-// Before you invoke this operation, you must purchase and allocate web tamper-proofing value-added service authorizations for the specified server. You can query the number of available authorizations by using the WhiteCount field in [DescribeWebLockStatus](~~DescribeWebLockStatus~~), and allocate authorizations by using the console or [BindAuthToMachine](~~BindAuthToMachine~~).
+// Before you invoke this operation, you must purchase and allocate web tamper-proofing value-added service authorizations for the specified server. You can perform a Field-specific search on the WhiteCount field to obtain the number of active authorizations by using the response of [DescribeWebLockStatus](~~DescribeWebLockStatus~~), and allocate authorizations by using the console or invoking [BindAuthToMachine](~~BindAuthToMachine~~).
 //
-// The number of purchased authorizations must be greater than 0. Otherwise, the error code -300 (need buy) is returned. The number of servers for which protection is enabled must be less than the number of purchased authorizations. Otherwise, the error code -2002 (WebLock auth is up to limit.) is returned.
+// The number of purchased authorizations must be greater than 0. Otherwise, a fault (error code -300: need buy) is returned. The number of servers for which protection is enabled must be less than the number of purchased authorizations. Otherwise, a fault (error code -2002: WebLock auth is up to limit.) is returned.
 //
 // @param request - ModifyWebLockStartRequest
 //
@@ -70266,6 +70356,10 @@ func (client *Client) ModifyWebLockStartWithOptions(request *ModifyWebLockStartR
 		query["Mode"] = request.Mode
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuid) {
 		query["Uuid"] = request.Uuid
 	}
@@ -70295,13 +70389,13 @@ func (client *Client) ModifyWebLockStartWithOptions(request *ModifyWebLockStartR
 
 // Summary:
 //
-// Creates web tamper-proofing protection for a specified server and enables the protection.
+// Creates web tamper-proofing for a specified server and enables the protection.
 //
 // Description:
 //
-// Before you invoke this operation, you must purchase and allocate web tamper-proofing value-added service authorizations for the specified server. You can query the number of available authorizations by using the WhiteCount field in [DescribeWebLockStatus](~~DescribeWebLockStatus~~), and allocate authorizations by using the console or [BindAuthToMachine](~~BindAuthToMachine~~).
+// Before you invoke this operation, you must purchase and allocate web tamper-proofing value-added service authorizations for the specified server. You can perform a Field-specific search on the WhiteCount field to obtain the number of active authorizations by using the response of [DescribeWebLockStatus](~~DescribeWebLockStatus~~), and allocate authorizations by using the console or invoking [BindAuthToMachine](~~BindAuthToMachine~~).
 //
-// The number of purchased authorizations must be greater than 0. Otherwise, the error code -300 (need buy) is returned. The number of servers for which protection is enabled must be less than the number of purchased authorizations. Otherwise, the error code -2002 (WebLock auth is up to limit.) is returned.
+// The number of purchased authorizations must be greater than 0. Otherwise, a fault (error code -300: need buy) is returned. The number of servers for which protection is enabled must be less than the number of purchased authorizations. Otherwise, a fault (error code -2002: WebLock auth is up to limit.) is returned.
 //
 // @param request - ModifyWebLockStartRequest
 //
@@ -70319,7 +70413,7 @@ func (client *Client) ModifyWebLockStart(request *ModifyWebLockStartRequest) (_r
 
 // Summary:
 //
-// Enables or initiates a shutdown of the web tamper-proofing protection status of a server.
+// Enables or disables web tamper-proofing for a server.
 //
 // @param request - ModifyWebLockStatusRequest
 //
@@ -70336,6 +70430,10 @@ func (client *Client) ModifyWebLockStatusWithOptions(request *ModifyWebLockStatu
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -70375,7 +70473,7 @@ func (client *Client) ModifyWebLockStatusWithOptions(request *ModifyWebLockStatu
 
 // Summary:
 //
-// Enables or initiates a shutdown of the web tamper-proofing protection status of a server.
+// Enables or disables web tamper-proofing for a server.
 //
 // @param request - ModifyWebLockStatusRequest
 //
@@ -70408,6 +70506,10 @@ func (client *Client) ModifyWebLockUnbindWithOptions(request *ModifyWebLockUnbin
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuid) {
 		query["Uuid"] = request.Uuid
 	}
@@ -70455,7 +70557,7 @@ func (client *Client) ModifyWebLockUnbind(request *ModifyWebLockUnbindRequest) (
 
 // Summary:
 //
-// Modifies the protection policy of a specified server.
+// Modifies the protection policy for a specified server.
 //
 // @param request - ModifyWebLockUpdateConfigRequest
 //
@@ -70514,6 +70616,10 @@ func (client *Client) ModifyWebLockUpdateConfigWithOptions(request *ModifyWebLoc
 		query["Mode"] = request.Mode
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -70547,7 +70653,7 @@ func (client *Client) ModifyWebLockUpdateConfigWithOptions(request *ModifyWebLoc
 
 // Summary:
 //
-// Modifies the protection policy of a specified server.
+// Modifies the protection policy for a specified server.
 //
 // @param request - ModifyWebLockUpdateConfigRequest
 //
@@ -70582,6 +70688,10 @@ func (client *Client) ModifyWebPathWithOptions(request *ModifyWebPathRequest, ru
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Config) {
 		query["Config"] = request.Config
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Target) {
@@ -70635,7 +70745,7 @@ func (client *Client) ModifyWebPath(request *ModifyWebPathRequest) (_result *Mod
 
 // Summary:
 //
-// Enables one-click configuration of anti-ransomware server backup policies for the managed anti-ransomware service. This operation is supported only after you purchase the managed anti-ransomware service.
+// Enables one-click configuration of anti-ransomware server backup policies for the managed anti-ransomware service. You can call this operation only after you purchase the managed anti-ransomware service.
 //
 // @param request - OpenBackupAutoConfigRequest
 //
@@ -70652,6 +70762,10 @@ func (client *Client) OpenBackupAutoConfigWithOptions(request *OpenBackupAutoCon
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.MaxBatchSize) {
 		query["MaxBatchSize"] = request.MaxBatchSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -70679,7 +70793,7 @@ func (client *Client) OpenBackupAutoConfigWithOptions(request *OpenBackupAutoCon
 
 // Summary:
 //
-// Enables one-click configuration of anti-ransomware server backup policies for the managed anti-ransomware service. This operation is supported only after you purchase the managed anti-ransomware service.
+// Enables one-click configuration of anti-ransomware server backup policies for the managed anti-ransomware service. You can call this operation only after you purchase the managed anti-ransomware service.
 //
 // @param request - OpenBackupAutoConfigRequest
 //
@@ -70774,6 +70888,10 @@ func (client *Client) OpenSensitiveFileScanWithOptions(request *OpenSensitiveFil
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SwitchOn) {
 		query["SwitchOn"] = request.SwitchOn
 	}
@@ -70961,11 +71079,11 @@ func (client *Client) OperateAgentClientInstall(request *OperateAgentClientInsta
 
 // Summary:
 //
-// Adds or deletes container applications for tamper proofing.
+// Adds or deletes applications for container tamper-proofing.
 //
 // Description:
 //
-// 调用前需确保当前账号的云安全中心订阅已包含新版容器防护，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回 -103。
+// Before calling this operation, ensure that the Security Center subscription of the current account includes the new version of container protection. You can verify this by checking the IsNewContainerVersion field returned by DescribeVersionConfig. If this module is not activated, this operation returns -103.
 //
 // @param request - OperateApplicationRequest
 //
@@ -70982,6 +71100,10 @@ func (client *Client) OperateApplicationWithOptions(request *OperateApplicationR
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ContainerWebDefenseApplicationDTOS) {
 		query["ContainerWebDefenseApplicationDTOS"] = request.ContainerWebDefenseApplicationDTOS
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleId) {
@@ -71013,11 +71135,11 @@ func (client *Client) OperateApplicationWithOptions(request *OperateApplicationR
 
 // Summary:
 //
-// Adds or deletes container applications for tamper proofing.
+// Adds or deletes applications for container tamper-proofing.
 //
 // Description:
 //
-// 调用前需确保当前账号的云安全中心订阅已包含新版容器防护，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回 -103。
+// Before calling this operation, ensure that the Security Center subscription of the current account includes the new version of container protection. You can verify this by checking the IsNewContainerVersion field returned by DescribeVersionConfig. If this module is not activated, this operation returns -103.
 //
 // @param request - OperateApplicationRequest
 //
@@ -71039,9 +71161,9 @@ func (client *Client) OperateApplication(request *OperateApplicationRequest) (_r
 //
 // Description:
 //
-// Before you call this operation to manage a bucket scan task, make sure that the following prerequisites are met:
+// Before you call this operation to manage a bucket scan task, the following prerequisites must be met:
 //
-// 1. The OSS bucket has been discovered by Security Center. You can query the bucket by calling the ListOssBucket operation.
+// 1. The OSS bucket has been discovered by the Security Center service. You can query the bucket by calling the ListOssBucket operation.
 //
 // 2. An active scan task exists for the bucket. The scan task is created by calling the CreateOssBucketScanTask operation.
 //
@@ -71066,6 +71188,10 @@ func (client *Client) OperateBucketScanTaskWithOptions(request *OperateBucketSca
 
 	if !dara.IsNil(request.OperateCode) {
 		query["OperateCode"] = request.OperateCode
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -71101,9 +71227,9 @@ func (client *Client) OperateBucketScanTaskWithOptions(request *OperateBucketSca
 //
 // Description:
 //
-// Before you call this operation to manage a bucket scan task, make sure that the following prerequisites are met:
+// Before you call this operation to manage a bucket scan task, the following prerequisites must be met:
 //
-// 1. The OSS bucket has been discovered by Security Center. You can query the bucket by calling the ListOssBucket operation.
+// 1. The OSS bucket has been discovered by the Security Center service. You can query the bucket by calling the ListOssBucket operation.
 //
 // 2. An active scan task exists for the bucket. The scan task is created by calling the CreateOssBucketScanTask operation.
 //
@@ -71297,7 +71423,7 @@ func (client *Client) OperateCommonTargetConfig(request *OperateCommonTargetConf
 
 // Summary:
 //
-// Manages the whitelist of image baseline check items.
+// Manages the whitelist for image baseline check items.
 //
 // @param request - OperateImageBaselineWhitelistRequest
 //
@@ -71326,6 +71452,10 @@ func (client *Client) OperateImageBaselineWhitelistWithOptions(request *OperateI
 
 	if !dara.IsNil(request.Operation) {
 		query["Operation"] = request.Operation
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ScanRange) {
@@ -71357,7 +71487,7 @@ func (client *Client) OperateImageBaselineWhitelistWithOptions(request *OperateI
 
 // Summary:
 //
-// Manages the whitelist of image baseline check items.
+// Manages the whitelist for image baseline check items.
 //
 // @param request - OperateImageBaselineWhitelistRequest
 //
@@ -71375,7 +71505,7 @@ func (client *Client) OperateImageBaselineWhitelist(request *OperateImageBaselin
 
 // Summary:
 //
-// Performs operations on image vulnerabilities. Supported operation types include fix, verify, ignore, and unignore.
+// Operates on image vulnerabilities. Supported operations include fixing, verifying, ignoring, and unignoring.
 //
 // @param request - OperateImageVulRequest
 //
@@ -71396,6 +71526,10 @@ func (client *Client) OperateImageVulWithOptions(request *OperateImageVulRequest
 
 	if !dara.IsNil(request.OperateType) {
 		query["OperateType"] = request.OperateType
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Type) {
@@ -71427,7 +71561,7 @@ func (client *Client) OperateImageVulWithOptions(request *OperateImageVulRequest
 
 // Summary:
 //
-// Performs operations on image vulnerabilities. Supported operation types include fix, verify, ignore, and unignore.
+// Operates on image vulnerabilities. Supported operations include fixing, verifying, ignoring, and unignoring.
 //
 // @param request - OperateImageVulRequest
 //
@@ -71613,7 +71747,7 @@ func (client *Client) OperateSuspiciousTargetConfig(request *OperateSuspiciousTa
 //
 // Description:
 //
-// Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. Defense rules are created by the system after you purchase the Container Ultimate Edition (SAS_CONTAINER_EDITION). This operation only enables or disables existing rules. The RuleId parameter must be the ID of an existing rule. If it is not provided, ILLEGAL_PARAM is returned. Valid values for the Status parameter: on (enabled) and off (disabled). Before you invoke this operation, you can invoke the DescribeVersionConfig operation and check the Version field to confirm that you have purchased the Container Ultimate Edition. A value of 7 indicates the Container Ultimate Edition (SAS_CONTAINER_EDITION). If you have not purchased this edition, activate it first. Otherwise, the backend purchase verification fails. You can also check the IsNewContainerVersion field in the DescribeVersionConfig response to confirm that the container file defense module is activated. If it is not activated, this operation returns fault code -103.
+// Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. After you purchase the Container Ultimate Edition (SAS_CONTAINER_EDITION), the system creates defense rules. This operation only enables or disables existing rules. The RuleId parameter must be the ID of an existing rule. If this parameter is not provided, the ILLEGAL_PARAM error is returned. Valid values for the Status parameter: on (enabled) and off (disabled). Before you call this operation, you can call the DescribeVersionConfig operation and check the Version field to confirm that you have purchased the Container Ultimate Edition. A value of 7 indicates the Container Ultimate Edition (SAS_CONTAINER_EDITION). If you have not purchased the Container Ultimate Edition, activate it first. Otherwise, the backend purchase verification fails. Before you call this operation, you can check the IsNewContainerVersion field returned by the DescribeVersionConfig operation to confirm that the container file defense module is activated. If the module is not activated, this operation returns the error code -103.
 //
 // @param request - OperateSwitchStatusRequest
 //
@@ -71628,6 +71762,10 @@ func (client *Client) OperateSwitchStatusWithOptions(request *OperateSwitchStatu
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleId) {
 		query["RuleId"] = request.RuleId
 	}
@@ -71665,7 +71803,7 @@ func (client *Client) OperateSwitchStatusWithOptions(request *OperateSwitchStatu
 //
 // Description:
 //
-// Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. Defense rules are created by the system after you purchase the Container Ultimate Edition (SAS_CONTAINER_EDITION). This operation only enables or disables existing rules. The RuleId parameter must be the ID of an existing rule. If it is not provided, ILLEGAL_PARAM is returned. Valid values for the Status parameter: on (enabled) and off (disabled). Before you invoke this operation, you can invoke the DescribeVersionConfig operation and check the Version field to confirm that you have purchased the Container Ultimate Edition. A value of 7 indicates the Container Ultimate Edition (SAS_CONTAINER_EDITION). If you have not purchased this edition, activate it first. Otherwise, the backend purchase verification fails. You can also check the IsNewContainerVersion field in the DescribeVersionConfig response to confirm that the container file defense module is activated. If it is not activated, this operation returns fault code -103.
+// Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. After you purchase the Container Ultimate Edition (SAS_CONTAINER_EDITION), the system creates defense rules. This operation only enables or disables existing rules. The RuleId parameter must be the ID of an existing rule. If this parameter is not provided, the ILLEGAL_PARAM error is returned. Valid values for the Status parameter: on (enabled) and off (disabled). Before you call this operation, you can call the DescribeVersionConfig operation and check the Version field to confirm that you have purchased the Container Ultimate Edition. A value of 7 indicates the Container Ultimate Edition (SAS_CONTAINER_EDITION). If you have not purchased the Container Ultimate Edition, activate it first. Otherwise, the backend purchase verification fails. Before you call this operation, you can check the IsNewContainerVersion field returned by the DescribeVersionConfig operation to confirm that the container file defense module is activated. If the module is not activated, this operation returns the error code -103.
 //
 // @param request - OperateSwitchStatusRequest
 //
@@ -71700,6 +71838,10 @@ func (client *Client) OperateUnknownThreatDetectMachineWithOptions(request *Oper
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.OperateType) {
 		query["OperateType"] = request.OperateType
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Status) {
@@ -71753,7 +71895,7 @@ func (client *Client) OperateUnknownThreatDetectMachine(request *OperateUnknownT
 
 // Summary:
 //
-// Handles virus defense alerts in batches. The handling types include deep scan and removal, adding to whitelist, ignoring, and manual handling.
+// Processes virus defense alerts in batches. Supported operations include deep scan, adding to a whitelist, ignoring, and manual processing.
 //
 // @param request - OperateVirusEventsRequest
 //
@@ -71778,6 +71920,10 @@ func (client *Client) OperateVirusEventsWithOptions(request *OperateVirusEventsR
 
 	if !dara.IsNil(request.OperationRange) {
 		query["OperationRange"] = request.OperationRange
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -71805,7 +71951,7 @@ func (client *Client) OperateVirusEventsWithOptions(request *OperateVirusEventsR
 
 // Summary:
 //
-// Handles virus defense alerts in batches. The handling types include deep scan and removal, adding to whitelist, ignoring, and manual handling.
+// Processes virus defense alerts in batches. Supported operations include deep scan, adding to a whitelist, ignoring, and manual processing.
 //
 // @param request - OperateVirusEventsRequest
 //
@@ -71901,7 +72047,7 @@ func (client *Client) OperateVuls(request *OperateVulsRequest) (_result *Operate
 
 // Summary:
 //
-// Handles web tamper-proofing alerting events.
+// Handles web tamper-proofing alert events.
 //
 // @param request - OperateWebLockFileEventsRequest
 //
@@ -71926,6 +72072,10 @@ func (client *Client) OperateWebLockFileEventsWithOptions(request *OperateWebLoc
 
 	if !dara.IsNil(request.OperationCode) {
 		query["OperationCode"] = request.OperationCode
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -71953,7 +72103,7 @@ func (client *Client) OperateWebLockFileEventsWithOptions(request *OperateWebLoc
 
 // Summary:
 //
-// Handles web tamper-proofing alerting events.
+// Handles web tamper-proofing alert events.
 //
 // @param request - OperateWebLockFileEventsRequest
 //
@@ -72062,6 +72212,10 @@ func (client *Client) OperationCustomizeReportChartWithOptions(request *Operatio
 
 	if !dara.IsNil(request.ReportId) {
 		query["ReportId"] = request.ReportId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -72193,7 +72347,7 @@ func (client *Client) OperationSuspEvents(request *OperationSuspEventsRequest) (
 
 // Summary:
 //
-// Queries a list of image repositories.
+// Queries the list of image repositories.
 //
 // @param request - PageImageRegistryRequest
 //
@@ -72208,6 +72362,10 @@ func (client *Client) PageImageRegistryWithOptions(request *PageImageRegistryReq
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -72259,7 +72417,7 @@ func (client *Client) PageImageRegistryWithOptions(request *PageImageRegistryReq
 
 // Summary:
 //
-// Queries a list of image repositories.
+// Queries the list of image repositories.
 //
 // @param request - PageImageRegistryRequest
 //
@@ -72277,7 +72435,7 @@ func (client *Client) PageImageRegistry(request *PageImageRegistryRequest) (_res
 
 // Summary:
 //
-// Enables or disables the Security Center agent.
+// Enables or pauses the agent.
 //
 // @param request - PauseClientRequest
 //
@@ -72292,6 +72450,10 @@ func (client *Client) PauseClientWithOptions(request *PauseClientRequest, runtim
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuids) {
 		query["Uuids"] = request.Uuids
 	}
@@ -72325,7 +72487,7 @@ func (client *Client) PauseClientWithOptions(request *PauseClientRequest, runtim
 
 // Summary:
 //
-// Enables or disables the Security Center agent.
+// Enables or pauses the agent.
 //
 // @param request - PauseClientRequest
 //
@@ -72421,7 +72583,7 @@ func (client *Client) ProcessSoarStrategyTask(request *ProcessSoarStrategyTaskRe
 //
 // Description:
 //
-// Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the [PublicSyncAndCreateImageScanTask](~~PublicSyncAndCreateImageScanTask~~) operation to synchronize the target images to Security Center before creating a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.
+// Before you call this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the [PublicSyncAndCreateImageScanTask](~~PublicSyncAndCreateImageScanTask~~) operation to synchronize the target images to Security Center before you create a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.
 //
 // @param request - PublicCreateImageScanTaskRequest
 //
@@ -72464,6 +72626,10 @@ func (client *Client) PublicCreateImageScanTaskWithOptions(request *PublicCreate
 		query["RepoNamespaces"] = request.RepoNamespaces
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -72501,7 +72667,7 @@ func (client *Client) PublicCreateImageScanTaskWithOptions(request *PublicCreate
 //
 // Description:
 //
-// Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the [PublicSyncAndCreateImageScanTask](~~PublicSyncAndCreateImageScanTask~~) operation to synchronize the target images to Security Center before creating a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.
+// Before you call this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the [PublicSyncAndCreateImageScanTask](~~PublicSyncAndCreateImageScanTask~~) operation to synchronize the target images to Security Center before you create a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.
 //
 // @param request - PublicCreateImageScanTaskRequest
 //
@@ -72519,13 +72685,13 @@ func (client *Client) PublicCreateImageScanTask(request *PublicCreateImageScanTa
 
 // Summary:
 //
-// Queries the number of images to scan in an image scan task and the quota for container image scan to be consumed by the task.
+// Queries the number of images covered by container image security scans and the authorization quota to be consumed.
 //
 // Description:
 //
-// You can call the PublicPreCheckImageScanTask operation to estimate the quota for container image scan to be consumed by the task. This ensures that you know the quota to be consumed before you perform the task. If the remaining quota for container image scan is less than the quota to be consumed by the task, you must purchase a sufficient quota. This prevents the task from being stopped due to an insufficient quota.
+// This operation helps you pre-check the authorization quota to be consumed by an image security scan. This ensures that you know the required authorization quota before you create an image image scan task. If the authorization quota is insufficient, you must purchase a sufficient quota to prevent the image image scan task from being interrupted due to insufficient quota.
 //
-// If you do not specify the optional parameters when you call this operation, the total number of protected images and the quota for container image scan to be consumed by scanning all the protected images are queried. If you specify the optional parameters, the number of images that meet the specified conditions and the quota for container image scan to be consumed by scanning the images are queried.
+// When you call this operation, if you do not specify optional request parameters, the system queries the number of images covered by scanning all container images and the authorization quota to be consumed. If you specify optional request parameters, the system filters container images based on the specified parameters and queries the number of images covered by security scans and the authorization quota to be consumed.
 //
 // @param request - PublicPreCheckImageScanTaskRequest
 //
@@ -72568,6 +72734,10 @@ func (client *Client) PublicPreCheckImageScanTaskWithOptions(request *PublicPreC
 		query["RepoNamespaces"] = request.RepoNamespaces
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -72601,13 +72771,13 @@ func (client *Client) PublicPreCheckImageScanTaskWithOptions(request *PublicPreC
 
 // Summary:
 //
-// Queries the number of images to scan in an image scan task and the quota for container image scan to be consumed by the task.
+// Queries the number of images covered by container image security scans and the authorization quota to be consumed.
 //
 // Description:
 //
-// You can call the PublicPreCheckImageScanTask operation to estimate the quota for container image scan to be consumed by the task. This ensures that you know the quota to be consumed before you perform the task. If the remaining quota for container image scan is less than the quota to be consumed by the task, you must purchase a sufficient quota. This prevents the task from being stopped due to an insufficient quota.
+// This operation helps you pre-check the authorization quota to be consumed by an image security scan. This ensures that you know the required authorization quota before you create an image image scan task. If the authorization quota is insufficient, you must purchase a sufficient quota to prevent the image image scan task from being interrupted due to insufficient quota.
 //
-// If you do not specify the optional parameters when you call this operation, the total number of protected images and the quota for container image scan to be consumed by scanning all the protected images are queried. If you specify the optional parameters, the number of images that meet the specified conditions and the quota for container image scan to be consumed by scanning the images are queried.
+// When you call this operation, if you do not specify optional request parameters, the system queries the number of images covered by scanning all container images and the authorization quota to be consumed. If you specify optional request parameters, the system filters container images based on the specified parameters and queries the number of images covered by security scans and the authorization quota to be consumed.
 //
 // @param request - PublicPreCheckImageScanTaskRequest
 //
@@ -72642,6 +72812,10 @@ func (client *Client) PublicSyncAndCreateImageScanTaskWithOptions(request *Publi
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Images) {
 		query["Images"] = request.Images
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -72790,6 +72964,10 @@ func (client *Client) QueryDiscoverDatabaseWithOptions(request *QueryDiscoverDat
 		query["CreateMark"] = request.CreateMark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -72833,15 +73011,15 @@ func (client *Client) QueryDiscoverDatabase(request *QueryDiscoverDatabaseReques
 
 // Summary:
 //
-// Queries the ID of an asset group by group name.
+// Queries the ID of an asset group based on the group name.
 //
 // Description:
 //
-// Queries the ID of an asset group by the group name. If you need to specify an asset group ID when you call other operations such as [GetSuspiciousStatistics](~~GetSuspiciousStatistics~~) and [DeleteGroup](~~DeleteGroup~~), you can call this operation to obtain the asset group ID.
+// This operation queries the ID of an asset group based on the group name. When you call other operations such as [GetSuspiciousStatistics](~~GetSuspiciousStatistics~~) and [DeleteGroup](~~DeleteGroup~~) that require the asset group ID as an input parameter, you can call this operation to obtain the asset group ID.
 //
-// ### QPS limit
+// ### Rate limits
 //
-// The queries per second (QPS) limit for a single user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled. This may affect your business. Call this operation appropriately.
+// The rate limit for a single user is 10 queries per second (QPS). If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
 //
 // @param request - QueryGroupIdByGroupNameRequest
 //
@@ -72858,6 +73036,10 @@ func (client *Client) QueryGroupIdByGroupNameWithOptions(request *QueryGroupIdBy
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.GroupName) {
 		query["GroupName"] = request.GroupName
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -72889,15 +73071,15 @@ func (client *Client) QueryGroupIdByGroupNameWithOptions(request *QueryGroupIdBy
 
 // Summary:
 //
-// Queries the ID of an asset group by group name.
+// Queries the ID of an asset group based on the group name.
 //
 // Description:
 //
-// Queries the ID of an asset group by the group name. If you need to specify an asset group ID when you call other operations such as [GetSuspiciousStatistics](~~GetSuspiciousStatistics~~) and [DeleteGroup](~~DeleteGroup~~), you can call this operation to obtain the asset group ID.
+// This operation queries the ID of an asset group based on the group name. When you call other operations such as [GetSuspiciousStatistics](~~GetSuspiciousStatistics~~) and [DeleteGroup](~~DeleteGroup~~) that require the asset group ID as an input parameter, you can call this operation to obtain the asset group ID.
 //
-// ### QPS limit
+// ### Rate limits
 //
-// The queries per second (QPS) limit for a single user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled. This may affect your business. Call this operation appropriately.
+// The rate limit for a single user is 10 queries per second (QPS). If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
 //
 // @param request - QueryGroupIdByGroupNameRequest
 //
@@ -72915,7 +73097,7 @@ func (client *Client) QueryGroupIdByGroupName(request *QueryGroupIdByGroupNameRe
 
 // Summary:
 //
-// Queries whitelist rules.
+// Queries the list of whitelist rules.
 //
 // @param request - QueryGroupedSecurityEventMarkMissListRequest
 //
@@ -72932,6 +73114,10 @@ func (client *Client) QueryGroupedSecurityEventMarkMissListWithOptions(request *
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.DisposalWay) {
 		query["DisposalWay"] = request.DisposalWay
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -72989,7 +73175,7 @@ func (client *Client) QueryGroupedSecurityEventMarkMissListWithOptions(request *
 
 // Summary:
 //
-// Queries whitelist rules.
+// Queries the list of whitelist rules.
 //
 // @param request - QueryGroupedSecurityEventMarkMissListRequest
 //
@@ -73069,7 +73255,7 @@ func (client *Client) QueryGuidTaskList(request *QueryGuidTaskListRequest) (_res
 
 // Summary:
 //
-// Queries the image retention duration of a Jenkins image repository.
+// Queries the image retention period for a Jenkins image repository.
 //
 // @param request - QueryJenkinsImageRegistryPersistenceDayRequest
 //
@@ -73084,6 +73270,10 @@ func (client *Client) QueryJenkinsImageRegistryPersistenceDayWithOptions(request
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -73113,7 +73303,7 @@ func (client *Client) QueryJenkinsImageRegistryPersistenceDayWithOptions(request
 
 // Summary:
 //
-// Queries the image retention duration of a Jenkins image repository.
+// Queries the image retention period for a Jenkins image repository.
 //
 // @param request - QueryJenkinsImageRegistryPersistenceDayRequest
 //
@@ -73131,7 +73321,7 @@ func (client *Client) QueryJenkinsImageRegistryPersistenceDay(request *QueryJenk
 
 // Summary:
 //
-// Queries the task result of a database dry run node.
+// Queries the result of the database precheck task.
 //
 // @param request - QueryPreCheckDatabaseRequest
 //
@@ -73148,6 +73338,10 @@ func (client *Client) QueryPreCheckDatabaseWithOptions(request *QueryPreCheckDat
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.InstanceUuid) {
 		query["InstanceUuid"] = request.InstanceUuid
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TaskId) {
@@ -73183,7 +73377,7 @@ func (client *Client) QueryPreCheckDatabaseWithOptions(request *QueryPreCheckDat
 
 // Summary:
 //
-// Queries the task result of a database dry run node.
+// Queries the result of the database precheck task.
 //
 // @param request - QueryPreCheckDatabaseRequest
 //
@@ -73216,6 +73410,10 @@ func (client *Client) RebootMachineWithOptions(request *RebootMachineRequest, ru
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuid) {
 		query["Uuid"] = request.Uuid
 	}
@@ -73263,7 +73461,7 @@ func (client *Client) RebootMachine(request *RebootMachineRequest) (_result *Reb
 
 // Summary:
 //
-// Grants the trial reward for enabling the cloud honeypot or malicious file detection SDK feature upon task completion.
+// Claims the trial reward for enabling the cloud honeypot or malicious file detection SDK feature after completing a task.
 //
 // @param request - ReceiveFunctionTrialRewardByAliUidRequest
 //
@@ -73284,6 +73482,10 @@ func (client *Client) ReceiveFunctionTrialRewardByAliUidWithOptions(request *Rec
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -73311,7 +73513,7 @@ func (client *Client) ReceiveFunctionTrialRewardByAliUidWithOptions(request *Rec
 
 // Summary:
 //
-// Grants the trial reward for enabling the cloud honeypot or malicious file detection SDK feature upon task completion.
+// Claims the trial reward for enabling the cloud honeypot or malicious file detection SDK feature after completing a task.
 //
 // @param request - ReceiveFunctionTrialRewardByAliUidRequest
 //
@@ -73442,6 +73644,10 @@ func (client *Client) RefreshContainerAssetsWithOptions(request *RefreshContaine
 		query["AssetType"] = request.AssetType
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -73485,7 +73691,7 @@ func (client *Client) RefreshContainerAssets(request *RefreshContainerAssetsRequ
 
 // Summary:
 //
-// Refreshes the bucket list.
+// Refreshes the list of buckets.
 //
 // @param request - RefreshOssBucketScanInfoRequest
 //
@@ -73500,6 +73706,10 @@ func (client *Client) RefreshOssBucketScanInfoWithOptions(request *RefreshOssBuc
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Source) {
 		query["Source"] = request.Source
 	}
@@ -73529,7 +73739,7 @@ func (client *Client) RefreshOssBucketScanInfoWithOptions(request *RefreshOssBuc
 
 // Summary:
 //
-// Refreshes the bucket list.
+// Refreshes the list of buckets.
 //
 // @param request - RefreshOssBucketScanInfoRequest
 //
@@ -73547,7 +73757,7 @@ func (client *Client) RefreshOssBucketScanInfo(request *RefreshOssBucketScanInfo
 
 // Summary:
 //
-// Updates an image token.
+// Refreshes the image token.
 //
 // @param request - RefreshRegistryTokenRequest
 //
@@ -73564,6 +73774,10 @@ func (client *Client) RefreshRegistryTokenWithOptions(request *RefreshRegistryTo
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.RegistryId) {
 		query["RegistryId"] = request.RegistryId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -73591,7 +73805,7 @@ func (client *Client) RefreshRegistryTokenWithOptions(request *RefreshRegistryTo
 
 // Summary:
 //
-// Updates an image token.
+// Refreshes the image token.
 //
 // @param request - RefreshRegistryTokenRequest
 //
@@ -73850,6 +74064,10 @@ func (client *Client) ResetHoneypotWithOptions(request *ResetHoneypotRequest, ru
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -73893,11 +74111,11 @@ func (client *Client) ResetHoneypot(request *ResetHoneypotRequest) (_result *Res
 
 // Summary:
 //
-// Resets and upgrades the log analysis feature. You can invoke this operation only in the pay-as-you-go pattern for logs.
+// Resets and upgrades the log analysis feature. This operation is supported only in the pay-as-you-go billing mode for logs.
 //
 // Description:
 //
-// 调用前需确认账户已开通日志后付费模式：可调用 [DescribeLogShipperStatus](~~DescribeLogShipperStatus~~) 接口（From 固定传 sas）查询返回的 LogShipperStatus.PostPaidSupportStatus 字段，值为 yes 表示已支持；若为 no，需先在云安全中心控制台开通日志后付费模式后再调用本接口。
+// Before you call this operation, make sure that the pay-as-you-go billing mode for logs is enabled for your account. You can call the [DescribeLogShipperStatus](~~DescribeLogShipperStatus~~) operation (set the From parameter to sas) and check the LogShipperStatus.PostPaidSupportStatus field in the response. A value of yes indicates that the mode is enabled. If the value is no, you must enable the pay-as-you-go billing mode for logs in the Security Center console before you call this operation.
 //
 // @param request - ResetLogShipperRequest
 //
@@ -73918,6 +74136,10 @@ func (client *Client) ResetLogShipperWithOptions(request *ResetLogShipperRequest
 
 	if !dara.IsNil(request.LogMetaList) {
 		query["LogMetaList"] = request.LogMetaList
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Ttl) {
@@ -73949,11 +74171,11 @@ func (client *Client) ResetLogShipperWithOptions(request *ResetLogShipperRequest
 
 // Summary:
 //
-// Resets and upgrades the log analysis feature. You can invoke this operation only in the pay-as-you-go pattern for logs.
+// Resets and upgrades the log analysis feature. This operation is supported only in the pay-as-you-go billing mode for logs.
 //
 // Description:
 //
-// 调用前需确认账户已开通日志后付费模式：可调用 [DescribeLogShipperStatus](~~DescribeLogShipperStatus~~) 接口（From 固定传 sas）查询返回的 LogShipperStatus.PostPaidSupportStatus 字段，值为 yes 表示已支持；若为 no，需先在云安全中心控制台开通日志后付费模式后再调用本接口。
+// Before you call this operation, make sure that the pay-as-you-go billing mode for logs is enabled for your account. You can call the [DescribeLogShipperStatus](~~DescribeLogShipperStatus~~) operation (set the From parameter to sas) and check the LogShipperStatus.PostPaidSupportStatus field in the response. A value of yes indicates that the mode is enabled. If the value is no, you must enable the pay-as-you-go billing mode for logs in the Security Center console before you call this operation.
 //
 // @param request - ResetLogShipperRequest
 //
@@ -73986,6 +74208,10 @@ func (client *Client) RetryAgentlessTaskWithOptions(request *RetryAgentlessTaskR
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TaskId) {
 		query["TaskId"] = request.TaskId
 	}
@@ -74033,7 +74259,7 @@ func (client *Client) RetryAgentlessTask(request *RetryAgentlessTaskRequest) (_r
 
 // Summary:
 //
-// Retry installing the honeypot probe.
+// Retries the installation of a honeypot probe.
 //
 // @param request - RetryInstallProbeRequest
 //
@@ -74050,6 +74276,10 @@ func (client *Client) RetryInstallProbeWithOptions(request *RetryInstallProbeReq
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ProbeId) {
 		query["ProbeId"] = request.ProbeId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -74077,7 +74307,7 @@ func (client *Client) RetryInstallProbeWithOptions(request *RetryInstallProbeReq
 
 // Summary:
 //
-// Retry installing the honeypot probe.
+// Retries the installation of a honeypot probe.
 //
 // @param request - RetryInstallProbeRequest
 //
@@ -74169,7 +74399,7 @@ func (client *Client) RollbackSuspEventQuaraFile(request *RollbackSuspEventQuara
 
 // Summary:
 //
-// Queries the installation verification code that is used to run the installation command of the Security Center agent.
+// Retrieves the installation verification code for the Agent client installation command.
 //
 // @param request - SasInstallCodeRequest
 //
@@ -74184,6 +74414,10 @@ func (client *Client) SasInstallCodeWithOptions(request *SasInstallCodeRequest, 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -74213,7 +74447,7 @@ func (client *Client) SasInstallCodeWithOptions(request *SasInstallCodeRequest, 
 
 // Summary:
 //
-// Queries the installation verification code that is used to run the installation command of the Security Center agent.
+// Retrieves the installation verification code for the Agent client installation command.
 //
 // @param request - SasInstallCodeRequest
 //
@@ -74373,7 +74607,7 @@ func (client *Client) SaveCustomizeReportConfig(request *SaveCustomizeReportConf
 
 // Summary:
 //
-// Creates or updates an image baseline strategy.
+// Saves an image baseline policy.
 //
 // @param request - SaveImageBaselineStrategyRequest
 //
@@ -74398,6 +74632,10 @@ func (client *Client) SaveImageBaselineStrategyWithOptions(request *SaveImageBas
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -74437,7 +74675,7 @@ func (client *Client) SaveImageBaselineStrategyWithOptions(request *SaveImageBas
 
 // Summary:
 //
-// Creates or updates an image baseline strategy.
+// Saves an image baseline policy.
 //
 // @param request - SaveImageBaselineStrategyRequest
 //
@@ -74529,7 +74767,7 @@ func (client *Client) SaveSuspEventUserSetting(request *SaveSuspEventUserSetting
 //
 // Description:
 //
-// The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or enabled the feature, you can call this operation.
+// The application whitelist is a public preview feature and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this operation normally.
 //
 // @param request - SaveWhiteListStrategyRequest
 //
@@ -74546,6 +74784,10 @@ func (client *Client) SaveWhiteListStrategyWithOptions(request *SaveWhiteListStr
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -74593,7 +74835,7 @@ func (client *Client) SaveWhiteListStrategyWithOptions(request *SaveWhiteListStr
 //
 // Description:
 //
-// The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or enabled the feature, you can call this operation.
+// The application whitelist is a public preview feature and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this operation normally.
 //
 // @param request - SaveWhiteListStrategyRequest
 //
@@ -74636,6 +74878,10 @@ func (client *Client) SaveWhiteListStrategyAssetsWithOptions(request *SaveWhiteL
 
 	if !dara.IsNil(request.RelationType) {
 		query["RelationType"] = request.RelationType
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -74774,6 +75020,10 @@ func (client *Client) SetBuildRiskDefineRuleConfigWithOptions(request *SetBuildR
 		query["Config"] = request.Config
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -74817,7 +75067,7 @@ func (client *Client) SetBuildRiskDefineRuleConfig(request *SetBuildRiskDefineRu
 
 // Summary:
 //
-// Configures the status of the container firewall feature.
+// Sets the protection status of the container firewall.
 //
 // @param request - SetClusterInterceptionConfigRequest
 //
@@ -74834,6 +75084,10 @@ func (client *Client) SetClusterInterceptionConfigWithOptions(request *SetCluste
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterIds) {
 		query["ClusterIds"] = request.ClusterIds
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SwitchOn) {
@@ -74869,7 +75123,7 @@ func (client *Client) SetClusterInterceptionConfigWithOptions(request *SetCluste
 
 // Summary:
 //
-// Configures the status of the container firewall feature.
+// Sets the protection status of the container firewall.
 //
 // @param request - SetClusterInterceptionConfigRequest
 //
@@ -74904,6 +75158,10 @@ func (client *Client) SetImageBuildRiskStatusWithOptions(request *SetImageBuildR
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ImageUuids) {
 		query["ImageUuids"] = request.ImageUuids
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RiskKey) {
@@ -74957,7 +75215,7 @@ func (client *Client) SetImageBuildRiskStatus(request *SetImageBuildRiskStatusRe
 
 // Summary:
 //
-// Modifies the status of sensitive files in an image.
+// Sets the status of sensitive files in images.
 //
 // @param tmpReq - SetImageSensitiveFileStatusRequest
 //
@@ -74984,6 +75242,10 @@ func (client *Client) SetImageSensitiveFileStatusWithOptions(tmpReq *SetImageSen
 
 	if !dara.IsNil(request.ImageUuids) {
 		query["ImageUuids"] = request.ImageUuids
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ScanRangeShrink) {
@@ -75023,7 +75285,7 @@ func (client *Client) SetImageSensitiveFileStatusWithOptions(tmpReq *SetImageSen
 
 // Summary:
 //
-// Modifies the status of sensitive files in an image.
+// Sets the status of sensitive files in images.
 //
 // @param request - SetImageSensitiveFileStatusRequest
 //
@@ -75041,7 +75303,7 @@ func (client *Client) SetImageSensitiveFileStatus(request *SetImageSensitiveFile
 
 // Summary:
 //
-// Specifies a cycle to scan images for image repositories. Unit: days.
+// Sets the number of days for repository scanning.
 //
 // @param request - SetRegistryScanDayNumRequest
 //
@@ -75056,6 +75318,10 @@ func (client *Client) SetRegistryScanDayNumWithOptions(request *SetRegistryScanD
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ScanDayNum) {
 		query["ScanDayNum"] = request.ScanDayNum
 	}
@@ -75085,7 +75351,7 @@ func (client *Client) SetRegistryScanDayNumWithOptions(request *SetRegistryScanD
 
 // Summary:
 //
-// Specifies a cycle to scan images for image repositories. Unit: days.
+// Sets the number of days for repository scanning.
 //
 // @param request - SetRegistryScanDayNumRequest
 //
@@ -75103,7 +75369,7 @@ func (client *Client) SetRegistryScanDayNum(request *SetRegistryScanDayNumReques
 
 // Summary:
 //
-// Configure the check rules of sensitive files.
+// Configures custom sensitive file check items.
 //
 // @param request - SetSensitiveDefineRuleConfigRequest
 //
@@ -75124,6 +75390,10 @@ func (client *Client) SetSensitiveDefineRuleConfigWithOptions(request *SetSensit
 
 	if !dara.IsNil(request.EnableNewRule) {
 		query["EnableNewRule"] = request.EnableNewRule
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -75155,7 +75425,7 @@ func (client *Client) SetSensitiveDefineRuleConfigWithOptions(request *SetSensit
 
 // Summary:
 //
-// Configure the check rules of sensitive files.
+// Configures custom sensitive file check items.
 //
 // @param request - SetSensitiveDefineRuleConfigRequest
 //
@@ -75400,7 +75670,7 @@ func (client *Client) StartDiscoverDatabaseTask(request *StartDiscoverDatabaseTa
 
 // Summary:
 //
-// Enables a honeypot.
+// Starts a honeypot.
 //
 // @param request - StartHoneypotRequest
 //
@@ -75421,6 +75691,10 @@ func (client *Client) StartHoneypotWithOptions(request *StartHoneypotRequest, ru
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -75448,7 +75722,7 @@ func (client *Client) StartHoneypotWithOptions(request *StartHoneypotRequest, ru
 
 // Summary:
 //
-// Enables a honeypot.
+// Starts a honeypot.
 //
 // @param request - StartHoneypotRequest
 //
@@ -75536,7 +75810,7 @@ func (client *Client) StartIdcProbeScan(request *StartIdcProbeScanRequest) (_res
 
 // Summary:
 //
-// Starts a database precheck task.
+// Starts a database dry run.
 //
 // @param request - StartPreCheckDatabaseRequest
 //
@@ -75557,6 +75831,10 @@ func (client *Client) StartPreCheckDatabaseWithOptions(request *StartPreCheckDat
 
 	if !dara.IsNil(request.InstanceUuid) {
 		query["InstanceUuid"] = request.InstanceUuid
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.UniRegionId) {
@@ -75588,7 +75866,7 @@ func (client *Client) StartPreCheckDatabaseWithOptions(request *StartPreCheckDat
 
 // Summary:
 //
-// Starts a database precheck task.
+// Starts a database dry run.
 //
 // @param request - StartPreCheckDatabaseRequest
 //
@@ -75606,7 +75884,7 @@ func (client *Client) StartPreCheckDatabase(request *StartPreCheckDatabaseReques
 
 // Summary:
 //
-// Performs a virus scan task on a server or multiple servers.
+// Executes a virus scan task on one or more servers.
 //
 // @param request - StartVirusScanTaskRequest
 //
@@ -75621,6 +75899,10 @@ func (client *Client) StartVirusScanTaskWithOptions(request *StartVirusScanTaskR
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TargetInfo) {
 		query["TargetInfo"] = request.TargetInfo
 	}
@@ -75650,7 +75932,7 @@ func (client *Client) StartVirusScanTaskWithOptions(request *StartVirusScanTaskR
 
 // Summary:
 //
-// Performs a virus scan task on a server or multiple servers.
+// Executes a virus scan task on one or more servers.
 //
 // @param request - StartVirusScanTaskRequest
 //
@@ -75672,7 +75954,7 @@ func (client *Client) StartVirusScanTask(request *StartVirusScanTaskRequest) (_r
 //
 // Description:
 //
-// Before you call this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Call this operation after the honeypot enters the running state.
+// Before calling this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Wait until the honeypot enters the running state before calling this operation.
 //
 // @param request - StopHoneypotRequest
 //
@@ -75693,6 +75975,10 @@ func (client *Client) StopHoneypotWithOptions(request *StopHoneypotRequest, runt
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -75724,7 +76010,7 @@ func (client *Client) StopHoneypotWithOptions(request *StopHoneypotRequest, runt
 //
 // Description:
 //
-// Before you call this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Call this operation after the honeypot enters the running state.
+// Before calling this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Wait until the honeypot enters the running state before calling this operation.
 //
 // @param request - StopHoneypotRequest
 //
@@ -76275,11 +76561,11 @@ func (client *Client) UnBindHybridProxy(request *UnBindHybridProxyRequest) (_res
 
 // Summary:
 //
-// Unmarks member accounts, which removes the focus on the accounts and prevents them from being prioritized in the drop-down list at the top of the left-side navigation pane in the Security Center console.
+// Cancels the marking of member accounts, removes the focus on the accounts, and stops prioritizing the display of the accounts in the drop-down list above the left-side navigation pane in the Security Center console.
 //
 // Description:
 //
-// You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center. The accounts specified in AccountIds must already exist in the resource directory. You can call the ListAccountsInResourceDirectory operation to query the accounts. Before you use this operation for the first time, you must call the EnableServiceAccessResourceDirectory operation to enable the multi-account management feature.
+// You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center. The accounts specified in AccountIds must exist in the resource directory. You can call the ListAccountsInResourceDirectory operation to query the accounts. Before using this operation for the first time, you must call the EnableServiceAccessResourceDirectory operation to enable the multi-account management feature.
 //
 // @param request - UnMarkMonitorAccountsRequest
 //
@@ -76296,6 +76582,10 @@ func (client *Client) UnMarkMonitorAccountsWithOptions(request *UnMarkMonitorAcc
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AccountIds) {
 		query["AccountIds"] = request.AccountIds
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -76323,11 +76613,11 @@ func (client *Client) UnMarkMonitorAccountsWithOptions(request *UnMarkMonitorAcc
 
 // Summary:
 //
-// Unmarks member accounts, which removes the focus on the accounts and prevents them from being prioritized in the drop-down list at the top of the left-side navigation pane in the Security Center console.
+// Cancels the marking of member accounts, removes the focus on the accounts, and stops prioritizing the display of the accounts in the drop-down list above the left-side navigation pane in the Security Center console.
 //
 // Description:
 //
-// You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center. The accounts specified in AccountIds must already exist in the resource directory. You can call the ListAccountsInResourceDirectory operation to query the accounts. Before you use this operation for the first time, you must call the EnableServiceAccessResourceDirectory operation to enable the multi-account management feature.
+// You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center. The accounts specified in AccountIds must exist in the resource directory. You can call the ListAccountsInResourceDirectory operation to query the accounts. Before using this operation for the first time, you must call the EnableServiceAccessResourceDirectory operation to enable the multi-account management feature.
 //
 // @param request - UnMarkMonitorAccountsRequest
 //
@@ -76349,13 +76639,13 @@ func (client *Client) UnMarkMonitorAccounts(request *UnMarkMonitorAccountsReques
 //
 // Description:
 //
-// If you no longer need Security Center to protect your non-Alibaba Cloud servers, you can call the UnbindAegis operation to unbind the servers. After a non-Alibaba Cloud server is unbound, it no longer consumes the quota of Security Center (the number of protected servers or CPU cores). The released quota can be used to protect other servers.
+// If you no longer need Security Center to protect your non-Alibaba Cloud servers, you can call the UnbindAegis operation to unbind the servers. After a non-Alibaba Cloud server is unbound, it no longer consumes your Security Center quotas (number of protected servers or CPU cores). The released quotas can be used to protect other servers.
 //
-// > Only non-Alibaba Cloud servers need to be unbound. You do not need to unbind Alibaba Cloud ECS instances. Even if you uninstall the agent from an ECS instance, the instance remains in the asset management list in the offline state and is not removed from the list.
+// > You only need to unbind non-Alibaba Cloud servers. You do not need to unbind Alibaba Cloud ECS instances. If you uninstall the agent from an Alibaba Cloud ECS instance, the instance remains in the asset list in the offline state and is not removed from the list.
 //
 // **Before you begin**
 //
-// - The agent on the non-Alibaba Cloud server that you want to unbind is paused (the client status is Disabled). You can call the [PauseClient](~~PauseClient~~) operation to pause the agent.
+// - Protection is paused for the agent on the non-Alibaba Cloud server that you want to unbind, and the client status is Disabled. You can call the [PauseClient](~~PauseClient~~) operation to pause protection for the agent.
 //
 // - Client self-protection is disabled for the non-Alibaba Cloud server that you want to unbind. For more information about how to disable client self-protection, see [Client self-protection](https://help.aliyun.com/document_detail/460802.html).
 //
@@ -76372,6 +76662,10 @@ func (client *Client) UnbindAegisWithOptions(request *UnbindAegisRequest, runtim
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuids) {
 		query["Uuids"] = request.Uuids
 	}
@@ -76405,13 +76699,13 @@ func (client *Client) UnbindAegisWithOptions(request *UnbindAegisRequest, runtim
 //
 // Description:
 //
-// If you no longer need Security Center to protect your non-Alibaba Cloud servers, you can call the UnbindAegis operation to unbind the servers. After a non-Alibaba Cloud server is unbound, it no longer consumes the quota of Security Center (the number of protected servers or CPU cores). The released quota can be used to protect other servers.
+// If you no longer need Security Center to protect your non-Alibaba Cloud servers, you can call the UnbindAegis operation to unbind the servers. After a non-Alibaba Cloud server is unbound, it no longer consumes your Security Center quotas (number of protected servers or CPU cores). The released quotas can be used to protect other servers.
 //
-// > Only non-Alibaba Cloud servers need to be unbound. You do not need to unbind Alibaba Cloud ECS instances. Even if you uninstall the agent from an ECS instance, the instance remains in the asset management list in the offline state and is not removed from the list.
+// > You only need to unbind non-Alibaba Cloud servers. You do not need to unbind Alibaba Cloud ECS instances. If you uninstall the agent from an Alibaba Cloud ECS instance, the instance remains in the asset list in the offline state and is not removed from the list.
 //
 // **Before you begin**
 //
-// - The agent on the non-Alibaba Cloud server that you want to unbind is paused (the client status is Disabled). You can call the [PauseClient](~~PauseClient~~) operation to pause the agent.
+// - Protection is paused for the agent on the non-Alibaba Cloud server that you want to unbind, and the client status is Disabled. You can call the [PauseClient](~~PauseClient~~) operation to pause protection for the agent.
 //
 // - Client self-protection is disabled for the non-Alibaba Cloud server that you want to unbind. For more information about how to disable client self-protection, see [Client self-protection](https://help.aliyun.com/document_detail/460802.html).
 //
@@ -76516,6 +76810,10 @@ func (client *Client) UninstallBackupClientWithOptions(request *UninstallBackupC
 		query["PolicyVersion"] = request.PolicyVersion
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuid) {
 		query["Uuid"] = request.Uuid
 	}
@@ -76567,7 +76865,7 @@ func (client *Client) UninstallBackupClient(request *UninstallBackupClientReques
 
 // Summary:
 //
-// Uninstalls the database backup agent.
+// Uninstalls the database backup client.
 //
 // @param request - UninstallUniBackupAgentRequest
 //
@@ -76584,6 +76882,10 @@ func (client *Client) UninstallUniBackupAgentWithOptions(request *UninstallUniBa
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.PolicyId) {
 		query["PolicyId"] = request.PolicyId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -76611,7 +76913,7 @@ func (client *Client) UninstallUniBackupAgentWithOptions(request *UninstallUniBa
 
 // Summary:
 //
-// Uninstalls the database backup agent.
+// Uninstalls the database backup client.
 //
 // @param request - UninstallUniBackupAgentRequest
 //
@@ -76798,6 +77100,10 @@ func (client *Client) UpdateAttackPathSensitiveAssetConfigWithOptions(request *U
 		query["AttackPathSensitiveAssetConfigId"] = request.AttackPathSensitiveAssetConfigId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -76874,6 +77180,10 @@ func (client *Client) UpdateAttackPathWhitelistWithOptions(request *UpdateAttack
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.WhitelistName) {
@@ -77026,6 +77336,10 @@ func (client *Client) UpdateBaselineCheckWhiteRecordWithOptions(request *UpdateB
 
 	if !dara.IsNil(request.RemoveContainerUuids) {
 		query["RemoveContainerUuids"] = request.RemoveContainerUuids
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -77632,6 +77946,10 @@ func (client *Client) UpdateCustomizeReportStatusWithOptions(request *UpdateCust
 		query["ReportStatus"] = request.ReportStatus
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -77675,7 +77993,7 @@ func (client *Client) UpdateCustomizeReportStatus(request *UpdateCustomizeReport
 
 // Summary:
 //
-// Updates the status of file protection events.
+// Updates the status of a file tamper-proofing event.
 //
 // @param request - UpdateFileProtectClientEventRequest
 //
@@ -77742,6 +78060,10 @@ func (client *Client) UpdateFileProtectClientEventWithOptions(request *UpdateFil
 		query["Remark"] = request.Remark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleName) {
 		query["RuleName"] = request.RuleName
 	}
@@ -77787,7 +78109,7 @@ func (client *Client) UpdateFileProtectClientEventWithOptions(request *UpdateFil
 
 // Summary:
 //
-// Updates the status of file protection events.
+// Updates the status of a file tamper-proofing event.
 //
 // @param request - UpdateFileProtectClientEventRequest
 //
@@ -77805,7 +78127,7 @@ func (client *Client) UpdateFileProtectClientEvent(request *UpdateFileProtectCli
 
 // Summary:
 //
-// Updates a file protection rule.
+// Updates file protection rules.
 //
 // @param request - UpdateFileProtectClientRuleRequest
 //
@@ -77848,6 +78170,10 @@ func (client *Client) UpdateFileProtectClientRuleWithOptions(request *UpdateFile
 		query["ProcPaths"] = request.ProcPaths
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleAction) {
 		query["RuleAction"] = request.RuleAction
 	}
@@ -77885,7 +78211,7 @@ func (client *Client) UpdateFileProtectClientRuleWithOptions(request *UpdateFile
 
 // Summary:
 //
-// Updates a file protection rule.
+// Updates file protection rules.
 //
 // @param request - UpdateFileProtectClientRuleRequest
 //
@@ -77903,7 +78229,7 @@ func (client *Client) UpdateFileProtectClientRule(request *UpdateFileProtectClie
 
 // Summary:
 //
-// Updates the status of file protection rules.
+// Updates the status of a file protection rule.
 //
 // @param request - UpdateFileProtectClientRuleStatusRequest
 //
@@ -77936,6 +78262,10 @@ func (client *Client) UpdateFileProtectClientRuleStatusWithOptions(request *Upda
 
 	if !dara.IsNil(request.Platform) {
 		query["Platform"] = request.Platform
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleAction) {
@@ -77979,7 +78309,7 @@ func (client *Client) UpdateFileProtectClientRuleStatusWithOptions(request *Upda
 
 // Summary:
 //
-// Updates the status of file protection rules.
+// Updates the status of a file protection rule.
 //
 // @param request - UpdateFileProtectClientRuleStatusRequest
 //
@@ -78042,6 +78372,10 @@ func (client *Client) UpdateFileProtectEventStatusWithOptions(request *UpdateFil
 
 	if !dara.IsNil(request.Operation) {
 		query["Operation"] = request.Operation
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleName) {
@@ -78107,7 +78441,7 @@ func (client *Client) UpdateFileProtectEventStatus(request *UpdateFileProtectEve
 
 // Summary:
 //
-// Adds remarks to core file monitoring events reported by the client.
+// Updates the remarks for core file monitoring events reported by the client.
 //
 // @param request - UpdateFileProtectRemarkRequest
 //
@@ -78162,6 +78496,10 @@ func (client *Client) UpdateFileProtectRemarkWithOptions(request *UpdateFileProt
 		query["Remark"] = request.Remark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleName) {
 		query["RuleName"] = request.RuleName
 	}
@@ -78203,7 +78541,7 @@ func (client *Client) UpdateFileProtectRemarkWithOptions(request *UpdateFileProt
 
 // Summary:
 //
-// Adds remarks to core file monitoring events reported by the client.
+// Updates the remarks for core file monitoring events reported by the client.
 //
 // @param request - UpdateFileProtectRemarkRequest
 //
@@ -78221,7 +78559,7 @@ func (client *Client) UpdateFileProtectRemark(request *UpdateFileProtectRemarkRe
 
 // Summary:
 //
-// Modifies the content of a core file monitoring rule based on the rule ID.
+// Modifies the content of a core file monitoring rule based on its ID.
 //
 // @param request - UpdateFileProtectRuleRequest
 //
@@ -78254,6 +78592,10 @@ func (client *Client) UpdateFileProtectRuleWithOptions(request *UpdateFileProtec
 
 	if !dara.IsNil(request.ProcPaths) {
 		query["ProcPaths"] = request.ProcPaths
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleAction) {
@@ -78293,7 +78635,7 @@ func (client *Client) UpdateFileProtectRuleWithOptions(request *UpdateFileProtec
 
 // Summary:
 //
-// Modifies the content of a core file monitoring rule based on the rule ID.
+// Modifies the content of a core file monitoring rule based on its ID.
 //
 // @param request - UpdateFileProtectRuleRequest
 //
@@ -78408,6 +78750,10 @@ func (client *Client) UpdateHoneypotWithOptions(request *UpdateHoneypotRequest, 
 		query["Meta"] = request.Meta
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -78451,7 +78797,7 @@ func (client *Client) UpdateHoneypot(request *UpdateHoneypotRequest) (_result *U
 
 // Summary:
 //
-// Updates a specified honeypot management node.
+// Updates the specified honeypot management node.
 //
 // @param request - UpdateHoneypotNodeRequest
 //
@@ -78476,6 +78822,10 @@ func (client *Client) UpdateHoneypotNodeWithOptions(request *UpdateHoneypotNodeR
 
 	if !dara.IsNil(request.NodeName) {
 		query["NodeName"] = request.NodeName
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SecurityGroupProbeIpList) {
@@ -78507,7 +78857,7 @@ func (client *Client) UpdateHoneypotNodeWithOptions(request *UpdateHoneypotNodeR
 
 // Summary:
 //
-// Updates a specified honeypot management node.
+// Updates the specified honeypot management node.
 //
 // @param request - UpdateHoneypotNodeRequest
 //
@@ -78558,6 +78908,10 @@ func (client *Client) UpdateHoneypotPresetWithOptions(request *UpdateHoneypotPre
 
 	if !dara.IsNil(request.PresetName) {
 		query["PresetName"] = request.PresetName
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -78642,6 +78996,10 @@ func (client *Client) UpdateHoneypotProbeWithOptions(request *UpdateHoneypotProb
 		query["ProbeId"] = request.ProbeId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ServiceIpList) {
 		query["ServiceIpList"] = request.ServiceIpList
 	}
@@ -78693,7 +79051,7 @@ func (client *Client) UpdateHoneypotProbe(request *UpdateHoneypotProbeRequest) (
 
 // Summary:
 //
-// Modifies a honeypot probe service.
+// Modifies a probe service.
 //
 // @param request - UpdateHoneypotProbeBindRequest
 //
@@ -78748,6 +79106,10 @@ func (client *Client) UpdateHoneypotProbeBindWithOptions(request *UpdateHoneypot
 		query["ProbeId"] = request.ProbeId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ServiceIpList) {
 		query["ServiceIpList"] = request.ServiceIpList
 	}
@@ -78781,7 +79143,7 @@ func (client *Client) UpdateHoneypotProbeBindWithOptions(request *UpdateHoneypot
 
 // Summary:
 //
-// Modifies a honeypot probe service.
+// Modifies a probe service.
 //
 // @param request - UpdateHoneypotProbeBindRequest
 //
@@ -78799,7 +79161,7 @@ func (client *Client) UpdateHoneypotProbeBind(request *UpdateHoneypotProbeBindRe
 
 // Summary:
 //
-// Upgrades a hybrid cloud proxy client.
+// Upgrades the hybrid cloud proxy client.
 //
 // @param request - UpdateHybridProxyRequest
 //
@@ -78816,6 +79178,10 @@ func (client *Client) UpdateHybridProxyWithOptions(request *UpdateHybridProxyReq
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ProxyUuid) {
 		query["ProxyUuid"] = request.ProxyUuid
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -78843,7 +79209,7 @@ func (client *Client) UpdateHybridProxyWithOptions(request *UpdateHybridProxyReq
 
 // Summary:
 //
-// Upgrades a hybrid cloud proxy client.
+// Upgrades the hybrid cloud proxy client.
 //
 // @param request - UpdateHybridProxyRequest
 //
@@ -78886,6 +79252,10 @@ func (client *Client) UpdateImageEventOperationWithOptions(request *UpdateImageE
 
 	if !dara.IsNil(request.Note) {
 		query["Note"] = request.Note
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Scenarios) {
@@ -78939,7 +79309,7 @@ func (client *Client) UpdateImageEventOperation(request *UpdateImageEventOperati
 
 // Summary:
 //
-// Updates an image vulnerability whitelist.
+// Updates the image vulnerability whitelist.
 //
 // @param request - UpdateImageVulWhitelistTargetRequest
 //
@@ -78964,6 +79334,10 @@ func (client *Client) UpdateImageVulWhitelistTargetWithOptions(request *UpdateIm
 
 	if !dara.IsNil(request.Reason) {
 		query["Reason"] = request.Reason
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -78999,7 +79373,7 @@ func (client *Client) UpdateImageVulWhitelistTargetWithOptions(request *UpdateIm
 
 // Summary:
 //
-// Updates an image vulnerability whitelist.
+// Updates the image vulnerability whitelist.
 //
 // @param request - UpdateImageVulWhitelistTargetRequest
 //
@@ -79032,6 +79406,10 @@ func (client *Client) UpdateJenkinsImageRegistryNameWithOptions(request *UpdateJ
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -79089,7 +79467,7 @@ func (client *Client) UpdateJenkinsImageRegistryName(request *UpdateJenkinsImage
 
 // Summary:
 //
-// Modifies the image retention period for a Jenkins image repository.
+// Modifies the image retention period of a Jenkins image repository.
 //
 // @param request - UpdateJenkinsImageRegistryPersistenceDayRequest
 //
@@ -79104,6 +79482,10 @@ func (client *Client) UpdateJenkinsImageRegistryPersistenceDayWithOptions(reques
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -79143,7 +79525,7 @@ func (client *Client) UpdateJenkinsImageRegistryPersistenceDayWithOptions(reques
 
 // Summary:
 //
-// Modifies the image retention period for a Jenkins image repository.
+// Modifies the image retention period of a Jenkins image repository.
 //
 // @param request - UpdateJenkinsImageRegistryPersistenceDayRequest
 //
@@ -79161,7 +79543,7 @@ func (client *Client) UpdateJenkinsImageRegistryPersistenceDay(request *UpdateJe
 
 // Summary:
 //
-// Modifies a whitelist rule for agentless sensitive file detection alerts.
+// Modifies the whitelist rule for sensitive file alerts in agentless detection.
 //
 // @param request - UpdateMaliciousFileWhitelistConfigRequest
 //
@@ -79198,6 +79580,10 @@ func (client *Client) UpdateMaliciousFileWhitelistConfigWithOptions(request *Upd
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -79237,7 +79623,7 @@ func (client *Client) UpdateMaliciousFileWhitelistConfigWithOptions(request *Upd
 
 // Summary:
 //
-// Modifies a whitelist rule for agentless sensitive file detection alerts.
+// Modifies the whitelist rule for sensitive file alerts in agentless detection.
 //
 // @param request - UpdateMaliciousFileWhitelistConfigRequest
 //
@@ -79255,7 +79641,7 @@ func (client *Client) UpdateMaliciousFileWhitelistConfig(request *UpdateMaliciou
 
 // Summary:
 //
-// Modifies the authorization allocation in multi-account authorization management.
+// Modifies the allocation of authorizations in multi-account authorization management.
 //
 // @param request - UpdateMultiUserInstancesRequest
 //
@@ -79272,6 +79658,10 @@ func (client *Client) UpdateMultiUserInstancesWithOptions(request *UpdateMultiUs
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.MemberInstances) {
 		query["MemberInstances"] = request.MemberInstances
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -79299,7 +79689,7 @@ func (client *Client) UpdateMultiUserInstancesWithOptions(request *UpdateMultiUs
 
 // Summary:
 //
-// Modifies the authorization allocation in multi-account authorization management.
+// Modifies the allocation of authorizations in multi-account authorization management.
 //
 // @param request - UpdateMultiUserInstancesRequest
 //
@@ -79317,7 +79707,7 @@ func (client *Client) UpdateMultiUserInstances(request *UpdateMultiUserInstances
 
 // Summary:
 //
-// Updates the risky image blocking policy.
+// Updates the blocking policy for risky images.
 //
 // @param tmpReq - UpdateOpaStrategyNewRequest
 //
@@ -79374,6 +79764,10 @@ func (client *Client) UpdateOpaStrategyNewWithOptions(tmpReq *UpdateOpaStrategyN
 		query["RegistryScope"] = request.RegistryScopeShrink
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RuleAction) {
 		query["RuleAction"] = request.RuleAction
 	}
@@ -79427,7 +79821,7 @@ func (client *Client) UpdateOpaStrategyNewWithOptions(tmpReq *UpdateOpaStrategyN
 
 // Summary:
 //
-// Updates the risky image blocking policy.
+// Updates the blocking policy for risky images.
 //
 // @param request - UpdateOpaStrategyNewRequest
 //
@@ -79516,6 +79910,10 @@ func (client *Client) UpdateOssScanConfigWithOptions(request *UpdateOssScanConfi
 		query["RealTimeIncr"] = request.RealTimeIncr
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.ScanDayList) {
 		query["ScanDayList"] = request.ScanDayList
 	}
@@ -79571,11 +79969,11 @@ func (client *Client) UpdateOssScanConfig(request *UpdateOssScanConfigRequest) (
 
 // Summary:
 //
-// Changes the protection edition bound to a server after you enable pay-as-you-go billing for Host and Container Security.
+// Changes the protection edition bound to a server after you enable pay-as-you-go Host and Container Security.
 //
 // Description:
 //
-// 调用前需通过 ModifyPostPayModuleSwitch 将按量付费模块开关（PostPayModuleSwitch）中的 POST_HOST 置为 1；若账号已购买包含主机安全的包年包月版本，按量付费与包年包月配置冲突时按量付费不可用，接口返回 ResultCode=7。
+// Before you call this operation, you must call the ModifyPostPayModuleSwitch operation to set POST_HOST in the pay-as-you-go module switch (PostPayModuleSwitch) to 1. If the account has purchased a subscription edition that includes Host Security and the pay-as-you-go configuration conflicts with the subscription configuration, the pay-as-you-go edition is unavailable and the operation returns ResultCode=7.
 //
 // @param request - UpdatePostPaidBindRelRequest
 //
@@ -79614,6 +80012,10 @@ func (client *Client) UpdatePostPaidBindRelWithOptions(request *UpdatePostPaidBi
 		query["ProductCode"] = request.ProductCode
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.UpdateIfNecessary) {
 		query["UpdateIfNecessary"] = request.UpdateIfNecessary
 	}
@@ -79643,11 +80045,11 @@ func (client *Client) UpdatePostPaidBindRelWithOptions(request *UpdatePostPaidBi
 
 // Summary:
 //
-// Changes the protection edition bound to a server after you enable pay-as-you-go billing for Host and Container Security.
+// Changes the protection edition bound to a server after you enable pay-as-you-go Host and Container Security.
 //
 // Description:
 //
-// 调用前需通过 ModifyPostPayModuleSwitch 将按量付费模块开关（PostPayModuleSwitch）中的 POST_HOST 置为 1；若账号已购买包含主机安全的包年包月版本，按量付费与包年包月配置冲突时按量付费不可用，接口返回 ResultCode=7。
+// Before you call this operation, you must call the ModifyPostPayModuleSwitch operation to set POST_HOST in the pay-as-you-go module switch (PostPayModuleSwitch) to 1. If the account has purchased a subscription edition that includes Host Security and the pay-as-you-go configuration conflicts with the subscription configuration, the pay-as-you-go edition is unavailable and the operation returns ResultCode=7.
 //
 // @param request - UpdatePostPaidBindRelRequest
 //
@@ -79665,7 +80067,7 @@ func (client *Client) UpdatePostPaidBindRel(request *UpdatePostPaidBindRelReques
 
 // Summary:
 //
-// Enables or disables automatic upgrade.
+// Enables or disables automatic upgrades.
 //
 // @param request - UpdatePublishAutoUpgradeRequest
 //
@@ -79682,6 +80084,10 @@ func (client *Client) UpdatePublishAutoUpgradeWithOptions(request *UpdatePublish
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AutoUpgrade) {
 		query["AutoUpgrade"] = request.AutoUpgrade
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -79709,7 +80115,7 @@ func (client *Client) UpdatePublishAutoUpgradeWithOptions(request *UpdatePublish
 
 // Summary:
 //
-// Enables or disables automatic upgrade.
+// Enables or disables automatic upgrades.
 //
 // @param request - UpdatePublishAutoUpgradeRequest
 //
@@ -79756,6 +80162,10 @@ func (client *Client) UpdatePublishBatchWithOptions(request *UpdatePublishBatchR
 
 	if !dara.IsNil(request.OperationBase) {
 		query["OperationBase"] = request.OperationBase
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -79836,6 +80246,10 @@ func (client *Client) UpdatePublishCronWithOptions(request *UpdatePublishCronReq
 		query["Duration"] = request.Duration
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -79879,7 +80293,7 @@ func (client *Client) UpdatePublishCron(request *UpdatePublishCronRequest) (_res
 
 // Summary:
 //
-// Updates the settings of the canary release feature for agent upgrade. If you want to use the feature, contact technical support.
+// Modifies the canary release switch for client upgrades. To use this feature, contact technical support.
 //
 // @param request - UpdatePublishGraySwitchRequest
 //
@@ -79896,6 +80310,10 @@ func (client *Client) UpdatePublishGraySwitchWithOptions(request *UpdatePublishG
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.GraySwitchStatus) {
 		query["GraySwitchStatus"] = request.GraySwitchStatus
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -79923,7 +80341,7 @@ func (client *Client) UpdatePublishGraySwitchWithOptions(request *UpdatePublishG
 
 // Summary:
 //
-// Updates the settings of the canary release feature for agent upgrade. If you want to use the feature, contact technical support.
+// Modifies the canary release switch for client upgrades. To use this feature, contact technical support.
 //
 // @param request - UpdatePublishGraySwitchRequest
 //
@@ -79941,7 +80359,7 @@ func (client *Client) UpdatePublishGraySwitch(request *UpdatePublishGraySwitchRe
 
 // Summary:
 //
-// Modifies the key corresponding to the specified type.
+// Updates the key for the specified type.
 //
 // @param request - UpdateSelectionKeyByTypeRequest
 //
@@ -79966,6 +80384,10 @@ func (client *Client) UpdateSelectionKeyByTypeWithOptions(request *UpdateSelecti
 
 	if !dara.IsNil(request.DryRun) {
 		query["DryRun"] = request.DryRun
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SelectionKey) {
@@ -79997,7 +80419,7 @@ func (client *Client) UpdateSelectionKeyByTypeWithOptions(request *UpdateSelecti
 
 // Summary:
 //
-// Modifies the key corresponding to the specified type.
+// Updates the key for the specified type.
 //
 // @param request - UpdateSelectionKeyByTypeRequest
 //
@@ -80015,7 +80437,7 @@ func (client *Client) UpdateSelectionKeyByType(request *UpdateSelectionKeyByType
 
 // Summary:
 //
-// Modifies the strict mode configuration to specify whether alerts are enabled in strict mode. This API operation performs a full update.
+// Modifies the strict mode configuration to specify whether to enable alerts in strict mode. This API operation performs a full update.
 //
 // @param request - UpdateStrictEventNameRequest
 //
@@ -80071,7 +80493,7 @@ func (client *Client) UpdateStrictEventNameWithOptions(request *UpdateStrictEven
 
 // Summary:
 //
-// Modifies the strict mode configuration to specify whether alerts are enabled in strict mode. This API operation performs a full update.
+// Modifies the strict mode configuration to specify whether to enable alerts in strict mode. This API operation performs a full update.
 //
 // @param request - UpdateStrictEventNameRequest
 //
@@ -80093,7 +80515,7 @@ func (client *Client) UpdateStrictEventName(request *UpdateStrictEventNameReques
 //
 // Description:
 //
-// 调用前需先通过 AddPublishBatch 创建发布批次取得 BatchId；本接口与 AddPublishBatch 均要求账号具备大客户（BigCustomer）资质，可通过 GetCurrentVersionPublish 返回的 Data.BigCustomer 确认。
+// Before you call this operation, you must call AddPublishBatch to create a publish batch and obtain the BatchId. Both this operation and AddPublishBatch require the account to have the BigCustomer qualification. You can verify this qualification by checking the Data.BigCustomer field returned by GetCurrentVersionPublish.
 //
 // @param request - UpdateTargetListByBatchRequest
 //
@@ -80114,6 +80536,10 @@ func (client *Client) UpdateTargetListByBatchWithOptions(request *UpdateTargetLi
 
 	if !dara.IsNil(request.OperationList) {
 		query["OperationList"] = request.OperationList
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -80145,7 +80571,7 @@ func (client *Client) UpdateTargetListByBatchWithOptions(request *UpdateTargetLi
 //
 // Description:
 //
-// 调用前需先通过 AddPublishBatch 创建发布批次取得 BatchId；本接口与 AddPublishBatch 均要求账号具备大客户（BigCustomer）资质，可通过 GetCurrentVersionPublish 返回的 Data.BigCustomer 确认。
+// Before you call this operation, you must call AddPublishBatch to create a publish batch and obtain the BatchId. Both this operation and AddPublishBatch require the account to have the BigCustomer qualification. You can verify this qualification by checking the Data.BigCustomer field returned by GetCurrentVersionPublish.
 //
 // @param request - UpdateTargetListByBatchRequest
 //
@@ -80163,11 +80589,11 @@ func (client *Client) UpdateTargetListByBatch(request *UpdateTargetListByBatchRe
 
 // Summary:
 //
-// Updates the process details of intelligent behavior analytics.
+// Updates the process details for intelligent behavior analytics.
 //
 // Description:
 //
-// 调用前需先通过 ListUnknownThreatDetectMachine 获取服务器 UUID，再通过 AddUnknownThreatDetectProcess 创建进程并取得进程 ID 作为 ProcessId。
+// Before calling this operation, call ListUnknownThreatDetectMachine to obtain the server UUID. Then, call AddUnknownThreatDetectProcess to create a process and obtain the process ID to use as ProcessId.
 //
 // @param request - UpdateUnknownThreatDetectProcessRequest
 //
@@ -80188,6 +80614,10 @@ func (client *Client) UpdateUnknownThreatDetectProcessWithOptions(request *Updat
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -80215,11 +80645,11 @@ func (client *Client) UpdateUnknownThreatDetectProcessWithOptions(request *Updat
 
 // Summary:
 //
-// Updates the process details of intelligent behavior analytics.
+// Updates the process details for intelligent behavior analytics.
 //
 // Description:
 //
-// 调用前需先通过 ListUnknownThreatDetectMachine 获取服务器 UUID，再通过 AddUnknownThreatDetectProcess 创建进程并取得进程 ID 作为 ProcessId。
+// Before calling this operation, call ListUnknownThreatDetectMachine to obtain the server UUID. Then, call AddUnknownThreatDetectProcess to create a process and obtain the process ID to use as ProcessId.
 //
 // @param request - UpdateUnknownThreatDetectProcessRequest
 //
@@ -80266,6 +80696,10 @@ func (client *Client) UpdateUnknownThreatDetectStrategyWithOptions(request *Upda
 
 	if !dara.IsNil(request.Name) {
 		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.StudyMode) {
@@ -80393,7 +80827,7 @@ func (client *Client) UpdateUserClaw(request *UpdateUserClawRequest) (_result *U
 
 // Summary:
 //
-// Updates the IP whitelist for an image registry.
+// Updates the IP address whitelist of an image repository.
 //
 // @param request - UpdateWhiteListRequest
 //
@@ -80410,6 +80844,10 @@ func (client *Client) UpdateWhiteListWithOptions(request *UpdateWhiteListRequest
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.RegistryId) {
 		query["RegistryId"] = request.RegistryId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.WhiteList) {
@@ -80441,7 +80879,7 @@ func (client *Client) UpdateWhiteListWithOptions(request *UpdateWhiteListRequest
 
 // Summary:
 //
-// Updates the IP whitelist for an image registry.
+// Updates the IP address whitelist of an image repository.
 //
 // @param request - UpdateWhiteListRequest
 //
@@ -80463,7 +80901,7 @@ func (client *Client) UpdateWhiteList(request *UpdateWhiteListRequest) (_result 
 //
 // Description:
 //
-// The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.
+// The application whitelist is a public preview feature and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
 //
 // @param request - UpdateWhiteListStrategyStatusRequest
 //
@@ -80480,6 +80918,10 @@ func (client *Client) UpdateWhiteListStrategyStatusWithOptions(request *UpdateWh
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -80523,7 +80965,7 @@ func (client *Client) UpdateWhiteListStrategyStatusWithOptions(request *UpdateWh
 //
 // Description:
 //
-// The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.
+// The application whitelist is a public preview feature and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
 //
 // @param request - UpdateWhiteListStrategyStatusRequest
 //
@@ -80545,21 +80987,21 @@ func (client *Client) UpdateWhiteListStrategyStatus(request *UpdateWhiteListStra
 //
 // Description:
 //
-// This operation upgrades a v1.0.0 backup policy to v2.0.0. Before you call this operation, make sure that the ECS instance is running, Cloud Assistant is installed, the Security Center agent is online, and a v1.0.0 policy exists. You can call [CreateBackupPolicy](~~CreateBackupPolicy~~) with PolicyVersion set to 1.0.0 to create a policy, and then call DescribeBackupPolicies to obtain the policy ID.
+// This operation upgrades a v1.0.0 backup policy to v2.0.0. Before you call this operation, make sure that the ECS instance is running, Cloud Assistant is installed, the Security Center agent is online, and a v1.0.0 policy exists. You can call the [CreateBackupPolicy](~~CreateBackupPolicy~~) operation and set PolicyVersion to 1.0.0 to create a policy, and then call the DescribeBackupPolicies operation to obtain the policy ID.
 //
 // Before you call this operation, you can check or complete the following prerequisites:
 //
-// | Prerequisite | Related API |
+// | Prerequisite | Associated API |
 //
 // | --- | --- |
 //
-// | The ECS instance is running. | [Ecs/StartInstance](https://api.aliyun.com/document/Ecs/2014-05-26/StartInstance) |
+// | The ECS instance is running | [Ecs/StartInstance](https://api.aliyun.com/document/Ecs/2014-05-26/StartInstance) |
 //
-// | Cloud Assistant is installed on the ECS instance. | [Ecs/InstallCloudAssistant](https://api.aliyun.com/document/Ecs/2014-05-26/InstallCloudAssistant) |
+// | Cloud Assistant is installed on the ECS instance | [Ecs/InstallCloudAssistant](https://api.aliyun.com/document/Ecs/2014-05-26/InstallCloudAssistant) |
 //
-// | The Security Center agent is installed. | [OperateAgentClientInstall](~~OperateAgentClientInstall~~) |
+// | The Security Center agent is installed | [OperateAgentClientInstall](~~OperateAgentClientInstall~~) |
 //
-// | Check the agent installation status. | [DescribeAgentInstallStatus](~~DescribeAgentInstallStatus~~) |
+// | Check the agent installation status | [DescribeAgentInstallStatus](~~DescribeAgentInstallStatus~~) |
 //
 // @param request - UpgradeBackupPolicyVersionRequest
 //
@@ -80576,6 +81018,10 @@ func (client *Client) UpgradeBackupPolicyVersionWithOptions(request *UpgradeBack
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Id) {
 		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -80607,21 +81053,21 @@ func (client *Client) UpgradeBackupPolicyVersionWithOptions(request *UpgradeBack
 //
 // Description:
 //
-// This operation upgrades a v1.0.0 backup policy to v2.0.0. Before you call this operation, make sure that the ECS instance is running, Cloud Assistant is installed, the Security Center agent is online, and a v1.0.0 policy exists. You can call [CreateBackupPolicy](~~CreateBackupPolicy~~) with PolicyVersion set to 1.0.0 to create a policy, and then call DescribeBackupPolicies to obtain the policy ID.
+// This operation upgrades a v1.0.0 backup policy to v2.0.0. Before you call this operation, make sure that the ECS instance is running, Cloud Assistant is installed, the Security Center agent is online, and a v1.0.0 policy exists. You can call the [CreateBackupPolicy](~~CreateBackupPolicy~~) operation and set PolicyVersion to 1.0.0 to create a policy, and then call the DescribeBackupPolicies operation to obtain the policy ID.
 //
 // Before you call this operation, you can check or complete the following prerequisites:
 //
-// | Prerequisite | Related API |
+// | Prerequisite | Associated API |
 //
 // | --- | --- |
 //
-// | The ECS instance is running. | [Ecs/StartInstance](https://api.aliyun.com/document/Ecs/2014-05-26/StartInstance) |
+// | The ECS instance is running | [Ecs/StartInstance](https://api.aliyun.com/document/Ecs/2014-05-26/StartInstance) |
 //
-// | Cloud Assistant is installed on the ECS instance. | [Ecs/InstallCloudAssistant](https://api.aliyun.com/document/Ecs/2014-05-26/InstallCloudAssistant) |
+// | Cloud Assistant is installed on the ECS instance | [Ecs/InstallCloudAssistant](https://api.aliyun.com/document/Ecs/2014-05-26/InstallCloudAssistant) |
 //
-// | The Security Center agent is installed. | [OperateAgentClientInstall](~~OperateAgentClientInstall~~) |
+// | The Security Center agent is installed | [OperateAgentClientInstall](~~OperateAgentClientInstall~~) |
 //
-// | Check the agent installation status. | [DescribeAgentInstallStatus](~~DescribeAgentInstallStatus~~) |
+// | Check the agent installation status | [DescribeAgentInstallStatus](~~DescribeAgentInstallStatus~~) |
 //
 // @param request - UpgradeBackupPolicyVersionRequest
 //
@@ -80643,11 +81089,11 @@ func (client *Client) UpgradeBackupPolicyVersion(request *UpgradeBackupPolicyVer
 //
 // Description:
 //
-// Before you call this operation to upgrade the version of a honeypot management node, make sure that the following prerequisites are met:
+// Before you call this operation to upgrade the version of a honeypot management node, the following prerequisites must be met:
 //
-// 1. A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one.
+// 1. A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one first.
 //
-// 2. The probe quota is greater than zero (TotalProbeCount is greater than 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.
+// 2. The probe quota is greater than zero (TotalProbeCount > 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.
 //
 // 3. You can call the ListHoneypotNode operation to obtain the NodeId of the management node to be upgraded.
 //
@@ -80674,6 +81120,10 @@ func (client *Client) UpgradeHoneypotNodeWithOptions(request *UpgradeHoneypotNod
 
 	if !dara.IsNil(request.NodeId) {
 		query["NodeId"] = request.NodeId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -80705,11 +81155,11 @@ func (client *Client) UpgradeHoneypotNodeWithOptions(request *UpgradeHoneypotNod
 //
 // Description:
 //
-// Before you call this operation to upgrade the version of a honeypot management node, make sure that the following prerequisites are met:
+// Before you call this operation to upgrade the version of a honeypot management node, the following prerequisites must be met:
 //
-// 1. A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one.
+// 1. A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one first.
 //
-// 2. The probe quota is greater than zero (TotalProbeCount is greater than 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.
+// 2. The probe quota is greater than zero (TotalProbeCount > 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.
 //
 // 3. You can call the ListHoneypotNode operation to obtain the NodeId of the management node to be upgraded.
 //
@@ -80729,7 +81179,7 @@ func (client *Client) UpgradeHoneypotNode(request *UpgradeHoneypotNodeRequest) (
 
 // Summary:
 //
-// Manually upgrades the agent for an asset.
+// Upgrades the client of an asset manually.
 //
 // @param request - UpgradeVersionByUuidsRequest
 //
@@ -80744,6 +81194,10 @@ func (client *Client) UpgradeVersionByUuidsWithOptions(request *UpgradeVersionBy
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.UpgradeVersion) {
 		query["UpgradeVersion"] = request.UpgradeVersion
 	}
@@ -80777,7 +81231,7 @@ func (client *Client) UpgradeVersionByUuidsWithOptions(request *UpgradeVersionBy
 
 // Summary:
 //
-// Manually upgrades the agent for an asset.
+// Upgrades the client of an asset manually.
 //
 // @param request - UpgradeVersionByUuidsRequest
 //
@@ -80795,13 +81249,13 @@ func (client *Client) UpgradeVersionByUuids(request *UpgradeVersionByUuidsReques
 
 // Summary:
 //
-// Creates and confirms a record after a honeypot file is uploaded.
+// Upload a honeypot file and create and confirm the record.
 //
 // Description:
 //
-// Before you call this operation, complete the following steps in sequence:
+// Before you call this operation, complete the following steps:
 //
-// 1. Call [CreateHoneypotNode](~~CreateHoneypotNode~~) to create a management node, or call [ListHoneypotNode](~~ListHoneypotNode~~) to query existing nodes and obtain a valid NodeId.
+// 1. Call [CreateHoneypotNode](~~CreateHoneypotNode~~) to create a management and control node, or call [ListHoneypotNode](~~ListHoneypotNode~~) to query existing nodes and obtain a valid NodeId.
 //
 // 2. Call [GetHoneyPotUploadPolicyInfo](~~GetHoneyPotUploadPolicyInfo~~) to obtain the OSS upload credentials, upload policy, and Data.Key.
 //
@@ -80846,6 +81300,10 @@ func (client *Client) UploadedHoneyPotFileWithOptions(request *UploadedHoneyPotF
 		query["NodeId"] = request.NodeId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TemplateExtra) {
 		query["TemplateExtra"] = request.TemplateExtra
 	}
@@ -80875,13 +81333,13 @@ func (client *Client) UploadedHoneyPotFileWithOptions(request *UploadedHoneyPotF
 
 // Summary:
 //
-// Creates and confirms a record after a honeypot file is uploaded.
+// Upload a honeypot file and create and confirm the record.
 //
 // Description:
 //
-// Before you call this operation, complete the following steps in sequence:
+// Before you call this operation, complete the following steps:
 //
-// 1. Call [CreateHoneypotNode](~~CreateHoneypotNode~~) to create a management node, or call [ListHoneypotNode](~~ListHoneypotNode~~) to query existing nodes and obtain a valid NodeId.
+// 1. Call [CreateHoneypotNode](~~CreateHoneypotNode~~) to create a management and control node, or call [ListHoneypotNode](~~ListHoneypotNode~~) to query existing nodes and obtain a valid NodeId.
 //
 // 2. Call [GetHoneyPotUploadPolicyInfo](~~GetHoneyPotUploadPolicyInfo~~) to obtain the OSS upload credentials, upload policy, and Data.Key.
 //
@@ -80905,7 +81363,7 @@ func (client *Client) UploadedHoneyPotFile(request *UploadedHoneyPotFileRequest)
 
 // Summary:
 //
-// Verifies existing baseline risks. If the verification succeeds, the status of the risk item is updated to passed.
+// Verifies existing baseline risks. If the verification succeeds, the status of the risk item is updated to Passed.
 //
 // @param request - ValidateHcWarningsRequest
 //
@@ -80922,6 +81380,10 @@ func (client *Client) ValidateHcWarningsWithOptions(request *ValidateHcWarningsR
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.CheckIds) {
 		query["CheckIds"] = request.CheckIds
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RiskIds) {
@@ -80961,7 +81423,7 @@ func (client *Client) ValidateHcWarningsWithOptions(request *ValidateHcWarningsR
 
 // Summary:
 //
-// Verifies existing baseline risks. If the verification succeeds, the status of the risk item is updated to passed.
+// Verifies existing baseline risks. If the verification succeeds, the status of the risk item is updated to Passed.
 //
 // @param request - ValidateHcWarningsRequest
 //

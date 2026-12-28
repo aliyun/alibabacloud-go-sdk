@@ -32,15 +32,15 @@ type iCreateFileDetectRequest interface {
 type CreateFileDetectRequest struct {
 	// Specifies whether to identify and decompress compressed packages. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: yes
 	//
-	// - **false**: No.
+	// - **false**: no
 	//
 	// example:
 	//
 	// false
 	Decompress *bool `json:"Decompress,omitempty" xml:"Decompress,omitempty"`
-	// The maximum number of files to decompress. The maximum value is 1000.
+	// The maximum number of files to decompress. Maximum value: 1000.
 	//
 	// This parameter is required when Decompress is set to true.
 	//
@@ -48,7 +48,7 @@ type CreateFileDetectRequest struct {
 	//
 	// 100
 	DecompressMaxFileCount *int32 `json:"DecompressMaxFileCount,omitempty" xml:"DecompressMaxFileCount,omitempty"`
-	// The maximum number of decompression layers when nested compressed packages exist at multiple levels within a compressed package. The maximum value is 5.
+	// The maximum number of decompression layers when a compressed package contains nested compressed packages at multiple levels. Maximum value: 5.
 	//
 	// This parameter is required when Decompress is set to true.
 	//
@@ -56,13 +56,13 @@ type CreateFileDetectRequest struct {
 	//
 	// 1
 	DecompressMaxLayer *int32 `json:"DecompressMaxLayer,omitempty" xml:"DecompressMaxLayer,omitempty"`
-	// The download URL of the file. You can specify a file download URL (a public URL) to directly trigger file detection without uploading the file in advance.
+	// The download URL of the file. You can specify a publicly accessible download URL to directly trigger file detection without uploading the file in advance.
 	//
 	// example:
 	//
 	// https://xxxxxxxx.oss-cn-hangzhou-1.aliyuncs.com/xxxxx/xxxxxxxxxxxxxx?Expires=1671448125&OSSAccessKeyId=xxx
 	DownloadUrl *string `json:"DownloadUrl,omitempty" xml:"DownloadUrl,omitempty"`
-	// The unique identifier of the file. This parameter is required and must be the MD5 or SHA-256 hash of the file.
+	// The unique identifier of the file. This parameter is required and must be set to the MD5 or SHA-256 hash value of the file.
 	//
 	// example:
 	//
@@ -70,19 +70,23 @@ type CreateFileDetectRequest struct {
 	HashKey *string `json:"HashKey,omitempty" xml:"HashKey,omitempty"`
 	// The storage key of the file in the OSS bucket.
 	//
-	// If you push the file for detection by using DownloadUrl, you do not need to specify this parameter. You can obtain this parameter by calling the [CreateFileDetectUploadUrl](~~CreateFileDetectUploadUrl~~) operation.
+	// If you submit a file for detection by using a download URL, you do not need to specify this parameter. You can obtain this parameter by calling the [CreateFileDetectUploadUrl](~~CreateFileDetectUploadUrl~~) operation.
 	//
-	// Note: When Type is set to 0 and DownloadUrl is not provided, this parameter is required and must be obtained by calling CreateFileDetectUploadUrl.
+	// Note: If Type is set to 0 and DownloadUrl is not specified, this parameter is required and must be obtained by calling the CreateFileDetectUploadUrl operation.
 	//
 	// example:
 	//
 	// 1/2022/06/23/15/41/16559701077444693a0c6-33b2-4cc2-a99f-9f38b8b8****
 	OssKey *string `json:"OssKey,omitempty" xml:"OssKey,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The IP address of the access source.
+	// The IP address of the request source.
 	//
 	// example:
 	//
@@ -90,7 +94,7 @@ type CreateFileDetectRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// The type of the file to be detected. Valid values:
 	//
-	// - **0**: malicious file detection.
+	// - **0**: malicious file detection
 	//
 	// This parameter is required.
 	//

@@ -11,6 +11,8 @@ type iSetClusterInterceptionConfigRequest interface {
 	GoString() string
 	SetClusterIds(v string) *SetClusterInterceptionConfigRequest
 	GetClusterIds() *string
+	SetResourceDirectoryAccountId(v int64) *SetClusterInterceptionConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSwitchOn(v int32) *SetClusterInterceptionConfigRequest
 	GetSwitchOn() *int32
 	SetSwitchType(v int32) *SetClusterInterceptionConfigRequest
@@ -18,9 +20,9 @@ type iSetClusterInterceptionConfigRequest interface {
 }
 
 type SetClusterInterceptionConfigRequest struct {
-	// The ID of the cluster. Separate multiple cluster IDs with commas (,).
+	// The cluster IDs. Separate multiple cluster IDs with commas (,).
 	//
-	// > You can call the [ListClusterInterceptionConfig](~~ListClusterInterceptionConfig~~) operation to query the IDs of clusters.
+	// >You can call the [ListClusterInterceptionConfig](~~ListClusterInterceptionConfig~~) operation to retrieve this parameter.
 	//
 	// This parameter is required.
 	//
@@ -28,11 +30,19 @@ type SetClusterInterceptionConfigRequest struct {
 	//
 	// c60b77fe62093480db6164a3c2fa****
 	ClusterIds *string `json:"ClusterIds,omitempty" xml:"ClusterIds,omitempty"`
-	// Specifies whether to turn on the switch. Valid values:
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
 	//
-	// 	- **1**: yes
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
 	//
-	// 	- **0**: no
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The operation to perform on the switch. Valid values:
+	//
+	// - **1**: Enable.
+	//
+	// - **0**: Disable.
 	//
 	// This parameter is required.
 	//
@@ -40,13 +50,13 @@ type SetClusterInterceptionConfigRequest struct {
 	//
 	// 1
 	SwitchOn *int32 `json:"SwitchOn,omitempty" xml:"SwitchOn,omitempty"`
-	// The type of the switch that you want to configure. Valid values:
+	// The type of the switch to configure. Valid values:
 	//
-	// 	- **0**: the interception switch
+	// - **0**: Interception feature switch.
 	//
-	// 	- **1**: the interception type switch
+	// - **1**: Interception type switch.
 	//
-	// 	- **2**: the interception history switch
+	// - **2**: Interception history switch.
 	//
 	// This parameter is required.
 	//
@@ -68,6 +78,10 @@ func (s *SetClusterInterceptionConfigRequest) GetClusterIds() *string {
 	return s.ClusterIds
 }
 
+func (s *SetClusterInterceptionConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *SetClusterInterceptionConfigRequest) GetSwitchOn() *int32 {
 	return s.SwitchOn
 }
@@ -78,6 +92,11 @@ func (s *SetClusterInterceptionConfigRequest) GetSwitchType() *int32 {
 
 func (s *SetClusterInterceptionConfigRequest) SetClusterIds(v string) *SetClusterInterceptionConfigRequest {
 	s.ClusterIds = &v
+	return s
+}
+
+func (s *SetClusterInterceptionConfigRequest) SetResourceDirectoryAccountId(v int64) *SetClusterInterceptionConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -34,7 +34,7 @@ type iModifyAntiBruteForceRuleShrinkRequest interface {
 }
 
 type ModifyAntiBruteForceRuleShrinkRequest struct {
-	// Specifies whether the added defense rule against brute-force attacks is set as the default policy Settings. Valid values:
+	// Specifies whether the added defense rule against brute-force attacks is set as the default policy in Settings. Valid values:
 	//
 	// - **true**: Sets the rule as the default policy.
 	//
@@ -44,29 +44,29 @@ type ModifyAntiBruteForceRuleShrinkRequest struct {
 	//
 	// true
 	DefaultRule *bool `json:"DefaultRule,omitempty" xml:"DefaultRule,omitempty"`
-	// The threshold for the number of account logon failures. Valid values:
+	// The threshold for the number of logon failures. Valid values:
 	//
-	// - **2**: 2
+	// - **2**: 2 times
 	//
-	// - **3**: 3
+	// - **3**: 3 times
 	//
-	// - **4**: 4
+	// - **4**: 4 times
 	//
-	// - **5**: 5
+	// - **5**: 5 times
 	//
-	// - **10**: 10
+	// - **10**: 10 times
 	//
-	// - **50**: 50
+	// - **50**: 50 times
 	//
-	// - **80**: 80
+	// - **80**: 80 times
 	//
-	// - **100**: 100
+	// - **100**: 100 times
 	//
 	// example:
 	//
 	// 10
 	FailCount *int32 `json:"FailCount,omitempty" xml:"FailCount,omitempty"`
-	// The duration for which account logon is prohibited, in minutes. Valid values:
+	// The duration for which logons are prohibited, in minutes. Valid values:
 	//
 	// - **5**: 5 minutes
 	//
@@ -86,7 +86,7 @@ type ModifyAntiBruteForceRuleShrinkRequest struct {
 	//
 	// - **10080**: 7 days
 	//
-	// - **52560000**: Permanent (100 years)
+	// - **52560000**: permanent (100 years)
 	//
 	// example:
 	//
@@ -106,17 +106,24 @@ type ModifyAntiBruteForceRuleShrinkRequest struct {
 	//
 	// TestRule
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The protocol types supported for interception by the defense rule against brute-force attacks.
-	ProtocolTypeShrink         *string `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The protocol types that the defense rule against brute-force attacks supports blocking.
+	ProtocolTypeShrink *string `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The source IP address.
 	//
 	// example:
 	//
 	// 1.2.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The time threshold for account logon failures, in minutes. Valid values:
+	// The time threshold for logon failures, in minutes. Valid values:
 	//
 	// - **1**: 1 minute
 	//

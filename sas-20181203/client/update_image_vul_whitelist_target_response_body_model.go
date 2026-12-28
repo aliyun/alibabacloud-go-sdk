@@ -24,17 +24,17 @@ type iUpdateImageVulWhitelistTargetResponseBody interface {
 }
 
 type UpdateImageVulWhitelistTargetResponseBody struct {
-	// The result code. A value of **200*	- indicates success. Any other value indicates failure. You can use this field to determine the cause of a failure.
+	// The result code. A value of **200*	- indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The processing result. Valid values:
+	// The processing result.
 	//
-	// - **true**: Succeeded.
+	// - **true**: The operation succeeded.
 	//
-	// - **false**: Failed.
+	// - **false**: The operation failed.
 	//
 	// example:
 	//
@@ -46,23 +46,23 @@ type UpdateImageVulWhitelistTargetResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The returned message of the request result.
+	// The returned message.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 9F4E6157-9600-5588-86B9-38F09067****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**: The API call was successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: The API call failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

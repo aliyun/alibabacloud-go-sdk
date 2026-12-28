@@ -18,7 +18,7 @@ type iGetSensitiveDefineRuleConfigRequest interface {
 }
 
 type GetSensitiveDefineRuleConfigRequest struct {
-	// Specifies the language for the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -27,15 +27,22 @@ type GetSensitiveDefineRuleConfigRequest struct {
 	// example:
 	//
 	// zh
-	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source of the sensitive file check items. Valid values:
 	//
 	// - **image**: Image.
 	//
 	// - **agentless**: Agentless.
 	//
-	// This parameter is optional. If this parameter is omitted or set to a value other than **agentless**, the system processes the request based on the image source (default) and returns only the check item configurations for the image source, not all sources.
+	// This parameter is optional. If you do not specify this parameter or set it to a value other than **agentless**, the source defaults to **image**. In this case, only the check item configurations from the image source are returned.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iDescribeTotalStatisticsRequest interface {
 }
 
 type DescribeTotalStatisticsRequest struct {
-	// The source of the data request. Default value: **aqs**. Valid values:
+	// The request source of the data. Default value: **aqs**. Valid values:
 	//
 	// - **sas**: The data request source is Security Center.
 	//
@@ -32,19 +32,26 @@ type DescribeTotalStatisticsRequest struct {
 	From *string `json:"From,omitempty" xml:"From,omitempty"`
 	// The ID of the asset group to query.
 	//
-	// > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain the value of this parameter.
+	// > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 8076980
 	GroupId *int64 `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The name or public IP address of the asset.
+	// The asset name or public IP address.
 	//
 	// example:
 	//
 	// 222.185.XX.XX
-	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeTotalStatisticsRequest) String() string {

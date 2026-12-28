@@ -30,44 +30,49 @@ type iIgnoreCheckItemsRequest interface {
 }
 
 type IgnoreCheckItemsRequest struct {
-	// The information about check items.
+	// The list of check items to ignore. You must specify at least one of CheckIds and CheckAndRiskTypeList. If neither is specified, the service returns HcIllegalParameter (HTTP 400).
 	CheckAndRiskTypeList []*IgnoreCheckItemsRequestCheckAndRiskTypeList `json:"CheckAndRiskTypeList,omitempty" xml:"CheckAndRiskTypeList,omitempty" type:"Repeated"`
-	// The IDs of check items.
+	// The list of check item IDs. You must specify at least one of CheckIds and CheckAndRiskTypeList. If neither is specified, the service returns HcIllegalParameter (HTTP 400).
 	CheckIds []*int64 `json:"CheckIds,omitempty" xml:"CheckIds,omitempty" type:"Repeated"`
-	// List of container names that need to be whitelisted.
+	// The list of names of the containers to add to the whitelist.
 	ContainerItems []*IgnoreCheckItemsRequestContainerItems `json:"ContainerItems,omitempty" xml:"ContainerItems,omitempty" type:"Repeated"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// 	- **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The reason why you add the risk item to the whitelist.
+	// The reason for whitelisting.
 	//
 	// example:
 	//
 	// already config in another way
-	Reason                     *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The data source. Valid values:
 	//
-	// 	- **default**: host baseline
+	// - **default**: Host baseline.
 	//
-	// 	- **agentless**: agentless baseline
+	// - **agentless**: Agentless baseline.
 	//
 	// example:
 	//
 	// agentless
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The operation that you want to perform on the risk item.Valid values:
+	// The operation type. Valid values:
 	//
-	// 	- **1**: adds the risk item to the whitelist
+	// - **1**: Ignore.
 	//
-	// 	- **2**: removes the risk item from the whitelist
+	// - **2**: Cancel ignore.
 	//
 	// This parameter is required.
 	//
@@ -75,9 +80,7 @@ type IgnoreCheckItemsRequest struct {
 	//
 	// 1
 	Type *int32 `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The UUIDs of the servers.
-	//
-	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+	// The list of UUIDs of the servers to ignore. You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to obtain the UUIDs of the servers.
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`
 }
 
@@ -199,7 +202,7 @@ type IgnoreCheckItemsRequestCheckAndRiskTypeList struct {
 	//
 	// 52
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The baseline type of the check item.
+	// The baseline risk type.
 	//
 	// example:
 	//
@@ -238,15 +241,13 @@ func (s *IgnoreCheckItemsRequestCheckAndRiskTypeList) Validate() error {
 }
 
 type IgnoreCheckItemsRequestContainerItems struct {
-	// The names of the containers that need to be whitelisted for the current asset, separated by English commas.
+	// The names of the containers to add to the whitelist for the current asset, separated by commas.
 	//
 	// example:
 	//
 	// "anythingllm,ChuanhuChat"
 	ContainerNames *string `json:"ContainerNames,omitempty" xml:"ContainerNames,omitempty"`
-	// The UUID of the server.
-	//
-	// > You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to query the UUIDs of servers.
+	// The UUID of the asset. You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
 	//
 	// example:
 	//

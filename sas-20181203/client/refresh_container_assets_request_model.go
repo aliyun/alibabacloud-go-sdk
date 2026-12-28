@@ -11,14 +11,16 @@ type iRefreshContainerAssetsRequest interface {
 	GoString() string
 	SetAssetType(v string) *RefreshContainerAssetsRequest
 	GetAssetType() *string
+	SetResourceDirectoryAccountId(v int64) *RefreshContainerAssetsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type RefreshContainerAssetsRequest struct {
-	// Specifies the Asset Type of the container assets to refresh. Valid values:
+	// Specifies the Asset Type of the container to refresh. Valid values:
 	//
-	// - **IMAGE**: Container images.
+	// - **IMAGE**: container image.
 	//
-	// - **CONTAINER**: Containers.
+	// - **CONTAINER**: container.
 	//
 	// This parameter is required.
 	//
@@ -26,6 +28,14 @@ type RefreshContainerAssetsRequest struct {
 	//
 	// IMAGE
 	AssetType *string `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource directory folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s RefreshContainerAssetsRequest) String() string {
@@ -40,8 +50,17 @@ func (s *RefreshContainerAssetsRequest) GetAssetType() *string {
 	return s.AssetType
 }
 
+func (s *RefreshContainerAssetsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *RefreshContainerAssetsRequest) SetAssetType(v string) *RefreshContainerAssetsRequest {
 	s.AssetType = &v
+	return s
+}
+
+func (s *RefreshContainerAssetsRequest) SetResourceDirectoryAccountId(v int64) *RefreshContainerAssetsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

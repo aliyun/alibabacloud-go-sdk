@@ -30,7 +30,7 @@ type iDescribeOfflineMachinesRequest interface {
 }
 
 type DescribeOfflineMachinesRequest struct {
-	// Specifies the page number from which to start displaying the query results. Default value: **1**, which indicates that the results are displayed starting from the first page.
+	// The number of the page to return. Default value: **1**, which indicates that the first page is returned.
 	//
 	// example:
 	//
@@ -38,29 +38,29 @@ type DescribeOfflineMachinesRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The operating system.
 	//
-	// > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and obtain the supported operating systems from the **Values*	- of the item whose **Name*	- is **osType**.
+	// > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and set **Name*	- to **osType*	- to obtain the supported operating systems from the **Values*	- field.
 	//
 	// example:
 	//
 	// linux
 	Os *string `json:"Os,omitempty" xml:"Os,omitempty"`
-	// Specifies the number of backup files to display on each page in a paged query. Default value: **5**, which indicates that 5 backup files are displayed on each page.
+	// The number of backup files to return on each page. In the paging Settings for a paged query, the default value is **5**, which indicates that 5 backup files are displayed on each page.
 	//
 	// example:
 	//
 	// 5
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region where the server is located.
+	// The region where the server resides.
 	//
-	// > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and obtain the supported regions from the **Values*	- of the item whose **Name*	- is **regionId**.
+	// > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and set **Name*	- to **regionId*	- to obtain the supported regions from the **Values*	- field.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionIdStr *string `json:"RegionIdStr,omitempty" xml:"RegionIdStr,omitempty"`
-	// The region where the server is located.
+	// The region where the server resides.
 	//
-	// > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and obtain the supported regions from the **Values*	- of the item whose **Name*	- is **regionId**.
+	// > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and set **Name*	- to **regionId*	- to obtain the supported regions from the **Values*	- field.
 	//
 	// example:
 	//
@@ -71,9 +71,16 @@ type DescribeOfflineMachinesRequest struct {
 	// example:
 	//
 	// 172.20.XX.XX
-	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The IP address of the access source.
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
@@ -83,13 +90,13 @@ type DescribeOfflineMachinesRequest struct {
 	//
 	// - **0**: Alibaba Cloud asset
 	//
-	// - **1**: asset outside Alibaba Cloud
+	// - **1**: Non-cloud asset
 	//
 	// - **2**: IDC asset
 	//
-	// - **3**, **4**, **5**, and **7**: assets on other clouds
+	// - **3**, **4**, **5**, **7**: Other cloud asset
 	//
-	// - **8**: lightweight asset
+	// - **8**: Lightweight asset
 	//
 	// example:
 	//

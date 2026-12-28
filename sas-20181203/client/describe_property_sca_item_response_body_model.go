@@ -20,7 +20,7 @@ type iDescribePropertyScaItemResponseBody interface {
 type DescribePropertyScaItemResponseBody struct {
 	// The pagination information.
 	PageInfo *DescribePropertyScaItemResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// The middleware Asset Fingerprints entries.
+	// The middleware information in Asset Fingerprints.
 	PropertyItems []*DescribePropertyScaItemResponseBodyPropertyItems `json:"PropertyItems,omitempty" xml:"PropertyItems,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//
@@ -84,25 +84,25 @@ func (s *DescribePropertyScaItemResponseBody) Validate() error {
 }
 
 type DescribePropertyScaItemResponseBodyPageInfo struct {
-	// The number of middleware Asset Fingerprints entries returned on the current page.
+	// The number of Asset Fingerprints middleware entries returned on the current page for the asset.
 	//
 	// example:
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The current page number during paging in a paged query.
+	// The page number of the current page returned in a paged query during paging.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of middleware Asset Fingerprints entries returned on each page during paging in a paged query.
+	// The number of Asset Fingerprints middleware entries returned on each page in a paged query during paging.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of middleware Asset Fingerprints entries returned.
+	// The total number of Asset Fingerprints middleware entries returned for the asset.
 	//
 	// example:
 	//

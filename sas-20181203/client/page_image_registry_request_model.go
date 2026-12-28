@@ -19,33 +19,43 @@ type iPageImageRegistryRequest interface {
 	GetRegistryTypeInList() []*string
 	SetRegistryTypeNotInList(v []*string) *PageImageRegistryRequest
 	GetRegistryTypeNotInList() []*string
+	SetResourceDirectoryAccountId(v int64) *PageImageRegistryRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *PageImageRegistryRequest
 	GetSourceIp() *string
 }
 
 type PageImageRegistryRequest struct {
-	// The page number of the current page in a paged query.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page in a paged query. Default value: 20.
+	// The maximum number of entries to return on each page in a paging query. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The image repository name. Fuzzy match is supported.
+	// The name of the image repository. Fuzzy match is supported.
 	//
 	// example:
 	//
 	// asa
 	RegistryNameLike *string `json:"RegistryNameLike,omitempty" xml:"RegistryNameLike,omitempty"`
-	// The list of image repository types to include.
+	// The list of image repository types.
 	RegistryTypeInList []*string `json:"RegistryTypeInList,omitempty" xml:"RegistryTypeInList,omitempty" type:"Repeated"`
 	// The list of image repository types to exclude.
 	RegistryTypeNotInList []*string `json:"RegistryTypeNotInList,omitempty" xml:"RegistryTypeNotInList,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request.
 	//
 	// example:
@@ -82,6 +92,10 @@ func (s *PageImageRegistryRequest) GetRegistryTypeNotInList() []*string {
 	return s.RegistryTypeNotInList
 }
 
+func (s *PageImageRegistryRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *PageImageRegistryRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -108,6 +122,11 @@ func (s *PageImageRegistryRequest) SetRegistryTypeInList(v []*string) *PageImage
 
 func (s *PageImageRegistryRequest) SetRegistryTypeNotInList(v []*string) *PageImageRegistryRequest {
 	s.RegistryTypeNotInList = v
+	return s
+}
+
+func (s *PageImageRegistryRequest) SetResourceDirectoryAccountId(v int64) *PageImageRegistryRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

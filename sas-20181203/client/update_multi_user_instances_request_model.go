@@ -11,11 +11,21 @@ type iUpdateMultiUserInstancesRequest interface {
 	GoString() string
 	SetMemberInstances(v []*UpdateMultiUserInstancesRequestMemberInstances) *UpdateMultiUserInstancesRequest
 	GetMemberInstances() []*UpdateMultiUserInstancesRequestMemberInstances
+	SetResourceDirectoryAccountId(v int64) *UpdateMultiUserInstancesRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type UpdateMultiUserInstancesRequest struct {
 	// The member instances.
 	MemberInstances []*UpdateMultiUserInstancesRequestMemberInstances `json:"MemberInstances,omitempty" xml:"MemberInstances,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s UpdateMultiUserInstancesRequest) String() string {
@@ -30,8 +40,17 @@ func (s *UpdateMultiUserInstancesRequest) GetMemberInstances() []*UpdateMultiUse
 	return s.MemberInstances
 }
 
+func (s *UpdateMultiUserInstancesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateMultiUserInstancesRequest) SetMemberInstances(v []*UpdateMultiUserInstancesRequestMemberInstances) *UpdateMultiUserInstancesRequest {
 	s.MemberInstances = v
+	return s
+}
+
+func (s *UpdateMultiUserInstancesRequest) SetResourceDirectoryAccountId(v int64) *UpdateMultiUserInstancesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -63,15 +82,17 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	AntiRansomwareCapacity *int64 `json:"AntiRansomwareCapacity,omitempty" xml:"AntiRansomwareCapacity,omitempty"`
 	// The billing method. Valid values:
 	//
-	// - **PREPAID**: subscription
+	// - **PREPAID**: subscription.
 	//
-	// - **POSTPAID*	- (default): pay-as-you-go
+	// - **POSTPAID**: pay-as-you-go.
+	//
+	// Default value: POSTPAID.
 	//
 	// example:
 	//
 	// PREPAID
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The number of Cloud Security Posture Management (CSPM) scans allocated to the member. Unit: scans/month.
+	// The number of cloud platform configuration check scans allocated to the member. Unit: scans per month.
 	//
 	// example:
 	//
@@ -83,7 +104,7 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	//
 	// 0
 	CspmInstanceCapacity *int64 `json:"CspmInstanceCapacity,omitempty" xml:"CspmInstanceCapacity,omitempty"`
-	// The number of cloud honeypot authorizations allocated to the member.
+	// The number of honeypot authorizations allocated to the member.
 	//
 	// example:
 	//
@@ -95,7 +116,7 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	//
 	// 1
 	ImageScanCapacity *int64 `json:"ImageScanCapacity,omitempty" xml:"ImageScanCapacity,omitempty"`
-	// The instance ID of the Security Center instance purchased by the member accounts.
+	// The Security Center instance ID purchased by the member accounts.
 	//
 	// example:
 	//
@@ -113,7 +134,7 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	//
 	// CHANGE
 	OptType *string `json:"OptType,omitempty" xml:"OptType,omitempty"`
-	// The number of application protection quotas allocated to the member. Unit: quotas/month.
+	// The number of application protection authorizations allocated to the member. Unit: authorizations per month.
 	//
 	// example:
 	//
@@ -133,9 +154,9 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	SlsCapacity *int64 `json:"SlsCapacity,omitempty" xml:"SlsCapacity,omitempty"`
 	// The instance status of the member accounts. Valid values:
 	//
-	// - **1**: valid.
+	// - **1**: valid
 	//
-	// - **2**: invalid.
+	// - **2**: invalid
 	//
 	// example:
 	//
@@ -147,7 +168,7 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	//
 	// 10
 	ThreatAnalysisCapacity *int64 `json:"ThreatAnalysisCapacity,omitempty" xml:"ThreatAnalysisCapacity,omitempty"`
-	// The log ingestion traffic for threat analysis and response allocated to the member. Unit: GB/day.
+	// The log ingestion traffic for Cloud Threat Detection and Response (CTDR) allocated to the member. Unit: GB per day.
 	//
 	// example:
 	//
@@ -155,15 +176,15 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	ThreatAnalysisFlow *int64 `json:"ThreatAnalysisFlow,omitempty" xml:"ThreatAnalysisFlow,omitempty"`
 	// The Security Center edition to be bound. Valid values:
 	//
-	// - **1**: Free Edition.
+	// - **1**: Free Edition
 	//
-	// - **3**: Enterprise Edition.
+	// - **3**: Enterprise Edition
 	//
-	// - **5**: Premium Edition.
+	// - **5**: Premium Edition
 	//
-	// - **6**: Anti-virus Edition.
+	// - **6**: Anti-virus Edition
 	//
-	// - **7**: Ultimate Edition.
+	// - **7**: Ultimate Edition
 	//
 	// example:
 	//
@@ -363,13 +384,13 @@ func (s *UpdateMultiUserInstancesRequestMemberInstances) Validate() error {
 }
 
 type UpdateMultiUserInstancesRequestMemberInstancesVersionSummary struct {
-	// The number of authorized cores allocated to the member.
+	// The number of core authorizations allocated to the member.
 	//
 	// example:
 	//
 	// 6
 	CoreCount *int64 `json:"CoreCount,omitempty" xml:"CoreCount,omitempty"`
-	// The number of authorized instances allocated to the member.
+	// The number of ECS instance authorizations allocated to the member.
 	//
 	// example:
 	//
@@ -377,19 +398,19 @@ type UpdateMultiUserInstancesRequestMemberInstancesVersionSummary struct {
 	EcsCount *int64 `json:"EcsCount,omitempty" xml:"EcsCount,omitempty"`
 	// The Security Center edition of the member accounts. Valid values:
 	//
-	// - **1**: Free Edition.
+	// - **1**: Free Edition
 	//
-	// - **3**: Enterprise Edition.
+	// - **3**: Enterprise Edition
 	//
-	// - **5**: Premium Edition.
+	// - **5**: Premium Edition
 	//
-	// - **6**: Anti-virus Edition.
+	// - **6**: Anti-virus Edition
 	//
-	// - **7**: Ultimate Edition.
+	// - **7**: Ultimate Edition
 	//
-	// - **8**: Multiple editions.
+	// - **8**: Multi-edition
 	//
-	// - **10**: Value-added services only.
+	// - **10**: Value-added services only
 	//
 	// example:
 	//

@@ -58,19 +58,19 @@ type ExportVulRequest struct {
   // 
   // RHSA-2019:3197-Important: sudo security update
   AliasName *string `json:"AliasName,omitempty" xml:"AliasName,omitempty"`
-  // The asset type where the vulnerability resides. Separate multiple types with commas (,). Valid values:
+  // The asset type of the vulnerability. Separate multiple types with commas (,). Valid values:
   // 
-  // - **ECS**: server asset
+  // - **ECS**: Server asset
   // 
-  // - **CONTAINER**: container asset
+  // - **CONTAINER**: Container asset
   // 
   // example:
   // 
   // ECS
   AssetType *string `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
-  // The additional vulnerability type when you query application vulnerabilities. You must configure this parameter when you query application vulnerabilities, which means the Type parameter is set to app. Set the value to **sca**.
+  // The additional vulnerability type used when you query application vulnerabilities. You must set this parameter when you query application vulnerabilities (that is, Type is set to **app**). Set this parameter to **sca**.
   // 
-  // > If you set this parameter to **sca**, you can query application vulnerabilities (type **app**) and software composition analysis (type **sca**) vulnerabilities. If you do not set this parameter, only application vulnerabilities are queried.
+  // > If this parameter is set to **sca**, you can query application vulnerabilities (**app*	- type) and software composition analysis (**sca*	- type) vulnerabilities. If this parameter is not set, only application vulnerabilities are queried.
   // 
   // example:
   // 
@@ -84,7 +84,7 @@ type ExportVulRequest struct {
   ContainerName *string `json:"ContainerName,omitempty" xml:"ContainerName,omitempty"`
   // The end time of the first scan.
   // 
-  // > The value is a UNIX timestamp. Unit: milliseconds.
+  // > The value is a timestamp in milliseconds.
   // 
   // example:
   // 
@@ -92,7 +92,7 @@ type ExportVulRequest struct {
   CreateTsEnd *int64 `json:"CreateTsEnd,omitempty" xml:"CreateTsEnd,omitempty"`
   // The start time of the first scan.
   // 
-  // > The value is a UNIX timestamp. Unit: milliseconds.
+  // > The value is a timestamp in milliseconds.
   // 
   // example:
   // 
@@ -106,15 +106,15 @@ type ExportVulRequest struct {
   CveId *string `json:"CveId,omitempty" xml:"CveId,omitempty"`
   // Specifies whether the vulnerabilities to be queried are fixed. Valid values:
   // 
-  // - **y**: fixed
+  // - **y**: Fixed.
   // 
-  // - **n**: unfixed
+  // - **n**: Unfixed.
   // 
   // example:
   // 
   // n
   Dealed *string `json:"Dealed,omitempty" xml:"Dealed,omitempty"`
-  // The ID of the asset group to which the servers affected by the vulnerabilities to be queried belong.
+  // The ID of the asset group to which the servers with the vulnerabilities to be queried belong.
   // 
   // > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to obtain the value of this parameter.
   // 
@@ -128,7 +128,7 @@ type ExportVulRequest struct {
   // 
   // container-***:****
   ImageName *string `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
-  // Specifies the language of the request and response. Default value: **zh**. Valid values:
+  // The language of the request and response. Default value: **zh**. Valid values:
   // 
   // - zh: Chinese
   // 
@@ -140,11 +140,11 @@ type ExportVulRequest struct {
   Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
   // The priorities of the vulnerabilities to be queried. Separate multiple priorities with commas (,). Valid values:
   // 
-  // - **asap**: high
+  // - **asap**: High
   // 
-  // - **later**: medium
+  // - **later**: Medium
   // 
-  // - **nntf**: low
+  // - **nntf**: Low
   // 
   // example:
   // 
@@ -158,19 +158,21 @@ type ExportVulRequest struct {
   Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
   // Specifies whether Runtime Application Self-Protection (RASP) supports real-time protection against the vulnerability. Valid values:
   // 
-  // - **0**: not supported
+  // - **0**: Not supported.
   // 
-  // - **1**: supported
+  // - **1**: Supported.
   // 
   // example:
   // 
   // 0
   RaspDefend *int32 `json:"RaspDefend,omitempty" xml:"RaspDefend,omitempty"`
-  // The ID of the resource directory account.
+  // The ID of the member account (Alibaba Cloud account) in the resource directory.
+  // 
+  // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
   // 
   // example:
   // 
-  // 1
+  // 127608589417****
   ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
   // The tags used for filtering. Valid values:
   // 
@@ -199,7 +201,7 @@ type ExportVulRequest struct {
   // 
   // - **Available**
   // 
-  // - **Elevation of privilege**
+  // - **Privilege escalation**
   // 
   // - **Code execution**
   // 
@@ -215,9 +217,9 @@ type ExportVulRequest struct {
   // 
   // - **cms**: Web-CMS vulnerability
   // 
-  // - **app**: application vulnerability
+  // - **app**: Application vulnerability
   // 
-  // - **emg**: emergency vulnerability
+  // - **emg**: Emergency vulnerability
   // 
   // This parameter is required.
   // 
@@ -231,7 +233,7 @@ type ExportVulRequest struct {
   // 
   // 1587bedb-fdb4-48c4-9330-****
   Uuids *string `json:"Uuids,omitempty" xml:"Uuids,omitempty"`
-  // The IDs of the VPC-connected instances where the vulnerabilities to be queried reside. Separate multiple IDs with commas (,).
+  // The IDs of the VPC-connected instances on which you want to query vulnerabilities. Separate multiple IDs with commas (,).
   // 
   // > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the value of this parameter.
   // 
@@ -239,7 +241,7 @@ type ExportVulRequest struct {
   // 
   // ins-133****,ins-5414****
   VpcInstanceIds *string `json:"VpcInstanceIds,omitempty" xml:"VpcInstanceIds,omitempty"`
-  // The list of vulnerability component information.
+  // The vulnerability component information list.
   VulEntityList []*ExportVulRequestVulEntityList `json:"VulEntityList,omitempty" xml:"VulEntityList,omitempty" type:"Repeated"`
 }
 
@@ -445,13 +447,13 @@ func (s *ExportVulRequest) Validate() error {
 }
 
 type ExportVulRequestVulEntityList struct {
-  // The name of the component.
+  // The component name.
   // 
   // example:
   // 
   // Ollama
   EntityName *string `json:"EntityName,omitempty" xml:"EntityName,omitempty"`
-  // The version of the component.
+  // The component version.
   // 
   // example:
   // 

@@ -22,11 +22,42 @@ type iDescribePropertyUserItemRequest interface {
 }
 
 type DescribePropertyUserItemRequest struct {
-	CurrentPage                *int32  `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	ForceFlush                 *bool   `json:"ForceFlush,omitempty" xml:"ForceFlush,omitempty"`
-	PageSize                   *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	User                       *string `json:"User,omitempty" xml:"User,omitempty"`
+	// The page number of the current page for paging in a paged query.
+	//
+	// example:
+	//
+	// 1
+	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
+	// Specifies whether to forcibly refresh the data to be queried. Valid values:
+	//
+	// - **true**: Forcibly refreshes the data.
+	//
+	// - **false**: Does not forcibly refresh the data.
+	//
+	// example:
+	//
+	// true
+	ForceFlush *bool `json:"ForceFlush,omitempty" xml:"ForceFlush,omitempty"`
+	// The maximum number of entries per page for paging in a paged query.
+	//
+	// example:
+	//
+	// 2
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The account information of Asset Fingerprints.
+	//
+	// example:
+	//
+	// adm
+	User *string `json:"User,omitempty" xml:"User,omitempty"`
 }
 
 func (s DescribePropertyUserItemRequest) String() string {

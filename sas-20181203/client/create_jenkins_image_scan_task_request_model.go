@@ -38,37 +38,37 @@ type iCreateJenkinsImageScanTaskRequest interface {
 }
 
 type CreateJenkinsImageScanTaskRequest struct {
-	// The image summary.
+	// The digest of the image.
 	//
 	// example:
 	//
 	// a8c9f3765684cd8d9053db9523eab58878e99a199217500efd9ae2a860a7****
 	Digest *string `json:"Digest,omitempty" xml:"Digest,omitempty"`
-	// The image creation time.
+	// The time when the image was created.
 	//
 	// example:
 	//
 	// 1717430400000
 	ImageCreate *int64 `json:"ImageCreate,omitempty" xml:"ImageCreate,omitempty"`
-	// The image ID.
+	// The ID of the image.
 	//
 	// example:
 	//
 	// b10ef7b245c34a0822055c74fc4a0e8b5baf0279306316b2c517a501ed25****
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The image size. Unit: bytes.
+	// The size of the image. Unit: bytes.
 	//
 	// example:
 	//
 	// 6120340
 	ImageSize *int64 `json:"ImageSize,omitempty" xml:"ImageSize,omitempty"`
-	// The image update time. The value is a UNIX timestamp. Unit: milliseconds.
+	// The time when the image was updated. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1717430498600
 	ImageUpdate *int64 `json:"ImageUpdate,omitempty" xml:"ImageUpdate,omitempty"`
-	// The Jenkins environment context. Leave this parameter empty or set it to the fixed value: **release**.
+	// The Jenkins environment context. You can leave this parameter empty or set it to the fixed value **release**.
 	//
 	// example:
 	//
@@ -80,29 +80,33 @@ type CreateJenkinsImageScanTaskRequest struct {
 	//
 	// lkl-zf-ss-ccss
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The repository name.
+	// The name of the repository.
 	//
 	// example:
 	//
 	// sdk
 	RepoName *string `json:"RepoName,omitempty" xml:"RepoName,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The access source IP address.
+	// The source IP address of the request.
 	//
 	// example:
 	//
 	// 119.136.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The image label.
+	// The tag of the image.
 	//
 	// example:
 	//
 	// 00f597223f-20210831-1
 	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
-	// The access token for the Jenkins image repository. Obtain the token from the homepage of the Chinese documentation center > Security Center > User Guide > Container Protection > CI/CD Access Settings. You can also invoke CreateJenkinsImageRegistry to create a CI/CD image repository and obtain the token from the response parameter Data.Token. For an existing repository, invoke PageImageRegistry to query the token.
+	// The access token for the Jenkins image registry. You can obtain the token from the documentation center by navigating to Home > Security Center > User Guide > Container Protection > CI/CD Integration Settings. Alternatively, call the CreateJenkinsImageRegistry operation to create a CI/CD image registry and obtain the token from the Data.Token response parameter. For an existing registry, call the PageImageRegistry operation to query the token.
 	//
 	// example:
 	//

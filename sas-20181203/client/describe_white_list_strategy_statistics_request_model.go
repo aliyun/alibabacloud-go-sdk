@@ -24,13 +24,13 @@ type iDescribeWhiteListStrategyStatisticsRequest interface {
 }
 
 type DescribeWhiteListStrategyStatisticsRequest struct {
-	// Specifies the page number of the page to return. Default value: **1**.
+	// The page number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies the language of the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -40,14 +40,21 @@ type DescribeWhiteListStrategyStatisticsRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Specifies the maximum number of entries to return on each page during paging. In a paged query, the maximum value is 1000. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.
+	// The maximum number of entries to return on each page during paging for a paged query. Maximum value: 1000. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.
 	//
-	// > Specify a value for the PageSize parameter.
+	// > Do not leave this parameter empty.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
 	//

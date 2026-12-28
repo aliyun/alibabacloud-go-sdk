@@ -15,6 +15,8 @@ type iModifyInterceptionTargetRequest interface {
 	GetImageList() []*string
 	SetNamespace(v string) *ModifyInterceptionTargetRequest
 	GetNamespace() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyInterceptionTargetRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTagList(v []*string) *ModifyInterceptionTargetRequest
 	GetTagList() []*string
 	SetTargetId(v int64) *ModifyInterceptionTargetRequest
@@ -48,7 +50,15 @@ type ModifyInterceptionTargetRequest struct {
 	//
 	// demo4
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The list of labels.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The list of tags.
 	//
 	// >You can call the [DescribeContainerTags](~~DescribeContainerTags~~) operation to obtain this parameter.
 	TagList []*string `json:"TagList,omitempty" xml:"TagList,omitempty" type:"Repeated"`
@@ -72,7 +82,7 @@ type ModifyInterceptionTargetRequest struct {
 	TargetName *string `json:"TargetName,omitempty" xml:"TargetName,omitempty"`
 	// The target type. Valid values:
 	//
-	// - **IMAGE**: image.
+	// - **IMAGE**: image
 	//
 	// This parameter is required.
 	//
@@ -100,6 +110,10 @@ func (s *ModifyInterceptionTargetRequest) GetImageList() []*string {
 
 func (s *ModifyInterceptionTargetRequest) GetNamespace() *string {
 	return s.Namespace
+}
+
+func (s *ModifyInterceptionTargetRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ModifyInterceptionTargetRequest) GetTagList() []*string {
@@ -130,6 +144,11 @@ func (s *ModifyInterceptionTargetRequest) SetImageList(v []*string) *ModifyInter
 
 func (s *ModifyInterceptionTargetRequest) SetNamespace(v string) *ModifyInterceptionTargetRequest {
 	s.Namespace = &v
+	return s
+}
+
+func (s *ModifyInterceptionTargetRequest) SetResourceDirectoryAccountId(v int64) *ModifyInterceptionTargetRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

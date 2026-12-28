@@ -22,7 +22,7 @@ type iModifyPostPayModuleSwitchResponseBody interface {
 }
 
 type ModifyPostPayModuleSwitchResponseBody struct {
-	// The result code. A value of **200*	- indicates success. Any other value indicates failure. You can use this field to identify the cause of the failure.
+	// The result code. A value of **200*	- indicates success. Other values indicate failure. You can use this field to identify the cause of the failure.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type ModifyPostPayModuleSwitchResponseBody struct {
 	//
 	// ACF97412-FD09-4D1F-994F-34DF12BREF20
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status of the API call. Valid values:
+	// The status of the operation. Valid values:
 	//
-	// - **true**: The API call succeeded.
+	// - **true**: The operation is successful.
 	//
-	// - **false**: The API call failed.
+	// - **false**: The operation fails.
 	//
 	// example:
 	//

@@ -42,69 +42,69 @@ type iDescribeWarningMachinesRequest interface {
 }
 
 type DescribeWarningMachinesRequest struct {
-	// The ID of the container cluster.
+	// The ID of the container cluster to query.
 	//
-	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of container clusters.
+	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// c7e3c5b420a7947c2933303144688****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The name of the field that is used to search for the container. Valid values:
+	// The container search field. Valid values:
 	//
-	// 	- **CONTAINER_ID**: the ID of the container
+	// - **CONTAINER_ID**: the container ID.
 	//
-	// 	- **IMAGE**: the name of the image
+	// - **IMAGE**: the image name.
 	//
-	// 	- **NAMESPACE**: the namespace
+	// - **NAMESPACE**: the namespace.
 	//
-	// 	- **NODE_NAME**: the name of the node
+	// - **NODE_NAME**: the node name.
 	//
-	// 	- **POD_IP**: the IP address of the pod
+	// - **POD_IP**: the pod IP address.
 	//
-	// 	- **HOST_IP**: the IP address of the host
+	// - **HOST_IP**: the host IP address.
 	//
-	// 	- **INSTANCE_ID**: the ID of the instance
+	// - **INSTANCE_ID**: the instance ID.
 	//
 	// example:
 	//
 	// containerId
 	ContainerFieldName *string `json:"ContainerFieldName,omitempty" xml:"ContainerFieldName,omitempty"`
-	// The value of the field that is used to search for the container.
+	// The value of the container search field.
 	//
 	// example:
 	//
 	// c8bb3ef0f5ccf45508f0fd1ffc200****
 	ContainerFieldValue *string `json:"ContainerFieldValue,omitempty" xml:"ContainerFieldValue,omitempty"`
-	// The number of the page to return. Default value: **1**.
+	// The page number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The ID of the asset group.
+	// The ID of the asset group to query.
 	//
-	// > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to query the IDs of asset groups.
+	// > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 123
 	GroupId *int64 `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// Specifies whether risks were detected. Valid values:
+	// Specifies whether risks exist. Valid values:
 	//
-	// 	- **1**: yes
+	// - **1**: Risks exist.
 	//
-	// 	- **0**: no
+	// - **0**: No risks exist.
 	//
 	// example:
 	//
 	// 1
 	HaveRisk *int32 `json:"HaveRisk,omitempty" xml:"HaveRisk,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
@@ -116,16 +116,23 @@ type DescribeWarningMachinesRequest struct {
 	//
 	// oracle-win-001****
 	MachineName *string `json:"MachineName,omitempty" xml:"MachineName,omitempty"`
-	// The number of entries per page. Default value: **10**, which indicates that 10 entries of server information are displayed on each page. A maximum of 100 entries can be returned per page.
+	// The number of server entries to return per page in a paging query. Default value: **10**, which indicates that 10 server entries are returned per page. Maximum value: 100.
 	//
 	// example:
 	//
 	// 10
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The ID of the risk item.
 	//
-	// > You can call the [DescribeCheckWarningSummary](~~DescribeCheckWarningSummary~~) operation to query the IDs of risk items.
+	// > You can call the [DescribeCheckWarningSummary](~~DescribeCheckWarningSummary~~) operation to obtain the risk item ID.
 	//
 	// This parameter is required.
 	//
@@ -133,7 +140,7 @@ type DescribeWarningMachinesRequest struct {
 	//
 	// 196
 	RiskId *int64 `json:"RiskId,omitempty" xml:"RiskId,omitempty"`
-	// The source IP address of the request.
+	// The IP address of the access source.
 	//
 	// example:
 	//
@@ -145,17 +152,17 @@ type DescribeWarningMachinesRequest struct {
 	//
 	// 16
 	StrategyId *int64 `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
-	// The type of the query condition. Valid values:
+	// The query type. Valid values:
 	//
-	// 	- **containerId**: the ID of the container
+	// - **containerId**: the container ID
 	//
-	// 	- **uuid**: the UUID of the asset
+	// - **uuid**: the asset ID
 	//
 	// example:
 	//
 	// uuid
 	TargetType *string `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
-	// The UUID of the server on which the baseline check is performed. Separate multiple UUIDs with commas (,).
+	// The IDs of the servers on which baseline checks are performed. Separate multiple IDs with commas (,).
 	//
 	// example:
 	//

@@ -28,9 +28,9 @@ type iListSystemAggregationRulesRequest interface {
 }
 
 type ListSystemAggregationRulesRequest struct {
-	// The ID of the rule aggregation.
+	// The IDs of the rule clusters.
 	AggregationIds []*int32 `json:"AggregationIds,omitempty" xml:"AggregationIds,omitempty" type:"Repeated"`
-	// The page number of the current page for a paging query.
+	// The page number of the current page returned during paging in a paged query.
 	//
 	// This parameter is required.
 	//
@@ -38,24 +38,31 @@ type ListSystemAggregationRulesRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries returned per page for a paging query.
+	// The maximum number of entries returned per page during paging in a paged query.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule name.
 	//

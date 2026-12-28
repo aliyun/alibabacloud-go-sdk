@@ -64,6 +64,10 @@ type ListPodRiskRequest struct {
 	//
 	// abcd-84898334227-p****
 	PodName *string `json:"PodName,omitempty" xml:"PodName,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

@@ -22,23 +22,23 @@ type DescribeVulConfigRequest struct {
 	//
 	// 113.110.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The type of vulnerability management configuration. By default, all types of configurations are queried. Valid values:
+	// The type of the vulnerability management configuration. By default, configurations of all types are queried. Valid values:
 	//
-	// -  **cve**: Linux software vulnerability
+	// - **cve**: Linux software vulnerability
 	//
-	// -  **sys**: Windows system vulnerability
+	// - **sys**: Windows system vulnerability
 	//
-	// -  **cms**: Web-CMS vulnerability
+	// - **cms**: Web-CMS vulnerability
 	//
-	// -  **app**: application vulnerability (web scanner)
+	// - **app**: Application vulnerability (web scanner)
 	//
-	// -  **emg**: emergency vulnerability
+	// - **emg**: Emergency vulnerability
 	//
-	// - **scanMode**: display real-risk vulnerabilities
+	// - **scanMode**: Show actual risk vulnerabilities
 	//
-	// - **imageVulClean**: vulnerability retention period
+	// - **imageVulClean**: Vulnerability retention period
 	//
-	// - **yum**: prioritize Alibaba Cloud sources for vulnerability fixing.
+	// - **yum**: Prioritize Alibaba Cloud repositories for vulnerability fixing
 	//
 	// example:
 	//

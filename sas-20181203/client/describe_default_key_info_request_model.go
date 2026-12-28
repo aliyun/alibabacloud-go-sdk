@@ -16,6 +16,13 @@ type iDescribeDefaultKeyInfoRequest interface {
 }
 
 type DescribeDefaultKeyInfoRequest struct {
+	// The ID of the member account in the resource folder (Alibaba Cloud account).
+	//
+	// >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//

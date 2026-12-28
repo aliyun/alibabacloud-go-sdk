@@ -22,9 +22,16 @@ type iDescribeSecurityEventOperationStatusRequest interface {
 }
 
 type DescribeSecurityEventOperationStatusRequest struct {
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The list of security alert event IDs.
+	// The IDs of the security alert events.
 	//
 	// > Both TaskId and SecurityEventIds.N are required. If you specify only one of them, the service returns an HTTP 400 error (MissingTaskId or MissingSecurityEventIds).
 	//
@@ -34,7 +41,7 @@ type DescribeSecurityEventOperationStatusRequest struct {
 	//
 	// ["909361"]
 	SecurityEventIds []*string `json:"SecurityEventIds,omitempty" xml:"SecurityEventIds,omitempty" type:"Repeated"`
-	// The IP address of the access source.
+	// The source IP address.
 	//
 	// example:
 	//

@@ -20,17 +20,17 @@ type iDescribeReportRecipientStatusRequest interface {
 }
 
 type DescribeReportRecipientStatusRequest struct {
-	// The language type of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The email addresses of the contacts. Separate multiple email addresses with commas (,).
+	// The email addresses of the contacts. Separate multiple email addresses with commas.
 	//
 	// This parameter is required.
 	//
@@ -38,6 +38,10 @@ type DescribeReportRecipientStatusRequest struct {
 	//
 	// username@example.com,username@example.com
 	Recipients *string `json:"Recipients,omitempty" xml:"Recipients,omitempty"`
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

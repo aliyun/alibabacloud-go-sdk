@@ -36,13 +36,13 @@ type ListInterceptionTargetPageRequest struct {
 	//
 	// frontend
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// Specifies the page number from which to display the query results. Default value: **1**.
+	// The number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The list of images contained in the network object.
+	// The list of images included in the network object.
 	ImageList []*string `json:"ImageList,omitempty" xml:"ImageList,omitempty" type:"Repeated"`
 	// The namespace of the network object.
 	//
@@ -50,16 +50,23 @@ type ListInterceptionTargetPageRequest struct {
 	//
 	// default
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+	// The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
 	//
-	// > Do not leave this parameter empty.
+	// > Specify a value for PageSize.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The list of tags contained in the network object.
+	// The list of tags included in the network object.
 	TagList []*string `json:"TagList,omitempty" xml:"TagList,omitempty" type:"Repeated"`
 	// The name of the network object.
 	//
@@ -69,7 +76,7 @@ type ListInterceptionTargetPageRequest struct {
 	TargetName *string `json:"TargetName,omitempty" xml:"TargetName,omitempty"`
 	// The object type. Valid values:
 	//
-	// - IMAGE: Image.
+	// - IMAGE: image
 	//
 	// example:
 	//

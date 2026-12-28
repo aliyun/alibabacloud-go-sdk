@@ -42,13 +42,13 @@ type iListFileProtectEventRequest interface {
 type ListFileProtectEventRequest struct {
 	// The list of alert notification levels.
 	AlertLevels []*int32 `json:"AlertLevels,omitempty" xml:"AlertLevels,omitempty" type:"Repeated"`
-	// The page number of the current page in a paged query.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The end timestamp.
+	// The timestamp of the end time.
 	//
 	// example:
 	//
@@ -80,34 +80,41 @@ type ListFileProtectEventRequest struct {
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
 	// The type of operation performed on the file. Valid values:
 	//
-	// - **DELETE**: Deletes a file.
+	// - **DELETE**: File deletion.
 	//
-	// - **WRITE**: Writes to a file.
+	// - **WRITE**: File writing.
 	//
-	// - **READ**: Reads a file.
+	// - **READ**: File reading.
 	//
-	// - **RENAME**: Renames a file.
+	// - **RENAME**: File renaming.
 	//
-	// - **CHOWN**: Changes the owner and group of a file.
+	// - **CHOWN**: Changing the file owner and associated group.
 	//
 	// example:
 	//
 	// READ
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	// The maximum number of entries to return on each page in a paged query.
+	// The maximum number of entries per page in a paging query.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule name.
 	//
 	// example:
 	//
 	// test-rule-1
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The start timestamp.
+	// The timestamp of the start time.
 	//
 	// example:
 	//
@@ -129,7 +136,7 @@ type ListFileProtectEventRequest struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The UUID of the server to query.
 	//
-	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+	// >You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
 	//
 	// example:
 	//

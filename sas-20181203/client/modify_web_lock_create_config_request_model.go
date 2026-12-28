@@ -29,6 +29,8 @@ type iModifyWebLockCreateConfigRequest interface {
 	GetLocalBackupDir() *string
 	SetMode(v string) *ModifyWebLockCreateConfigRequest
 	GetMode() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyWebLockCreateConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *ModifyWebLockCreateConfigRequest
 	GetSourceIp() *string
 	SetUuid(v string) *ModifyWebLockCreateConfigRequest
@@ -38,9 +40,9 @@ type iModifyWebLockCreateConfigRequest interface {
 type ModifyWebLockCreateConfigRequest struct {
 	// The defense mode. Valid values:
 	//
-	// - **block**: Blocks requests.
+	// - **block**: Block.
 	//
-	// - **audit**: Generates alerts.
+	// - **audit**: Alert.
 	//
 	// This parameter is required.
 	//
@@ -56,23 +58,23 @@ type ModifyWebLockCreateConfigRequest struct {
 	//
 	// /home/admin/tomcat
 	Dir *string `json:"Dir,omitempty" xml:"Dir,omitempty"`
-	// The directory that does not require web tamper-proofing (excluded directory).
+	// The directory to exclude from web tamper-proofing.
 	//
-	// > If the defense pattern **Mode*	- is set to **blacklist**, you must configure this parameter.
+	// > You must configure this parameter when the defense pattern **Mode*	- is set to **blacklist**.
 	//
 	// example:
 	//
 	// /home/admin/test
 	ExclusiveDir *string `json:"ExclusiveDir,omitempty" xml:"ExclusiveDir,omitempty"`
-	// The files that do not require web tamper-proofing (excluded files).
+	// The files to exclude from web tamper-proofing.
 	//
-	// > If the defense pattern **Mode*	- is set to **blacklist**, you must configure this parameter.
+	// > You must configure this parameter when the defense pattern **Mode*	- is set to **blacklist**.
 	//
 	// example:
 	//
 	// /home/admin/apache.log
 	ExclusiveFile *string `json:"ExclusiveFile,omitempty" xml:"ExclusiveFile,omitempty"`
-	// The file types that do not require web tamper-proofing (excluded file types). Separate multiple file types with a semicolon. Valid values:
+	// The file types to exclude from web tamper-proofing. Separate multiple file types with semicolons. Valid values:
 	//
 	// - php
 	//
@@ -102,21 +104,21 @@ type ModifyWebLockCreateConfigRequest struct {
 	//
 	// - png
 	//
-	// > If the defense pattern **Mode*	- is set to **blacklist**, you must configure this parameter.
+	// > You must configure this parameter when the defense pattern **Mode*	- is set to **blacklist**.
 	//
 	// example:
 	//
 	// jpg
 	ExclusiveFileType *string `json:"ExclusiveFileType,omitempty" xml:"ExclusiveFileType,omitempty"`
-	// The files that require protection.
+	// The files to protect.
 	//
-	// > If the defense pattern **Mode*	- is set to **whitelist**, you must configure this parameter.
+	// > You must configure this parameter when the defense pattern **Mode*	- is set to **whitelist**.
 	//
 	// example:
 	//
 	// /home/admin/test.log
 	InclusiveFile *string `json:"InclusiveFile,omitempty" xml:"InclusiveFile,omitempty"`
-	// The file types that require web tamper-proofing. Separate multiple file types with a semicolon. Valid values:
+	// The file types that require web tamper-proofing. Separate multiple file types with semicolons. Valid values:
 	//
 	// - php
 	//
@@ -146,7 +148,7 @@ type ModifyWebLockCreateConfigRequest struct {
 	//
 	// - png
 	//
-	// > If the defense pattern **Mode*	- is set to **whitelist**, you must configure this parameter.
+	// > You must configure this parameter when the defense pattern **Mode*	- is set to **whitelist**.
 	//
 	// example:
 	//
@@ -170,17 +172,25 @@ type ModifyWebLockCreateConfigRequest struct {
 	//
 	// /usr/local/backup
 	LocalBackupDir *string `json:"LocalBackupDir,omitempty" xml:"LocalBackupDir,omitempty"`
-	// The protection mode of the directory. Valid values:
+	// The protection mode for the directory. Valid values:
 	//
 	// - **whitelist**: Whitelist mode. Protects the added protected directories and file types.
 	//
-	// - **blacklist**: Blacklist mode. Protects all subdirectories, file types, and specified files under the added protected directory that are not excluded.
+	// - **blacklist**: Blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.
 	//
 	// example:
 	//
 	// whitelist
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The source IP address.
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The IP address of the access source.
 	//
 	// example:
 	//
@@ -246,6 +256,10 @@ func (s *ModifyWebLockCreateConfigRequest) GetMode() *string {
 	return s.Mode
 }
 
+func (s *ModifyWebLockCreateConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyWebLockCreateConfigRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -301,6 +315,11 @@ func (s *ModifyWebLockCreateConfigRequest) SetLocalBackupDir(v string) *ModifyWe
 
 func (s *ModifyWebLockCreateConfigRequest) SetMode(v string) *ModifyWebLockCreateConfigRequest {
 	s.Mode = &v
+	return s
+}
+
+func (s *ModifyWebLockCreateConfigRequest) SetResourceDirectoryAccountId(v int64) *ModifyWebLockCreateConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

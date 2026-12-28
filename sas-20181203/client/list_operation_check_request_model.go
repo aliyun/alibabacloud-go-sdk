@@ -30,13 +30,13 @@ type ListOperationCheckRequest struct {
 	//
 	// > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain this parameter.
 	//
-	// This parameter is required. If this parameter is not provided, the operation returns the CspmParamIllegal (invalid parameter) error.
+	// This parameter is required. If it is not provided, the operation returns a CspmParamIllegal (invalid parameter) error.
 	//
 	// example:
 	//
 	// 23
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The timestamp of the end time of the queried task, in milliseconds.
+	// The end time of the queried tasks. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -54,15 +54,19 @@ type ListOperationCheckRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The information about the instances to be operated.
 	//
-	// > Each instance information must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns the CspmParamIllegal (invalid parameter) error.
+	// > Each instance information must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns a CspmParamIllegal (invalid parameter) error.
 	//
 	// This parameter is required.
 	OperationTaskInstances []*ListOperationCheckRequestOperationTaskInstances `json:"OperationTaskInstances,omitempty" xml:"OperationTaskInstances,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The timestamp of the start time of the queried task, in milliseconds.
+	// The start time of the queried tasks. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -70,9 +74,9 @@ type ListOperationCheckRequest struct {
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The type of the task. Valid values:
 	//
-	// - **REPAIR**: repair task
+	// - **REPAIR**: Repair task
 	//
-	// - **ROLLBACK**: rollback task
+	// - **ROLLBACK**: Rollback task
 	//
 	// > If the value is invalid, the default value REPAIR is used.
 	//

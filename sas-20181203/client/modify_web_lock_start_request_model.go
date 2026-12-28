@@ -25,12 +25,14 @@ type iModifyWebLockStartRequest interface {
 	GetLocalBackupDir() *string
 	SetMode(v string) *ModifyWebLockStartRequest
 	GetMode() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyWebLockStartRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuid(v string) *ModifyWebLockStartRequest
 	GetUuid() *string
 }
 
 type ModifyWebLockStartRequest struct {
-	// The protection mode. Valid values:
+	// Specifies the Defense mode (pattern). Valid values:
 	//
 	// - **block**: block
 	//
@@ -42,9 +44,9 @@ type ModifyWebLockStartRequest struct {
 	//
 	// block
 	DefenceMode *string `json:"DefenceMode,omitempty" xml:"DefenceMode,omitempty"`
-	// Specifies the protected directory. Separate multiple directories with commas (,).
+	// Specifies the protected directories. Separate multiple directories with commas (,).
 	//
-	// When the server stores the directory, a slash (/) is automatically appended to the end of the directory path. Use a path format with a trailing slash to avoid matching inconsistencies.
+	// When stored on the server, a forward slash (/) is automatically appended to the end of the directory path. We recommend that you use a unified path format with a trailing slash to avoid matching inconsistencies.
 	//
 	// This parameter is required.
 	//
@@ -52,23 +54,23 @@ type ModifyWebLockStartRequest struct {
 	//
 	// /home/admin/tomcat
 	Dir *string `json:"Dir,omitempty" xml:"Dir,omitempty"`
-	// Specifies the directory addresses for which web tamper-proofing protection is not required, which are excluded directories.
+	// Specifies the folder paths for which web tamper-proofing is not required (excluded folders).
 	//
-	// > If the protection mode **Mode*	- is set to **blacklist**, you must configure this parameter.
+	// > You must configure this parameter when the Defense mode (pattern) **Mode*	- is set to **blacklist**.
 	//
 	// example:
 	//
 	// /home/admin/java
 	ExclusiveDir *string `json:"ExclusiveDir,omitempty" xml:"ExclusiveDir,omitempty"`
-	// Specifies the files for which web tamper-proofing protection is not required, which are excluded files.
+	// Specifies the files for which web tamper-proofing is not enabled (excluded files).
 	//
-	// > If the protection mode **Mode*	- is set to **blacklist**, you must configure this parameter.
+	// > You must configure this parameter when the Defense mode (pattern) **Mode*	- is set to **blacklist**.
 	//
 	// example:
 	//
 	// /home/admin/tomcat/localhost.log
 	ExclusiveFile *string `json:"ExclusiveFile,omitempty" xml:"ExclusiveFile,omitempty"`
-	// Specifies the file types for which web tamper-proofing protection is not required, which are excluded file types. Separate multiple file types with semicolons. Valid values:
+	// Specifies the file types for which web tamper-proofing is not required (excluded file types). Separate multiple file types with semicolons. Valid values:
 	//
 	// - php
 	//
@@ -98,13 +100,13 @@ type ModifyWebLockStartRequest struct {
 	//
 	// - png
 	//
-	// > If the protection mode **Mode*	- is set to **blacklist**, you must configure this parameter.
+	// > You must configure this parameter when the Defense mode (pattern) **Mode*	- is set to **blacklist**.
 	//
 	// example:
 	//
 	// jpg
 	ExclusiveFileType *string `json:"ExclusiveFileType,omitempty" xml:"ExclusiveFileType,omitempty"`
-	// Specifies the file types that require web tamper-proofing protection. Separate multiple file types with semicolons. Valid values:
+	// Specifies the file types that require web tamper-proofing. Separate multiple file types with semicolons. Valid values:
 	//
 	// - php
 	//
@@ -134,15 +136,15 @@ type ModifyWebLockStartRequest struct {
 	//
 	// - png
 	//
-	// > If the protection mode **Mode*	- is set to **whitelist**, you must configure this parameter.
+	// > You must configure this parameter when the Defense mode (pattern) **Mode*	- is set to **whitelist**.
 	//
 	// example:
 	//
 	// php
 	InclusiveFileType *string `json:"InclusiveFileType,omitempty" xml:"InclusiveFileType,omitempty"`
-	// Configures the local backup path to securely back up the protected directory.
+	// Configures the local backup path to securely back up the protected directories.
 	//
-	// The format of the protected directory address may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:
+	// The format of the protected directory path may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:
 	//
 	//  - Linux server: /usr/local/aegis/bak
 	//
@@ -154,11 +156,11 @@ type ModifyWebLockStartRequest struct {
 	//
 	// /usr/local/backup
 	LocalBackupDir *string `json:"LocalBackupDir,omitempty" xml:"LocalBackupDir,omitempty"`
-	// Specifies the protection type. Valid values:
+	// Specifies the protection mode. Valid values:
 	//
-	// - **whitelist**: whitelist mode. Protects the added protected directories and file types.
+	// - **whitelist**: whitelist mode, which protects the added protected directories and file types
 	//
-	// - **blacklist**: blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.
+	// - **blacklist**: blacklist mode, which protects all subdirectories, file types, and specified files that are not excluded under the added protected directories
 	//
 	// This parameter is required.
 	//
@@ -166,6 +168,14 @@ type ModifyWebLockStartRequest struct {
 	//
 	// whitelist
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	// The ID of the Resource Directory (folder) member accounts (Alibaba Cloud accounts).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Specifies the UUID of the server to be protected.
 	//
 	// This parameter is required.
@@ -216,6 +226,10 @@ func (s *ModifyWebLockStartRequest) GetMode() *string {
 	return s.Mode
 }
 
+func (s *ModifyWebLockStartRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyWebLockStartRequest) GetUuid() *string {
 	return s.Uuid
 }
@@ -257,6 +271,11 @@ func (s *ModifyWebLockStartRequest) SetLocalBackupDir(v string) *ModifyWebLockSt
 
 func (s *ModifyWebLockStartRequest) SetMode(v string) *ModifyWebLockStartRequest {
 	s.Mode = &v
+	return s
+}
+
+func (s *ModifyWebLockStartRequest) SetResourceDirectoryAccountId(v int64) *ModifyWebLockStartRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

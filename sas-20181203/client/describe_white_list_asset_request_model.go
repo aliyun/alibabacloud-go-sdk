@@ -26,32 +26,39 @@ type iDescribeWhiteListAssetRequest interface {
 }
 
 type DescribeWhiteListAssetRequest struct {
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum asset ID of the most recent query.
+	// The maximum asset ID returned in the last query.
 	//
 	// example:
 	//
 	// 1001
 	LastMaxId *int64 `json:"LastMaxId,omitempty" xml:"LastMaxId,omitempty"`
-	// The number of entries per page. Maximum value: **500**. Default value: **500**. This value indicates that 500 entries are displayed on each page.
+	// The number of Asset entries to return on each page during a paged query. Maximum value: **500**. Default value: **500**, which indicates that 500 logon configuration entries are displayed on each page during paging.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+	// The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
 	//
 	// example:
 	//
@@ -59,17 +66,17 @@ type DescribeWhiteListAssetRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// The ID of the policy.
 	//
-	// >  You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the ID.
+	// > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 2730
 	StrategyId *int64 `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
-	// The policy type of the asset that you want to query. Valid values:
+	// The type of the policy to which the queried assets belong. Valid values:
 	//
-	// 	- **1**: learning policy
+	// - **1**: learning policy
 	//
-	// 	- **2**: application policy
+	// - **2**: application policy
 	//
 	// This parameter is required.
 	//

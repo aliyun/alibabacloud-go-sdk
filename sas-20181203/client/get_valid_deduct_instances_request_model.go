@@ -37,8 +37,15 @@ type GetValidDeductInstancesRequest struct {
 	// example:
 	//
 	// sas_vul_dp_cn
-	Modules                    *string `json:"Modules,omitempty" xml:"Modules,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Modules *string `json:"Modules,omitempty" xml:"Modules,omitempty"`
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The status of the resource plan. Default value: valid. This parameter cannot be modified.
 	//
 	// example:

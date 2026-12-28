@@ -14,13 +14,13 @@ type iModifyConcernNecessityRequest interface {
 }
 
 type ModifyConcernNecessityRequest struct {
-	// The list of vulnerability fix necessity levels.
+	// The list of vulnerability priorities. Valid values:
 	//
-	// - asap: High
+	// - asap: High.
 	//
-	// - later: Medium
+	// - later: Medium.
 	//
-	// - nntf: Low
+	// - nntf: Low.
 	//
 	// example:
 	//

@@ -20,13 +20,13 @@ type iDescribeDataSourceRequest interface {
 }
 
 type DescribeDataSourceRequest struct {
-	// The type of the data source. Set the value to DingTalk.
+	// The type of the data source to retrieve. Set the value to DingTalk.
 	//
 	// example:
 	//
 	// DingTalk
 	ConfigType *string `json:"ConfigType,omitempty" xml:"ConfigType,omitempty"`
-	// Specifies the language of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -35,9 +35,16 @@ type DescribeDataSourceRequest struct {
 	// example:
 	//
 	// zh
-	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The source IP address.
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The IP address of the access source.
 	//
 	// example:
 	//

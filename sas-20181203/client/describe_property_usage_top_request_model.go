@@ -16,11 +16,15 @@ type iDescribePropertyUsageTopRequest interface {
 }
 
 type DescribePropertyUsageTopRequest struct {
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The Asset Fingerprints type. Valid values:
+	// The type of Asset Fingerprints. Valid values:
 	//
 	// - **port**: port
 	//

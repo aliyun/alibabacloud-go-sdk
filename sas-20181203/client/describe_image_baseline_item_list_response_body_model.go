@@ -20,7 +20,7 @@ type iDescribeImageBaselineItemListResponseBody interface {
 type DescribeImageBaselineItemListResponseBody struct {
 	// The list of image baseline data.
 	BaselineItemInfos []*DescribeImageBaselineItemListResponseBodyBaselineItemInfos `json:"BaselineItemInfos,omitempty" xml:"BaselineItemInfos,omitempty" type:"Repeated"`
-	// The pagination information of the query results.
+	// The pagination information of the query result.
 	PageInfo *DescribeImageBaselineItemListResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
 	// The ID of the request.
 	//
@@ -84,13 +84,13 @@ func (s *DescribeImageBaselineItemListResponseBody) Validate() error {
 }
 
 type DescribeImageBaselineItemListResponseBodyBaselineItemInfos struct {
-	// The alias of the baseline category.
+	// The alias of the primary baseline category.
 	//
 	// example:
 	//
-	// Access key leakage
+	// AccessKey leak
 	BaselineClassAlias *string `json:"BaselineClassAlias,omitempty" xml:"BaselineClassAlias,omitempty"`
-	// The key of the baseline category.
+	// The key of the primary baseline category.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type DescribeImageBaselineItemListResponseBodyBaselineItemInfos struct {
 	//
 	// example:
 	//
-	// Access key leakage
+	// AccessKey leak
 	BaselineItemAlias *string `json:"BaselineItemAlias,omitempty" xml:"BaselineItemAlias,omitempty"`
 	// The key of the baseline sub-item.
 	//
@@ -108,13 +108,13 @@ type DescribeImageBaselineItemListResponseBodyBaselineItemInfos struct {
 	//
 	// ak_leak
 	BaselineItemKey *string `json:"BaselineItemKey,omitempty" xml:"BaselineItemKey,omitempty"`
-	// The alias of the baseline name.
+	// The alias of the primary baseline name.
 	//
 	// example:
 	//
-	// Access key leakage
+	// AccessKey leak
 	BaselineNameAlias *string `json:"BaselineNameAlias,omitempty" xml:"BaselineNameAlias,omitempty"`
-	// The key of the baseline name.
+	// The key of the primary baseline name.
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ type DescribeImageBaselineItemListResponseBodyBaselineItemInfos struct {
 	//
 	// - **2**: pending verification
 	//
-	// - **3**: fix failed.
+	// - **3**: fix failed
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type DescribeImageBaselineItemListResponseBodyBaselineItemInfos struct {
 	//
 	// - **0**: not whitelisted
 	//
-	// - **1**: whitelisted.
+	// - **1**: whitelisted
 	//
 	// example:
 	//
@@ -231,25 +231,25 @@ func (s *DescribeImageBaselineItemListResponseBodyBaselineItemInfos) Validate() 
 }
 
 type DescribeImageBaselineItemListResponseBodyPageInfo struct {
-	// The number of entries on the current page in a paged query.
+	// The number of entries returned on the current page in a paging query.
 	//
 	// example:
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page in a paged query.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page in a paged query.
+	// The maximum number of entries returned per page in a paging query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//

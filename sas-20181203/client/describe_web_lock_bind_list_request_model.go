@@ -28,7 +28,7 @@ type iDescribeWebLockBindListRequest interface {
 }
 
 type DescribeWebLockBindListRequest struct {
-	// The page number of the current page returned for a paging query. Pages start from 1. Default value: 1.
+	// The page number of the current page returned in a paging query. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
@@ -36,27 +36,34 @@ type DescribeWebLockBindListRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The language of the request and response. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page for a paging query. Default value: 20.
+	// The maximum number of entries to return on each page in a paging query. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The fuzzy match keyword for the server, which can be the server name or IP address.
+	// The keyword used to fuzzy match servers. It can be the server name or IP address.
 	//
 	// example:
 	//
 	// 192.168.XX.XX
-	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:

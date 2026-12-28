@@ -24,7 +24,7 @@ type iInstallCloudMonitorRequest interface {
 }
 
 type InstallCloudMonitorRequest struct {
-	// The AccessKey ID required to install the CloudMonitor agent. You can call the [DescribeMonitoringAgentAccessKey](https://help.aliyun.com/document_detail/114948.html) operation to obtain this parameter.
+	// The AccessKey required to install the CloudMonitor agent. You can call the [DescribeMonitoringAgentAccessKey](https://help.aliyun.com/document_detail/114948.html) operation to obtain this parameter.
 	//
 	// > This parameter is required only when you install the CloudMonitor agent on a non-Alibaba Cloud server.
 	//
@@ -32,7 +32,7 @@ type InstallCloudMonitorRequest struct {
 	//
 	// usY*****R_U
 	AgentAccessKey *string `json:"AgentAccessKey,omitempty" xml:"AgentAccessKey,omitempty"`
-	// The AccessKey Secret required to install the CloudMonitor agent. You can call the [DescribeMonitoringAgentAccessKey](https://help.aliyun.com/document_detail/114948.html) operation to obtain this parameter.
+	// The AccessKey secret required to install the CloudMonitor agent. You can call the [DescribeMonitoringAgentAccessKey](https://help.aliyun.com/document_detail/114948.html) operation to obtain this parameter.
 	//
 	// > This parameter is required only when you install the CloudMonitor agent on a non-Alibaba Cloud server.
 	//
@@ -40,7 +40,7 @@ type InstallCloudMonitorRequest struct {
 	//
 	// UCxF2R1sIO90XlU9****
 	AgentSecretKey *string `json:"AgentSecretKey,omitempty" xml:"AgentSecretKey,omitempty"`
-	// The version of the CloudMonitor agent to be installed. You can obtain the latest CloudMonitor agent version from [CloudMonitor agent overview](https://help.aliyun.com/document_detail/183431.html).
+	// The version of the CloudMonitor agent to be installed. You can obtain the latest CloudMonitor agent version from [Agent overview](https://help.aliyun.com/document_detail/183431.html).
 	//
 	// This parameter is required.
 	//
@@ -49,8 +49,15 @@ type InstallCloudMonitorRequest struct {
 	// 3.5.6
 	ArgusVersion *string `json:"ArgusVersion,omitempty" xml:"ArgusVersion,omitempty"`
 	// The list of instance IDs of the servers on which you want to install the CloudMonitor agent. Separate multiple IDs with commas (,).
-	InstanceIdList             []*string `json:"InstanceIdList,omitempty" xml:"InstanceIdList,omitempty" type:"Repeated"`
-	ResourceDirectoryAccountId *int64    `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	InstanceIdList []*string `json:"InstanceIdList,omitempty" xml:"InstanceIdList,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of UUIDs of the servers on which you want to install the CloudMonitor agent. Separate multiple UUIDs with commas (,).
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`
 }

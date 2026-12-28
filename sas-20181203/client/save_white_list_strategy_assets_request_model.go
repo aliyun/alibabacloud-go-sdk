@@ -15,6 +15,8 @@ type iSaveWhiteListStrategyAssetsRequest interface {
 	GetOperations() *string
 	SetRelationType(v int32) *SaveWhiteListStrategyAssetsRequest
 	GetRelationType() *int32
+	SetResourceDirectoryAccountId(v int64) *SaveWhiteListStrategyAssetsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *SaveWhiteListStrategyAssetsRequest
 	GetSourceIp() *string
 	SetStrategyId(v int64) *SaveWhiteListStrategyAssetsRequest
@@ -62,6 +64,10 @@ type SaveWhiteListStrategyAssetsRequest struct {
 	//
 	// 1
 	RelationType *int32 `json:"RelationType,omitempty" xml:"RelationType,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
 	//
 	// example:
@@ -100,6 +106,10 @@ func (s *SaveWhiteListStrategyAssetsRequest) GetRelationType() *int32 {
 	return s.RelationType
 }
 
+func (s *SaveWhiteListStrategyAssetsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *SaveWhiteListStrategyAssetsRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -120,6 +130,11 @@ func (s *SaveWhiteListStrategyAssetsRequest) SetOperations(v string) *SaveWhiteL
 
 func (s *SaveWhiteListStrategyAssetsRequest) SetRelationType(v int32) *SaveWhiteListStrategyAssetsRequest {
 	s.RelationType = &v
+	return s
+}
+
+func (s *SaveWhiteListStrategyAssetsRequest) SetResourceDirectoryAccountId(v int64) *SaveWhiteListStrategyAssetsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

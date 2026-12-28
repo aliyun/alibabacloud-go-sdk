@@ -64,13 +64,13 @@ type DescribeImageListWithBaselineNameRequest struct {
 	//
 	// cc20a1024011c44b6a8710d6f8b****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The name of the cluster.
+	// The cluster name.
 	//
 	// example:
 	//
 	// docker-law
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The ID of the container.
+	// The container ID.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type DescribeImageListWithBaselineNameRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The name of the container image.
+	// The container image name.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type DescribeImageListWithBaselineNameRequest struct {
 	//
 	// test-002
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: **10**, which indicates that 10 image baseline check result details are displayed on each page for paging.
+	// The number of details of image baseline check results to display on each page when you configure the Settings for paging in a paged query. Default value: **10**, which indicates that 10 details of image baseline check results are displayed on each page.
 	//
 	// example:
 	//
@@ -155,9 +155,16 @@ type DescribeImageListWithBaselineNameRequest struct {
 	// example:
 	//
 	// libssh2
-	RepoNamespace              *string `json:"RepoNamespace,omitempty" xml:"RepoNamespace,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The scan scopes.
+	RepoNamespace *string `json:"RepoNamespace,omitempty" xml:"RepoNamespace,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The scan ranges.
 	ScanRange []*string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty" type:"Repeated"`
 }
 

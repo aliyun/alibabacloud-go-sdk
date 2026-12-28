@@ -29,6 +29,8 @@ type iUpdateHoneypotProbeBindRequest interface {
 	GetPorts() *string
 	SetProbeId(v string) *UpdateHoneypotProbeBindRequest
 	GetProbeId() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateHoneypotProbeBindRequest
+	GetResourceDirectoryAccountId() *int64
 	SetServiceIpList(v []*string) *UpdateHoneypotProbeBindRequest
 	GetServiceIpList() []*string
 	SetSetStatus(v int32) *UpdateHoneypotProbeBindRequest
@@ -36,7 +38,7 @@ type iUpdateHoneypotProbeBindRequest interface {
 }
 
 type UpdateHoneypotProbeBindRequest struct {
-	// The unique ID of the service binding.
+	// The unique ID of the bound service.
 	//
 	// example:
 	//
@@ -46,15 +48,15 @@ type UpdateHoneypotProbeBindRequest struct {
 	BindPortList []*UpdateHoneypotProbeBindRequestBindPortList `json:"BindPortList,omitempty" xml:"BindPortList,omitempty" type:"Repeated"`
 	// The service binding type. Valid values:
 	//
-	// - **forward_honey**: Forwards traffic to a honeypot.
+	// - **forward_honey**: Forward to a honeypot.
 	//
-	// - **scan_port**: Listens for scans.
+	// - **scan_port**: Listen for scans.
 	//
 	// example:
 	//
 	// forward_honey
 	BindType *string `json:"BindType,omitempty" xml:"BindType,omitempty"`
-	// The page number of the page to return. Pages start from page **1**. Default value: **1**.
+	// The page number of the returned page. Pages start from page **1**. Default value: **1**.
 	//
 	// example:
 	//
@@ -62,7 +64,7 @@ type UpdateHoneypotProbeBindRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The ID of the honeypot.
 	//
-	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to retrieve the value.
+	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
 	//
 	// example:
 	//
@@ -84,9 +86,9 @@ type UpdateHoneypotProbeBindRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page in a paged query. Default value: **20**. If you leave this paging parameter empty, 20 entries are returned by default.
+	// The maximum number of entries to return on each page in a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned during paging.
 	//
-	// > Do not leave this parameter empty.
+	// > Specify a value for PageSize.
 	//
 	// example:
 	//
@@ -100,13 +102,21 @@ type UpdateHoneypotProbeBindRequest struct {
 	Ports *string `json:"Ports,omitempty" xml:"Ports,omitempty"`
 	// The ID of the probe.
 	//
-	// > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to retrieve the value of this parameter.
+	// > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 36bad711-d1ac-4419-ac68-c1aa280f****
 	ProbeId *string `json:"ProbeId,omitempty" xml:"ProbeId,omitempty"`
-	// The list of listener IP addresses.
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The list of listening IP addresses.
 	ServiceIpList []*string `json:"ServiceIpList,omitempty" xml:"ServiceIpList,omitempty" type:"Repeated"`
 	// The status setting of the listening port.
 	//
@@ -162,6 +172,10 @@ func (s *UpdateHoneypotProbeBindRequest) GetPorts() *string {
 
 func (s *UpdateHoneypotProbeBindRequest) GetProbeId() *string {
 	return s.ProbeId
+}
+
+func (s *UpdateHoneypotProbeBindRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *UpdateHoneypotProbeBindRequest) GetServiceIpList() []*string {
@@ -222,6 +236,11 @@ func (s *UpdateHoneypotProbeBindRequest) SetProbeId(v string) *UpdateHoneypotPro
 	return s
 }
 
+func (s *UpdateHoneypotProbeBindRequest) SetResourceDirectoryAccountId(v int64) *UpdateHoneypotProbeBindRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
+}
+
 func (s *UpdateHoneypotProbeBindRequest) SetServiceIpList(v []*string) *UpdateHoneypotProbeBindRequest {
 	s.ServiceIpList = v
 	return s
@@ -256,7 +275,7 @@ type UpdateHoneypotProbeBindRequestBindPortList struct {
 	//
 	// false
 	BindPort *bool `json:"BindPort,omitempty" xml:"BindPort,omitempty"`
-	// The ending listening port of the probe.
+	// The end listening port of the probe.
 	//
 	// example:
 	//
@@ -288,7 +307,7 @@ type UpdateHoneypotProbeBindRequestBindPortList struct {
 	//
 	// tcp
 	Proto *string `json:"Proto,omitempty" xml:"Proto,omitempty"`
-	// The starting listening port of the probe.
+	// The start listening port of the probe.
 	//
 	// example:
 	//

@@ -30,7 +30,7 @@ type iDescribeTraceInfoNodeRequest interface {
 }
 
 type DescribeTraceInfoNodeRequest struct {
-	// The event name.
+	// The name of the event.
 	//
 	// > For more information about how to obtain this parameter, see [DescribeSuspEvents](~~DescribeSuspEvents~~).
 	//
@@ -38,7 +38,7 @@ type DescribeTraceInfoNodeRequest struct {
 	//
 	// WEBSHELL
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// The source identifier of the request. The value is fixed as sas.
+	// The identifier of the request source. Set the value to sas.
 	//
 	// This parameter is required.
 	//
@@ -46,13 +46,13 @@ type DescribeTraceInfoNodeRequest struct {
 	//
 	// sas
 	From *string `json:"From,omitempty" xml:"From,omitempty"`
-	// The time when the event was first detected. The value is a UNIX timestamp in milliseconds.
+	// The time when the event was first detected. The value is a UNIX timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1635978934000
 	IncidentTime *int64 `json:"IncidentTime,omitempty" xml:"IncidentTime,omitempty"`
-	// Specifies the language for the request and response messages. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -61,17 +61,22 @@ type DescribeTraceInfoNodeRequest struct {
 	// example:
 	//
 	// zh
-	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member account (Alibaba Cloud account) in the resource directory.
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
 	//
 	// example:
 	//
 	// 127.0.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The vertex type. You can obtain the value by calling the [DescribeTraceInfoDetail](~~DescribeTraceInfoDetail~~) operation. Valid values:
-	//
-	// - **SAS_ASSET**: server asset. In this case, VertexId is the server UUID, which you can obtain by calling the DescribeCloudCenterInstances operation. If no security events exist in the account, you can also use this operation to obtain the VertexId.
+	// The vertex type. You can obtain the value by calling the [DescribeTraceInfoDetail](~~DescribeTraceInfoDetail~~) operation. Valid values include **SAS_ASSET**: server asset. In this case, VertexId is the UUID of the server, which can be obtained by calling the DescribeCloudCenterInstances operation. If no security events exist in the account, you can obtain VertexId by calling the DescribeCloudCenterInstances operation.
 	//
 	// This parameter is required.
 	//
@@ -89,7 +94,7 @@ type DescribeTraceInfoNodeRequest struct {
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
 	// The vertex ID.
 	//
-	// If Type is set to SAS_ASSET, specify the server UUID and ensure that it is consistent with the Uuid parameter.
+	// If Type is set to SAS_ASSET, specify the UUID of the server and ensure that it is consistent with the Uuid parameter.
 	//
 	// This parameter is required.
 	//

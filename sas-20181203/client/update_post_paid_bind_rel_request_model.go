@@ -21,6 +21,8 @@ type iUpdatePostPaidBindRelRequest interface {
 	GetDryRun() *bool
 	SetProductCode(v string) *UpdatePostPaidBindRelRequest
 	GetProductCode() *string
+	SetResourceDirectoryAccountId(v int64) *UpdatePostPaidBindRelRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUpdateIfNecessary(v bool) *UpdatePostPaidBindRelRequest
 	GetUpdateIfNecessary() *bool
 }
@@ -28,15 +30,15 @@ type iUpdatePostPaidBindRelRequest interface {
 type UpdatePostPaidBindRelRequest struct {
 	// Specifies whether to enable automatic binding for newly added assets. Valid values:
 	//
-	// - **0**: Disable.
+	// - **0**: Disabled.
 	//
-	// - **1**: Enable.
+	// - **1**: Enabled.
 	//
 	// example:
 	//
 	// 1
 	AutoBind *int32 `json:"AutoBind,omitempty" xml:"AutoBind,omitempty"`
-	// Specifies the protection edition to automatically bind to newly added assets. Valid values:
+	// The edition to automatically bind to newly added assets. Valid values:
 	//
 	// - **1**: Free Edition
 	//
@@ -52,17 +54,23 @@ type UpdatePostPaidBindRelRequest struct {
 	//
 	// 3
 	AutoBindVersion *int32 `json:"AutoBindVersion,omitempty" xml:"AutoBindVersion,omitempty"`
-	// Specifies the action parameters for the binding operation.
+	// The action parameters for binding.
 	BindAction []*UpdatePostPaidBindRelRequestBindAction `json:"BindAction,omitempty" xml:"BindAction,omitempty" type:"Repeated"`
-	// The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
 	// 02fb3da4-130e-11e9-8e44-0016e04115b
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to perform a dry run on the request. true: performs a dry run and does not perform the actual operation. false: performs the actual operation. Default value: false.
+	// Specifies whether to perform a dry run on the request. Valid values:
+	//
+	// - true: performs a dry run only and does not perform the actual operation.
+	//
+	// - false: performs the actual operation.
+	//
+	// Default value: false.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// Specifies the abbreviated name of the cloud service. Valid values:
+	// The abbreviation of the cloud service. Valid values:
 	//
 	// - **sas**: Security Center
 	//
@@ -70,6 +78,14 @@ type UpdatePostPaidBindRelRequest struct {
 	//
 	// sas
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
+	// The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Specifies whether to forcibly upgrade the edition.
 	//
 	// example:
@@ -110,6 +126,10 @@ func (s *UpdatePostPaidBindRelRequest) GetProductCode() *string {
 	return s.ProductCode
 }
 
+func (s *UpdatePostPaidBindRelRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdatePostPaidBindRelRequest) GetUpdateIfNecessary() *bool {
 	return s.UpdateIfNecessary
 }
@@ -144,6 +164,11 @@ func (s *UpdatePostPaidBindRelRequest) SetProductCode(v string) *UpdatePostPaidB
 	return s
 }
 
+func (s *UpdatePostPaidBindRelRequest) SetResourceDirectoryAccountId(v int64) *UpdatePostPaidBindRelRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
+}
+
 func (s *UpdatePostPaidBindRelRequest) SetUpdateIfNecessary(v bool) *UpdatePostPaidBindRelRequest {
 	s.UpdateIfNecessary = &v
 	return s
@@ -173,15 +198,15 @@ type UpdatePostPaidBindRelRequestBindAction struct {
 	//
 	// true
 	BindAll *bool `json:"BindAll,omitempty" xml:"BindAll,omitempty"`
-	// Specifies the type of free quota used for the binding action.
+	// The type of free quota used for the binding action.
 	//
 	// example:
 	//
 	// freeEnterprise
 	FreeType *string `json:"FreeType,omitempty" xml:"FreeType,omitempty"`
-	// Specifies the list of server UUIDs.
+	// The list of server UUIDs.
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`
-	// Specifies the Security Center protection edition to bind. Valid values:
+	// The Security Center protection edition to bind. Valid values:
 	//
 	// - **1**: Free Edition
 	//

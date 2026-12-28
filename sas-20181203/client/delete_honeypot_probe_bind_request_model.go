@@ -26,22 +26,30 @@ type DeleteHoneypotProbeBindRequest struct {
 	//
 	// aa20815f-f0f3-4e3b-8e13-55771742****
 	BindId *string `json:"BindId,omitempty" xml:"BindId,omitempty"`
-	// Specifies the language of the request and response messages. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The probe ID. >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+	// The probe ID.
+	//
+	// You can invoke the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+	//
+	// Note: This parameter is required. If you do not specify this parameter, the API returns an InvalidParam fault (HTTP 400) with the error message "The parameter probeId should not be null".
 	//
 	// example:
 	//
 	// aa234650-cfcf-4e25-b61f-c58f603f****
 	ProbeId *string `json:"ProbeId,omitempty" xml:"ProbeId,omitempty"`
+	// The ID of the member accounts of the resource folder (Alibaba Cloud account).
+	//
+	// You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

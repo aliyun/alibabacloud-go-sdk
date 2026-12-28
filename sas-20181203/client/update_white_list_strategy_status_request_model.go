@@ -11,6 +11,8 @@ type iUpdateWhiteListStrategyStatusRequest interface {
 	GoString() string
 	SetLang(v string) *UpdateWhiteListStrategyStatusRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateWhiteListStrategyStatusRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *UpdateWhiteListStrategyStatusRequest
 	GetSourceIp() *string
 	SetStatus(v int32) *UpdateWhiteListStrategyStatusRequest
@@ -20,7 +22,7 @@ type iUpdateWhiteListStrategyStatusRequest interface {
 }
 
 type UpdateWhiteListStrategyStatusRequest struct {
-	// The language of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language for the request and response messages. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -30,6 +32,14 @@ type UpdateWhiteListStrategyStatusRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
 	//
 	// example:
@@ -38,15 +48,15 @@ type UpdateWhiteListStrategyStatusRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// The status of the policy. Valid values:
 	//
-	// - **0**: deleted
+	// - **0**: Deleted
 	//
-	// - **1**: learning
+	// - **1**: Learning
 	//
-	// - **2**: paused
+	// - **2**: Paused
 	//
-	// - **3**: learning completed
+	// - **3**: Learning completed
 	//
-	// - **4**: effective
+	// - **4**: Effective
 	//
 	// > - You can change the status from **Learning*	- only to **Paused**.
 	//
@@ -60,9 +70,9 @@ type UpdateWhiteListStrategyStatusRequest struct {
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The policy ID.
+	// The IDs of the policies.
 	//
-	// > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the value of this parameter.
+	// > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to query the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -84,6 +94,10 @@ func (s *UpdateWhiteListStrategyStatusRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *UpdateWhiteListStrategyStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateWhiteListStrategyStatusRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -98,6 +112,11 @@ func (s *UpdateWhiteListStrategyStatusRequest) GetStrategyIds() *string {
 
 func (s *UpdateWhiteListStrategyStatusRequest) SetLang(v string) *UpdateWhiteListStrategyStatusRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *UpdateWhiteListStrategyStatusRequest) SetResourceDirectoryAccountId(v int64) *UpdateWhiteListStrategyStatusRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

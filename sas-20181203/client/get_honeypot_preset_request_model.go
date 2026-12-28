@@ -20,7 +20,7 @@ type iGetHoneypotPresetRequest interface {
 type GetHoneypotPresetRequest struct {
 	// The unique ID of the honeypot template.
 	//
-	// You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain this parameter.
+	// >You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type GetHoneypotPresetRequest struct {
 	//
 	// 207ca117-44b9-495d-84e7-50289b4cxxxx
 	HoneypotPresetId *string `json:"HoneypotPresetId,omitempty" xml:"HoneypotPresetId,omitempty"`
-	// The language of the request and response messages. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -38,6 +38,10 @@ type GetHoneypotPresetRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

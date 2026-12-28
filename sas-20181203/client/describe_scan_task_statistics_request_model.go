@@ -16,19 +16,26 @@ type iDescribeScanTaskStatisticsRequest interface {
 }
 
 type DescribeScanTaskStatisticsRequest struct {
-	// The severities of the alert events handled by the virus detection task. Separate multiple severities with commas (,). The severities decrease in descending order. Valid values:
+	// The urgency levels of the virus detection alert events to query. Separate multiple urgency levels with commas (,). The urgency levels are listed in descending order. Valid values:
 	//
-	// 	- **serious**
+	// - **serious**: urgent
 	//
-	// 	- **suspicious**
+	// - **suspicious**: suspicious
 	//
-	// 	- **remind**
+	// - **remind**: reminder
 	//
 	// example:
 	//
 	// serious,suspicious,remind
-	Levels                     *string `json:"Levels,omitempty" xml:"Levels,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Levels *string `json:"Levels,omitempty" xml:"Levels,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeScanTaskStatisticsRequest) String() string {

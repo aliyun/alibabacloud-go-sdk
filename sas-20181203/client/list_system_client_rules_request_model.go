@@ -32,7 +32,7 @@ type iListSystemClientRulesRequest interface {
 type ListSystemClientRulesRequest struct {
 	// The rule aggregation ID.
 	AggregationIds []*int32 `json:"AggregationIds,omitempty" xml:"AggregationIds,omitempty" type:"Repeated"`
-	// The page number of the current page in a paging query.
+	// The page number of the current page for paging in a paged query.
 	//
 	// This parameter is required.
 	//
@@ -42,32 +42,39 @@ type ListSystemClientRulesRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// Specifies whether to query only container images. Valid values:
 	//
-	// - **0**: No.
+	// - **0**: No
 	//
-	// - **1**: Yes.
+	// - **1**: Yes
 	//
 	// example:
 	//
 	// 1
 	IsContainer *int32 `json:"IsContainer,omitempty" xml:"IsContainer,omitempty"`
-	// Specifies the language type for requests and responses. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries per page in a paging query.
+	// The maximum number of entries to return on each page for paging in a paged query.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The name of the system rule.
 	//
@@ -79,11 +86,11 @@ type ListSystemClientRulesRequest struct {
 	RuleTypes []*int32 `json:"RuleTypes,omitempty" xml:"RuleTypes,omitempty" type:"Repeated"`
 	// The type of the operating system. Valid values:
 	//
-	// - **2**: Windows.
+	// - **2**: Windows
 	//
-	// - **1**: Linux.
+	// - **1**: Linux
 	//
-	// - **0**: All.
+	// - **0**: All
 	//
 	// example:
 	//

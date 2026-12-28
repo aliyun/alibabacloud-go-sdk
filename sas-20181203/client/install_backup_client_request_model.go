@@ -20,11 +20,11 @@ type iInstallBackupClientRequest interface {
 }
 
 type InstallBackupClientRequest struct {
-	// The version of the mitigation policies. Valid values:
+	// The version of the protection policy. Valid values:
 	//
-	// - **1.0.0**: Version 1.0.0.
+	// - **1.0.0**: Protection policy version 1.0.0.
 	//
-	// - **2.0.0**: Version 2.0.0.
+	// - **2.0.0**: Protection policy version 2.0.0.
 	//
 	// This parameter is required.
 	//
@@ -32,11 +32,15 @@ type InstallBackupClientRequest struct {
 	//
 	// 2.0.0
 	PolicyVersion *string `json:"PolicyVersion,omitempty" xml:"PolicyVersion,omitempty"`
+	// The ID of the member account in the resource folder (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The UUID of the server on which to install the anti-ransomware client.
+	// The UUID of the server on which you want to install the anti-ransomware client.
 	//
 	// > > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this value. UuidList and Uuid cannot both be empty.
 	//
@@ -44,9 +48,9 @@ type InstallBackupClientRequest struct {
 	//
 	// inet-617eddab-7df4-4a51-b217-a3f59194****
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
-	// The UUIDs of the servers to be protected.
+	// The list of UUIDs of the servers that require protection.
 	//
-	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+	// > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
 	//
 	// example:
 	//

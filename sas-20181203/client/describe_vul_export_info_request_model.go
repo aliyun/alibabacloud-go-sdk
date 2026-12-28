@@ -24,11 +24,13 @@ type DescribeVulExportInfoRequest struct {
 	//
 	// 14356
 	ExportId *int64 `json:"ExportId,omitempty" xml:"ExportId,omitempty"`
-	// The ID of the resource directory account.
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
 	//
 	// example:
 	//
-	// 1
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 

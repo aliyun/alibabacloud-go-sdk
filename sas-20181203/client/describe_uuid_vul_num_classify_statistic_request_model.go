@@ -30,11 +30,15 @@ type DescribeUuidVulNumClassifyStatisticRequest struct {
 	//
 	// true
 	ImageVul *bool `json:"ImageVul,omitempty" xml:"ImageVul,omitempty"`
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The unique identifier of the asset. If ImageVul is false, specify the server UUID. If ImageVul is true, specify the image ID. Separate multiple values with commas (,).
+	// The unique identifiers of the assets. If ImageVul is set to false, specify the UUIDs of the servers. If ImageVul is set to true, specify the image IDs. Separate multiple values with commas (,).
 	//
 	// This parameter is required.
 	//

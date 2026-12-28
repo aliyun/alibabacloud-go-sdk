@@ -40,14 +40,21 @@ type ModifyContainerPluginRuleRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The action mode of the rule. Valid values:
 	//
-	// - **1**: alert
+	// - **1**: Alert
 	//
-	// - **2**: block
+	// - **2**: Block
 	//
 	// example:
 	//
 	// 1
-	Mode                       *int32 `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	Mode *int32 `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule ID.
 	//
@@ -67,9 +74,9 @@ type ModifyContainerPluginRuleRequest struct {
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
 	// The rule type. Valid values:
 	//
-	// - **0**: custom
+	// - **0**: Custom
 	//
-	// - **1**: built-in
+	// - **1**: Built-in
 	//
 	// example:
 	//

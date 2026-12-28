@@ -23,12 +23,14 @@ type iQueryGroupedSecurityEventMarkMissListRequest interface {
 	GetPageSize() *int32
 	SetRemark(v string) *QueryGroupedSecurityEventMarkMissListRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *QueryGroupedSecurityEventMarkMissListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *QueryGroupedSecurityEventMarkMissListRequest
 	GetSourceIp() *string
 }
 
 type QueryGroupedSecurityEventMarkMissListRequest struct {
-	// The number of the page to return. Default value: **1**.
+	// The page number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
@@ -36,56 +38,64 @@ type QueryGroupedSecurityEventMarkMissListRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The handling method. Valid values:
 	//
-	// 	- **1**: Automatically Added to Whitelist
+	// - **1**: automatic whitelisting
 	//
-	// 	- **2**: Defense Without Notification
+	// - **2**: defense only without notification
 	//
 	// example:
 	//
 	// 1
 	DisposalWay *string `json:"DisposalWay,omitempty" xml:"DisposalWay,omitempty"`
-	// The name of the alert event. The value indicates a subtype.
+	// The name of the alert event (subtype).
 	//
 	// example:
 	//
 	// Login with unusual location
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// The ID of the request source. Set the value to sas.
+	// The source of the request. Set the value to sas.
 	//
 	// example:
 	//
 	// sas
 	From *string `json:"From,omitempty" xml:"From,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of entries to return on each page. Default value: **20**.
+	// The number of whitelist rules to return on each page during paging. Default value: **20**, which indicates that 20 whitelist rules are displayed on each page in a paged query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The condition that is used to query alert events by asset. You can specify a value of the following types:
+	// The asset search criterion. Valid values:
 	//
-	// 	- The IP address of the asset.
+	// - asset IP address
 	//
-	// 	- The public IP address of the asset.
+	// - public IP address
 	//
-	// 	- The private IP address of the asset.
+	// - internal IP address
 	//
-	// 	- The name of the asset.
+	// - asset name
 	//
 	// example:
 	//
 	// 222.185.XX.XX
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request.
 	//
 	// example:
@@ -130,6 +140,10 @@ func (s *QueryGroupedSecurityEventMarkMissListRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *QueryGroupedSecurityEventMarkMissListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *QueryGroupedSecurityEventMarkMissListRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -166,6 +180,11 @@ func (s *QueryGroupedSecurityEventMarkMissListRequest) SetPageSize(v int32) *Que
 
 func (s *QueryGroupedSecurityEventMarkMissListRequest) SetRemark(v string) *QueryGroupedSecurityEventMarkMissListRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *QueryGroupedSecurityEventMarkMissListRequest) SetResourceDirectoryAccountId(v int64) *QueryGroupedSecurityEventMarkMissListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

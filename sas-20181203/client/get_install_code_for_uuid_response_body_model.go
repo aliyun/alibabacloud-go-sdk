@@ -24,7 +24,7 @@ type iGetInstallCodeForUuidResponseBody interface {
 }
 
 type GetInstallCodeForUuidResponseBody struct {
-	// The status code of the operation.
+	// The status code returned by the API.
 	//
 	// example:
 	//
@@ -50,11 +50,11 @@ type GetInstallCodeForUuidResponseBody struct {
 	//
 	// 7532B7EE-7CE7-5F4D-BF04-B12447DDCAE1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status of the returned query result. Valid values:
+	// The status of the query result. Valid values:
 	//
-	// - **true**: The query was successful.
+	// - **true**: The query is successful.
 	//
-	// - **false**: The query failed.
+	// - **false**: The query fails.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *GetInstallCodeForUuidResponseBody) Validate() error {
 }
 
 type GetInstallCodeForUuidResponseBodyInstallCode struct {
-	// The verification code for manually installing the Security Center client.
+	// The verification code used to manually install the Security Center client.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ type GetInstallCodeForUuidResponseBodyInstallCode struct {
 	CaptchaCode *string `json:"CaptchaCode,omitempty" xml:"CaptchaCode,omitempty"`
 	// The expiration date of the installation verification code. The value is a 13-digit timestamp.
 	//
-	// > The installation verification code can only be used within its validity period. Expired verification codes cannot be used.
+	// > The installation verification code can be used only within its validity period. An expired installation verification code cannot be used.
 	//
 	// example:
 	//

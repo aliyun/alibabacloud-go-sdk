@@ -19,6 +19,8 @@ type iUpdateHoneypotProbeRequest interface {
 	GetPing() *bool
 	SetProbeId(v string) *UpdateHoneypotProbeRequest
 	GetProbeId() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateHoneypotProbeRequest
+	GetResourceDirectoryAccountId() *int64
 	SetServiceIpList(v []*string) *UpdateHoneypotProbeRequest
 	GetServiceIpList() []*string
 }
@@ -30,7 +32,7 @@ type UpdateHoneypotProbeRequest struct {
 	//
 	// false
 	Arp *bool `json:"Arp,omitempty" xml:"Arp,omitempty"`
-	// The probe name.
+	// The name of the probe.
 	//
 	// example:
 	//
@@ -52,9 +54,9 @@ type UpdateHoneypotProbeRequest struct {
 	//
 	// true
 	Ping *bool `json:"Ping,omitempty" xml:"Ping,omitempty"`
-	// The probe ID.
+	// The ID of the probe.
 	//
-	// >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+	// > Call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -62,6 +64,14 @@ type UpdateHoneypotProbeRequest struct {
 	//
 	// bbe7e382-956f-473e-beed-bc73a258****
 	ProbeId *string `json:"ProbeId,omitempty" xml:"ProbeId,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of listening IP addresses.
 	ServiceIpList []*string `json:"ServiceIpList,omitempty" xml:"ServiceIpList,omitempty" type:"Repeated"`
 }
@@ -94,6 +104,10 @@ func (s *UpdateHoneypotProbeRequest) GetProbeId() *string {
 	return s.ProbeId
 }
 
+func (s *UpdateHoneypotProbeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateHoneypotProbeRequest) GetServiceIpList() []*string {
 	return s.ServiceIpList
 }
@@ -120,6 +134,11 @@ func (s *UpdateHoneypotProbeRequest) SetPing(v bool) *UpdateHoneypotProbeRequest
 
 func (s *UpdateHoneypotProbeRequest) SetProbeId(v string) *UpdateHoneypotProbeRequest {
 	s.ProbeId = &v
+	return s
+}
+
+func (s *UpdateHoneypotProbeRequest) SetResourceDirectoryAccountId(v int64) *UpdateHoneypotProbeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

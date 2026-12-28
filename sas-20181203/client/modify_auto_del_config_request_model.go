@@ -14,15 +14,13 @@ type iModifyAutoDelConfigRequest interface {
 }
 
 type ModifyAutoDelConfigRequest struct {
-	// The automatic deletion time for expired vulnerabilities. Valid values:
+	// Sets the automatic deletion time for invalid vulnerabilities. Valid values:
 	//
-	// - 7
+	// - 7 days
 	//
-	// - 30
+	// - 30 days
 	//
-	// - 90
-	//
-	// Unit: days.
+	// - 90 days
 	//
 	// example:
 	//

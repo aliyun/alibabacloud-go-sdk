@@ -42,7 +42,7 @@ type iModifyCloudVendorAccountAKRequest interface {
 }
 
 type ModifyCloudVendorAccountAKRequest struct {
-	// The unique ID of the AccessKey (AK).
+	// The unique ID of the AK.
 	//
 	// >You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain this parameter.
 	//
@@ -54,7 +54,7 @@ type ModifyCloudVendorAccountAKRequest struct {
 	AuthIds *string `json:"AuthIds,omitempty" xml:"AuthIds,omitempty"`
 	// The list of codes for the modules associated with the AK. Valid values:
 	//
-	// - **HOST**: hosts
+	// - **HOST**: host
 	//
 	// - **CSPM**: cloud product configuration check
 	//
@@ -78,7 +78,7 @@ type ModifyCloudVendorAccountAKRequest struct {
 	//
 	// - **global**: global
 	//
-	// - **europe**: HUAWEI CLOUD Europe site
+	// - **europe**: Huawei Cloud Europe site
 	//
 	// > This parameter is valid and required only when **Vendor*	- is set to **HUAWEICLOUD**, **Azure**, **AWS**, **VOLCENGINE**, **KingsoftCloud**, **UCloud**, **BaiduCloud**, or **OracleCloud**. For **KingsoftCloud*	- and **BaiduCloud**, this parameter is fixed to **china**. For **OracleCloud**, this parameter is fixed to **global**.
 	//
@@ -88,15 +88,13 @@ type ModifyCloudVendorAccountAKRequest struct {
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
 	// The extended information.
 	//
-	// > This parameter is used to record the extended information of different vendors.
-	//
-	// Google Cloud is connected through a service account. ExtendInfo stores the JSON-formatted service key file, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. If the vendor is **OracleCloud**, this parameter contains the **fingerprint*	- key, which indicates the fingerprint.
+	// > This parameter is used to record the extended information of different vendors. Google Cloud is accessed through a service account. ExtendInfo stores the JSON-formatted service key file, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. If the vendor is **OracleCloud**, this parameter contains the **fingerprint*	- key, which indicates the fingerprint.
 	//
 	// example:
 	//
 	// {\"product\":\"webFirewall\",\"remark\":\"remark\"}
 	ExtendInfo *string `json:"ExtendInfo,omitempty" xml:"ExtendInfo,omitempty"`
-	// The language of the request and response. Default value: **zh**. Valid values:
+	// The language type of the request and response messages. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -110,6 +108,10 @@ type ModifyCloudVendorAccountAKRequest struct {
 	//
 	// >You can call the [ListCloudVendorRegions](~~ListCloudVendorRegions~~) operation to obtain this parameter.
 	Regions []*string `json:"Regions,omitempty" xml:"Regions,omitempty" type:"Repeated"`
+	// The member accounts ID in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
@@ -118,45 +120,45 @@ type ModifyCloudVendorAccountAKRequest struct {
 	//
 	// - If AkType is set to primary:
 	//
-	// - - **Tencent**: the AccessKey ID of the primary account
+	//   - **Tencent**: the AccessKey ID of the primary account
 	//
-	// - - **HUAWEICLOUD**: the AccessKey ID of the primary account
+	//   - **HUAWEICLOUD**: the AccessKey ID of the primary account
 	//
-	// - - **Azure**: the client ID
+	//   - **Azure**: the client ID
 	//
-	// - - **AWS**: the AccessKey ID of the primary account
+	//   - **AWS**: the AccessKey ID of the primary account
 	//
-	// - - **VOLCENGINE**: the AccessKey ID of the primary account
+	//   - **VOLCENGINE**: the AccessKey ID of the primary account
 	//
-	// - - **KingsoftCloud**: the AccessKey ID of the primary account
+	//   - **KingsoftCloud**: the AccessKey ID of the primary account
 	//
-	// - - **UCloud**: the AccessKey ID of the primary account
+	//   - **UCloud**: the AccessKey ID of the primary account
 	//
 	// - If AkType is set to sub:
 	//
-	// - - **Tencent**: the AccessKey ID of the sub-account
+	//   - **Tencent**: the AccessKey ID of the sub-account
 	//
-	// - - **HUAWEICLOUD**: the AccessKey ID of the sub-account
+	//   - **HUAWEICLOUD**: the AccessKey ID of the sub-account
 	//
-	// - - **Azure**: the client ID
+	//   - **Azure**: the client ID
 	//
-	// - - **AWS**: the AccessKey ID of the sub-account
+	//   - **AWS**: the AccessKey ID of the sub-account
 	//
-	// - - **VOLCENGINE**: the AccessKey ID of the sub-account
+	//   - **VOLCENGINE**: the AccessKey ID of the sub-account
 	//
-	// - - **google**: the private_key_id
+	//   - **google**: the private key ID
 	//
-	// - - **OracleCloud**: the OCID of the sub-account
+	//   - **OracleCloud**: the OCID of the sub-user
 	//
-	// - - **BaiduCloud**: the AccessKey ID of the sub-account
+	//   - **BaiduCloud**: the AccessKey ID of the sub-account
 	//
-	// - - **KingsoftCloud**: the AccessKey ID of the sub-account
+	//   - **KingsoftCloud**: the AccessKey ID of the sub-account
 	//
-	// - - **UCloud**: the AccessKey ID of the sub-account
+	//   - **UCloud**: the AccessKey ID of the sub-account
 	//
-	// - - **StateCloud**: the AccessKey ID of the sub-account
+	//   - **StateCloud**: the AccessKey ID of the sub-account
 	//
-	// >If AkType is set to **primary**, this value is the SecretID of the primary account for the third-party cloud. If AkType is set to **sub**, this value is the AccessKey ID of the sub-account for the third-party cloud. For **Azure**, this value is not differentiated and is the **appId*	- of the authentication information. Google Cloud is connected through a service account, and AkType defaults to **sub**. This value is obtained from the private_key_id property in the JSON-formatted service key file. If the vendor is **OracleCloud**, this value is the OCID of the sub-account.
+	// >If AkType is set to **primary**, this value is the SecretID of the primary account on the third-party cloud. If AkType is set to **sub**, this value is the AccessKey ID of the sub-account on the third-party cloud. For **Azure**, this value is not distinguished and is the **appId*	- of the authentication information. Google Cloud is accessed through a service account, and AkType defaults to **sub**. This value is obtained from the private_key_id property in the JSON-formatted service key file. If the vendor is **OracleCloud**, this value is the OCID of the sub-user.
 	//
 	// example:
 	//
@@ -166,43 +168,43 @@ type ModifyCloudVendorAccountAKRequest struct {
 	//
 	// - If AkType is set to primary:
 	//
-	// - - **Tencent**: the SecretAccessKey of the primary account
+	//   - **Tencent**: the secret access key of the primary account
 	//
-	// - - **HUAWEICLOUD**: the SecretAccessKey of the primary account
+	//   - **HUAWEICLOUD**: the secret access key of the primary account
 	//
-	// - - **Azure**: the client secret
+	//   - **Azure**: the client secret
 	//
-	// - - **AWS**: the SecretAccessKey of the primary account
+	//   - **AWS**: the secret access key of the primary account
 	//
-	// - - **VOLCENGINE**: the SecretAccessKey of the primary account
+	//   - **VOLCENGINE**: the secret access key of the primary account
 	//
-	// - - **KingsoftCloud**: the SecretAccessKey of the primary account
+	//   - **KingsoftCloud**: the secret access key of the primary account
 	//
-	// - - **UCloud**: the SecretAccessKey of the primary account
+	//   - **UCloud**: the secret access key of the primary account
 	//
 	// - If AkType is set to sub:
 	//
-	// - - **Tencent**: the SecretAccessKey of the sub-account
+	//   - **Tencent**: the secret access key of the sub-account
 	//
-	// - - **HUAWEICLOUD**: the SecretAccessKey of the sub-account
+	//   - **HUAWEICLOUD**: the secret access key of the sub-account
 	//
-	// - - **Azure**: the client secret
+	//   - **Azure**: the client secret
 	//
-	// - - **AWS**: the SecretAccessKey of the sub-account
+	//   - **AWS**: the secret access key of the sub-account
 	//
-	// - - **google**: the private_key
+	//   - **google**: the private key
 	//
-	// - - **OracleCloud**: the private_key of the sub-account
+	//   - **OracleCloud**: the private key of the sub-user
 	//
-	// - - **BaiduCloud**: the SecretAccessKey of the sub-account
+	//   - **BaiduCloud**: the secret access key of the sub-account
 	//
-	// - - **KingsoftCloud**: the SecretAccessKey of the sub-account
+	//   - **KingsoftCloud**: the secret access key of the sub-account
 	//
-	// - - **UCloud**: the SecretAccessKey of the sub-account
+	//   - **UCloud**: the secret access key of the sub-account
 	//
-	// - - **StateCloud**: the SecretAccessKey of the sub-account
+	//   - **StateCloud**: the secret access key of the sub-account
 	//
-	// >If AkType is set to **primary**, this value is the Secret Access Key of the primary account for the third-party cloud. If AkType is set to **sub**, this value is the Secret Access Key of the sub-account for the third-party cloud. For **Azure**, this value is not differentiated and is the **password*	- of the authentication information. Google Cloud is connected through a service account, and AkType defaults to **sub**. This value is obtained from the private_key property in the JSON-formatted service key file. For **OracleCloud**, this value is obtained from the content of the corresponding private key file.
+	// >If AkType is set to **primary**, this value is the secret access key of the primary account on the third-party cloud. If AkType is set to **sub**, this value is the secret access key of the sub-account on the third-party cloud. For **Azure**, this value is not distinguished and is the **password*	- of the authentication information. Google Cloud is accessed through a service account, and AkType defaults to **sub**. This value is obtained from the private_key property in the JSON-formatted service key file. For **OracleCloud**, this value is the content of the corresponding private key file.
 	//
 	// example:
 	//
@@ -220,7 +222,7 @@ type ModifyCloudVendorAccountAKRequest struct {
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The list of subscription IDs.
 	//
-	// > This parameter is no longer valid.
+	// > **[Deprecated]*	- This parameter is no longer valid.
 	SubscriptionIds []*string `json:"SubscriptionIds,omitempty" xml:"SubscriptionIds,omitempty" type:"Repeated"`
 	// The tenant ID.
 	//

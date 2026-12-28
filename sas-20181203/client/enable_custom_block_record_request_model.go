@@ -20,7 +20,7 @@ type iEnableCustomBlockRecordRequest interface {
 }
 
 type EnableCustomBlockRecordRequest struct {
-  // The IP address blocked to prevent brute-force attacks.
+  // The IP address for preventing brute-force attacks.
   // 
   // This parameter is required.
   // 
@@ -28,11 +28,11 @@ type EnableCustomBlockRecordRequest struct {
   // 
   // 43.248.XX.XX
   BlockIp *string `json:"BlockIp,omitempty" xml:"BlockIp,omitempty"`
-  // The direction of the blocked IP address in the server brute-force attacks blocking policy. Valid values:
+  // The direction in which IP addresses are blocked by the server brute-force attacks blocking policy. Valid values:
   // 
-  // - **in**: Inbound.
+  // - **in**: inbound
   // 
-  // - **out**: Outbound.
+  // - **out**: outbound
   // 
   // This parameter is required.
   // 
@@ -40,6 +40,13 @@ type EnableCustomBlockRecordRequest struct {
   // 
   // in
   Bound *string `json:"Bound,omitempty" xml:"Bound,omitempty"`
+  // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+  // 
+  // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+  // 
+  // example:
+  // 
+  // 127608589417****
   ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
   ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 }

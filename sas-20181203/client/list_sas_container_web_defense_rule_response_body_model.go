@@ -84,7 +84,7 @@ func (s *ListSasContainerWebDefenseRuleResponseBody) Validate() error {
 }
 
 type ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleList struct {
-	// The user ID.
+	// The ID of the user.
 	//
 	// example:
 	//

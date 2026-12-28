@@ -14,7 +14,7 @@ type iDescribeConcernNecessityRequest interface {
 }
 
 type DescribeConcernNecessityRequest struct {
-	// The language type of the request and response messages. Valid values:
+	// The language of the request and response messages. Valid values:
 	//
 	// - **zh**: Chinese.
 	//

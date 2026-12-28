@@ -20,6 +20,10 @@ type GetModuleConfigStatusRequest struct {
 	//
 	// This parameter is required.
 	ModuleNames []*string `json:"ModuleNames,omitempty" xml:"ModuleNames,omitempty" type:"Repeated"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// >Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

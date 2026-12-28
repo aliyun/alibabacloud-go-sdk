@@ -28,25 +28,25 @@ type SetImageSensitiveFileStatusResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned data.
+	// The response data.
 	Data *SetImageSensitiveFileStatusResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message.
+	// The message returned for the request.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 20456DD5-5CBF-5015-9173-12CA4246****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Specifies whether the call was successful. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The call was successful.
 	//
-	// 	- **false**
+	// - **false**: The call failed.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *SetImageSensitiveFileStatusResponseBody) Validate() error {
 }
 
 type SetImageSensitiveFileStatusResponseBodyData struct {
-	// The primary key ID of the database.
+	// The database primary key ID.
 	//
 	// example:
 	//

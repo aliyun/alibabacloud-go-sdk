@@ -30,9 +30,9 @@ type iDescribePropertyScaProcessDetailRequest interface {
 type DescribePropertyScaProcessDetailRequest struct {
 	// The type of the application process. Default value: **java**. Valid values:
 	//
-	// - **java**: Java process
+	// - **java**: java process
 	//
-	// - **php**: PHP process
+	// - **php**: php process
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type DescribePropertyScaProcessDetailRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 10. If this parameter is left empty, 10 entries are returned by default.
+	// The maximum number of entries to return on each page during paging in a paged query. Default value: 10. If the PageSize parameter is left empty, 10 entries are returned by default.
 	//
 	// > Specify a value for this parameter.
 	//
@@ -73,8 +73,15 @@ type DescribePropertyScaProcessDetailRequest struct {
 	// example:
 	//
 	// 10.167.XX.XX
-	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The UUID of the server.
 	//
 	// >- You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.

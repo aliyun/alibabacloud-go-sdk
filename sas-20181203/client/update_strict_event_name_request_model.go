@@ -20,23 +20,23 @@ type iUpdateStrictEventNameRequest interface {
 }
 
 type UpdateStrictEventNameRequest struct {
-	// The list of strict mode alerts to be updated. This is a full list. Strict mode alerts not included in this list will be subjected to the opposite operation.
+	// The list of strict mode alerts to be modified. This is a full list. Strict mode alerts not included in the list will be subjected to the opposite operation.
 	//
-	// > You can call [DescribeStrictEventName](~~DescribeStrictEventName~~) to obtain the list of all strict mode alerts.
+	// > You can call the [DescribeStrictEventName](~~DescribeStrictEventName~~) operation to obtain the list of all strict mode alerts.
 	//
 	// > -
 	EventNameList []*string `json:"EventNameList,omitempty" xml:"EventNameList,omitempty" type:"Repeated"`
 	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Specifies the action to perform on the alerts. Valid values:
+	// The action operator for the rule. Valid values:
 	//
 	// - *on*: enables alerts.
 	//
@@ -48,6 +48,10 @@ type UpdateStrictEventNameRequest struct {
 	//
 	// on
 	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
 	// example:
 	//
 	// 1766185894104675

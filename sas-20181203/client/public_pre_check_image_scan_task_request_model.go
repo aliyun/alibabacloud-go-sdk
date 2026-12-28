@@ -23,6 +23,8 @@ type iPublicPreCheckImageScanTaskRequest interface {
 	GetRepoNames() *string
 	SetRepoNamespaces(v string) *PublicPreCheckImageScanTaskRequest
 	GetRepoNamespaces() *string
+	SetResourceDirectoryAccountId(v int64) *PublicPreCheckImageScanTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *PublicPreCheckImageScanTaskRequest
 	GetSourceIp() *string
 	SetTags(v string) *PublicPreCheckImageScanTaskRequest
@@ -30,61 +32,69 @@ type iPublicPreCheckImageScanTaskRequest interface {
 }
 
 type PublicPreCheckImageScanTaskRequest struct {
-	// The SHA-256 value of the image digest. Separate multiple SHA-256 values with commas (,).
+	// The SHA-256 values of the image digests. Separate multiple SHA-256 values with commas (,).
 	//
 	// example:
 	//
 	// 6a5e103187b31a94592a47a5858617f7****
 	Digests *string `json:"Digests,omitempty" xml:"Digests,omitempty"`
-	// The ID of the Container Registry instance in which the image repository is created. Separate multiple IDs with commas (,).
+	// The IDs of the ACR image repository instances. Separate multiple instance IDs with commas (,).
 	//
 	// example:
 	//
 	// i-uf6j8vq9l4r5ntht****
 	InstanceIds *string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty"`
-	// The region ID of the image. Separate multiple IDs with commas (,).
+	// The region IDs of the images. Separate multiple region IDs with commas (,).
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionIds *string `json:"RegionIds,omitempty" xml:"RegionIds,omitempty"`
-	// The type of the image repository. Separate multiple types with commas (,). Valid values:
+	// The types of image repositories. Separate multiple types with commas (,). Valid values:
 	//
-	// 	- **acr**
+	// - **acr**
 	//
-	// 	- **harbor**
+	// - **harbor**
 	//
-	// 	- **quay**
+	// - **quay**
 	//
 	// example:
 	//
 	// acr
 	RegistryTypes *string `json:"RegistryTypes,omitempty" xml:"RegistryTypes,omitempty"`
-	// The ID of the image repository. Separate multiple IDs with commas (,).
+	// The IDs of the image repositories. Separate multiple image repository IDs with commas (,).
 	//
 	// example:
 	//
 	// crr-vridcl4****
 	RepoIds *string `json:"RepoIds,omitempty" xml:"RepoIds,omitempty"`
-	// The name of the image repository. Separate multiple names with commas (,).
+	// The names of the image repositories. Separate multiple image repository names with commas (,).
 	//
 	// example:
 	//
 	// centos
 	RepoNames *string `json:"RepoNames,omitempty" xml:"RepoNames,omitempty"`
-	// The namespace to which the image repository belongs. Separate multiple namespaces with commas (,).
+	// The namespaces of the image repositories. Separate multiple namespaces with commas (,).
 	//
 	// example:
 	//
 	// hanghai-namespace
 	RepoNamespaces *string `json:"RepoNamespaces,omitempty" xml:"RepoNamespaces,omitempty"`
-	// The source IP address of the request.
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
 	// 192.168.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The tag that is added to the image. Separate multiple tags with commas (,).
+	// The tags of the images. Separate multiple tags with commas (,).
 	//
 	// example:
 	//
@@ -128,6 +138,10 @@ func (s *PublicPreCheckImageScanTaskRequest) GetRepoNamespaces() *string {
 	return s.RepoNamespaces
 }
 
+func (s *PublicPreCheckImageScanTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *PublicPreCheckImageScanTaskRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -168,6 +182,11 @@ func (s *PublicPreCheckImageScanTaskRequest) SetRepoNames(v string) *PublicPreCh
 
 func (s *PublicPreCheckImageScanTaskRequest) SetRepoNamespaces(v string) *PublicPreCheckImageScanTaskRequest {
 	s.RepoNamespaces = &v
+	return s
+}
+
+func (s *PublicPreCheckImageScanTaskRequest) SetResourceDirectoryAccountId(v int64) *PublicPreCheckImageScanTaskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

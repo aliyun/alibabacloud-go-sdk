@@ -14,7 +14,7 @@ type iOperateImageBaselineWhitelistResponseBody interface {
 }
 
 type OperateImageBaselineWhitelistResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

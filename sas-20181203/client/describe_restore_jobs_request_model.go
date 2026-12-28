@@ -30,20 +30,27 @@ type DescribeRestoreJobsRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The identifier of the server on which the anti-ransomware restoration task is executed, such as the IP address or name of the server.
+	// The identifier of the server on which the anti-ransomware restoration task is executed, such as the server IP address or server name.
 	//
 	// example:
 	//
 	// 1.1.XX.XX
 	MachineRemark *string `json:"MachineRemark,omitempty" xml:"MachineRemark,omitempty"`
-	// The number of restoration tasks displayed on each page. Default value: **10**, which indicates that 10 restoration tasks are displayed per page.
+	// The number of restoration tasks to return per page in a paging query. Default value: **10**, which indicates that 10 restoration tasks are displayed on each page.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 10
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The restoration status. Valid values:
 	//
@@ -59,11 +66,11 @@ type DescribeRestoreJobsRequest struct {
 	//
 	// - **PARTIAL_COMPLETE**: The restoration task is partially completed.
 	//
-	// - **CREATED**: The restoration task is created but has not started.
+	// - **CREATED**: The restoration task is created but not started.
 	//
 	// - **EXPIRED**: The restoration task is not updated.
 	//
-	// - **QUEUED**: The restoration task is queued.
+	// - **QUEUED**: The restoration task is queued for startup.
 	//
 	// - **CLIENT_DELETED**: The anti-ransomware client is deleted, and the task failed.
 	//

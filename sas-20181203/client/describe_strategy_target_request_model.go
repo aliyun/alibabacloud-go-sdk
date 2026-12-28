@@ -18,7 +18,7 @@ type iDescribeStrategyTargetRequest interface {
 }
 
 type DescribeStrategyTargetRequest struct {
-	// The ID of the baseline check policy.
+	// The ID of the baseline check policy to query.
 	//
 	// This parameter is required.
 	//
@@ -26,13 +26,13 @@ type DescribeStrategyTargetRequest struct {
 	//
 	// {"strategyId":8167126}
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The source IP address of the request.
+	// The source IP address.
 	//
 	// example:
 	//
 	// 1.2.X.X
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The type of the policy. Set the value to hc_strategy, which indicates baseline check policies.
+	// Specifies the query type. Set this parameter to the fixed value hc_strategy to query baseline policies.
 	//
 	// This parameter is required.
 	//

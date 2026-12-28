@@ -52,7 +52,7 @@ type ListFileProtectClientEventRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The end timestamp.
+	// The end time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type ListFileProtectClientEventRequest struct {
 	//
 	// 120.27.XX.XX
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
-	// The internal IP address.
+	// The private IP address.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type ListFileProtectClientEventRequest struct {
 	//
 	// - **RENAME**: File rename.
 	//
-	// - **CHOWN**: Change of file owner and group.
+	// - **CHOWN**: File owner and group change.
 	//
 	// example:
 	//
@@ -115,9 +115,16 @@ type ListFileProtectClientEventRequest struct {
 	// example:
 	//
 	// c:/windows/system32/i****
-	ProcPath                   *string `json:"ProcPath,omitempty" xml:"ProcPath,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The name of the configured rule.
+	ProcPath *string `json:"ProcPath,omitempty" xml:"ProcPath,omitempty"`
+	// The ID of the member account in the resource folder (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The name of the rule.
 	//
 	// example:
 	//
@@ -129,7 +136,7 @@ type ListFileProtectClientEventRequest struct {
 	//
 	// 1650470399999
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The status of the event. Valid values:
+	// The event status. Valid values:
 	//
 	// - **0**: Unhandled.
 	//

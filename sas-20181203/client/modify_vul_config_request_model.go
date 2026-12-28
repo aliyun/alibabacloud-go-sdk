@@ -20,7 +20,7 @@ type iModifyVulConfigRequest interface {
 }
 
 type ModifyVulConfigRequest struct {
-	// The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
@@ -32,9 +32,9 @@ type ModifyVulConfigRequest struct {
 	//
 	// - **off**: Disables vulnerability detection.
 	//
-	// > If the type is set to real risk, valid values:
+	// > If the type is real risk, valid values:
 	//
-	// > - **real**: Real risk vulnerabilities.
+	// > - **real**: Real-risk vulnerabilities.
 	//
 	// > - **all**: All vulnerabilities.
 	//
@@ -42,23 +42,27 @@ type ModifyVulConfigRequest struct {
 	//
 	// on
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// Specifies whether to perform only a dry run of the request. Valid values: true: performs only a dry run without performing the actual operation. false: performs the actual request. Default value: false.
+	// Specifies whether to perform only a dry run. Valid values:
+	//
+	// - true: Performs only a dry run and does not perform the actual operation.
+	//
+	// - false: Performs the actual operation.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The type of vulnerability to modify. Valid values:
 	//
-	// - **cve**: Linux software vulnerability
+	// - **cve**: Linux vulnerability.
 	//
-	// - **sys**: Windows system vulnerability
+	// - **sys**: Windows vulnerability.
 	//
-	// - **cms**: Web-CMS vulnerability
+	// - **cms**: Web-CMS vulnerability.
 	//
-	// - **emg**: emergency vulnerability
+	// - **emg**: Emergency vulnerability.
 	//
-	// - **app**: application vulnerability
+	// - **app**: Application vulnerability.
 	//
-	// - **yum**: YUM/APT source configuration
+	// - **yum**: YUM/APT source configuration.
 	//
-	// - **scanMode**: real risk
+	// - **scanMode**: Real risk.
 	//
 	// example:
 	//

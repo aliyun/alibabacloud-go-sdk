@@ -11,6 +11,8 @@ type iSaveWhiteListStrategyRequest interface {
 	GoString() string
 	SetLang(v string) *SaveWhiteListStrategyRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *SaveWhiteListStrategyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *SaveWhiteListStrategyRequest
 	GetSourceIp() *string
 	SetStrategyId(v int64) *SaveWhiteListStrategyRequest
@@ -22,31 +24,39 @@ type iSaveWhiteListStrategyRequest interface {
 }
 
 type SaveWhiteListStrategyRequest struct {
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
 	//
 	// example:
 	//
 	// 124.89.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The ID of the application whitelist policy.
+	// The policy ID.
 	//
-	// >  You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to query the ID.
+	// > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to query this parameter.
 	//
 	// example:
 	//
 	// 8494
 	StrategyId *int64 `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
-	// The name of the application whitelist policy.
+	// The policy name.
 	//
 	// This parameter is required.
 	//
@@ -76,6 +86,10 @@ func (s *SaveWhiteListStrategyRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *SaveWhiteListStrategyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *SaveWhiteListStrategyRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -94,6 +108,11 @@ func (s *SaveWhiteListStrategyRequest) GetStudyTime() *int32 {
 
 func (s *SaveWhiteListStrategyRequest) SetLang(v string) *SaveWhiteListStrategyRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *SaveWhiteListStrategyRequest) SetResourceDirectoryAccountId(v int64) *SaveWhiteListStrategyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -32,9 +32,7 @@ type iModifyCycleTaskRequest interface {
 }
 
 type ModifyCycleTaskRequest struct {
-	// The ID of the configuration.
-	//
-	// >Call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to obtain this parameter.
+	// The ID of the configuration. You can call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to query the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -44,9 +42,9 @@ type ModifyCycleTaskRequest struct {
 	ConfigId *string `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
 	// Specifies whether to enable the task. Valid values:
 	//
-	// - **1**: enabled.
+	// - **1**: enabled
 	//
-	// - **0**: disabled.
+	// - **0**: disabled
 	//
 	// example:
 	//
@@ -98,45 +96,45 @@ type ModifyCycleTaskRequest struct {
 	Param *string `json:"Param,omitempty" xml:"Param,omitempty"`
 	// The unit of the scan cycle. Valid values:
 	//
-	// - **day**: day.
+	// - **day**: day
 	//
-	// - **hour**: hour.
+	// - **hour**: hour
 	//
 	// example:
 	//
 	// day
 	PeriodUnit *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
-	// The task end time, in hours.
+	// The end time of the task, in hours.
 	//
 	// example:
 	//
 	// 6
 	TargetEndTime *int32 `json:"TargetEndTime,omitempty" xml:"TargetEndTime,omitempty"`
-	// The task start time, in hours.
+	// The start time of the task, in hours.
 	//
 	// example:
 	//
 	// 0
 	TargetStartTime *int32 `json:"TargetStartTime,omitempty" xml:"TargetStartTime,omitempty"`
-	// The node name. Valid values:
+	// The name of the node. Valid values:
 	//
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: virus scan.
+	// - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning
 	//
-	// - **IMAGE_SCAN**: image scan.
+	// - **IMAGE_SCAN**: image scanning
 	//
-	// - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
+	// - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning
 	//
 	// example:
 	//
 	// EMG_VUL_SCHEDULE_SCAN
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The node type. Valid values:
+	// The type of the node. Valid values:
 	//
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: virus scan.
+	// - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning
 	//
-	// - **IMAGE_SCAN**: image scan.
+	// - **IMAGE_SCAN**: image scanning
 	//
-	// - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
+	// - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning
 	//
 	// example:
 	//

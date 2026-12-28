@@ -17,22 +17,24 @@ type iUpdatePublishBatchRequest interface {
 	GetInterval() *int32
 	SetOperationBase(v int32) *UpdatePublishBatchRequest
 	GetOperationBase() *int32
+	SetResourceDirectoryAccountId(v int64) *UpdatePublishBatchRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type UpdatePublishBatchRequest struct {
-	// The ID of the release batch.
+	// The release batch ID.
 	//
 	// example:
 	//
 	// 52370
 	BatchId *int64 `json:"BatchId,omitempty" xml:"BatchId,omitempty"`
-	// The name of the release batch.
+	// The release batch name.
 	//
 	// example:
 	//
 	// Batch 1
 	BatchName *string `json:"BatchName,omitempty" xml:"BatchName,omitempty"`
-	// The interval between release batches.
+	// The release batch interval.
 	//
 	// example:
 	//
@@ -50,6 +52,14 @@ type UpdatePublishBatchRequest struct {
 	//
 	// 0
 	OperationBase *int32 `json:"OperationBase,omitempty" xml:"OperationBase,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s UpdatePublishBatchRequest) String() string {
@@ -76,6 +86,10 @@ func (s *UpdatePublishBatchRequest) GetOperationBase() *int32 {
 	return s.OperationBase
 }
 
+func (s *UpdatePublishBatchRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdatePublishBatchRequest) SetBatchId(v int64) *UpdatePublishBatchRequest {
 	s.BatchId = &v
 	return s
@@ -93,6 +107,11 @@ func (s *UpdatePublishBatchRequest) SetInterval(v int32) *UpdatePublishBatchRequ
 
 func (s *UpdatePublishBatchRequest) SetOperationBase(v int32) *UpdatePublishBatchRequest {
 	s.OperationBase = &v
+	return s
+}
+
+func (s *UpdatePublishBatchRequest) SetResourceDirectoryAccountId(v int64) *UpdatePublishBatchRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

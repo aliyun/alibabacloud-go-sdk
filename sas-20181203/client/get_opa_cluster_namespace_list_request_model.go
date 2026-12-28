@@ -22,13 +22,15 @@ type iGetOpaClusterNamespaceListRequest interface {
 }
 
 type GetOpaClusterNamespaceListRequest struct {
-	// The ID of the cluster to query. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this value.
+	// The ID of the cluster to query.
+	//
+	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// ca0faf43e33904ecbb6c695df7906****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The number of the current page in a paging query.
+	// The page number of the current page during paging for a paged query.
 	//
 	// example:
 	//
@@ -40,12 +42,19 @@ type GetOpaClusterNamespaceListRequest struct {
 	//
 	// sit
 	NameSpaceName *string `json:"NameSpaceName,omitempty" xml:"NameSpaceName,omitempty"`
-	// The maximum number of entries to return per page in a paging query. Default value: **20**.
+	// The maximum number of entries to return on each page during paging for a paged query. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 

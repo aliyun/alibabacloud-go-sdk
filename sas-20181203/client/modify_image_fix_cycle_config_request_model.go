@@ -17,41 +17,53 @@ type iModifyImageFixCycleConfigRequest interface {
 	GetImageFixTarget() *string
 	SetImageTimeRange(v int32) *ModifyImageFixCycleConfigRequest
 	GetImageTimeRange() *int32
+	SetResourceDirectoryAccountId(v int64) *ModifyImageFixCycleConfigRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ModifyImageFixCycleConfigRequest struct {
-	// The cycle of the scheduled fix. Unit: day.
+	// The scheduled fix cycle. Unit: days.
 	//
 	// example:
 	//
 	// 7
 	ImageFixCycle *int32 `json:"ImageFixCycle,omitempty" xml:"ImageFixCycle,omitempty"`
-	// Specifies whether to enable the schedule image fix.
+	// The scheduled image fix switch.
 	//
-	// - **on**: enable
+	// - **on**: Enabled.
 	//
-	// - **off**: disable
+	// - **off**: Disabled.
 	//
 	// example:
 	//
 	// on
 	ImageFixSwitch *string `json:"ImageFixSwitch,omitempty" xml:"ImageFixSwitch,omitempty"`
-	// The range of the scheduled fix. The value of this parameter is in the JSON format and contains the following fields:
+	// The scope of scheduled image fixes. This parameter is in JSON format and includes the following fields:
 	//
-	// - **type**: The type of the image. The value is fixed to repo.
+	// - **type**: The target type. Fixed value: repo.
 	//
-	// - **target**: The content of the image. The value is in the format of Namespace/Image repository.
+	// - **target**: The target content. Format: namespace/image repository.
+	//
+	// This parameter is required when ImageFixSwitch is set to on. If this parameter is not provided, the service returns HTTP 400, error code -101, and the error message "illegal parameter, param is fixTarget".
 	//
 	// example:
 	//
 	// {\"type\":\"repo\",\"target\":[\"cdp-uat/zentao\",\"qa-dac/yyuan9\",\"cafdms-qa/xxl-job-admin\"]}
 	ImageFixTarget *string `json:"ImageFixTarget,omitempty" xml:"ImageFixTarget,omitempty"`
-	// The time range during which the image was modified. Unit: day.
+	// The time range during which the image was modified. Unit: days.
 	//
 	// example:
 	//
 	// 30
 	ImageTimeRange *int32 `json:"ImageTimeRange,omitempty" xml:"ImageTimeRange,omitempty"`
+	// The ID of the resource folder member account (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ModifyImageFixCycleConfigRequest) String() string {
@@ -78,6 +90,10 @@ func (s *ModifyImageFixCycleConfigRequest) GetImageTimeRange() *int32 {
 	return s.ImageTimeRange
 }
 
+func (s *ModifyImageFixCycleConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyImageFixCycleConfigRequest) SetImageFixCycle(v int32) *ModifyImageFixCycleConfigRequest {
 	s.ImageFixCycle = &v
 	return s
@@ -95,6 +111,11 @@ func (s *ModifyImageFixCycleConfigRequest) SetImageFixTarget(v string) *ModifyIm
 
 func (s *ModifyImageFixCycleConfigRequest) SetImageTimeRange(v int32) *ModifyImageFixCycleConfigRequest {
 	s.ImageTimeRange = &v
+	return s
+}
+
+func (s *ModifyImageFixCycleConfigRequest) SetResourceDirectoryAccountId(v int64) *ModifyImageFixCycleConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

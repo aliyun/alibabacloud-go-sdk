@@ -13,6 +13,8 @@ type iUpdateAttackPathSensitiveAssetConfigRequest interface {
 	GetAttackPathAssetList() []*UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList
 	SetAttackPathSensitiveAssetConfigId(v string) *UpdateAttackPathSensitiveAssetConfigRequest
 	GetAttackPathSensitiveAssetConfigId() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateAttackPathSensitiveAssetConfigRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type UpdateAttackPathSensitiveAssetConfigRequest struct {
@@ -28,6 +30,14 @@ type UpdateAttackPathSensitiveAssetConfigRequest struct {
 	//
 	// apsac-123
 	AttackPathSensitiveAssetConfigId *string `json:"AttackPathSensitiveAssetConfigId,omitempty" xml:"AttackPathSensitiveAssetConfigId,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s UpdateAttackPathSensitiveAssetConfigRequest) String() string {
@@ -46,6 +56,10 @@ func (s *UpdateAttackPathSensitiveAssetConfigRequest) GetAttackPathSensitiveAsse
 	return s.AttackPathSensitiveAssetConfigId
 }
 
+func (s *UpdateAttackPathSensitiveAssetConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateAttackPathSensitiveAssetConfigRequest) SetAttackPathAssetList(v []*UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList) *UpdateAttackPathSensitiveAssetConfigRequest {
 	s.AttackPathAssetList = v
 	return s
@@ -53,6 +67,11 @@ func (s *UpdateAttackPathSensitiveAssetConfigRequest) SetAttackPathAssetList(v [
 
 func (s *UpdateAttackPathSensitiveAssetConfigRequest) SetAttackPathSensitiveAssetConfigId(v string) *UpdateAttackPathSensitiveAssetConfigRequest {
 	s.AttackPathSensitiveAssetConfigId = &v
+	return s
+}
+
+func (s *UpdateAttackPathSensitiveAssetConfigRequest) SetResourceDirectoryAccountId(v int64) *UpdateAttackPathSensitiveAssetConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -72,7 +91,7 @@ func (s *UpdateAttackPathSensitiveAssetConfigRequest) Validate() error {
 type UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList struct {
 	// The subtype of the cloud service asset.
 	//
-	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the subtype of the cloud service asset.
+	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud service asset.
 	//
 	// This parameter is required.
 	//
@@ -82,7 +101,7 @@ type UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList struct {
 	AssetSubType *int32 `json:"AssetSubType,omitempty" xml:"AssetSubType,omitempty"`
 	// The type of the cloud service asset.
 	//
-	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the type of the cloud service asset.
+	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud service asset.
 	//
 	// This parameter is required.
 	//
@@ -92,7 +111,7 @@ type UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList struct {
 	AssetType *int32 `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
 	// Instance ID of the cloud service asset instance.
 	//
-	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
+	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query instance ID of the cloud service asset instance.
 	//
 	// This parameter is required.
 	//
@@ -102,7 +121,7 @@ type UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The region ID of the cloud service asset instance.
 	//
-	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the region ID of the cloud service asset instance.
+	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID of the cloud service asset instance.
 	//
 	// This parameter is required.
 	//
@@ -112,7 +131,7 @@ type UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The vendor of the cloud service asset.
 	//
-	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the vendor of the cloud service asset.
+	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the vendor of the cloud service asset.
 	//
 	// This parameter is required.
 	//

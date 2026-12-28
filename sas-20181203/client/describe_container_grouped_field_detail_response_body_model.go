@@ -18,7 +18,7 @@ type iDescribeContainerGroupedFieldDetailResponseBody interface {
 type DescribeContainerGroupedFieldDetailResponseBody struct {
 	// The returned data.
 	Data *DescribeContainerGroupedFieldDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type DescribeContainerGroupedFieldDetailResponseBodyData struct {
 	//
 	// node-local-dns
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The version of the current online server in the cluster.
+	// The current version of the online servers in the cluster.
 	//
 	// example:
 	//
@@ -92,13 +92,13 @@ type DescribeContainerGroupedFieldDetailResponseBodyData struct {
 	//
 	// zhhtest
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The cluster status. Valid values:
+	// The cluster state. Valid values:
 	//
 	// - STARTING: Starting.
 	//
-	// - START_FAILED: Failed to start.
+	// - START_FAILED: Start failed.
 	//
-	// - BOOTSTRAPPING: Initializing bootstrap actions.
+	// - BOOTSTRAPPING: Bootstrapping.
 	//
 	// - RUNNING: Running.
 	//
@@ -108,7 +108,7 @@ type DescribeContainerGroupedFieldDetailResponseBodyData struct {
 	//
 	// - TERMINATED_WITH_ERRORS: Terminated due to an exception.
 	//
-	// - TERMINATE_FAILED: Failed to terminate.
+	// - TERMINATE_FAILED: Termination failed.
 	//
 	// example:
 	//
@@ -116,11 +116,11 @@ type DescribeContainerGroupedFieldDetailResponseBodyData struct {
 	ClusterState *string `json:"ClusterState,omitempty" xml:"ClusterState,omitempty"`
 	// The cluster type. Valid values:
 	//
-	// - **Kubernetes**: dedicated Kubernetes cluster.
+	// - **Kubernetes**: Dedicated Serverless cluster.
 	//
-	// - **ManagedKubernetes**: standard managed cluster (edge cluster).
+	// - **ManagedKubernetes**: Managed Serverless cluster (edge cluster).
 	//
-	// - **Ask**: standard serverless cluster.
+	// - **Ask**: Serverless Serverless cluster.
 	//
 	// example:
 	//
@@ -156,19 +156,19 @@ type DescribeContainerGroupedFieldDetailResponseBodyData struct {
 	//
 	// shangliang-test
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
-	// The POD name.
+	// The pod name.
 	//
 	// example:
 	//
 	// node-local-dns-zwsxl
 	Pod *string `json:"Pod,omitempty" xml:"Pod,omitempty"`
-	// The number of PODs.
+	// The number of pods.
 	//
 	// example:
 	//
 	// 1
 	PodCount *int32 `json:"PodCount,omitempty" xml:"PodCount,omitempty"`
-	// The IP address of the POD.
+	// The pod IP address.
 	//
 	// example:
 	//

@@ -17,18 +17,20 @@ type iUpdateUnknownThreatDetectStrategyRequest interface {
 	GetId() *string
 	SetName(v string) *UpdateUnknownThreatDetectStrategyRequest
 	GetName() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateUnknownThreatDetectStrategyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStudyMode(v string) *UpdateUnknownThreatDetectStrategyRequest
 	GetStudyMode() *string
 }
 
 type UpdateUnknownThreatDetectStrategyRequest struct {
-	// Specifies the number of days the model continues to learn after initial creation.
+	// The number of days to continue learning after the model is initially created.
 	//
 	// example:
 	//
 	// 1
 	DurationDaysAfterInit *int32 `json:"DurationDaysAfterInit,omitempty" xml:"DurationDaysAfterInit,omitempty"`
-	// Specifies the number of days without new processes before the model stops.
+	// The number of days after which the model stops if no new processes are added.
 	//
 	// example:
 	//
@@ -48,6 +50,14 @@ type UpdateUnknownThreatDetectStrategyRequest struct {
 	//
 	// strategy****
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The whitelist mode. Valid values:
 	//
 	// - **hash**: process hash
@@ -84,6 +94,10 @@ func (s *UpdateUnknownThreatDetectStrategyRequest) GetName() *string {
 	return s.Name
 }
 
+func (s *UpdateUnknownThreatDetectStrategyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateUnknownThreatDetectStrategyRequest) GetStudyMode() *string {
 	return s.StudyMode
 }
@@ -105,6 +119,11 @@ func (s *UpdateUnknownThreatDetectStrategyRequest) SetId(v string) *UpdateUnknow
 
 func (s *UpdateUnknownThreatDetectStrategyRequest) SetName(v string) *UpdateUnknownThreatDetectStrategyRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *UpdateUnknownThreatDetectStrategyRequest) SetResourceDirectoryAccountId(v int64) *UpdateUnknownThreatDetectStrategyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

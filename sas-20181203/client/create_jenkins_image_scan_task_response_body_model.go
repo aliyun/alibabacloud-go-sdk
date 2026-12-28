@@ -16,9 +16,9 @@ type iCreateJenkinsImageScanTaskResponseBody interface {
 }
 
 type CreateJenkinsImageScanTaskResponseBody struct {
-	// The response data.
+	// The returned data.
 	Data *CreateJenkinsImageScanTaskResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type CreateJenkinsImageScanTaskResponseBodyData struct {
 	//
 	// 100
 	ImageScanCapacity *int64 `json:"ImageScanCapacity,omitempty" xml:"ImageScanCapacity,omitempty"`
-	// The repository ID.
+	// The ID of the repository.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type CreateJenkinsImageScanTaskResponseBodyData struct {
 	//
 	// cn-hangzhou
 	RepoRegionId *string `json:"RepoRegionId,omitempty" xml:"RepoRegionId,omitempty"`
-	// The scan node ID.
+	// The ID of the scan task.
 	//
 	// example:
 	//

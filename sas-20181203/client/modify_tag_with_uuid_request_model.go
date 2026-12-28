@@ -11,6 +11,8 @@ type iModifyTagWithUuidRequest interface {
 	GoString() string
 	SetMachineTypes(v string) *ModifyTagWithUuidRequest
 	GetMachineTypes() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyTagWithUuidRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTagId(v string) *ModifyTagWithUuidRequest
 	GetTagId() *string
 	SetTagList(v string) *ModifyTagWithUuidRequest
@@ -22,27 +24,37 @@ type iModifyTagWithUuidRequest interface {
 }
 
 type ModifyTagWithUuidRequest struct {
-	// The type of the asset to query. If you do not specify this parameter, the tags of all asset types are queried. Valid values:
+	// The type of the asset to be modified. Valid values:
 	//
-	// 	- **ecs**: server
+	// - **ecs**: servers, including Alibaba Cloud and non-Alibaba Cloud servers.
 	//
-	// 	- **cloud_product**: Alibaba Cloud service
+	// - **cloud_product**: cloud services.
+	//
+	// > If you do not specify this parameter, the default asset type is **ecs**.
 	//
 	// example:
 	//
 	// ecs
 	MachineTypes *string `json:"MachineTypes,omitempty" xml:"MachineTypes,omitempty"`
-	// The ID of the tag that you want to manage.
+	// The ID of the member account (Alibaba Cloud account) in the resource folder.
 	//
-	// >  You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the IDs of tags.
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The ID of the tag to be modified.
+	//
+	// > You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the ID of the asset tag.
 	//
 	// example:
 	//
 	// 3897941
 	TagId *string `json:"TagId,omitempty" xml:"TagId,omitempty"`
-	// The names of the tags that you want to manage. Separate multiple tag names with commas (,).
+	// The list of names of the tags to be modified. Separate multiple tag names with commas (,).
 	//
-	// >  You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the names of tags.
+	// > You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the list of names of the asset tags.
 	//
 	// This parameter is required.
 	//
@@ -50,29 +62,29 @@ type ModifyTagWithUuidRequest struct {
 	//
 	// ac,ad
 	TagList *string `json:"TagList,omitempty" xml:"TagList,omitempty"`
-	// The details of the server for which you want to manage the tag. The value of this parameter is in the JSON format and contains the following fields:
+	// The configuration information of the servers for host asset tag management. This parameter is in JSON format and includes the following fields:
 	//
-	// 	- **Target**: the UUID of the server that you want to add or remove.
+	// - **Target**: the UUID of the server to be added or removed.
 	//
-	// 	- **targetType**: the method by which the server is added. Valid values:
+	// - **targetType**: the add mode for effective assets. Valid values:
 	//
-	//     	- **uuid**: by server
+	//     - **uuid**: Add by single server.
 	//
-	//     	- **groupId**: by server group
+	//     - **groupId**: Add by server group.
 	//
-	// 	- **flag**: the operation that you want to perform on the server. Valid values:
+	// - **flag**: the specific operation on the asset. Valid values:
 	//
-	//     	- **del**: removes the tag from the server.
+	//     - **del**: Remove the server from the rule.
 	//
-	//     	- **add**: adds the tag to the server.
+	//     - **add**: Add the server to the rule.
 	//
 	// example:
 	//
-	// [{"target":"inet-7c676676-06fa-442e-90fb-b802e5d6****","targetType":"uuid","flag":"add"}]
+	// [{"target":"inet-7c676676-06fa-432e-90fb-b802e5d6****","targetType":"uuid","flag":"add"}]
 	Target *string `json:"Target,omitempty" xml:"Target,omitempty"`
-	// The UUIDs of the servers.
+	// The list of UUIDs of the asset instances under the tag to be modified. Separate multiple UUIDs with commas (,).
 	//
-	// >  You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the list of UUIDs of the asset instances under the asset tag. If this parameter is left empty, all asset instances under the tag specified by the **TagList*	- parameter are cleared.
 	//
 	// example:
 	//
@@ -90,6 +102,10 @@ func (s ModifyTagWithUuidRequest) GoString() string {
 
 func (s *ModifyTagWithUuidRequest) GetMachineTypes() *string {
 	return s.MachineTypes
+}
+
+func (s *ModifyTagWithUuidRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ModifyTagWithUuidRequest) GetTagId() *string {
@@ -110,6 +126,11 @@ func (s *ModifyTagWithUuidRequest) GetUuidList() *string {
 
 func (s *ModifyTagWithUuidRequest) SetMachineTypes(v string) *ModifyTagWithUuidRequest {
 	s.MachineTypes = &v
+	return s
+}
+
+func (s *ModifyTagWithUuidRequest) SetResourceDirectoryAccountId(v int64) *ModifyTagWithUuidRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

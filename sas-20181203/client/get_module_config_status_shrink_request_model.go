@@ -20,6 +20,10 @@ type GetModuleConfigStatusShrinkRequest struct {
 	//
 	// This parameter is required.
 	ModuleNamesShrink *string `json:"ModuleNames,omitempty" xml:"ModuleNames,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// >Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

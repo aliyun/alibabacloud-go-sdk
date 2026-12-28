@@ -62,7 +62,7 @@ func (s *DescribeImageBaselineDetailResponseBody) Validate() error {
 }
 
 type DescribeImageBaselineDetailResponseBodyBaselineDetail struct {
-	// The hardening suggestions for the baseline check risk item.
+	// The hardening suggestions for the risk items of the baseline check.
 	//
 	// example:
 	//
@@ -96,9 +96,9 @@ type DescribeImageBaselineDetailResponseBodyBaselineDetail struct {
 	//
 	// example:
 	//
-	// AccessKey leakage may lead to the risk of AccessKey misuse
+	// AccessKey leakage poses the risk of unauthorized use of the AccessKey
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The risk level of the check item. Valid values:
+	// The risk level of the check item.
 	//
 	// - **high**: High. Indicates a high risk level.
 	//

@@ -28,15 +28,24 @@ type GetHoneypotNodeRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the management node. > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to query this parameter.
+	// The ID of the management node.
+	//
+	// >You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// d3dd3864-4e02-4abd-8b6a-8f5f6fec4715
-	NodeId                     *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetHoneypotNodeRequest) String() string {

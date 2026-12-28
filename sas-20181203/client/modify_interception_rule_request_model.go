@@ -17,6 +17,8 @@ type iModifyInterceptionRuleRequest interface {
 	GetInterceptType() *int32
 	SetOrderIndex(v int64) *ModifyInterceptionRuleRequest
 	GetOrderIndex() *int64
+	SetResourceDirectoryAccountId(v int64) *ModifyInterceptionRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleId(v int64) *ModifyInterceptionRuleRequest
 	GetRuleId() *int64
 	SetRuleName(v string) *ModifyInterceptionRuleRequest
@@ -30,7 +32,7 @@ type iModifyInterceptionRuleRequest interface {
 type ModifyInterceptionRuleRequest struct {
 	// The ID of the container cluster.
 	//
-	// > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to obtain this parameter.
+	// > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to retrieve this parameter.
 	//
 	// example:
 	//
@@ -38,7 +40,7 @@ type ModifyInterceptionRuleRequest struct {
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
 	// The destination object. The metric description is as follows:
 	//
-	// - targetId: the ID of the destination object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
+	// - targetId: the ID of the destination object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to retrieve this parameter.
 	//
 	// - ports: the list of destination port ranges.
 	//
@@ -46,24 +48,32 @@ type ModifyInterceptionRuleRequest struct {
 	//
 	// {"targetId":600069,"ports":["80/8088"]}
 	DstTarget map[string]interface{} `json:"DstTarget,omitempty" xml:"DstTarget,omitempty"`
-	// The interception mode. Valid values:
+	// The Block Mode. Valid values:
 	//
 	// - **1**: Block Mode
 	//
-	// - **2**: Alert mode
+	// - **2**: alert mode
 	//
-	// - **3**: Allow mode.
+	// - **3**: allow mode
 	//
 	// example:
 	//
 	// 1
 	InterceptType *int32 `json:"InterceptType,omitempty" xml:"InterceptType,omitempty"`
-	// The priority of the rule. The priority ranges from 1 to 1000. A smaller number indicates a higher priority.
+	// The priority of the rule. Valid values: 1 to 1000. A smaller value indicates a higher priority.
 	//
 	// example:
 	//
 	// 1
 	OrderIndex *int64 `json:"OrderIndex,omitempty" xml:"OrderIndex,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule ID.
 	//
 	// This parameter is required.
@@ -82,7 +92,7 @@ type ModifyInterceptionRuleRequest struct {
 	//
 	// - **1**: enabled
 	//
-	// - **0**: disabled.
+	// - **0**: disabled
 	//
 	// example:
 	//
@@ -90,7 +100,7 @@ type ModifyInterceptionRuleRequest struct {
 	RuleSwitch *int32 `json:"RuleSwitch,omitempty" xml:"RuleSwitch,omitempty"`
 	// The source rule object. The metric description is as follows:
 	//
-	// - targetId: the ID of the source object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
+	// - targetId: the ID of the source object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to retrieve this parameter.
 	//
 	// example:
 	//
@@ -120,6 +130,10 @@ func (s *ModifyInterceptionRuleRequest) GetInterceptType() *int32 {
 
 func (s *ModifyInterceptionRuleRequest) GetOrderIndex() *int64 {
 	return s.OrderIndex
+}
+
+func (s *ModifyInterceptionRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ModifyInterceptionRuleRequest) GetRuleId() *int64 {
@@ -155,6 +169,11 @@ func (s *ModifyInterceptionRuleRequest) SetInterceptType(v int32) *ModifyInterce
 
 func (s *ModifyInterceptionRuleRequest) SetOrderIndex(v int64) *ModifyInterceptionRuleRequest {
 	s.OrderIndex = &v
+	return s
+}
+
+func (s *ModifyInterceptionRuleRequest) SetResourceDirectoryAccountId(v int64) *ModifyInterceptionRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

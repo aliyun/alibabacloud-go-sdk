@@ -16,10 +16,17 @@ type iDeleteVpcHoneyPotRequest interface {
 }
 
 type DeleteVpcHoneyPotRequest struct {
-	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The VPC ID of the honeypot instance to be deleted.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
 	//
-	// > You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to obtain the VPC ID of the honeypot instance.
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The VPC ID of the honeypot instance to delete.
+	//
+	// > You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to retrieve the VPC ID of the honeypot instance.
 	//
 	// This parameter is required.
 	//

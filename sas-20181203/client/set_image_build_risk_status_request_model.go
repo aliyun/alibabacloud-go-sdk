@@ -11,6 +11,8 @@ type iSetImageBuildRiskStatusRequest interface {
 	GoString() string
 	SetImageUuids(v string) *SetImageBuildRiskStatusRequest
 	GetImageUuids() *string
+	SetResourceDirectoryAccountId(v int64) *SetImageBuildRiskStatusRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskKey(v string) *SetImageBuildRiskStatusRequest
 	GetRiskKey() *string
 	SetStatus(v int32) *SetImageBuildRiskStatusRequest
@@ -18,7 +20,7 @@ type iSetImageBuildRiskStatusRequest interface {
 }
 
 type SetImageBuildRiskStatusRequest struct {
-	// The image UUIDs. Separate multiple UUIDs with commas (,).
+	// The list of image UUIDs. Separate multiple UUIDs with commas.
 	//
 	// >Call the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
 	//
@@ -26,6 +28,14 @@ type SetImageBuildRiskStatusRequest struct {
 	//
 	// f382fccd88b94c5c8c864def681*****,ac32fccd88b94c5c8c864def681*****
 	ImageUuids *string `json:"ImageUuids,omitempty" xml:"ImageUuids,omitempty"`
+	// The ID of the member accounts of the resource folder (Alibaba Cloud account).
+	//
+	// >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The risk keyword.
 	//
 	// example:
@@ -58,6 +68,10 @@ func (s *SetImageBuildRiskStatusRequest) GetImageUuids() *string {
 	return s.ImageUuids
 }
 
+func (s *SetImageBuildRiskStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *SetImageBuildRiskStatusRequest) GetRiskKey() *string {
 	return s.RiskKey
 }
@@ -68,6 +82,11 @@ func (s *SetImageBuildRiskStatusRequest) GetStatus() *int32 {
 
 func (s *SetImageBuildRiskStatusRequest) SetImageUuids(v string) *SetImageBuildRiskStatusRequest {
 	s.ImageUuids = &v
+	return s
+}
+
+func (s *SetImageBuildRiskStatusRequest) SetResourceDirectoryAccountId(v int64) *SetImageBuildRiskStatusRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

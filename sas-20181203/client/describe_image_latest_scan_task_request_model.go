@@ -16,15 +16,22 @@ type iDescribeImageLatestScanTaskRequest interface {
 }
 
 type DescribeImageLatestScanTaskRequest struct {
-	// The digest of the image.
+	// The digest value of the image.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 8f0fbdb41d3d1ade4ffdf21558443f4c03342010563bb8c43ccc09594d50****
-	Digest                     *string `json:"Digest,omitempty" xml:"Digest,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Digest *string `json:"Digest,omitempty" xml:"Digest,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeImageLatestScanTaskRequest) String() string {

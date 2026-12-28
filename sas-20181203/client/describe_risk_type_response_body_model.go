@@ -16,13 +16,13 @@ type iDescribeRiskTypeResponseBody interface {
 }
 
 type DescribeRiskTypeResponseBody struct {
-	// The ID of the request, which is used to locate and troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// F22037B5-FCE4-5178-A9E7-71798E1F9270
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// An array that consists of the information about baseline types.
+	// The baseline types.
 	RiskTypes []*DescribeRiskTypeResponseBodyRiskTypes `json:"RiskTypes,omitempty" xml:"RiskTypes,omitempty" type:"Repeated"`
 }
 
@@ -72,17 +72,17 @@ type DescribeRiskTypeResponseBodyRiskTypes struct {
 	//
 	// Redis unauthorized access high exploit vulnerability risk
 	Alias *string `json:"Alias,omitempty" xml:"Alias,omitempty"`
-	// The baseline type flag of the current user version. Valid values:
+	// Indicates whether the current user edition has permissions on the category. Valid values:
 	//
-	// - **true**: Have access
+	// - **true**: Yes.
 	//
-	// - **false**: No permissions
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	AuthFlag *bool `json:"AuthFlag,omitempty" xml:"AuthFlag,omitempty"`
-	// An array that consists of the information about baseline subtypes.
+	// The baseline subtypes.
 	SubTypes []*DescribeRiskTypeResponseBodyRiskTypesSubTypes `json:"SubTypes,omitempty" xml:"SubTypes,omitempty" type:"Repeated"`
 	// The name of the baseline type.
 	//
@@ -156,19 +156,19 @@ type DescribeRiskTypeResponseBodyRiskTypesSubTypes struct {
 	//
 	// Redis unauthorized access high exploit vulnerability risk
 	Alias *string `json:"Alias,omitempty" xml:"Alias,omitempty"`
-	// The baseline subtype permission flag of the current user version. Valid values:
+	// Indicates whether the current user edition has permissions on the baseline. Valid values:
 	//
-	// - **true**: Have access
+	// - **true**: Yes.
 	//
-	// - **false**: No permissions
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	AuthFlag *bool `json:"AuthFlag,omitempty" xml:"AuthFlag,omitempty"`
-	// An array that consists of the check details about the baseline subtype.
+	// The check details of the baseline subtype.
 	CheckDetails []*DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetails `json:"CheckDetails,omitempty" xml:"CheckDetails,omitempty" type:"Repeated"`
-	// The operating system type of the server. Valid values:
+	// The supported operating systems. Valid values:
 	//
 	// - **windows**
 	//
@@ -253,25 +253,25 @@ func (s *DescribeRiskTypeResponseBodyRiskTypesSubTypes) Validate() error {
 }
 
 type DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetails struct {
-	// The description of the baseline.
+	// The description of the check item for the baseline subtype.
 	//
 	// example:
 	//
 	// Set password expiration time, force regular modification of password, reduce password leakage and guess risk.Use non-password login (e.g. key pair) please ignore this item.
 	CheckDesc *string `json:"CheckDesc,omitempty" xml:"CheckDesc,omitempty"`
-	// The ID of the baseline.
+	// The unique ID of the check item for the baseline subtype.
 	//
 	// example:
 	//
 	// 1299
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The baseline.
+	// The check item of the baseline subtype.
 	//
 	// example:
 	//
 	// Ensure password expiration period is set.
 	CheckItem *string `json:"CheckItem,omitempty" xml:"CheckItem,omitempty"`
-	// An array that consists of the rule details about the baseline.
+	// The rule details of the check item for the baseline subtype.
 	Rules []*DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
 }
 
@@ -333,25 +333,25 @@ func (s *DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetails) Validate() e
 }
 
 type DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRules struct {
-	// Indicates whether the baseline can be edited. Valid values:
+	// Specifies whether the check item of the baseline subtype can be edited. Valid values:
 	//
-	// 	- **0**: no
+	// - **0**: No.
 	//
-	// 	- **1**: yes
+	// - **1**: Yes.
 	//
 	// example:
 	//
 	// 1
 	Optional *int32 `json:"Optional,omitempty" xml:"Optional,omitempty"`
-	// An array that consists of the parameters in the rule for the baseline.
+	// The rule parameters of the check item for the baseline subtype.
 	ParamList []*DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParamList `json:"ParamList,omitempty" xml:"ParamList,omitempty" type:"Repeated"`
-	// The description of the rule for the baseline.
+	// The description of the check item rule for the baseline subtype.
 	//
 	// example:
 	//
 	// Please customize the password expiration time detection standard as
 	RuleDesc *string `json:"RuleDesc,omitempty" xml:"RuleDesc,omitempty"`
-	// The ID of the rule for the baseline.
+	// The ID of the check item rule for the baseline subtype.
 	//
 	// example:
 	//
@@ -417,47 +417,47 @@ func (s *DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRules) Validat
 }
 
 type DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParamList struct {
-	// If the value of paramType is 1, this parameter is empty. If the value of paramType is 2, this parameter provides the options that can be selected for paramType.
+	// This value is empty when ParamType is set to 1. When ParamType is set to 2, this value indicates the available options.
 	//
 	// example:
 	//
 	// 0,1,2,3
 	EnumValue *string `json:"EnumValue,omitempty" xml:"EnumValue,omitempty"`
-	// The maximum value of the parameter.
+	// The maximum value of the rule parameter for the check item of the baseline subtype.
 	//
 	// example:
 	//
 	// 999
 	MaxValue *int32 `json:"MaxValue,omitempty" xml:"MaxValue,omitempty"`
-	// The minimum value of the parameter.
+	// The minimum value of the rule parameter for the check item of the baseline subtype.
 	//
 	// example:
 	//
 	// 1
 	MinValue *int32 `json:"MinValue,omitempty" xml:"MinValue,omitempty"`
-	// The default value of the parameter.
+	// The default value of the configurable parameter for the custom check item.
 	//
 	// example:
 	//
 	// 7
 	ParamDefaultValue *string `json:"ParamDefaultValue,omitempty" xml:"ParamDefaultValue,omitempty"`
-	// The description of the parameter.
+	// The description of the rule parameter for the check item of the baseline subtype.
 	//
 	// example:
 	//
 	// The setting value is 0 means no definition, 1 means success, 2 means failure, 3 means success and failure
 	ParamDesc *string `json:"ParamDesc,omitempty" xml:"ParamDesc,omitempty"`
-	// The name of the parameter.
+	// The name of the rule parameter for the check item of the baseline subtype.
 	//
 	// example:
 	//
 	// range_val
 	ParamName *string `json:"ParamName,omitempty" xml:"ParamName,omitempty"`
-	// The configuration type of the parameter. Valid values:
+	// The configuration type of the rule parameter for the check item of the baseline subtype. Valid values:
 	//
-	// 	- **1**: input
+	// - **1**: input
 	//
-	// 	- **2**: selection
+	// - **2**: selection
 	//
 	// example:
 	//

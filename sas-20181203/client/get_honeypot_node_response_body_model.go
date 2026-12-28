@@ -24,7 +24,7 @@ type iGetHoneypotNodeResponseBody interface {
 }
 
 type GetHoneypotNodeResponseBody struct {
-	// The result code. A value of **200*	- indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
+	// The result code. A value of **200*	- indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type GetHoneypotNodeResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The message returned by the request.
+	// The message returned by the API request.
 	//
 	// example:
 	//
@@ -50,11 +50,11 @@ type GetHoneypotNodeResponseBody struct {
 	//
 	// 0A453658-070B-5554-B46C-867425BE4FD4
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the API call is successful. Valid values:
 	//
-	// - **true**: The request is successful.
+	// - **true**: successful
 	//
-	// - **false**: The request fails.
+	// - **false**: failed
 	//
 	// example:
 	//
@@ -136,9 +136,9 @@ func (s *GetHoneypotNodeResponseBody) Validate() error {
 type GetHoneypotNodeResponseBodyHoneypotNode struct {
 	// Specifies whether the honeypot is allowed to access the Internet. Valid values:
 	//
-	// - **true**: Allowed.
+	// - **true**: allowed
 	//
-	// - **false**: Not allowed.
+	// - **false**: not allowed
 	//
 	// example:
 	//
@@ -198,29 +198,29 @@ type GetHoneypotNodeResponseBodyHoneypotNode struct {
 	//
 	// 15
 	ProbeUsedCount *int32 `json:"ProbeUsedCount,omitempty" xml:"ProbeUsedCount,omitempty"`
-	// The allowed CIDR blocks.
+	// The collection of allowed CIDR blocks.
 	SecurityGroupProbeIpList []*string `json:"SecurityGroupProbeIpList,omitempty" xml:"SecurityGroupProbeIpList,omitempty" type:"Repeated"`
 	// The status of the management node. Valid values:
 	//
-	// - **0**: Preparing
+	// - **0**: preparing
 	//
-	// - **1**: Running normally
+	// - **1**: running normally
 	//
-	// - **2**: Abnormal
+	// - **2**: abnormal
 	//
-	// - **4**: Starting
+	// - **4**: starting
 	//
-	// - **5**: Upgrading
+	// - **5**: upgrading
 	//
 	// example:
 	//
 	// 2
 	TotalStatus *int32 `json:"TotalStatus,omitempty" xml:"TotalStatus,omitempty"`
-	// Specifies whether the node can be upgraded to a major version. Valid values:
+	// Indicates whether the node can be upgraded to a major version. Valid values:
 	//
-	// - **true**: The node can be upgraded.
+	// - **true**: upgradable
 	//
-	// - **false**: The node cannot be upgraded.
+	// - **false**: not upgradable
 	//
 	// example:
 	//

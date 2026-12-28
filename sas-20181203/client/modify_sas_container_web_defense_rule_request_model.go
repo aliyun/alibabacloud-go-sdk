@@ -11,6 +11,8 @@ type iModifySasContainerWebDefenseRuleRequest interface {
 	GoString() string
 	SetPathConfDTOList(v []*ModifySasContainerWebDefenseRuleRequestPathConfDTOList) *ModifySasContainerWebDefenseRuleRequest
 	GetPathConfDTOList() []*ModifySasContainerWebDefenseRuleRequestPathConfDTOList
+	SetResourceDirectoryAccountId(v int64) *ModifySasContainerWebDefenseRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleId(v int64) *ModifySasContainerWebDefenseRuleRequest
 	GetRuleId() *int64
 	SetRuleName(v string) *ModifySasContainerWebDefenseRuleRequest
@@ -18,8 +20,16 @@ type iModifySasContainerWebDefenseRuleRequest interface {
 }
 
 type ModifySasContainerWebDefenseRuleRequest struct {
-	// The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns an HTTP 400 error with the error code -101.
+	// The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns HTTP 400 with error code -101.
 	PathConfDTOList []*ModifySasContainerWebDefenseRuleRequestPathConfDTOList `json:"PathConfDTOList,omitempty" xml:"PathConfDTOList,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule ID.
 	//
 	// This parameter is required.
@@ -48,6 +58,10 @@ func (s *ModifySasContainerWebDefenseRuleRequest) GetPathConfDTOList() []*Modify
 	return s.PathConfDTOList
 }
 
+func (s *ModifySasContainerWebDefenseRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifySasContainerWebDefenseRuleRequest) GetRuleId() *int64 {
 	return s.RuleId
 }
@@ -58,6 +72,11 @@ func (s *ModifySasContainerWebDefenseRuleRequest) GetRuleName() *string {
 
 func (s *ModifySasContainerWebDefenseRuleRequest) SetPathConfDTOList(v []*ModifySasContainerWebDefenseRuleRequestPathConfDTOList) *ModifySasContainerWebDefenseRuleRequest {
 	s.PathConfDTOList = v
+	return s
+}
+
+func (s *ModifySasContainerWebDefenseRuleRequest) SetResourceDirectoryAccountId(v int64) *ModifySasContainerWebDefenseRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -129,7 +148,7 @@ type ModifySasContainerWebDefenseRuleRequestPathConfDTOList struct {
 	//
 	// php
 	ExcludeFileType *string `json:"ExcludeFileType,omitempty" xml:"ExcludeFileType,omitempty"`
-	// The Defense mode. Valid values:
+	// The defense mode. Valid values:
 	//
 	// - **0**: Basic pattern (whitelist).
 	//
@@ -159,7 +178,7 @@ type ModifySasContainerWebDefenseRuleRequestPathConfDTOList struct {
 	//
 	// 12345678
 	PathConfId *int64 `json:"PathConfId,omitempty" xml:"PathConfId,omitempty"`
-	// The list of whitelisted processes.
+	// The process whitelist.
 	ProcessPathList []*string `json:"ProcessPathList,omitempty" xml:"ProcessPathList,omitempty" type:"Repeated"`
 }
 

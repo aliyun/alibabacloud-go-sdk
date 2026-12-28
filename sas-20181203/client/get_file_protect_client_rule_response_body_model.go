@@ -64,13 +64,13 @@ func (s *GetFileProtectClientRuleResponseBody) Validate() error {
 type GetFileProtectClientRuleResponseBodyData struct {
 	// The alert notification level. Valid values:
 	//
-	// - 0: no alert
+	// - 0: No alert.
 	//
-	// - 1: reminder
+	// - 1: Notice.
 	//
-	// - 2: suspicious
+	// - 2: Suspicious.
 	//
-	// - 3: high-risk
+	// - 3: High risk.
 	//
 	// example:
 	//
@@ -78,11 +78,11 @@ type GetFileProtectClientRuleResponseBodyData struct {
 	AlertLevel *int32 `json:"AlertLevel,omitempty" xml:"AlertLevel,omitempty"`
 	// The list of excluded users.
 	ExcludeUsers []*string `json:"ExcludeUsers,omitempty" xml:"ExcludeUsers,omitempty" type:"Repeated"`
-	// The operations performed on files.
+	// The operations performed on the file.
 	FileOps []*string `json:"FileOps,omitempty" xml:"FileOps,omitempty" type:"Repeated"`
 	// The monitored file paths. Wildcards are supported.
 	FilePaths []*string `json:"FilePaths,omitempty" xml:"FilePaths,omitempty" type:"Repeated"`
-	// The protected file types.
+	// The types of protected files.
 	FileTypes []*string `json:"FileTypes,omitempty" xml:"FileTypes,omitempty" type:"Repeated"`
 	// The rule ID.
 	//
@@ -92,9 +92,9 @@ type GetFileProtectClientRuleResponseBodyData struct {
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The operating system type. Valid values:
 	//
-	// - **windows**: Windows
+	// - **windows**: Windows.
 	//
-	// - **linux**: Linux
+	// - **linux**: Linux.
 	//
 	// example:
 	//
@@ -102,13 +102,13 @@ type GetFileProtectClientRuleResponseBodyData struct {
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
 	// The process paths. Wildcards are supported.
 	ProcPaths []*string `json:"ProcPaths,omitempty" xml:"ProcPaths,omitempty" type:"Repeated"`
-	// The behavior of the rule on the client. Valid values:
+	// The action of the rule on the client. Valid values:
 	//
-	// - monitor: alert
+	// - monitor: Alert.
 	//
-	// - block: block
+	// - block: Block.
 	//
-	// - pass: allow
+	// - pass: Allow.
 	//
 	// example:
 	//
@@ -122,9 +122,9 @@ type GetFileProtectClientRuleResponseBodyData struct {
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
 	// The rule status. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//

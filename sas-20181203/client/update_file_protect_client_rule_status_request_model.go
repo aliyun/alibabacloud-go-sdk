@@ -19,6 +19,8 @@ type iUpdateFileProtectClientRuleStatusRequest interface {
 	GetIdList() []*int64
 	SetPlatform(v string) *UpdateFileProtectClientRuleStatusRequest
 	GetPlatform() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateFileProtectClientRuleStatusRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleAction(v string) *UpdateFileProtectClientRuleStatusRequest
 	GetRuleAction() *string
 	SetRuleName(v string) *UpdateFileProtectClientRuleStatusRequest
@@ -38,7 +40,7 @@ type UpdateFileProtectClientRuleStatusRequest struct {
 	//
 	// - 2: Suspicious.
 	//
-	// - 3: High risk.
+	// - 3: High-risk.
 	//
 	// example:
 	//
@@ -46,7 +48,7 @@ type UpdateFileProtectClientRuleStatusRequest struct {
 	AlertLevel *int32 `json:"AlertLevel,omitempty" xml:"AlertLevel,omitempty"`
 	// The list of excluded rule IDs.
 	ExcludeIdList []*int64 `json:"ExcludeIdList,omitempty" xml:"ExcludeIdList,omitempty" type:"Repeated"`
-	// The name of the file.
+	// The file name.
 	//
 	// example:
 	//
@@ -54,7 +56,7 @@ type UpdateFileProtectClientRuleStatusRequest struct {
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
 	// The list of rule IDs.
 	IdList []*int64 `json:"IdList,omitempty" xml:"IdList,omitempty" type:"Repeated"`
-	// The type of the operating system. Valid values:
+	// The operating system type. Valid values:
 	//
 	// - **windows**: Windows.
 	//
@@ -64,6 +66,14 @@ type UpdateFileProtectClientRuleStatusRequest struct {
 	//
 	// linux
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The action of the rule. Valid values:
 	//
 	// - **block**: Block.
@@ -132,6 +142,10 @@ func (s *UpdateFileProtectClientRuleStatusRequest) GetPlatform() *string {
 	return s.Platform
 }
 
+func (s *UpdateFileProtectClientRuleStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateFileProtectClientRuleStatusRequest) GetRuleAction() *string {
 	return s.RuleAction
 }
@@ -170,6 +184,11 @@ func (s *UpdateFileProtectClientRuleStatusRequest) SetIdList(v []*int64) *Update
 
 func (s *UpdateFileProtectClientRuleStatusRequest) SetPlatform(v string) *UpdateFileProtectClientRuleStatusRequest {
 	s.Platform = &v
+	return s
+}
+
+func (s *UpdateFileProtectClientRuleStatusRequest) SetResourceDirectoryAccountId(v int64) *UpdateFileProtectClientRuleStatusRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

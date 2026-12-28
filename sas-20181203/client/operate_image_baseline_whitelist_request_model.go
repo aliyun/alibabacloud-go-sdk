@@ -17,12 +17,14 @@ type iOperateImageBaselineWhitelistRequest interface {
 	GetLang() *string
 	SetOperation(v string) *OperateImageBaselineWhitelistRequest
 	GetOperation() *string
+	SetResourceDirectoryAccountId(v int64) *OperateImageBaselineWhitelistRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanRange(v []*string) *OperateImageBaselineWhitelistRequest
 	GetScanRange() []*string
 }
 
 type OperateImageBaselineWhitelistRequest struct {
-	// The list of baseline sub-item keys.
+	// The list of keys for baseline sub-items.
 	//
 	// This parameter is required.
 	//
@@ -30,13 +32,13 @@ type OperateImageBaselineWhitelistRequest struct {
 	//
 	// hc.image.checklist.identify.hc_exploit_es_linux.item
 	BaselineItemKeyList *string `json:"BaselineItemKeyList,omitempty" xml:"BaselineItemKeyList,omitempty"`
-	// The image UUID.
+	// The UUID of the image.
 	//
 	// example:
 	//
 	// a5250ebca765dc9eb1a84b790b0e****
 	ImageUuid *string `json:"ImageUuid,omitempty" xml:"ImageUuid,omitempty"`
-	// The language type for the request and response. Default value: **zh**. Valid values:
+	// Specifies the language type for requests and responses. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -46,11 +48,11 @@ type OperateImageBaselineWhitelistRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The operation type. Valid values:
+	// The type of operation. Valid values:
 	//
-	// - **add**: increase.
+	// - **add**: Add.
 	//
-	// - **del**: delete.
+	// - **del**: Delete.
 	//
 	// This parameter is required.
 	//
@@ -58,6 +60,14 @@ type OperateImageBaselineWhitelistRequest struct {
 	//
 	// add
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The collection of scan ranges.
 	ScanRange []*string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty" type:"Repeated"`
 }
@@ -86,6 +96,10 @@ func (s *OperateImageBaselineWhitelistRequest) GetOperation() *string {
 	return s.Operation
 }
 
+func (s *OperateImageBaselineWhitelistRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *OperateImageBaselineWhitelistRequest) GetScanRange() []*string {
 	return s.ScanRange
 }
@@ -107,6 +121,11 @@ func (s *OperateImageBaselineWhitelistRequest) SetLang(v string) *OperateImageBa
 
 func (s *OperateImageBaselineWhitelistRequest) SetOperation(v string) *OperateImageBaselineWhitelistRequest {
 	s.Operation = &v
+	return s
+}
+
+func (s *OperateImageBaselineWhitelistRequest) SetResourceDirectoryAccountId(v int64) *OperateImageBaselineWhitelistRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

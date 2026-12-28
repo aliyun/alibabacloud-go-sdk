@@ -30,13 +30,15 @@ type iDescribeWarningExportInfoResponseBody interface {
 }
 
 type DescribeWarningExportInfoResponseBody struct {
-	// The number of exported baseline records.
+	// The number of baseline records that have been exported.
 	//
 	// example:
 	//
 	// 1
 	CurrentCount *int32 `json:"CurrentCount,omitempty" xml:"CurrentCount,omitempty"`
-	// The status of the export task. Valid values:
+	// The status of the export task.
+	//
+	// Valid values:
 	//
 	// - **init**: The export is being initialized.
 	//
@@ -66,13 +68,13 @@ type DescribeWarningExportInfoResponseBody struct {
 	//
 	// https://eds.aliyun.com/notification/entitle/64b5c3e2-e52b-4d29-9617-e7e6d74XXXX
 	Link *string `json:"Link,omitempty" xml:"Link,omitempty"`
-	// The prompt message for the export result. Fixed value: **successful**, which indicates that the export succeeded.
+	// The message about the export result. Fixed value: **successful**, which indicates that the export succeeded.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The export progress percentage (%).
+	// The export progress in percentage (%).
 	//
 	// example:
 	//

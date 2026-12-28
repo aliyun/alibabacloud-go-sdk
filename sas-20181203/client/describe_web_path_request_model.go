@@ -20,22 +20,29 @@ type iDescribeWebPathRequest interface {
 }
 
 type DescribeWebPathRequest struct {
-	// The page number of the current page in a paged query. Paging is used to display results.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page in a paged query. Paging is used to display results.
+	// The maximum number of entries returned per page in a paging query.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account (Alibaba Cloud account) in the resource directory.
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The alert configuration type. Valid values:
 	//
-	// - **web_path**.
+	// - **web_path**
 	//
 	// example:
 	//

@@ -11,6 +11,8 @@ type iModifyVulTargetConfigRequest interface {
 	GoString() string
 	SetConfig(v string) *ModifyVulTargetConfigRequest
 	GetConfig() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyVulTargetConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *ModifyVulTargetConfigRequest
 	GetSourceIp() *string
 	SetType(v string) *ModifyVulTargetConfigRequest
@@ -22,9 +24,9 @@ type iModifyVulTargetConfigRequest interface {
 type ModifyVulTargetConfigRequest struct {
 	// Specifies whether to enable or disable vulnerability detection. Valid values:
 	//
-	// - **on**: Enable vulnerability detection.
+	// - **on**: Enables vulnerability detection.
 	//
-	// - **off**: Disable vulnerability detection.
+	// - **off**: Disables vulnerability detection.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +34,15 @@ type ModifyVulTargetConfigRequest struct {
 	//
 	// off
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The IP address of the access source.
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
@@ -46,7 +56,7 @@ type ModifyVulTargetConfigRequest struct {
 	//
 	// - **cms**: Web-CMS vulnerability
 	//
-	// - **emg**: urgent vulnerability.
+	// - **emg**: Emergency vulnerability
 	//
 	// This parameter is required.
 	//
@@ -76,6 +86,10 @@ func (s *ModifyVulTargetConfigRequest) GetConfig() *string {
 	return s.Config
 }
 
+func (s *ModifyVulTargetConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyVulTargetConfigRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -90,6 +104,11 @@ func (s *ModifyVulTargetConfigRequest) GetUuid() *string {
 
 func (s *ModifyVulTargetConfigRequest) SetConfig(v string) *ModifyVulTargetConfigRequest {
 	s.Config = &v
+	return s
+}
+
+func (s *ModifyVulTargetConfigRequest) SetResourceDirectoryAccountId(v int64) *ModifyVulTargetConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -26,7 +26,7 @@ type iListInstanceCatalogRequest interface {
 }
 
 type ListInstanceCatalogRequest struct {
-	// The language type of the request and response messages. Valid values:
+	// The language of the request and response. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -40,13 +40,13 @@ type ListInstanceCatalogRequest struct {
 	//
 	// - **true**: Filters assets that support custom checks.
 	//
-	// - **false**: All check assets. This is the default value.
+	// - **false**: All checked assets. This is the default value.
 	//
 	// example:
 	//
 	// true
 	OnlyCustom *bool `json:"OnlyCustom,omitempty" xml:"OnlyCustom,omitempty"`
-	// The ID of the region where the instance to be queried is located. Valid values:
+	// The ID of the region where the instances to query reside. Valid values:
 	//
 	// - **cn-hangzhou**: Center.
 	//

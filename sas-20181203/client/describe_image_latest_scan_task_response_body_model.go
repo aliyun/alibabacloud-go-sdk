@@ -16,7 +16,7 @@ type iDescribeImageLatestScanTaskResponseBody interface {
 }
 
 type DescribeImageLatestScanTaskResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -78,13 +78,13 @@ type DescribeImageLatestScanTaskResponseBodyTask struct {
 	//
 	// 100
 	Finish *int32 `json:"Finish,omitempty" xml:"Finish,omitempty"`
-	// The time when the task ended. This parameter is returned only when the task status is Finished. Otherwise, an empty value is returned. This value is a UNIX timestamp. Unit: milliseconds.
+	// The end time of the task. This parameter has a value only when the task status is Finished. Otherwise, an empty value is returned. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1669693430977
 	FinishTime *int64 `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//
@@ -96,39 +96,39 @@ type DescribeImageLatestScanTaskResponseBodyTask struct {
 	//
 	// 2022-12-20 12:00:05
 	Modified *string `json:"Modified,omitempty" xml:"Modified,omitempty"`
-	// The task name.
+	// The name of the task.
 	//
 	// example:
 	//
 	// IMAGE_SCAN
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The creation method. The task can be created from the console or by calling an API operation. Valid values:
+	// The creation method. The task can be created in the console or by calling an API operation. Valid values:
 	//
 	// - **console_batch**: console
 	//
-	// - **openapi**: API
+	// - **openapi**: OpenAPI
 	//
 	// example:
 	//
 	// console_batch
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The time when the task started. This value is a UNIX timestamp. Unit: milliseconds.
+	// The start time of the task. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1668614400000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The task status. Valid values:
+	// The status of the task. Valid values:
 	//
-	// - **PROCESSING**: The task is being executed.
+	// - **PROCESSING**: The task is running.
 	//
 	// - **START**: The task is starting.
 	//
-	// - **MESSAGE_SEND**: The scan is being distributed.
+	// - **MESSAGE_SEND**: The detection task is being distributed.
 	//
 	// - **PRE_ANALYZER**: The image is being pre-checked.
 	//
-	// - **SUCCESS**: The task is executed.
+	// - **SUCCESS**: The task succeeded.
 	//
 	// - **FAIL**: The task failed.
 	//
@@ -144,7 +144,7 @@ type DescribeImageLatestScanTaskResponseBodyTask struct {
 	//
 	// 8f0fbdb41d3d1ade4ffdf21558443f4c03342010563bb8c43ccc09594d50****
 	Target *string `json:"Target,omitempty" xml:"Target,omitempty"`
-	// The scan target type. Valid values:
+	// The type of the scan target. Valid values:
 	//
 	// - **IMAGE**: image
 	//
@@ -158,7 +158,7 @@ type DescribeImageLatestScanTaskResponseBodyTask struct {
 	//
 	// 0a960b9a48b788a8689154b032bf****
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The task type. Valid values:
+	// The type of the task. Valid values:
 	//
 	// - **IMAGE_SCAN**: image scan
 	//

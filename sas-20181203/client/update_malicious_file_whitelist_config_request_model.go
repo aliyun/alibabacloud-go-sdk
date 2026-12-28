@@ -21,6 +21,8 @@ type iUpdateMaliciousFileWhitelistConfigRequest interface {
 	GetOperator() *string
 	SetRemark(v string) *UpdateMaliciousFileWhitelistConfigRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateMaliciousFileWhitelistConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *UpdateMaliciousFileWhitelistConfigRequest
 	GetSource() *string
 	SetTargetType(v string) *UpdateMaliciousFileWhitelistConfigRequest
@@ -30,7 +32,7 @@ type iUpdateMaliciousFileWhitelistConfigRequest interface {
 }
 
 type UpdateMaliciousFileWhitelistConfigRequest struct {
-	// The rule ID. This parameter is optional. If you do not specify this parameter, a whitelist rule is created.
+	// The rule ID. This parameter is optional. If you do not specify this parameter, a new whitelist rule is created.
 	//
 	// example:
 	//
@@ -38,7 +40,7 @@ type UpdateMaliciousFileWhitelistConfigRequest struct {
 	ConfigId *int64 `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
 	// The alerting name. Valid values:
 	//
-	// - ALL: all Alarm Metric.
+	// - ALL: all Alarm Metric
 	//
 	// example:
 	//
@@ -56,43 +58,51 @@ type UpdateMaliciousFileWhitelistConfigRequest struct {
 	//
 	// b2cf9747ee49d8d9b105cf16e078cc16
 	FieldValue *string `json:"FieldValue,omitempty" xml:"FieldValue,omitempty"`
-	// The operator used for rule matching. Valid values:
+	// The operator used for rule evaluation. Valid values:
 	//
-	// - strEqual: string equals.
+	// - strEqual: string equality
 	//
 	// example:
 	//
 	// strEqual
 	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
-	// The remarks.
+	// The remark.
 	//
 	// example:
 	//
 	// test
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The business source. Valid values:
 	//
-	// - agentless: agentless detection.
+	// - agentless: agentless detection
 	//
 	// example:
 	//
 	// agentless
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The type of the target scope. Valid values:
+	// The type of the target to which the rule applies. Valid values:
 	//
 	// - ALL: all assets
 	//
-	// - SELECTION_KEY: assets selected by using the asset selection component.
+	// - SELECTION_KEY: assets selected by using the asset selection component
 	//
 	// example:
 	//
 	// ALL
 	TargetType *string `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
-	// The target scope. Valid values:
+	// The scope of the target to which the rule applies. Valid values:
 	//
 	// - ALL: all assets
 	//
-	// - Other values: the key of the asset scope selected by using the asset selection component.
+	// - Other values: the key of the asset scope selected by using the asset selection component
 	//
 	// example:
 	//
@@ -130,6 +140,10 @@ func (s *UpdateMaliciousFileWhitelistConfigRequest) GetOperator() *string {
 
 func (s *UpdateMaliciousFileWhitelistConfigRequest) GetRemark() *string {
 	return s.Remark
+}
+
+func (s *UpdateMaliciousFileWhitelistConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *UpdateMaliciousFileWhitelistConfigRequest) GetSource() *string {
@@ -171,6 +185,11 @@ func (s *UpdateMaliciousFileWhitelistConfigRequest) SetOperator(v string) *Updat
 
 func (s *UpdateMaliciousFileWhitelistConfigRequest) SetRemark(v string) *UpdateMaliciousFileWhitelistConfigRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *UpdateMaliciousFileWhitelistConfigRequest) SetResourceDirectoryAccountId(v int64) *UpdateMaliciousFileWhitelistConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

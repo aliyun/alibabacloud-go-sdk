@@ -28,13 +28,13 @@ type iDescribeBruteForceRecordsRequest interface {
 }
 
 type DescribeBruteForceRecordsRequest struct {
-	// The IP address blocked in defense against brute-force attacks.
+	// The IP address blocked by the prevention policy for brute-force attacks.
 	//
 	// example:
 	//
 	// 175.106.XX.XX
 	BlockIp *string `json:"BlockIp,omitempty" xml:"BlockIp,omitempty"`
-	// The page number of the current page in a paging query.
+	// The page number of the current page for paging in a paged query.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type DescribeBruteForceRecordsRequest struct {
 	//
 	// i-bp1fu4aqltf1huhc****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The maximum number of entries to return per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned. Specify a value for this parameter.
+	// The maximum number of entries to return on each page for paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Specify this parameter.
 	//
 	// example:
 	//
@@ -57,9 +57,16 @@ type DescribeBruteForceRecordsRequest struct {
 	// example:
 	//
 	// 222.185.XX.XX
-	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The status of the defense rule against brute-force attacks. Valid values:
 	//
 	// - **0**: Invalid.

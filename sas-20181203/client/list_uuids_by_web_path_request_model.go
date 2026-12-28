@@ -22,7 +22,7 @@ type iListUuidsByWebPathRequest interface {
 }
 
 type ListUuidsByWebPathRequest struct {
-	// The page number of the current page in a paging query.
+	// The page number of the current page for paging in a paged query.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type ListUuidsByWebPathRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries to return on each page in a paging query.
+	// The maximum number of entries per page for paging in a paged query.
 	//
 	// This parameter is required.
 	//
@@ -38,15 +38,19 @@ type ListUuidsByWebPathRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource directory folder, which is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The type of the web path. Valid values:
+	// The web path type. Valid values:
 	//
-	// - **def**: Automatically identified by the system.
+	// - **def**: automatically identified by the system
 	//
-	// - **customize**: Manually added.
+	// - **customize**: manually added
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type iDeleteHoneypotNodeResponseBody interface {
 }
 
 type DeleteHoneypotNodeResponseBody struct {
-	// The result code. A value of **200*	- indicates success, and any other value indicates failure. You can use this field to identify the cause of the failure.
+	// The result code. A value of **200*	- indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type DeleteHoneypotNodeResponseBody struct {
 	//
 	// 49FDE92F-A0B8-56CC-B7A8-23B17646CCAD
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
 	// - **true**: successful
 	//

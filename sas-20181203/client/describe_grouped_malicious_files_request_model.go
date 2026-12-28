@@ -46,13 +46,13 @@ type iDescribeGroupedMaliciousFilesRequest interface {
 }
 
 type DescribeGroupedMaliciousFilesRequest struct {
-	// The ID of the cluster to which the server whose abnormal events you want to query belongs.
+	// The cluster ID of the server for which you want to query exception events.
 	//
 	// example:
 	//
 	// c556c8133b5ad4378b7fc533ddbda****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The page number of the page to return. Pages start from page **1**. Default value: **1**.
+	// The page number of the returned page. Pages start from **1**. Default value: **1**.
 	//
 	// This parameter is required.
 	//
@@ -60,9 +60,7 @@ type DescribeGroupedMaliciousFilesRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The name of the malicious file to query.
-	//
-	// > Fuzzy search is supported.
+	// The name of the malicious file to query. Fuzzy match is supported.
 	//
 	// example:
 	//
@@ -96,7 +94,7 @@ type DescribeGroupedMaliciousFilesRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The severity levels of the malicious samples in images to query. You can specify multiple values separated by commas (,). Valid values:
+	// The severity levels of the malicious image samples to query. You can specify multiple values separated by commas (,). Valid values:
 	//
 	// - **serious**: Urgent
 	//
@@ -108,13 +106,13 @@ type DescribeGroupedMaliciousFilesRequest struct {
 	//
 	// serious
 	Levels *string `json:"Levels,omitempty" xml:"Levels,omitempty"`
-	// The MD5 hash of the malicious file.
+	// The MD5 hash value of the malicious file.
 	//
 	// example:
 	//
 	// d836968041f7683b5459****
 	MaliciousMd5 *string `json:"MaliciousMd5,omitempty" xml:"MaliciousMd5,omitempty"`
-	// The maximum number of entries to return on each page during paging in a paged query. Default value: **20**.
+	// The maximum number of entries to return on each page. Default value: **20**.
 	//
 	// This parameter is required.
 	//
@@ -122,33 +120,25 @@ type DescribeGroupedMaliciousFilesRequest struct {
 	//
 	// 20
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the image repository.
-	//
-	// > You can call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry to obtain the repository ID from the **RepoId*	- response parameter.
+	// The ID of the image repository. You can obtain the repository ID by calling the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry and using the value of the **RepoId*	- response parameter.
 	//
 	// example:
 	//
 	// crr-vridcl4****
 	RepoId *string `json:"RepoId,omitempty" xml:"RepoId,omitempty"`
-	// The ID of the Container Registry instance.
-	//
-	// > You can call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry to obtain the instance ID from the **InstanceId*	- response parameter.
+	// The ID of the Container Registry instance. You can obtain the instance ID by calling the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry and using the value of the **InstanceId*	- response parameter.
 	//
 	// example:
 	//
 	// cri-datvailb****
 	RepoInstanceId *string `json:"RepoInstanceId,omitempty" xml:"RepoInstanceId,omitempty"`
-	// The name of the image repository.
-	//
-	// > Fuzzy search is supported.
+	// The name of the image repository. Fuzzy match is supported.
 	//
 	// example:
 	//
 	// centos
 	RepoName *string `json:"RepoName,omitempty" xml:"RepoName,omitempty"`
-	// The name of the namespace to which the image repository belongs.
-	//
-	// > Fuzzy search is supported.
+	// The name of the namespace for the image repository. Fuzzy match is supported.
 	//
 	// example:
 	//
@@ -183,9 +173,14 @@ type DescribeGroupedMaliciousFilesRequest struct {
 	// example:
 	//
 	// cn-shanghai
-	RepoRegionId               *string `json:"RepoRegionId,omitempty" xml:"RepoRegionId,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The scan scopes.
+	RepoRegionId *string `json:"RepoRegionId,omitempty" xml:"RepoRegionId,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The scan ranges.
 	ScanRange []*string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty" type:"Repeated"`
 }
 

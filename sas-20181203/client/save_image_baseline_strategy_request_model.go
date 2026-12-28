@@ -15,6 +15,8 @@ type iSaveImageBaselineStrategyRequest interface {
 	GetImageVulClean() *int32
 	SetLang(v string) *SaveImageBaselineStrategyRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *SaveImageBaselineStrategyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *SaveImageBaselineStrategyRequest
 	GetSource() *string
 	SetStrategyId(v int64) *SaveImageBaselineStrategyRequest
@@ -24,9 +26,9 @@ type iSaveImageBaselineStrategyRequest interface {
 }
 
 type SaveImageBaselineStrategyRequest struct {
-	// The baseline items.
+	// The list of baseline sub-items.
 	//
-	// > You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) API to obtain the value of this parameter.
+	// >You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -34,13 +36,13 @@ type SaveImageBaselineStrategyRequest struct {
 	//
 	// ak_leak
 	BaselineItemList *string `json:"BaselineItemList,omitempty" xml:"BaselineItemList,omitempty"`
-	// The baseline risk retention period, in days.
+	// The retention period of baseline risks. Unit: days.
 	//
 	// example:
 	//
 	// 90
 	ImageVulClean *int32 `json:"ImageVulClean,omitempty" xml:"ImageVulClean,omitempty"`
-	// The language of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -50,7 +52,15 @@ type SaveImageBaselineStrategyRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The data source. If you do not specify this parameter, the operation queries image baseline strategies by default. Valid values:
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The data source. If this parameter is left empty, image baseline policies are queried by default. Valid values:
 	//
 	// - **default**: image
 	//
@@ -60,15 +70,15 @@ type SaveImageBaselineStrategyRequest struct {
 	//
 	// agentless
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The ID of the baseline check strategy.
+	// The ID of the baseline check policy.
 	//
-	// > You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) API to obtain the value of this parameter.
+	// >You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 8639
 	StrategyId *int64 `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
-	// The name of the baseline check strategy.
+	// The name of the baseline check policy.
 	//
 	// example:
 	//
@@ -96,6 +106,10 @@ func (s *SaveImageBaselineStrategyRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *SaveImageBaselineStrategyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *SaveImageBaselineStrategyRequest) GetSource() *string {
 	return s.Source
 }
@@ -120,6 +134,11 @@ func (s *SaveImageBaselineStrategyRequest) SetImageVulClean(v int32) *SaveImageB
 
 func (s *SaveImageBaselineStrategyRequest) SetLang(v string) *SaveImageBaselineStrategyRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *SaveImageBaselineStrategyRequest) SetResourceDirectoryAccountId(v int64) *SaveImageBaselineStrategyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -13,36 +13,46 @@ type iSetSensitiveDefineRuleConfigRequest interface {
 	GetConfig() *string
 	SetEnableNewRule(v int32) *SetSensitiveDefineRuleConfigRequest
 	GetEnableNewRule() *int32
+	SetResourceDirectoryAccountId(v int64) *SetSensitiveDefineRuleConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *SetSensitiveDefineRuleConfigRequest
 	GetSource() *string
 }
 
 type SetSensitiveDefineRuleConfigRequest struct {
-	// The configurations of the custom check rule. The value is in the JSON format. Valid values of keys:
+	// The custom rule configuration. The key can be set to the following values:
 	//
-	// 	- **classKey**: the category keyword of the check rule.
+	// - **classKey**: the keyword of the check item category.
 	//
-	// 	- **ruleList**: the keyword of the check rule.
+	// - **ruleList**: the keyword of the rule.
 	//
 	// example:
 	//
 	// [{\"classKey\": \"password\", \"ruleList\": [\"huaweicloud_ak\", \"ak_leak\"]}]
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// Specifies whether to enable the new ruled for automatic check only on agentless detection. Valid values:
+	// Specifies whether to enable automatic checks for new rules. This parameter takes effect only for agentless checks. Valid values:
 	//
-	// 	- **0**: no.
+	// - **0**: disabled.
 	//
-	// 	- **1**: yes.
+	// - **1**: enabled.
 	//
 	// example:
 	//
 	// 1
 	EnableNewRule *int32 `json:"EnableNewRule,omitempty" xml:"EnableNewRule,omitempty"`
-	// The source of the check rules. Valid values:
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
 	//
-	// 	- **image**: image.
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
-	// 	- **agentless**: agentless detection.
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source of the sensitive file check item. Valid values:
+	//
+	// - **image**: image.
+	//
+	// - **agentless**: agentless.
 	//
 	// example:
 	//
@@ -66,6 +76,10 @@ func (s *SetSensitiveDefineRuleConfigRequest) GetEnableNewRule() *int32 {
 	return s.EnableNewRule
 }
 
+func (s *SetSensitiveDefineRuleConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *SetSensitiveDefineRuleConfigRequest) GetSource() *string {
 	return s.Source
 }
@@ -77,6 +91,11 @@ func (s *SetSensitiveDefineRuleConfigRequest) SetConfig(v string) *SetSensitiveD
 
 func (s *SetSensitiveDefineRuleConfigRequest) SetEnableNewRule(v int32) *SetSensitiveDefineRuleConfigRequest {
 	s.EnableNewRule = &v
+	return s
+}
+
+func (s *SetSensitiveDefineRuleConfigRequest) SetResourceDirectoryAccountId(v int64) *SetSensitiveDefineRuleConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

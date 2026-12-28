@@ -13,12 +13,14 @@ type iOperationCustomizeReportChartRequest interface {
 	GetChartIds() *string
 	SetReportId(v int64) *OperationCustomizeReportChartRequest
 	GetReportId() *int64
+	SetResourceDirectoryAccountId(v int64) *OperationCustomizeReportChartRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type OperationCustomizeReportChartRequest struct {
-	// The IDs of report chart configurations. Separate multiple IDs with commas (,).
+	// The IDs of the report chart configurations. Separate multiple IDs with commas.
 	//
-	// >Call [DescribeChartList](~~DescribeChartList~~) to obtain this parameter.
+	// > You can call the [DescribeChartList](~~DescribeChartList~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +30,7 @@ type OperationCustomizeReportChartRequest struct {
 	ChartIds *string `json:"ChartIds,omitempty" xml:"ChartIds,omitempty"`
 	// The report ID.
 	//
-	// >Call [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) to obtain this parameter.
+	// > You can call the [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -36,6 +38,14 @@ type OperationCustomizeReportChartRequest struct {
 	//
 	// 123
 	ReportId *int64 `json:"ReportId,omitempty" xml:"ReportId,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s OperationCustomizeReportChartRequest) String() string {
@@ -54,6 +64,10 @@ func (s *OperationCustomizeReportChartRequest) GetReportId() *int64 {
 	return s.ReportId
 }
 
+func (s *OperationCustomizeReportChartRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *OperationCustomizeReportChartRequest) SetChartIds(v string) *OperationCustomizeReportChartRequest {
 	s.ChartIds = &v
 	return s
@@ -61,6 +75,11 @@ func (s *OperationCustomizeReportChartRequest) SetChartIds(v string) *OperationC
 
 func (s *OperationCustomizeReportChartRequest) SetReportId(v int64) *OperationCustomizeReportChartRequest {
 	s.ReportId = &v
+	return s
+}
+
+func (s *OperationCustomizeReportChartRequest) SetResourceDirectoryAccountId(v int64) *OperationCustomizeReportChartRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

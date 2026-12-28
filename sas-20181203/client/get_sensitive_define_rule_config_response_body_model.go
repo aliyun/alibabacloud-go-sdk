@@ -22,7 +22,7 @@ type iGetSensitiveDefineRuleConfigResponseBody interface {
 }
 
 type GetSensitiveDefineRuleConfigResponseBody struct {
-	// The status code returned for the request.
+	// The status code returned by the request.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *GetSensitiveDefineRuleConfigResponseBody) Validate() error {
 }
 
 type GetSensitiveDefineRuleConfigResponseBodyData struct {
-	// Specifies whether automatic checking is enabled for new rules. This takes effect only for agentless checks. Valid values:
+	// Specifies whether automatic checks are enabled for new rules. This takes effect only for agentless checks. Valid values:
 	//
 	// - **0**: Disabled.
 	//
@@ -293,7 +293,7 @@ type GetSensitiveDefineRuleConfigResponseBodyDataRuleTreeRuleList struct {
 	//
 	// huaweicloud_ak
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// Specifies whether the rule is selected. Valid values:
+	// Specifies whether the item is selected. Valid values:
 	//
 	// - **true**: Selected.
 	//

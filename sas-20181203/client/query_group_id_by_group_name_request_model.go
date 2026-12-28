@@ -11,6 +11,8 @@ type iQueryGroupIdByGroupNameRequest interface {
 	GoString() string
 	SetGroupName(v string) *QueryGroupIdByGroupNameRequest
 	GetGroupName() *string
+	SetResourceDirectoryAccountId(v int64) *QueryGroupIdByGroupNameRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *QueryGroupIdByGroupNameRequest
 	GetSourceIp() *string
 }
@@ -24,7 +26,15 @@ type QueryGroupIdByGroupNameRequest struct {
 	//
 	// TestGroupName
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The IP address of the access source.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+	//
+	// >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
@@ -44,12 +54,21 @@ func (s *QueryGroupIdByGroupNameRequest) GetGroupName() *string {
 	return s.GroupName
 }
 
+func (s *QueryGroupIdByGroupNameRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *QueryGroupIdByGroupNameRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
 
 func (s *QueryGroupIdByGroupNameRequest) SetGroupName(v string) *QueryGroupIdByGroupNameRequest {
 	s.GroupName = &v
+	return s
+}
+
+func (s *QueryGroupIdByGroupNameRequest) SetResourceDirectoryAccountId(v int64) *QueryGroupIdByGroupNameRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -18,17 +18,17 @@ type iModifyAssetImportantRequest interface {
 type ModifyAssetImportantRequest struct {
 	// The importance level. Valid values:
 	//
-	// - **0**: test
+	// - **0**: Test.
 	//
-	// - **1**: normal
+	// - **1**: Normal.
 	//
-	// - **2**: important.
+	// - **2**: Important.
 	//
 	// example:
 	//
 	// 0
 	ImportantCode *int32 `json:"ImportantCode,omitempty" xml:"ImportantCode,omitempty"`
-	// The UUIDs of the servers. Separate multiple UUIDs with commas (,).
+	// The list of server UUIDs. Separate multiple UUIDs with commas (,).
 	//
 	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
 	//

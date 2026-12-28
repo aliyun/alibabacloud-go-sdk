@@ -50,7 +50,7 @@ type CreateUniBackupPolicyShrinkRequest struct {
 	//
 	// Pass****
 	AccountPassword *string `json:"AccountPassword,omitempty" xml:"AccountPassword,omitempty"`
-	// Specifies whether the database is manually added by the user. Valid values:
+	// Specifies whether the database is added by the user. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -74,15 +74,15 @@ type CreateUniBackupPolicyShrinkRequest struct {
 	//
 	// MYSQL
 	DatabaseType *string `json:"DatabaseType,omitempty" xml:"DatabaseType,omitempty"`
-	// The full backup policy. The value is in JSON format and contains the following fields:
+	// The full backup policy. The value is in JSON format and includes the following fields:
 	//
-	// - **start**: the start time of the backup.
+	// - **start**: the backup start time
 	//
-	// - **interval**: the interval.
+	// - **interval**: the interval period
 	//
-	// - **type**: the unit of the interval.
+	// - **type**: the unit of the interval period
 	//
-	// - **days**: the days of the week on which the backup is executed.
+	// - **days**: the days of the week when the backup is executed
 	//
 	// This parameter is required.
 	//
@@ -90,15 +90,15 @@ type CreateUniBackupPolicyShrinkRequest struct {
 	//
 	// {"days":[4],"interval":1,"planType":"weekly","startTime":"22:00:00"}
 	FullPlanShrink *string `json:"FullPlan,omitempty" xml:"FullPlan,omitempty"`
-	// The incremental backup policy. The value is in JSON format and contains the following fields:
+	// The incremental backup policy. The value is in JSON format and includes the following fields:
 	//
-	// - **start**: the start time of the backup.
+	// - **start**: the backup start time
 	//
-	// - **interval**: the interval.
+	// - **interval**: the interval period
 	//
-	// - **type**: the unit of the interval.
+	// - **type**: the unit of the interval period
 	//
-	// - **days**: the days of the week on which the backup is executed.
+	// - **days**: the days of the week when the backup is executed
 	//
 	// This parameter is required.
 	//
@@ -108,7 +108,7 @@ type CreateUniBackupPolicyShrinkRequest struct {
 	IncPlanShrink *string `json:"IncPlan,omitempty" xml:"IncPlan,omitempty"`
 	// The ID of the ECS instance.
 	//
-	// > You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to obtain this parameter.
+	// > You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to query this parameter.
 	//
 	// This parameter is required.
 	//
@@ -124,11 +124,15 @@ type CreateUniBackupPolicyShrinkRequest struct {
 	//
 	// mysql-policy
 	PolicyName *string `json:"PolicyName,omitempty" xml:"PolicyName,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The number of days for which backups are retained.
+	// The retention period of backups, in days.
 	//
 	// This parameter is required.
 	//
@@ -144,7 +148,7 @@ type CreateUniBackupPolicyShrinkRequest struct {
 	//
 	// 5242880
 	SpeedLimiter *int64 `json:"SpeedLimiter,omitempty" xml:"SpeedLimiter,omitempty"`
-	// The region where the server protected by the backup policy resides.
+	// The region of the server protected by the backup policy.
 	//
 	// This parameter is required.
 	//
@@ -152,9 +156,9 @@ type CreateUniBackupPolicyShrinkRequest struct {
 	//
 	// cn-hangzhou
 	UniRegionId *string `json:"UniRegionId,omitempty" xml:"UniRegionId,omitempty"`
-	// The UUID of the server that is backed up by the database anti-ransomware feature.
+	// The UUID of the server on which the database anti-ransomware backup is performed.
 	//
-	// > You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to obtain the UUID of the server.
+	// > You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to query the UUID of the server.
 	//
 	// example:
 	//

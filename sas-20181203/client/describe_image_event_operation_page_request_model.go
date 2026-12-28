@@ -30,27 +30,27 @@ type iDescribeImageEventOperationPageRequest interface {
 }
 
 type DescribeImageEventOperationPageRequest struct {
-	// The number of the page to return in a paged query.
+	// The page number of the current page in a paged query with paging.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The keyword of the alert metric.
+	// The keyword of the alert item.
 	//
 	// example:
 	//
 	// PEM
 	EventKey *string `json:"EventKey,omitempty" xml:"EventKey,omitempty"`
-	// The name of the alert metric.
+	// The name of the alert item.
 	//
 	// example:
 	//
 	// PEM
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// The alerting type. Valid values:
+	// The alerting Alarm Metric. Valid values:
 	//
-	// - **sensitiveFile**: sensitive file tampering.
+	// - **sensitiveFile**: Sensitive files.
 	//
 	// example:
 	//
@@ -62,9 +62,9 @@ type DescribeImageEventOperationPageRequest struct {
 	//
 	// 49616
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The language of the content in the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
@@ -72,18 +72,25 @@ type DescribeImageEventOperationPageRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page in a paged query.
+	// The maximum number of entries to return on each page in a paged query with paging.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source of the alert handling rule. Valid values:
 	//
-	// - **default**: image
+	// - **default**: Image.
 	//
-	// - **agentless**: agentless detection.
+	// - **agentless**: Agentless detection.
 	//
 	// example:
 	//

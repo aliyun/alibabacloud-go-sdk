@@ -18,11 +18,11 @@ type iDescribeRiskTypeRequest interface {
 }
 
 type DescribeRiskTypeRequest struct {
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
@@ -30,15 +30,15 @@ type DescribeRiskTypeRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The data source. Valid values:
 	//
-	// 	- **default**: host baseline
+	// - **default**: server baseline
 	//
-	// 	- **agentless**: agentless baseline
+	// - **agentless**: agentless baseline
 	//
 	// example:
 	//
 	// agentless
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The source IP address of the request.
+	// The source IP address.
 	//
 	// example:
 	//

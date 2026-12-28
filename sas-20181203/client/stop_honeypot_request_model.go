@@ -13,12 +13,14 @@ type iStopHoneypotRequest interface {
 	GetHoneypotId() *string
 	SetLang(v string) *StopHoneypotRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *StopHoneypotRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type StopHoneypotRequest struct {
 	// The ID of the honeypot.
 	//
-	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value.
+	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
 	//
 	// This parameter is required.
 	//
@@ -36,6 +38,14 @@ type StopHoneypotRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s StopHoneypotRequest) String() string {
@@ -54,6 +64,10 @@ func (s *StopHoneypotRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *StopHoneypotRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *StopHoneypotRequest) SetHoneypotId(v string) *StopHoneypotRequest {
 	s.HoneypotId = &v
 	return s
@@ -61,6 +75,11 @@ func (s *StopHoneypotRequest) SetHoneypotId(v string) *StopHoneypotRequest {
 
 func (s *StopHoneypotRequest) SetLang(v string) *StopHoneypotRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *StopHoneypotRequest) SetResourceDirectoryAccountId(v int64) *StopHoneypotRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

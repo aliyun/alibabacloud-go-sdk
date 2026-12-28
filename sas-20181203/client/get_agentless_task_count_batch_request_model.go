@@ -18,8 +18,15 @@ type iGetAgentlessTaskCountBatchRequest interface {
 }
 
 type GetAgentlessTaskCountBatchRequest struct {
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The object type for detection. Valid values:
+	// The detection object type. Valid values:
 	//
 	// - **1**: host snapshot
 	//

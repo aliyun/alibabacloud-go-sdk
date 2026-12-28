@@ -13,10 +13,14 @@ type iUpdateUnknownThreatDetectProcessRequest interface {
 	GetProcessId() *string
 	SetRemark(v string) *UpdateUnknownThreatDetectProcessRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateUnknownThreatDetectProcessRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type UpdateUnknownThreatDetectProcessRequest struct {
 	// The process ID.
+	//
+	// > Note: This parameter is required. If it is not provided, the API returns InvalidId (HTTP 400).
 	//
 	// example:
 	//
@@ -28,6 +32,14 @@ type UpdateUnknownThreatDetectProcessRequest struct {
 	//
 	// remark
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s UpdateUnknownThreatDetectProcessRequest) String() string {
@@ -46,6 +58,10 @@ func (s *UpdateUnknownThreatDetectProcessRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *UpdateUnknownThreatDetectProcessRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateUnknownThreatDetectProcessRequest) SetProcessId(v string) *UpdateUnknownThreatDetectProcessRequest {
 	s.ProcessId = &v
 	return s
@@ -53,6 +69,11 @@ func (s *UpdateUnknownThreatDetectProcessRequest) SetProcessId(v string) *Update
 
 func (s *UpdateUnknownThreatDetectProcessRequest) SetRemark(v string) *UpdateUnknownThreatDetectProcessRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *UpdateUnknownThreatDetectProcessRequest) SetResourceDirectoryAccountId(v int64) *UpdateUnknownThreatDetectProcessRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

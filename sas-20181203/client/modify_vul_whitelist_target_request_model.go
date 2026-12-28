@@ -13,6 +13,8 @@ type iModifyVulWhitelistTargetRequest interface {
 	GetId() *int64
 	SetReason(v string) *ModifyVulWhitelistTargetRequest
 	GetReason() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyVulWhitelistTargetRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *ModifyVulWhitelistTargetRequest
 	GetSourceIp() *string
 	SetTargetInfo(v string) *ModifyVulWhitelistTargetRequest
@@ -30,12 +32,20 @@ type ModifyVulWhitelistTargetRequest struct {
 	//
 	// 2533681
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The reason for adding the whitelist.
+	// The reason for adding the servers to the whitelist.
 	//
 	// example:
 	//
 	// 1221
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -44,15 +54,15 @@ type ModifyVulWhitelistTargetRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// Specifies the scope where the whitelist takes effect. This field is in JSON format and contains the following fields:
 	//
-	// - **type**: the scope type. Valid values:
+	// - **type**: the target type. Valid values:
 	//
-	//     - **GroupId**: group
+	//     - **GroupId**: server group
 	//
-	//     - **Uuid**: server asset
+	//     - **Uuid**: server
 	//
-	// - **uuids**: the collection of server asset UUIDs.
+	// - **uuids**: the UUIDs of the servers.
 	//
-	// - **groupIds**: the collection of group IDs.
+	// - **groupIds**: the IDs of the server groups.
 	//
 	// > If this value is empty, the whitelist applies to all servers. If **type*	- is set to **GroupId**, **groupIds*	- cannot be empty. If **type*	- is set to **Uuid**, **uuids*	- cannot be empty.
 	//
@@ -90,6 +100,10 @@ func (s *ModifyVulWhitelistTargetRequest) GetReason() *string {
 	return s.Reason
 }
 
+func (s *ModifyVulWhitelistTargetRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyVulWhitelistTargetRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -105,6 +119,11 @@ func (s *ModifyVulWhitelistTargetRequest) SetId(v int64) *ModifyVulWhitelistTarg
 
 func (s *ModifyVulWhitelistTargetRequest) SetReason(v string) *ModifyVulWhitelistTargetRequest {
 	s.Reason = &v
+	return s
+}
+
+func (s *ModifyVulWhitelistTargetRequest) SetResourceDirectoryAccountId(v int64) *ModifyVulWhitelistTargetRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

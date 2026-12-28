@@ -18,7 +18,7 @@ type iDeleteGroupRequest interface {
 }
 
 type DeleteGroupRequest struct {
-	// Specifies the ID of the server group to delete.
+	// The ID of the server group to delete.
 	//
 	// > To delete a server group, you must provide the server group ID. You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to obtain the ID.
 	//
@@ -28,6 +28,10 @@ type DeleteGroupRequest struct {
 	//
 	// 9454789
 	GroupId *int64 `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

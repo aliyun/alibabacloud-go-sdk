@@ -16,17 +16,17 @@ type iDescribeCustomizedStrategyTargetsRequest interface {
 }
 
 type DescribeCustomizedStrategyTargetsRequest struct {
-	// The language type for requests and responses. Valid values:
+	// The language of the request and response. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The IP address of the access source.
+	// The source IP address.
 	//
 	// example:
 	//

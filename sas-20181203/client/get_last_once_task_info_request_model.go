@@ -20,37 +20,41 @@ type iGetLastOnceTaskInfoRequest interface {
 }
 
 type GetLastOnceTaskInfoRequest struct {
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The source from which the task is added.
+	// The source of the added task.
 	//
 	// example:
 	//
 	// console_batch
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The node name. Valid values:
+	// The task name. Valid values:
 	//
-	// - **CLIENT_PROBLEM_CHECK**: client troubleshooting node
+	// - **CLIENT_PROBLEM_CHECK**: Client troubleshooting node.
 	//
-	// - **CLIENT_DEV_OPS**: cloud O&M node
+	// - **CLIENT_DEV_OPS**: Cloud O&M node.
 	//
-	// - **ASSET_SECURITY_CHECK**: asset collection node
+	// - **ASSET_SECURITY_CHECK**: Asset collection node.
 	//
-	// - **ASSETS_COLLECTION**: Asset Fingerprints collection node
+	// - **ASSETS_COLLECTION**: Asset Fingerprints collection node.
 	//
-	// - **IMAGE_SCAN**: container image scan node
+	// - **IMAGE_SCAN**: Container image scan node.
 	//
-	// - **AI_SECURITY_CHECK**: AI asset synchronization node
+	// - **AI_SECURITY_CHECK**: AI asset synchronization node.
 	//
-	// - **IDC_PROBE_SCAN**: IDC probe scan node
+	// - **IDC_PROBE_SCAN**: IDC probe scan node.
 	//
-	// - **ATTACK_SURFACE_SCAN**: attack surface border asset scan node
+	// - **ATTACK_SURFACE_SCAN**: Attack surface border asset scan node.
 	//
-	// - **ASSET_EXPOSURE_SCAN**: asset exposure scan node
+	// - **ASSET_EXPOSURE_SCAN**: Asset exposure scan node.
 	//
-	// - **VUL_CHECK_TASK**: vulnerability scanning node
+	// - **VUL_CHECK_TASK**: vulnerability scanning node.
 	//
 	// This parameter is required.
 	//
@@ -58,27 +62,27 @@ type GetLastOnceTaskInfoRequest struct {
 	//
 	// ASSETS_COLLECTION
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The node type. Valid values:
+	// The task type. Valid values:
 	//
-	// - **CLIENT_PROBLEM_CHECK**: client troubleshooting node
+	// - **CLIENT_PROBLEM_CHECK**: Client troubleshooting node.
 	//
-	// - **CLIENT_DEV_OPS**: cloud O&M node
+	// - **CLIENT_DEV_OPS**: Cloud O&M node.
 	//
-	// - **ASSET_SECURITY_CHECK**: asset collection node
+	// - **ASSET_SECURITY_CHECK**: Asset collection node.
 	//
-	// - **ASSETS_COLLECTION**: Asset Fingerprints collection node
+	// - **ASSETS_COLLECTION**: Asset Fingerprints collection node.
 	//
-	// - **IMAGE_SCAN**: container image scan node
+	// - **IMAGE_SCAN**: Container image scan node.
 	//
-	// - **AI_SECURITY_CHECK**: AI asset synchronization node
+	// - **AI_SECURITY_CHECK**: AI asset synchronization node.
 	//
-	// - **IDC_PROBE_SCAN**: IDC probe scan node
+	// - **IDC_PROBE_SCAN**: IDC probe scan node.
 	//
-	// - **ATTACK_SURFACE_SCAN**: attack surface border asset scan node
+	// - **ATTACK_SURFACE_SCAN**: Attack surface border asset scan node.
 	//
-	// - **ASSET_EXPOSURE_SCAN**: asset exposure scan node
+	// - **ASSET_EXPOSURE_SCAN**: Asset exposure scan node.
 	//
-	// - **VUL_CHECK_TASK**: vulnerability scanning node
+	// - **VUL_CHECK_TASK**: vulnerability scanning node.
 	//
 	// This parameter is required.
 	//

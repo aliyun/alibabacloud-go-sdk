@@ -26,7 +26,7 @@ type iListHoneypotRequest interface {
 }
 
 type ListHoneypotRequest struct {
-	// The page number of the current page when paging is used.
+	// The page number of the current page in paging queries.
 	//
 	// example:
 	//
@@ -52,12 +52,19 @@ type ListHoneypotRequest struct {
 	//
 	// honeypot_master
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
-	// The maximum number of entries to return on each page when paging is used.
+	// The maximum number of entries to return on each page in paging queries.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 

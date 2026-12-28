@@ -54,7 +54,7 @@ type iDataValue interface {
 }
 
 type DataValue struct {
-	// The number of at-risk servers.
+	// The number of vulnerable servers.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type DataValue struct {
 	//
 	// 1
 	Vulnerability *int32 `json:"Vulnerability,omitempty" xml:"Vulnerability,omitempty"`
-	// The timestamp of the last scan, in milliseconds.
+	// The timestamp of the last scan time, in milliseconds.
 	//
 	// example:
 	//
@@ -96,13 +96,13 @@ type DataValue struct {
 	//
 	// 1
 	ScaVulCount *int32 `json:"ScaVulCount,omitempty" xml:"ScaVulCount,omitempty"`
-	// The total number of system vulnerability records.
+	// The total number of system vulnerability.
 	//
 	// example:
 	//
 	// 1
 	CveVulCount *int32 `json:"CveVulCount,omitempty" xml:"CveVulCount,omitempty"`
-	// The total number of Windows system vulnerability records.
+	// The total number of Windows system vulnerability.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type DataValue struct {
 	//
 	// 1
 	SensitiveFileCount *int32 `json:"SensitiveFileCount,omitempty" xml:"SensitiveFileCount,omitempty"`
-	// The estimated detection size, in GB. This field is not returned by the batch statistics operation.
+	// The estimated detection volume, in GB. This field is not returned by the batch statistics operation.
 	//
 	// example:
 	//
@@ -126,25 +126,25 @@ type DataValue struct {
 	//
 	// 1
 	CveNum *int32 `json:"CveNum,omitempty" xml:"CveNum,omitempty"`
-	// The number of urgent vulnerabilities. This field is 0 when ImageVul is true.
+	// The number of emergency vulnerabilities. If ImageVul is set to true, the value of this field is 0.
 	//
 	// example:
 	//
 	// 0
 	EmgNum *int32 `json:"EmgNum,omitempty" xml:"EmgNum,omitempty"`
-	// The number of Windows system vulnerability items. This field is 0 when ImageVul is true.
+	// The number of Windows system vulnerability. If ImageVul is set to true, the value of this field is 0.
 	//
 	// example:
 	//
 	// 0
 	SysNum *int32 `json:"SysNum,omitempty" xml:"SysNum,omitempty"`
-	// The number of Web-CMS vulnerabilities. This field is 0 when ImageVul is true.
+	// The number of Web-CMS vulnerabilities. If ImageVul is set to true, the value of this field is 0.
 	//
 	// example:
 	//
 	// 0
 	CmsNum *int32 `json:"CmsNum,omitempty" xml:"CmsNum,omitempty"`
-	// The number of application vulnerabilities. This field is 0 when ImageVul is true.
+	// The number of application vulnerabilities. If ImageVul is set to true, the value of this field is 0.
 	//
 	// example:
 	//
@@ -174,7 +174,7 @@ type DataValue struct {
 	//
 	// 1
 	VulNntfSum *int32 `json:"VulNntfSum,omitempty" xml:"VulNntfSum,omitempty"`
-	// The number of high-priority vulnerabilities in the system vulnerability category (Linux software vulnerabilities and Windows system vulnerability items).
+	// The number of high-priority system vulnerability, including Linux software vulnerabilities and Windows system vulnerability.
 	//
 	// example:
 	//

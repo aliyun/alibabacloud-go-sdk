@@ -22,7 +22,7 @@ type iSetSensitiveDefineRuleConfigResponseBody interface {
 }
 
 type SetSensitiveDefineRuleConfigResponseBody struct {
-	// The HTTP status code.
+	// The status code returned by the request.
 	//
 	// example:
 	//
@@ -30,13 +30,13 @@ type SetSensitiveDefineRuleConfigResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *SetSensitiveDefineRuleConfigResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message.
+	// The message returned by the request.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -44,9 +44,9 @@ type SetSensitiveDefineRuleConfigResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**
+	// - **true**: yes.
 	//
-	// 	- **false**
+	// - **false**: no.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *SetSensitiveDefineRuleConfigResponseBody) Validate() error {
 }
 
 type SetSensitiveDefineRuleConfigResponseBodyData struct {
-	// The custom primary key.
+	// The primary key of the custom configuration.
 	//
 	// example:
 	//

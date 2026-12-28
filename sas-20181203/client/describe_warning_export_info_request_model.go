@@ -25,7 +25,14 @@ type DescribeWarningExportInfoRequest struct {
 	// example:
 	//
 	// 14356
-	ExportId                   *int64 `json:"ExportId,omitempty" xml:"ExportId,omitempty"`
+	ExportId *int64 `json:"ExportId,omitempty" xml:"ExportId,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 

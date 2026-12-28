@@ -26,7 +26,7 @@ type iDeleteK8sAccessInfoRequest interface {
 type DeleteK8sAccessInfoRequest struct {
 	// Deprecated
 	//
-	// **[Deprecated]*	- This parameter is deprecated and can be ignored.
+	// **[Deprecated]*	- This parameter is deprecated. You can ignore it.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type DeleteK8sAccessInfoRequest struct {
 	AliyunYundunGatewayApiName *string `json:"AliyunYundunGatewayApiName,omitempty" xml:"AliyunYundunGatewayApiName,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- This parameter is deprecated and can be ignored.
+	// **[Deprecated]*	- This parameter is deprecated. You can ignore it.
 	//
 	// example:
 	//
@@ -42,26 +42,33 @@ type DeleteK8sAccessInfoRequest struct {
 	AliyunYundunGatewayPopName *string `json:"AliyunYundunGatewayPopName,omitempty" xml:"AliyunYundunGatewayPopName,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- This parameter is deprecated and can be ignored.
+	// **[Deprecated]*	- This parameter is deprecated. You can ignore it.
 	//
 	// example:
 	//
 	// None
 	AliyunYundunGatewayProjectName *string `json:"AliyunYundunGatewayProjectName,omitempty" xml:"AliyunYundunGatewayProjectName,omitempty"`
-	// The cluster ID. To delete a multi-cloud installation, you must provide both the folder ClusterId and the record Id. If this parameter is omitted, the legacy self-managed path is retained.
+	// Both the directory cluster ID and the record ID are required to delete a multi-cloud installation. If omitted, the legacy self-managed path is retained.
 	//
 	// example:
 	//
 	// cf3824769c85441b4bf3****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The default value generated when connecting to Kubernetes. You can obtain the ID by calling the [GenerateK8sAccessInfo](https://help.aliyun.com/document_detail/2623602.html) operation.
+	// The default value generated for Kubernetes access. You can obtain the ID by calling the [GenerateK8sAccessInfo](https://help.aliyun.com/document_detail/2623602.html) operation.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 200
-	Id                         *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 

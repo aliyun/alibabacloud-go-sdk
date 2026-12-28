@@ -30,15 +30,22 @@ type DeleteHoneypotNodeRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The ID of the management node.
 	//
-	// > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
+	// >You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 670baeee-86c4-46b9-8200-a2c38141a453
-	NodeId                     *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteHoneypotNodeRequest) String() string {

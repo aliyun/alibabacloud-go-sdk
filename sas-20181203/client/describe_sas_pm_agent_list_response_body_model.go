@@ -16,13 +16,13 @@ type iDescribeSasPmAgentListResponseBody interface {
 }
 
 type DescribeSasPmAgentListResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 8EF3ACC2-9400-5B64-B72D-4A1D35113750
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The query result list.
+	// The list of query results.
 	SasPmAgentList []*DescribeSasPmAgentListResponseBodySasPmAgentList `json:"SasPmAgentList,omitempty" xml:"SasPmAgentList,omitempty" type:"Repeated"`
 }
 
@@ -78,7 +78,7 @@ type DescribeSasPmAgentListResponseBodySasPmAgentList struct {
 	//
 	// 5d5ef6be-54ff-11ed-82cf-8f01475e****
 	AliyunMonitorId *string `json:"AliyunMonitorId,omitempty" xml:"AliyunMonitorId,omitempty"`
-	// The installation execution result of Cloud Assistant. Valid values:
+	// The execution result of the Cloud Assistant installation. Valid values:
 	//
 	// - **0**: SUCCESS
 	//
@@ -88,7 +88,7 @@ type DescribeSasPmAgentListResponseBodySasPmAgentList struct {
 	//
 	// - **3**: DOWNLOAD_FAILED
 	//
-	// - **4**: INSTALL_FAILED.
+	// - **4**: INSTALL_FAILED
 	//
 	// example:
 	//
@@ -96,23 +96,23 @@ type DescribeSasPmAgentListResponseBodySasPmAgentList struct {
 	AssistInstallResult *int32 `json:"AssistInstallResult,omitempty" xml:"AssistInstallResult,omitempty"`
 	// The installation status of Cloud Assistant. Valid values:
 	//
-	// - **0**: Installing.
+	// - **0**: Installing
 	//
-	// - **1**: Installed.
+	// - **1**: Installed
 	//
-	// - **2**: Installation failed.
+	// - **2**: Installation failed
 	//
-	// - **3**: Installation timed out.
+	// - **3**: Installation timed out
 	//
 	// example:
 	//
 	// 1
 	AssistInstallStatus *int32 `json:"AssistInstallStatus,omitempty" xml:"AssistInstallStatus,omitempty"`
-	// The installation execution result of CloudMonitor. Valid values:
+	// The execution result of the CloudMonitor installation. Valid values:
 	//
-	// - **0**: Failed.
+	// - **0**: Failed
 	//
-	// - **1**: Succeeded.
+	// - **1**: Succeeded
 	//
 	// example:
 	//
@@ -120,9 +120,9 @@ type DescribeSasPmAgentListResponseBodySasPmAgentList struct {
 	MonitorInstallResult *int32 `json:"MonitorInstallResult,omitempty" xml:"MonitorInstallResult,omitempty"`
 	// The installation status of CloudMonitor. Valid values:
 	//
-	// - **0**: Failed.
+	// - **0**: Failed
 	//
-	// - **1**: Succeeded.
+	// - **1**: Succeeded
 	//
 	// example:
 	//

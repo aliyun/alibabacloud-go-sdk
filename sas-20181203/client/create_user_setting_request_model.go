@@ -24,13 +24,13 @@ type CreateUserSettingRequest struct {
 	//
 	// high,low
 	AlertLevels *string `json:"AlertLevels,omitempty" xml:"AlertLevels,omitempty"`
-	// The number of days to retain false positive alerts.
+	// The number of days to retain invalid alerts.
 	//
 	// example:
 	//
 	// 7
 	InvalidWarningKeepDays *int32 `json:"InvalidWarningKeepDays,omitempty" xml:"InvalidWarningKeepDays,omitempty"`
-	// The IP address of the access source.
+	// The source IP address.
 	//
 	// example:
 	//

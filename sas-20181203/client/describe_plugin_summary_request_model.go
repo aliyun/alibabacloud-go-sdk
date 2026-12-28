@@ -40,13 +40,20 @@ type DescribePluginSummaryRequest struct {
 	//
 	// - yundunmonitor: YundunMonitor.
 	//
-	// > This parameter is required. If this parameter is not specified, the API returns HTTP 400 and the error code -101.
+	// > This parameter is required. If it is not provided, the API returns HTTP 400 and the error code -101.
 	//
 	// example:
 	//
 	// alihips
-	PluginName                 *string `json:"PluginName,omitempty" xml:"PluginName,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	PluginName *string `json:"PluginName,omitempty" xml:"PluginName,omitempty"`
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribePluginSummaryRequest) String() string {

@@ -85,7 +85,7 @@ type DescribeContainerScanConfigResponseBodyData struct {
 	//
 	// 100
 	AllCount *int32 `json:"AllCount,omitempty" xml:"AllCount,omitempty"`
-	// The container application name.
+	// The names of the container applications.
 	//
 	// example:
 	//

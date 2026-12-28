@@ -22,7 +22,7 @@ type iInstallCloudMonitorResponseBody interface {
 }
 
 type InstallCloudMonitorResponseBody struct {
-	// The error code returned if the API call fails.
+	// The error code returned if the call fails.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type InstallCloudMonitorResponseBody struct {
 	//
 	// F92AFB96-FACC-57E7-928E-678D04B94CAE
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**: The API call was successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: The API call failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

@@ -18,6 +18,13 @@ type iDescribeCommonOverallConfigListRequest interface {
 }
 
 type DescribeCommonOverallConfigListRequest struct {
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
@@ -25,7 +32,9 @@ type DescribeCommonOverallConfigListRequest struct {
 	//
 	// 119.136.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The list of configuration types. A single query supports a maximum of 50 configuration types.
+	// The list of configuration types.
+	//
+	// > A single query supports a maximum of 50 configuration types.
 	//
 	// This parameter is required.
 	TypeList []*string `json:"TypeList,omitempty" xml:"TypeList,omitempty" type:"Repeated"`

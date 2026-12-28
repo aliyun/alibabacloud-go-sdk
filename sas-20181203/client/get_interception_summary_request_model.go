@@ -18,9 +18,7 @@ type iGetInterceptionSummaryRequest interface {
 }
 
 type GetInterceptionSummaryRequest struct {
-	// Specifies the ID of the cluster to query. This parameter takes effect only on the InterceptionCountInDays response parameter.
-	//
-	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+	// The ID of the cluster to query. This parameter applies only to the InterceptionCountInDays response parameter. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the cluster ID.
 	//
 	// example:
 	//
@@ -28,6 +26,8 @@ type GetInterceptionSummaryRequest struct {
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
 	// The list of excluded cluster types.
 	ExcludeClusterTypes []*string `json:"ExcludeClusterTypes,omitempty" xml:"ExcludeClusterTypes,omitempty" type:"Repeated"`
+	// The ID of the member accounts of the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

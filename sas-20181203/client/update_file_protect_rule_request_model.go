@@ -19,6 +19,8 @@ type iUpdateFileProtectRuleRequest interface {
 	GetId() *int64
 	SetProcPaths(v []*string) *UpdateFileProtectRuleRequest
 	GetProcPaths() []*string
+	SetResourceDirectoryAccountId(v int64) *UpdateFileProtectRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleAction(v string) *UpdateFileProtectRuleRequest
 	GetRuleAction() *string
 	SetRuleName(v string) *UpdateFileProtectRuleRequest
@@ -30,13 +32,13 @@ type iUpdateFileProtectRuleRequest interface {
 type UpdateFileProtectRuleRequest struct {
 	// The alert notification level. Valid values:
 	//
-	// - 0: no alert
+	// - 0: No alert.
 	//
-	// - 1: reminder
+	// - 1: Reminder.
 	//
-	// - 2: suspicious
+	// - 2: Suspicious.
 	//
-	// - 3: high-risk
+	// - 3: High-risk.
 	//
 	// example:
 	//
@@ -46,31 +48,39 @@ type UpdateFileProtectRuleRequest struct {
 	//
 	// This parameter is required.
 	FileOps []*string `json:"FileOps,omitempty" xml:"FileOps,omitempty" type:"Repeated"`
-	// The list of monitored file paths. Wildcards are supported.
+	// The list of file paths to monitor. Wildcards are supported.
 	//
 	// This parameter is required.
 	FilePaths []*string `json:"FilePaths,omitempty" xml:"FilePaths,omitempty" type:"Repeated"`
-	// The rule ID.
+	// The ID of the rule.
 	//
 	// example:
 	//
 	// 1062
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The list of process listening paths.
+	// The list of paths monitored for processes.
 	//
 	// This parameter is required.
 	ProcPaths []*string `json:"ProcPaths,omitempty" xml:"ProcPaths,omitempty" type:"Repeated"`
-	// The behavior of the rule on the client. Valid values:
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
 	//
-	// - pass: allow
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
 	//
-	// - alert: alert
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The action of the rule on the client. Valid values:
+	//
+	// - pass: Allow.
+	//
+	// - alert: Alert.
 	//
 	// example:
 	//
 	// pass
 	RuleAction *string `json:"RuleAction,omitempty" xml:"RuleAction,omitempty"`
-	// The rule name.
+	// The name of the rule.
 	//
 	// This parameter is required.
 	//
@@ -78,11 +88,11 @@ type UpdateFileProtectRuleRequest struct {
 	//
 	// test-rule-1
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The rule status. Valid values:
+	// The status of the rule. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
@@ -116,6 +126,10 @@ func (s *UpdateFileProtectRuleRequest) GetId() *int64 {
 
 func (s *UpdateFileProtectRuleRequest) GetProcPaths() []*string {
 	return s.ProcPaths
+}
+
+func (s *UpdateFileProtectRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *UpdateFileProtectRuleRequest) GetRuleAction() *string {
@@ -152,6 +166,11 @@ func (s *UpdateFileProtectRuleRequest) SetId(v int64) *UpdateFileProtectRuleRequ
 
 func (s *UpdateFileProtectRuleRequest) SetProcPaths(v []*string) *UpdateFileProtectRuleRequest {
 	s.ProcPaths = v
+	return s
+}
+
+func (s *UpdateFileProtectRuleRequest) SetResourceDirectoryAccountId(v int64) *UpdateFileProtectRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

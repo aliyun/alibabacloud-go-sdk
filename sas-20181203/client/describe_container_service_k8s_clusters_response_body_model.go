@@ -16,9 +16,9 @@ type iDescribeContainerServiceK8sClustersResponseBody interface {
 }
 
 type DescribeContainerServiceK8sClustersResponseBody struct {
-	// The information about the clusters.
+	// The cluster information.
 	K8sClusters []*DescribeContainerServiceK8sClustersResponseBodyK8sClusters `json:"K8sClusters,omitempty" xml:"K8sClusters,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

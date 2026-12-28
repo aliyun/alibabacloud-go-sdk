@@ -18,18 +18,25 @@ type iDescribeIdcAssetCriteriaRequest interface {
 }
 
 type DescribeIdcAssetCriteriaRequest struct {
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Indicates whether the corresponding IP address is valid. Valid values:
 	//
-	// - **0**: valid
+	// - **0**: Valid.
 	//
-	// - **1**: ignored
+	// - **1**: Ignored.
 	//
-	// - **2**: invalid
+	// - **2**: Invalid.
 	//
-	// - **3**: expired
+	// - **3**: Expired.
 	//
-	// - **4**: probe does not exist.
+	// - **4**: The probe does not exist.
 	//
 	// example:
 	//

@@ -32,13 +32,13 @@ type iDeleteFileProtectClientRuleRequest interface {
 type DeleteFileProtectClientRuleRequest struct {
 	// The alert notification level. Valid values:
 	//
-	// - 0: no alert
+	// - 0: Does not generate an alert.
 	//
-	// - 1: reminder
+	// - 1: Reminder.
 	//
-	// - 2: suspicious
+	// - 2: Suspicious.
 	//
-	// - 3: high-risk
+	// - 3: High-risk.
 	//
 	// example:
 	//
@@ -56,34 +56,41 @@ type DeleteFileProtectClientRuleRequest struct {
 	IdList []*int64 `json:"IdList,omitempty" xml:"IdList,omitempty" type:"Repeated"`
 	// The operating system type. Valid values:
 	//
-	// - **windows**: Windows
+	// - **windows**: Windows.
 	//
-	// - **linux**: Linux
+	// - **linux**: Linux.
 	//
 	// example:
 	//
 	// linux
-	Platform                   *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The action to be performed by the policy. Valid values:
 	//
-	// - **monitor**: alert
+	// - **monitor**: Generates an alert.
 	//
-	// - **block**: block
+	// - **block**: Blocks the request.
 	//
-	// - **pass**: allow
+	// - **pass**: Allows the request.
 	//
 	// example:
 	//
 	// pass
 	RuleAction *string `json:"RuleAction,omitempty" xml:"RuleAction,omitempty"`
-	// The name of the rule.
+	// The name of the configuration rule.
 	//
 	// example:
 	//
 	// text-001
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// Specifies whether to select all items.
+	// Specifies whether to select all.
 	//
 	// This parameter is required.
 	//

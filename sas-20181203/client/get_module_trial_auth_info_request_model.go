@@ -20,9 +20,9 @@ type iGetModuleTrialAuthInfoRequest interface {
 type GetModuleTrialAuthInfoRequest struct {
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
@@ -30,15 +30,22 @@ type GetModuleTrialAuthInfoRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The module code. Valid values:
 	//
-	// - **vulFix**: Vulnerability fixing.
+	// - **vulFix**: vulnerability fixing
 	//
-	// - **cloudSiem**: Threat detection and response.
+	// - **cloudSiem**: threat analysis and response
 	//
 	// example:
 	//
 	// vulFix
-	ModuleCode                 *string `json:"ModuleCode,omitempty" xml:"ModuleCode,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ModuleCode *string `json:"ModuleCode,omitempty" xml:"ModuleCode,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetModuleTrialAuthInfoRequest) String() string {

@@ -16,9 +16,9 @@ type iDescribeWhiteListAssetResponseBody interface {
 }
 
 type DescribeWhiteListAssetResponseBody struct {
-	// The information about the servers.
+	// The list of server information.
 	Assets []*DescribeWhiteListAssetResponseBodyAssets `json:"Assets,omitempty" xml:"Assets,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -66,17 +66,17 @@ func (s *DescribeWhiteListAssetResponseBody) Validate() error {
 }
 
 type DescribeWhiteListAssetResponseBodyAssets struct {
-	// Indicates whether the server can be selected. Valid values:
+	// Specifies whether the server can be selected. Valid values:
 	//
-	// 	- **0**: no
+	// - **0**: no
 	//
-	// 	- **1**: yes
+	// - **1**: yes
 	//
 	// example:
 	//
 	// 1
 	AllowSelected *int32 `json:"AllowSelected,omitempty" xml:"AllowSelected,omitempty"`
-	// The group ID of the server.
+	// The ID of the server group to which the server belongs.
 	//
 	// example:
 	//
@@ -100,11 +100,11 @@ type DescribeWhiteListAssetResponseBodyAssets struct {
 	//
 	// test
 	MachineName *string `json:"MachineName,omitempty" xml:"MachineName,omitempty"`
-	// Indicates whether the server is selected. Valid values:
+	// Specifies whether the server is selected by the policy. Valid values:
 	//
-	// 	- **0**: no
+	// - **0**: no
 	//
-	// 	- **1**: yes
+	// - **1**: yes
 	//
 	// example:
 	//

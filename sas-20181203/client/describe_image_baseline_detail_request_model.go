@@ -22,15 +22,15 @@ type iDescribeImageBaselineDetailRequest interface {
 type DescribeImageBaselineDetailRequest struct {
 	// The key of the baseline sub-item.
 	//
-	// > You can call the [DescribeImageBaselineItemList](~~DescribeImageBaselineItemList~~) operation to obtain this parameter from the BaselineItemInfos[].BaselineItemKey field in the response.
+	// > You can call the [DescribeImageBaselineItemList](~~DescribeImageBaselineItemList~~) operation to obtain this parameter from the BaselineItemInfos[].BaselineItemKey parameter in the response.
 	//
-	// This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
+	// This parameter is required. If this parameter is not specified, the API returns HTTP 400 and the error code -101.
 	//
 	// example:
 	//
-	// Valid values include but are not limited to: ak_leak, duplicate_uid, duplicate_pwd_hash, and non_pwd_user
+	// Values include but are not limited to: ak_leak, duplicate_uid, duplicate_pwd_hash, and non_pwd_user
 	BaselineItemKey *string `json:"BaselineItemKey,omitempty" xml:"BaselineItemKey,omitempty"`
-	// The image UUID.
+	// The UUID of the image.
 	//
 	// example:
 	//
@@ -38,15 +38,22 @@ type DescribeImageBaselineDetailRequest struct {
 	ImageUuid *string `json:"ImageUuid,omitempty" xml:"ImageUuid,omitempty"`
 	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
-	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeImageBaselineDetailRequest) String() string {

@@ -18,7 +18,7 @@ type iGetCanTrySasRequest interface {
 }
 
 type GetCanTrySasRequest struct {
-	// Specifies whether the request is initiated from the ECS console. Valid values:
+	// Specifies whether the request is initiated from the Elastic Compute Service (ECS) console. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -38,8 +38,15 @@ type GetCanTrySasRequest struct {
 	// example:
 	//
 	// zh
-	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetCanTrySasRequest) String() string {

@@ -16,11 +16,18 @@ type iDeleteClientUserDefineRuleRequest interface {
 }
 
 type DeleteClientUserDefineRuleRequest struct {
-	// The list of IDs of the user logon rules to delete.
+	// The IDs of the user-defined rules to delete.
 	//
 	// This parameter is required.
-	IdList                     []*int64 `json:"IdList,omitempty" xml:"IdList,omitempty" type:"Repeated"`
-	ResourceDirectoryAccountId *int64   `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	IdList []*int64 `json:"IdList,omitempty" xml:"IdList,omitempty" type:"Repeated"`
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteClientUserDefineRuleRequest) String() string {

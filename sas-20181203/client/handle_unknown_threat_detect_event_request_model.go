@@ -22,13 +22,20 @@ type iHandleUnknownThreatDetectEventRequest interface {
 type HandleUnknownThreatDetectEventRequest struct {
 	// The list of event IDs.
 	EventIdList []*string `json:"EventIdList,omitempty" xml:"EventIdList,omitempty" type:"Repeated"`
-	// The handling remarks.
+	// The handling remark.
 	//
 	// example:
 	//
-	// Confirmed and handled
-	HandleRemark               *string `json:"HandleRemark,omitempty" xml:"HandleRemark,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// Confirmed
+	HandleRemark *string `json:"HandleRemark,omitempty" xml:"HandleRemark,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The event handling status. Valid values:
 	//
 	// - **1**: Unhandled.

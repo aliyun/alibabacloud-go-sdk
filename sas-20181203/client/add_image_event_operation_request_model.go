@@ -30,7 +30,7 @@ type iAddImageEventOperationRequest interface {
 }
 
 type AddImageEventOperationRequest struct {
-	// The rule conditions in JSON format. Valid keys:
+	// The rule conditions. The value is in JSON format. Valid keys:
 	//
 	// - **condition**: The matching condition.
 	//
@@ -42,27 +42,27 @@ type AddImageEventOperationRequest struct {
 	//
 	// [{\"condition\": \"MD5\", \"type\": \"equals\", \"value\": \"0083a31cc0083a31ccf7c10367a6e783e\"}]
 	Conditions *string `json:"Conditions,omitempty" xml:"Conditions,omitempty"`
-	// The alert item keyword.
+	// The keyword of the alert item.
 	//
 	// example:
 	//
 	// PEM
 	EventKey *string `json:"EventKey,omitempty" xml:"EventKey,omitempty"`
-	// The alert item name.
+	// The name of the alert item.
 	//
 	// example:
 	//
 	// PEM
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// The alerting type. Valid values:
+	// The Alarm Metric for alerting. Valid values:
 	//
-	// - **sensitiveFile**: Sensitive files.
+	// - **sensitiveFile**: Sensitive file.
 	//
 	// example:
 	//
 	// sensitiveFile
 	EventType *string `json:"EventType,omitempty" xml:"EventType,omitempty"`
-	// The note to be added.
+	// The note to add.
 	//
 	// example:
 	//
@@ -76,17 +76,21 @@ type AddImageEventOperationRequest struct {
 	//
 	// whitelist
 	OperationCode *string `json:"OperationCode,omitempty" xml:"OperationCode,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The rule scope in JSON format. Valid keys:
+	// The rule scope. The value is in JSON format. Valid keys:
 	//
 	// - **type**: The scope type.
 	//
 	// - **value**: The scope value.
 	//
-	// > This parameter and **Source*	- cannot be left empty at the same time. If **Source*	- is set to **agentless**, this parameter is invalid.
+	// > This parameter and **Source*	- cannot be left empty at the same time. If **Source*	- is set to **agentless**, this parameter does not take effect.
 	//
 	// example:
 	//
@@ -98,7 +102,7 @@ type AddImageEventOperationRequest struct {
 	//
 	// - **agentless**: Agentless detection.
 	//
-	// > This parameter and **Scenarios*	- cannot be left empty at the same time. If this parameter is set to **agentless**, the **Scenarios*	- parameter is invalid.
+	// > This parameter and **Scenarios*	- cannot be left empty at the same time. If this parameter is set to **agentless**, the **Scenarios*	- parameter does not take effect.
 	//
 	// example:
 	//

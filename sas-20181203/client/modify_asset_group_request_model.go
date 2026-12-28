@@ -18,9 +18,9 @@ type iModifyAssetGroupRequest interface {
 }
 
 type ModifyAssetGroupRequest struct {
-	// The ID of the new group to which you want to assign the servers.
+	// The ID of the new server group.
 	//
-	// > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the group IDs of servers.
+	// > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the ID of the server group.
 	//
 	// This parameter is required.
 	//
@@ -28,15 +28,15 @@ type ModifyAssetGroupRequest struct {
 	//
 	// 9586199
 	GroupId *int64 `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The IP address of the access source.
+	// The source IP address.
 	//
 	// example:
 	//
 	// 10.12.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The UUIDs of the servers whose group you want to modify. Separate multiple UUIDs with commas (,).
+	// The UUIDs of the servers whose groups you want to change. Separate multiple UUIDs with commas (,).
 	//
-	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of the servers.
 	//
 	// This parameter is required.
 	//

@@ -16,6 +16,13 @@ type iDeleteOpaStrategyNewRequest interface {
 }
 
 type DeleteOpaStrategyNewRequest struct {
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of policy IDs.
 	StrategyIds []*int64 `json:"StrategyIds,omitempty" xml:"StrategyIds,omitempty" type:"Repeated"`

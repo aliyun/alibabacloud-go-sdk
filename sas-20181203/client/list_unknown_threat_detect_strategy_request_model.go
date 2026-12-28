@@ -24,7 +24,7 @@ type iListUnknownThreatDetectStrategyRequest interface {
 }
 
 type ListUnknownThreatDetectStrategyRequest struct {
-	// The page number of the current page when using paged query. This is used for paging.
+	// The page number of the current page when paging in a paged query.
 	//
 	// This parameter is required.
 	//
@@ -44,15 +44,22 @@ type ListUnknownThreatDetectStrategyRequest struct {
 	//
 	// strategy****
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The number of entries to display on each page when using paged query. This is used for paging.
+	// The number of entries to return on the current page when paging in a paged query.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud accounts) in the resource directory folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The whitelist mode. Valid values:
 	//
 	// - **hash**: process hash

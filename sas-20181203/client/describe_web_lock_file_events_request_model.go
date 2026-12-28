@@ -28,50 +28,57 @@ type iDescribeWebLockFileEventsRequest interface {
 }
 
 type DescribeWebLockFileEventsRequest struct {
-	// The number of the page to return. Default value: **1**.
+	// The page number of the returned results. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies whether the event on web tamper proofing is handled. Valid values:
+	// Specifies whether the web tamper-proofing events to query are handled. Valid values:
 	//
-	// 	- **n**: The event on web tamper proofing is handled.
+	// - **n**: unhandled
 	//
-	// 	- **y**: The event on web tamper proofing is not handled.
+	// - **y**: handled
 	//
 	// example:
 	//
 	// n
 	Dealed *string `json:"Dealed,omitempty" xml:"Dealed,omitempty"`
-	// The number of entries to return on each page. Default value: **10**.
+	// The number of tamper-proofing events to return per page in a paged query. Default value: **10**, which indicates that 10 check results are displayed per page during paging.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The name of the process.
+	// The process name.
 	//
 	// example:
 	//
 	// sys_create
 	ProcessName *string `json:"ProcessName,omitempty" xml:"ProcessName,omitempty"`
-	// The name of the asset.
+	// The asset name.
 	//
-	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the names of assets.
+	// > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the asset name.
 	//
 	// example:
 	//
 	// test-ecs
-	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The beginning of the time range to query. The value is a UNIX timestamp.
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member accounts in the resource directory folder (Alibaba Cloud account).
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The start timestamp of the query.
 	//
 	// example:
 	//
 	// 1660649981419
 	TsBegin *int64 `json:"TsBegin,omitempty" xml:"TsBegin,omitempty"`
-	// The end of the time range to query. The value is a UNIX timestamp.
+	// The end timestamp of the query.
 	//
 	// example:
 	//

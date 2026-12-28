@@ -37,6 +37,8 @@ type iUpdateOssScanConfigRequest interface {
 	GetName() *string
 	SetRealTimeIncr(v bool) *UpdateOssScanConfigRequest
 	GetRealTimeIncr() *bool
+	SetResourceDirectoryAccountId(v int64) *UpdateOssScanConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanDayList(v []*int32) *UpdateOssScanConfigRequest
 	GetScanDayList() []*int32
 	SetSource(v string) *UpdateOssScanConfigRequest
@@ -64,13 +66,13 @@ type UpdateOssScanConfigRequest struct {
 	AutoAdd *int32 `json:"AutoAdd,omitempty" xml:"AutoAdd,omitempty"`
 	// The list of bucket names.
 	BucketNameList []*string `json:"BucketNameList,omitempty" xml:"BucketNameList,omitempty" type:"Repeated"`
-	// The maximum number of files to decompress. Valid values: 1 to 1000. If the number of files exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.
+	// The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.
 	//
 	// example:
 	//
 	// 100
 	DecompressMaxFileCount *int32 `json:"DecompressMaxFileCount,omitempty" xml:"DecompressMaxFileCount,omitempty"`
-	// The maximum number of decompression layers for nested compressed files. Valid values: 1 to 5. If the number of layers exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.
+	// The maximum number of decompression layers for nested compressed files. Minimum value: 1. Maximum value: 5. If the number of layers exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.
 	//
 	// example:
 	//
@@ -102,15 +104,15 @@ type UpdateOssScanConfigRequest struct {
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The file prefix list.
 	KeyPrefixList []*string `json:"KeyPrefixList,omitempty" xml:"KeyPrefixList,omitempty" type:"Repeated"`
-	// The list of file name extensions.
+	// The list of file suffixes.
 	KeySuffixList []*string `json:"KeySuffixList,omitempty" xml:"KeySuffixList,omitempty" type:"Repeated"`
-	// The start timestamp for the last modification time of the files to be scanned. Unit: milliseconds.
+	// Scans files that were last modified after the specified timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1724301769834
 	LastModifiedStartTime *int64 `json:"LastModifiedStartTime,omitempty" xml:"LastModifiedStartTime,omitempty"`
-	// The configuration policy name.
+	// The policy name.
 	//
 	// example:
 	//
@@ -122,9 +124,17 @@ type UpdateOssScanConfigRequest struct {
 	//
 	// true
 	RealTimeIncr *bool `json:"RealTimeIncr,omitempty" xml:"RealTimeIncr,omitempty"`
-	// The days of the week when scans are performed. A number represents a day of the week.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The days of the week to perform scans. A number represents a day of the week.
 	ScanDayList []*int32 `json:"ScanDayList,omitempty" xml:"ScanDayList,omitempty" type:"Repeated"`
-	// The service source. Valid values:
+	// The business source. Valid values:
 	//
 	// - **OSS**: OSS.
 	//
@@ -206,6 +216,10 @@ func (s *UpdateOssScanConfigRequest) GetRealTimeIncr() *bool {
 	return s.RealTimeIncr
 }
 
+func (s *UpdateOssScanConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateOssScanConfigRequest) GetScanDayList() []*int32 {
 	return s.ScanDayList
 }
@@ -285,6 +299,11 @@ func (s *UpdateOssScanConfigRequest) SetName(v string) *UpdateOssScanConfigReque
 
 func (s *UpdateOssScanConfigRequest) SetRealTimeIncr(v bool) *UpdateOssScanConfigRequest {
 	s.RealTimeIncr = &v
+	return s
+}
+
+func (s *UpdateOssScanConfigRequest) SetResourceDirectoryAccountId(v int64) *UpdateOssScanConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

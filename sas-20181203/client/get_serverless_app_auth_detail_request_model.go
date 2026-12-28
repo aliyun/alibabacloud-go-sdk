@@ -22,15 +22,13 @@ type iGetServerlessAppAuthDetailRequest interface {
 }
 
 type GetServerlessAppAuthDetailRequest struct {
-	// The SAE application ID. You can call the [ListMachineApps](~~ListMachineApps~~) operation to obtain the ID. This parameter is required. If this parameter is not provided, the API returns an HTTP 400 error with the error code missingParams.
+	// The ID of the Serverless App Engine (SAE) application. You can call the [ListMachineApps](~~ListMachineApps~~) operation to obtain the application ID. This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code missingParams.
 	//
 	// example:
 	//
 	// 3de9f2ac-f***769226df
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The region ID of the application.
-	//
-	// This parameter is required. If this parameter is not provided, the API returns an HTTP 400 error with the error code missingParams.
+	// The region ID of the application. This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code missingParams.
 	//
 	// example:
 	//
@@ -45,8 +43,15 @@ type GetServerlessAppAuthDetailRequest struct {
 	// example:
 	//
 	// RunD
-	MachineType                *string `json:"MachineType,omitempty" xml:"MachineType,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	MachineType *string `json:"MachineType,omitempty" xml:"MachineType,omitempty"`
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The cloud service to which the application belongs. Valid values:
 	//
 	// - **ASK**

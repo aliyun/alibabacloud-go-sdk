@@ -26,7 +26,7 @@ type iDescribeImageBuildRiskListRequest interface {
 }
 
 type DescribeImageBuildRiskListRequest struct {
-	// The **rule name*	- or **category name*	- of the build risk. You can obtain the value by calling the [DescribeImageBuildRiskList](~~~~) operation. This parameter is optional.
+	// The **rule name*	- or **category name*	- of the build risk. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the value. This parameter is optional.
 	//
 	// - If **CriteriaType*	- is set to **RiskKeyName**, the value is the **rule name*	- of the build risk.
 	//
@@ -46,7 +46,7 @@ type DescribeImageBuildRiskListRequest struct {
 	//
 	// RiskKeyName
 	CriteriaType *string `json:"CriteriaType,omitempty" xml:"CriteriaType,omitempty"`
-	// The page number of the current page in paging. Default value: **1**.
+	// The page number of the current page for paging in a paged query. Default value: **1**.
 	//
 	// example:
 	//
@@ -54,30 +54,37 @@ type DescribeImageBuildRiskListRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page in paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+	// The maximum number of entries to return on each page for paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
 	//
-	// > Specify a value for PageSize.
+	// > Do not leave this parameter empty.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The risk level. Valid values:
 	//
-	// - **high**: High risk.
+	// - **high**: high risk
 	//
-	// - **medium**: Medium risk.
+	// - **medium**: medium risk
 	//
-	// - **low**: Low risk.
+	// - **low**: low risk
 	//
 	// example:
 	//

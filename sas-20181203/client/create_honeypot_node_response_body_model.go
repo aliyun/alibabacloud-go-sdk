@@ -30,7 +30,7 @@ type CreateHoneypotNodeResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The information about the created honeypot management node.
+	// The honeypot management node information.
 	HoneypotNode *CreateHoneypotNodeResponseBodyHoneypotNode `json:"HoneypotNode,omitempty" xml:"HoneypotNode,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//

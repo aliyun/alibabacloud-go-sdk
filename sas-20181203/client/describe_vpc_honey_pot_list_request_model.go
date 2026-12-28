@@ -26,7 +26,7 @@ type iDescribeVpcHoneyPotListRequest interface {
 }
 
 type DescribeVpcHoneyPotListRequest struct {
-	// Specifies the page number of the current page during paging for a paged query.
+	// The paging parameter that specifies the page number of the current page in a paged query.
 	//
 	// example:
 	//
@@ -42,16 +42,23 @@ type DescribeVpcHoneyPotListRequest struct {
 	//
 	// true
 	HoneyPotExistence *bool `json:"HoneyPotExistence,omitempty" xml:"HoneyPotExistence,omitempty"`
-	// Specifies the maximum number of entries to return on each page during paging for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+	// The paging parameter that specifies the maximum number of entries to return on each page in a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.
 	//
-	// > Specify a value for PageSize.
+	// > Do not leave the PageSize parameter empty.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The ID of the VPC where the honeypot instance resides.
+	// The ID of the VPC where the honeypot instance to be queried resides.
 	//
 	// > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC ID.
 	//
@@ -59,7 +66,7 @@ type DescribeVpcHoneyPotListRequest struct {
 	//
 	// vpc-d7o009q63fqy21r8u****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The name of the VPC where the honeypot instance resides.
+	// The name of the VPC where the honeypot instance to be queried resides.
 	//
 	// > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC name.
 	//
@@ -67,7 +74,7 @@ type DescribeVpcHoneyPotListRequest struct {
 	//
 	// abcnet
 	VpcName *string `json:"VpcName,omitempty" xml:"VpcName,omitempty"`
-	// The region ID of the VPC where the honeypot instance resides.
+	// The region ID of the VPC where the honeypot instance to be queried resides.
 	//
 	// > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the region ID of the VPC.
 	//

@@ -16,11 +16,11 @@ type iModifyImageFixCycleConfigResponseBody interface {
 }
 
 type ModifyImageFixCycleConfigResponseBody struct {
-	// Indicates whether the configurations of the scheduled image fix are modified.
+	// The processing result.
 	//
-	// - **true**
+	// - **true**: The processing succeeded.
 	//
-	// - **false**
+	// - **false**: The processing failed.
 	//
 	// example:
 	//

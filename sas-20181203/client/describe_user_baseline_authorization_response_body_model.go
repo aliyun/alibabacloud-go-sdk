@@ -16,7 +16,13 @@ type iDescribeUserBaselineAuthorizationResponseBody interface {
 }
 
 type DescribeUserBaselineAuthorizationResponseBody struct {
-	RequestId                 *string                                                                 `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The ID of the request.
+	//
+	// example:
+	//
+	// 0AF20EB0-EBBC-4B94-9B84-F3BAFAC53EDE
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The authorization information for cloud baseline configuration checks.
 	UserBaselineAuthorization *DescribeUserBaselineAuthorizationResponseBodyUserBaselineAuthorization `json:"UserBaselineAuthorization,omitempty" xml:"UserBaselineAuthorization,omitempty" type:"Struct"`
 }
 
@@ -56,6 +62,15 @@ func (s *DescribeUserBaselineAuthorizationResponseBody) Validate() error {
 }
 
 type DescribeUserBaselineAuthorizationResponseBodyUserBaselineAuthorization struct {
+	// The authorization status for cloud platform configuration checks. Valid values:
+	//
+	// - **0**: Authorization disabled. You cannot use the cloud platform configuration check feature when authorization is disabled.
+	//
+	// - **1**: Authorization enabled. You can use the cloud platform configuration check feature only when authorization is enabled.
+	//
+	// example:
+	//
+	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 

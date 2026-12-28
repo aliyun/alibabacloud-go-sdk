@@ -31,7 +31,14 @@ type ListFileProtectPluginStatusRequest struct {
 	// example:
 	//
 	// 10
-	PageSize                   *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account of the resource directory (Alibaba Cloud account).
+	//
+	// > Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The ID of the switch associated with the rule.
 	//

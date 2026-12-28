@@ -22,13 +22,13 @@ type iDeleteHoneypotProbeBindResponseBody interface {
 }
 
 type DeleteHoneypotProbeBindResponseBody struct {
-	// The result code. A value of **200*	- indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
+	// The result code. A value of **200*	- indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The HTTP status code of the response.
+	// The HTTP status code returned.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type DeleteHoneypotProbeBindResponseBody struct {
 	//
 	// 571B2642-BF51-5BDD-906B-D2340DB9****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**: Successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

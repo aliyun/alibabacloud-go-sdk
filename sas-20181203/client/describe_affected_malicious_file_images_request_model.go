@@ -56,27 +56,27 @@ type iDescribeAffectedMaliciousFileImagesRequest interface {
 }
 
 type DescribeAffectedMaliciousFileImagesRequest struct {
-	// The ID of the container cluster to query.
+	// Specifies the ID of the container cluster to query.
 	//
-	// > Call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// c60b77fe62093480db6164a3c2fa5****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The name of the cluster.
+	// The cluster name.
 	//
 	// example:
 	//
 	// minikube
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The ID of the container.
+	// The container ID.
 	//
 	// example:
 	//
 	// cc20a1024011c44b6a8710d6f8b****
 	ContainerId *string `json:"ContainerId,omitempty" xml:"ContainerId,omitempty"`
-	// The page number of the current page when using paging. Minimum value: **1**. Default value: **1**.
+	// Specifies the page number of the current page returned for a paging query. Pages start from **1**. Default value: **1**.
 	//
 	// This parameter is required.
 	//
@@ -84,55 +84,55 @@ type DescribeAffectedMaliciousFileImagesRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The name of the container image.
+	// The container image name.
 	//
 	// example:
 	//
 	// registry.cn-wulanchabu.aliyuncs.com/sas_test/huxin-test-001:nuxeo6-****
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The digest of the image.
+	// Specifies the image digest.
 	//
 	// example:
 	//
 	// 6a5e103187b31a94592a47a5858617f7a179ead61df7606****
 	ImageDigest *string `json:"ImageDigest,omitempty" xml:"ImageDigest,omitempty"`
-	// The layer of the image.
+	// Specifies the image layer.
 	//
 	// example:
 	//
 	// 27213ad375b53628dd152a5ca****
 	ImageLayer *string `json:"ImageLayer,omitempty" xml:"ImageLayer,omitempty"`
-	// The tag of the image.
+	// Specifies the image tag.
 	//
 	// example:
 	//
 	// 0.2
 	ImageTag *string `json:"ImageTag,omitempty" xml:"ImageTag,omitempty"`
-	// The language type of the request and response. Valid values:
+	// Specifies the language of the request and response. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The severity levels. Separate multiple values with commas (,). Valid values:
+	// The priority levels. Separate multiple values with commas (,). Valid values:
 	//
-	// 	- **serious**: urgent
+	// 	- **serious**: Urgent
 	//
-	// 	- **suspicious**: suspicious
+	// 	- **suspicious**: Suspicious
 	//
-	// 	- **remind**: reminder.
+	// 	- **remind**: Reminder
 	//
 	// example:
 	//
 	// serious,suspicious
 	Levels *string `json:"Levels,omitempty" xml:"Levels,omitempty"`
-	// The MD5 hash of the malicious file.
+	// Specifies the MD5 hash of the malicious file.
 	//
-	// > Call the [DescribeGroupedMaliciousFiles](~~DescribeGroupedMaliciousFiles~~) operation to obtain the MD5 hash of the malicious file.
+	// > You can call the [DescribeGroupedMaliciousFiles](~~DescribeGroupedMaliciousFiles~~) operation to obtain the MD5 hash of the malicious file.
 	//
 	// example:
 	//
@@ -144,7 +144,7 @@ type DescribeAffectedMaliciousFileImagesRequest struct {
 	//
 	// test-002
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The maximum number of entries per page when using paging. Default value: **20**.
+	// Specifies the maximum number of entries to return on each page in a paging query. Default value: **20**.
 	//
 	// This parameter is required.
 	//
@@ -158,23 +158,23 @@ type DescribeAffectedMaliciousFileImagesRequest struct {
 	//
 	// 22222-7xsqq
 	Pod *string `json:"Pod,omitempty" xml:"Pod,omitempty"`
-	// The ID of the image repository.
+	// Specifies the ID of the image repository.
 	//
-	// > Call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry. You can obtain the image repository ID from the **RepoId*	- response parameter.
+	// > You can call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry to obtain the repository ID from the **RepoId*	- response parameter.
 	//
 	// example:
 	//
 	// crr-vridcl4****
 	RepoId *string `json:"RepoId,omitempty" xml:"RepoId,omitempty"`
-	// The ID of the container image instance.
+	// Specifies the ID of the Container Registry instance.
 	//
-	// > Call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry. You can obtain the container image instance ID from the **InstanceId*	- response parameter.
+	// > You can call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry to obtain the instance ID from the **InstanceId*	- response parameter.
 	//
 	// example:
 	//
 	// cri-datvailb****
 	RepoInstanceId *string `json:"RepoInstanceId,omitempty" xml:"RepoInstanceId,omitempty"`
-	// The name of the image repository.
+	// Specifies the name of the image repository.
 	//
 	// > Fuzzy match is supported.
 	//
@@ -182,7 +182,7 @@ type DescribeAffectedMaliciousFileImagesRequest struct {
 	//
 	// centos
 	RepoName *string `json:"RepoName,omitempty" xml:"RepoName,omitempty"`
-	// The namespace of the image repository.
+	// Specifies the name of the namespace to which the image repository belongs.
 	//
 	// > Fuzzy match is supported.
 	//
@@ -190,7 +190,7 @@ type DescribeAffectedMaliciousFileImagesRequest struct {
 	//
 	// hanghai-namespace
 	RepoNamespace *string `json:"RepoNamespace,omitempty" xml:"RepoNamespace,omitempty"`
-	// The region ID of the image repository. Valid values:
+	// Specifies the region ID of the image repository. Valid values:
 	//
 	// - **cn-beijing**: China (Beijing)
 	//
@@ -214,24 +214,31 @@ type DescribeAffectedMaliciousFileImagesRequest struct {
 	//
 	// - **eu-central-1**: Germany (Frankfurt)
 	//
-	// - **eu-west-1**: UK (London).
+	// - **eu-west-1**: UK (London)
 	//
 	// example:
 	//
 	// cn-hangzhou
-	RepoRegionId               *string `json:"RepoRegionId,omitempty" xml:"RepoRegionId,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The collection of scan ranges.
+	RepoRegionId *string `json:"RepoRegionId,omitempty" xml:"RepoRegionId,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The collection of scan scopes.
 	ScanRange []*string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty" type:"Repeated"`
 	// The processing status of the malicious image sample. Valid values:
 	//
-	// - **0**: unhandled
+	// - **0**: Unhandled
 	//
-	// - **1**: handled
+	// - **1**: Handled
 	//
-	// - **2**: verifying
+	// - **2**: Verifying
 	//
-	// - **3**: added to whitelist.
+	// - **3**: Whitelisted
 	//
 	// example:
 	//

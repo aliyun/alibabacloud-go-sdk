@@ -26,7 +26,7 @@ type iListHoneypotProbeUuidResponseBody interface {
 }
 
 type ListHoneypotProbeUuidResponseBody struct {
-	// The result code. A value of **200*	- indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.
+	// The result code. A value of **200*	- indicates success. Other values indicate failure. You can use this field to determine the cause of the failure.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ListHoneypotProbeUuidResponseBody struct {
 	//
 	// 10
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The list of resources corresponding to the probes.
+	// The list of resources corresponding to the probe.
 	Data []*string `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The HTTP status code.
 	//
@@ -58,11 +58,11 @@ type ListHoneypotProbeUuidResponseBody struct {
 	//
 	// 32C9C2A6-B837-538E-921B-90746CB*****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the API call was successful. Valid values:
 	//
-	// - **true**: successful
+	// - **true**: The call was successful.
 	//
-	// - **false**: failed
+	// - **false**: The call failed.
 	//
 	// example:
 	//

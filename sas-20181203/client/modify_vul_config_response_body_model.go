@@ -14,7 +14,7 @@ type iModifyVulConfigResponseBody interface {
 }
 
 type ModifyVulConfigResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

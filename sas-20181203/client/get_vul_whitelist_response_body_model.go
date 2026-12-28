@@ -22,7 +22,7 @@ type GetVulWhitelistResponseBody struct {
 	//
 	// 09969D2C-4FAD-429E-BFBF-9A60DEF8BF6F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The detailed information about the vulnerability whitelist.
+	// The details of the vulnerability whitelist.
 	VulWhitelist *GetVulWhitelistResponseBodyVulWhitelist `json:"VulWhitelist,omitempty" xml:"VulWhitelist,omitempty" type:"Struct"`
 }
 
@@ -88,11 +88,11 @@ type GetVulWhitelistResponseBodyVulWhitelist struct {
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
 	// The scope of the rule. The value is a JSON string that contains the following fields:
 	//
-	// - **type**: The application type. Valid values:
+	// - **type**: The applicable type. Valid values:
 	//
-	//      - **Uuid**: server
+	//      - **Uuid**: Server
 	//
-	//      - **GroupId**: group
+	//      - **GroupId**: Group
 	//
 	// - **groupIds**: The IDs of the applicable asset groups.
 	//
@@ -128,15 +128,15 @@ type GetVulWhitelistResponseBodyVulWhitelist struct {
 	//
 	// - **Type**: The type of the vulnerability. Valid values:
 	//
-	//     - **cve**: Linux vulnerability
+	//     -  **cve**: Linux vulnerability
 	//
 	//     - **sys**: Windows vulnerability
 	//
 	//     - **cms**: Web-CMS vulnerability
 	//
-	//     - **app**: application vulnerability
+	//     - **app**: Application vulnerability
 	//
-	//     - **emg**: emergency vulnerability
+	//     - **emg**: Emergency vulnerability
 	//
 	// - **AliasName**: The alias of the vulnerability.
 	//

@@ -54,13 +54,13 @@ type ListUnknownThreatDetectProcessRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The end time of the time range when the process was first detected. The value is a timestamp in milliseconds.
+	// The end time of the time range for the first detection. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1768891966345
 	FirstTimeEnd *int64 `json:"FirstTimeEnd,omitempty" xml:"FirstTimeEnd,omitempty"`
-	// The start time of the time range when the process was first detected. The value is a timestamp in milliseconds.
+	// The start time of the time range for the first detection. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type ListUnknownThreatDetectProcessRequest struct {
 	//
 	// 0552c44e243abdea1729d4507bce****
 	Md5 *string `json:"Md5,omitempty" xml:"Md5,omitempty"`
-	// The maximum number of entries per page in a paging query.
+	// The maximum number of entries to return on each page in a paging query.
 	//
 	// example:
 	//
@@ -95,8 +95,15 @@ type ListUnknownThreatDetectProcessRequest struct {
 	// example:
 	//
 	// 172.20.XX.XX
-	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member account (Alibaba Cloud account) in the resource directory.
+	//
+	// >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The SHA-256 hash of the file.
 	//
 	// example:
@@ -109,7 +116,9 @@ type ListUnknownThreatDetectProcessRequest struct {
 	//
 	// Process Tag
 	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
-	// The UUID of the server to query.
+	// The UUID of the server to be queried.
+	//
+	// This parameter is required. If you do not specify this parameter, the service returns an InvalidUuid error (HTTP 400) with the error message "Invalid Uuid! uuid must not be null!".
 	//
 	// example:
 	//

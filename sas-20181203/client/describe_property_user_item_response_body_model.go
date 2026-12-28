@@ -18,9 +18,16 @@ type iDescribePropertyUserItemResponseBody interface {
 }
 
 type DescribePropertyUserItemResponseBody struct {
-	PageInfo      *DescribePropertyUserItemResponseBodyPageInfo        `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
+	// The pagination information.
+	PageInfo *DescribePropertyUserItemResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
+	// The account information.
 	PropertyItems []*DescribePropertyUserItemResponseBodyPropertyItems `json:"PropertyItems,omitempty" xml:"PropertyItems,omitempty" type:"Repeated"`
-	RequestId     *string                                              `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The ID of the request.
+	//
+	// example:
+	//
+	// 76068BE2-F9C4-4EDD-967B-F503B8CCDD3D
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 
 func (s DescribePropertyUserItemResponseBody) String() string {
@@ -77,10 +84,30 @@ func (s *DescribePropertyUserItemResponseBody) Validate() error {
 }
 
 type DescribePropertyUserItemResponseBodyPageInfo struct {
-	Count       *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
+	// The number of entries on the current page for paging in a paged query.
+	//
+	// example:
+	//
+	// 2
+	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
+	// The page number of the current page for paging in a paged query.
+	//
+	// example:
+	//
+	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	PageSize    *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	TotalCount  *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
+	// The maximum number of entries per page for paging in a paged query.
+	//
+	// example:
+	//
+	// 2
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The total number of entries.
+	//
+	// example:
+	//
+	// 114
+	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
 }
 
 func (s DescribePropertyUserItemResponseBodyPageInfo) String() string {
@@ -132,8 +159,18 @@ func (s *DescribePropertyUserItemResponseBodyPageInfo) Validate() error {
 }
 
 type DescribePropertyUserItemResponseBodyPropertyItems struct {
-	Count *int32  `json:"Count,omitempty" xml:"Count,omitempty"`
-	User  *string `json:"User,omitempty" xml:"User,omitempty"`
+	// The number of servers associated with the account.
+	//
+	// example:
+	//
+	// 384
+	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
+	// The name of the account.
+	//
+	// example:
+	//
+	// adm
+	User *string `json:"User,omitempty" xml:"User,omitempty"`
 }
 
 func (s DescribePropertyUserItemResponseBodyPropertyItems) String() string {

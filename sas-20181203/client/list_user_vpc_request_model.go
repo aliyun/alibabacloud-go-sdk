@@ -16,15 +16,22 @@ type iListUserVpcRequest interface {
 }
 
 type ListUserVpcRequest struct {
-	// The region.
+	// The region ID.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// cn-hangzhou
-	K8sRegionId                *string `json:"K8sRegionId,omitempty" xml:"K8sRegionId,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	K8sRegionId *string `json:"K8sRegionId,omitempty" xml:"K8sRegionId,omitempty"`
+	// The ID of the member accounts in the resource directory folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListUserVpcRequest) String() string {

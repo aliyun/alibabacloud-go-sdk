@@ -98,7 +98,7 @@ type ListOssBucketResponseBodyData struct {
 	//
 	// Standard
 	StorageClass *string `json:"StorageClass,omitempty" xml:"StorageClass,omitempty"`
-	// Specifies whether detection is supported. Valid values:
+	// Indicates whether detection is supported. Valid values:
 	//
 	// - true: Supported.
 	//
@@ -108,7 +108,7 @@ type ListOssBucketResponseBodyData struct {
 	//
 	// true
 	Support *bool `json:"Support,omitempty" xml:"Support,omitempty"`
-	// Specifies whether configuration is supported. Valid values:
+	// Indicates whether configuration is supported. Valid values:
 	//
 	// 	- true: Supported.
 	//

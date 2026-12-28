@@ -15,14 +15,16 @@ type iOperateWebLockFileEventsRequest interface {
 	GetEventIds() []*int64
 	SetOperationCode(v string) *OperateWebLockFileEventsRequest
 	GetOperationCode() *string
+	SetResourceDirectoryAccountId(v int64) *OperateWebLockFileEventsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type OperateWebLockFileEventsRequest struct {
-	// Specifies whether to handle all alert events. Valid values:
+	// Specifies whether to process all events. Valid values:
 	//
-	// - **1**: yes
+	// - **1**: Yes.
 	//
-	// - **0**: no.
+	// - **0**: No.
 	//
 	// This parameter is required.
 	//
@@ -34,17 +36,17 @@ type OperateWebLockFileEventsRequest struct {
 	//
 	// This parameter is required.
 	EventIds []*int64 `json:"EventIds,omitempty" xml:"EventIds,omitempty" type:"Repeated"`
-	// The method to handle the alert event. Valid values:
+	// Specifies the processing method for the alert event. Valid values:
 	//
-	// - **mark_mis_info**: marks the alert as a false positive
+	// - **mark_mis_info**: Marks the event as a false positive.
 	//
-	// - **rm_mark_mis_info**: unmarks the false positive
+	// - **rm_mark_mis_info**: Unmarks the false positive.
 	//
-	// - **offline_handled**: handled offline
+	// - **offline_handled**: Indicates that the event is processed offline.
 	//
-	// - **whitelist**: adds to the whitelist
+	// - **whitelist**: Adds the event to the whitelist.
 	//
-	// - **rm_whitelist**: removes from the whitelist.
+	// - **rm_whitelist**: Removes the event from the whitelist.
 	//
 	// This parameter is required.
 	//
@@ -52,6 +54,14 @@ type OperateWebLockFileEventsRequest struct {
 	//
 	// whitelist
 	OperationCode *string `json:"OperationCode,omitempty" xml:"OperationCode,omitempty"`
+	// The ID of the Resource Directory member account (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s OperateWebLockFileEventsRequest) String() string {
@@ -74,6 +84,10 @@ func (s *OperateWebLockFileEventsRequest) GetOperationCode() *string {
 	return s.OperationCode
 }
 
+func (s *OperateWebLockFileEventsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *OperateWebLockFileEventsRequest) SetDealAll(v int32) *OperateWebLockFileEventsRequest {
 	s.DealAll = &v
 	return s
@@ -86,6 +100,11 @@ func (s *OperateWebLockFileEventsRequest) SetEventIds(v []*int64) *OperateWebLoc
 
 func (s *OperateWebLockFileEventsRequest) SetOperationCode(v string) *OperateWebLockFileEventsRequest {
 	s.OperationCode = &v
+	return s
+}
+
+func (s *OperateWebLockFileEventsRequest) SetResourceDirectoryAccountId(v int64) *OperateWebLockFileEventsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -22,11 +22,38 @@ type iDescribePropertyPortItemRequest interface {
 }
 
 type DescribePropertyPortItemRequest struct {
-	CurrentPage                *int32  `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	ForceFlush                 *bool   `json:"ForceFlush,omitempty" xml:"ForceFlush,omitempty"`
-	PageSize                   *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	Port                       *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The page number of the current page in a paging query.
+	//
+	// example:
+	//
+	// 1
+	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
+	// Specifies whether to forcibly refresh the data to be queried.
+	//
+	// example:
+	//
+	// true
+	ForceFlush *bool `json:"ForceFlush,omitempty" xml:"ForceFlush,omitempty"`
+	// The maximum number of entries per page in a paging query.
+	//
+	// example:
+	//
+	// 5
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The port number.
+	//
+	// example:
+	//
+	// 22
+	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribePropertyPortItemRequest) String() string {

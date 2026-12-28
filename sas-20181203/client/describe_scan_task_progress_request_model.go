@@ -16,13 +16,17 @@ type iDescribeScanTaskProgressRequest interface {
 }
 
 type DescribeScanTaskProgressRequest struct {
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The ID of the virus scan task to query.
+	// The ID of the virus scan task.
 	//
-	// > You can call the [StartVirusScanTask](~~StartVirusScanTask~~) operation to retrieve this parameter.
+	// > You can call the [StartVirusScanTask](~~StartVirusScanTask~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//

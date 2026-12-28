@@ -13,6 +13,8 @@ type iModifyProcessWhiteListRequest interface {
 	GetLang() *string
 	SetMd5s(v string) *ModifyProcessWhiteListRequest
 	GetMd5s() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyProcessWhiteListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *ModifyProcessWhiteListRequest
 	GetSourceIp() *string
 	SetStatus(v int32) *ModifyProcessWhiteListRequest
@@ -22,7 +24,7 @@ type iModifyProcessWhiteListRequest interface {
 }
 
 type ModifyProcessWhiteListRequest struct {
-	// Specifies the language of the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -34,7 +36,7 @@ type ModifyProcessWhiteListRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The MD5 hash value of the process startup file.
 	//
-	// > You can call the [DescribeWhiteListProcess](~~DescribeWhiteListProcess~~) operation to query the value.
+	// > You can call the [DescribeWhiteListProcess](~~DescribeWhiteListProcess~~) operation to query the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -42,17 +44,25 @@ type ModifyProcessWhiteListRequest struct {
 	//
 	// 001d7f68c3b44147988f0dc81192****
 	Md5s *string `json:"Md5s,omitempty" xml:"Md5s,omitempty"`
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
 	//
 	// example:
 	//
 	// 173.128.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// Specifies the whitelist status of the process. Valid values:
+	// The whitelist status of the process. Valid values:
 	//
-	// - **1**: remove from whitelist
+	// - **1**: remove from the whitelist
 	//
-	// - **2**: add to whitelist
+	// - **2**: add to the whitelist
 	//
 	// This parameter is required.
 	//
@@ -60,9 +70,9 @@ type ModifyProcessWhiteListRequest struct {
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The policy ID.
+	// The ID of the policy.
 	//
-	// > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to query the ID.
+	// > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to query the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -88,6 +98,10 @@ func (s *ModifyProcessWhiteListRequest) GetMd5s() *string {
 	return s.Md5s
 }
 
+func (s *ModifyProcessWhiteListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyProcessWhiteListRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -107,6 +121,11 @@ func (s *ModifyProcessWhiteListRequest) SetLang(v string) *ModifyProcessWhiteLis
 
 func (s *ModifyProcessWhiteListRequest) SetMd5s(v string) *ModifyProcessWhiteListRequest {
 	s.Md5s = &v
+	return s
+}
+
+func (s *ModifyProcessWhiteListRequest) SetResourceDirectoryAccountId(v int64) *ModifyProcessWhiteListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

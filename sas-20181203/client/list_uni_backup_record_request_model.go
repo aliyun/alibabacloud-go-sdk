@@ -24,7 +24,7 @@ type iListUniBackupRecordRequest interface {
 }
 
 type ListUniBackupRecordRequest struct {
-	// The region where the anti-ransomware backup service is deployed.
+	// The region where the anti-ransomware backup service is located.
 	//
 	// This parameter is required.
 	//
@@ -32,24 +32,31 @@ type ListUniBackupRecordRequest struct {
 	//
 	// cn-shanghai
 	BackupRegionId *string `json:"BackupRegionId,omitempty" xml:"BackupRegionId,omitempty"`
-	// The Settings for the page number of the current page during paging in a paged query. Default value: **1**.
+	// The page number of the current page for a paged query. You can adjust the paging Settings to specify the page number. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The identification information of the server protected by the anti-ransomware policy to query. You can enter the IP address or instance ID of the server.
+	// The identification information of the server protected by the anti-ransomware policy that you want to query. You can enter the IP address or instance ID of the server.
 	//
 	// example:
 	//
 	// 1.1.XX.XX
 	MachineRemark *string `json:"MachineRemark,omitempty" xml:"MachineRemark,omitempty"`
-	// The maximum number of entries to return per page during paging in a paged query.
+	// The maximum number of entries to return per page for a paged query. This parameter controls the paging behavior.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The backup status. Valid values:
 	//

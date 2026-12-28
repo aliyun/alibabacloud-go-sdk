@@ -34,7 +34,7 @@ type DescribeCloudVendorAccountAKListRequest struct {
 	//
 	// 2624
 	AuthIds *string `json:"AuthIds,omitempty" xml:"AuthIds,omitempty"`
-	// The page number of the current page during paging. Default value: 1.
+	// The page number of the current page in a paging query. Default value: 1.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type DescribeCloudVendorAccountAKListRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page during paging. Default value: 20.
+	// The maximum number of entries to return on each page in a paging query. Default value: 20.
 	//
 	// example:
 	//
@@ -66,17 +66,17 @@ type DescribeCloudVendorAccountAKListRequest struct {
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The username of the sub-account of the cloud service provider to which the AK belongs.
+	// The username of the sub-account of the cloud provider to which the AK belongs.
 	//
 	// example:
 	//
 	// AlibabaCloud_***
 	SubAccountName *string `json:"SubAccountName,omitempty" xml:"SubAccountName,omitempty"`
-	// The cloud service provider. Valid values:
+	// The cloud asset provider. Valid values:
 	//
 	// - **Tencent**: Tencent Cloud.
 	//
-	// - **HUAWEICLOUD**: Huawei Cloud.
+	// - **HUAWEICLOUD**: HUAWEI CLOUD.
 	//
 	// - **Azure**: Azure.
 	//

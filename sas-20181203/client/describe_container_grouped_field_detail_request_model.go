@@ -18,9 +18,9 @@ type iDescribeContainerGroupedFieldDetailRequest interface {
 }
 
 type DescribeContainerGroupedFieldDetailRequest struct {
-	// The conditions for searching assets. This parameter is in JSON format. Separate multiple conditions with commas (,). Example: `[{"name":"riskStatus","value":"YES"},{"name":"riskLevel","value":"2"}]`.
+	// Specifies the conditions for searching assets. This parameter is in JSON format. Separate multiple conditions with commas (,). Example: `[{"name":"riskStatus","value":"YES"},{"name":"riskLevel","value":"2"}]`.
 	//
-	// > You can search for assets by conditions such as instance ID, instance name, VPC ID, region, and public IP address. Call [DescribeCriteria](~~DescribeCriteria~~) to query the supported search conditions.
+	// > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
 	//
 	// This parameter is required.
 	//
@@ -28,27 +28,34 @@ type DescribeContainerGroupedFieldDetailRequest struct {
 	//
 	// [{\"name\":\"clusterId\",\"value\":\"cfd26658431084c73a48dd97328ba8acf\"}]
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
-	// The search item. Valid values:
+	// The search field. Valid values:
 	//
-	// - **pod**: pod.
+	// - **pod**: Pod.
 	//
-	// - **appName**: application name.
+	// - **appName**: Application name.
 	//
-	// - **clusterId**: cluster ID.
+	// - **clusterId**: Cluster ID.
 	//
-	// - **namespace**: namespace.
+	// - **namespace**: Namespace.
 	//
-	// - **image**: image.
+	// - **image**: Image.
 	//
-	// - **containerScan**: container scan.
+	// - **containerScan**: Container scan.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// pod
-	GroupField                 *string `json:"GroupField,omitempty" xml:"GroupField,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	GroupField *string `json:"GroupField,omitempty" xml:"GroupField,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeContainerGroupedFieldDetailRequest) String() string {

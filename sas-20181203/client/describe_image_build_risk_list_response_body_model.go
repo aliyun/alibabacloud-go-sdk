@@ -22,7 +22,7 @@ type iDescribeImageBuildRiskListResponseBody interface {
 }
 
 type DescribeImageBuildRiskListResponseBody struct {
-	// The result code. A value of **200*	- indicates success. Any other value indicates failure. You can use this field to identify the cause of the failure.
+	// The result code. A value of **200*	- indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type DescribeImageBuildRiskListResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *DescribeImageBuildRiskListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The error message.
+	// The details of the error code.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type DescribeImageBuildRiskListResponseBody struct {
 	//
 	// BE120DAB-F4E7-4C53-ADC3-A97578AB****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// The status of the API call. Valid values:
 	//
-	// - **true**: The request is successful.
+	// - **true**: The API call is successful.
 	//
-	// - **false**: The request fails.
+	// - **false**: The API call fails.
 	//
 	// example:
 	//
@@ -119,7 +119,7 @@ func (s *DescribeImageBuildRiskListResponseBody) Validate() error {
 type DescribeImageBuildRiskListResponseBodyData struct {
 	// The summary list of build risks.
 	List []*DescribeImageBuildRiskListResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// The paged query parameters.
+	// The paging query parameter for the paged query.
 	PageInfo *DescribeImageBuildRiskListResponseBodyDataPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
 }
 
@@ -198,7 +198,7 @@ type DescribeImageBuildRiskListResponseBodyDataList struct {
 	//
 	// other
 	RiskClassName *string `json:"RiskClassName,omitempty" xml:"RiskClassName,omitempty"`
-	// The key of the build risk rule. You can obtain the **RiskKey*	- by calling the [DescribeImageBuildRiskList](~~~~) operation.
+	// The key of the build risk rule. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the **RiskKey**.
 	//
 	// example:
 	//
@@ -212,11 +212,11 @@ type DescribeImageBuildRiskListResponseBodyDataList struct {
 	RiskKeyName *string `json:"RiskKeyName,omitempty" xml:"RiskKeyName,omitempty"`
 	// The risk level. Valid values:
 	//
-	// - **high**: High risk.
+	// - **high**: high risk
 	//
-	// - **medium**: Medium risk.
+	// - **medium**: medium risk
 	//
-	// - **low**: Low risk.
+	// - **low**: low risk
 	//
 	// example:
 	//
@@ -324,21 +324,21 @@ func (s *DescribeImageBuildRiskListResponseBodyDataList) Validate() error {
 }
 
 type DescribeImageBuildRiskListResponseBodyDataPageInfo struct {
-	// The page number of the current page in paging. Default value: **1**.
+	// The page number of the current page for paging in a paged query. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries to return on each page in paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+	// The maximum number of entries to return on each page for paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
 	//
-	// > Specify a value for PageSize.
+	// > Do not leave this parameter empty.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries.
+	// The total number of entries returned.
 	//
 	// example:
 	//

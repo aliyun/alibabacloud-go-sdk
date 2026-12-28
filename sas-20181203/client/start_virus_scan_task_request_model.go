@@ -9,26 +9,36 @@ type iStartVirusScanTaskRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *StartVirusScanTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTargetInfo(v string) *StartVirusScanTaskRequest
 	GetTargetInfo() *string
 }
 
 type StartVirusScanTaskRequest struct {
-	// The asset on which you want to perform a virus scan task. You can select servers or server groups to scan for viruses. The value is a string that consists of JSON arrays. Each element in a JSON array is a JSON struct that contains the following fields:
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
 	//
-	// 	- **type**: the type of the asset on which you want to perform a virus scan task. Valid values:
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
-	//     	- **groupId**: server group.
+	// example:
 	//
-	//     	- **uuid**: server.
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The assets on which to execute the virus scan. You can select servers or server groups to scan for viruses. This parameter is represented as a character string format converted from a JSON array and contains the following fields:
 	//
-	// 	- **name**: the name of the server or server group.
+	// - **type**: The Asset Type on which to execute the virus scan. Valid values:
 	//
-	// 	- **target**: the asset on which you want to perform a virus scan task. Valid values:
+	//     - **groupId**: server group.
 	//
-	//     	- If you set **type*	- to **groupId**, you must set this field to the ID of the server group. You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the IDs of server groups.
+	//     - **uuid**: server.
 	//
-	//     	- If you set **type*	- to **uuid**, you must set this field to the UUID of the server. You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+	// - **name**: The name of the server or server group.
+	//
+	// - **target**: The asset on which to execute the virus scan. Valid values:
+	//
+	//     - If **type*	- is set to **groupId**, set this field to the ID of the server group. You can invoke the [DescribeAllGroups](~~DescribeAllGroups~~) operation to obtain the server group ID.
+	//
+	//     - If **type*	- is set to **uuid**, set this field to the UUID of the server. You can invoke the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the server UUID.
 	//
 	// This parameter is required.
 	//
@@ -46,8 +56,17 @@ func (s StartVirusScanTaskRequest) GoString() string {
 	return s.String()
 }
 
+func (s *StartVirusScanTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *StartVirusScanTaskRequest) GetTargetInfo() *string {
 	return s.TargetInfo
+}
+
+func (s *StartVirusScanTaskRequest) SetResourceDirectoryAccountId(v int64) *StartVirusScanTaskRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *StartVirusScanTaskRequest) SetTargetInfo(v string) *StartVirusScanTaskRequest {

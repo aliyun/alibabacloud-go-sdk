@@ -19,13 +19,20 @@ type iGetOssBucketScanStatisticRequest interface {
 
 type GetOssBucketScanStatisticRequest struct {
 	// The list of bucket names.
-	BucketNameList             []*string `json:"BucketNameList,omitempty" xml:"BucketNameList,omitempty" type:"Repeated"`
-	ResourceDirectoryAccountId *int64    `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	BucketNameList []*string `json:"BucketNameList,omitempty" xml:"BucketNameList,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The data source. Valid values:
 	//
-	// - **API**: API detection.
+	// - **API**: API detection
 	//
-	// - **OSS**: OSS detection.
+	// - **OSS**: OSS detection
 	//
 	// example:
 	//

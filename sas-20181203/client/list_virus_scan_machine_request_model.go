@@ -22,7 +22,7 @@ type iListVirusScanMachineRequest interface {
 }
 
 type ListVirusScanMachineRequest struct {
-	// The current page number for a paging query.
+	// The page number of the current page for paging in a paged query.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type ListVirusScanMachineRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries per page for a paging query.
+	// The number of entries to display on the current page for paging in a paged query.
 	//
 	// This parameter is required.
 	//
@@ -44,6 +44,10 @@ type ListVirusScanMachineRequest struct {
 	//
 	// 192.168.1****
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

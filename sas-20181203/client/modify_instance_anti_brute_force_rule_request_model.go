@@ -11,6 +11,8 @@ type iModifyInstanceAntiBruteForceRuleRequest interface {
 	GoString() string
 	SetNewRuleId(v int64) *ModifyInstanceAntiBruteForceRuleRequest
 	GetNewRuleId() *int64
+	SetResourceDirectoryAccountId(v int64) *ModifyInstanceAntiBruteForceRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetResourceOwnerId(v int64) *ModifyInstanceAntiBruteForceRuleRequest
 	GetResourceOwnerId() *int64
 	SetSourceIp(v string) *ModifyInstanceAntiBruteForceRuleRequest
@@ -20,24 +22,28 @@ type iModifyInstanceAntiBruteForceRuleRequest interface {
 }
 
 type ModifyInstanceAntiBruteForceRuleRequest struct {
-	// The ID of the anti-brute-force attacks rule.
+	// The ID of the rule against brute-force attacks.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 65767
-	NewRuleId       *int64 `json:"NewRuleId,omitempty" xml:"NewRuleId,omitempty"`
-	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The IP address of the access source.
+	NewRuleId *int64 `json:"NewRuleId,omitempty" xml:"NewRuleId,omitempty"`
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
 	// 1.2.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The UUID of the server for which you want to modify the anti-brute-force attacks rule.
-	//
-	// You can invoke the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.
+	// The UUID of the server for which you want to modify the rule against brute-force attacks. You can invoke the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.
 	//
 	// This parameter is required.
 	//
@@ -59,6 +65,10 @@ func (s *ModifyInstanceAntiBruteForceRuleRequest) GetNewRuleId() *int64 {
 	return s.NewRuleId
 }
 
+func (s *ModifyInstanceAntiBruteForceRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyInstanceAntiBruteForceRuleRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
@@ -73,6 +83,11 @@ func (s *ModifyInstanceAntiBruteForceRuleRequest) GetUuid() *string {
 
 func (s *ModifyInstanceAntiBruteForceRuleRequest) SetNewRuleId(v int64) *ModifyInstanceAntiBruteForceRuleRequest {
 	s.NewRuleId = &v
+	return s
+}
+
+func (s *ModifyInstanceAntiBruteForceRuleRequest) SetResourceDirectoryAccountId(v int64) *ModifyInstanceAntiBruteForceRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

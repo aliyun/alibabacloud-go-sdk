@@ -24,7 +24,7 @@ type iDescribeGraph4InvestigationOnlineRequest interface {
 }
 
 type DescribeGraph4InvestigationOnlineRequest struct {
-	// The ID of the alert event. You can call [DescribeSuspEvents](~~DescribeSuspEvents~~) to obtain the alert event ID. The value is in the data.SuspEvents[index].UniqueInfo path.
+	// The ID of the alert event. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain the alert event ID. The value path is data.SuspEvents[index].UniqueInfo.
 	//
 	// This parameter is required. If this parameter is not specified, the API returns error code -101.
 	//
@@ -32,7 +32,7 @@ type DescribeGraph4InvestigationOnlineRequest struct {
 	//
 	// 786fc80896b25422b5324cb6e57bxxxx
 	AnomalyId *string `json:"AnomalyId,omitempty" xml:"AnomalyId,omitempty"`
-	// The UUID of the asset associated with the alert event. You can call [DescribeSuspEvents](~~DescribeSuspEvents~~) to obtain the asset UUID. The value is in the data.SuspEvents[index].Uuid path.
+	// The UUID of the asset associated with the alert event. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain the asset UUID. The value path is data.SuspEvents[index].Uuid.
 	//
 	// This parameter is required. If this parameter is not specified, the API returns error code -101.
 	//
@@ -40,7 +40,7 @@ type DescribeGraph4InvestigationOnlineRequest struct {
 	//
 	// 3502e4b0-f362-4059-84a2-f47fa2b5exxx
 	AnomalyUuid *string `json:"AnomalyUuid,omitempty" xml:"AnomalyUuid,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -50,16 +50,23 @@ type DescribeGraph4InvestigationOnlineRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The namespace of the graph. Set this parameter to hundun_dc_online.
+	// The namespace of the graph. Set the value to hundun_dc_online.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// hundun_dc_online
-	Namespace                  *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The vertex ID. You do not need to specify this parameter.
+	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The ID of the vertex. You do not need to specify this parameter.
 	//
 	// example:
 	//

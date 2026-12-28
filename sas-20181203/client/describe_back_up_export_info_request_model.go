@@ -22,15 +22,15 @@ type iDescribeBackUpExportInfoRequest interface {
 }
 
 type DescribeBackUpExportInfoRequest struct {
-	// The page number of the current page in a paged query. Default value: 1.
+	// The page number of the current page for paging queries. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The type of archive data to export. Valid values:
+	// The type of archived data to export. Valid values:
 	//
-	// - **suspiciousExport**: security alerts.
+	// - **suspiciousExport**: Security alerts.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type DescribeBackUpExportInfoRequest struct {
 	//
 	// suspiciousExport
 	ExportType *string `json:"ExportType,omitempty" xml:"ExportType,omitempty"`
-	// The language type for requests and responses. Valid values:
+	// The language of the request and response. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -48,12 +48,19 @@ type DescribeBackUpExportInfoRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page in a paged query. Default value: 1.
+	// The maximum number of entries to return on each page for paging queries. Default value: 1.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account (Alibaba Cloud account) in the resource directory.
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 

@@ -25,6 +25,8 @@ type iUpdateFileProtectEventStatusRequest interface {
 	GetIntranetIp() *string
 	SetOperation(v string) *UpdateFileProtectEventStatusRequest
 	GetOperation() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateFileProtectEventStatusRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleName(v string) *UpdateFileProtectEventStatusRequest
 	GetRuleName() *string
 	SetSelectAllAcrossPages(v bool) *UpdateFileProtectEventStatusRequest
@@ -74,21 +76,29 @@ type UpdateFileProtectEventStatusRequest struct {
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
 	// The type of operation performed on the file. Valid values:
 	//
-	// - **DELETE**: Deletes a file.
+	// - **DELETE**: Deletes the file.
 	//
-	// - **WRITE**: Writes to a file.
+	// - **WRITE**: Writes to the file.
 	//
-	// - **READ**: Reads a file.
+	// - **READ**: Reads the file.
 	//
-	// - **RENAME**: Renames a file.
+	// - **RENAME**: Renames the file.
 	//
-	// - **CHOWN**: Changes the file owner and associated file group.
+	// - **CHOWN**: Changes the owner and associated group of the file.
 	//
 	// example:
 	//
 	// READ
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	// The rule name.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The name of the rule.
 	//
 	// example:
 	//
@@ -96,9 +106,9 @@ type UpdateFileProtectEventStatusRequest struct {
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
 	// Specifies whether to select all items across pages. Valid values:
 	//
-	// - **true**: Selected.
+	// - **true**: Yes.
 	//
-	// - **false**: Not selected.
+	// - **false**: No.
 	SelectAllAcrossPages *bool `json:"SelectAllAcrossPages,omitempty" xml:"SelectAllAcrossPages,omitempty"`
 	// The start timestamp of the query.
 	//
@@ -106,13 +116,13 @@ type UpdateFileProtectEventStatusRequest struct {
 	//
 	// 1680919232000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The event handling status.
+	// The processing status of the event. Valid values:
 	//
 	// - **0**: Unhandled
 	//
 	// - **1**: Manually handled
 	//
-	// - **2**: Added to whitelist
+	// - **2**: Whitelisted
 	//
 	// - **3**: Ignored
 	//
@@ -166,6 +176,10 @@ func (s *UpdateFileProtectEventStatusRequest) GetIntranetIp() *string {
 
 func (s *UpdateFileProtectEventStatusRequest) GetOperation() *string {
 	return s.Operation
+}
+
+func (s *UpdateFileProtectEventStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *UpdateFileProtectEventStatusRequest) GetRuleName() *string {
@@ -225,6 +239,11 @@ func (s *UpdateFileProtectEventStatusRequest) SetIntranetIp(v string) *UpdateFil
 
 func (s *UpdateFileProtectEventStatusRequest) SetOperation(v string) *UpdateFileProtectEventStatusRequest {
 	s.Operation = &v
+	return s
+}
+
+func (s *UpdateFileProtectEventStatusRequest) SetResourceDirectoryAccountId(v int64) *UpdateFileProtectEventStatusRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

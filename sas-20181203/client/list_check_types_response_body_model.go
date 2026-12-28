@@ -26,7 +26,7 @@ type iListCheckTypesResponseBody interface {
 }
 
 type ListCheckTypesResponseBody struct {
-	// The status code.
+	// The status code returned for the request.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListCheckTypesResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The returned message.
+	// The message returned for the request.
 	//
 	// example:
 	//
@@ -60,9 +60,9 @@ type ListCheckTypesResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: yes
+	// - **true**: successful
 	//
-	// - **false**: no
+	// - **false**: failed
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type DescribePropertyProcItemResponseBody struct {
 	PageInfo *DescribePropertyProcItemResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
 	// The process information.
 	PropertyItems []*DescribePropertyProcItemResponseBodyPropertyItems `json:"PropertyItems,omitempty" xml:"PropertyItems,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -84,19 +84,19 @@ func (s *DescribePropertyProcItemResponseBody) Validate() error {
 }
 
 type DescribePropertyProcItemResponseBodyPageInfo struct {
-	// The number of entries returned on the current page for a paging query.
+	// The number of entries returned on the current page during paging for a paged query.
 	//
 	// example:
 	//
 	// 5
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The current page number for a paging query.
+	// The page number of the current page returned during paging for a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries to return per page for a paging query.
+	// The maximum number of entries to return per page during paging for a paged query.
 	//
 	// example:
 	//

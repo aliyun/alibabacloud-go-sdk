@@ -42,13 +42,13 @@ type iListVirusScanTaskRequest interface {
 }
 
 type ListVirusScanTaskRequest struct {
-	// Specifies the number of the page to return. Default value: **1**.
+	// The number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The end time of the task to query. The value is a timestamp in milliseconds.
+	// The end time of the task to query. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -60,19 +60,17 @@ type ListVirusScanTaskRequest struct {
 	//
 	// 120.27.XX.XX
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
-	// The internal IP address.
+	// The private IP address.
 	//
 	// example:
 	//
 	// 172.26.XX.XX
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
-	// Specifies the language of the request and response. Default value: **zh**.
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// Valid values:
+	// - **zh**: Chinese.
 	//
-	// - **zh**: Chinese
-	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
@@ -84,12 +82,14 @@ type ListVirusScanTaskRequest struct {
 	//
 	// oracle-win-001****
 	MachineName *string `json:"MachineName,omitempty" xml:"MachineName,omitempty"`
-	// The Settings for paging in a paged query. Specifies the number of nodes to return on each page. Default value: **20**, which indicates that each page contains 20 nodes.
+	// The number of tasks to include on each page during paging. Default value: **20**, which indicates 20 tasks per page.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
@@ -100,53 +100,45 @@ type ListVirusScanTaskRequest struct {
 	//
 	// true
 	RootTask *bool `json:"RootTask,omitempty" xml:"RootTask,omitempty"`
-	// The ID of the root task.
-	//
-	// > You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain this parameter.
+	// The ID of the root task. You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 89f5d7813bd59dd237580a8664b3xxxx
 	RootTaskId *string `json:"RootTaskId,omitempty" xml:"RootTaskId,omitempty"`
-	// Specifies the scan type of the virus scan task to query.
+	// The scan type of the virus scan task to query. Valid values:
 	//
-	// Valid values:
+	// - **system**: Automatic system scan.
 	//
-	// - **system**: automatic system scan
-	//
-	// - **user**: custom scan
+	// - **user**: User-defined scan.
 	//
 	// example:
 	//
 	// user
 	ScanType *string `json:"ScanType,omitempty" xml:"ScanType,omitempty"`
-	// The start time of the task to query. The value is a timestamp in milliseconds.
+	// The start time of the task to query. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1680919232000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The execution status of the virus scan task.
+	// The execution status of the virus scan task. Valid values:
 	//
-	// Valid values:
+	// - **1**: Scanning.
 	//
-	// - **1**: scanning
+	// - **2**: Completed.
 	//
-	// - **2**: completed
+	// - **3**: Failed.
 	//
-	// - **3**: failed
-	//
-	// - **4**: timed out
+	// - **4**: Timed out.
 	//
 	// example:
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The list of statuses used for filtering.
+	// The list of statuses for filtering.
 	StatusList []*int32 `json:"StatusList,omitempty" xml:"StatusList,omitempty" type:"Repeated"`
-	// Specifies the ID of the virus scan task to query.
-	//
-	// > You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain this parameter.
+	// The ID of the virus scan task to query. You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain this parameter.
 	//
 	// example:
 	//

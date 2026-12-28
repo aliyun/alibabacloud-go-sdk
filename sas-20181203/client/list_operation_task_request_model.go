@@ -38,7 +38,7 @@ type ListOperationTaskRequest struct {
 	//
 	// 76
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The page number of the current page in a paging query.
+	// The page number of the current page returned in a paging query.
 	//
 	// example:
 	//
@@ -46,15 +46,15 @@ type ListOperationTaskRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The instance information of the operation tasks to query.
+	// The instance information of the operation task to query.
 	OperationTaskInstances []*ListOperationTaskRequestOperationTaskInstances `json:"OperationTaskInstances,omitempty" xml:"OperationTaskInstances,omitempty" type:"Repeated"`
 	// The maximum number of entries to return on each page in a paging query.
 	//
@@ -62,51 +62,55 @@ type ListOperationTaskRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of task statuses. Separate multiple statuses with commas (,). Valid values:
 	//
-	// - **INIT**: Initialized.
+	// - **INIT**: initialized
 	//
-	// - **FAIL**: Processing failed.
+	// - **FAIL**: failed
 	//
-	// - **THROTTLING**: Repairing concurrently.
+	// - **THROTTLING**: throttled
 	//
-	// - **IN_BACKUP**: Backing up.
+	// - **IN_BACKUP**: backing up
 	//
-	// - **BACKED_UP**: Backed up.
+	// - **BACKED_UP**: backed up
 	//
-	// - **BACKUP_FAIL**: Backup failed.
+	// - **BACKUP_FAIL**: backup failed
 	//
-	// - **REPAIRING**: Repairing.
+	// - **REPAIRING**: repairing
 	//
-	// - **REPAIR_SUCCESS**: Repair succeeded.
+	// - **REPAIR_SUCCESS**: repair succeeded
 	//
-	// - **REPAIR_FAIL**: Repair failed.
+	// - **REPAIR_FAIL**: repair failed
 	//
-	// - **REPAIR_SUCCESS_VERIFYING**: Verifying repair success.
+	// - **REPAIR_SUCCESS_VERIFYING**: verifying repair success
 	//
-	// - **REPAIR_SUCCESS_UNVERIFIED**: Verification of repair success failed.
+	// - **REPAIR_SUCCESS_UNVERIFIED**: repair success verification failed
 	//
-	// - **REPAIR_SUCCESS_VERIFIED**: Verification of repair success succeeded.
+	// - **REPAIR_SUCCESS_VERIFIED**: repair success verified
 	//
-	// - **REPAIR_RE_EXECUTE**: Re-executing repair.
+	// - **REPAIR_RE_EXECUTE**: re-executing repair
 	//
-	// - **ROLL_BACKING**: Rolling back.
+	// - **ROLL_BACKING**: rolling back
 	//
-	// - **ROLL_BACKED**: Rolled back.
+	// - **ROLL_BACKED**: rolled back
 	//
-	// - **ROLL_BACK_FAIL**: Rollback failed.
+	// - **ROLL_BACK_FAIL**: rollback failed
 	//
-	// - **ROLL_BACK_INIT**: Rollback initiated.
+	// - **ROLL_BACK_INIT**: rollback initiated
 	//
-	// - **ROLL_BACK_VERIFYING**: Verifying rollback success.
+	// - **ROLL_BACK_VERIFYING**: verifying rollback success
 	//
-	// - **ROLL_BACK_UNVERIFIED**: Verification of rollback success failed.
+	// - **ROLL_BACK_UNVERIFIED**: rollback success verification failed
 	//
-	// - **ROLL_BACK_VERIFIED**: Rollback success verified.
+	// - **ROLL_BACK_VERIFIED**: rollback success verified
 	Statuses []*string `json:"Statuses,omitempty" xml:"Statuses,omitempty" type:"Repeated"`
 	// The ID of the task to query.
 	//
@@ -116,9 +120,9 @@ type ListOperationTaskRequest struct {
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 	// The type of the operation task to query. Valid values:
 	//
-	// - REPAIR: Repair.
+	// - REPAIR: repair
 	//
-	// - ROLLBACK: Rollback.
+	// - ROLLBACK: rollback
 	//
 	// example:
 	//

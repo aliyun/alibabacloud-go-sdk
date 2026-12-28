@@ -14,7 +14,7 @@ type iOperateApplicationResponseBody interface {
 }
 
 type OperateApplicationResponseBody struct {
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//

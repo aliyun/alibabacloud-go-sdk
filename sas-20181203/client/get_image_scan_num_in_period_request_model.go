@@ -16,15 +16,22 @@ type iGetImageScanNumInPeriodRequest interface {
 }
 
 type GetImageScanNumInPeriodRequest struct {
-	// The number of days.
+	// The number of days to query.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 7
-	PastDay                    *string `json:"PastDay,omitempty" xml:"PastDay,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	PastDay *string `json:"PastDay,omitempty" xml:"PastDay,omitempty"`
+	// The ID of the member accounts in the resource folder. This is an Alibaba Cloud account.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetImageScanNumInPeriodRequest) String() string {

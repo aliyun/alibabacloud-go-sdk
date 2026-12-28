@@ -19,6 +19,8 @@ type iModifyNoticeConfigRequest interface {
 	GetFocusLevel() *string
 	SetProject(v string) *ModifyNoticeConfigRequest
 	GetProject() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyNoticeConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRoute(v int32) *ModifyNoticeConfigRequest
 	GetRoute() *int32
 	SetSourceIp(v string) *ModifyNoticeConfigRequest
@@ -30,7 +32,7 @@ type iModifyNoticeConfigRequest interface {
 type ModifyNoticeConfigRequest struct {
 	// The notification configuration type. Default value: SMS, email, and internal message. Valid values:
 	//
-	// - **cms**: CloudMonitor push.
+	// - **cms**: CloudMonitor push notification.
 	//
 	// example:
 	//
@@ -44,15 +46,13 @@ type ModifyNoticeConfigRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// Specifies whether to only precheck the request. Valid values:
 	//
-	// - true: The request is prechecked, but the actual operation is not performed.
+	// - true: Only prechecks the request without performing the actual operation.
 	//
-	// - false: The request is prechecked and the actual operation is performed.
-	//
-	// Default value: false.
+	// - false: Performs the actual operation.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The focus level. Separate multiple levels with commas.
 	//
-	// Valid values when **Project*	- is **yundun_soar_incident_generate*	- or **yundun_soar_incident_update**:
+	// When Project is **yundun_soar_incident_generate*	- or **yundun_soar_incident_update**, valid values:
 	//
 	// - **CRITICAL**: Critical.
 	//
@@ -64,7 +64,7 @@ type ModifyNoticeConfigRequest struct {
 	//
 	// - **INFO**: Info.
 	//
-	// Valid values when **Project*	- is **yundun_sas_antiransomware_task**:
+	// When Project is **yundun_sas_antiransomware_task**, valid values:
 	//
 	// - **Success**: Execution succeeded.
 	//
@@ -76,7 +76,7 @@ type ModifyNoticeConfigRequest struct {
 	FocusLevel *string `json:"FocusLevel,omitempty" xml:"FocusLevel,omitempty"`
 	// ### Project identity
 	//
-	// #### When the BizType field is empty: valid values
+	// #### When the BizType field is empty: Valid values
 	//
 	// - **yundun_security_Weekreport**: Security weekly report (email only).
 	//
@@ -86,9 +86,9 @@ type ModifyNoticeConfigRequest struct {
 	//
 	// - **yundun_sas_cloudsiem_log**: Threat analysis log quota exceeded reminder.
 	//
-	// - **sas_suspicious**: Security alerting.
+	// - **sas_suspicious**: Security alert.
 	//
-	// - **yundun_aegis_AV_true**: Precise defense.
+	// - **yundun_aegis_AV_true**: Precision defense.
 	//
 	// - **yundun_sas_ak_leakage AccessKey**: AccessKey leak intelligence.
 	//
@@ -98,7 +98,7 @@ type ModifyNoticeConfigRequest struct {
 	//
 	// - **yundun_webguard_event**: Web tamper-proofing.
 	//
-	// - **yundun_sas_cloud_native_firewall**: Container firewall anomaly alerting notification (email only).
+	// - **yundun_sas_cloud_native_firewall**: Container firewall anomaly alert notification (email only).
 	//
 	// - **yundun_sas_cloud_native_firewall_Defense**: Container firewall proactive defense notification (email only).
 	//
@@ -120,7 +120,7 @@ type ModifyNoticeConfigRequest struct {
 	//
 	// ---
 	//
-	// #### When the BizType field is `cms`: valid values
+	// #### When the BizType field is cms: Valid values
 	//
 	// - **Vul_event**: Vulnerability result details.
 	//
@@ -140,31 +140,39 @@ type ModifyNoticeConfigRequest struct {
 	//
 	// yundun_webguard_event
 	Project *string `json:"Project,omitempty" xml:"Project,omitempty"`
-	// ### Notification method
+	// The ID of the member account in the resource folder (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// ### Notification methods
 	//
 	// #### When BizType is empty
 	//
-	// - 0: disabled
+	// - 0: Disabled.
 	//
-	// - 1: SMS enabled
+	// - 1: SMS notifications enabled.
 	//
-	// - 2: email enabled
+	// - 2: Email notifications enabled.
 	//
-	// - 4: internal message enabled
+	// - 4: Internal message notifications enabled.
 	//
-	// - 3: SMS and email enabled
+	// - 3: SMS and email notifications enabled.
 	//
-	// - 5: SMS and internal message enabled
+	// - 5: SMS and internal message notifications enabled.
 	//
-	// - 6: email and internal message enabled
+	// - 6: Email and internal message notifications enabled.
 	//
-	// - 7: SMS, email, and internal message enabled
+	// - 7: SMS, email, and internal message notifications enabled.
 	//
-	// #### When BizType is `cms`
+	// #### When BizType is cms
 	//
-	// - 0: CloudMonitor push disabled
+	// - 0: cms push notifications disabled.
 	//
-	// - 1: CloudMonitor push enabled
+	// - 1: cms push notifications enabled.
 	//
 	// example:
 	//
@@ -178,15 +186,15 @@ type ModifyNoticeConfigRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// ### Notification time limit
 	//
-	// #### When the BizType field is empty: valid values
+	// #### When the BizType field is empty: Valid values
 	//
 	// - **0**: No limit.
 	//
 	// - **1**: Send notifications between 08:00 and 22:00.
 	//
-	// #### When the BizType field is `cms`: description
+	// #### When the BizType field is cms: Description
 	//
-	// Specifies the limit on the push frequency, in seconds. The minimum value is **60**.
+	// Specifies the push frequency limit in seconds. The minimum value is **60**.
 	//
 	// example:
 	//
@@ -220,6 +228,10 @@ func (s *ModifyNoticeConfigRequest) GetFocusLevel() *string {
 
 func (s *ModifyNoticeConfigRequest) GetProject() *string {
 	return s.Project
+}
+
+func (s *ModifyNoticeConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ModifyNoticeConfigRequest) GetRoute() *int32 {
@@ -256,6 +268,11 @@ func (s *ModifyNoticeConfigRequest) SetFocusLevel(v string) *ModifyNoticeConfigR
 
 func (s *ModifyNoticeConfigRequest) SetProject(v string) *ModifyNoticeConfigRequest {
 	s.Project = &v
+	return s
+}
+
+func (s *ModifyNoticeConfigRequest) SetResourceDirectoryAccountId(v int64) *ModifyNoticeConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

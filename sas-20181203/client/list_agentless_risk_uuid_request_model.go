@@ -36,7 +36,7 @@ type iListAgentlessRiskUuidRequest interface {
 }
 
 type ListAgentlessRiskUuidRequest struct {
-	// The page number of the current page for paging.
+	// The page number of the current page for the paging query.
 	//
 	// example:
 	//
@@ -68,11 +68,11 @@ type ListAgentlessRiskUuidRequest struct {
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
 	// The language of the report. Valid values:
 	//
-	// - `zh`: Chinese
+	// - `zh`: Chinese.
 	//
-	// - `en`: English
+	// - `en`: English.
 	//
-	// If this parameter is not specified or is left empty, a Chinese report is returned by default.
+	// If this parameter is not specified or is left empty, the report is returned in Chinese by default.
 	//
 	// example:
 	//
@@ -84,21 +84,25 @@ type ListAgentlessRiskUuidRequest struct {
 	//
 	// oracle-win-001****
 	MachineName *string `json:"MachineName,omitempty" xml:"MachineName,omitempty"`
-	// The maximum number of entries to return on each page for paging.
+	// The maximum number of entries to return on each page for the paging query.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account in the Resource Directory (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// Specifies whether a risk exists. Valid values:
+	// Specifies whether risks exist. Valid values:
 	//
-	// - **true**: A risk exists.
+	// - **true**: Risks exist.
 	//
-	// - **false**: No risk exists.
+	// - **false**: No risks exist.
 	//
 	// example:
 	//

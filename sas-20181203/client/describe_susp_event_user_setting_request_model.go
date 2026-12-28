@@ -20,20 +20,27 @@ type iDescribeSuspEventUserSettingRequest interface {
 }
 
 type DescribeSuspEventUserSettingRequest struct {
-	// The ID of the request source. Set the value to **sas**.
+	// The request source identifier. Set the value to **sas**.
 	//
 	// example:
 	//
 	// sas
 	From *string `json:"From,omitempty" xml:"From,omitempty"`
-	// The ID. You do not need to specify this parameter.
+	// The ID. You do not need to specify this parameter when you initiate a request.
 	//
 	// example:
 	//
 	// 123
-	Id                         *int32 `json:"Id,omitempty" xml:"Id,omitempty"`
+	Id *int32 `json:"Id,omitempty" xml:"Id,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The IP address of the request. You do not need to specify this parameter.
+	// The source IP address. You do not need to specify this parameter when you initiate a request.
 	//
 	// example:
 	//

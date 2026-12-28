@@ -26,7 +26,7 @@ type iListVulAutoRepairConfigResponseBody interface {
 }
 
 type ListVulAutoRepairConfigResponseBody struct {
-	// The status code. A value of **200*	- indicates success, and other values indicate failure. You can use this field to identify the cause of the failure.
+	// The result code. A value of **200*	- indicates success. Other values indicate failure. You can use this field to identify the cause of the failure.
 	//
 	// example:
 	//
@@ -52,17 +52,17 @@ type ListVulAutoRepairConfigResponseBody struct {
 	//
 	// 3B3F3A90-46A5-4023-A2D8-D68B14262F96
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// - **true**: The request is successful.
+	// - **true**: The request was successful.
 	//
-	// - **false**: The request fails.
+	// - **false**: The request failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The list of configurations for automatically fixable vulnerabilities.
+	// The list of auto-fixable vulnerability configurations.
 	VulAutoRepairConfigList []*ListVulAutoRepairConfigResponseBodyVulAutoRepairConfigList `json:"VulAutoRepairConfigList,omitempty" xml:"VulAutoRepairConfigList,omitempty" type:"Repeated"`
 }
 
@@ -156,7 +156,7 @@ func (s *ListVulAutoRepairConfigResponseBody) Validate() error {
 }
 
 type ListVulAutoRepairConfigResponseBodyPageInfo struct {
-	// The number of configurations for automatically fixable vulnerabilities on the current page.
+	// The number of auto-fixable vulnerability configurations returned on the current page.
 	//
 	// example:
 	//
@@ -168,13 +168,13 @@ type ListVulAutoRepairConfigResponseBodyPageInfo struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of configurations for automatically fixable vulnerabilities to return on each page during paging in a paged query. Default value: **10**, which indicates that 10 configurations for automatically fixable vulnerabilities are displayed on each page.
+	// The number of auto-fixable vulnerability configurations returned per page during paging in a paged query. Default value: **10**, which indicates that 10 auto-fixable vulnerability configurations are displayed per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of configurations for automatically fixable vulnerabilities.
+	// The total number of auto-fixable vulnerability configurations returned.
 	//
 	// example:
 	//
@@ -237,7 +237,7 @@ type ListVulAutoRepairConfigResponseBodyVulAutoRepairConfigList struct {
 	//
 	// RHSA-2022:0274-Important: polkit pkexec Local Privilege Escalation Vulnerability(CVE-2021-4034)
 	AliasName *string `json:"AliasName,omitempty" xml:"AliasName,omitempty"`
-	// The ID of the configuration for the automatically fixable vulnerability.
+	// The ID of the auto-fixable vulnerability configuration.
 	//
 	// example:
 	//
@@ -257,9 +257,9 @@ type ListVulAutoRepairConfigResponseBodyVulAutoRepairConfigList struct {
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
 	// The vulnerability type. Valid values:
 	//
-	// - **cve**: Linux vulnerability.
+	// - **cve**: Linux vulnerability
 	//
-	// - **sys**: Windows vulnerability.
+	// - **sys**: Windows vulnerability
 	//
 	// example:
 	//

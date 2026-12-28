@@ -26,24 +26,31 @@ type iDescribeBinarySecurityPoliciesRequest interface {
 }
 
 type DescribeBinarySecurityPoliciesRequest struct {
-	// The page number.
+	// The page number of the current page returned in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The name of the policy.
+	// The policy name.
 	//
 	// example:
 	//
 	// policy-auto-5patxz
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The number of entries per page.
+	// The maximum number of entries per page returned in a paging query.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account in the resource folder, which is an Alibaba Cloud account.
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The source IP address.
@@ -52,11 +59,11 @@ type DescribeBinarySecurityPoliciesRequest struct {
 	//
 	// 59.82.XXX.XXX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The status of the policy. Valid values:
+	// The policy status. Valid values:
 	//
-	// 	- **enabled**
+	// - **enabled**: Enabled.
 	//
-	// 	- **disabled**
+	// - **disabled**: Disabled.
 	//
 	// example:
 	//

@@ -29,6 +29,8 @@ type iUpdateFileProtectRemarkRequest interface {
 	GetOperation() *string
 	SetRemark(v []*string) *UpdateFileProtectRemarkRequest
 	GetRemark() []*string
+	SetResourceDirectoryAccountId(v int64) *UpdateFileProtectRemarkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleName(v string) *UpdateFileProtectRemarkRequest
 	GetRuleName() *string
 	SetSelectAllAcrossPages(v bool) *UpdateFileProtectRemarkRequest
@@ -82,15 +84,15 @@ type UpdateFileProtectRemarkRequest struct {
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
 	// The type of operation performed on the file. Valid values:
 	//
-	// - **DELETE**: Delete the file.
+	// - **DELETE**: File deletion.
 	//
-	// - **WRITE**: Write to the file.
+	// - **WRITE**: File write.
 	//
-	// - **READ**: Read the file.
+	// - **READ**: File read.
 	//
-	// - **RENAME**: Rename the file.
+	// - **RENAME**: File rename.
 	//
-	// - **CHOWN**: Change the file owner and file group.
+	// - **CHOWN**: File owner and group change.
 	//
 	// example:
 	//
@@ -98,7 +100,15 @@ type UpdateFileProtectRemarkRequest struct {
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
 	// The remarks.
 	Remark []*string `json:"Remark,omitempty" xml:"Remark,omitempty" type:"Repeated"`
-	// The rule name.
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The name of the rule.
 	//
 	// example:
 	//
@@ -176,6 +186,10 @@ func (s *UpdateFileProtectRemarkRequest) GetRemark() []*string {
 	return s.Remark
 }
 
+func (s *UpdateFileProtectRemarkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateFileProtectRemarkRequest) GetRuleName() *string {
 	return s.RuleName
 }
@@ -239,6 +253,11 @@ func (s *UpdateFileProtectRemarkRequest) SetOperation(v string) *UpdateFileProte
 
 func (s *UpdateFileProtectRemarkRequest) SetRemark(v []*string) *UpdateFileProtectRemarkRequest {
 	s.Remark = v
+	return s
+}
+
+func (s *UpdateFileProtectRemarkRequest) SetResourceDirectoryAccountId(v int64) *UpdateFileProtectRemarkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

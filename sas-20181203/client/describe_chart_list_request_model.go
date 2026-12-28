@@ -20,11 +20,11 @@ type iDescribeChartListRequest interface {
 }
 
 type DescribeChartListRequest struct {
-	// The language type of the request and response messages. Valid values:
+	// The language of the request and response messages. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type DescribeChartListRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The project code. Valid values:
 	//
-	// - **customize_report**: Custom report.
+	// - **customize_report**: custom report
 	//
 	// This parameter is required.
 	//
@@ -42,13 +42,20 @@ type DescribeChartListRequest struct {
 	ProjectCode *string `json:"ProjectCode,omitempty" xml:"ProjectCode,omitempty"`
 	// The report ID.
 	//
-	// > Call the [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) operation to obtain this parameter.
+	// > Call the [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) operation to retrieve this parameter.
 	//
 	// example:
 	//
 	// 720549
-	ReportId                   *string `json:"ReportId,omitempty" xml:"ReportId,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ReportId *string `json:"ReportId,omitempty" xml:"ReportId,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeChartListRequest) String() string {

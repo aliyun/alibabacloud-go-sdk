@@ -24,33 +24,40 @@ type iDescribeCustomBlockRecordsRequest interface {
 }
 
 type DescribeCustomBlockRecordsRequest struct {
-	// The IP address to be blocked to prevent brute-force attacks.
+	// The IP address to block to prevent brute-force attacks.
 	//
 	// example:
 	//
 	// 117.66.XX.XX
 	BlockIp *string `json:"BlockIp,omitempty" xml:"BlockIp,omitempty"`
-	// Specifies the page number of the returned results. Default value: **1**.
+	// Specifies the page number from which to display the query results. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Settings for paging. Specifies the number of records to return on each page during a paged query. Default value: **20**, which indicates that 20 records are displayed on each page.
+	// Settings for paging in a paged query: the number of record entries to display per page. Default value: **20**, which indicates that 20 records are displayed per page.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The status of the defense rule against brute-force attacks. Valid values:
 	//
-	// - **0**: invalid
+	// - **0**: Inactive.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
-	// - **2**: failed
+	// - **2**: Failed.
 	//
 	// example:
 	//

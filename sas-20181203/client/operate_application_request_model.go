@@ -11,16 +11,26 @@ type iOperateApplicationRequest interface {
 	GoString() string
 	SetContainerWebDefenseApplicationDTOS(v []*OperateApplicationRequestContainerWebDefenseApplicationDTOS) *OperateApplicationRequest
 	GetContainerWebDefenseApplicationDTOS() []*OperateApplicationRequestContainerWebDefenseApplicationDTOS
+	SetResourceDirectoryAccountId(v int64) *OperateApplicationRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleId(v int64) *OperateApplicationRequest
 	GetRuleId() *int64
 }
 
 type OperateApplicationRequest struct {
-	// The container application that is protected from being tampered with.
+	// The list of applications for container tamper-proofing.
 	//
 	// This parameter is required.
 	ContainerWebDefenseApplicationDTOS []*OperateApplicationRequestContainerWebDefenseApplicationDTOS `json:"ContainerWebDefenseApplicationDTOS,omitempty" xml:"ContainerWebDefenseApplicationDTOS,omitempty" type:"Repeated"`
-	// The ID of the rule.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The rule ID.
 	//
 	// This parameter is required.
 	//
@@ -42,12 +52,21 @@ func (s *OperateApplicationRequest) GetContainerWebDefenseApplicationDTOS() []*O
 	return s.ContainerWebDefenseApplicationDTOS
 }
 
+func (s *OperateApplicationRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *OperateApplicationRequest) GetRuleId() *int64 {
 	return s.RuleId
 }
 
 func (s *OperateApplicationRequest) SetContainerWebDefenseApplicationDTOS(v []*OperateApplicationRequestContainerWebDefenseApplicationDTOS) *OperateApplicationRequest {
 	s.ContainerWebDefenseApplicationDTOS = v
+	return s
+}
+
+func (s *OperateApplicationRequest) SetResourceDirectoryAccountId(v int64) *OperateApplicationRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -70,9 +89,9 @@ func (s *OperateApplicationRequest) Validate() error {
 }
 
 type OperateApplicationRequestContainerWebDefenseApplicationDTOS struct {
-	// The ID of the cluster to which the container belongs.
+	// The ID of the container cluster to query.
 	//
-	// >  You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the cluster ID.
+	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -80,11 +99,11 @@ type OperateApplicationRequestContainerWebDefenseApplicationDTOS struct {
 	//
 	// ceb68cc58234141828677e383bd21ff0c
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// Specifies whether to apply the configuration to the asset. Valid values:
+	// The configuration identifier of the application. Valid values:
 	//
-	// 	- **add**: applied
+	// - **add**: Applies to the asset.
 	//
-	// 	- **del**: not applied
+	// - **del**: Does not apply to the asset.
 	//
 	// This parameter is required.
 	//
@@ -92,13 +111,13 @@ type OperateApplicationRequestContainerWebDefenseApplicationDTOS struct {
 	//
 	// add
 	Flag *string `json:"Flag,omitempty" xml:"Flag,omitempty"`
-	// The application ID. If the application is newly added, you do not need to specify this parameter.
+	// The unique identifier of the application. This parameter is not required when you add an application.
 	//
 	// example:
 	//
 	// 196
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The value of the application tag.
+	// The tag value of the application.
 	//
 	// This parameter is required.
 	//

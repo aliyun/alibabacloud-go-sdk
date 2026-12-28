@@ -24,15 +24,15 @@ type iQueryGroupedSecurityEventMarkMissListResponseBody interface {
 }
 
 type QueryGroupedSecurityEventMarkMissListResponseBody struct {
-	// The status code returned. The status code **200*	- indicates that the request is successful. Other status codes indicate that the request fails. You can identify the cause of the failure based on the status code.
+	// The status code. A value of **200*	- indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// An array that consists of the whitelist rules.
+	// The collection of whitelist rules.
 	List []*QueryGroupedSecurityEventMarkMissListResponseBodyList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// The error message returned.
+	// The detailed information about the error code.
 	//
 	// example:
 	//
@@ -40,17 +40,17 @@ type QueryGroupedSecurityEventMarkMissListResponseBody struct {
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The pagination information.
 	PageInfo *QueryGroupedSecurityEventMarkMissListResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// The ID of the request, which is used to locate and troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 965F9282-D403-4FA2-B1B9-10F62DC719BF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// 	- **true**: yes
+	// - **true**: The request was successful.
 	//
-	// 	- **false**: no
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -139,7 +139,7 @@ func (s *QueryGroupedSecurityEventMarkMissListResponseBody) Validate() error {
 }
 
 type QueryGroupedSecurityEventMarkMissListResponseBodyList struct {
-	// The ID of the user.
+	// The user ID.
 	//
 	// example:
 	//
@@ -147,51 +147,51 @@ type QueryGroupedSecurityEventMarkMissListResponseBodyList struct {
 	AliUid *int64 `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
 	// The handling method. Valid values:
 	//
-	// 	- **auto_add_white**: Automatically Added to Whitelist
+	// - **auto_add_white**: automatic whitelisting
 	//
-	// 	- **defense_not_notification**: Defense Without Notification
+	// - **defense_not_notification**: defense only without notification
 	//
 	// example:
 	//
 	// auto_add_white
 	DisposalWay *string `json:"DisposalWay,omitempty" xml:"DisposalWay,omitempty"`
-	// The name of the alert event. The value indicates a subtype.
+	// The name of the alert event (subtype).
 	//
 	// example:
 	//
 	// Login with unusual location
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// The name of the alert event. The value indicates a type.
+	// The original name of the alert event (parent type).
 	//
 	// example:
 	//
 	// login_common_location
 	EventNameOriginal *string `json:"EventNameOriginal,omitempty" xml:"EventNameOriginal,omitempty"`
-	// The subtype of the alert event.
+	// The alerting event type (child class).
 	//
 	// example:
 	//
 	// Unusual Logon
 	EventType *string `json:"EventType,omitempty" xml:"EventType,omitempty"`
-	// The type of the alert event.
+	// The original alerting event type (parent type).
 	//
 	// example:
 	//
-	// Unusual logon
+	// Abnormal logon
 	EventTypeOriginal *string `json:"EventTypeOriginal,omitempty" xml:"EventTypeOriginal,omitempty"`
-	// The field that is used in the whitelist rule.
+	// The whitelisted field.
 	//
 	// example:
 	//
 	// type
 	Field *string `json:"Field,omitempty" xml:"Field,omitempty"`
-	// The value of the field.
+	// The whitelisted value.
 	//
 	// example:
 	//
 	// root
 	FieldValue *string `json:"FieldValue,omitempty" xml:"FieldValue,omitempty"`
-	// The alias of the field.
+	// The alias of the whitelisted field.
 	//
 	// example:
 	//
@@ -199,21 +199,21 @@ type QueryGroupedSecurityEventMarkMissListResponseBodyList struct {
 	FiledAliasName *string `json:"FiledAliasName,omitempty" xml:"FiledAliasName,omitempty"`
 	// The operator. Valid values:
 	//
-	// 	- **contains**: contains
+	// - **contains**: contains
 	//
-	// 	- **notContains**: does not contain
+	// - **notContains**: does not contain
 	//
-	// 	- **strEqual**: equals
+	// - **strEqual**: equal to
 	//
-	// 	- **strNotEqual**: does not equal
+	// - **strNotEqual**: not equal to
 	//
-	// 	- **regex**: regular expression
+	// - **regex**: regular expression
 	//
 	// example:
 	//
 	// contains
 	Operate *string `json:"Operate,omitempty" xml:"Operate,omitempty"`
-	// The UUIDs of assets. Multiple UUIDs are separated by commas (,).
+	// The asset IDs. Separate multiple asset IDs with commas (,).
 	//
 	// example:
 	//
@@ -333,25 +333,25 @@ func (s *QueryGroupedSecurityEventMarkMissListResponseBodyList) Validate() error
 }
 
 type QueryGroupedSecurityEventMarkMissListResponseBodyPageInfo struct {
-	// The number of entries returned on the current page.
+	// The number of whitelist rules on the current page.
 	//
 	// example:
 	//
 	// 9
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the returned page.
+	// The page number of the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries returned per page. Default value: **20**.
+	// The number of whitelist rules returned per page in a paged query. Default value: **20**, which indicates that 20 whitelist rules are displayed on each page during paging.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of whitelist rules returned.
 	//
 	// example:
 	//

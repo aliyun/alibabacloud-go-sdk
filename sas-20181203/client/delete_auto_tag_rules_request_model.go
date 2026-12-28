@@ -16,13 +16,17 @@ type iDeleteAutoTagRulesRequest interface {
 }
 
 type DeleteAutoTagRulesRequest struct {
+	// The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter.
+	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The rule IDs. Separate multiple IDs with commas (,).
+	// The IDs of the rules. Separate multiple IDs with commas.
 	//
-	// > You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to obtain the value of this parameter.
+	// > You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to query the IDs.
 	//
 	// This parameter is required.
 	//

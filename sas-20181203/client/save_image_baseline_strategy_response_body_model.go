@@ -14,7 +14,7 @@ type iSaveImageBaselineStrategyResponseBody interface {
 }
 
 type SaveImageBaselineStrategyResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

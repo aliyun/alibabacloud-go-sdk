@@ -22,7 +22,7 @@ type DescribeSecurityEventOperationStatusResponseBody struct {
 	//
 	// 1683940A-E4AE-4473-8C40-F4075434B76B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The processing status result of the security alert event.
+	// The processing status results of the security alert events.
 	SecurityEventOperationStatusResponse *DescribeSecurityEventOperationStatusResponseBodySecurityEventOperationStatusResponse `json:"SecurityEventOperationStatusResponse,omitempty" xml:"SecurityEventOperationStatusResponse,omitempty" type:"Struct"`
 }
 
@@ -64,13 +64,13 @@ func (s *DescribeSecurityEventOperationStatusResponseBody) Validate() error {
 type DescribeSecurityEventOperationStatusResponseBodySecurityEventOperationStatusResponse struct {
 	// The list of processing statuses for identical security alert events.
 	SecurityEventOperationStatuses []*DescribeSecurityEventOperationStatusResponseBodySecurityEventOperationStatusResponseSecurityEventOperationStatuses `json:"SecurityEventOperationStatuses,omitempty" xml:"SecurityEventOperationStatuses,omitempty" type:"Repeated"`
-	// The status of the task that handles the security alert event. Valid values:
+	// The status of the task that handles the security alert events.
 	//
 	// - **Processing**: The task is being processed.
 	//
-	// - **Success**: The task is processed successfully.
+	// - **Success**: The task succeeded.
 	//
-	// - **Failure**: The task fails to be processed.
+	// - **Failure**: The task failed.
 	//
 	// - **Pending**: The task is pending.
 	//
@@ -120,7 +120,7 @@ func (s *DescribeSecurityEventOperationStatusResponseBodySecurityEventOperationS
 }
 
 type DescribeSecurityEventOperationStatusResponseBodySecurityEventOperationStatusResponseSecurityEventOperationStatuses struct {
-	// The error code returned when the security alert event is processed.
+	// The error code returned when processing the security alert event.
 	//
 	// example:
 	//
@@ -132,13 +132,13 @@ type DescribeSecurityEventOperationStatusResponseBodySecurityEventOperationStatu
 	//
 	// 12321
 	SecurityEventId *string `json:"SecurityEventId,omitempty" xml:"SecurityEventId,omitempty"`
-	// The processing status of the security alert. Valid values:
+	// The processing status of the security alert.
 	//
 	// - **Processing**: The task is being processed.
 	//
-	// - **Success**: The task is executed successfully.
+	// - **Success**: The task succeeded.
 	//
-	// - **Failed**: The task fails to be executed.
+	// - **Failed**: The task failed.
 	//
 	// example:
 	//

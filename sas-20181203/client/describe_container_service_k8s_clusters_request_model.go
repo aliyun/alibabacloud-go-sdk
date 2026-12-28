@@ -18,6 +18,13 @@ type iDescribeContainerServiceK8sClustersRequest interface {
 }
 
 type DescribeContainerServiceK8sClustersRequest struct {
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The source IP address.

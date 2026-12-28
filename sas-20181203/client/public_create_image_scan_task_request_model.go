@@ -23,6 +23,8 @@ type iPublicCreateImageScanTaskRequest interface {
 	GetRepoNames() *string
 	SetRepoNamespaces(v string) *PublicCreateImageScanTaskRequest
 	GetRepoNamespaces() *string
+	SetResourceDirectoryAccountId(v int64) *PublicCreateImageScanTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *PublicCreateImageScanTaskRequest
 	GetSourceIp() *string
 	SetTags(v string) *PublicCreateImageScanTaskRequest
@@ -60,13 +62,13 @@ type PublicCreateImageScanTaskRequest struct {
 	//
 	// acr
 	RegistryTypes *string `json:"RegistryTypes,omitempty" xml:"RegistryTypes,omitempty"`
-	// The IDs of the image repositories. Separate multiple image repository IDs with commas (,).
+	// The IDs of the image repositories. Separate multiple repository IDs with commas (,).
 	//
 	// example:
 	//
 	// crr-vridcl4****
 	RepoIds *string `json:"RepoIds,omitempty" xml:"RepoIds,omitempty"`
-	// The names of the image repositories. Separate multiple image repository names with commas (,).
+	// The names of the image repositories. Separate multiple repository names with commas (,).
 	//
 	// example:
 	//
@@ -78,6 +80,14 @@ type PublicCreateImageScanTaskRequest struct {
 	//
 	// hanghai-namespace
 	RepoNamespaces *string `json:"RepoNamespaces,omitempty" xml:"RepoNamespaces,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -128,6 +138,10 @@ func (s *PublicCreateImageScanTaskRequest) GetRepoNamespaces() *string {
 	return s.RepoNamespaces
 }
 
+func (s *PublicCreateImageScanTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *PublicCreateImageScanTaskRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -168,6 +182,11 @@ func (s *PublicCreateImageScanTaskRequest) SetRepoNames(v string) *PublicCreateI
 
 func (s *PublicCreateImageScanTaskRequest) SetRepoNamespaces(v string) *PublicCreateImageScanTaskRequest {
 	s.RepoNamespaces = &v
+	return s
+}
+
+func (s *PublicCreateImageScanTaskRequest) SetResourceDirectoryAccountId(v int64) *PublicCreateImageScanTaskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

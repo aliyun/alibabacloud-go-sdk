@@ -22,7 +22,7 @@ type DescribeAffectedMaliciousFileImagesResponseBody struct {
 	AffectedMaliciousFileImagesResponse []*DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFileImagesResponse `json:"AffectedMaliciousFileImagesResponse,omitempty" xml:"AffectedMaliciousFileImagesResponse,omitempty" type:"Repeated"`
 	// The pagination information.
 	PageInfo *DescribeAffectedMaliciousFileImagesResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use this ID to troubleshoot issues.
+	// The request ID.
 	//
 	// example:
 	//
@@ -84,25 +84,25 @@ func (s *DescribeAffectedMaliciousFileImagesResponseBody) Validate() error {
 }
 
 type DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFileImagesResponse struct {
-	// The ID of the cluster.
+	// The cluster ID.
 	//
 	// example:
 	//
 	// c08d5fc1a329a4b88950a253d082f1****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The name of the cluster.
+	// The cluster name.
 	//
 	// example:
 	//
 	// docker-law
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The ID of the container.
+	// The container ID.
 	//
 	// example:
 	//
 	// 04d20e98c8e2c93b7b864372084320a15a58c8671e53c972ce3a71d9c163****
 	ContainerId *string `json:"ContainerId,omitempty" xml:"ContainerId,omitempty"`
-	// The digest of the image.
+	// The image digest.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFileImagesR
 	//
 	// https://aegis-metadata-file.oss-cn-shanghai.aliyuncs.com/
 	DownloadUrl *string `json:"DownloadUrl,omitempty" xml:"DownloadUrl,omitempty"`
-	// The file path of the image.
+	// The path of the image file.
 	//
 	// example:
 	//
@@ -132,13 +132,13 @@ type DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFileImagesR
 	//
 	// {"ruleVersion":"highlight_20210908","ruleId":600106,"events":[[2,54]]}
 	HighLight *string `json:"HighLight,omitempty" xml:"HighLight,omitempty"`
-	// The ID of the alert event.
+	// The alert event ID.
 	//
 	// example:
 	//
 	// 1000040
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the image.
+	// The image name.
 	//
 	// example:
 	//
@@ -180,19 +180,19 @@ type DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFileImagesR
 	//
 	// 1596522711000
 	LatestVerifyTimestamp *int64 `json:"LatestVerifyTimestamp,omitempty" xml:"LatestVerifyTimestamp,omitempty"`
-	// The layer of the image.
+	// The image layer.
 	//
 	// example:
 	//
 	// 27213ad3447f0209dd152a5cadea****
 	Layer *string `json:"Layer,omitempty" xml:"Layer,omitempty"`
-	// The severity level of the malicious image sample. Valid values:
+	// The priority level of the malicious image sample. Valid values:
 	//
-	// - **serious**: urgent
+	// - **serious**: Urgent
 	//
-	// - **suspicious**: suspicious
+	// - **suspicious**: Suspicious
 	//
-	// - **remind**: reminder.
+	// - **remind**: Reminder
 	//
 	// example:
 	//
@@ -242,31 +242,31 @@ type DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFileImagesR
 	RepoRegionId *string `json:"RepoRegionId,omitempty" xml:"RepoRegionId,omitempty"`
 	// The processing status of the malicious image sample. Valid values:
 	//
-	// - **0**: unhandled
+	// - **0**: Unhandled
 	//
-	// - **1**: handled
+	// - **1**: Handled
 	//
-	// - **2**: verifying
+	// - **2**: Verifying
 	//
-	// - **3**: added to whitelist.
+	// - **3**: Whitelisted
 	//
 	// example:
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tag of the image.
+	// The image tag.
 	//
 	// example:
 	//
 	// 0.2
 	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
-	// The ID of the scan target.
+	// The ID of the scanned object.
 	//
 	// example:
 	//
 	// m-bp17m0pc0xprzbwo****
 	TargetId *string `json:"TargetId,omitempty" xml:"TargetId,omitempty"`
-	// The name of the scan target.
+	// The name of the scanned object.
 	//
 	// example:
 	//
@@ -274,9 +274,9 @@ type DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFileImagesR
 	TargetName *string `json:"TargetName,omitempty" xml:"TargetName,omitempty"`
 	// The object type of the scan target. Valid values:
 	//
-	// - **ECS_IMAGE**: image.
+	// - **ECS_IMAGE**: Image
 	//
-	// - **ECS_SNAPSHOT**: snapshot.
+	// - **ECS_SNAPSHOT**: Snapshot
 	//
 	// example:
 	//
@@ -588,13 +588,13 @@ type DescribeAffectedMaliciousFileImagesResponseBodyPageInfo struct {
 	//
 	// 2
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page when using paging. Minimum value: **1**. Default value: **1**.
+	// Specifies the page number of the current page returned for a paging query. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page when using paging. Default value: **20**.
+	// Specifies the maximum number of entries to return on each page in a paging query. Default value: **20**.
 	//
 	// example:
 	//

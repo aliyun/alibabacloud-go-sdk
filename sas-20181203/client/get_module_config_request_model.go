@@ -16,13 +16,13 @@ type iGetModuleConfigRequest interface {
 }
 
 type GetModuleConfigRequest struct {
-	// The number of the page to return.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *string `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries to return on each page. Default value: **10**.
+	// The number of asset fingerprint entries for account assets to return on each page in a paging query. Default value: **10**, which indicates that 10 entries are returned on each page.
 	//
 	// example:
 	//

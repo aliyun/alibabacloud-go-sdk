@@ -16,13 +16,13 @@ type iRefreshRegistryTokenResponseBody interface {
 }
 
 type RefreshRegistryTokenResponseBody struct {
-	// The returned token.
+	// The token result.
 	//
 	// example:
 	//
 	// 77ba3bf5-af95-4b77-aa94-***********
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The ID of the request, which is used to locate and troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//

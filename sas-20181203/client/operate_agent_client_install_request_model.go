@@ -50,17 +50,17 @@ type OperateAgentClientInstallRequest struct {
 	//
 	// linux
 	Os *string `json:"Os,omitempty" xml:"Os,omitempty"`
-	// The region where the server resides. This includes but is not limited to the following regions:
+	// The region where the server resides. Valid values include but are not limited to:
 	//
-	// - cn-hangzhou: Hangzhou
+	// - cn-hangzhou: China (Hangzhou)
 	//
-	// - cn-beijing: Beijing
+	// - cn-beijing: China (Beijing)
 	//
-	// - cn-shanghai: Shanghai
+	// - cn-shanghai: China (Shanghai)
 	//
-	// - cn-zhangjiakou: Zhangjiakou
+	// - cn-zhangjiakou: China (Zhangjiakou)
 	//
-	// - cn-shenzhen: Shenzhen
+	// - cn-shenzhen: China (Shenzhen)
 	//
 	// example:
 	//

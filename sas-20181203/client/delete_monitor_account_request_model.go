@@ -16,17 +16,24 @@ type iDeleteMonitorAccountRequest interface {
 }
 
 type DeleteMonitorAccountRequest struct {
-	// The ID of the member account that you want to delete from the Security Center monitoring account list.
+	// The ID of the member account to be deleted from the Security Center monitoring account list.
 	//
-	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the list of member accounts IDs that are managed by Security Center.
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve the list of member account IDs managed by Security Center.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1840517068******
-	AccountId                  *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteMonitorAccountRequest) String() string {

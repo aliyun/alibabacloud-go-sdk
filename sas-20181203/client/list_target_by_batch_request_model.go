@@ -22,13 +22,15 @@ type iListTargetByBatchRequest interface {
 }
 
 type ListTargetByBatchRequest struct {
-	// The ID of the release batch. This parameter is required. If this parameter is not specified, the service returns a 503 ServiceUnavailable error.
+	// The release batch ID.
+	//
+	// This parameter is required. If this parameter is not provided, the service returns a 503 ServiceUnavailable error.
 	//
 	// example:
 	//
 	// 1371
 	BatchId *int64 `json:"BatchId,omitempty" xml:"BatchId,omitempty"`
-	// The page number of the current page in a paging query.
+	// The current page number for paging in a paged query.
 	//
 	// This parameter is required.
 	//
@@ -38,17 +40,17 @@ type ListTargetByBatchRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The asset selection dimension. Valid values:
 	//
-	// - **0**: Machine instance.
+	// - **0**: Server instance
 	//
-	// - **1**: Machine group.
+	// - **1**: Server group
 	//
-	// - **2**: VPC-connected instance ID.
+	// - **2**: VPC-connected instance ID
 	//
 	// example:
 	//
 	// 0
 	OperationBase *int32 `json:"OperationBase,omitempty" xml:"OperationBase,omitempty"`
-	// The maximum number of entries to return on each page in a paging query.
+	// The maximum number of entries per page for paging in a paged query.
 	//
 	// This parameter is required.
 	//
@@ -56,6 +58,10 @@ type ListTargetByBatchRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

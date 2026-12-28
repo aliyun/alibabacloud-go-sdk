@@ -28,21 +28,19 @@ type iListClusterInterceptionConfigRequest interface {
 type ListClusterInterceptionConfigRequest struct {
 	// The status of the container firewall for the cluster. Valid values:
 	//
-	// - **-1**: unknown
+	// - **-1**: Unknown.
 	//
-	// - **0**: abnormal
+	// - **0**: Abnormal.
 	//
-	// - **1**: normal
+	// - **1**: Normal.
 	//
-	// - **2**: normal and pending confirmation
+	// - **2**: Normal and pending confirmation.
 	//
 	// example:
 	//
 	// 1
 	ClusterCNNFStatus *int32 `json:"ClusterCNNFStatus,omitempty" xml:"ClusterCNNFStatus,omitempty"`
-	// The ID of the container cluster.
-	//
-	// > You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to query the value of this parameter.
+	// The ID of the container cluster. You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
@@ -54,20 +52,25 @@ type ListClusterInterceptionConfigRequest struct {
 	//
 	// sas
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The number of the page to return. Default value: 1.
+	// The page number of the page to return. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The cluster types to exclude.
+	// The list of excluded cluster types.
 	ExcludeClusterTypes []*string `json:"ExcludeClusterTypes,omitempty" xml:"ExcludeClusterTypes,omitempty" type:"Repeated"`
-	// The maximum number of entries to return per page during paging in a paged query. Default value: 20.
+	// The maximum number of entries to return on each page during paging for a paged query. Default value: 20.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 

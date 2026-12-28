@@ -28,15 +28,15 @@ type iDescribeContainerTagsRequest interface {
 }
 
 type DescribeContainerTagsRequest struct {
-	// The name of the application.
+	// The application name.
 	//
 	// example:
 	//
 	// node-exporter
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The ID of the cluster to which the container belongs.
+	// The ID of the container cluster to query.
 	//
-	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the parameter value.
 	//
 	// example:
 	//
@@ -50,15 +50,15 @@ type DescribeContainerTagsRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The name of the attribute that is used for the query. Valid values:
+	// The search field. Valid values:
 	//
-	// - **namespace**: the namespace
+	// - **namespace**: The namespace.
 	//
-	// - **appName**: the application name
+	// - **appName**: The application name.
 	//
-	// - **image**: the image
+	// - **image**: The image.
 	//
-	// - **tag**: the tag
+	// - **tag**: The tag.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type DescribeContainerTagsRequest struct {
 	//
 	// namespace
 	FieldName *string `json:"FieldName,omitempty" xml:"FieldName,omitempty"`
-	// The value of the attribute that is used for the query.
+	// The value corresponding to the search field.
 	//
 	// example:
 	//
@@ -78,14 +78,21 @@ type DescribeContainerTagsRequest struct {
 	//
 	// test-name-01
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The number of entries to return on each page. Default value: 200.
+	// The maximum number of entries to return on each page during paging for a paged query. Default value: 200.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 200
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the Resource Directory (folder).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter value.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 

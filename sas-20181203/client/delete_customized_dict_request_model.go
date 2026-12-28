@@ -16,6 +16,13 @@ type iDeleteCustomizedDictRequest interface {
 }
 
 type DeleteCustomizedDictRequest struct {
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//

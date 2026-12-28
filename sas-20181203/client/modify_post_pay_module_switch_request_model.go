@@ -27,20 +27,22 @@ type iModifyPostPayModuleSwitchRequest interface {
 	GetPostPayModuleSwitch() *string
 	SetPostPayModuleSwitchObj(v *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj) *ModifyPostPayModuleSwitchRequest
 	GetPostPayModuleSwitchObj() *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj
+	SetResourceDirectoryAccountId(v int64) *ModifyPostPayModuleSwitchRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ModifyPostPayModuleSwitchRequest struct {
-	// The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
 	// 02fb3da4-130e-11e9-8e44-0016e04115b
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to only precheck the request. Valid values: true (only prechecks the request and does not perform the actual operation) and false (performs the actual operation).
+	// Specifies whether to only precheck the request. Valid values: true: Only prechecks the request without performing the actual operation. false: Performs the actual operation.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The switch configurations for the EDR module.
+	// The switch configuration for the EDR module.
 	EdrModuleSwitch *ModifyPostPayModuleSwitchRequestEdrModuleSwitch `json:"EdrModuleSwitch,omitempty" xml:"EdrModuleSwitch,omitempty" type:"Struct"`
-	// Specifies whether to use the free trial. Default value: false. You cannot modify this parameter.
+	// Specifies whether to use the free trial. Default value: false. This parameter cannot be modified.
 	//
 	// example:
 	//
@@ -48,9 +50,9 @@ type ModifyPostPayModuleSwitchRequest struct {
 	FreeTrial *bool `json:"FreeTrial,omitempty" xml:"FreeTrial,omitempty"`
 	// Specifies whether to automatically bind new assets to host and container protection. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
@@ -74,7 +76,7 @@ type ModifyPostPayModuleSwitchRequest struct {
 	PostPaidHostAutoBindVersion *int32 `json:"PostPaidHostAutoBindVersion,omitempty" xml:"PostPaidHostAutoBindVersion,omitempty"`
 	// The pay-as-you-go instance ID. This parameter is required.
 	//
-	// > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain the value of this parameter.
+	// > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -84,31 +86,31 @@ type ModifyPostPayModuleSwitchRequest struct {
 	//
 	// - Key:
 	//
-	//   - **VUL**: vulnerability fixing module
+	//   - **VUL**: Vulnerability fixing module
 	//
-	//   - **CSPM**: cloud security posture management module
+	//   - **CSPM**: Cloud Security Posture Management (CSPM) module
 	//
-	//   - **AGENTLESS**: agentless detection module
+	//   - **AGENTLESS**: Agentless detection module
 	//
-	//   - **SERVERLESS**: serverless security module
+	//   - **SERVERLESS**: Serverless security module
 	//
-	//   - **CTDR**: threat analysis and response module
+	//   - **CTDR**: Cloud Threat Detection and Response (CTDR) module
 	//
-	//   - **POST_HOST**: host and container security module
+	//   - **POST_HOST**: Host and container security module
 	//
-	//   - **SDK**: malicious file detection SDK module
+	//   - **SDK**: Malicious file detection SDK module
 	//
-	//   - **RASP**: application protection module
+	//   - **RASP**: Application protection module
 	//
-	//   - **CTDR_STORAGE**: log management module
+	//   - **CTDR_STORAGE**: Log management module
 	//
-	//   - **ANTI_RANSOMWARE**: anti-ransomware management
+	//   - **ANTI_RANSOMWARE**: Anti-ransomware management
 	//
-	// - Value: 0 indicates disabled, and 1 indicates enabled.
+	// - Value: 0: Disabled. 1: Enabled.
 	//
 	// > The values of modules that are not specified remain unchanged.
 	//
-	// <notice>This parameter has the same meaning as the PostPayModuleSwitchObj parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
+	// <notice>This parameter has the same meaning as PostPayModuleSwitchObj. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
 	//
 	// example:
 	//
@@ -116,8 +118,16 @@ type ModifyPostPayModuleSwitchRequest struct {
 	PostPayModuleSwitch *string `json:"PostPayModuleSwitch,omitempty" xml:"PostPayModuleSwitch,omitempty"`
 	// The switches of pay-as-you-go modules.
 	//
-	// 	Notice: This parameter has the same meaning as the PostPayModuleSwitch parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
+	// 	Notice: This parameter has the same meaning as PostPayModuleSwitch. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
 	PostPayModuleSwitchObj *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj `json:"PostPayModuleSwitchObj,omitempty" xml:"PostPayModuleSwitchObj,omitempty" type:"Struct"`
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ModifyPostPayModuleSwitchRequest) String() string {
@@ -162,6 +172,10 @@ func (s *ModifyPostPayModuleSwitchRequest) GetPostPayModuleSwitch() *string {
 
 func (s *ModifyPostPayModuleSwitchRequest) GetPostPayModuleSwitchObj() *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj {
 	return s.PostPayModuleSwitchObj
+}
+
+func (s *ModifyPostPayModuleSwitchRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ModifyPostPayModuleSwitchRequest) SetClientToken(v string) *ModifyPostPayModuleSwitchRequest {
@@ -209,6 +223,11 @@ func (s *ModifyPostPayModuleSwitchRequest) SetPostPayModuleSwitchObj(v *ModifyPo
 	return s
 }
 
+func (s *ModifyPostPayModuleSwitchRequest) SetResourceDirectoryAccountId(v int64) *ModifyPostPayModuleSwitchRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
+}
+
 func (s *ModifyPostPayModuleSwitchRequest) Validate() error {
 	if s.EdrModuleSwitch != nil {
 		if err := s.EdrModuleSwitch.Validate(); err != nil {
@@ -224,7 +243,7 @@ func (s *ModifyPostPayModuleSwitchRequest) Validate() error {
 }
 
 type ModifyPostPayModuleSwitchRequestEdrModuleSwitch struct {
-	// Specifies whether to enable automatic binding of new assets to EDR. Valid values: 0 (disabled) and 1 (enabled).
+	// Specifies whether to enable automatic binding of new assets to EDR. Valid values: 0: Disabled. 1: Enabled.
 	//
 	// example:
 	//
@@ -271,9 +290,9 @@ func (s *ModifyPostPayModuleSwitchRequestEdrModuleSwitch) Validate() error {
 type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	// The agentless detection module. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
@@ -287,9 +306,9 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	AiDigital *int32 `json:"AiDigital,omitempty" xml:"AiDigital,omitempty"`
 	// The anti-ransomware module. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
@@ -297,11 +316,11 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	AntiRansomware *int32 `json:"AntiRansomware,omitempty" xml:"AntiRansomware,omitempty"`
 	// The basic service module. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
-	// 	Notice: You cannot manually modify the switch of the basic service module. If any other module is in the enabling status, this module is in the enabling status. If all other modules are shutdown, this module is shutdown.</notice>
+	// 	Notice: The switch for the basic service module cannot be manually modified. The module is enabled when other modules are enabled, and the module is disabled when all other modules are disabled.</notice>
 	//
 	// example:
 	//
@@ -309,9 +328,9 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	BasicService *int32 `json:"BasicService,omitempty" xml:"BasicService,omitempty"`
 	// The cloud security configuration check module. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
@@ -319,19 +338,19 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	Cspm *int32 `json:"Cspm,omitempty" xml:"Cspm,omitempty"`
 	// The Agentic cloud security configuration check module. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
 	// 1
 	CspmInstance *int32 `json:"CspmInstance,omitempty" xml:"CspmInstance,omitempty"`
-	// The threat analysis and response module. Valid values:
+	// The Cloud Threat Detection and Response (CTDR) module. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
@@ -339,9 +358,9 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	Ctdr *int32 `json:"Ctdr,omitempty" xml:"Ctdr,omitempty"`
 	// The log management module. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
@@ -349,9 +368,9 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	CtdrStorage *int32 `json:"CtdrStorage,omitempty" xml:"CtdrStorage,omitempty"`
 	// The image scan module. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
@@ -359,9 +378,9 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	ImageScan *int32 `json:"ImageScan,omitempty" xml:"ImageScan,omitempty"`
 	// The host and container security module. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
@@ -369,9 +388,9 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	PostHost *int32 `json:"PostHost,omitempty" xml:"PostHost,omitempty"`
 	// The application protection module. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
@@ -379,19 +398,19 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	Rasp *int32 `json:"Rasp,omitempty" xml:"Rasp,omitempty"`
 	// The malicious file detection SDK module. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
 	// 1
 	Sdk *int32 `json:"Sdk,omitempty" xml:"Sdk,omitempty"`
-	// The serverless security module. Valid values:
+	// The Serverless security module. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
@@ -399,9 +418,9 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	Serverless *int32 `json:"Serverless,omitempty" xml:"Serverless,omitempty"`
 	// The vulnerability fixing module. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
@@ -409,9 +428,9 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	Vul *int32 `json:"Vul,omitempty" xml:"Vul,omitempty"`
 	// The file tamper-proofing module. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//

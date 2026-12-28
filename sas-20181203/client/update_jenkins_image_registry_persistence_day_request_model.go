@@ -13,6 +13,8 @@ type iUpdateJenkinsImageRegistryPersistenceDayRequest interface {
 	GetPersistenceDay() *int32
 	SetRegistryId(v int64) *UpdateJenkinsImageRegistryPersistenceDayRequest
 	GetRegistryId() *int64
+	SetResourceDirectoryAccountId(v int64) *UpdateJenkinsImageRegistryPersistenceDayRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *UpdateJenkinsImageRegistryPersistenceDayRequest
 	GetSourceIp() *string
 }
@@ -24,7 +26,7 @@ type UpdateJenkinsImageRegistryPersistenceDayRequest struct {
 	//
 	// 30
 	PersistenceDay *int32 `json:"PersistenceDay,omitempty" xml:"PersistenceDay,omitempty"`
-	// The image repository ID.
+	// The ID of the image repository.
 	//
 	// >You can call the [PageImageRegistry](~~PageImageRegistry~~) operation to obtain this parameter.
 	//
@@ -32,7 +34,15 @@ type UpdateJenkinsImageRegistryPersistenceDayRequest struct {
 	//
 	// 25363
 	RegistryId *int64 `json:"RegistryId,omitempty" xml:"RegistryId,omitempty"`
-	// The IP address of the access source.
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
@@ -56,6 +66,10 @@ func (s *UpdateJenkinsImageRegistryPersistenceDayRequest) GetRegistryId() *int64
 	return s.RegistryId
 }
 
+func (s *UpdateJenkinsImageRegistryPersistenceDayRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateJenkinsImageRegistryPersistenceDayRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -67,6 +81,11 @@ func (s *UpdateJenkinsImageRegistryPersistenceDayRequest) SetPersistenceDay(v in
 
 func (s *UpdateJenkinsImageRegistryPersistenceDayRequest) SetRegistryId(v int64) *UpdateJenkinsImageRegistryPersistenceDayRequest {
 	s.RegistryId = &v
+	return s
+}
+
+func (s *UpdateJenkinsImageRegistryPersistenceDayRequest) SetResourceDirectoryAccountId(v int64) *UpdateJenkinsImageRegistryPersistenceDayRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

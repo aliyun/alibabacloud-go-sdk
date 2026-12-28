@@ -32,11 +32,11 @@ type ModifyCustomBlockRecordRequest struct {
 	//
 	// 10.12.XX.XX
 	BlockIp *string `json:"BlockIp,omitempty" xml:"BlockIp,omitempty"`
-	// The direction of the IP address blocked by the brute-force attacks blocking policy for the server. Valid values:
+	// The direction of traffic for the IP address blocked by the server brute-force attacks prevention policy. Valid values:
 	//
-	// - **in**: Inbound.
+	// - **in**: inbound
 	//
-	// - **out**: Outbound.
+	// - **out**: outbound
 	//
 	// This parameter is required.
 	//
@@ -51,7 +51,14 @@ type ModifyCustomBlockRecordRequest struct {
 	// example:
 	//
 	// 1940899881000
-	ExpireTime                 *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
+	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The list of servers.

@@ -14,7 +14,7 @@ type iModifyConcernNecessityResponseBody interface {
 }
 
 type ModifyConcernNecessityResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

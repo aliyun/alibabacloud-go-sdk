@@ -13,10 +13,14 @@ type iUpdateTargetListByBatchRequest interface {
 	GetBatchId() *int64
 	SetOperationList(v []*UpdateTargetListByBatchRequestOperationList) *UpdateTargetListByBatchRequest
 	GetOperationList() []*UpdateTargetListByBatchRequestOperationList
+	SetResourceDirectoryAccountId(v int64) *UpdateTargetListByBatchRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type UpdateTargetListByBatchRequest struct {
-	// The ID of the release batch.
+	// The ID of the publish batch.
+	//
+	// > You must first call [AddPublishBatch](~~AddPublishBatch~~) to create a publish batch and obtain the returned BatchId. The account must also have the BigCustomer qualification, which can be verified by checking the Data.BigCustomer field returned by [GetCurrentVersionPublish](~~GetCurrentVersionPublish~~).
 	//
 	// This parameter is required.
 	//
@@ -28,6 +32,14 @@ type UpdateTargetListByBatchRequest struct {
 	//
 	// This parameter is required.
 	OperationList []*UpdateTargetListByBatchRequestOperationList `json:"OperationList,omitempty" xml:"OperationList,omitempty" type:"Repeated"`
+	// The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s UpdateTargetListByBatchRequest) String() string {
@@ -46,6 +58,10 @@ func (s *UpdateTargetListByBatchRequest) GetOperationList() []*UpdateTargetListB
 	return s.OperationList
 }
 
+func (s *UpdateTargetListByBatchRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateTargetListByBatchRequest) SetBatchId(v int64) *UpdateTargetListByBatchRequest {
 	s.BatchId = &v
 	return s
@@ -53,6 +69,11 @@ func (s *UpdateTargetListByBatchRequest) SetBatchId(v int64) *UpdateTargetListBy
 
 func (s *UpdateTargetListByBatchRequest) SetOperationList(v []*UpdateTargetListByBatchRequestOperationList) *UpdateTargetListByBatchRequest {
 	s.OperationList = v
+	return s
+}
+
+func (s *UpdateTargetListByBatchRequest) SetResourceDirectoryAccountId(v int64) *UpdateTargetListByBatchRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -96,7 +117,7 @@ type UpdateTargetListByBatchRequestOperationList struct {
 	//
 	// de393767-6fe1-4a8d-837d-927a2b******
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
-	// The VPC-connected instance ID.
+	// The ID of the VPC-connected instance.
 	//
 	// example:
 	//

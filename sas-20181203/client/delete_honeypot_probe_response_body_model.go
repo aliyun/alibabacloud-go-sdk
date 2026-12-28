@@ -28,13 +28,13 @@ type DeleteHoneypotProbeResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The HTTP status code returned.
+	// The HTTP status code of the response.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The message returned for the request.
+	// The response message.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type DeleteHoneypotProbeResponseBody struct {
 	//
 	// 7FD1C1DC-AA67-510A-A022-5D23310C3658
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: The request is successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//

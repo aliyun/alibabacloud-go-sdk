@@ -11,6 +11,8 @@ type iQueryPreCheckDatabaseRequest interface {
 	GoString() string
 	SetInstanceUuid(v string) *QueryPreCheckDatabaseRequest
 	GetInstanceUuid() *string
+	SetResourceDirectoryAccountId(v int64) *QueryPreCheckDatabaseRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTaskId(v string) *QueryPreCheckDatabaseRequest
 	GetTaskId() *string
 	SetUniRegionId(v string) *QueryPreCheckDatabaseRequest
@@ -22,19 +24,27 @@ type QueryPreCheckDatabaseRequest struct {
 	//
 	// > You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to obtain this parameter.
 	//
-	// You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with error code -106.
+	// You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with the error code -106.
 	//
 	// example:
 	//
 	// ebc895506c6911ed800000163e0e****
 	InstanceUuid *string `json:"InstanceUuid,omitempty" xml:"InstanceUuid,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The ID of the database precheck task.
 	//
 	// > You can call the [StartPreCheckDatabase](~~StartPreCheckDatabase~~) operation to obtain this parameter.
 	//
-	// You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with error code -106.
+	// You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with the error code -106.
 	//
-	// Call DescribeUniBackupDatabase to obtain InstanceUuid, and then pass it to StartPreCheckDatabase. The CreateMark returned by StartPreCheckDatabase is the TaskId required for this operation.
+	// Call DescribeUniBackupDatabase to obtain the InstanceUuid, and then pass it to StartPreCheckDatabase. The CreateMark returned by StartPreCheckDatabase is the TaskId required for this operation.
 	//
 	// example:
 	//
@@ -62,6 +72,10 @@ func (s *QueryPreCheckDatabaseRequest) GetInstanceUuid() *string {
 	return s.InstanceUuid
 }
 
+func (s *QueryPreCheckDatabaseRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *QueryPreCheckDatabaseRequest) GetTaskId() *string {
 	return s.TaskId
 }
@@ -72,6 +86,11 @@ func (s *QueryPreCheckDatabaseRequest) GetUniRegionId() *string {
 
 func (s *QueryPreCheckDatabaseRequest) SetInstanceUuid(v string) *QueryPreCheckDatabaseRequest {
 	s.InstanceUuid = &v
+	return s
+}
+
+func (s *QueryPreCheckDatabaseRequest) SetResourceDirectoryAccountId(v int64) *QueryPreCheckDatabaseRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

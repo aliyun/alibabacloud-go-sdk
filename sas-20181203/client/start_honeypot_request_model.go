@@ -13,12 +13,14 @@ type iStartHoneypotRequest interface {
 	GetHoneypotId() *string
 	SetLang(v string) *StartHoneypotRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *StartHoneypotRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type StartHoneypotRequest struct {
 	// The honeypot ID.
 	//
-	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
+	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to retrieve the value.
 	//
 	// This parameter is required.
 	//
@@ -28,14 +30,22 @@ type StartHoneypotRequest struct {
 	HoneypotId *string `json:"HoneypotId,omitempty" xml:"HoneypotId,omitempty"`
 	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s StartHoneypotRequest) String() string {
@@ -54,6 +64,10 @@ func (s *StartHoneypotRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *StartHoneypotRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *StartHoneypotRequest) SetHoneypotId(v string) *StartHoneypotRequest {
 	s.HoneypotId = &v
 	return s
@@ -61,6 +75,11 @@ func (s *StartHoneypotRequest) SetHoneypotId(v string) *StartHoneypotRequest {
 
 func (s *StartHoneypotRequest) SetLang(v string) *StartHoneypotRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *StartHoneypotRequest) SetResourceDirectoryAccountId(v int64) *StartHoneypotRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

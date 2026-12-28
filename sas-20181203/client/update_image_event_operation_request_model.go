@@ -15,6 +15,8 @@ type iUpdateImageEventOperationRequest interface {
 	GetId() *int64
 	SetNote(v string) *UpdateImageEventOperationRequest
 	GetNote() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateImageEventOperationRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScenarios(v string) *UpdateImageEventOperationRequest
 	GetScenarios() *string
 	SetSource(v string) *UpdateImageEventOperationRequest
@@ -22,13 +24,13 @@ type iUpdateImageEventOperationRequest interface {
 }
 
 type UpdateImageEventOperationRequest struct {
-	// The rule conditions. The value is in JSON format. The following keys are supported:
+	// The conditions of the rule. The value is in JSON format. Valid keys:
 	//
-	// - **condition**: the matching condition.
+	// - **condition**: the match condition.
 	//
-	// - **type**: the matching type.
+	// - **type**: the match type.
 	//
-	// - **value**: the matching value.
+	// - **value**: the match value.
 	//
 	// example:
 	//
@@ -36,37 +38,45 @@ type UpdateImageEventOperationRequest struct {
 	Conditions *string `json:"Conditions,omitempty" xml:"Conditions,omitempty"`
 	// The ID of the alert handling rule.
 	//
-	// > You can call [DescribeImageEventOperationPage](~~DescribeImageEventOperationPage~~) to obtain this parameter.
+	// > You can call the [DescribeImageEventOperationPage](~~DescribeImageEventOperationPage~~) operation to query this parameter.
 	//
 	// example:
 	//
 	// 814163
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The remarks to add.
+	// The note to be added.
 	//
 	// example:
 	//
 	// test
 	Note *string `json:"Note,omitempty" xml:"Note,omitempty"`
-	// The rule scope. The value is in JSON format. The following keys are supported:
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The scope of the rule. The value is in JSON format. Valid keys:
 	//
 	// - **type**: the scope type.
 	//
 	// - **value**: the scope value.
 	//
-	// > This parameter and Source cannot both be empty. If Source is set to agentless, this parameter does not take effect.
+	// > This parameter and the Source parameter cannot be left empty at the same time. If the Source parameter is set to agentless, this parameter does not take effect.
 	//
 	// example:
 	//
 	// {\"type\": \"repo\", \"value\": \"test-aaa/shenzhen-repo-01\"}
 	Scenarios *string `json:"Scenarios,omitempty" xml:"Scenarios,omitempty"`
-	// The whitelist source. Valid values:
+	// The source of the whitelist. Valid values:
 	//
 	// - **image**: image.
 	//
 	// - **agentless**: agentless detection.
 	//
-	// > This parameter and Scenarios cannot both be empty. If this parameter is set to agentless, the Scenarios parameter does not take effect.
+	// > This parameter and the Scenarios parameter cannot be left empty at the same time. If this parameter is set to agentless, the Scenarios parameter does not take effect.
 	//
 	// example:
 	//
@@ -94,6 +104,10 @@ func (s *UpdateImageEventOperationRequest) GetNote() *string {
 	return s.Note
 }
 
+func (s *UpdateImageEventOperationRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateImageEventOperationRequest) GetScenarios() *string {
 	return s.Scenarios
 }
@@ -114,6 +128,11 @@ func (s *UpdateImageEventOperationRequest) SetId(v int64) *UpdateImageEventOpera
 
 func (s *UpdateImageEventOperationRequest) SetNote(v string) *UpdateImageEventOperationRequest {
 	s.Note = &v
+	return s
+}
+
+func (s *UpdateImageEventOperationRequest) SetResourceDirectoryAccountId(v int64) *UpdateImageEventOperationRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -44,14 +44,21 @@ type ListCheckTypesRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned per page during paging.
+	// The maximum number of entries to return on each page in a paged query. Default value: 20. If the PageSize parameter is left empty, 20 entries are returned by default during paging.
 	//
 	// > Specify a value for this parameter.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The ID of the baseline.
 	//
@@ -73,7 +80,7 @@ type ListCheckTypesRequest struct {
 	ShowChecks *bool `json:"ShowChecks,omitempty" xml:"ShowChecks,omitempty"`
 	// The source of the data. Valid values:
 	//
-	// - **default**: host baseline
+	// - **default**: server baseline
 	//
 	// - **agentless**: agentless baseline
 	//

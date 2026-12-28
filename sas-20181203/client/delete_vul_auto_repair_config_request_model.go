@@ -20,7 +20,7 @@ type iDeleteVulAutoRepairConfigRequest interface {
 }
 
 type DeleteVulAutoRepairConfigRequest struct {
-	// The alias of the vulnerability.
+	// The vulnerability alias.
 	//
 	// example:
 	//
@@ -28,9 +28,16 @@ type DeleteVulAutoRepairConfigRequest struct {
 	AliasName *string `json:"AliasName,omitempty" xml:"AliasName,omitempty"`
 	// The list of configuration IDs to delete.
 	//
-	// > You can call the [ListVulAutoRepairConfig](~~ListVulAutoRepairConfig~~) operation to retrieve the configuration IDs.
-	ConfigIdList               []*int64 `json:"ConfigIdList,omitempty" xml:"ConfigIdList,omitempty" type:"Repeated"`
-	ResourceDirectoryAccountId *int64   `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// > You can call the [ListVulAutoRepairConfig](~~ListVulAutoRepairConfig~~) operation to retrieve configuration IDs.
+	ConfigIdList []*int64 `json:"ConfigIdList,omitempty" xml:"ConfigIdList,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The vulnerability type. Valid values:
 	//
 	// - cve: Linux software vulnerability.

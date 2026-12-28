@@ -16,6 +16,10 @@ type iGetVirusScanConfigRequest interface {
 }
 
 type GetVirusScanConfigRequest struct {
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

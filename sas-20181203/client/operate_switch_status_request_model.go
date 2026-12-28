@@ -9,6 +9,8 @@ type iOperateSwitchStatusRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *OperateSwitchStatusRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleId(v int64) *OperateSwitchStatusRequest
 	GetRuleId() *int64
 	SetStatus(v string) *OperateSwitchStatusRequest
@@ -16,9 +18,17 @@ type iOperateSwitchStatusRequest interface {
 }
 
 type OperateSwitchStatusRequest struct {
+	// The ID of the member account (Alibaba Cloud account) in the resource directory.
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule ID.
 	//
-	// > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to obtain this parameter.
+	// > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -48,12 +58,21 @@ func (s OperateSwitchStatusRequest) GoString() string {
 	return s.String()
 }
 
+func (s *OperateSwitchStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *OperateSwitchStatusRequest) GetRuleId() *int64 {
 	return s.RuleId
 }
 
 func (s *OperateSwitchStatusRequest) GetStatus() *string {
 	return s.Status
+}
+
+func (s *OperateSwitchStatusRequest) SetResourceDirectoryAccountId(v int64) *OperateSwitchStatusRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *OperateSwitchStatusRequest) SetRuleId(v int64) *OperateSwitchStatusRequest {

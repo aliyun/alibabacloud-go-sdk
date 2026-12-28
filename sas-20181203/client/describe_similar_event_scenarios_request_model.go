@@ -20,11 +20,18 @@ type iDescribeSimilarEventScenariosRequest interface {
 }
 
 type DescribeSimilarEventScenariosRequest struct {
+	// The ID of the member account in the resource directory, which is an Alibaba Cloud account.
+	//
+	// >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The ID of the alert event.
 	//
-	// > You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain this parameter.
+	// >You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to retrieve this parameter.
 	//
 	// This parameter is required.
 	//

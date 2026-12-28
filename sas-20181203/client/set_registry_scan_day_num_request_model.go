@@ -9,12 +9,22 @@ type iSetRegistryScanDayNumRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *SetRegistryScanDayNumRequest
+	GetResourceDirectoryAccountId() *int64
 	SetScanDayNum(v int32) *SetRegistryScanDayNumRequest
 	GetScanDayNum() *int32
 }
 
 type SetRegistryScanDayNumRequest struct {
-	// The cycle at which you want to scan your images. Unit: days.
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// Specifies the number of days for the image scan scope.
 	//
 	// This parameter is required.
 	//
@@ -32,8 +42,17 @@ func (s SetRegistryScanDayNumRequest) GoString() string {
 	return s.String()
 }
 
+func (s *SetRegistryScanDayNumRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *SetRegistryScanDayNumRequest) GetScanDayNum() *int32 {
 	return s.ScanDayNum
+}
+
+func (s *SetRegistryScanDayNumRequest) SetResourceDirectoryAccountId(v int64) *SetRegistryScanDayNumRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *SetRegistryScanDayNumRequest) SetScanDayNum(v int32) *SetRegistryScanDayNumRequest {

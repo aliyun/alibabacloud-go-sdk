@@ -16,11 +16,11 @@ type iDescribeSasPmAgentListRequest interface {
 }
 
 type DescribeSasPmAgentListRequest struct {
-	// The language type for the request and response. Default value: **zh**. Valid values:
+	// Sets the language type for requests and received messages. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//

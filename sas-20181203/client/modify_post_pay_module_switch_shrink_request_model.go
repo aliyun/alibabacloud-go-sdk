@@ -27,20 +27,22 @@ type iModifyPostPayModuleSwitchShrinkRequest interface {
 	GetPostPayModuleSwitch() *string
 	SetPostPayModuleSwitchObjShrink(v string) *ModifyPostPayModuleSwitchShrinkRequest
 	GetPostPayModuleSwitchObjShrink() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyPostPayModuleSwitchShrinkRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ModifyPostPayModuleSwitchShrinkRequest struct {
-	// The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
 	// 02fb3da4-130e-11e9-8e44-0016e04115b
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to only precheck the request. Valid values: true (only prechecks the request and does not perform the actual operation) and false (performs the actual operation).
+	// Specifies whether to only precheck the request. Valid values: true: Only prechecks the request without performing the actual operation. false: Performs the actual operation.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The switch configurations for the EDR module.
+	// The switch configuration for the EDR module.
 	EdrModuleSwitchShrink *string `json:"EdrModuleSwitch,omitempty" xml:"EdrModuleSwitch,omitempty"`
-	// Specifies whether to use the free trial. Default value: false. You cannot modify this parameter.
+	// Specifies whether to use the free trial. Default value: false. This parameter cannot be modified.
 	//
 	// example:
 	//
@@ -48,9 +50,9 @@ type ModifyPostPayModuleSwitchShrinkRequest struct {
 	FreeTrial *bool `json:"FreeTrial,omitempty" xml:"FreeTrial,omitempty"`
 	// Specifies whether to automatically bind new assets to host and container protection. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
@@ -74,7 +76,7 @@ type ModifyPostPayModuleSwitchShrinkRequest struct {
 	PostPaidHostAutoBindVersion *int32 `json:"PostPaidHostAutoBindVersion,omitempty" xml:"PostPaidHostAutoBindVersion,omitempty"`
 	// The pay-as-you-go instance ID. This parameter is required.
 	//
-	// > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain the value of this parameter.
+	// > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -84,31 +86,31 @@ type ModifyPostPayModuleSwitchShrinkRequest struct {
 	//
 	// - Key:
 	//
-	//   - **VUL**: vulnerability fixing module
+	//   - **VUL**: Vulnerability fixing module
 	//
-	//   - **CSPM**: cloud security posture management module
+	//   - **CSPM**: Cloud Security Posture Management (CSPM) module
 	//
-	//   - **AGENTLESS**: agentless detection module
+	//   - **AGENTLESS**: Agentless detection module
 	//
-	//   - **SERVERLESS**: serverless security module
+	//   - **SERVERLESS**: Serverless security module
 	//
-	//   - **CTDR**: threat analysis and response module
+	//   - **CTDR**: Cloud Threat Detection and Response (CTDR) module
 	//
-	//   - **POST_HOST**: host and container security module
+	//   - **POST_HOST**: Host and container security module
 	//
-	//   - **SDK**: malicious file detection SDK module
+	//   - **SDK**: Malicious file detection SDK module
 	//
-	//   - **RASP**: application protection module
+	//   - **RASP**: Application protection module
 	//
-	//   - **CTDR_STORAGE**: log management module
+	//   - **CTDR_STORAGE**: Log management module
 	//
-	//   - **ANTI_RANSOMWARE**: anti-ransomware management
+	//   - **ANTI_RANSOMWARE**: Anti-ransomware management
 	//
-	// - Value: 0 indicates disabled, and 1 indicates enabled.
+	// - Value: 0: Disabled. 1: Enabled.
 	//
 	// > The values of modules that are not specified remain unchanged.
 	//
-	// <notice>This parameter has the same meaning as the PostPayModuleSwitchObj parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
+	// <notice>This parameter has the same meaning as PostPayModuleSwitchObj. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
 	//
 	// example:
 	//
@@ -116,8 +118,16 @@ type ModifyPostPayModuleSwitchShrinkRequest struct {
 	PostPayModuleSwitch *string `json:"PostPayModuleSwitch,omitempty" xml:"PostPayModuleSwitch,omitempty"`
 	// The switches of pay-as-you-go modules.
 	//
-	// 	Notice: This parameter has the same meaning as the PostPayModuleSwitch parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
+	// 	Notice: This parameter has the same meaning as PostPayModuleSwitch. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
 	PostPayModuleSwitchObjShrink *string `json:"PostPayModuleSwitchObj,omitempty" xml:"PostPayModuleSwitchObj,omitempty"`
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ModifyPostPayModuleSwitchShrinkRequest) String() string {
@@ -164,6 +174,10 @@ func (s *ModifyPostPayModuleSwitchShrinkRequest) GetPostPayModuleSwitchObjShrink
 	return s.PostPayModuleSwitchObjShrink
 }
 
+func (s *ModifyPostPayModuleSwitchShrinkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyPostPayModuleSwitchShrinkRequest) SetClientToken(v string) *ModifyPostPayModuleSwitchShrinkRequest {
 	s.ClientToken = &v
 	return s
@@ -206,6 +220,11 @@ func (s *ModifyPostPayModuleSwitchShrinkRequest) SetPostPayModuleSwitch(v string
 
 func (s *ModifyPostPayModuleSwitchShrinkRequest) SetPostPayModuleSwitchObjShrink(v string) *ModifyPostPayModuleSwitchShrinkRequest {
 	s.PostPayModuleSwitchObjShrink = &v
+	return s
+}
+
+func (s *ModifyPostPayModuleSwitchShrinkRequest) SetResourceDirectoryAccountId(v int64) *ModifyPostPayModuleSwitchShrinkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

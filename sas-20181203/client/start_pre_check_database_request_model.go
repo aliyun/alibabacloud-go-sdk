@@ -13,18 +13,20 @@ type iStartPreCheckDatabaseRequest interface {
 	GetDatabaseType() *string
 	SetInstanceUuid(v string) *StartPreCheckDatabaseRequest
 	GetInstanceUuid() *string
+	SetResourceDirectoryAccountId(v int64) *StartPreCheckDatabaseRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUniRegionId(v string) *StartPreCheckDatabaseRequest
 	GetUniRegionId() *string
 }
 
 type StartPreCheckDatabaseRequest struct {
-	// The type of the database. Valid values:
+	// The database type. Valid values:
 	//
-	// 	- **MYSQL**
+	// - **MYSQL**
 	//
-	// 	- **MSSQL**
+	// - **MSSQL**
 	//
-	// 	- **Oracle**
+	// - **Oracle**
 	//
 	// This parameter is required.
 	//
@@ -32,9 +34,9 @@ type StartPreCheckDatabaseRequest struct {
 	//
 	// MYSQL
 	DatabaseType *string `json:"DatabaseType,omitempty" xml:"DatabaseType,omitempty"`
-	// The UUID of the agent that is used to back up the data of the database.
+	// The unique identifier of the database backup client on the server.
 	//
-	// > You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to query the UUID.
+	// >You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to retrieve this parameter.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +44,15 @@ type StartPreCheckDatabaseRequest struct {
 	//
 	// ec1c0ba21d2911ed800000163e0e****
 	InstanceUuid *string `json:"InstanceUuid,omitempty" xml:"InstanceUuid,omitempty"`
-	// The region ID of the server that hosts the database.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The region ID of the database server.
 	//
 	// This parameter is required.
 	//
@@ -68,6 +78,10 @@ func (s *StartPreCheckDatabaseRequest) GetInstanceUuid() *string {
 	return s.InstanceUuid
 }
 
+func (s *StartPreCheckDatabaseRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *StartPreCheckDatabaseRequest) GetUniRegionId() *string {
 	return s.UniRegionId
 }
@@ -79,6 +93,11 @@ func (s *StartPreCheckDatabaseRequest) SetDatabaseType(v string) *StartPreCheckD
 
 func (s *StartPreCheckDatabaseRequest) SetInstanceUuid(v string) *StartPreCheckDatabaseRequest {
 	s.InstanceUuid = &v
+	return s
+}
+
+func (s *StartPreCheckDatabaseRequest) SetResourceDirectoryAccountId(v int64) *StartPreCheckDatabaseRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

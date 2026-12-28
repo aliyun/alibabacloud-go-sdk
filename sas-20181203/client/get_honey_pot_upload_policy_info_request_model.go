@@ -16,7 +16,7 @@ type iGetHoneyPotUploadPolicyInfoRequest interface {
 }
 
 type GetHoneyPotUploadPolicyInfoRequest struct {
-	// The language of the request and response. Valid values:
+	// The language of the request and response messages. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -26,6 +26,10 @@ type GetHoneyPotUploadPolicyInfoRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

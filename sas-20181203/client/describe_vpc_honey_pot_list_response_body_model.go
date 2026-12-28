@@ -84,19 +84,19 @@ func (s *DescribeVpcHoneyPotListResponseBody) Validate() error {
 }
 
 type DescribeVpcHoneyPotListResponseBodyPageInfo struct {
-	// The number of entries returned on the current page during paging for a paged query.
+	// The paging information indicating the number of entries returned on the current page in a paged query.
 	//
 	// example:
 	//
 	// 2
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page during paging for a paged query.
+	// The paging information indicating the page number of the current page in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries returned per page during paging for a paged query.
+	// The paging information indicating the maximum number of entries returned on each page in a paged query.
 	//
 	// example:
 	//
@@ -165,7 +165,7 @@ type DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList struct {
 	//
 	// 192.168.XX.XX/16
 	CidrBlock *string `json:"CidrBlock,omitempty" xml:"CidrBlock,omitempty"`
-	// The time to create a VPC-connected instance. Unit: milliseconds.
+	// The time when the system starts to create a VPC-connected instance. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -203,15 +203,15 @@ type DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList struct {
 	//
 	// true
 	HoneyPotExistence *bool `json:"HoneyPotExistence,omitempty" xml:"HoneyPotExistence,omitempty"`
-	// The cloud honeypot instance status. Valid values:
+	// The instance status of the cloud honeypot. Valid values:
 	//
 	// - **pending**: Creating.
 	//
-	// - **deleting**: In delete state.
+	// - **deleting**: delete
 	//
-	// - **off**: Shutdown.
+	// - **off**: shutdown
 	//
-	// - **suspending**: In pause state.
+	// - **suspending**: pause
 	//
 	// - **on**: Enabled.
 	//
@@ -239,7 +239,7 @@ type DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList struct {
 	VpcName *string `json:"VpcName,omitempty" xml:"VpcName,omitempty"`
 	// The region ID of the VPC where the cloud honeypot instance resides.
 	//
-	// > For the mappings between region IDs and region names, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
+	// > For the mappings between region IDs and region names, refer to [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
 	//
 	// example:
 	//
@@ -247,7 +247,7 @@ type DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList struct {
 	VpcRegionId *string `json:"VpcRegionId,omitempty" xml:"VpcRegionId,omitempty"`
 	// The status of the VPC-connected instance. Valid values:
 	//
-	// - **Available**: Active (running normally).
+	// - **Available**: active (Normal operating status).
 	//
 	// - **Pending**: Configuring.
 	//

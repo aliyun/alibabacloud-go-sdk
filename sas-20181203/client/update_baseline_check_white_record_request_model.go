@@ -19,6 +19,8 @@ type iUpdateBaselineCheckWhiteRecordRequest interface {
 	GetRecordId() *int64
 	SetRemoveContainerUuids(v []*string) *UpdateBaselineCheckWhiteRecordRequest
 	GetRemoveContainerUuids() []*string
+	SetResourceDirectoryAccountId(v int64) *UpdateBaselineCheckWhiteRecordRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *UpdateBaselineCheckWhiteRecordRequest
 	GetSource() *string
 	SetTargetType(v string) *UpdateBaselineCheckWhiteRecordRequest
@@ -56,8 +58,16 @@ type UpdateBaselineCheckWhiteRecordRequest struct {
 	//
 	// 14
 	RecordId *int64 `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
-	// The list of UUIDs of the assets whose container names need to be removed from the whitelist.
+	// The UUIDs of the assets whose container names need to be removed from the whitelist.
 	RemoveContainerUuids []*string `json:"RemoveContainerUuids,omitempty" xml:"RemoveContainerUuids,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The data source. Valid values:
 	//
 	// - **default**: Server
@@ -108,6 +118,10 @@ func (s *UpdateBaselineCheckWhiteRecordRequest) GetRemoveContainerUuids() []*str
 	return s.RemoveContainerUuids
 }
 
+func (s *UpdateBaselineCheckWhiteRecordRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateBaselineCheckWhiteRecordRequest) GetSource() *string {
 	return s.Source
 }
@@ -138,6 +152,11 @@ func (s *UpdateBaselineCheckWhiteRecordRequest) SetRecordId(v int64) *UpdateBase
 
 func (s *UpdateBaselineCheckWhiteRecordRequest) SetRemoveContainerUuids(v []*string) *UpdateBaselineCheckWhiteRecordRequest {
 	s.RemoveContainerUuids = v
+	return s
+}
+
+func (s *UpdateBaselineCheckWhiteRecordRequest) SetResourceDirectoryAccountId(v int64) *UpdateBaselineCheckWhiteRecordRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -36,9 +36,9 @@ type iListUnknownThreatDetectEventRequest interface {
 type ListUnknownThreatDetectEventRequest struct {
 	// The analysis result. Valid values:
 	//
-	// - **black**: Abnormal process
+	// - **black**: Abnormal process.
 	//
-	// - **white**: Normal process
+	// - **white**: Normal process.
 	//
 	// example:
 	//
@@ -58,9 +58,9 @@ type ListUnknownThreatDetectEventRequest struct {
 	HashKey *string `json:"HashKey,omitempty" xml:"HashKey,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
@@ -84,13 +84,20 @@ type ListUnknownThreatDetectEventRequest struct {
 	//
 	// /test
 	ProcessPath *string `json:"ProcessPath,omitempty" xml:"ProcessPath,omitempty"`
-	// The keyword used to filter results by instance name or IP address.
+	// Filters alerts by instance name or IP address.
 	//
 	// example:
 	//
 	// 10.167.XX.XX
-	Remark                     *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The status of the event. Valid values:
 	//
 	// - **1**: Unhandled.

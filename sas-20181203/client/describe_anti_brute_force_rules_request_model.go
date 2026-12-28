@@ -26,7 +26,7 @@ type iDescribeAntiBruteForceRulesRequest interface {
 }
 
 type DescribeAntiBruteForceRulesRequest struct {
-	// Specifies the number of the page to return. Default value: **1**.
+	// Specifies the page number from which to display the query results. Default value: **1**, which indicates that the first page is displayed.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type DescribeAntiBruteForceRulesRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The ID of the rule against brute-force attacks.
 	//
-	// >You can invoke the [DescribeAntiBruteForceRules](~~DescribeAntiBruteForceRules~~) operation to obtain this parameter.
+	// >You can invoke the [DescribeAntiBruteForceRules](~~DescribeAntiBruteForceRules~~) operation to retrieve this parameter.
 	//
 	// example:
 	//
@@ -46,15 +46,22 @@ type DescribeAntiBruteForceRulesRequest struct {
 	//
 	// testName
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The maximum number of entries to display per page during paging in a paged query.
+	// The maximum number of entries to return on each page in a paging query.
 	//
 	// example:
 	//
 	// 10
-	PageSize                   *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The IP address of the access source.
+	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	ResourceOwnerId            *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//

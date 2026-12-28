@@ -19,6 +19,8 @@ type iUpdatePublishCronRequest interface {
 	GetCronType() *string
 	SetDuration(v int32) *UpdatePublishCronRequest
 	GetDuration() *int32
+	SetResourceDirectoryAccountId(v int64) *UpdatePublishCronRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type UpdatePublishCronRequest struct {
@@ -74,6 +76,14 @@ type UpdatePublishCronRequest struct {
 	//
 	// 24
 	Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
+	// The ID of the member account in the resource folder. This is an Alibaba Cloud account.
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s UpdatePublishCronRequest) String() string {
@@ -104,6 +114,10 @@ func (s *UpdatePublishCronRequest) GetDuration() *int32 {
 	return s.Duration
 }
 
+func (s *UpdatePublishCronRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdatePublishCronRequest) SetCron(v string) *UpdatePublishCronRequest {
 	s.Cron = &v
 	return s
@@ -126,6 +140,11 @@ func (s *UpdatePublishCronRequest) SetCronType(v string) *UpdatePublishCronReque
 
 func (s *UpdatePublishCronRequest) SetDuration(v int32) *UpdatePublishCronRequest {
 	s.Duration = &v
+	return s
+}
+
+func (s *UpdatePublishCronRequest) SetResourceDirectoryAccountId(v int64) *UpdatePublishCronRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

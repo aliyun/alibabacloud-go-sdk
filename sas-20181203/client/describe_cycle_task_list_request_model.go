@@ -24,27 +24,27 @@ type iDescribeCycleTaskListRequest interface {
 type DescribeCycleTaskListRequest struct {
 	// The ID of the configuration.
 	//
-	// >Call the [CreateCycleTask](~~CreateCycleTask~~) operation to obtain this parameter.
+	// > You can obtain this parameter by calling the [CreateCycleTask](~~CreateCycleTask~~) operation.
 	//
 	// example:
 	//
 	// f93b6ee24cfd0aad44b897ad5051****
 	ConfigId *string `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
-	// The page number of the current page when using paging.
+	// The page number of the current page for a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page when using paging. Default value: 20.
+	// The maximum number of entries to return on each page for a paging query. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The node name. Valid values:
+	// The task name. Valid values:
 	//
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: virus scan.
+	// - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
 	//
 	// - **IMAGE_SCAN**: image scan.
 	//
@@ -54,9 +54,9 @@ type DescribeCycleTaskListRequest struct {
 	//
 	// IMAGE_SCAN
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The node type. Valid values:
+	// The task type. Valid values:
 	//
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: virus scan.
+	// - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
 	//
 	// - **IMAGE_SCAN**: image scan.
 	//

@@ -13,21 +13,31 @@ type iResetLogShipperRequest interface {
 	GetHotTtl() *int32
 	SetLogMetaList(v []*ResetLogShipperRequestLogMetaList) *ResetLogShipperRequest
 	GetLogMetaList() []*ResetLogShipperRequestLogMetaList
+	SetResourceDirectoryAccountId(v int64) *ResetLogShipperRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTtl(v int32) *ResetLogShipperRequest
 	GetTtl() *int32
 }
 
 type ResetLogShipperRequest struct {
-	// The global data retention period in the hot storage tier.
+	// The global retention period of data in the hot storage tier.
 	//
-	// > Valid values: greater than or equal to 7 days and less than the log retention period.
+	// > The value must be greater than or equal to 7 days and less than the log retention period.
 	//
 	// example:
 	//
 	// 7
 	HotTtl *int32 `json:"HotTtl,omitempty" xml:"HotTtl,omitempty"`
-	// The configuration information for log analysis in Security Center.
+	// The configuration information of the log analysis feature in Security Center.
 	LogMetaList []*ResetLogShipperRequestLogMetaList `json:"LogMetaList,omitempty" xml:"LogMetaList,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The global log retention period in days.
 	//
 	// > This parameter is supported only in the pay-as-you-go billing mode for logs.
@@ -54,6 +64,10 @@ func (s *ResetLogShipperRequest) GetLogMetaList() []*ResetLogShipperRequestLogMe
 	return s.LogMetaList
 }
 
+func (s *ResetLogShipperRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ResetLogShipperRequest) GetTtl() *int32 {
 	return s.Ttl
 }
@@ -65,6 +79,11 @@ func (s *ResetLogShipperRequest) SetHotTtl(v int32) *ResetLogShipperRequest {
 
 func (s *ResetLogShipperRequest) SetLogMetaList(v []*ResetLogShipperRequestLogMetaList) *ResetLogShipperRequest {
 	s.LogMetaList = v
+	return s
+}
+
+func (s *ResetLogShipperRequest) SetResourceDirectoryAccountId(v int64) *ResetLogShipperRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -95,9 +114,9 @@ type ResetLogShipperRequestLogMetaList struct {
 	//
 	// sas-security-log
 	ConfigLogStore *string `json:"ConfigLogStore,omitempty" xml:"ConfigLogStore,omitempty"`
-	// The data retention period in the hot storage tier of the Logstore.
+	// The retention period of data in the hot storage tier of the Logstore.
 	//
-	// > Valid values: greater than or equal to 7 days and less than the log retention period. Specifying the data retention period in the hot storage tier for a single Logstore overrides the global settings.
+	// > The value must be greater than or equal to 7 days and less than the log retention period. Specifying the retention period of data in the hot storage tier for a single Logstore overrides the global settings.
 	//
 	// example:
 	//
@@ -105,9 +124,9 @@ type ResetLogShipperRequestLogMetaList struct {
 	HotTtl *int32 `json:"HotTtl,omitempty" xml:"HotTtl,omitempty"`
 	// The current enabling status. Valid values:
 	//
-	// - **disabled**: The feature is disabled.
+	// - **disabled**: Disabled.
 	//
-	// - **enabled**: The feature is enabled.
+	// - **enabled**: Enabled.
 	//
 	// example:
 	//

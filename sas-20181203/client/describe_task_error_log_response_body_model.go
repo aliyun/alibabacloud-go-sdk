@@ -66,7 +66,7 @@ func (s *DescribeTaskErrorLogResponseBody) Validate() error {
 }
 
 type DescribeTaskErrorLogResponseBodyLogs struct {
-	// The text content of the log.
+	// The text content of the log entry.
 	//
 	// example:
 	//

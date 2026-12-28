@@ -30,19 +30,19 @@ type iFixCheckWarningsRequest interface {
 type FixCheckWarningsRequest struct {
 	// The parameters of the baseline check items to be fixed. The parameters are described as follows:
 	//
-	// - **checkId**: The ID of the check item.
+	// - **checkId**: the ID of the check item.
 	//
-	// - **rules**: The fix rules. Format: array.
+	// - **rules**: the fix rules. This parameter is an array.
 	//
-	//     - **value**: Specifies whether the fix method is selected. Valid values: **0*	- (not selected) and **1*	- (selected).
+	//     - **value**: specifies whether the fix method is selected. Valid values: **0*	- (not selected) and **1*	- (selected).
 	//
-	//     - **ruleId**: The ID of the fix method.
+	//     - **ruleId**: the ID of the fix method.
 	//
-	//     - **paramList**: The list of fix methods. Format: array.
+	//     - **paramList**: the list of fix methods. This parameter is an array.
 	//
-	//         - **paramName**: The name of the fix method.
+	//                 • **paramName**: the name of the fix method.
 	//
-	//         - **value**: The specific value of the fix method.
+	//                 • **value**: the specific value of the fix method.
 	//
 	// This parameter is required.
 	//
@@ -59,8 +59,15 @@ type FixCheckWarningsRequest struct {
 	// example:
 	//
 	// zh
-	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The retention period of the snapshot created when the baseline fix operation is performed. Valid values: 1 to 365. Unit: days.
 	//
 	// example:

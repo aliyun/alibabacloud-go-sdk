@@ -15,6 +15,8 @@ type iUpdateImageVulWhitelistTargetRequest interface {
 	GetLang() *string
 	SetReason(v string) *UpdateImageVulWhitelistTargetRequest
 	GetReason() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateImageVulWhitelistTargetRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *UpdateImageVulWhitelistTargetRequest
 	GetSource() *string
 	SetTarget(v string) *UpdateImageVulWhitelistTargetRequest
@@ -28,11 +30,11 @@ type UpdateImageVulWhitelistTargetRequest struct {
 	//
 	// 2000083
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
@@ -44,11 +46,19 @@ type UpdateImageVulWhitelistTargetRequest struct {
 	//
 	// ignore
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
+	// The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source of the whitelist. Valid values:
 	//
 	// - **image**: image
 	//
-	// - **agentless**: agentless.
+	// - **agentless**: agentless
 	//
 	// example:
 	//
@@ -56,9 +66,9 @@ type UpdateImageVulWhitelistTargetRequest struct {
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The operation target. This parameter is in JSON format and contains the following fields:
 	//
-	// - **type**: The target type. Set to repo.
+	// - **type**: the target type. Set the value to repo.
 	//
-	// - **target**: The target content. Format: namespace/image repository.
+	// - **target**: the target content. Format: namespace/image repository.
 	//
 	// example:
 	//
@@ -86,6 +96,10 @@ func (s *UpdateImageVulWhitelistTargetRequest) GetReason() *string {
 	return s.Reason
 }
 
+func (s *UpdateImageVulWhitelistTargetRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateImageVulWhitelistTargetRequest) GetSource() *string {
 	return s.Source
 }
@@ -106,6 +120,11 @@ func (s *UpdateImageVulWhitelistTargetRequest) SetLang(v string) *UpdateImageVul
 
 func (s *UpdateImageVulWhitelistTargetRequest) SetReason(v string) *UpdateImageVulWhitelistTargetRequest {
 	s.Reason = &v
+	return s
+}
+
+func (s *UpdateImageVulWhitelistTargetRequest) SetResourceDirectoryAccountId(v int64) *UpdateImageVulWhitelistTargetRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -13,6 +13,8 @@ type iModifyWebLockDeleteConfigRequest interface {
 	GetId() *int32
 	SetLang(v string) *ModifyWebLockDeleteConfigRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyWebLockDeleteConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *ModifyWebLockDeleteConfigRequest
 	GetSourceIp() *string
 	SetUuid(v string) *ModifyWebLockDeleteConfigRequest
@@ -20,7 +22,7 @@ type iModifyWebLockDeleteConfigRequest interface {
 }
 
 type ModifyWebLockDeleteConfigRequest struct {
-	// The ID of the protected directory to delete.
+	// The ID of the protected directory to be deleted.
 	//
 	// > You can call the [DescribeWebLockConfigList](~~DescribeWebLockConfigList~~) operation to obtain the ID of the protected directory.
 	//
@@ -30,16 +32,24 @@ type ModifyWebLockDeleteConfigRequest struct {
 	//
 	// 12
 	Id *int32 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The language type for requests and responses. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource directory (folder). The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -74,6 +84,10 @@ func (s *ModifyWebLockDeleteConfigRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *ModifyWebLockDeleteConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyWebLockDeleteConfigRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -89,6 +103,11 @@ func (s *ModifyWebLockDeleteConfigRequest) SetId(v int32) *ModifyWebLockDeleteCo
 
 func (s *ModifyWebLockDeleteConfigRequest) SetLang(v string) *ModifyWebLockDeleteConfigRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *ModifyWebLockDeleteConfigRequest) SetResourceDirectoryAccountId(v int64) *ModifyWebLockDeleteConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

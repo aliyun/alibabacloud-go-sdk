@@ -22,7 +22,7 @@ type ListUnknownThreatDetectEventResponseBody struct {
 	Data []*ListUnknownThreatDetectEventResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The pagination information.
 	PageInfo *ListUnknownThreatDetectEventResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// Id of the request
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -88,15 +88,15 @@ type ListUnknownThreatDetectEventResponseBodyData struct {
 	//
 	// example:
 	//
-	// The detection result is a normal process
+	// The detection result indicates a normal process
 	AnalyzeDesc *string `json:"AnalyzeDesc,omitempty" xml:"AnalyzeDesc,omitempty"`
 	// The analysis result. Valid values:
 	//
-	// - **black**: Malicious process
+	// - **black**: Malicious process.
 	//
-	// - **white**: Normal process
+	// - **white**: Normal process.
 	//
-	// - **abnormal**: Abnormal process
+	// - **abnormal**: Abnormal process.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type ListUnknownThreatDetectEventResponseBodyData struct {
 	//
 	// 1694576692000
 	FirstTime *int64 `json:"FirstTime,omitempty" xml:"FirstTime,omitempty"`
-	// The remarks on the handling.
+	// The remarks for the handling action.
 	//
 	// example:
 	//
@@ -174,7 +174,7 @@ type ListUnknownThreatDetectEventResponseBodyData struct {
 	//
 	// 1694576692000
 	LastTime *int64 `json:"LastTime,omitempty" xml:"LastTime,omitempty"`
-	// The MD5 hash value of the file.
+	// The MD5 hash of the file.
 	//
 	// example:
 	//
@@ -210,7 +210,7 @@ type ListUnknownThreatDetectEventResponseBodyData struct {
 	//
 	// /usr/bin/tar
 	ProcessPath *string `json:"ProcessPath,omitempty" xml:"ProcessPath,omitempty"`
-	// The SHA-256 hash value of the file.
+	// The SHA-256 hash of the file.
 	//
 	// example:
 	//
@@ -468,7 +468,7 @@ type ListUnknownThreatDetectEventResponseBodyPageInfo struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries returned on each page for paging in a paged query.
+	// The maximum number of entries returned per page for paging in a paged query.
 	//
 	// example:
 	//

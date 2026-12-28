@@ -24,42 +24,46 @@ type iListSasContainerWebDefenseRuleRequest interface {
 type ListSasContainerWebDefenseRuleRequest struct {
 	// Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:
 	//
-	// - **name**: The search field.
+	// - **name**: The search item.
 	//
-	// - **value**: The value of the search field.
+	// - **value**: The value of the search item.
 	//
-	// - **logicalExp**: The logical relationship between multiple values of the search field. Valid values:
+	// - **logicalExp**: The logical relationship that applies to multiple search item values. Valid values:
 	//
-	//     - **OR**: The values have an **OR*	- relationship.
+	//     - **OR**: The logical relationship between multiple search item values is OR.
 	//
-	//     - **AND**: The values have an **AND*	- relationship.
+	//     - **AND**: The logical relationship between multiple search item values is AND.
 	//
 	// example:
 	//
 	// [{\"name\":\"ruleName\",\"value\":\"test-1818\",\"logicalExp\":\"AND\"}]
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
-	// The page number of the current page during paging in a paged query. Pages start from 1. Default value: 1.
+	// Sets the page number of the current page to display during a paged query. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Sets the logical relationship between multiple search conditions. Valid values:
+	// Sets the logical relationship that applies to multiple search conditions. Valid values:
 	//
-	// - **OR**: The search conditions have an **OR*	- relationship.
+	// - **OR**: The logical relationship between multiple search conditions is OR.
 	//
-	// - **AND**: The search conditions have an **AND*	- relationship.
+	// - **AND**: The logical relationship between multiple search conditions is AND.
 	//
 	// example:
 	//
 	// OR
 	LogicalExp *string `json:"LogicalExp,omitempty" xml:"LogicalExp,omitempty"`
-	// Settings for paging in a paged query. The number of assets displayed on each page. Default value: **20**, which indicates that 20 assets are displayed on each page.
+	// Sets the number of assets to display on each page during a paged query. Default value: **20**, which indicates that 20 assets are displayed on each page.
 	//
 	// example:
 	//
 	// 50
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts of the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****

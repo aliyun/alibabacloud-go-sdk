@@ -11,6 +11,8 @@ type iModifyWebLockStatusRequest interface {
 	GoString() string
 	SetLang(v string) *ModifyWebLockStatusRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyWebLockStatusRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *ModifyWebLockStatusRequest
 	GetSourceIp() *string
 	SetStatus(v string) *ModifyWebLockStatusRequest
@@ -22,14 +24,22 @@ type iModifyWebLockStatusRequest interface {
 type ModifyWebLockStatusRequest struct {
 	// Specifies the language of the request and response messages. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -40,9 +50,9 @@ type ModifyWebLockStatusRequest struct {
 	//
 	// - **on**: Enables protection.
 	//
-	// - **off**: Initiates a shutdown of protection.
+	// - **off**: Disables protection.
 	//
-	// > After you initiate a shutdown of web tamper-proofing for the current server, a tamper-proofing authorization quota is released.
+	// > After you disable web tamper-proofing for the current server, a tamper-proofing authorization quota is released.
 	//
 	// This parameter is required.
 	//
@@ -50,9 +60,9 @@ type ModifyWebLockStatusRequest struct {
 	//
 	// on
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The UUID of the server for which you want to modify the protection status against brute-force attacks.
+	// The UUID of the server whose brute-force attack protection status you want to modify.
 	//
-	// You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.
+	// You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the server UUID.
 	//
 	// This parameter is required.
 	//
@@ -74,6 +84,10 @@ func (s *ModifyWebLockStatusRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *ModifyWebLockStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyWebLockStatusRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -88,6 +102,11 @@ func (s *ModifyWebLockStatusRequest) GetUuid() *string {
 
 func (s *ModifyWebLockStatusRequest) SetLang(v string) *ModifyWebLockStatusRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *ModifyWebLockStatusRequest) SetResourceDirectoryAccountId(v int64) *ModifyWebLockStatusRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

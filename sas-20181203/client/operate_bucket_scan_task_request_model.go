@@ -13,12 +13,14 @@ type iOperateBucketScanTaskRequest interface {
 	GetBucketName() *string
 	SetOperateCode(v int32) *OperateBucketScanTaskRequest
 	GetOperateCode() *int32
+	SetResourceDirectoryAccountId(v int64) *OperateBucketScanTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *OperateBucketScanTaskRequest
 	GetSource() *string
 }
 
 type OperateBucketScanTaskRequest struct {
-	// The name of the bucket. Note: This parameter is required. If it is not provided, the API returns InvalidBucketName (400).
+	// The name of the bucket. Note: This parameter is actually required. If it is not provided, the API returns InvalidBucketName (400).
 	//
 	// example:
 	//
@@ -32,11 +34,19 @@ type OperateBucketScanTaskRequest struct {
 	//
 	// 1
 	OperateCode *int32 `json:"OperateCode,omitempty" xml:"OperateCode,omitempty"`
+	// The ID of the member account in the resource directory. This is an Alibaba Cloud account.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The business source. Valid values:
 	//
-	// - **OSS**: OSS
+	// - **OSS**: OSS.
 	//
-	// - **NAS**: NAS
+	// - **NAS**: NAS.
 	//
 	// example:
 	//
@@ -60,6 +70,10 @@ func (s *OperateBucketScanTaskRequest) GetOperateCode() *int32 {
 	return s.OperateCode
 }
 
+func (s *OperateBucketScanTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *OperateBucketScanTaskRequest) GetSource() *string {
 	return s.Source
 }
@@ -71,6 +85,11 @@ func (s *OperateBucketScanTaskRequest) SetBucketName(v string) *OperateBucketSca
 
 func (s *OperateBucketScanTaskRequest) SetOperateCode(v int32) *OperateBucketScanTaskRequest {
 	s.OperateCode = &v
+	return s
+}
+
+func (s *OperateBucketScanTaskRequest) SetResourceDirectoryAccountId(v int64) *OperateBucketScanTaskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

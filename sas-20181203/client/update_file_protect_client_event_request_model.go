@@ -35,6 +35,8 @@ type iUpdateFileProtectClientEventRequest interface {
 	GetProcPath() *string
 	SetRemark(v []*string) *UpdateFileProtectClientEventRequest
 	GetRemark() []*string
+	SetResourceDirectoryAccountId(v int64) *UpdateFileProtectClientEventRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleName(v string) *UpdateFileProtectClientEventRequest
 	GetRuleName() *string
 	SetSelectAll(v bool) *UpdateFileProtectClientEventRequest
@@ -50,7 +52,7 @@ type iUpdateFileProtectClientEventRequest interface {
 type UpdateFileProtectClientEventRequest struct {
 	// The list of alert notification levels.
 	AlertLevels []*int32 `json:"AlertLevels,omitempty" xml:"AlertLevels,omitempty" type:"Repeated"`
-	// The end time. The value is a UNIX timestamp.
+	// The end time.
 	//
 	// example:
 	//
@@ -118,8 +120,16 @@ type UpdateFileProtectClientEventRequest struct {
 	ProcPath *string `json:"ProcPath,omitempty" xml:"ProcPath,omitempty"`
 	// The remark.
 	//
-	// This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.
+	// This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns an HTTP 500 error with the error code -100.
 	Remark []*string `json:"Remark,omitempty" xml:"Remark,omitempty" type:"Repeated"`
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The name of the rule.
 	//
 	// example:
@@ -140,7 +150,7 @@ type UpdateFileProtectClientEventRequest struct {
 	//
 	// 1649260800000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The event status. Valid values:
+	// The status of the event. Valid values:
 	//
 	// - **0**: Unhandled.
 	//
@@ -218,6 +228,10 @@ func (s *UpdateFileProtectClientEventRequest) GetProcPath() *string {
 
 func (s *UpdateFileProtectClientEventRequest) GetRemark() []*string {
 	return s.Remark
+}
+
+func (s *UpdateFileProtectClientEventRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *UpdateFileProtectClientEventRequest) GetRuleName() *string {
@@ -302,6 +316,11 @@ func (s *UpdateFileProtectClientEventRequest) SetProcPath(v string) *UpdateFileP
 
 func (s *UpdateFileProtectClientEventRequest) SetRemark(v []*string) *UpdateFileProtectClientEventRequest {
 	s.Remark = v
+	return s
+}
+
+func (s *UpdateFileProtectClientEventRequest) SetResourceDirectoryAccountId(v int64) *UpdateFileProtectClientEventRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

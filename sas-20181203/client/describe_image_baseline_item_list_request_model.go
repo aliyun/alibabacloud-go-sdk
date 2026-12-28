@@ -42,9 +42,9 @@ type DescribeImageBaselineItemListRequest struct {
 	//
 	// example:
 	//
-	// Access key leakage
+	// AccessKey leak
 	BaselineNameKey *string `json:"BaselineNameKey,omitempty" xml:"BaselineNameKey,omitempty"`
-	// The page number of the current page in a paged query.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
@@ -58,24 +58,31 @@ type DescribeImageBaselineItemListRequest struct {
 	//
 	// 0b5c7193300da2070220038718ad****
 	ImageUuid *string `json:"ImageUuid,omitempty" xml:"ImageUuid,omitempty"`
-	// The language type for the request and response messages. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of entries per page in a paged query.
+	// The number of entries to return per page in a paging query.
 	//
 	// example:
 	//
 	// 20
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The scan scope collection.
+	// The scan ranges.
 	ScanRange []*string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty" type:"Repeated"`
 	// The fix status of the baseline risk. Valid values:
 	//
@@ -85,7 +92,7 @@ type DescribeImageBaselineItemListRequest struct {
 	//
 	// - **2**: pending verification
 	//
-	// - **3**: fix failed.
+	// - **3**: fix failed
 	//
 	// example:
 	//

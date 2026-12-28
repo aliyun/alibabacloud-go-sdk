@@ -47,8 +47,15 @@ type ListSupportAttackPathAssetRequest struct {
 	// example:
 	//
 	// role_escalation
-	PathType                   *string `json:"PathType,omitempty" xml:"PathType,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	PathType *string `json:"PathType,omitempty" xml:"PathType,omitempty"`
+	// The ID of the member accounts of the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The support type. Valid values:
 	//
 	// - **event**: attack path alert events

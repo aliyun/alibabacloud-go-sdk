@@ -20,16 +20,23 @@ type iDescribeAssetsScaProcessNumRequest interface {
 type DescribeAssetsScaProcessNumRequest struct {
 	// The type of the application process. Default value: java. Valid values:
 	//
-	// - **java**: Java process.
+	// - **java**: Java processes.
 	//
-	// - **php**: PHP process.
+	// - **php**: PHP processes.
 	//
 	// example:
 	//
 	// java
-	BizType                    *string `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The UUIDs of the servers.
+	BizType *string `json:"BizType,omitempty" xml:"BizType,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The list of server UUIDs.
 	//
 	// This parameter is required.
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`

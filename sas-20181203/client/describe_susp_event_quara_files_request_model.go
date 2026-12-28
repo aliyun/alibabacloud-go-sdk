@@ -56,7 +56,7 @@ type DescribeSuspEventQuaraFilesRequest struct {
 	//
 	// 11472451
 	GroupingId *int64 `json:"GroupingId,omitempty" xml:"GroupingId,omitempty"`
-	// The maximum number of entries to return on each page during paging.
+	// The maximum number of entries to return on each page during paging for a paged query.
 	//
 	// example:
 	//
@@ -68,6 +68,10 @@ type DescribeSuspEventQuaraFilesRequest struct {
 	//
 	// a31337789f64d39b2219733ec99f9af7
 	QuaraTag *string `json:"QuaraTag,omitempty" xml:"QuaraTag,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
@@ -86,9 +90,9 @@ type DescribeSuspEventQuaraFilesRequest struct {
 	//
 	// - **quaraing**: Quarantining.
 	//
-	// - **rollbackFailed**: Restore failed.
+	// - **rollbackFailed**: Restoration failed.
 	//
-	// - **rollbackDone**: Restore succeeded.
+	// - **rollbackDone**: Restoration succeeded.
 	//
 	// - **rollbacking**: Restoring.
 	//
