@@ -9,6 +9,68 @@ import (
 
 // Summary:
 //
+// 创建端到端应用
+//
+// @param tmpReq - CreateAudioAppRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateAudioAppResponse
+func (client *Client) CreateAudioAppWithContext(ctx context.Context, tmpReq *CreateAudioAppRequest, runtime *dara.RuntimeOptions) (_result *CreateAudioAppResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateAudioAppShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ModelConfig) {
+		request.ModelConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ModelConfig, dara.String("ModelConfig"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppName) {
+		query["AppName"] = request.AppName
+	}
+
+	if !dara.IsNil(request.ModelConfigShrink) {
+		query["ModelConfig"] = request.ModelConfigShrink
+	}
+
+	if !dara.IsNil(request.Prompt) {
+		query["Prompt"] = request.Prompt
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		query["WorkspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateAudioApp"),
+		Version:     dara.String("2025-09-09"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateAudioAppResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // 指令创建
 //
 // @param tmpReq - CreateCommandRequest
@@ -674,6 +736,10 @@ func (client *Client) DevicePageWithContext(ctx context.Context, request *Device
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		query["WorkspaceId"] = request.WorkspaceId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -1649,6 +1715,72 @@ func (client *Client) QueryUserProfileWithContext(ctx context.Context, request *
 		BodyType:    dara.String("json"),
 	}
 	_result = &QueryUserProfileResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 更新端到端应用和绑定信息
+//
+// @param tmpReq - UpdateAudioAppAndBindingRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAudioAppAndBindingResponse
+func (client *Client) UpdateAudioAppAndBindingWithContext(ctx context.Context, tmpReq *UpdateAudioAppAndBindingRequest, runtime *dara.RuntimeOptions) (_result *UpdateAudioAppAndBindingResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdateAudioAppAndBindingShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ModelConfig) {
+		request.ModelConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ModelConfig, dara.String("ModelConfig"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppId) {
+		query["AppId"] = request.AppId
+	}
+
+	if !dara.IsNil(request.AppName) {
+		query["AppName"] = request.AppName
+	}
+
+	if !dara.IsNil(request.ModelConfigShrink) {
+		query["ModelConfig"] = request.ModelConfigShrink
+	}
+
+	if !dara.IsNil(request.Prompt) {
+		query["Prompt"] = request.Prompt
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		query["WorkspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAudioAppAndBinding"),
+		Version:     dara.String("2025-09-09"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateAudioAppAndBindingResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

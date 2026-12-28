@@ -17,6 +17,8 @@ type iDevicePageRequest interface {
 	GetPageNumber() *int32
 	SetPageSize(v int32) *DevicePageRequest
 	GetPageSize() *int32
+	SetWorkspaceId(v string) *DevicePageRequest
+	GetWorkspaceId() *string
 }
 
 type DevicePageRequest struct {
@@ -24,6 +26,10 @@ type DevicePageRequest struct {
 	DeviceName *string `json:"DeviceName,omitempty" xml:"DeviceName,omitempty"`
 	PageNumber *int32  `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	PageSize   *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// example:
+	//
+	// llm-xxxx
+	WorkspaceId *string `json:"WorkspaceId,omitempty" xml:"WorkspaceId,omitempty"`
 }
 
 func (s DevicePageRequest) String() string {
@@ -50,6 +56,10 @@ func (s *DevicePageRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DevicePageRequest) GetWorkspaceId() *string {
+	return s.WorkspaceId
+}
+
 func (s *DevicePageRequest) SetAppId(v string) *DevicePageRequest {
 	s.AppId = &v
 	return s
@@ -67,6 +77,11 @@ func (s *DevicePageRequest) SetPageNumber(v int32) *DevicePageRequest {
 
 func (s *DevicePageRequest) SetPageSize(v int32) *DevicePageRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DevicePageRequest) SetWorkspaceId(v string) *DevicePageRequest {
+	s.WorkspaceId = &v
 	return s
 }
 

@@ -605,20 +605,33 @@ func (s *DescribeMmAppResponseBodyConversationConfig) Validate() error {
 }
 
 type DescribeMmAppResponseBodyModelConfig struct {
+	AudioModel            *string                                                `json:"AudioModel,omitempty" xml:"AudioModel,omitempty"`
+	EnableIntentRecognize *bool                                                  `json:"EnableIntentRecognize,omitempty" xml:"EnableIntentRecognize,omitempty"`
+	EnableTransition      *bool                                                  `json:"EnableTransition,omitempty" xml:"EnableTransition,omitempty"`
+	FunctionCalling       []*DescribeMmAppResponseBodyModelConfigFunctionCalling `json:"FunctionCalling,omitempty" xml:"FunctionCalling,omitempty" type:"Repeated"`
 	// example:
 	//
 	// 5
-	HistoryLimit *int32 `json:"HistoryLimit,omitempty" xml:"HistoryLimit,omitempty"`
+	HistoryLimit     *int32                                            `json:"HistoryLimit,omitempty" xml:"HistoryLimit,omitempty"`
+	IntentOnlySwitch *bool                                             `json:"IntentOnlySwitch,omitempty" xml:"IntentOnlySwitch,omitempty"`
+	Language         *string                                           `json:"Language,omitempty" xml:"Language,omitempty"`
+	McpServers       []*DescribeMmAppResponseBodyModelConfigMcpServers `json:"McpServers,omitempty" xml:"McpServers,omitempty" type:"Repeated"`
 	// example:
 	//
 	// MMH
-	ModelType     *string `json:"ModelType,omitempty" xml:"ModelType,omitempty"`
-	OpenMemory    *bool   `json:"OpenMemory,omitempty" xml:"OpenMemory,omitempty"`
-	OpenWebSearch *bool   `json:"OpenWebSearch,omitempty" xml:"OpenWebSearch,omitempty"`
+	ModelType           *string `json:"ModelType,omitempty" xml:"ModelType,omitempty"`
+	OpenFunctionCalling *bool   `json:"OpenFunctionCalling,omitempty" xml:"OpenFunctionCalling,omitempty"`
+	OpenMcp             *bool   `json:"OpenMcp,omitempty" xml:"OpenMcp,omitempty"`
+	OpenMemory          *bool   `json:"OpenMemory,omitempty" xml:"OpenMemory,omitempty"`
+	OpenWebSearch       *bool   `json:"OpenWebSearch,omitempty" xml:"OpenWebSearch,omitempty"`
+	SearchModel         *string `json:"SearchModel,omitempty" xml:"SearchModel,omitempty"`
+	SearchStrategy      *string `json:"SearchStrategy,omitempty" xml:"SearchStrategy,omitempty"`
 	// example:
 	//
 	// xxxx
-	TextModal *string `json:"TextModal,omitempty" xml:"TextModal,omitempty"`
+	TextModal        *string                                                 `json:"TextModal,omitempty" xml:"TextModal,omitempty"`
+	UserPromptParams []*DescribeMmAppResponseBodyModelConfigUserPromptParams `json:"UserPromptParams,omitempty" xml:"UserPromptParams,omitempty" type:"Repeated"`
+	UserQueryParams  []*DescribeMmAppResponseBodyModelConfigUserQueryParams  `json:"UserQueryParams,omitempty" xml:"UserQueryParams,omitempty" type:"Repeated"`
 }
 
 func (s DescribeMmAppResponseBodyModelConfig) String() string {
@@ -629,12 +642,48 @@ func (s DescribeMmAppResponseBodyModelConfig) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeMmAppResponseBodyModelConfig) GetAudioModel() *string {
+	return s.AudioModel
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) GetEnableIntentRecognize() *bool {
+	return s.EnableIntentRecognize
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) GetEnableTransition() *bool {
+	return s.EnableTransition
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) GetFunctionCalling() []*DescribeMmAppResponseBodyModelConfigFunctionCalling {
+	return s.FunctionCalling
+}
+
 func (s *DescribeMmAppResponseBodyModelConfig) GetHistoryLimit() *int32 {
 	return s.HistoryLimit
 }
 
+func (s *DescribeMmAppResponseBodyModelConfig) GetIntentOnlySwitch() *bool {
+	return s.IntentOnlySwitch
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) GetLanguage() *string {
+	return s.Language
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) GetMcpServers() []*DescribeMmAppResponseBodyModelConfigMcpServers {
+	return s.McpServers
+}
+
 func (s *DescribeMmAppResponseBodyModelConfig) GetModelType() *string {
 	return s.ModelType
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) GetOpenFunctionCalling() *bool {
+	return s.OpenFunctionCalling
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) GetOpenMcp() *bool {
+	return s.OpenMcp
 }
 
 func (s *DescribeMmAppResponseBodyModelConfig) GetOpenMemory() *bool {
@@ -645,8 +694,44 @@ func (s *DescribeMmAppResponseBodyModelConfig) GetOpenWebSearch() *bool {
 	return s.OpenWebSearch
 }
 
+func (s *DescribeMmAppResponseBodyModelConfig) GetSearchModel() *string {
+	return s.SearchModel
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) GetSearchStrategy() *string {
+	return s.SearchStrategy
+}
+
 func (s *DescribeMmAppResponseBodyModelConfig) GetTextModal() *string {
 	return s.TextModal
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) GetUserPromptParams() []*DescribeMmAppResponseBodyModelConfigUserPromptParams {
+	return s.UserPromptParams
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) GetUserQueryParams() []*DescribeMmAppResponseBodyModelConfigUserQueryParams {
+	return s.UserQueryParams
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) SetAudioModel(v string) *DescribeMmAppResponseBodyModelConfig {
+	s.AudioModel = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) SetEnableIntentRecognize(v bool) *DescribeMmAppResponseBodyModelConfig {
+	s.EnableIntentRecognize = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) SetEnableTransition(v bool) *DescribeMmAppResponseBodyModelConfig {
+	s.EnableTransition = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) SetFunctionCalling(v []*DescribeMmAppResponseBodyModelConfigFunctionCalling) *DescribeMmAppResponseBodyModelConfig {
+	s.FunctionCalling = v
+	return s
 }
 
 func (s *DescribeMmAppResponseBodyModelConfig) SetHistoryLimit(v int32) *DescribeMmAppResponseBodyModelConfig {
@@ -654,8 +739,33 @@ func (s *DescribeMmAppResponseBodyModelConfig) SetHistoryLimit(v int32) *Describ
 	return s
 }
 
+func (s *DescribeMmAppResponseBodyModelConfig) SetIntentOnlySwitch(v bool) *DescribeMmAppResponseBodyModelConfig {
+	s.IntentOnlySwitch = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) SetLanguage(v string) *DescribeMmAppResponseBodyModelConfig {
+	s.Language = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) SetMcpServers(v []*DescribeMmAppResponseBodyModelConfigMcpServers) *DescribeMmAppResponseBodyModelConfig {
+	s.McpServers = v
+	return s
+}
+
 func (s *DescribeMmAppResponseBodyModelConfig) SetModelType(v string) *DescribeMmAppResponseBodyModelConfig {
 	s.ModelType = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) SetOpenFunctionCalling(v bool) *DescribeMmAppResponseBodyModelConfig {
+	s.OpenFunctionCalling = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) SetOpenMcp(v bool) *DescribeMmAppResponseBodyModelConfig {
+	s.OpenMcp = &v
 	return s
 }
 
@@ -669,11 +779,377 @@ func (s *DescribeMmAppResponseBodyModelConfig) SetOpenWebSearch(v bool) *Describ
 	return s
 }
 
+func (s *DescribeMmAppResponseBodyModelConfig) SetSearchModel(v string) *DescribeMmAppResponseBodyModelConfig {
+	s.SearchModel = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) SetSearchStrategy(v string) *DescribeMmAppResponseBodyModelConfig {
+	s.SearchStrategy = &v
+	return s
+}
+
 func (s *DescribeMmAppResponseBodyModelConfig) SetTextModal(v string) *DescribeMmAppResponseBodyModelConfig {
 	s.TextModal = &v
 	return s
 }
 
+func (s *DescribeMmAppResponseBodyModelConfig) SetUserPromptParams(v []*DescribeMmAppResponseBodyModelConfigUserPromptParams) *DescribeMmAppResponseBodyModelConfig {
+	s.UserPromptParams = v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfig) SetUserQueryParams(v []*DescribeMmAppResponseBodyModelConfigUserQueryParams) *DescribeMmAppResponseBodyModelConfig {
+	s.UserQueryParams = v
+	return s
+}
+
 func (s *DescribeMmAppResponseBodyModelConfig) Validate() error {
+	if s.FunctionCalling != nil {
+		for _, item := range s.FunctionCalling {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.McpServers != nil {
+		for _, item := range s.McpServers {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.UserPromptParams != nil {
+		for _, item := range s.UserPromptParams {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.UserQueryParams != nil {
+		for _, item := range s.UserQueryParams {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type DescribeMmAppResponseBodyModelConfigFunctionCalling struct {
+	Function *DescribeMmAppResponseBodyModelConfigFunctionCallingFunction `json:"Function,omitempty" xml:"Function,omitempty" type:"Struct"`
+	Type     *string                                                      `json:"Type,omitempty" xml:"Type,omitempty"`
+}
+
+func (s DescribeMmAppResponseBodyModelConfigFunctionCalling) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeMmAppResponseBodyModelConfigFunctionCalling) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCalling) GetFunction() *DescribeMmAppResponseBodyModelConfigFunctionCallingFunction {
+	return s.Function
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCalling) GetType() *string {
+	return s.Type
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCalling) SetFunction(v *DescribeMmAppResponseBodyModelConfigFunctionCallingFunction) *DescribeMmAppResponseBodyModelConfigFunctionCalling {
+	s.Function = v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCalling) SetType(v string) *DescribeMmAppResponseBodyModelConfigFunctionCalling {
+	s.Type = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCalling) Validate() error {
+	if s.Function != nil {
+		if err := s.Function.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type DescribeMmAppResponseBodyModelConfigFunctionCallingFunction struct {
+	Description *string                                                                `json:"Description,omitempty" xml:"Description,omitempty"`
+	Name        *string                                                                `json:"Name,omitempty" xml:"Name,omitempty"`
+	Parameters  *DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters `json:"Parameters,omitempty" xml:"Parameters,omitempty" type:"Struct"`
+}
+
+func (s DescribeMmAppResponseBodyModelConfigFunctionCallingFunction) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeMmAppResponseBodyModelConfigFunctionCallingFunction) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCallingFunction) GetDescription() *string {
+	return s.Description
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCallingFunction) GetName() *string {
+	return s.Name
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCallingFunction) GetParameters() *DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters {
+	return s.Parameters
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCallingFunction) SetDescription(v string) *DescribeMmAppResponseBodyModelConfigFunctionCallingFunction {
+	s.Description = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCallingFunction) SetName(v string) *DescribeMmAppResponseBodyModelConfigFunctionCallingFunction {
+	s.Name = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCallingFunction) SetParameters(v *DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters) *DescribeMmAppResponseBodyModelConfigFunctionCallingFunction {
+	s.Parameters = v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCallingFunction) Validate() error {
+	if s.Parameters != nil {
+		if err := s.Parameters.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters struct {
+	Properties map[string]*ModelConfigFunctionCallingFunctionParametersPropertiesValue `json:"Properties,omitempty" xml:"Properties,omitempty"`
+	Required   []*string                                                               `json:"Required,omitempty" xml:"Required,omitempty" type:"Repeated"`
+	Type       *string                                                                 `json:"Type,omitempty" xml:"Type,omitempty"`
+}
+
+func (s DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters) GetProperties() map[string]*ModelConfigFunctionCallingFunctionParametersPropertiesValue {
+	return s.Properties
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters) GetRequired() []*string {
+	return s.Required
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters) GetType() *string {
+	return s.Type
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters) SetProperties(v map[string]*ModelConfigFunctionCallingFunctionParametersPropertiesValue) *DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters {
+	s.Properties = v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters) SetRequired(v []*string) *DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters {
+	s.Required = v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters) SetType(v string) *DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters {
+	s.Type = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeMmAppResponseBodyModelConfigMcpServers struct {
+	AllowedTools  []*string          `json:"AllowedTools,omitempty" xml:"AllowedTools,omitempty" type:"Repeated"`
+	Authorization *string            `json:"Authorization,omitempty" xml:"Authorization,omitempty"`
+	Headers       map[string]*string `json:"Headers,omitempty" xml:"Headers,omitempty"`
+	ServerLabel   *string            `json:"ServerLabel,omitempty" xml:"ServerLabel,omitempty"`
+	ServerUrl     *string            `json:"ServerUrl,omitempty" xml:"ServerUrl,omitempty"`
+}
+
+func (s DescribeMmAppResponseBodyModelConfigMcpServers) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeMmAppResponseBodyModelConfigMcpServers) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigMcpServers) GetAllowedTools() []*string {
+	return s.AllowedTools
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigMcpServers) GetAuthorization() *string {
+	return s.Authorization
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigMcpServers) GetHeaders() map[string]*string {
+	return s.Headers
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigMcpServers) GetServerLabel() *string {
+	return s.ServerLabel
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigMcpServers) GetServerUrl() *string {
+	return s.ServerUrl
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigMcpServers) SetAllowedTools(v []*string) *DescribeMmAppResponseBodyModelConfigMcpServers {
+	s.AllowedTools = v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigMcpServers) SetAuthorization(v string) *DescribeMmAppResponseBodyModelConfigMcpServers {
+	s.Authorization = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigMcpServers) SetHeaders(v map[string]*string) *DescribeMmAppResponseBodyModelConfigMcpServers {
+	s.Headers = v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigMcpServers) SetServerLabel(v string) *DescribeMmAppResponseBodyModelConfigMcpServers {
+	s.ServerLabel = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigMcpServers) SetServerUrl(v string) *DescribeMmAppResponseBodyModelConfigMcpServers {
+	s.ServerUrl = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigMcpServers) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeMmAppResponseBodyModelConfigUserPromptParams struct {
+	DefaultValue *string `json:"DefaultValue,omitempty" xml:"DefaultValue,omitempty"`
+	Description  *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	Name         *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	Type         *string `json:"Type,omitempty" xml:"Type,omitempty"`
+}
+
+func (s DescribeMmAppResponseBodyModelConfigUserPromptParams) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeMmAppResponseBodyModelConfigUserPromptParams) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserPromptParams) GetDefaultValue() *string {
+	return s.DefaultValue
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserPromptParams) GetDescription() *string {
+	return s.Description
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserPromptParams) GetName() *string {
+	return s.Name
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserPromptParams) GetType() *string {
+	return s.Type
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserPromptParams) SetDefaultValue(v string) *DescribeMmAppResponseBodyModelConfigUserPromptParams {
+	s.DefaultValue = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserPromptParams) SetDescription(v string) *DescribeMmAppResponseBodyModelConfigUserPromptParams {
+	s.Description = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserPromptParams) SetName(v string) *DescribeMmAppResponseBodyModelConfigUserPromptParams {
+	s.Name = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserPromptParams) SetType(v string) *DescribeMmAppResponseBodyModelConfigUserPromptParams {
+	s.Type = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserPromptParams) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeMmAppResponseBodyModelConfigUserQueryParams struct {
+	DefaultValue *string `json:"DefaultValue,omitempty" xml:"DefaultValue,omitempty"`
+	Description  *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	Name         *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	Type         *string `json:"Type,omitempty" xml:"Type,omitempty"`
+}
+
+func (s DescribeMmAppResponseBodyModelConfigUserQueryParams) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeMmAppResponseBodyModelConfigUserQueryParams) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserQueryParams) GetDefaultValue() *string {
+	return s.DefaultValue
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserQueryParams) GetDescription() *string {
+	return s.Description
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserQueryParams) GetName() *string {
+	return s.Name
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserQueryParams) GetType() *string {
+	return s.Type
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserQueryParams) SetDefaultValue(v string) *DescribeMmAppResponseBodyModelConfigUserQueryParams {
+	s.DefaultValue = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserQueryParams) SetDescription(v string) *DescribeMmAppResponseBodyModelConfigUserQueryParams {
+	s.Description = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserQueryParams) SetName(v string) *DescribeMmAppResponseBodyModelConfigUserQueryParams {
+	s.Name = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserQueryParams) SetType(v string) *DescribeMmAppResponseBodyModelConfigUserQueryParams {
+	s.Type = &v
+	return s
+}
+
+func (s *DescribeMmAppResponseBodyModelConfigUserQueryParams) Validate() error {
 	return dara.Validate(s)
 }
