@@ -20,15 +20,22 @@ type iSendRcsMessageRequest interface {
 }
 
 type SendRcsMessageRequest struct {
+	// The RCS agent ID used to send the message. Specify the platform agent ID under the current account. The ID must be exactly 20 Unicode code points in length and cannot consist entirely of whitespace characters. Do not specify the ID assigned by the supplier.
+	//
 	// example:
 	//
-	// demo-agent
-	AgentId *string                       `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
+	// RCSAGENT000000000001
+	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
+	// The message content. You must specify the Type parameter and the corresponding content. If you use an SDK, pass the content object. If you construct an RPC request, serialize the content into a UTF-8 JSON string and encode it once according to the signature rules. The maximum size of the content after platform conversion is 250,000 bytes, which includes buttons, links, and escape characters, but excludes the media files themselves and the Extra parameter.
 	Content *SendRcsMessageRequestContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Struct"`
+	// The custom business string, such as an order ID or transaction ID, up to 256 Unicode code points. The downstream status receipt returns this value as-is in the root-level extra field. Do not use it to deduplicate send requests.
+	//
 	// example:
 	//
 	// APPT-001
 	Extra *string `json:"Extra,omitempty" xml:"Extra,omitempty"`
+	// The international mobile phone number of the recipient. Specify the country or region code and the mobile phone number. The number must contain 2 to 15 digits, cannot start with 0, and can be prefixed with a plus sign (+). Do not include spaces, hyphens, parentheses, or the 00 prefix. Mobile phone numbers in the Chinese mainland (+86) are not supported.
+	//
 	// example:
 	//
 	// +12025550123
@@ -89,13 +96,20 @@ func (s *SendRcsMessageRequest) Validate() error {
 }
 
 type SendRcsMessageRequestContent struct {
-	Media       *SendRcsMessageRequestContentMedia         `json:"Media,omitempty" xml:"Media,omitempty" type:"Struct"`
-	RichCard    *SendRcsMessageRequestContentRichCard      `json:"RichCard,omitempty" xml:"RichCard,omitempty" type:"Struct"`
+	// The image or video of the standalone media message. This parameter is required when Type is set to MEDIA. Specify the ContentInfo parameter and omit the Height parameter.
+	Media *SendRcsMessageRequestContentMedia `json:"Media,omitempty" xml:"Media,omitempty" type:"Struct"`
+	// The rich media card. If Type is CARD, specify only StandaloneCard. If Type is CAROUSEL, specify only CarouselCard.
+	RichCard *SendRcsMessageRequestContentRichCard `json:"RichCard,omitempty" xml:"RichCard,omitempty" type:"Struct"`
+	// The list of message-level suggestions. A maximum of 11 suggestions are supported and displayed in the array order. For each item, select either a suggested reply or an action button.
 	Suggestions []*SendRcsMessageRequestContentSuggestions `json:"Suggestions,omitempty" xml:"Suggestions,omitempty" type:"Repeated"`
+	// The body of the text message. This parameter is required when Type is set to TEXT. The body can contain up to 3,072 characters and cannot consist entirely of whitespace characters.
+	//
 	// example:
 	//
-	// 您的预约时间为明天上午10点，请确认是否到店。
+	// Your appointment is scheduled for 10:00 AM tomorrow. Please confirm whether you will visit the store
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
+	// The message type. This parameter is required and case-sensitive. TEXT indicates a text message. Specify the Text parameter. MEDIA indicates a standalone media message. Specify the Media parameter. CARD indicates a standalone card. Specify the RichCard.StandaloneCard parameter. CAROUSEL indicates a carousel card. Specify the RichCard.CarouselCard parameter. Specify only the content that corresponds to the message type.
+	//
 	// example:
 	//
 	// TEXT
@@ -179,8 +193,14 @@ func (s *SendRcsMessageRequestContent) Validate() error {
 }
 
 type SendRcsMessageRequestContentMedia struct {
+	// The media file information. Provide the URL of the original file. You can also provide the URL of the thumbnail.
 	ContentInfo *SendRcsMessageRequestContentMediaContentInfo `json:"ContentInfo,omitempty" xml:"ContentInfo,omitempty" type:"Struct"`
-	Height      *string                                       `json:"Height,omitempty" xml:"Height,omitempty"`
+	// The media height applies only to media in cards. Omit this field when you send a standalone media message. Do not pass the card height example to this field.
+	//
+	// example:
+	//
+	// MEDIUM
+	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
 }
 
 func (s SendRcsMessageRequestContentMedia) String() string {
@@ -219,10 +239,14 @@ func (s *SendRcsMessageRequestContentMedia) Validate() error {
 }
 
 type SendRcsMessageRequestContentMediaContentInfo struct {
+	// The public HTTPS URL of the media file. This parameter is required. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.
+	//
 	// example:
 	//
 	// https://example.com/media/appointment.jpg
 	FileUrl *string `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
+	// The public HTTPS URL of the thumbnail. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.
+	//
 	// example:
 	//
 	// https://example.com/media/appointment-thumb.jpg
@@ -260,7 +284,9 @@ func (s *SendRcsMessageRequestContentMediaContentInfo) Validate() error {
 }
 
 type SendRcsMessageRequestContentRichCard struct {
-	CarouselCard   *SendRcsMessageRequestContentRichCardCarouselCard   `json:"CarouselCard,omitempty" xml:"CarouselCard,omitempty" type:"Struct"`
+	// The carousel card. When sending a carousel message, specify the card width in CardWidth and the list of cards in CardContents.
+	CarouselCard *SendRcsMessageRequestContentRichCardCarouselCard `json:"CarouselCard,omitempty" xml:"CarouselCard,omitempty" type:"Struct"`
+	// The standalone card. When sending a standalone card, specify the card orientation in CardOrientation and the card content in CardContent.
 	StandaloneCard *SendRcsMessageRequestContentRichCardStandaloneCard `json:"StandaloneCard,omitempty" xml:"StandaloneCard,omitempty" type:"Struct"`
 }
 
@@ -305,7 +331,10 @@ func (s *SendRcsMessageRequestContentRichCard) Validate() error {
 }
 
 type SendRcsMessageRequestContentRichCardCarouselCard struct {
+	// The list of cards arranged in display order, containing 2 to 10 cards. Each card must include at least a title or media.
 	CardContents []*SendRcsMessageRequestContentRichCardCarouselCardCardContents `json:"CardContents,omitempty" xml:"CardContents,omitempty" type:"Repeated"`
+	// The width of all cards in the carousel. A value of SMALL indicates narrow cards, and MEDIUM indicates medium-width cards. For narrow cards, the media height cannot be set to TALL.
+	//
 	// example:
 	//
 	// MEDIUM
@@ -352,15 +381,21 @@ func (s *SendRcsMessageRequestContentRichCardCarouselCard) Validate() error {
 }
 
 type SendRcsMessageRequestContentRichCardCarouselCardCardContents struct {
+	// The descriptive text of the card, such as appointment notes. Maximum of 2,000 characters.
+	//
 	// example:
 	//
-	// 请提前十分钟到店。
-	Description *string                                                                    `json:"Description,omitempty" xml:"Description,omitempty"`
-	Media       *SendRcsMessageRequestContentRichCardCarouselCardCardContentsMedia         `json:"Media,omitempty" xml:"Media,omitempty" type:"Struct"`
+	// Please arrive at the store 10 minutes in advance
+	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The image or video displayed in the card. When using media, specify both ContentInfo and Height.
+	Media *SendRcsMessageRequestContentRichCardCarouselCardCardContentsMedia `json:"Media,omitempty" xml:"Media,omitempty" type:"Struct"`
+	// The list of suggestions for the current card. Each card supports up to 4 suggestions, which are counted separately from message-level suggestions. For each item, select a suggested reply or an action button.
 	Suggestions []*SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestions `json:"Suggestions,omitempty" xml:"Suggestions,omitempty" type:"Repeated"`
+	// The title of the card. Maximum of 200 characters. You must specify at least the title or media.
+	//
 	// example:
 	//
-	// 预约提醒
+	// Appointment reminder
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 
@@ -427,7 +462,10 @@ func (s *SendRcsMessageRequestContentRichCardCarouselCardCardContents) Validate(
 }
 
 type SendRcsMessageRequestContentRichCardCarouselCardCardContentsMedia struct {
+	// The media file information. Provide the URL of the original file. You can also provide the URL of the thumbnail.
 	ContentInfo *SendRcsMessageRequestContentRichCardCarouselCardCardContentsMediaContentInfo `json:"ContentInfo,omitempty" xml:"ContentInfo,omitempty" type:"Struct"`
+	// The height of the media in the card. This parameter is required when media is used. Valid values: SHORT, MEDIUM, and TALL. If CardWidth is set to SMALL, only SHORT and MEDIUM are supported.
+	//
 	// example:
 	//
 	// MEDIUM
@@ -470,10 +508,14 @@ func (s *SendRcsMessageRequestContentRichCardCarouselCardCardContentsMedia) Vali
 }
 
 type SendRcsMessageRequestContentRichCardCarouselCardCardContentsMediaContentInfo struct {
+	// The public HTTPS URL of the media file. This parameter is required. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.
+	//
 	// example:
 	//
 	// https://example.com/media/appointment.jpg
 	FileUrl *string `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
+	// The public HTTPS URL of the thumbnail. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.
+	//
 	// example:
 	//
 	// https://example.com/media/appointment-thumb.jpg
@@ -511,9 +553,16 @@ func (s *SendRcsMessageRequestContentRichCardCarouselCardCardContentsMediaConten
 }
 
 type SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestions struct {
-	Action            *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsAction `json:"Action,omitempty" xml:"Action,omitempty" type:"Struct"`
-	Reply             *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsReply  `json:"Reply,omitempty" xml:"Reply,omitempty" type:"Struct"`
-	SuggestionDisplay *string                                                                        `json:"SuggestionDisplay,omitempty" xml:"SuggestionDisplay,omitempty"`
+	// The action button. This parameter and the Reply parameter are mutually exclusive. Specify the Text and PostbackData parameters, and then select an action from opening a URL, dialing a number, viewing a location, sharing a location, or creating a calendar event.
+	Action *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsAction `json:"Action,omitempty" xml:"Action,omitempty" type:"Struct"`
+	// The suggested reply. This parameter and the Action parameter are mutually exclusive. Specify the Text parameter for the reply text that the user can select, and the PostbackData parameter used to identify the option.
+	Reply *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsReply `json:"Reply,omitempty" xml:"Reply,omitempty" type:"Struct"`
+	// Persistent display applies only to message-level suggestions for text messages. For in-card suggestions, omit this field and do not pass PERSISTENT.
+	//
+	// example:
+	//
+	// PERSISTENT
+	SuggestionDisplay *string `json:"SuggestionDisplay,omitempty" xml:"SuggestionDisplay,omitempty"`
 }
 
 func (s SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestions) String() string {
@@ -566,22 +615,37 @@ func (s *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestions
 }
 
 type SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsAction struct {
+	// Invites the user to create a calendar event. Specify the event title, start time, and end time. You can also add a description.
 	CreateCalendarEventAction *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionCreateCalendarEventAction `json:"CreateCalendarEventAction,omitempty" xml:"CreateCalendarEventAction,omitempty" type:"Struct"`
-	DialAction                *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionDialAction                `json:"DialAction,omitempty" xml:"DialAction,omitempty" type:"Struct"`
+	// Opens the dialer interface. If you select this action, specify the target number in the PhoneNumber parameter.
+	DialAction *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionDialAction `json:"DialAction,omitempty" xml:"DialAction,omitempty" type:"Struct"`
+	// The fallback HTTPS URL that is opened when the terminal cannot perform the specified action. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.
+	//
 	// example:
 	//
 	// https://example.com/appointments/APPT-001
-	FallbackUrl   *string                                                                                     `json:"FallbackUrl,omitempty" xml:"FallbackUrl,omitempty"`
+	FallbackUrl *string `json:"FallbackUrl,omitempty" xml:"FallbackUrl,omitempty"`
+	// Opens the specified web page. Specify the Url parameter. You can use the Application parameter to specify how the URL is opened.
 	OpenUrlAction *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionOpenUrlAction `json:"OpenUrlAction,omitempty" xml:"OpenUrlAction,omitempty" type:"Struct"`
+	// The business data returned when the user clicks the action button. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.
+	//
 	// example:
 	//
 	// dmlldw==
-	PostbackData        *string                `json:"PostbackData,omitempty" xml:"PostbackData,omitempty"`
-	ShareLocationAction map[string]interface{} `json:"ShareLocationAction,omitempty" xml:"ShareLocationAction,omitempty"`
+	PostbackData *string `json:"PostbackData,omitempty" xml:"PostbackData,omitempty"`
+	// Invites the user to share the current location. If you select this action, pass an empty object {}. The user decides whether to share the location.
+	//
 	// example:
 	//
-	// 查看预约
-	Text               *string                                                                                          `json:"Text,omitempty" xml:"Text,omitempty"`
+	// {}
+	ShareLocationAction map[string]interface{} `json:"ShareLocationAction,omitempty" xml:"ShareLocationAction,omitempty"`
+	// The text displayed on the action button, such as view appointment. This parameter is required when you set an action. The text can contain up to 25 characters.
+	//
+	// example:
+	//
+	// View appointment
+	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
+	// Opens a map to view the specified location. Specify the latitude and longitude by using LatLong, or search for a place by using Query. You can specify only one of them.
 	ViewLocationAction *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionViewLocationAction `json:"ViewLocationAction,omitempty" xml:"ViewLocationAction,omitempty" type:"Struct"`
 }
 
@@ -690,21 +754,29 @@ func (s *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestions
 }
 
 type SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionCreateCalendarEventAction struct {
+	// The supplementary description of the calendar event, such as notes for visiting the store. The description can contain up to 500 characters.
+	//
 	// example:
 	//
-	// 请提前十分钟到店。
+	// Please arrive at the store 10 minutes in advance
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The end time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. The end time must be later than the start time.
+	//
 	// example:
 	//
 	// 1796094000000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The start time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Convert the time to a timestamp based on the time zone of the appointment location.
+	//
 	// example:
 	//
 	// 1796090400000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+	// The title of the calendar event, such as store appointment. This parameter is required when you create a calendar event. The title can contain up to 100 characters.
+	//
 	// example:
 	//
-	// 到店预约
+	// Store appointment
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 
@@ -757,6 +829,8 @@ func (s *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestions
 }
 
 type SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionDialAction struct {
+	// The phone number used by the dial button. The number can contain only digits, plus signs (+), asterisks (*), and number signs (#). You can specify a short code supported by the service.
+	//
 	// example:
 	//
 	// +12025550124
@@ -785,18 +859,26 @@ func (s *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestions
 }
 
 type SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionOpenUrlAction struct {
+	// The method used to open the link. BROWSER indicates that a browser is used. WEBVIEW indicates that an in-app web page is used. If you select WEBVIEW, you must also specify WebviewViewMode.
+	//
 	// example:
 	//
 	// WEBVIEW
 	Application *string `json:"Application,omitempty" xml:"Application,omitempty"`
+	// The description of the in-app web page. You can specify this parameter only when Application is set to WEBVIEW. The description can contain up to 2,048 characters.
+	//
 	// example:
 	//
-	// 预约详情
+	// Appointment details
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The HTTP or HTTPS URL that is opened after the user clicks the button. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.
+	//
 	// example:
 	//
 	// https://example.com/appointments/APPT-001
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
+	// The display mode of the in-app web page. This parameter is required when Application is set to WEBVIEW. Valid values: FULL (full screen), HALF (half screen), and TALL (tall screen). Omit this parameter if a browser is used.
+	//
 	// example:
 	//
 	// HALF
@@ -852,11 +934,16 @@ func (s *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestions
 }
 
 type SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionViewLocationAction struct {
+	// The name of the place displayed on the map marker, such as the store name. The label can contain up to 2,048 characters.
+	//
 	// example:
 	//
-	// 示例门店
-	Label   *string                                                                                                 `json:"Label,omitempty" xml:"Label,omitempty"`
+	// Sample store
+	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
+	// The latitude and longitude of the destination. Specify both Latitude and Longitude. If you use coordinates, omit the Query parameter.
 	LatLong *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionViewLocationActionLatLong `json:"LatLong,omitempty" xml:"LatLong,omitempty" type:"Struct"`
+	// The map search keyword, such as a place name or a detailed address. The keyword can contain up to 2,048 characters. This parameter and the LatLong parameter are mutually exclusive.
+	//
 	// example:
 	//
 	// Marina Bay, Singapore
@@ -908,10 +995,14 @@ func (s *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestions
 }
 
 type SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionViewLocationActionLatLong struct {
+	// The latitude of the destination, in degrees. Valid values: -90 to 90. A positive value indicates north latitude, and a negative value indicates south latitude.
+	//
 	// example:
 	//
 	// 1.2868
 	Latitude *float64 `json:"Latitude,omitempty" xml:"Latitude,omitempty"`
+	// The longitude of the destination, in degrees. Valid values: -180 to 180. A positive value indicates east longitude, and a negative value indicates west longitude.
+	//
 	// example:
 	//
 	// 103.8545
@@ -949,13 +1040,17 @@ func (s *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestions
 }
 
 type SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsReply struct {
+	// The business data returned when the user selects the suggested reply. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.
+	//
 	// example:
 	//
 	// Y29uZmlybQ==
 	PostbackData *string `json:"PostbackData,omitempty" xml:"PostbackData,omitempty"`
+	// The display text of the suggested reply, such as confirm store visit. This parameter is required when you set a suggested reply. The text can contain up to 25 characters.
+	//
 	// example:
 	//
-	// 确认到店
+	// Confirm store visit
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 
@@ -990,11 +1085,16 @@ func (s *SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestions
 }
 
 type SendRcsMessageRequestContentRichCardStandaloneCard struct {
+	// The content of the standalone card. You must provide at least a title or media. You can also add a description and in-card suggestions.
 	CardContent *SendRcsMessageRequestContentRichCardStandaloneCardCardContent `json:"CardContent,omitempty" xml:"CardContent,omitempty" type:"Struct"`
+	// The layout of the standalone card. HORIZONTAL indicates a horizontal layout. You must specify ThumbnailImageAlignment, and the card cannot contain only media. VERTICAL indicates a vertical layout. Omit ThumbnailImageAlignment.
+	//
 	// example:
 	//
 	// HORIZONTAL
 	CardOrientation *string `json:"CardOrientation,omitempty" xml:"CardOrientation,omitempty"`
+	// The thumbnail alignment for horizontal cards. LEFT indicates left-aligned, and RIGHT indicates right-aligned. This parameter is required only when CardOrientation is set to HORIZONTAL. Omit this parameter for vertical layouts.
+	//
 	// example:
 	//
 	// LEFT
@@ -1046,15 +1146,21 @@ func (s *SendRcsMessageRequestContentRichCardStandaloneCard) Validate() error {
 }
 
 type SendRcsMessageRequestContentRichCardStandaloneCardCardContent struct {
+	// The descriptive text of the card, such as appointment notes. Maximum of 2,000 characters.
+	//
 	// example:
 	//
-	// 请提前十分钟到店。
-	Description *string                                                                     `json:"Description,omitempty" xml:"Description,omitempty"`
-	Media       *SendRcsMessageRequestContentRichCardStandaloneCardCardContentMedia         `json:"Media,omitempty" xml:"Media,omitempty" type:"Struct"`
+	// Please arrive at the store 10 minutes in advance
+	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The image or video displayed in the card. When using media, specify both ContentInfo and Height.
+	Media *SendRcsMessageRequestContentRichCardStandaloneCardCardContentMedia `json:"Media,omitempty" xml:"Media,omitempty" type:"Struct"`
+	// The list of suggestions for the current card. Each card supports up to 4 suggestions, which are counted separately from message-level suggestions. For each item, select a suggested reply or an action button.
 	Suggestions []*SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestions `json:"Suggestions,omitempty" xml:"Suggestions,omitempty" type:"Repeated"`
+	// The title of the card. Maximum of 200 characters. You must specify at least the title or media.
+	//
 	// example:
 	//
-	// 预约提醒
+	// Appointment reminder
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 
@@ -1121,7 +1227,10 @@ func (s *SendRcsMessageRequestContentRichCardStandaloneCardCardContent) Validate
 }
 
 type SendRcsMessageRequestContentRichCardStandaloneCardCardContentMedia struct {
+	// The media file information. Provide the URL of the original file. You can also provide the URL of the thumbnail.
 	ContentInfo *SendRcsMessageRequestContentRichCardStandaloneCardCardContentMediaContentInfo `json:"ContentInfo,omitempty" xml:"ContentInfo,omitempty" type:"Struct"`
+	// The height of the media in the card. This parameter is required when media is used. Valid values: SHORT (short), MEDIUM (medium), and TALL (tall).
+	//
 	// example:
 	//
 	// MEDIUM
@@ -1164,10 +1273,14 @@ func (s *SendRcsMessageRequestContentRichCardStandaloneCardCardContentMedia) Val
 }
 
 type SendRcsMessageRequestContentRichCardStandaloneCardCardContentMediaContentInfo struct {
+	// The public HTTPS URL of the media file. This parameter is required. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.
+	//
 	// example:
 	//
 	// https://example.com/media/appointment.jpg
 	FileUrl *string `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
+	// The public HTTPS URL of the thumbnail. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.
+	//
 	// example:
 	//
 	// https://example.com/media/appointment-thumb.jpg
@@ -1205,9 +1318,16 @@ func (s *SendRcsMessageRequestContentRichCardStandaloneCardCardContentMediaConte
 }
 
 type SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestions struct {
-	Action            *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsAction `json:"Action,omitempty" xml:"Action,omitempty" type:"Struct"`
-	Reply             *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsReply  `json:"Reply,omitempty" xml:"Reply,omitempty" type:"Struct"`
-	SuggestionDisplay *string                                                                         `json:"SuggestionDisplay,omitempty" xml:"SuggestionDisplay,omitempty"`
+	// The action button. This parameter and the Reply parameter are mutually exclusive. Specify the Text and PostbackData parameters, and then select an action from opening a URL, dialing a number, viewing a location, sharing a location, or creating a calendar event.
+	Action *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsAction `json:"Action,omitempty" xml:"Action,omitempty" type:"Struct"`
+	// The suggested reply. This parameter and the Action parameter are mutually exclusive. Specify the Text parameter for the reply text that the user can select, and the PostbackData parameter used to identify the option.
+	Reply *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsReply `json:"Reply,omitempty" xml:"Reply,omitempty" type:"Struct"`
+	// Persistent display applies only to message-level suggestions for text messages. For in-card suggestions, omit this field and do not pass PERSISTENT.
+	//
+	// example:
+	//
+	// PERSISTENT
+	SuggestionDisplay *string `json:"SuggestionDisplay,omitempty" xml:"SuggestionDisplay,omitempty"`
 }
 
 func (s SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestions) String() string {
@@ -1260,22 +1380,37 @@ func (s *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestion
 }
 
 type SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsAction struct {
+	// Invites the user to create a calendar event. Specify the event title, start time, and end time. You can also add a description.
 	CreateCalendarEventAction *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionCreateCalendarEventAction `json:"CreateCalendarEventAction,omitempty" xml:"CreateCalendarEventAction,omitempty" type:"Struct"`
-	DialAction                *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionDialAction                `json:"DialAction,omitempty" xml:"DialAction,omitempty" type:"Struct"`
+	// Opens the dialer interface. If you select this action, specify the target number in the PhoneNumber parameter.
+	DialAction *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionDialAction `json:"DialAction,omitempty" xml:"DialAction,omitempty" type:"Struct"`
+	// The fallback HTTPS URL that is opened when the terminal cannot perform the specified action. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.
+	//
 	// example:
 	//
 	// https://example.com/appointments/APPT-001
-	FallbackUrl   *string                                                                                      `json:"FallbackUrl,omitempty" xml:"FallbackUrl,omitempty"`
+	FallbackUrl *string `json:"FallbackUrl,omitempty" xml:"FallbackUrl,omitempty"`
+	// Opens the specified web page. Specify the Url parameter. You can use the Application parameter to specify how the URL is opened.
 	OpenUrlAction *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionOpenUrlAction `json:"OpenUrlAction,omitempty" xml:"OpenUrlAction,omitempty" type:"Struct"`
+	// The business data returned when the user clicks the action button. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.
+	//
 	// example:
 	//
 	// dmlldw==
-	PostbackData        *string                `json:"PostbackData,omitempty" xml:"PostbackData,omitempty"`
-	ShareLocationAction map[string]interface{} `json:"ShareLocationAction,omitempty" xml:"ShareLocationAction,omitempty"`
+	PostbackData *string `json:"PostbackData,omitempty" xml:"PostbackData,omitempty"`
+	// Invites the user to share the current location. If you select this action, pass an empty object {}. The user decides whether to share the location.
+	//
 	// example:
 	//
-	// 查看预约
-	Text               *string                                                                                           `json:"Text,omitempty" xml:"Text,omitempty"`
+	// {}
+	ShareLocationAction map[string]interface{} `json:"ShareLocationAction,omitempty" xml:"ShareLocationAction,omitempty"`
+	// The text displayed on the action button, such as view appointment. This parameter is required when you set an action. The text can contain up to 25 characters.
+	//
+	// example:
+	//
+	// View appointment
+	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
+	// Opens a map to view the specified location. Specify the latitude and longitude by using LatLong, or search for a place by using Query. You can specify only one of them.
 	ViewLocationAction *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionViewLocationAction `json:"ViewLocationAction,omitempty" xml:"ViewLocationAction,omitempty" type:"Struct"`
 }
 
@@ -1384,21 +1519,29 @@ func (s *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestion
 }
 
 type SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionCreateCalendarEventAction struct {
+	// The supplementary description of the calendar event, such as notes for visiting the store. The description can contain up to 500 characters.
+	//
 	// example:
 	//
-	// 请提前十分钟到店。
+	// Please arrive at the store 10 minutes in advance
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The end time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. The end time must be later than the start time.
+	//
 	// example:
 	//
 	// 1796094000000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The start time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Convert the time to a timestamp based on the time zone of the appointment location.
+	//
 	// example:
 	//
 	// 1796090400000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+	// The title of the calendar event, such as store appointment. This parameter is required when you create a calendar event. The title can contain up to 100 characters.
+	//
 	// example:
 	//
-	// 到店预约
+	// Store appointment
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 
@@ -1451,6 +1594,8 @@ func (s *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestion
 }
 
 type SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionDialAction struct {
+	// The phone number used by the dial button. The number can contain only digits, plus signs (+), asterisks (*), and number signs (#). You can specify a short code supported by the service.
+	//
 	// example:
 	//
 	// +12025550124
@@ -1479,18 +1624,26 @@ func (s *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestion
 }
 
 type SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionOpenUrlAction struct {
+	// The method used to open the link. BROWSER indicates that a browser is used. WEBVIEW indicates that an in-app web page is used. If you select WEBVIEW, you must also specify WebviewViewMode.
+	//
 	// example:
 	//
 	// WEBVIEW
 	Application *string `json:"Application,omitempty" xml:"Application,omitempty"`
+	// The description of the in-app web page. You can specify this parameter only when Application is set to WEBVIEW. The description can contain up to 2,048 characters.
+	//
 	// example:
 	//
-	// 预约详情
+	// Appointment details
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The HTTP or HTTPS URL that is opened after the user clicks the button. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.
+	//
 	// example:
 	//
 	// https://example.com/appointments/APPT-001
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
+	// The display mode of the in-app web page. This parameter is required when Application is set to WEBVIEW. Valid values: FULL (full screen), HALF (half screen), and TALL (tall screen). Omit this parameter if a browser is used.
+	//
 	// example:
 	//
 	// HALF
@@ -1546,11 +1699,16 @@ func (s *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestion
 }
 
 type SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionViewLocationAction struct {
+	// The name of the place displayed on the map marker, such as the store name. The label can contain up to 2,048 characters.
+	//
 	// example:
 	//
-	// 示例门店
-	Label   *string                                                                                                  `json:"Label,omitempty" xml:"Label,omitempty"`
+	// Sample store
+	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
+	// The latitude and longitude of the destination. Specify both Latitude and Longitude. If you use coordinates, omit the Query parameter.
 	LatLong *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionViewLocationActionLatLong `json:"LatLong,omitempty" xml:"LatLong,omitempty" type:"Struct"`
+	// The map search keyword, such as a place name or a detailed address. The keyword can contain up to 2,048 characters. This parameter and the LatLong parameter are mutually exclusive.
+	//
 	// example:
 	//
 	// Marina Bay, Singapore
@@ -1602,10 +1760,14 @@ func (s *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestion
 }
 
 type SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionViewLocationActionLatLong struct {
+	// The latitude of the destination, in degrees. Valid values: -90 to 90. A positive value indicates north latitude, and a negative value indicates south latitude.
+	//
 	// example:
 	//
 	// 1.2868
 	Latitude *float64 `json:"Latitude,omitempty" xml:"Latitude,omitempty"`
+	// The longitude of the destination, in degrees. Valid values: -180 to 180. A positive value indicates east longitude, and a negative value indicates west longitude.
+	//
 	// example:
 	//
 	// 103.8545
@@ -1643,13 +1805,17 @@ func (s *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestion
 }
 
 type SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsReply struct {
+	// The business data returned when the user selects the suggested reply. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.
+	//
 	// example:
 	//
 	// Y29uZmlybQ==
 	PostbackData *string `json:"PostbackData,omitempty" xml:"PostbackData,omitempty"`
+	// The display text of the suggested reply, such as confirm store visit. This parameter is required when you set a suggested reply. The text can contain up to 25 characters.
+	//
 	// example:
 	//
-	// 确认到店
+	// Confirm store visit
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 
@@ -1684,8 +1850,12 @@ func (s *SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestion
 }
 
 type SendRcsMessageRequestContentSuggestions struct {
+	// The action button. This parameter and the Reply parameter are mutually exclusive. Specify the Text and PostbackData parameters, and then select an action from opening a URL, dialing a number, viewing a location, sharing a location, or creating a calendar event.
 	Action *SendRcsMessageRequestContentSuggestionsAction `json:"Action,omitempty" xml:"Action,omitempty" type:"Struct"`
-	Reply  *SendRcsMessageRequestContentSuggestionsReply  `json:"Reply,omitempty" xml:"Reply,omitempty" type:"Struct"`
+	// The suggested reply. This parameter and the Action parameter are mutually exclusive. Specify the Text parameter for the reply text that the user can select, and the PostbackData parameter used to identify the option.
+	Reply *SendRcsMessageRequestContentSuggestionsReply `json:"Reply,omitempty" xml:"Reply,omitempty" type:"Struct"`
+	// The display mode of the suggestion. You can set this parameter to PERSISTENT only for message-level suggestions of TEXT messages, which indicates that the suggestions are persistently displayed. A maximum of four persistent suggestions can be set. Omit this parameter in other cases.
+	//
 	// example:
 	//
 	// PERSISTENT
@@ -1742,22 +1912,37 @@ func (s *SendRcsMessageRequestContentSuggestions) Validate() error {
 }
 
 type SendRcsMessageRequestContentSuggestionsAction struct {
+	// Invites the user to create a calendar event. Specify the event title, start time, and end time. You can also add a description.
 	CreateCalendarEventAction *SendRcsMessageRequestContentSuggestionsActionCreateCalendarEventAction `json:"CreateCalendarEventAction,omitempty" xml:"CreateCalendarEventAction,omitempty" type:"Struct"`
-	DialAction                *SendRcsMessageRequestContentSuggestionsActionDialAction                `json:"DialAction,omitempty" xml:"DialAction,omitempty" type:"Struct"`
+	// Opens the dialer interface. If you select this action, specify the target number in the PhoneNumber parameter.
+	DialAction *SendRcsMessageRequestContentSuggestionsActionDialAction `json:"DialAction,omitempty" xml:"DialAction,omitempty" type:"Struct"`
+	// The fallback HTTPS URL that is opened when the terminal cannot perform the specified action. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.
+	//
 	// example:
 	//
 	// https://example.com/appointments/APPT-001
-	FallbackUrl   *string                                                     `json:"FallbackUrl,omitempty" xml:"FallbackUrl,omitempty"`
+	FallbackUrl *string `json:"FallbackUrl,omitempty" xml:"FallbackUrl,omitempty"`
+	// Opens the specified web page. Specify the Url parameter. You can use the Application parameter to specify how the URL is opened.
 	OpenUrlAction *SendRcsMessageRequestContentSuggestionsActionOpenUrlAction `json:"OpenUrlAction,omitempty" xml:"OpenUrlAction,omitempty" type:"Struct"`
+	// The business data returned when the user clicks the action button. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.
+	//
 	// example:
 	//
 	// dmlldw==
-	PostbackData        *string                `json:"PostbackData,omitempty" xml:"PostbackData,omitempty"`
-	ShareLocationAction map[string]interface{} `json:"ShareLocationAction,omitempty" xml:"ShareLocationAction,omitempty"`
+	PostbackData *string `json:"PostbackData,omitempty" xml:"PostbackData,omitempty"`
+	// Invites the user to share the current location. If you select this action, pass an empty object {}. The user decides whether to share the location.
+	//
 	// example:
 	//
-	// 查看预约
-	Text               *string                                                          `json:"Text,omitempty" xml:"Text,omitempty"`
+	// {}
+	ShareLocationAction map[string]interface{} `json:"ShareLocationAction,omitempty" xml:"ShareLocationAction,omitempty"`
+	// The text displayed on the action button, such as view appointment. This parameter is required when you set an action. The text can contain up to 25 characters.
+	//
+	// example:
+	//
+	// View appointment
+	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
+	// Opens a map to view the specified location. Specify the latitude and longitude by using LatLong, or search for a place by using Query. You can specify only one of them.
 	ViewLocationAction *SendRcsMessageRequestContentSuggestionsActionViewLocationAction `json:"ViewLocationAction,omitempty" xml:"ViewLocationAction,omitempty" type:"Struct"`
 }
 
@@ -1866,21 +2051,29 @@ func (s *SendRcsMessageRequestContentSuggestionsAction) Validate() error {
 }
 
 type SendRcsMessageRequestContentSuggestionsActionCreateCalendarEventAction struct {
+	// The supplementary description of the calendar event, such as notes for visiting the store. The description can contain up to 500 characters.
+	//
 	// example:
 	//
-	// 请提前十分钟到店。
+	// Please arrive at the store 10 minutes in advance
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The end time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. The end time must be later than the start time.
+	//
 	// example:
 	//
 	// 1796094000000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The start time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Convert the time to a timestamp based on the time zone of the appointment location.
+	//
 	// example:
 	//
 	// 1796090400000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+	// The title of the calendar event, such as store appointment. This parameter is required when you create a calendar event. The title can contain up to 100 characters.
+	//
 	// example:
 	//
-	// 到店预约
+	// Store appointment
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 
@@ -1933,6 +2126,8 @@ func (s *SendRcsMessageRequestContentSuggestionsActionCreateCalendarEventAction)
 }
 
 type SendRcsMessageRequestContentSuggestionsActionDialAction struct {
+	// The phone number used by the dial button. The number can contain only digits, plus signs (+), asterisks (*), and number signs (#). You can specify a short code supported by the service.
+	//
 	// example:
 	//
 	// +12025550124
@@ -1961,18 +2156,26 @@ func (s *SendRcsMessageRequestContentSuggestionsActionDialAction) Validate() err
 }
 
 type SendRcsMessageRequestContentSuggestionsActionOpenUrlAction struct {
+	// The method used to open the link. BROWSER indicates that a browser is used. WEBVIEW indicates that an in-app web page is used. If you select WEBVIEW, you must also specify WebviewViewMode.
+	//
 	// example:
 	//
 	// WEBVIEW
 	Application *string `json:"Application,omitempty" xml:"Application,omitempty"`
+	// The description of the in-app web page. You can specify this parameter only when Application is set to WEBVIEW. The description can contain up to 2,048 characters.
+	//
 	// example:
 	//
-	// 预约详情
+	// Appointment details
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The HTTP or HTTPS URL that is opened after the user clicks the button. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.
+	//
 	// example:
 	//
 	// https://example.com/appointments/APPT-001
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
+	// The display mode of the in-app web page. This parameter is required when Application is set to WEBVIEW. Valid values: FULL (full screen), HALF (half screen), and TALL (tall screen). Omit this parameter if a browser is used.
+	//
 	// example:
 	//
 	// HALF
@@ -2028,11 +2231,16 @@ func (s *SendRcsMessageRequestContentSuggestionsActionOpenUrlAction) Validate() 
 }
 
 type SendRcsMessageRequestContentSuggestionsActionViewLocationAction struct {
+	// The name of the place displayed on the map marker, such as the store name. The label can contain up to 2,048 characters.
+	//
 	// example:
 	//
-	// 示例门店
-	Label   *string                                                                 `json:"Label,omitempty" xml:"Label,omitempty"`
+	// Sample store
+	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
+	// The latitude and longitude of the destination. Specify both Latitude and Longitude. If you use coordinates, omit the Query parameter.
 	LatLong *SendRcsMessageRequestContentSuggestionsActionViewLocationActionLatLong `json:"LatLong,omitempty" xml:"LatLong,omitempty" type:"Struct"`
+	// The map search keyword, such as a place name or a detailed address. The keyword can contain up to 2,048 characters. This parameter and the LatLong parameter are mutually exclusive.
+	//
 	// example:
 	//
 	// Marina Bay, Singapore
@@ -2084,10 +2292,14 @@ func (s *SendRcsMessageRequestContentSuggestionsActionViewLocationAction) Valida
 }
 
 type SendRcsMessageRequestContentSuggestionsActionViewLocationActionLatLong struct {
+	// The latitude of the destination, in degrees. Valid values: -90 to 90. A positive value indicates north latitude, and a negative value indicates south latitude.
+	//
 	// example:
 	//
 	// 1.2868
 	Latitude *float64 `json:"Latitude,omitempty" xml:"Latitude,omitempty"`
+	// The longitude of the destination, in degrees. Valid values: -180 to 180. A positive value indicates east longitude, and a negative value indicates west longitude.
+	//
 	// example:
 	//
 	// 103.8545
@@ -2125,13 +2337,17 @@ func (s *SendRcsMessageRequestContentSuggestionsActionViewLocationActionLatLong)
 }
 
 type SendRcsMessageRequestContentSuggestionsReply struct {
+	// The business data returned when the user selects the suggested reply. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.
+	//
 	// example:
 	//
 	// Y29uZmlybQ==
 	PostbackData *string `json:"PostbackData,omitempty" xml:"PostbackData,omitempty"`
+	// The display text of the suggested reply, such as confirm store visit. This parameter is required when you set a suggested reply. The text can contain up to 25 characters.
+	//
 	// example:
 	//
-	// 确认到店
+	// Confirm store visit
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 

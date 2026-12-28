@@ -560,7 +560,7 @@ func (client *Client) SendMessageWithTemplate(request *SendMessageWithTemplateRe
 
 // Summary:
 //
-// 国际RCS消息受理
+// Sends an RCS text, image, video, standalone card, or carousel message to an international mobile phone number. This operation is only supported for international site customers who have activated the international SMS and RCS services. Before calling this operation, ensure that the agent used for sending is registered in the target country or region and the carrier network. The operation synchronously returns the acceptance result. Confirm the delivery and read statuses through receipts.
 //
 // @param tmpReq - SendRcsMessageRequest
 //
@@ -622,7 +622,7 @@ func (client *Client) SendRcsMessageWithOptions(tmpReq *SendRcsMessageRequest, r
 
 // Summary:
 //
-// 国际RCS消息受理
+// Sends an RCS text, image, video, standalone card, or carousel message to an international mobile phone number. This operation is only supported for international site customers who have activated the international SMS and RCS services. Before calling this operation, ensure that the agent used for sending is registered in the target country or region and the carrier network. The operation synchronously returns the acceptance result. Confirm the delivery and read statuses through receipts.
 //
 // @param request - SendRcsMessageRequest
 //
