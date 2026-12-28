@@ -26,7 +26,7 @@ type ListUserDevicesResponseBody struct {
 	//
 	// 5FEF5CFA-14CC-5DE5-BD1F-AFFE0996E71D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of endpoints.
+	// The total number of endpoint devices.
 	//
 	// example:
 	//
@@ -99,7 +99,7 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// 2.2.0
 	AppVersion *string `json:"AppVersion,omitempty" xml:"AppVersion,omitempty"`
-	// The auto-login status of the client.
+	// The automatic logon status of the client.
 	//
 	// example:
 	//
@@ -177,11 +177,11 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// Test Department
 	Department *string `json:"Department,omitempty" xml:"Department,omitempty"`
-	// The ownership of the endpoint device. Valid values:
+	// The ownership of the terminal device. Valid values:
 	//
 	// - **Personal**: Personal device.
 	//
-	// - **Company**: Corporate device.
+	// - **Company**: Company device.
 	//
 	// example:
 	//
@@ -195,17 +195,17 @@ type ListUserDevicesResponseBodyDevices struct {
 	DeviceModel *string `json:"DeviceModel,omitempty" xml:"DeviceModel,omitempty"`
 	// The status of the endpoint device. Valid values:
 	//
-	// - **Online**: Online.
+	// - **Online**: online
 	//
-	// - **Offline**: Offline.
+	// - **Offline**: offline
 	//
-	// - **LongTermOffline**: Long-term offline.
+	// - **LongTermOffline**: long-term offline
 	//
-	// - **Locked**: Locked.
+	// - **Locked**: locked
 	//
-	// - **Lost**: Reported as lost.
+	// - **Lost**: lost
 	//
-	// - **Unbound**: Unbound.
+	// - **Unbound**: unbound
 	//
 	// example:
 	//
@@ -217,7 +217,7 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// 36efa42d-2c32-c4dc-e3fc-8541e33a****
 	DeviceTag *string `json:"DeviceTag,omitempty" xml:"DeviceTag,omitempty"`
-	// The operating system type of the endpoint device. Valid values:
+	// The operating system type of the terminal device. Valid values:
 	//
 	// - **Windows**: Windows.
 	//
@@ -247,13 +247,13 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// APPLE SSD AP0512Q Media
 	Disk *string `json:"Disk,omitempty" xml:"Disk,omitempty"`
-	// The disk encryption status of the user endpoint device. Valid values: Unsupported (not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.
+	// The disk encryption status of the user terminal device. Valid values: Unsupported (encryption is not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.
 	//
 	// example:
 	//
 	// Unsupported
 	DiskEncryptStatus *string `json:"DiskEncryptStatus,omitempty" xml:"DiskEncryptStatus,omitempty"`
-	// The reason why disk encryption failed or is not supported on the user endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
+	// The reason why disk encryption failed or is not supported on the user terminal device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
 	//
 	// example:
 	//
@@ -275,9 +275,9 @@ type ListUserDevicesResponseBodyDevices struct {
 	DlpStatus *string `json:"DlpStatus,omitempty" xml:"DlpStatus,omitempty"`
 	// The anti-intrusion status. Valid values:
 	//
-	// - **Enabled**: Enabled.
+	// - **Enabled**: enabled
 	//
-	// - **Disabled**: Disabled.
+	// - **Disabled**: disabled
 	//
 	// example:
 	//
@@ -285,6 +285,8 @@ type ListUserDevicesResponseBodyDevices struct {
 	EdrStatus *string `json:"EdrStatus,omitempty" xml:"EdrStatus,omitempty"`
 	// The list of full department paths.
 	FullDepartment []*string `json:"FullDepartment,omitempty" xml:"FullDepartment,omitempty" type:"Repeated"`
+	// The list of graphics adapters on the endpoint device. Each element represents a graphics adapter. This field may not be returned if graphics adapter information is not reported.
+	GraphicsAdapterInfo []*ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo `json:"GraphicsAdapterInfo,omitempty" xml:"GraphicsAdapterInfo,omitempty" type:"Repeated"`
 	// The name of the endpoint device.
 	//
 	// example:
@@ -303,19 +305,19 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// Enabled
 	IaStatus *string `json:"IaStatus,omitempty" xml:"IaStatus,omitempty"`
-	// The internal IP address of the endpoint device.
+	// The internal IP address of the terminal device.
 	//
 	// example:
 	//
 	// 192.168.XX.XX
 	InnerIP *string `json:"InnerIP,omitempty" xml:"InnerIP,omitempty"`
-	// Indicates whether the device is added to an Active Directory (AD) domain.
+	// Specifies whether the device is joined to an Active Directory (AD) domain.
 	//
 	// example:
 	//
 	// true
 	JoinAdDomain *bool `json:"JoinAdDomain,omitempty" xml:"JoinAdDomain,omitempty"`
-	// The MAC address of the endpoint device.
+	// The MAC address of the terminal device.
 	//
 	// example:
 	//
@@ -341,7 +343,7 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// Enabled
 	NacStatus *string `json:"NacStatus,omitempty" xml:"NacStatus,omitempty"`
-	// The list of network interface cards (NICs) on the endpoint.
+	// The list of NICs on the endpoint device.
 	NetInterfaceInfo []*ListUserDevicesResponseBodyDevicesNetInterfaceInfo `json:"NetInterfaceInfo,omitempty" xml:"NetInterfaceInfo,omitempty" type:"Repeated"`
 	// The internal network access status. Valid values:
 	//
@@ -381,9 +383,9 @@ type ListUserDevicesResponseBodyDevices struct {
 	SaseUserId *string `json:"SaseUserId,omitempty" xml:"SaseUserId,omitempty"`
 	// Specifies whether sharing is enabled for the device. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: Sharing is enabled.
 	//
-	// - **false**: Disabled.
+	// - **false**: Sharing is disabled.
 	//
 	// example:
 	//
@@ -401,7 +403,7 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// 5CG003****
 	SnBios *string `json:"SnBios,omitempty" xml:"SnBios,omitempty"`
-	// The serial number of the disk drive.
+	// The serial number of the hard disk.
 	//
 	// example:
 	//
@@ -419,13 +421,29 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// KVN9C9****
 	SnSystem *string `json:"SnSystem,omitempty" xml:"SnSystem,omitempty"`
-	// The logon IP address of the endpoint.
+	// The logon IP address of the endpoint device.
 	//
 	// example:
 	//
 	// 11.49.XX.XX
 	SrcIP *string `json:"SrcIP,omitempty" xml:"SrcIP,omitempty"`
-	// The last time the endpoint was online, in the YYYY-MM-DD HH:mm:ss format.
+	// The expiration time for temporarily disabling network access control, in UNIX timestamp format and measured in seconds. If temporary disablement is not configured, is enabled in advance, or has expired, 0 is returned.
+	//
+	// example:
+	//
+	// 0
+	TunnelDisabledUntil *int64 `json:"TunnelDisabledUntil,omitempty" xml:"TunnelDisabledUntil,omitempty"`
+	// The network access control configuration status of the user terminal device. This field only reflects the configuration and cannot be used to determine the actual connection status of the client. Network access control applies only to Windows, macOS, and Linux clients, and does not affect mobile devices. Valid values:
+	//
+	// - **Enabled**: Enabled. The terminal connects according to the original policy.
+	//
+	// - **Disabled**: Temporarily disabled. It will be automatically enabled upon expiration.
+	//
+	// example:
+	//
+	// Enabled
+	TunnelStatus *string `json:"TunnelStatus,omitempty" xml:"TunnelStatus,omitempty"`
+	// The last online time of the endpoint device. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -437,11 +455,11 @@ type ListUserDevicesResponseBodyDevices struct {
 	//
 	// Mr. Wang
 	Username *string `json:"Username,omitempty" xml:"Username,omitempty"`
-	// The name of the office zone.
+	// The name of the workspace.
 	//
 	// example:
 	//
-	// Test Office Zone
+	// Test workspace
 	Workshop *string `json:"Workshop,omitempty" xml:"Workshop,omitempty"`
 }
 
@@ -561,6 +579,10 @@ func (s *ListUserDevicesResponseBodyDevices) GetFullDepartment() []*string {
 	return s.FullDepartment
 }
 
+func (s *ListUserDevicesResponseBodyDevices) GetGraphicsAdapterInfo() []*ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo {
+	return s.GraphicsAdapterInfo
+}
+
 func (s *ListUserDevicesResponseBodyDevices) GetHostname() *string {
 	return s.Hostname
 }
@@ -643,6 +665,14 @@ func (s *ListUserDevicesResponseBodyDevices) GetSnSystem() *string {
 
 func (s *ListUserDevicesResponseBodyDevices) GetSrcIP() *string {
 	return s.SrcIP
+}
+
+func (s *ListUserDevicesResponseBodyDevices) GetTunnelDisabledUntil() *int64 {
+	return s.TunnelDisabledUntil
+}
+
+func (s *ListUserDevicesResponseBodyDevices) GetTunnelStatus() *string {
+	return s.TunnelStatus
 }
 
 func (s *ListUserDevicesResponseBodyDevices) GetUpdateTime() *string {
@@ -792,6 +822,11 @@ func (s *ListUserDevicesResponseBodyDevices) SetFullDepartment(v []*string) *Lis
 	return s
 }
 
+func (s *ListUserDevicesResponseBodyDevices) SetGraphicsAdapterInfo(v []*ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo) *ListUserDevicesResponseBodyDevices {
+	s.GraphicsAdapterInfo = v
+	return s
+}
+
 func (s *ListUserDevicesResponseBodyDevices) SetHostname(v string) *ListUserDevicesResponseBodyDevices {
 	s.Hostname = &v
 	return s
@@ -897,6 +932,16 @@ func (s *ListUserDevicesResponseBodyDevices) SetSrcIP(v string) *ListUserDevices
 	return s
 }
 
+func (s *ListUserDevicesResponseBodyDevices) SetTunnelDisabledUntil(v int64) *ListUserDevicesResponseBodyDevices {
+	s.TunnelDisabledUntil = &v
+	return s
+}
+
+func (s *ListUserDevicesResponseBodyDevices) SetTunnelStatus(v string) *ListUserDevicesResponseBodyDevices {
+	s.TunnelStatus = &v
+	return s
+}
+
 func (s *ListUserDevicesResponseBodyDevices) SetUpdateTime(v string) *ListUserDevicesResponseBodyDevices {
 	s.UpdateTime = &v
 	return s
@@ -913,6 +958,15 @@ func (s *ListUserDevicesResponseBodyDevices) SetWorkshop(v string) *ListUserDevi
 }
 
 func (s *ListUserDevicesResponseBodyDevices) Validate() error {
+	if s.GraphicsAdapterInfo != nil {
+		for _, item := range s.GraphicsAdapterInfo {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.NetInterfaceInfo != nil {
 		for _, item := range s.NetInterfaceInfo {
 			if item != nil {
@@ -925,19 +979,144 @@ func (s *ListUserDevicesResponseBodyDevices) Validate() error {
 	return nil
 }
 
+type ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo struct {
+	// The version number of the graphics adapter driver.
+	//
+	// example:
+	//
+	// 32.0.15.6603
+	DriverVersion *string `json:"DriverVersion,omitempty" xml:"DriverVersion,omitempty"`
+	// The GPU memory capacity or memory sharing mode of the graphics adapter. For example, 8 GB indicates a GPU memory capacity of 8 GB, shared indicates shared memory, and unified indicates unified memory.
+	//
+	// example:
+	//
+	// 8 GB
+	Memory *string `json:"Memory,omitempty" xml:"Memory,omitempty"`
+	// The model of the graphics adapter.
+	//
+	// example:
+	//
+	// NVIDIA GeForce RTX 4060 Laptop GPU
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The type of the graphics adapter. Valid values:
+	//
+	// - **integrated**: Integrated graphics.
+	//
+	// - **discrete**: Discrete graphics.
+	//
+	// example:
+	//
+	// discrete
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
+}
+
+func (s ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo) GoString() string {
+	return s.String()
+}
+
+func (s *ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo) GetDriverVersion() *string {
+	return s.DriverVersion
+}
+
+func (s *ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo) GetMemory() *string {
+	return s.Memory
+}
+
+func (s *ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo) GetName() *string {
+	return s.Name
+}
+
+func (s *ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo) GetType() *string {
+	return s.Type
+}
+
+func (s *ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo) SetDriverVersion(v string) *ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo {
+	s.DriverVersion = &v
+	return s
+}
+
+func (s *ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo) SetMemory(v string) *ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo {
+	s.Memory = &v
+	return s
+}
+
+func (s *ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo) SetName(v string) *ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo {
+	s.Name = &v
+	return s
+}
+
+func (s *ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo) SetType(v string) *ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo {
+	s.Type = &v
+	return s
+}
+
+func (s *ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo) Validate() error {
+	return dara.Validate(s)
+}
+
 type ListUserDevicesResponseBodyDevicesNetInterfaceInfo struct {
+	// The IPv4 address of the NIC.
+	//
+	// example:
+	//
+	// 192.168.XX.XX
+	IP *string `json:"IP,omitempty" xml:"IP,omitempty"`
+	// The alias of the network interface in Windows.
+	//
+	// example:
+	//
+	// Ethernet
+	InterfaceName *string `json:"InterfaceName,omitempty" xml:"InterfaceName,omitempty"`
+	// Indicates whether the NIC is the primary NIC. A value of true indicates yes, and a value of false indicates no. If this field is not returned, it cannot be determined whether the NIC is the primary NIC.
+	//
+	// example:
+	//
+	// true
+	IsPrimary *bool `json:"IsPrimary,omitempty" xml:"IsPrimary,omitempty"`
 	// The MAC address of the NIC.
 	//
 	// example:
 	//
 	// 00:16:XX:XX:7c:46
 	Mac *string `json:"Mac,omitempty" xml:"Mac,omitempty"`
+	// The model of the NIC in macOS or Linux.
+	//
+	// example:
+	//
+	// Intel Ethernet Controller I225-V
+	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
 	// The name of the NIC. Windows returns the device description of the NIC, while macOS and Linux return the network interface name.
 	//
 	// example:
 	//
 	// eth0
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The connection status of the NIC. Valid values:
+	//
+	// - **connected**: connected
+	//
+	// - **disconnected**: disconnected
+	//
+	// example:
+	//
+	// connected
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The type of the NIC. Valid values:
+	//
+	// - **wired**: wired NIC
+	//
+	// - **wifi**: wireless NIC
+	//
+	// - **virtual**: virtual NIC
+	//
+	// example:
+	//
+	// wired
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s ListUserDevicesResponseBodyDevicesNetInterfaceInfo) String() string {
@@ -948,12 +1127,51 @@ func (s ListUserDevicesResponseBodyDevicesNetInterfaceInfo) GoString() string {
 	return s.String()
 }
 
+func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) GetIP() *string {
+	return s.IP
+}
+
+func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) GetInterfaceName() *string {
+	return s.InterfaceName
+}
+
+func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) GetIsPrimary() *bool {
+	return s.IsPrimary
+}
+
 func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) GetMac() *string {
 	return s.Mac
 }
 
+func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) GetModel() *string {
+	return s.Model
+}
+
 func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) GetName() *string {
 	return s.Name
+}
+
+func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) GetStatus() *string {
+	return s.Status
+}
+
+func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) GetType() *string {
+	return s.Type
+}
+
+func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) SetIP(v string) *ListUserDevicesResponseBodyDevicesNetInterfaceInfo {
+	s.IP = &v
+	return s
+}
+
+func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) SetInterfaceName(v string) *ListUserDevicesResponseBodyDevicesNetInterfaceInfo {
+	s.InterfaceName = &v
+	return s
+}
+
+func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) SetIsPrimary(v bool) *ListUserDevicesResponseBodyDevicesNetInterfaceInfo {
+	s.IsPrimary = &v
+	return s
 }
 
 func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) SetMac(v string) *ListUserDevicesResponseBodyDevicesNetInterfaceInfo {
@@ -961,8 +1179,23 @@ func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) SetMac(v string) *L
 	return s
 }
 
+func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) SetModel(v string) *ListUserDevicesResponseBodyDevicesNetInterfaceInfo {
+	s.Model = &v
+	return s
+}
+
 func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) SetName(v string) *ListUserDevicesResponseBodyDevicesNetInterfaceInfo {
 	s.Name = &v
+	return s
+}
+
+func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) SetStatus(v string) *ListUserDevicesResponseBodyDevicesNetInterfaceInfo {
+	s.Status = &v
+	return s
+}
+
+func (s *ListUserDevicesResponseBodyDevicesNetInterfaceInfo) SetType(v string) *ListUserDevicesResponseBodyDevicesNetInterfaceInfo {
+	s.Type = &v
 	return s
 }
 

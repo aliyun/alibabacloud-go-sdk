@@ -57,6 +57,8 @@ type iListUserDevicesRequest interface {
 	GetSnSystem() *string
 	SetSortBy(v string) *ListUserDevicesRequest
 	GetSortBy() *string
+	SetTunnelStatuses(v []*string) *ListUserDevicesRequest
+	GetTunnelStatuses() []*string
 	SetUsername(v string) *ListUserDevicesRequest
 	GetUsername() *string
 	SetWorkshop(v string) *ListUserDevicesRequest
@@ -66,11 +68,11 @@ type iListUserDevicesRequest interface {
 type ListUserDevicesRequest struct {
 	// The client statuses.
 	AppStatuses []*string `json:"AppStatuses,omitempty" xml:"AppStatuses,omitempty" type:"Repeated"`
-	// The client versions.
+	// The collection of client versions.
 	AppVersions []*string `json:"AppVersions,omitempty" xml:"AppVersions,omitempty" type:"Repeated"`
-	// The passwordless logon statuses of user endpoint devices.
+	// Filters user terminal devices by auto-login status.
 	AutoLoginStatuses []*string `json:"AutoLoginStatuses,omitempty" xml:"AutoLoginStatuses,omitempty" type:"Repeated"`
-	// The page number of the current page for paging. Valid values: 1 to 10000.
+	// The page number of the current page displayed in a paging query. Valid values: 1 to 10000.
 	//
 	// This parameter is required.
 	//
@@ -78,39 +80,39 @@ type ListUserDevicesRequest struct {
 	//
 	// 1
 	CurrentPage *int64 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The department to which the user belongs. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces.
+	// The department to which the user belongs. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces.
 	//
 	// example:
 	//
 	// Test Department
 	Department *string `json:"Department,omitempty" xml:"Department,omitempty"`
-	// The ownership of the endpoint device. Valid values:
+	// The ownership of the terminal device. Valid values:
 	//
 	// - **Personal**: Personal device.
 	//
-	// - **Company**: Corporate device.
+	// - **Company**: Company device.
 	//
 	// example:
 	//
 	// Company
 	DeviceBelong *string `json:"DeviceBelong,omitempty" xml:"DeviceBelong,omitempty"`
-	// The device group ID.
+	// The ID of the device group.
 	//
 	// example:
 	//
 	// device-group-5191cf830a5e****
 	DeviceGroupId *string `json:"DeviceGroupId,omitempty" xml:"DeviceGroupId,omitempty"`
-	// The endpoint device statuses.
+	// The terminal device statuses.
 	DeviceStatuses []*string `json:"DeviceStatuses,omitempty" xml:"DeviceStatuses,omitempty" type:"Repeated"`
-	// The endpoint device IDs.
+	// The IDs of the terminal devices.
 	DeviceTags []*string `json:"DeviceTags,omitempty" xml:"DeviceTags,omitempty" type:"Repeated"`
-	// The operating system types of the endpoint devices.
+	// The operating system types of the terminal devices.
 	DeviceTypes []*string `json:"DeviceTypes,omitempty" xml:"DeviceTypes,omitempty" type:"Repeated"`
-	// Filters user endpoint devices by disk encryption status. You can select multiple statuses, which are evaluated with an OR logical operator. If you select Unencrypted, the result includes user endpoint devices that have not reported their disk encryption status.
+	// Filters user terminal devices by disk encryption status. You can select multiple statuses, which are evaluated with an OR logical operator. If you select Unencrypted, the result includes user terminal devices that have not reported their disk encryption status.
 	DiskEncryptStatuses []*string `json:"DiskEncryptStatuses,omitempty" xml:"DiskEncryptStatuses,omitempty" type:"Repeated"`
 	// The office data protection statuses.
 	DlpStatuses []*string `json:"DlpStatuses,omitempty" xml:"DlpStatuses,omitempty" type:"Repeated"`
-	// The name of the endpoint device. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces. If you enter only an underscore (_), the system also queries all endpoint devices whose names contain 4-byte UTF-8 characters.
+	// The name of the terminal device. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces. If you enter only an underscore (_), the system also queries all terminal devices whose names contain 4-byte UTF-8 characters.
 	//
 	// example:
 	//
@@ -118,13 +120,13 @@ type ListUserDevicesRequest struct {
 	Hostname *string `json:"Hostname,omitempty" xml:"Hostname,omitempty"`
 	// The Internet access statuses.
 	IaStatuses []*string `json:"IaStatuses,omitempty" xml:"IaStatuses,omitempty" type:"Repeated"`
-	// The internal IP address of the endpoint device.
+	// The internal IP address of the terminal device.
 	//
 	// example:
 	//
 	// 192.168.XX.XX
 	InnerIp *string `json:"InnerIp,omitempty" xml:"InnerIp,omitempty"`
-	// The MAC address of the endpoint device.
+	// The MAC address of the terminal device.
 	//
 	// example:
 	//
@@ -134,7 +136,7 @@ type ListUserDevicesRequest struct {
 	NacStatuses []*string `json:"NacStatuses,omitempty" xml:"NacStatuses,omitempty" type:"Repeated"`
 	// The internal network access statuses.
 	PaStatuses []*string `json:"PaStatuses,omitempty" xml:"PaStatuses,omitempty" type:"Repeated"`
-	// The number of entries per page for paging. Valid values: 1 to 500.
+	// The number of entries to return on each page in a paging query. Valid values: 1 to 500.
 	//
 	// This parameter is required.
 	//
@@ -144,9 +146,9 @@ type ListUserDevicesRequest struct {
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The user ID. You can obtain the value from the following operations:
 	//
-	// - [GetUserDevice](~~GetUserDevice~~): Queries the details of a user endpoint device.
+	// - [GetUserDevice](~~GetUserDevice~~): Queries the details of a user terminal device.
 	//
-	// - [ListUserDevices](~~ListUserDevices~~): Queries user endpoint devices in batches.
+	// - [ListUserDevices](~~ListUserDevices~~): Lists user terminal devices.
 	//
 	// example:
 	//
@@ -154,9 +156,9 @@ type ListUserDevicesRequest struct {
 	SaseUserId *string `json:"SaseUserId,omitempty" xml:"SaseUserId,omitempty"`
 	// Specifies whether sharing is enabled for the device. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: Sharing is enabled.
 	//
-	// - **false**: Disabled.
+	// - **false**: Sharing is disabled.
 	//
 	// example:
 	//
@@ -174,7 +176,7 @@ type ListUserDevicesRequest struct {
 	//
 	// KVN9C9****
 	SnSystem *string `json:"SnSystem,omitempty" xml:"SnSystem,omitempty"`
-	// The sort parameter. Valid values:
+	// The sorting parameter. Valid values:
 	//
 	// - **Username**: Sorts by Username in ascending order.
 	//
@@ -188,17 +190,19 @@ type ListUserDevicesRequest struct {
 	//
 	// UpdateTime
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The username. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), hyphens (-), asterisks (*), at signs (@), and spaces.
+	// Filters user terminal devices by network access control configuration status. You can specify up to two statuses, and each status can be specified only once. If you do not specify any status or specify both statuses, user terminal devices are not filtered by network access control status.
+	TunnelStatuses []*string `json:"TunnelStatuses,omitempty" xml:"TunnelStatuses,omitempty" type:"Repeated"`
+	// The username. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), hyphens (-), asterisks (*), at signs (@), and spaces.
 	//
 	// example:
 	//
 	// Mr. Wang
 	Username *string `json:"Username,omitempty" xml:"Username,omitempty"`
-	// The name of the office zone.
+	// The name of the workspace.
 	//
 	// example:
 	//
-	// Test Office Zone
+	// Test workspace
 	Workshop *string `json:"Workshop,omitempty" xml:"Workshop,omitempty"`
 }
 
@@ -304,6 +308,10 @@ func (s *ListUserDevicesRequest) GetSnSystem() *string {
 
 func (s *ListUserDevicesRequest) GetSortBy() *string {
 	return s.SortBy
+}
+
+func (s *ListUserDevicesRequest) GetTunnelStatuses() []*string {
+	return s.TunnelStatuses
 }
 
 func (s *ListUserDevicesRequest) GetUsername() *string {
@@ -431,6 +439,11 @@ func (s *ListUserDevicesRequest) SetSnSystem(v string) *ListUserDevicesRequest {
 
 func (s *ListUserDevicesRequest) SetSortBy(v string) *ListUserDevicesRequest {
 	s.SortBy = &v
+	return s
+}
+
+func (s *ListUserDevicesRequest) SetTunnelStatuses(v []*string) *ListUserDevicesRequest {
+	s.TunnelStatuses = v
 	return s
 }
 

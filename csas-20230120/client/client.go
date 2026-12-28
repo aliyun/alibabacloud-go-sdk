@@ -7580,7 +7580,7 @@ func (client *Client) GetSaseUserTag(request *GetSaseUserTagRequest) (_result *G
 
 // Summary:
 //
-// Queries the details of user terminal devices under the current Alibaba Cloud account.
+// Queries the details of user terminal devices in the current Alibaba Cloud account.
 //
 // @param request - GetUserDeviceRequest
 //
@@ -7620,7 +7620,7 @@ func (client *Client) GetUserDeviceWithOptions(request *GetUserDeviceRequest, ru
 
 // Summary:
 //
-// Queries the details of user terminal devices under the current Alibaba Cloud account.
+// Queries the details of user terminal devices in the current Alibaba Cloud account.
 //
 // @param request - GetUserDeviceRequest
 //
@@ -11858,7 +11858,7 @@ func (client *Client) ListUserApplications(request *ListUserApplicationsRequest)
 
 // Summary:
 //
-// Queries the list of user endpoint devices under the current Alibaba Cloud account.
+// Queries the user terminal devices within the current Alibaba Cloud account.
 //
 // @param request - ListUserDevicesRequest
 //
@@ -11969,6 +11969,10 @@ func (client *Client) ListUserDevicesWithOptions(request *ListUserDevicesRequest
 		query["SortBy"] = request.SortBy
 	}
 
+	if !dara.IsNil(request.TunnelStatuses) {
+		query["TunnelStatuses"] = request.TunnelStatuses
+	}
+
 	if !dara.IsNil(request.Username) {
 		query["Username"] = request.Username
 	}
@@ -12002,7 +12006,7 @@ func (client *Client) ListUserDevicesWithOptions(request *ListUserDevicesRequest
 
 // Summary:
 //
-// Queries the list of user endpoint devices under the current Alibaba Cloud account.
+// Queries the user terminal devices within the current Alibaba Cloud account.
 //
 // @param request - ListUserDevicesRequest
 //

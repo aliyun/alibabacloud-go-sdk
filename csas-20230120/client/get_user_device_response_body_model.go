@@ -62,7 +62,7 @@ func (s *GetUserDeviceResponseBody) Validate() error {
 }
 
 type GetUserDeviceResponseBodyDevice struct {
-	// The client status. Valid values:
+	// The status of the client. Valid values:
 	//
 	// - **Online**: Online.
 	//
@@ -80,11 +80,11 @@ type GetUserDeviceResponseBodyDevice struct {
 	AppVersion *string `json:"AppVersion,omitempty" xml:"AppVersion,omitempty"`
 	// The passwordless logon status of the device. Valid values:
 	//
-	// - Enabled: Active.
+	// - **Enabled**: Enabled.
 	//
-	// - Disabled: Inactive.
+	// - **Disabled**: Disabled.
 	//
-	// - Unprovisioned: Not enabled.
+	// - **Unprovisioned**: Unprovisioned.
 	//
 	// example:
 	//
@@ -172,7 +172,7 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// example:
 	//
-	// Test Department
+	// Testing Department
 	Department *string `json:"Department,omitempty" xml:"Department,omitempty"`
 	// The ownership of the endpoint device. Valid values:
 	//
@@ -200,7 +200,7 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// - **Locked**: Locked.
 	//
-	// - **Lost**: Reported as lost.
+	// - **Lost**: Lost.
 	//
 	// - **Unbound**: Unbound.
 	//
@@ -244,25 +244,25 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// APPLE SSD AP0512Q Media
 	Disk *string `json:"Disk,omitempty" xml:"Disk,omitempty"`
-	// The available disk space. Unit: GB.
+	// The available disk space, in GB.
 	//
 	// example:
 	//
 	// 200
 	DiskAvailable *int32 `json:"DiskAvailable,omitempty" xml:"DiskAvailable,omitempty"`
-	// The disk encryption status of the endpoint device. Valid values: Unsupported (encryption not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, null, or unknown, Unencrypted is returned.
+	// The disk encryption status of the endpoint device. Valid values: Unsupported (encryption is not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). Unreported, null, and unknown statuses are uniformly returned as Unencrypted.
 	//
 	// example:
 	//
 	// Unsupported
 	DiskEncryptStatus *string `json:"DiskEncryptStatus,omitempty" xml:"DiskEncryptStatus,omitempty"`
-	// The reason why disk encryption failed or is not supported on the endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
+	// The reason why disk encryption failed or is not supported on the user terminal device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. An empty string is returned for other statuses. Maximum length: 512 characters.
 	//
 	// example:
 	//
 	// The current operating system version does not support BitLocker
 	DiskEncryptStatusReason *string `json:"DiskEncryptStatusReason,omitempty" xml:"DiskEncryptStatusReason,omitempty"`
-	// The used disk space. Unit: GB.
+	// The used disk space, in GB.
 	//
 	// example:
 	//
@@ -272,11 +272,11 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// - **Enabled**: Enabled.
 	//
-	// - **Disabled**: Shutdown.
+	// - **Disabled**: Disabled.
 	//
 	// - **Unprovisioned**: Unprovisioned.
 	//
-	// - **Unauthorized**: No authorization.
+	// - **Unauthorized**: Unauthorized.
 	//
 	// example:
 	//
@@ -292,9 +292,11 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// Disabled
 	EdrStatus *string `json:"EdrStatus,omitempty" xml:"EdrStatus,omitempty"`
+	// The list of graphics adapters for the user terminal device. Each element represents a graphics adapter. This field may not be returned if graphics adapter information is not reported.
+	GraphicsAdapterInfo []*GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo `json:"GraphicsAdapterInfo,omitempty" xml:"GraphicsAdapterInfo,omitempty" type:"Repeated"`
 	// The collection of historical users of the endpoint device.
 	HistoryUsers []*GetUserDeviceResponseBodyDeviceHistoryUsers `json:"HistoryUsers,omitempty" xml:"HistoryUsers,omitempty" type:"Repeated"`
-	// The hostname of the endpoint device.
+	// The name of the endpoint device.
 	//
 	// example:
 	//
@@ -318,7 +320,7 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// 172.16.XX.XX
 	InnerIP *string `json:"InnerIP,omitempty" xml:"InnerIP,omitempty"`
-	// Specifies whether the endpoint is joined to an Active Directory (AD) domain.
+	// Indicates whether the terminal is joined to an Active Directory (AD) domain.
 	//
 	// example:
 	//
@@ -330,9 +332,9 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// 48:9e:XX:XX:02:80
 	Mac *string `json:"Mac,omitempty" xml:"Mac,omitempty"`
-	// The collection of matched device group IDs.
+	// The IDs of the matched device groups.
 	MatchDeviceGroupIds []*string `json:"MatchDeviceGroupIds,omitempty" xml:"MatchDeviceGroupIds,omitempty" type:"Repeated"`
-	// The memory capacity of the endpoint. Unit: GB.
+	// The memory capacity of the endpoint device. Unit: GB.
 	//
 	// example:
 	//
@@ -350,7 +352,7 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// Unprovisioned
 	NacStatus *string `json:"NacStatus,omitempty" xml:"NacStatus,omitempty"`
-	// The list of network interfaces on the endpoint.
+	// The list of network interfaces of the endpoint device.
 	NetInterfaceInfo []*GetUserDeviceResponseBodyDeviceNetInterfaceInfo `json:"NetInterfaceInfo,omitempty" xml:"NetInterfaceInfo,omitempty" type:"Repeated"`
 	// The internal network access status. Valid values:
 	//
@@ -364,7 +366,7 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// Enabled
 	PaStatus *string `json:"PaStatus,omitempty" xml:"PaStatus,omitempty"`
-	// The list of running processes on the endpoint.
+	// The list of processes running on the terminal.
 	Processes []*GetUserDeviceResponseBodyDeviceProcesses `json:"Processes,omitempty" xml:"Processes,omitempty" type:"Repeated"`
 	// The province to which the public IP address belongs.
 	//
@@ -390,11 +392,11 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// su_e8f218fb171edd167c2ad917d21f53148bdefc510ca1f3c3cc0249d3643d****
 	SaseUserId *string `json:"SaseUserId,omitempty" xml:"SaseUserId,omitempty"`
-	// Specifies whether sharing is enabled for the device. Valid values:
+	// Indicates whether sharing is enabled for the device. Valid values:
 	//
-	// - **true**: Sharing is enabled.
+	// - **true**: Enabled.
 	//
-	// - **false**: Sharing is disabled.
+	// - **false**: Disabled.
 	//
 	// example:
 	//
@@ -412,7 +414,7 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// 5CG003****
 	SnBios *string `json:"SnBios,omitempty" xml:"SnBios,omitempty"`
-	// The serial number of the disk drive.
+	// The serial number of the hard disk.
 	//
 	// example:
 	//
@@ -430,19 +432,35 @@ type GetUserDeviceResponseBodyDevice struct {
 	//
 	// KVN9C9****
 	SnSystem *string `json:"SnSystem,omitempty" xml:"SnSystem,omitempty"`
-	// The logon IP address of the endpoint.
+	// The logon IP address of the endpoint device.
 	//
 	// example:
 	//
 	// 106.14.XX.XX
 	SrcIP *string `json:"SrcIP,omitempty" xml:"SrcIP,omitempty"`
-	// The timestamp when the endpoint process information was collected.
+	// The timestamp when the terminal process information was collected.
 	//
 	// example:
 	//
 	// 1775096714
 	TerminalInfoCollectTime *int64 `json:"TerminalInfoCollectTime,omitempty" xml:"TerminalInfoCollectTime,omitempty"`
-	// The last online time of the endpoint. Format: YYYY-MM-DD HH:mm:ss.
+	// The expiration time for temporarily disabling network access control, represented as a UNIX timestamp in seconds. A value of 0 is returned if temporary disablement is not configured, is enabled in advance, or has expired.
+	//
+	// example:
+	//
+	// 0
+	TunnelDisabledUntil *int64 `json:"TunnelDisabledUntil,omitempty" xml:"TunnelDisabledUntil,omitempty"`
+	// The network access control configuration status of the user terminal device. This field only reflects the configuration and cannot be used to determine the actual connection status of the client. Network access control applies only to Windows, macOS, and Linux clients, and does not affect mobile devices. Valid values:
+	//
+	// - **Enabled**: Enabled. The terminal connects according to the original policy.
+	//
+	// - **Disabled**: Temporarily disabled. It will be automatically enabled after expiration.
+	//
+	// example:
+	//
+	// Enabled
+	TunnelStatus *string `json:"TunnelStatus,omitempty" xml:"TunnelStatus,omitempty"`
+	// The last online time of the endpoint device. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -590,6 +608,10 @@ func (s *GetUserDeviceResponseBodyDevice) GetEdrStatus() *string {
 	return s.EdrStatus
 }
 
+func (s *GetUserDeviceResponseBodyDevice) GetGraphicsAdapterInfo() []*GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo {
+	return s.GraphicsAdapterInfo
+}
+
 func (s *GetUserDeviceResponseBodyDevice) GetHistoryUsers() []*GetUserDeviceResponseBodyDeviceHistoryUsers {
 	return s.HistoryUsers
 }
@@ -684,6 +706,14 @@ func (s *GetUserDeviceResponseBodyDevice) GetSrcIP() *string {
 
 func (s *GetUserDeviceResponseBodyDevice) GetTerminalInfoCollectTime() *int64 {
 	return s.TerminalInfoCollectTime
+}
+
+func (s *GetUserDeviceResponseBodyDevice) GetTunnelDisabledUntil() *int64 {
+	return s.TunnelDisabledUntil
+}
+
+func (s *GetUserDeviceResponseBodyDevice) GetTunnelStatus() *string {
+	return s.TunnelStatus
 }
 
 func (s *GetUserDeviceResponseBodyDevice) GetUpdateTime() *string {
@@ -848,6 +878,11 @@ func (s *GetUserDeviceResponseBodyDevice) SetEdrStatus(v string) *GetUserDeviceR
 	return s
 }
 
+func (s *GetUserDeviceResponseBodyDevice) SetGraphicsAdapterInfo(v []*GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo) *GetUserDeviceResponseBodyDevice {
+	s.GraphicsAdapterInfo = v
+	return s
+}
+
 func (s *GetUserDeviceResponseBodyDevice) SetHistoryUsers(v []*GetUserDeviceResponseBodyDeviceHistoryUsers) *GetUserDeviceResponseBodyDevice {
 	s.HistoryUsers = v
 	return s
@@ -968,6 +1003,16 @@ func (s *GetUserDeviceResponseBodyDevice) SetTerminalInfoCollectTime(v int64) *G
 	return s
 }
 
+func (s *GetUserDeviceResponseBodyDevice) SetTunnelDisabledUntil(v int64) *GetUserDeviceResponseBodyDevice {
+	s.TunnelDisabledUntil = &v
+	return s
+}
+
+func (s *GetUserDeviceResponseBodyDevice) SetTunnelStatus(v string) *GetUserDeviceResponseBodyDevice {
+	s.TunnelStatus = &v
+	return s
+}
+
 func (s *GetUserDeviceResponseBodyDevice) SetUpdateTime(v string) *GetUserDeviceResponseBodyDevice {
 	s.UpdateTime = &v
 	return s
@@ -984,6 +1029,15 @@ func (s *GetUserDeviceResponseBodyDevice) SetWorkshop(v string) *GetUserDeviceRe
 }
 
 func (s *GetUserDeviceResponseBodyDevice) Validate() error {
+	if s.GraphicsAdapterInfo != nil {
+		for _, item := range s.GraphicsAdapterInfo {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.HistoryUsers != nil {
 		for _, item := range s.HistoryUsers {
 			if item != nil {
@@ -1012,6 +1066,85 @@ func (s *GetUserDeviceResponseBodyDevice) Validate() error {
 		}
 	}
 	return nil
+}
+
+type GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo struct {
+	// The version number of the graphics adapter driver.
+	//
+	// example:
+	//
+	// 32.0.15.6603
+	DriverVersion *string `json:"DriverVersion,omitempty" xml:"DriverVersion,omitempty"`
+	// The video memory capacity or memory sharing method of the graphics adapter. For example, 8 GB indicates a video memory capacity of 8 GB, shared indicates shared memory, and unified indicates unified memory.
+	//
+	// example:
+	//
+	// 8 GB
+	Memory *string `json:"Memory,omitempty" xml:"Memory,omitempty"`
+	// The model of the graphics adapter.
+	//
+	// example:
+	//
+	// NVIDIA GeForce RTX 4060 Laptop GPU
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The type of the graphics adapter. Valid values:
+	//
+	// - **integrated**: Integrated graphics.
+	//
+	// - **discrete**: Discrete graphics.
+	//
+	// example:
+	//
+	// discrete
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
+}
+
+func (s GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo) GoString() string {
+	return s.String()
+}
+
+func (s *GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo) GetDriverVersion() *string {
+	return s.DriverVersion
+}
+
+func (s *GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo) GetMemory() *string {
+	return s.Memory
+}
+
+func (s *GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo) GetName() *string {
+	return s.Name
+}
+
+func (s *GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo) GetType() *string {
+	return s.Type
+}
+
+func (s *GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo) SetDriverVersion(v string) *GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo {
+	s.DriverVersion = &v
+	return s
+}
+
+func (s *GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo) SetMemory(v string) *GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo {
+	s.Memory = &v
+	return s
+}
+
+func (s *GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo) SetName(v string) *GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo {
+	s.Name = &v
+	return s
+}
+
+func (s *GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo) SetType(v string) *GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo {
+	s.Type = &v
+	return s
+}
+
+func (s *GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo) Validate() error {
+	return dara.Validate(s)
 }
 
 type GetUserDeviceResponseBodyDeviceHistoryUsers struct {
@@ -1060,18 +1193,64 @@ func (s *GetUserDeviceResponseBodyDeviceHistoryUsers) Validate() error {
 }
 
 type GetUserDeviceResponseBodyDeviceNetInterfaceInfo struct {
+	// The IPv4 address of the network interface.
+	//
+	// example:
+	//
+	// 192.168.XX.XX
+	IP *string `json:"IP,omitempty" xml:"IP,omitempty"`
+	// The alias of the network interface in Windows.
+	//
+	// example:
+	//
+	// Ethernet
+	InterfaceName *string `json:"InterfaceName,omitempty" xml:"InterfaceName,omitempty"`
+	// Indicates whether the network adapter is the primary network adapter. A value of true indicates that the network adapter is the primary network adapter, and a value of false indicates that it is not. If this field is not returned, you cannot determine whether the network adapter is the primary network adapter.
+	//
+	// example:
+	//
+	// true
+	IsPrimary *bool `json:"IsPrimary,omitempty" xml:"IsPrimary,omitempty"`
 	// The MAC address of the network interface.
 	//
 	// example:
 	//
 	// 00:16:XX:XX:7c:46
 	Mac *string `json:"Mac,omitempty" xml:"Mac,omitempty"`
-	// The name of the network interface. Windows returns the device description of the network interface, while macOS and Linux return the network interface name.
+	// The model of the NIC in macOS or Linux.
+	//
+	// example:
+	//
+	// Intel Ethernet Controller I225-V
+	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
+	// The name of the network interface. Windows returns the device description of the NIC, while macOS and Linux return the network interface name.
 	//
 	// example:
 	//
 	// eth0
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The connection status of the network adapter. Valid values:
+	//
+	// - **connected**: Connected.
+	//
+	// - **disconnected**: Disconnected.
+	//
+	// example:
+	//
+	// connected
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The type of the network interface. Valid values:
+	//
+	// - **wired**: Wired NIC.
+	//
+	// - **wifi**: Wireless NIC.
+	//
+	// - **virtual**: Virtual NIC.
+	//
+	// example:
+	//
+	// wired
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s GetUserDeviceResponseBodyDeviceNetInterfaceInfo) String() string {
@@ -1082,12 +1261,51 @@ func (s GetUserDeviceResponseBodyDeviceNetInterfaceInfo) GoString() string {
 	return s.String()
 }
 
+func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) GetIP() *string {
+	return s.IP
+}
+
+func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) GetInterfaceName() *string {
+	return s.InterfaceName
+}
+
+func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) GetIsPrimary() *bool {
+	return s.IsPrimary
+}
+
 func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) GetMac() *string {
 	return s.Mac
 }
 
+func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) GetModel() *string {
+	return s.Model
+}
+
 func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) GetName() *string {
 	return s.Name
+}
+
+func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) GetStatus() *string {
+	return s.Status
+}
+
+func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) GetType() *string {
+	return s.Type
+}
+
+func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) SetIP(v string) *GetUserDeviceResponseBodyDeviceNetInterfaceInfo {
+	s.IP = &v
+	return s
+}
+
+func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) SetInterfaceName(v string) *GetUserDeviceResponseBodyDeviceNetInterfaceInfo {
+	s.InterfaceName = &v
+	return s
+}
+
+func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) SetIsPrimary(v bool) *GetUserDeviceResponseBodyDeviceNetInterfaceInfo {
+	s.IsPrimary = &v
+	return s
 }
 
 func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) SetMac(v string) *GetUserDeviceResponseBodyDeviceNetInterfaceInfo {
@@ -1095,8 +1313,23 @@ func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) SetMac(v string) *GetU
 	return s
 }
 
+func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) SetModel(v string) *GetUserDeviceResponseBodyDeviceNetInterfaceInfo {
+	s.Model = &v
+	return s
+}
+
 func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) SetName(v string) *GetUserDeviceResponseBodyDeviceNetInterfaceInfo {
 	s.Name = &v
+	return s
+}
+
+func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) SetStatus(v string) *GetUserDeviceResponseBodyDeviceNetInterfaceInfo {
+	s.Status = &v
+	return s
+}
+
+func (s *GetUserDeviceResponseBodyDeviceNetInterfaceInfo) SetType(v string) *GetUserDeviceResponseBodyDeviceNetInterfaceInfo {
+	s.Type = &v
 	return s
 }
 
@@ -1117,7 +1350,7 @@ type GetUserDeviceResponseBodyDeviceProcesses struct {
 	//
 	// C:\Program Files\Google\Chrome\Application\chrome.exe
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The memory usage of the process. Unit: MB.
+	// The memory usage of the process, in MB.
 	//
 	// example:
 	//

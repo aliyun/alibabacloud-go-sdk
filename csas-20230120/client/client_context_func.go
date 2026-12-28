@@ -5598,7 +5598,7 @@ func (client *Client) GetSaseUserTagWithContext(ctx context.Context, request *Ge
 
 // Summary:
 //
-// Queries the details of user terminal devices under the current Alibaba Cloud account.
+// Queries the details of user terminal devices in the current Alibaba Cloud account.
 //
 // @param request - GetUserDeviceRequest
 //
@@ -8623,7 +8623,7 @@ func (client *Client) ListUserApplicationsWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the list of user endpoint devices under the current Alibaba Cloud account.
+// Queries the user terminal devices within the current Alibaba Cloud account.
 //
 // @param request - ListUserDevicesRequest
 //
@@ -8732,6 +8732,10 @@ func (client *Client) ListUserDevicesWithContext(ctx context.Context, request *L
 
 	if !dara.IsNil(request.SortBy) {
 		query["SortBy"] = request.SortBy
+	}
+
+	if !dara.IsNil(request.TunnelStatuses) {
+		query["TunnelStatuses"] = request.TunnelStatuses
 	}
 
 	if !dara.IsNil(request.Username) {
