@@ -954,11 +954,11 @@ func (client *Client) MultiModalGuardAsyncWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the asynchronous results of AI security guardrails for multimodal content, supporting audio and video modalities.
+// Queries the asynchronous results of multimodal AI safety guardrails, supporting audio and video modalities.
 //
 // Description:
 //
-// If the API involves fees, add the bold text "**Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of the XXX product before you call this API operation.**" as the first sentence.
+// If the API involves charges, add the bold text "**Make sure that you fully understand the billing methods and pricing of the XXX service before you call this API.**" as the first sentence, where "pricing" is a hyperlink to https://www.aliyun.com/price/product#/ecs/detail.
 //
 // @param request - MultiModalGuardAsyncResultRequest
 //

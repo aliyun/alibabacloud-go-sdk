@@ -96,9 +96,9 @@ func (s *MultiModalGuardAsyncResultResponseBody) Validate() error {
 }
 
 type MultiModalGuardAsyncResultResponseBodyData struct {
-	// The segmented results of audio moderation.
+	// The audio moderation segment results.
 	AudioResult *MultiModalGuardAsyncResultResponseBodyDataAudioResult `json:"AudioResult,omitempty" xml:"AudioResult,omitempty" type:"Struct"`
-	// The value of dataId passed in the API request. If this parameter is not passed in the request, this field is not returned.
+	// The value of the dataId parameter passed in the API request. This field is not returned if the parameter is not passed in the request.
 	//
 	// example:
 	//
@@ -114,15 +114,15 @@ type MultiModalGuardAsyncResultResponseBodyData struct {
 	LiveId *string `json:"LiveId,omitempty" xml:"LiveId,omitempty"`
 	// The data redaction result.
 	RedactResult *MultiModalGuardAsyncResultResponseBodyDataRedactResult `json:"RedactResult,omitempty" xml:"RedactResult,omitempty" type:"Struct"`
-	// The suggestion. Valid values:
+	// The suggestion.
 	//
 	// - block: Block.
 	//
 	// - pass: Pass.
 	//
-	// - watch: Monitor.
+	// - watch: Watch.
 	//
-	// - mask: Redact.
+	// - mask: Mask.
 	//
 	// example:
 	//
@@ -306,15 +306,15 @@ type MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetails struct {
 	//
 	// 0
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The moderation suggestion. Valid values:
+	// The moderation suggestion.
 	//
 	// - block: Block.
 	//
 	// - pass: Pass.
 	//
-	// - watch: Monitor.
+	// - watch: Watch.
 	//
-	// - mask: Redact.
+	// - mask: Mask.
 	//
 	// example:
 	//
@@ -426,15 +426,15 @@ type MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetail str
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
 	// The list of detection results.
 	Result []*MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
-	// The moderation suggestion. Valid values:
+	// The moderation suggestion.
 	//
 	// - block: Block.
 	//
 	// - pass: Pass.
 	//
-	// - watch: Monitor.
+	// - watch: Watch.
 	//
-	// - mask: Redact.
+	// - mask: Mask.
 	//
 	// example:
 	//
@@ -448,7 +448,7 @@ type MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetail str
 	//
 	// - sensitiveData: Sensitive content detection.
 	//
-	// - modelHallucination: Model hallucination detection.
+	// - modelHallucination: Model hallucination.
 	//
 	// - maliciousFile: Malicious file detection.
 	//
@@ -516,7 +516,7 @@ func (s *MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetail
 }
 
 type MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailResult struct {
-	// The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
+	// The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
 	//
 	// example:
 	//
@@ -622,15 +622,15 @@ type MultiModalGuardAsyncResultResponseBodyDataFrameResult struct {
 	//
 	// 2
 	SliceNum *int32 `json:"SliceNum,omitempty" xml:"SliceNum,omitempty"`
-	// The moderation suggestion. Valid values:
+	// The moderation suggestion.
 	//
 	// - block: Block.
 	//
 	// - pass: Pass.
 	//
-	// - watch: Monitor.
+	// - watch: Watch.
 	//
-	// - mask: Redact.
+	// - mask: Mask.
 	//
 	// example:
 	//
@@ -701,21 +701,21 @@ type MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames struct {
 	//
 	// parameter invalid
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
-	// The frame offset.
+	// The frame capture position.
 	//
 	// example:
 	//
 	// 1.5
 	Offset *float32 `json:"Offset,omitempty" xml:"Offset,omitempty"`
-	// The moderation suggestion. Valid values:
+	// The moderation suggestion.
 	//
 	// - block: Block.
 	//
 	// - pass: Pass.
 	//
-	// - watch: Monitor.
+	// - watch: Watch.
 	//
-	// - mask: Redact.
+	// - mask: Mask.
 	//
 	// example:
 	//
@@ -836,15 +836,15 @@ type MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail struct {
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
 	// The detection result.
 	Result []*MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
-	// The moderation suggestion. Valid values:
+	// The moderation suggestion.
 	//
 	// - block: Block.
 	//
 	// - pass: Pass.
 	//
-	// - watch: Monitor.
+	// - watch: Watch.
 	//
-	// - mask: Redact.
+	// - mask: Mask.
 	//
 	// example:
 	//
@@ -858,7 +858,7 @@ type MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail struct {
 	//
 	// - sensitiveData: Sensitive content detection.
 	//
-	// - modelHallucination: Model hallucination detection.
+	// - modelHallucination: Model hallucination.
 	//
 	// - maliciousFile: Malicious file detection.
 	//
@@ -926,7 +926,7 @@ func (s *MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail) Vali
 }
 
 type MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult struct {
-	// The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
+	// The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
 	//
 	// example:
 	//
@@ -1030,6 +1030,8 @@ type MultiModalGuardAsyncResultResponseBodyDataRedactResult struct {
 	//
 	// faceBlur
 	ProcessType *string `json:"ProcessType,omitempty" xml:"ProcessType,omitempty"`
+	// The list of specific time periods for masking. If the storage budget is exceeded, the earlier prefixes are retained.
+	RedactionSegments []*MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments `json:"RedactionSegments,omitempty" xml:"RedactionSegments,omitempty" type:"Repeated"`
 	// The name of the OSS bucket that stores the redacted object.
 	//
 	// example:
@@ -1054,7 +1056,7 @@ type MultiModalGuardAsyncResultResponseBodyDataRedactResult struct {
 	//
 	// https://XX
 	ResultUrl *string `json:"ResultUrl,omitempty" xml:"ResultUrl,omitempty"`
-	// The source URL before redaction.
+	// The URL before redaction.
 	//
 	// example:
 	//
@@ -1066,6 +1068,8 @@ type MultiModalGuardAsyncResultResponseBodyDataRedactResult struct {
 	//
 	// success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The media information of the redacted output. This field is returned only when the measured frame rate is valid.
+	Video *MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo `json:"Video,omitempty" xml:"Video,omitempty" type:"Struct"`
 }
 
 func (s MultiModalGuardAsyncResultResponseBodyDataRedactResult) String() string {
@@ -1078,6 +1082,10 @@ func (s MultiModalGuardAsyncResultResponseBodyDataRedactResult) GoString() strin
 
 func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResult) GetProcessType() *string {
 	return s.ProcessType
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResult) GetRedactionSegments() []*MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments {
+	return s.RedactionSegments
 }
 
 func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResult) GetResultOssBucketName() *string {
@@ -1104,8 +1112,17 @@ func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResult) GetStatus() *st
 	return s.Status
 }
 
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResult) GetVideo() *MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo {
+	return s.Video
+}
+
 func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResult) SetProcessType(v string) *MultiModalGuardAsyncResultResponseBodyDataRedactResult {
 	s.ProcessType = &v
+	return s
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResult) SetRedactionSegments(v []*MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments) *MultiModalGuardAsyncResultResponseBodyDataRedactResult {
+	s.RedactionSegments = v
 	return s
 }
 
@@ -1139,6 +1156,145 @@ func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResult) SetStatus(v str
 	return s
 }
 
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResult) SetVideo(v *MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo) *MultiModalGuardAsyncResultResponseBodyDataRedactResult {
+	s.Video = v
+	return s
+}
+
 func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResult) Validate() error {
+	if s.RedactionSegments != nil {
+		for _, item := range s.RedactionSegments {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.Video != nil {
+		if err := s.Video.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments struct {
+	// The end frame number of the redaction segment.
+	//
+	// example:
+	//
+	// 883
+	EndFrame *int64 `json:"EndFrame,omitempty" xml:"EndFrame,omitempty"`
+	// The end time of the redaction segment in seconds.
+	//
+	// example:
+	//
+	// 29.0
+	EndTime *float64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The ID of the redaction segment.
+	//
+	// example:
+	//
+	// seg_0001
+	SegmentId *string `json:"SegmentId,omitempty" xml:"SegmentId,omitempty"`
+	// The start frame number of the redaction segment.
+	//
+	// example:
+	//
+	// 853
+	StartFrame *int64 `json:"StartFrame,omitempty" xml:"StartFrame,omitempty"`
+	// The start time of the redaction segment in seconds.
+	//
+	// example:
+	//
+	// 28.0
+	StartTime *float64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+}
+
+func (s MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments) String() string {
+	return dara.Prettify(s)
+}
+
+func (s MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments) GoString() string {
+	return s.String()
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments) GetEndFrame() *int64 {
+	return s.EndFrame
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments) GetEndTime() *float64 {
+	return s.EndTime
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments) GetSegmentId() *string {
+	return s.SegmentId
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments) GetStartFrame() *int64 {
+	return s.StartFrame
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments) GetStartTime() *float64 {
+	return s.StartTime
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments) SetEndFrame(v int64) *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments {
+	s.EndFrame = &v
+	return s
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments) SetEndTime(v float64) *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments {
+	s.EndTime = &v
+	return s
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments) SetSegmentId(v string) *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments {
+	s.SegmentId = &v
+	return s
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments) SetStartFrame(v int64) *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments {
+	s.StartFrame = &v
+	return s
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments) SetStartTime(v float64) *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments {
+	s.StartTime = &v
+	return s
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments) Validate() error {
+	return dara.Validate(s)
+}
+
+type MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo struct {
+	// The frames per second (FPS) of the video.
+	//
+	// example:
+	//
+	// 30
+	Fps *int32 `json:"Fps,omitempty" xml:"Fps,omitempty"`
+}
+
+func (s MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo) String() string {
+	return dara.Prettify(s)
+}
+
+func (s MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo) GoString() string {
+	return s.String()
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo) GetFps() *int32 {
+	return s.Fps
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo) SetFps(v int32) *MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo {
+	s.Fps = &v
+	return s
+}
+
+func (s *MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo) Validate() error {
 	return dara.Validate(s)
 }
