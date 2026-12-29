@@ -719,7 +719,7 @@ func (client *Client) GetDashboardWithContext(ctx context.Context, jobId *string
 
 // Summary:
 //
-// Retrieves the detailed configuration and runtime information of a job.
+// Queries the detailed configuration and runtime information of a job.
 //
 // @param request - GetJobRequest
 //

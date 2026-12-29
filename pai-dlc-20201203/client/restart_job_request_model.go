@@ -24,7 +24,7 @@ type RestartJobRequest struct {
 	//
 	// dlc-20210126170216-mtl37ge7gkvdz
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The restart reason.
+	// The reason for the restart.
 	//
 	// example:
 	//

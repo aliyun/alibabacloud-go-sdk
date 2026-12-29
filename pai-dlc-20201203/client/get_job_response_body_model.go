@@ -124,11 +124,11 @@ type iGetJobResponseBody interface {
 }
 
 type GetJobResponseBody struct {
-	// The visibility of the task. Valid values:
+	// The visibility of the job. Valid values:
 	//
-	// - PUBLIC: The task is visible to all users in the workspace.
+	// - PUBLIC: Visible to all users in the workspace.
 	//
-	// - PRIVATE: The task is visible only to you and administrators in the workspace. This is the default value.
+	// - PRIVATE (default): Visible only to you and administrators in the workspace.
 	//
 	// example:
 	//
@@ -160,15 +160,15 @@ type GetJobResponseBody struct {
 	//
 	// tf-mnist-test
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The job duration, in seconds.
+	// The job runtime, in seconds.
 	//
 	// example:
 	//
 	// 3602
 	Duration *int64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The elastic task parameters.
+	// The elastic job parameters.
 	ElasticSpec *JobElasticSpec `json:"ElasticSpec,omitempty" xml:"ElasticSpec,omitempty"`
-	// Indicates whether the debugger task is enabled.
+	// Indicates whether the debugger job is enabled.
 	//
 	// example:
 	//
@@ -198,7 +198,7 @@ type GetJobResponseBody struct {
 	//
 	// 2021-01-12T15:36:08Z
 	GmtFailedTime *string `json:"GmtFailedTime,omitempty" xml:"GmtFailedTime,omitempty"`
-	// The end time of the task in UTC.
+	// The end time of the job in UTC.
 	//
 	// example:
 	//
@@ -222,7 +222,7 @@ type GetJobResponseBody struct {
 	//
 	// 2021-01-12T14:36:01Z
 	GmtSubmittedTime *string `json:"GmtSubmittedTime,omitempty" xml:"GmtSubmittedTime,omitempty"`
-	// The time when the job ended normally (UTC).
+	// The time when the job completed successfully (UTC).
 	//
 	// example:
 	//
@@ -238,15 +238,15 @@ type GetJobResponseBody struct {
 	JobReplicaStatuses []*JobReplicaStatus `json:"JobReplicaStatuses,omitempty" xml:"JobReplicaStatuses,omitempty" type:"Repeated"`
 	// The node configurations in the job. For more information, see **JobSpecs*	- in the CreateJob API.
 	JobSpecs []*JobSpec `json:"JobSpecs,omitempty" xml:"JobSpecs,omitempty" type:"Repeated"`
-	// The job type. This is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
+	// The job type. It is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
 	//
 	// example:
 	//
 	// TFJob
 	JobType *string `json:"JobType,omitempty" xml:"JobType,omitempty"`
-	// All nodes in the running job.
+	// All nodes running the job.
 	Pods []*GetJobResponseBodyPods `json:"Pods,omitempty" xml:"Pods,omitempty" type:"Repeated"`
-	// The priority of the task. Valid values: 1 to 9.
+	// The priority of the job. Valid values: 1 to 9.
 	//
 	// example:
 	//
@@ -254,7 +254,7 @@ type GetJobResponseBody struct {
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
 	// The GPU profiling collection configuration submitted when the job was created.
 	ProfileSpec *GetJobResponseBodyProfileSpec `json:"ProfileSpec,omitempty" xml:"ProfileSpec,omitempty" type:"Struct"`
-	// The status detail code, which classifies the sub-status under the current status.
+	// The reason code, which categorizes the sub-status under the current status.
 	//
 	// example:
 	//
@@ -266,25 +266,25 @@ type GetJobResponseBody struct {
 	//
 	// Job is stopped by user.
 	ReasonMessage *string `json:"ReasonMessage,omitempty" xml:"ReasonMessage,omitempty"`
-	// The amount of CPU resources required by the job.
+	// The amount of CPU resources requested by the job.
 	//
 	// example:
 	//
 	// 10
 	RequestCPU *int32 `json:"RequestCPU,omitempty" xml:"RequestCPU,omitempty"`
-	// The amount of GPU resources required by the job.
+	// The amount of GPU resources requested by the job.
 	//
 	// example:
 	//
 	// 10
 	RequestGPU *float64 `json:"RequestGPU,omitempty" xml:"RequestGPU,omitempty"`
-	// The request ID, which is used for diagnostics and troubleshooting.
+	// The request ID, which is used for troubleshooting and diagnostics.
 	//
 	// example:
 	//
 	// 473469C7-AA6F-4DC5-B3DB-xxxxxxxx
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The amount of memory resources required by the job.
+	// The amount of memory resources requested by the job.
 	//
 	// example:
 	//
@@ -342,7 +342,7 @@ type GetJobResponseBody struct {
 	//
 	// - Queuing
 	//
-	// - Bidding (currently only for Lingjun spot jobs)
+	// - Bidding (currently only applicable to Lingjun spot jobs)
 	//
 	// - EnvPreparing
 	//
@@ -370,7 +370,7 @@ type GetJobResponseBody struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The status history.
 	StatusHistory []*StatusTransitionItem `json:"StatusHistory,omitempty" xml:"StatusHistory,omitempty" type:"Repeated"`
-	// The sub-status of the job, such as the preemption retry status.
+	// The substatus of the job, such as the preemption retry status.
 	//
 	// example:
 	//
@@ -1055,13 +1055,13 @@ type GetJobResponseBodyCodeSource struct {
 	//
 	// master
 	Branch *string `json:"Branch,omitempty" xml:"Branch,omitempty"`
-	// The code source ID.
+	// The ID of the code source.
 	//
 	// example:
 	//
 	// code******
 	CodeSourceId *string `json:"CodeSourceId,omitempty" xml:"CodeSourceId,omitempty"`
-	// The code commit ID.
+	// The commit ID of the code.
 	//
 	// example:
 	//
@@ -1184,7 +1184,7 @@ func (s *GetJobResponseBodyCustomEnvs) Validate() error {
 }
 
 type GetJobResponseBodyDataSources struct {
-	// The data source ID.
+	// The ID of the data source.
 	//
 	// example:
 	//
@@ -1196,7 +1196,7 @@ type GetJobResponseBodyDataSources struct {
 	//
 	// /mnt/data/
 	MountPath *string `json:"MountPath,omitempty" xml:"MountPath,omitempty"`
-	// The data source URI.
+	// The path of the data source.
 	//
 	// example:
 	//
@@ -1318,7 +1318,7 @@ type GetJobResponseBodyPods struct {
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The sub-status of the pod, such as the preemption status. Valid values:
+	// The pod substatus, such as the preemption status. Valid values:
 	//
 	// - Normal
 	//
@@ -1572,7 +1572,7 @@ type GetJobResponseBodyPodsHistoryPods struct {
 	//
 	// Failed
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The sub-status of the pod, such as the preemption status. Valid values:
+	// The pod substatus, such as the preemption status. Valid values:
 	//
 	// - Normal
 	//
@@ -1796,13 +1796,13 @@ func (s *GetJobResponseBodyProfileSpec) Validate() error {
 }
 
 type GetJobResponseBodyProfileSpecModules struct {
-	// Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
+	// The name of the collection module. Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
 	//
 	// example:
 	//
 	// gpu-kernel
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The gpu-kernel module supports parameter configurations.
+	// The gpu-kernel module supports parameter configuration.
 	Params []*GetJobResponseBodyProfileSpecModulesParams `json:"Params,omitempty" xml:"Params,omitempty" type:"Repeated"`
 }
 
@@ -1852,7 +1852,7 @@ type GetJobResponseBodyProfileSpecModulesParams struct {
 	//
 	// backend
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value corresponding to the Key parameter. The value constraints for the collection configuration are verified by DLC Service.
+	// The value of the module parameter corresponding to the key. The value constraints of the collection configuration are verified by DLC Service.
 	//
 	// example:
 	//
@@ -1917,7 +1917,7 @@ type GetJobResponseBodyRestartRecord struct {
 	//
 	// Training process exited unexpectedly.
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
-	// The restart duration.
+	// The restart duration in seconds.
 	//
 	// example:
 	//
@@ -2229,11 +2229,11 @@ func (s *GetJobResponseBodyRestartRecordDetailErrorInfoList) Validate() error {
 }
 
 type GetJobResponseBodyUserVpc struct {
-	// The default route. This parameter is valid only for general compute resources. Valid values:
+	// The default route. This parameter is valid only for general-purpose compute resources. Valid values:
 	//
 	// eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
 	//
-	// eth1: Uses the user elastic network interface (ENI) to access external networks through the private gateway.
+	// eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.
 	//
 	// example:
 	//

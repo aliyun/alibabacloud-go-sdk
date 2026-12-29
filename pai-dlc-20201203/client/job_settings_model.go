@@ -55,6 +55,8 @@ type iJobSettings interface {
 	GetModelConfig() *ModelConfig
 	SetOversoldType(v string) *JobSettings
 	GetOversoldType() *string
+	SetPerfTracker(v *JobSettingsPerfTracker) *JobSettings
+	GetPerfTracker() *JobSettingsPerfTracker
 	SetPipelineId(v string) *JobSettings
 	GetPipelineId() *string
 	SetSanityCheckArgs(v string) *JobSettings
@@ -80,13 +82,13 @@ type JobSettings struct {
 	//
 	// false
 	AllocateAllRDMADevices *bool `json:"AllocateAllRDMADevices,omitempty" xml:"AllocateAllRDMADevices,omitempty"`
-	// Specifies whether to allow the job to be scheduled to nodes that are marked as unschedulable or included in the workspace blacklist. If enabled, node status checks are skipped and corresponding bypass configurations are applied.
+	// Specifies whether to allow the job to be scheduled to nodes that are marked as unschedulable or included in the workspace blacklist. When enabled, node status checks are skipped and the corresponding bypass configurations are applied.
 	//
 	// example:
 	//
 	// false
 	AllowUnschedulableNodes *bool `json:"AllowUnschedulableNodes,omitempty" xml:"AllowUnschedulableNodes,omitempty"`
-	// The ID of the user associated with the job.
+	// The ID of the business user associated with the job.
 	//
 	// example:
 	//
@@ -112,7 +114,7 @@ type JobSettings struct {
 	//
 	//     "SecurityGroupId": "sg-xxx",
 	//
-	//     "RoleChain": "[{\"roleType\":\"service\",\"roleArn\":\"acs:ram::BailianResourceAccountUID:role/bailiantodlcrole\",\"assumeRoleFor\":\"BailianResourceAccountUID\"},{\"roleType\":\"user\",\"roleArn\":\"acs:ram::BailianServiceAccountUID:role/roletoassumecustomerrole\"},{\"roleType\":\"service\",\"roleArn\":\"acs:ram::EndUserUID:role/user-role\",\"assumeRoleFor\":\"EndUserUID\"}]",
+	//     "RoleChain": "[{\"roleType\":\"service\",\"roleArn\":\"acs:ram::Bailian resource account UID:role/bailiantodlcrole\",\"assumeRoleFor\":\"Bailian resource account UID\"},{\"roleType\":\"user\",\"roleArn\":\"acs:ram::Bailian service account UID:role/roletoassumecustomerrole\"},{\"roleType\":\"service\",\"roleArn\":\"acs:ram::End user UID:role/user-role\",\"assumeRoleFor\":\"End user UID\"}]",
 	//
 	//     "ExtendedCIDRs": [
 	//
@@ -156,7 +158,7 @@ type JobSettings struct {
 	//
 	// true
 	EnableCPUAffinity *bool `json:"EnableCPUAffinity,omitempty" xml:"EnableCPUAffinity,omitempty"`
-	// Specifies whether to enable the DSW development mode for the job. If enabled, a sidecar container is injected into the pod.
+	// Specifies whether to enable the DSW development mode for the job. When enabled, a sidecar container is injected into the pod.
 	//
 	// example:
 	//
@@ -228,13 +230,13 @@ type JobSettings struct {
 	//
 	// --enable-log-hang-detection true
 	ErrorMonitoringArgs *string `json:"ErrorMonitoringArgs,omitempty" xml:"ErrorMonitoringArgs,omitempty"`
-	// The retention duration after the job ends, in minutes.
+	// The retention duration after the job is completed, in minutes.
 	//
 	// example:
 	//
 	// 30
 	JobReservedMinutes *int32 `json:"JobReservedMinutes,omitempty" xml:"JobReservedMinutes,omitempty"`
-	// The retention policy after the job ends.
+	// The retention policy after the job is completed.
 	//
 	// example:
 	//
@@ -242,12 +244,14 @@ type JobSettings struct {
 	JobReservedPolicy *string `json:"JobReservedPolicy,omitempty" xml:"JobReservedPolicy,omitempty"`
 	// The output model configuration. This parameter takes effect only in joint training scenarios.
 	ModelConfig *ModelConfig `json:"ModelConfig,omitempty" xml:"ModelConfig,omitempty"`
-	// The oversold resource usage mode for the job, such as not accepted, accepted, or only accepted.
+	// The oversold resource usage mode for the job (not accepted, accepted, or only accepted).
 	//
 	// example:
 	//
 	// AcceptQuotaOverSold
 	OversoldType *string `json:"OversoldType,omitempty" xml:"OversoldType,omitempty"`
+	// The performance collection configuration for training jobs, which is used to control whether to enable PerfTracker and configure the collection step range and other collection parameters. Only PyTorchJob-type jobs are supported.
+	PerfTracker *JobSettingsPerfTracker `json:"PerfTracker,omitempty" xml:"PerfTracker,omitempty" type:"Struct"`
 	// The pipeline ID.
 	//
 	// example:
@@ -260,7 +264,7 @@ type JobSettings struct {
 	//
 	// --sanity-check-timing=AfterJobFaultTolerant --sanity-check-timeout-ops=MarkJobFail
 	SanityCheckArgs *string `json:"SanityCheckArgs,omitempty" xml:"SanityCheckArgs,omitempty"`
-	// The shell used to execute job commands. Valid values: /bin/sh and /bin/bash.
+	// The shell used to execute job commands, which can be /bin/sh or /bin/bash.
 	//
 	// example:
 	//
@@ -378,6 +382,10 @@ func (s *JobSettings) GetModelConfig() *ModelConfig {
 
 func (s *JobSettings) GetOversoldType() *string {
 	return s.OversoldType
+}
+
+func (s *JobSettings) GetPerfTracker() *JobSettingsPerfTracker {
+	return s.PerfTracker
 }
 
 func (s *JobSettings) GetPipelineId() *string {
@@ -515,6 +523,11 @@ func (s *JobSettings) SetOversoldType(v string) *JobSettings {
 	return s
 }
 
+func (s *JobSettings) SetPerfTracker(v *JobSettingsPerfTracker) *JobSettings {
+	s.PerfTracker = v
+	return s
+}
+
 func (s *JobSettings) SetPipelineId(v string) *JobSettings {
 	s.PipelineId = &v
 	return s
@@ -560,5 +573,81 @@ func (s *JobSettings) Validate() error {
 			return err
 		}
 	}
+	if s.PerfTracker != nil {
+		if err := s.PerfTracker.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
+}
+
+type JobSettingsPerfTracker struct {
+	// Specifies whether to enable PerfTracker performance collection. A value of true indicates that the collection is enabled, and a value of false indicates that the collection is disabled. Default value: false. If the collection is enabled but no collection policy is configured, you can manually trigger the collection during job execution.
+	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
+	// The training step at which performance collection ends, excluding this step. The value must be greater than the actual start step of the collection. This parameter is not required in continuous collection mode.
+	//
+	// example:
+	//
+	// 13
+	EndStep *int64 `json:"EndStep,omitempty" xml:"EndStep,omitempty"`
+	// The additional startup parameters for PerfTracker. Separate multiple parameters with spaces. You can use this parameter to specify the rank for collection, continuous collection mode, and more. You cannot use this parameter to repeatedly specify the start and end steps for collection.
+	//
+	// example:
+	//
+	// --rank=0
+	Params *string `json:"Params,omitempty" xml:"Params,omitempty"`
+	// The training step at which performance collection starts, including this step. The value must be an integer greater than or equal to 1. If this parameter is set to 1, the collection actually starts from step 2.
+	//
+	// example:
+	//
+	// 8
+	StartStep *int64 `json:"StartStep,omitempty" xml:"StartStep,omitempty"`
+}
+
+func (s JobSettingsPerfTracker) String() string {
+	return dara.Prettify(s)
+}
+
+func (s JobSettingsPerfTracker) GoString() string {
+	return s.String()
+}
+
+func (s *JobSettingsPerfTracker) GetEnabled() *bool {
+	return s.Enabled
+}
+
+func (s *JobSettingsPerfTracker) GetEndStep() *int64 {
+	return s.EndStep
+}
+
+func (s *JobSettingsPerfTracker) GetParams() *string {
+	return s.Params
+}
+
+func (s *JobSettingsPerfTracker) GetStartStep() *int64 {
+	return s.StartStep
+}
+
+func (s *JobSettingsPerfTracker) SetEnabled(v bool) *JobSettingsPerfTracker {
+	s.Enabled = &v
+	return s
+}
+
+func (s *JobSettingsPerfTracker) SetEndStep(v int64) *JobSettingsPerfTracker {
+	s.EndStep = &v
+	return s
+}
+
+func (s *JobSettingsPerfTracker) SetParams(v string) *JobSettingsPerfTracker {
+	s.Params = &v
+	return s
+}
+
+func (s *JobSettingsPerfTracker) SetStartStep(v int64) *JobSettingsPerfTracker {
+	s.StartStep = &v
+	return s
+}
+
+func (s *JobSettingsPerfTracker) Validate() error {
+	return dara.Validate(s)
 }

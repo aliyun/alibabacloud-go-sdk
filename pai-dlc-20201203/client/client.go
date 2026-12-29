@@ -1039,7 +1039,7 @@ func (client *Client) GetDashboard(jobId *string, request *GetDashboardRequest) 
 
 // Summary:
 //
-// Retrieves the detailed configuration and runtime information of a job.
+// Queries the detailed configuration and runtime information of a job.
 //
 // @param request - GetJobRequest
 //
@@ -1086,7 +1086,7 @@ func (client *Client) GetJobWithOptions(JobId *string, request *GetJobRequest, h
 
 // Summary:
 //
-// Retrieves the detailed configuration and runtime information of a job.
+// Queries the detailed configuration and runtime information of a job.
 //
 // @param request - GetJobRequest
 //
