@@ -249,6 +249,10 @@ type ReadOutboundTaskCallListResponseBodyRecords struct {
 	HangupDirection *string `json:"HangupDirection,omitempty" xml:"HangupDirection,omitempty"`
 	// example:
 	//
+	// user
+	HangupDirectionCode *string `json:"HangupDirectionCode,omitempty" xml:"HangupDirectionCode,omitempty"`
+	// example:
+	//
 	// 1
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// example:
@@ -308,6 +312,10 @@ type ReadOutboundTaskCallListResponseBodyRecords struct {
 	//
 	// 小美(声音甜美)
 	TtsVoiceDesc *string `json:"TtsVoiceDesc,omitempty" xml:"TtsVoiceDesc,omitempty"`
+	// example:
+	//
+	// USER_REJECTED
+	UnconnectedReason *string `json:"UnconnectedReason,omitempty" xml:"UnconnectedReason,omitempty"`
 	// example:
 	//
 	// 123456789
@@ -386,6 +394,10 @@ func (s *ReadOutboundTaskCallListResponseBodyRecords) GetHangupDirection() *stri
 	return s.HangupDirection
 }
 
+func (s *ReadOutboundTaskCallListResponseBodyRecords) GetHangupDirectionCode() *string {
+	return s.HangupDirectionCode
+}
+
 func (s *ReadOutboundTaskCallListResponseBodyRecords) GetId() *int64 {
 	return s.Id
 }
@@ -448,6 +460,10 @@ func (s *ReadOutboundTaskCallListResponseBodyRecords) GetTtsVoiceCode() *string 
 
 func (s *ReadOutboundTaskCallListResponseBodyRecords) GetTtsVoiceDesc() *string {
 	return s.TtsVoiceDesc
+}
+
+func (s *ReadOutboundTaskCallListResponseBodyRecords) GetUnconnectedReason() *string {
+	return s.UnconnectedReason
 }
 
 func (s *ReadOutboundTaskCallListResponseBodyRecords) GetUserId() *string {
@@ -534,6 +550,11 @@ func (s *ReadOutboundTaskCallListResponseBodyRecords) SetHangupDirection(v strin
 	return s
 }
 
+func (s *ReadOutboundTaskCallListResponseBodyRecords) SetHangupDirectionCode(v string) *ReadOutboundTaskCallListResponseBodyRecords {
+	s.HangupDirectionCode = &v
+	return s
+}
+
 func (s *ReadOutboundTaskCallListResponseBodyRecords) SetId(v int64) *ReadOutboundTaskCallListResponseBodyRecords {
 	s.Id = &v
 	return s
@@ -611,6 +632,11 @@ func (s *ReadOutboundTaskCallListResponseBodyRecords) SetTtsVoiceCode(v string) 
 
 func (s *ReadOutboundTaskCallListResponseBodyRecords) SetTtsVoiceDesc(v string) *ReadOutboundTaskCallListResponseBodyRecords {
 	s.TtsVoiceDesc = &v
+	return s
+}
+
+func (s *ReadOutboundTaskCallListResponseBodyRecords) SetUnconnectedReason(v string) *ReadOutboundTaskCallListResponseBodyRecords {
+	s.UnconnectedReason = &v
 	return s
 }
 

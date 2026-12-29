@@ -13,6 +13,8 @@ type iReadOutboundTaskCallListRequest interface {
 	GetCallEndTimeBegin() *int64
 	SetCallEndTimeEnd(v int64) *ReadOutboundTaskCallListRequest
 	GetCallEndTimeEnd() *int64
+	SetCallId(v string) *ReadOutboundTaskCallListRequest
+	GetCallId() *string
 	SetCallStartTimeBegin(v int64) *ReadOutboundTaskCallListRequest
 	GetCallStartTimeBegin() *int64
 	SetCallStartTimeEnd(v int64) *ReadOutboundTaskCallListRequest
@@ -43,6 +45,8 @@ type iReadOutboundTaskCallListRequest interface {
 	GetStructuredLabelTags() []*ReadOutboundTaskCallListRequestStructuredLabelTags
 	SetTaskId(v string) *ReadOutboundTaskCallListRequest
 	GetTaskId() *string
+	SetUnconnectedReasonList(v []*string) *ReadOutboundTaskCallListRequest
+	GetUnconnectedReasonList() []*string
 	SetUserId(v string) *ReadOutboundTaskCallListRequest
 	GetUserId() *string
 }
@@ -56,6 +60,10 @@ type ReadOutboundTaskCallListRequest struct {
 	//
 	// 1767225600000
 	CallEndTimeEnd *int64 `json:"CallEndTimeEnd,omitempty" xml:"CallEndTimeEnd,omitempty"`
+	// example:
+	//
+	// call_123456
+	CallId *string `json:"CallId,omitempty" xml:"CallId,omitempty"`
 	// example:
 	//
 	// 1735689600000
@@ -115,6 +123,10 @@ type ReadOutboundTaskCallListRequest struct {
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 	// example:
 	//
+	// ["INVALID_NUMBER","USER_REJECTED"]
+	UnconnectedReasonList []*string `json:"UnconnectedReasonList,omitempty" xml:"UnconnectedReasonList,omitempty" type:"Repeated"`
+	// example:
+	//
 	// 123456789
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
 }
@@ -133,6 +145,10 @@ func (s *ReadOutboundTaskCallListRequest) GetCallEndTimeBegin() *int64 {
 
 func (s *ReadOutboundTaskCallListRequest) GetCallEndTimeEnd() *int64 {
 	return s.CallEndTimeEnd
+}
+
+func (s *ReadOutboundTaskCallListRequest) GetCallId() *string {
+	return s.CallId
 }
 
 func (s *ReadOutboundTaskCallListRequest) GetCallStartTimeBegin() *int64 {
@@ -195,6 +211,10 @@ func (s *ReadOutboundTaskCallListRequest) GetTaskId() *string {
 	return s.TaskId
 }
 
+func (s *ReadOutboundTaskCallListRequest) GetUnconnectedReasonList() []*string {
+	return s.UnconnectedReasonList
+}
+
 func (s *ReadOutboundTaskCallListRequest) GetUserId() *string {
 	return s.UserId
 }
@@ -206,6 +226,11 @@ func (s *ReadOutboundTaskCallListRequest) SetCallEndTimeBegin(v int64) *ReadOutb
 
 func (s *ReadOutboundTaskCallListRequest) SetCallEndTimeEnd(v int64) *ReadOutboundTaskCallListRequest {
 	s.CallEndTimeEnd = &v
+	return s
+}
+
+func (s *ReadOutboundTaskCallListRequest) SetCallId(v string) *ReadOutboundTaskCallListRequest {
+	s.CallId = &v
 	return s
 }
 
@@ -281,6 +306,11 @@ func (s *ReadOutboundTaskCallListRequest) SetStructuredLabelTags(v []*ReadOutbou
 
 func (s *ReadOutboundTaskCallListRequest) SetTaskId(v string) *ReadOutboundTaskCallListRequest {
 	s.TaskId = &v
+	return s
+}
+
+func (s *ReadOutboundTaskCallListRequest) SetUnconnectedReasonList(v []*string) *ReadOutboundTaskCallListRequest {
+	s.UnconnectedReasonList = v
 	return s
 }
 

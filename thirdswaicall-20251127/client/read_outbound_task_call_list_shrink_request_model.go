@@ -13,6 +13,8 @@ type iReadOutboundTaskCallListShrinkRequest interface {
 	GetCallEndTimeBegin() *int64
 	SetCallEndTimeEnd(v int64) *ReadOutboundTaskCallListShrinkRequest
 	GetCallEndTimeEnd() *int64
+	SetCallId(v string) *ReadOutboundTaskCallListShrinkRequest
+	GetCallId() *string
 	SetCallStartTimeBegin(v int64) *ReadOutboundTaskCallListShrinkRequest
 	GetCallStartTimeBegin() *int64
 	SetCallStartTimeEnd(v int64) *ReadOutboundTaskCallListShrinkRequest
@@ -43,6 +45,8 @@ type iReadOutboundTaskCallListShrinkRequest interface {
 	GetStructuredLabelTagsShrink() *string
 	SetTaskId(v string) *ReadOutboundTaskCallListShrinkRequest
 	GetTaskId() *string
+	SetUnconnectedReasonListShrink(v string) *ReadOutboundTaskCallListShrinkRequest
+	GetUnconnectedReasonListShrink() *string
 	SetUserId(v string) *ReadOutboundTaskCallListShrinkRequest
 	GetUserId() *string
 }
@@ -56,6 +60,10 @@ type ReadOutboundTaskCallListShrinkRequest struct {
 	//
 	// 1767225600000
 	CallEndTimeEnd *int64 `json:"CallEndTimeEnd,omitempty" xml:"CallEndTimeEnd,omitempty"`
+	// example:
+	//
+	// call_123456
+	CallId *string `json:"CallId,omitempty" xml:"CallId,omitempty"`
 	// example:
 	//
 	// 1735689600000
@@ -115,6 +123,10 @@ type ReadOutboundTaskCallListShrinkRequest struct {
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 	// example:
 	//
+	// ["INVALID_NUMBER","USER_REJECTED"]
+	UnconnectedReasonListShrink *string `json:"UnconnectedReasonList,omitempty" xml:"UnconnectedReasonList,omitempty"`
+	// example:
+	//
 	// 123456789
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
 }
@@ -133,6 +145,10 @@ func (s *ReadOutboundTaskCallListShrinkRequest) GetCallEndTimeBegin() *int64 {
 
 func (s *ReadOutboundTaskCallListShrinkRequest) GetCallEndTimeEnd() *int64 {
 	return s.CallEndTimeEnd
+}
+
+func (s *ReadOutboundTaskCallListShrinkRequest) GetCallId() *string {
+	return s.CallId
 }
 
 func (s *ReadOutboundTaskCallListShrinkRequest) GetCallStartTimeBegin() *int64 {
@@ -195,6 +211,10 @@ func (s *ReadOutboundTaskCallListShrinkRequest) GetTaskId() *string {
 	return s.TaskId
 }
 
+func (s *ReadOutboundTaskCallListShrinkRequest) GetUnconnectedReasonListShrink() *string {
+	return s.UnconnectedReasonListShrink
+}
+
 func (s *ReadOutboundTaskCallListShrinkRequest) GetUserId() *string {
 	return s.UserId
 }
@@ -206,6 +226,11 @@ func (s *ReadOutboundTaskCallListShrinkRequest) SetCallEndTimeBegin(v int64) *Re
 
 func (s *ReadOutboundTaskCallListShrinkRequest) SetCallEndTimeEnd(v int64) *ReadOutboundTaskCallListShrinkRequest {
 	s.CallEndTimeEnd = &v
+	return s
+}
+
+func (s *ReadOutboundTaskCallListShrinkRequest) SetCallId(v string) *ReadOutboundTaskCallListShrinkRequest {
+	s.CallId = &v
 	return s
 }
 
@@ -281,6 +306,11 @@ func (s *ReadOutboundTaskCallListShrinkRequest) SetStructuredLabelTagsShrink(v s
 
 func (s *ReadOutboundTaskCallListShrinkRequest) SetTaskId(v string) *ReadOutboundTaskCallListShrinkRequest {
 	s.TaskId = &v
+	return s
+}
+
+func (s *ReadOutboundTaskCallListShrinkRequest) SetUnconnectedReasonListShrink(v string) *ReadOutboundTaskCallListShrinkRequest {
+	s.UnconnectedReasonListShrink = &v
 	return s
 }
 

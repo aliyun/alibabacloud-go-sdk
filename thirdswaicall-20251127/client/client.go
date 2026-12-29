@@ -278,6 +278,10 @@ func (client *Client) ReadOutboundTaskCallListWithOptions(tmpReq *ReadOutboundTa
 		request.StructuredLabelTagsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.StructuredLabelTags, dara.String("StructuredLabelTags"), dara.String("json"))
 	}
 
+	if !dara.IsNil(tmpReq.UnconnectedReasonList) {
+		request.UnconnectedReasonListShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.UnconnectedReasonList, dara.String("UnconnectedReasonList"), dara.String("json"))
+	}
+
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.CallEndTimeBegin) {
 		body["CallEndTimeBegin"] = request.CallEndTimeBegin
@@ -285,6 +289,10 @@ func (client *Client) ReadOutboundTaskCallListWithOptions(tmpReq *ReadOutboundTa
 
 	if !dara.IsNil(request.CallEndTimeEnd) {
 		body["CallEndTimeEnd"] = request.CallEndTimeEnd
+	}
+
+	if !dara.IsNil(request.CallId) {
+		body["CallId"] = request.CallId
 	}
 
 	if !dara.IsNil(request.CallStartTimeBegin) {
@@ -345,6 +353,10 @@ func (client *Client) ReadOutboundTaskCallListWithOptions(tmpReq *ReadOutboundTa
 
 	if !dara.IsNil(request.TaskId) {
 		body["TaskId"] = request.TaskId
+	}
+
+	if !dara.IsNil(request.UnconnectedReasonListShrink) {
+		body["UnconnectedReasonList"] = request.UnconnectedReasonListShrink
 	}
 
 	if !dara.IsNil(request.UserId) {
