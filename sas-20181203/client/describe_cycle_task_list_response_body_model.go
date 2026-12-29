@@ -92,9 +92,9 @@ type DescribeCycleTaskListResponseBodyCycleScheduleResponseList struct {
 	ConfigId *string `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
 	// Specifies whether the task is enabled. Valid values:
 	//
-	// - **1**: enabled
+	// - **1**: enabled.
 	//
-	// - **0**: disabled
+	// - **0**: disabled.
 	//
 	// example:
 	//
@@ -132,21 +132,21 @@ type DescribeCycleTaskListResponseBodyCycleScheduleResponseList struct {
 	Param *string `json:"Param,omitempty" xml:"Param,omitempty"`
 	// The unit of the scan period. Valid values:
 	//
-	// - **day**: day
+	// - **day**: day.
 	//
-	// - **hour**: hour
+	// - **hour**: hour.
 	//
 	// example:
 	//
 	// day
 	PeriodUnit *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
-	// The end time of the task, in hours.
+	// The end time of the task (in hours).
 	//
 	// example:
 	//
 	// 7
 	TargetEndTime *int32 `json:"TargetEndTime,omitempty" xml:"TargetEndTime,omitempty"`
-	// The start time of the task, in hours.
+	// The start time of the task (in hours).
 	//
 	// example:
 	//
@@ -287,19 +287,19 @@ func (s *DescribeCycleTaskListResponseBodyCycleScheduleResponseList) Validate() 
 }
 
 type DescribeCycleTaskListResponseBodyPageInfo struct {
-	// The number of entries returned on the current page for a paging query.
+	// The number of entries returned on the current page in a paging query.
 	//
 	// example:
 	//
 	// 9
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page for a paging query.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries returned on each page for a paging query.
+	// The maximum number of entries returned per page in a paging query.
 	//
 	// example:
 	//

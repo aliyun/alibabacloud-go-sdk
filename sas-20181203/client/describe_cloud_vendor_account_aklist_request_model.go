@@ -17,6 +17,8 @@ type iDescribeCloudVendorAccountAKListRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribeCloudVendorAccountAKListRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeCloudVendorAccountAKListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatus(v int32) *DescribeCloudVendorAccountAKListRequest
 	GetStatus() *int32
 	SetSubAccountName(v string) *DescribeCloudVendorAccountAKListRequest
@@ -56,6 +58,14 @@ type DescribeCloudVendorAccountAKListRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The status of the AK. Valid values:
 	//
 	// - **0**: Enabled.
@@ -66,17 +76,17 @@ type DescribeCloudVendorAccountAKListRequest struct {
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The username of the sub-account of the cloud provider to which the AK belongs.
+	// The username of the sub-account of the cloud vendor to which the AK belongs.
 	//
 	// example:
 	//
 	// AlibabaCloud_***
 	SubAccountName *string `json:"SubAccountName,omitempty" xml:"SubAccountName,omitempty"`
-	// The cloud asset provider. Valid values:
+	// The cloud asset vendor. Valid values:
 	//
 	// - **Tencent**: Tencent Cloud.
 	//
-	// - **HUAWEICLOUD**: HUAWEI CLOUD.
+	// - **HUAWEICLOUD**: Huawei Cloud.
 	//
 	// - **Azure**: Azure.
 	//
@@ -102,7 +112,7 @@ type DescribeCloudVendorAccountAKListRequest struct {
 	//
 	// - **OracleCloud**: Oracle Cloud.
 	//
-	// - **StateCloud**: CTYun.
+	// - **StateCloud**: e-Surfing Cloud.
 	//
 	// example:
 	//
@@ -140,6 +150,10 @@ func (s *DescribeCloudVendorAccountAKListRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeCloudVendorAccountAKListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeCloudVendorAccountAKListRequest) GetStatus() *int32 {
 	return s.Status
 }
@@ -173,6 +187,11 @@ func (s *DescribeCloudVendorAccountAKListRequest) SetLang(v string) *DescribeClo
 
 func (s *DescribeCloudVendorAccountAKListRequest) SetPageSize(v int32) *DescribeCloudVendorAccountAKListRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeCloudVendorAccountAKListRequest) SetResourceDirectoryAccountId(v int64) *DescribeCloudVendorAccountAKListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

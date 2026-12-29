@@ -13,6 +13,8 @@ type iDeleteStrategyRequest interface {
 	GetId() *string
 	SetLang(v string) *DeleteStrategyRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v string) *DeleteStrategyRequest
+	GetResourceDirectoryAccountId() *string
 	SetSourceIp(v string) *DeleteStrategyRequest
 	GetSourceIp() *string
 }
@@ -35,7 +37,8 @@ type DeleteStrategyRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -60,6 +63,10 @@ func (s *DeleteStrategyRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DeleteStrategyRequest) GetResourceDirectoryAccountId() *string {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteStrategyRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -71,6 +78,11 @@ func (s *DeleteStrategyRequest) SetId(v string) *DeleteStrategyRequest {
 
 func (s *DeleteStrategyRequest) SetLang(v string) *DeleteStrategyRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DeleteStrategyRequest) SetResourceDirectoryAccountId(v string) *DeleteStrategyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

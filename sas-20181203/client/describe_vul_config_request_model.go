@@ -9,6 +9,8 @@ type iDescribeVulConfigRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v string) *DescribeVulConfigRequest
+	GetResourceDirectoryAccountId() *string
 	SetSourceIp(v string) *DescribeVulConfigRequest
 	GetSourceIp() *string
 	SetType(v string) *DescribeVulConfigRequest
@@ -16,6 +18,14 @@ type iDescribeVulConfigRequest interface {
 }
 
 type DescribeVulConfigRequest struct {
+	// The ID of the member account in the Resource Directory (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request.
 	//
 	// example:
@@ -30,15 +40,15 @@ type DescribeVulConfigRequest struct {
 	//
 	// - **cms**: Web-CMS vulnerability
 	//
-	// - **app**: Application vulnerability (web scanner)
+	// - **app**: application vulnerability (web scanner)
 	//
-	// - **emg**: Emergency vulnerability
+	// - **emg**: emergency vulnerability
 	//
-	// - **scanMode**: Show actual risk vulnerabilities
+	// - **scanMode**: display real-risk vulnerabilities
 	//
-	// - **imageVulClean**: Vulnerability retention period
+	// - **imageVulClean**: vulnerability retention period
 	//
-	// - **yum**: Prioritize Alibaba Cloud repositories for vulnerability fixing
+	// - **yum**: prioritize Alibaba Cloud repositories for vulnerability fixing
 	//
 	// example:
 	//
@@ -54,12 +64,21 @@ func (s DescribeVulConfigRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeVulConfigRequest) GetResourceDirectoryAccountId() *string {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeVulConfigRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
 
 func (s *DescribeVulConfigRequest) GetType() *string {
 	return s.Type
+}
+
+func (s *DescribeVulConfigRequest) SetResourceDirectoryAccountId(v string) *DescribeVulConfigRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeVulConfigRequest) SetSourceIp(v string) *DescribeVulConfigRequest {

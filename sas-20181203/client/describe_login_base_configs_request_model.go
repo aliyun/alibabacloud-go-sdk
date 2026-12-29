@@ -13,6 +13,8 @@ type iDescribeLoginBaseConfigsRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *DescribeLoginBaseConfigsRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeLoginBaseConfigsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTarget(v string) *DescribeLoginBaseConfigsRequest
 	GetTarget() *string
 	SetType(v string) *DescribeLoginBaseConfigsRequest
@@ -20,45 +22,53 @@ type iDescribeLoginBaseConfigsRequest interface {
 }
 
 type DescribeLoginBaseConfigsRequest struct {
-	// The page number of the page to return. Default value: **1**, which indicates that the first page is returned.
+	// The page number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Settings for paged query. The number of logon configuration entries to display on each page during paging. Default value: **5**, which indicates that five logon configuration entries are displayed on each page.
+	// The Settings for the number of logon configurations to return on each page during paging in a paged query. Default value: **5**, which indicates that 5 logon configurations are displayed on each page.
 	//
 	// example:
 	//
 	// 5
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The selection mode for the assets on which the policy takes effect. This parameter is in JSON format and contains the following fields:
+	// The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).
 	//
-	// - **Target**: the UUID of the server to add or delete, or the ID of the server group.
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
-	// > If the targetType parameter is set to uuid, this parameter specifies the UUID of the server. If the targetType parameter is set to groupId, this parameter specifies the ID of the server group. If the targetType parameter is set to global, this parameter is set to a hyphen (-).
+	// example:
 	//
-	// - **targetType**: the selection mode for the assets on which the policy takes effect. Valid values:
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The selection mode of the assets to which the policy applies. This parameter is in JSON format and contains the following fields:
 	//
-	//     - **uuid**: queries by individual server.
+	// - **Target**: the UUID of the server to add or remove, or the ID of the server group to which the server belongs.
 	//
-	//     - **groupId**: queries by server group.
+	// > If the targetType parameter is set to uuid, set this parameter to the UUID of the server. If the targetType parameter is set to groupId, set this parameter to the ID of the server group. If the targetType parameter is set to global, set this parameter to a hyphen (-).
 	//
-	//     - **global**: queries all servers.
+	// - **targetType**: the selection mode of the assets to which the policy applies. Valid values:
+	//
+	//     - **uuid**: Queries by server.
+	//
+	//     - **groupId**: Queries by server group.
+	//
+	//     - **global**: Queries all servers.
 	//
 	// example:
 	//
 	// [ {"target": "inet-7c676676-06fa-442e-90fb-b802e5d6****", "targetType": "uuid" } ]
 	Target *string `json:"Target,omitempty" xml:"Target,omitempty"`
-	// The type of logon configuration to query. Valid values:
+	// The type of the logon configuration to query. Valid values:
 	//
-	// - **login_common_location**: common logon location.
+	// - **login_common_location**: Common logon location.
 	//
-	// - **login_common_ip**: common logon IP address.
+	// - **login_common_ip**: Common logon IP address.
 	//
-	// - **login_common_time**: common logon time.
+	// - **login_common_time**: Common logon time.
 	//
-	// - **login_common_account**: common logon account.
+	// - **login_common_account**: Common logon account.
 	//
 	// This parameter is required.
 	//
@@ -84,6 +94,10 @@ func (s *DescribeLoginBaseConfigsRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeLoginBaseConfigsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeLoginBaseConfigsRequest) GetTarget() *string {
 	return s.Target
 }
@@ -99,6 +113,11 @@ func (s *DescribeLoginBaseConfigsRequest) SetCurrentPage(v int32) *DescribeLogin
 
 func (s *DescribeLoginBaseConfigsRequest) SetPageSize(v int32) *DescribeLoginBaseConfigsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeLoginBaseConfigsRequest) SetResourceDirectoryAccountId(v int64) *DescribeLoginBaseConfigsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

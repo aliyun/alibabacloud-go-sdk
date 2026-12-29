@@ -18,7 +18,7 @@ type iDescribeCloudVendorAccountAKListResponseBody interface {
 }
 
 type DescribeCloudVendorAccountAKListResponseBody struct {
-	// The list of AKs.
+	// The list of AK information.
 	CloudVendorAccountAKs []*DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs `json:"CloudVendorAccountAKs,omitempty" xml:"CloudVendorAccountAKs,omitempty" type:"Repeated"`
 	// The pagination information.
 	PageInfo *DescribeCloudVendorAccountAKListResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
@@ -104,7 +104,7 @@ type DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs struct {
 	AuthModules []*DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKsAuthModules `json:"AuthModules,omitempty" xml:"AuthModules,omitempty" type:"Repeated"`
 	// The account ID.
 	//
-	// > The account ID of the connected cloud provider.
+	// > The account ID of the connected cloud vendor.
 	//
 	// example:
 	//
@@ -112,21 +112,21 @@ type DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs struct {
 	CtdrCloudUserId *string `json:"CtdrCloudUserId,omitempty" xml:"CtdrCloudUserId,omitempty"`
 	// The extended information.
 	//
-	// > Used to record the extended information of different providers.
+	// > This parameter records the extended information for different vendors.
 	//
-	// > Google Cloud is connected through a service account. ExtendInfo stores the service key file in JSON format, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. When the provider is **OracleCloud**, this parameter contains the following keys: **fingerprint**, which indicates the fingerprint; **tenancy**, which indicates the tenant; and **domain**, which indicates the region to which the connected account belongs.
+	// > Google Cloud is connected through a service account. ExtendInfo stores the service key file in JSON format, excluding the private_key_id and private_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. When the vendor is **OracleCloud**, this parameter contains the following keys: **fingerprint*	- for the fingerprint, **tenancy*	- for the tenant, and **domain*	- for the region to which the connected account belongs.
 	//
 	// example:
 	//
 	// {"domain":"global","fingerprint":"c0:f4:******","tenancy":"ocid1.tenancy.*****"}
 	ExtendInfo *string `json:"ExtendInfo,omitempty" xml:"ExtendInfo,omitempty"`
-	// The error message of the AK.
+	// The exception message of the AK.
 	//
 	// example:
 	//
 	// The IAM user is forbidden in the currently selected region
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the AK parameter.
+	// The secret ID of the AK.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs struct {
 	//
 	// - **2**: Validating.
 	//
-	// - **3**: Validation timed out.
+	// - **3**: Validation timeout.
 	//
 	// example:
 	//
@@ -156,11 +156,11 @@ type DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs struct {
 	//
 	// 0
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The cloud asset provider. Valid values:
+	// The cloud asset vendor. Valid values:
 	//
 	// - **Tencent**: Tencent Cloud.
 	//
-	// - **HUAWEICLOUD**: HUAWEI CLOUD.
+	// - **HUAWEICLOUD**: Huawei Cloud.
 	//
 	// - **Azure**: Azure.
 	//
@@ -186,7 +186,7 @@ type DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs struct {
 	//
 	// - **OracleCloud**: Oracle Cloud.
 	//
-	// - **StateCloud**: CTYun.
+	// - **StateCloud**: e-Surfing Cloud.
 	//
 	// example:
 	//
@@ -351,7 +351,7 @@ func (s *DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs) Vali
 }
 
 type DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKsAuthModules struct {
-	// The error message of the module.
+	// The exception message of the module.
 	//
 	// example:
 	//
@@ -391,7 +391,7 @@ type DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKsAuthModule
 	//
 	// - **2**: Validating.
 	//
-	// - **3**: Validation timed out.
+	// - **3**: Validation timeout.
 	//
 	// example:
 	//
@@ -411,17 +411,17 @@ type DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKsAuthModule
 	TrailMessage *string `json:"TrailMessage,omitempty" xml:"TrailMessage,omitempty"`
 	// The accessed state of log audit. Valid values:
 	//
-	// - **init**: Initializing.
+	// - **init**: Initialization.
 	//
-	// - **verify**: Verifying.
+	// - **verify**: authenticate.
 	//
-	// - **enable**: Enabled.
+	// - **enable**: Active.
 	//
-	// - **disable**: Disabled.
+	// - **disable**: Inactive.
 	//
 	// - **error**: Abnormal.
 	//
-	// - **timeout**: Verification timed out.
+	// - **timeout**: authenticate timeout.
 	//
 	// example:
 	//

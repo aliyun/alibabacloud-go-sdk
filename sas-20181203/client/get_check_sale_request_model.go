@@ -11,6 +11,8 @@ type iGetCheckSaleRequest interface {
 	GoString() string
 	SetRegionId(v string) *GetCheckSaleRequest
 	GetRegionId() *string
+	SetResourceDirectoryAccountId(v int64) *GetCheckSaleRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetCheckSaleRequest struct {
@@ -23,7 +25,8 @@ type GetCheckSaleRequest struct {
 	// example:
 	//
 	// cn-hangzhou
-	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	RegionId                   *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetCheckSaleRequest) String() string {
@@ -38,8 +41,17 @@ func (s *GetCheckSaleRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *GetCheckSaleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetCheckSaleRequest) SetRegionId(v string) *GetCheckSaleRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *GetCheckSaleRequest) SetResourceDirectoryAccountId(v int64) *GetCheckSaleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

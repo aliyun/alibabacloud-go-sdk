@@ -11,6 +11,8 @@ type iDescribeRiskTypeRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeRiskTypeRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v string) *DescribeRiskTypeRequest
+	GetResourceDirectoryAccountId() *string
 	SetSource(v string) *DescribeRiskTypeRequest
 	GetSource() *string
 	SetSourceIp(v string) *DescribeRiskTypeRequest
@@ -28,6 +30,14 @@ type DescribeRiskTypeRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The data source. Valid values:
 	//
 	// - **default**: server baseline
@@ -58,6 +68,10 @@ func (s *DescribeRiskTypeRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeRiskTypeRequest) GetResourceDirectoryAccountId() *string {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeRiskTypeRequest) GetSource() *string {
 	return s.Source
 }
@@ -68,6 +82,11 @@ func (s *DescribeRiskTypeRequest) GetSourceIp() *string {
 
 func (s *DescribeRiskTypeRequest) SetLang(v string) *DescribeRiskTypeRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeRiskTypeRequest) SetResourceDirectoryAccountId(v string) *DescribeRiskTypeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -11,12 +11,14 @@ type iDescribeSasPmAgentListRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeSasPmAgentListRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeSasPmAgentListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuids(v string) *DescribeSasPmAgentListRequest
 	GetUuids() *string
 }
 
 type DescribeSasPmAgentListRequest struct {
-	// Sets the language type for requests and received messages. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response messages. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -26,6 +28,14 @@ type DescribeSasPmAgentListRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The UUIDs of the servers to query. Separate multiple UUIDs with commas (,).
 	//
 	// This parameter is required.
@@ -48,12 +58,21 @@ func (s *DescribeSasPmAgentListRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeSasPmAgentListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeSasPmAgentListRequest) GetUuids() *string {
 	return s.Uuids
 }
 
 func (s *DescribeSasPmAgentListRequest) SetLang(v string) *DescribeSasPmAgentListRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeSasPmAgentListRequest) SetResourceDirectoryAccountId(v int64) *DescribeSasPmAgentListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -11,10 +11,12 @@ type iDescribeAllGroupsRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeAllGroupsRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v string) *DescribeAllGroupsRequest
+	GetResourceDirectoryAccountId() *string
 }
 
 type DescribeAllGroupsRequest struct {
-	// The language of the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response messages. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -24,6 +26,14 @@ type DescribeAllGroupsRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeAllGroupsRequest) String() string {
@@ -38,8 +48,17 @@ func (s *DescribeAllGroupsRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeAllGroupsRequest) GetResourceDirectoryAccountId() *string {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeAllGroupsRequest) SetLang(v string) *DescribeAllGroupsRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeAllGroupsRequest) SetResourceDirectoryAccountId(v string) *DescribeAllGroupsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

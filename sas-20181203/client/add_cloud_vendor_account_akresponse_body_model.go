@@ -16,7 +16,7 @@ type iAddCloudVendorAccountAKResponseBody interface {
 }
 
 type AddCloudVendorAccountAKResponseBody struct {
-	// The added AK information.
+	// The added AccessKey information.
 	Data *AddCloudVendorAccountAKResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The ID of the request.
 	//
@@ -62,23 +62,23 @@ func (s *AddCloudVendorAccountAKResponseBody) Validate() error {
 }
 
 type AddCloudVendorAccountAKResponseBodyData struct {
-	// The AK type. Valid values:
+	// The AccessKey type. Valid values:
 	//
-	// - **primary**: Primary account.
+	// - **primary**: primary account
 	//
-	// - **sub**: Sub-account.
+	// - **sub**: sub-account
 	//
 	// example:
 	//
 	// sub
 	AkType *string `json:"AkType,omitempty" xml:"AkType,omitempty"`
-	// The unique ID of the AK.
+	// The unique ID of the AccessKey.
 	//
 	// example:
 	//
 	// 2158
 	AuthId *int64 `json:"AuthId,omitempty" xml:"AuthId,omitempty"`
-	// The list of modules associated with the AK.
+	// The list of modules associated with the AccessKey.
 	AuthModules []*AddCloudVendorAccountAKResponseBodyDataAuthModules `json:"AuthModules,omitempty" xml:"AuthModules,omitempty" type:"Repeated"`
 	// The account ID.
 	//
@@ -88,37 +88,37 @@ type AddCloudVendorAccountAKResponseBodyData struct {
 	//
 	// azure_demo_1
 	CtdrCloudUserId *string `json:"CtdrCloudUserId,omitempty" xml:"CtdrCloudUserId,omitempty"`
-	// The AK exception information.
+	// The AccessKey exception message.
 	//
 	// example:
 	//
 	// The IAM user is forbidden in the currently selected region
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The AK parameter ID.
+	// The AccessKey ID.
 	//
 	// example:
 	//
 	// AE6SLd****
 	SecretId *string `json:"SecretId,omitempty" xml:"SecretId,omitempty"`
-	// The usage status of the AK. Valid values:
+	// The usage status of the AccessKey. Valid values:
 	//
-	// - **0**: In use.
+	// - **0**: in use
 	//
-	// - **1**: Usage exception.
+	// - **1**: abnormal
 	//
-	// - **2**: Validity verification in progress.
+	// - **2**: validating
 	//
-	// - **3**: Validity verification timed out.
+	// - **3**: validation timed out
 	//
 	// example:
 	//
 	// 0
 	ServiceStatus *int32 `json:"ServiceStatus,omitempty" xml:"ServiceStatus,omitempty"`
-	// The AK status. Valid values:
+	// The AccessKey status. Valid values:
 	//
-	// - **0**: Enabled.
+	// - **0**: enabled
 	//
-	// - **1**: Disabled.
+	// - **1**: disabled
 	//
 	// example:
 	//
@@ -126,43 +126,43 @@ type AddCloudVendorAccountAKResponseBodyData struct {
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The cloud asset vendor. Valid values:
 	//
-	// - **Tencent**: Tencent Cloud.
+	// - **Tencent**: Tencent Cloud
 	//
-	// - **HUAWEICLOUD**: Huawei Cloud.
+	// - **HUAWEICLOUD**: Huawei Cloud
 	//
-	// - **Azure**: Azure.
+	// - **Azure**: Azure
 	//
-	// - **AWS**: AWS.
+	// - **AWS**: AWS
 	//
-	// - **VOLCENGINE**: Volcengine.
+	// - **VOLCENGINE**: Volcengine
 	//
-	// - **google**: Google Cloud.
+	// - **google**: Google Cloud
 	//
-	// - **CHAITIN**: Chaitin Tech.
+	// - **CHAITIN**: Chaitin Tech
 	//
-	// - **FORTINET**: Fortinet.
+	// - **FORTINET**: Fortinet
 	//
-	// - **THREATBOOK**: ThreatBook.
+	// - **THREATBOOK**: ThreatBook
 	//
-	// - **KingsoftCloud**: Kingsoft Cloud.
+	// - **KingsoftCloud**: Kingsoft Cloud
 	//
-	// - **UCloud**: UCloud.
+	// - **UCloud**: UCloud
 	//
-	// - **BaiduCloud**: Baidu AI Cloud.
+	// - **BaiduCloud**: Baidu AI Cloud
 	//
-	// - **WIZ**: Wiz.
+	// - **WIZ**: Wiz
 	//
-	// - **OracleCloud**: Oracle Cloud.
+	// - **OracleCloud**: Oracle Cloud
 	//
-	// - **StateCloud**: e-Surfing Cloud.
+	// - **StateCloud**: e-Surfing Cloud
 	//
 	// example:
 	//
 	// Tencent
 	Vendor *string `json:"Vendor,omitempty" xml:"Vendor,omitempty"`
-	// The name of the AK account.
+	// The name of the AccessKey account.
 	//
-	// >This parameter is used to identify the account information to which the third-party host assets belong.
+	// >This parameter is used to identify the account to which the third-party host assets belong.
 	//
 	// example:
 	//
@@ -282,21 +282,21 @@ func (s *AddCloudVendorAccountAKResponseBodyData) Validate() error {
 }
 
 type AddCloudVendorAccountAKResponseBodyDataAuthModules struct {
-	// The module exception information.
+	// The module exception message.
 	//
 	// example:
 	//
 	// ak_domain_error
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The module code. Valid values:
+	// The code of the module. Valid values:
 	//
-	// - **HOST**: Host.
+	// - **HOST**: host
 	//
-	// - **CSPM**: Cloud product configuration check.
+	// - **CSPM**: cloud product configuration check
 	//
-	// - **SIEM**: Cloud SIEM.
+	// - **SIEM**: CloudSiem
 	//
-	// - **TRIAL**: Log audit.
+	// - **TRIAL**: log audit
 	//
 	// example:
 	//
@@ -316,19 +316,19 @@ type AddCloudVendorAccountAKResponseBodyDataAuthModules struct {
 	ModuleDisp *string `json:"ModuleDisp,omitempty" xml:"ModuleDisp,omitempty"`
 	// The module status. Valid values:
 	//
-	// - **0**: In use.
+	// - **0**: in use
 	//
-	// - **1**: Usage exception.
+	// - **1**: abnormal
 	//
-	// - **2**: Validity verification in progress.
+	// - **2**: validating
 	//
-	// - **3**: Validity verification timed out.
+	// - **3**: validation timed out
 	//
 	// example:
 	//
 	// 0
 	ModuleServiceStatus *int32 `json:"ModuleServiceStatus,omitempty" xml:"ModuleServiceStatus,omitempty"`
-	// The description of the associated permissions for the module.
+	// The description of the associate permissions for the module.
 	//
 	// example:
 	//

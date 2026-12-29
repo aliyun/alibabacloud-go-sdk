@@ -17,14 +17,16 @@ type iOperateAgentClientInstallRequest interface {
 	GetOs() *string
 	SetRegion(v string) *OperateAgentClientInstallRequest
 	GetRegion() *string
+	SetResourceDirectoryAccountId(v int64) *OperateAgentClientInstallRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuids(v string) *OperateAgentClientInstallRequest
 	GetUuids() *string
 }
 
 type OperateAgentClientInstallRequest struct {
-	// The list of IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).
+	// The IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).
 	//
-	// > You must specify either **InstanceIds*	- or **Uuids*	- to successfully call this operation. If you specify **InstanceIds**, you must also specify **Region*	- and **Os**.
+	// > You must specify either **InstanceIds*	- or **Uuids*	- to call this operation. If you specify **InstanceIds**, you must also specify **Region*	- and **Os**.
 	//
 	// example:
 	//
@@ -52,23 +54,31 @@ type OperateAgentClientInstallRequest struct {
 	Os *string `json:"Os,omitempty" xml:"Os,omitempty"`
 	// The region where the server resides. Valid values include but are not limited to:
 	//
-	// - cn-hangzhou: China (Hangzhou)
+	// - cn-hangzhou: Hangzhou
 	//
-	// - cn-beijing: China (Beijing)
+	// - cn-beijing: Beijing
 	//
-	// - cn-shanghai: China (Shanghai)
+	// - cn-shanghai: Shanghai
 	//
-	// - cn-zhangjiakou: China (Zhangjiakou)
+	// - cn-zhangjiakou: Zhangjiakou
 	//
-	// - cn-shenzhen: China (Shenzhen)
+	// - cn-shenzhen: Shenzhen
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The list of UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
 	//
-	// > You must specify either **InstanceIds*	- or **Uuids*	- to successfully call this operation.
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).
+	//
+	// > You must specify either **InstanceIds*	- or **Uuids*	- to call this operation.
 	//
 	// example:
 	//
@@ -100,6 +110,10 @@ func (s *OperateAgentClientInstallRequest) GetRegion() *string {
 	return s.Region
 }
 
+func (s *OperateAgentClientInstallRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *OperateAgentClientInstallRequest) GetUuids() *string {
 	return s.Uuids
 }
@@ -121,6 +135,11 @@ func (s *OperateAgentClientInstallRequest) SetOs(v string) *OperateAgentClientIn
 
 func (s *OperateAgentClientInstallRequest) SetRegion(v string) *OperateAgentClientInstallRequest {
 	s.Region = &v
+	return s
+}
+
+func (s *OperateAgentClientInstallRequest) SetResourceDirectoryAccountId(v int64) *OperateAgentClientInstallRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -21,6 +21,8 @@ type iModifyCycleTaskRequest interface {
 	GetParam() *string
 	SetPeriodUnit(v string) *ModifyCycleTaskRequest
 	GetPeriodUnit() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyCycleTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTargetEndTime(v int32) *ModifyCycleTaskRequest
 	GetTargetEndTime() *int32
 	SetTargetStartTime(v int32) *ModifyCycleTaskRequest
@@ -32,7 +34,9 @@ type iModifyCycleTaskRequest interface {
 }
 
 type ModifyCycleTaskRequest struct {
-	// The ID of the configuration. You can call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to query the value of this parameter.
+	// The ID of the configuration.
+	//
+	// > You can call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -42,9 +46,9 @@ type ModifyCycleTaskRequest struct {
 	ConfigId *string `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
 	// Specifies whether to enable the task. Valid values:
 	//
-	// - **1**: enabled
+	// - **1**: enabled.
 	//
-	// - **0**: disabled
+	// - **0**: disabled.
 	//
 	// example:
 	//
@@ -96,14 +100,22 @@ type ModifyCycleTaskRequest struct {
 	Param *string `json:"Param,omitempty" xml:"Param,omitempty"`
 	// The unit of the scan cycle. Valid values:
 	//
-	// - **day**: day
+	// - **day**: day.
 	//
-	// - **hour**: hour
+	// - **hour**: hour.
 	//
 	// example:
 	//
 	// day
 	PeriodUnit *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
+	// The ID of the member accounts of the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The end time of the task, in hours.
 	//
 	// example:
@@ -116,25 +128,25 @@ type ModifyCycleTaskRequest struct {
 	//
 	// 0
 	TargetStartTime *int32 `json:"TargetStartTime,omitempty" xml:"TargetStartTime,omitempty"`
-	// The name of the node. Valid values:
+	// The name of the task. Valid values:
 	//
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning
+	// - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
 	//
-	// - **IMAGE_SCAN**: image scanning
+	// - **IMAGE_SCAN**: image scanning.
 	//
-	// - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning
+	// - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
 	//
 	// example:
 	//
 	// EMG_VUL_SCHEDULE_SCAN
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The type of the node. Valid values:
+	// The type of the task. Valid values:
 	//
-	// - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning
+	// - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
 	//
-	// - **IMAGE_SCAN**: image scanning
+	// - **IMAGE_SCAN**: image scanning.
 	//
-	// - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning
+	// - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
 	//
 	// example:
 	//
@@ -172,6 +184,10 @@ func (s *ModifyCycleTaskRequest) GetParam() *string {
 
 func (s *ModifyCycleTaskRequest) GetPeriodUnit() *string {
 	return s.PeriodUnit
+}
+
+func (s *ModifyCycleTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ModifyCycleTaskRequest) GetTargetEndTime() *int32 {
@@ -217,6 +233,11 @@ func (s *ModifyCycleTaskRequest) SetParam(v string) *ModifyCycleTaskRequest {
 
 func (s *ModifyCycleTaskRequest) SetPeriodUnit(v string) *ModifyCycleTaskRequest {
 	s.PeriodUnit = &v
+	return s
+}
+
+func (s *ModifyCycleTaskRequest) SetResourceDirectoryAccountId(v int64) *ModifyCycleTaskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

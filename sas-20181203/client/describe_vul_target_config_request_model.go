@@ -9,6 +9,8 @@ type iDescribeVulTargetConfigRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeVulTargetConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *DescribeVulTargetConfigRequest
 	GetType() *string
 	SetUuid(v string) *DescribeVulTargetConfigRequest
@@ -16,15 +18,23 @@ type iDescribeVulTargetConfigRequest interface {
 }
 
 type DescribeVulTargetConfigRequest struct {
-	// The type of the vulnerability. Valid values:
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
 	//
-	// 	- **cve**: Linux software vulnerability
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
-	// 	- **sys**: Windows system vulnerability
+	// example:
 	//
-	// 	- **cms**: Web-CMS vulnerability
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The type of vulnerability to query. Valid values:
 	//
-	// 	- **emg**: urgent vulnerability
+	// - **cve**: Linux software vulnerability
+	//
+	// - **sys**: Windows system vulnerability
+	//
+	// - **cms**: Web-CMS vulnerability
+	//
+	// - **emg**: emergency vulnerability
 	//
 	// example:
 	//
@@ -46,12 +56,21 @@ func (s DescribeVulTargetConfigRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeVulTargetConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeVulTargetConfigRequest) GetType() *string {
 	return s.Type
 }
 
 func (s *DescribeVulTargetConfigRequest) GetUuid() *string {
 	return s.Uuid
+}
+
+func (s *DescribeVulTargetConfigRequest) SetResourceDirectoryAccountId(v int64) *DescribeVulTargetConfigRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeVulTargetConfigRequest) SetType(v string) *DescribeVulTargetConfigRequest {

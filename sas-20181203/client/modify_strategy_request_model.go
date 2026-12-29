@@ -21,6 +21,8 @@ type iModifyStrategyRequest interface {
 	GetId() *string
 	SetName(v string) *ModifyStrategyRequest
 	GetName() *string
+	SetResourceDirectoryAccountId(v string) *ModifyStrategyRequest
+	GetResourceDirectoryAccountId() *string
 	SetRiskCustomParams(v string) *ModifyStrategyRequest
 	GetRiskCustomParams() *string
 	SetRiskSubTypeName(v string) *ModifyStrategyRequest
@@ -34,7 +36,7 @@ type iModifyStrategyRequest interface {
 }
 
 type ModifyStrategyRequest struct {
-	// The policy type. Valid values:
+	// The type of the policy. Valid values:
 	//
 	// - **custom**: custom policy.
 	//
@@ -46,7 +48,7 @@ type ModifyStrategyRequest struct {
 	//
 	// common
 	CustomType *string `json:"CustomType,omitempty" xml:"CustomType,omitempty"`
-	// The cycle of the baseline check. Valid values:
+	// The cycle for the baseline check. Valid values:
 	//
 	// - **1**: Every 1 day.
 	//
@@ -64,23 +66,23 @@ type ModifyStrategyRequest struct {
 	CycleDays *string `json:"CycleDays,omitempty" xml:"CycleDays,omitempty"`
 	// The start time of the baseline check. Valid values:
 	//
-	// - **0**: The baseline check starts between 00:00 and 06:00.
+	// - **0**: The baseline check starts at 00:00 and ends at 06:00.
 	//
-	// - **6**: The baseline check starts between 06:00 and 12:00.
+	// - **6**: The baseline check starts at 06:00 and ends at 12:00.
 	//
-	// - **12**: The baseline check starts between 12:00 and 18:00.
+	// - **12**: The baseline check starts at 12:00 and ends at 18:00.
 	//
-	// - **18**: The baseline check starts between 18:00 and 24:00.
+	// - **18**: The baseline check starts at 18:00 and ends at 24:00.
 	//
 	// > This parameter is deprecated.
 	//
-	// The value indicates the start hour of the daily check period, in hours.
+	// This value indicates the start hour of the daily check period, in hours.
 	//
 	// example:
 	//
 	// 18
 	CycleStartTime *string `json:"CycleStartTime,omitempty" xml:"CycleStartTime,omitempty"`
-	// The end time of the policy execution. Format: hh:mm:ss.
+	// The end time of the policy execution. The format is hh:mm:ss.
 	//
 	// This parameter is required.
 	//
@@ -88,7 +90,7 @@ type ModifyStrategyRequest struct {
 	//
 	// 05:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The ID of the baseline check policy.
+	// The ID of the baseline policy.
 	//
 	// example:
 	//
@@ -102,29 +104,37 @@ type ModifyStrategyRequest struct {
 	//
 	// testStrategy
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The custom configuration of baseline check items. The value is in JSON format and contains the following parameters:
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
 	//
-	// - **typeName**: The baseline name.
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The custom configurations for baseline check items. The value is in JSON format and includes the following parameters:
+	//
+	// - **typeName**: The name of the baseline.
 	//
 	// - **checkDetails**: The check details. The value is in JSON format.
 	//
 	//     - **checkId**: The ID of the check item.
 	//
-	//     - **rules**: The policy configuration. The value is in JSON format.
+	//     - **rules**: The policy configurations. The value is in JSON format.
 	//
 	//         - **ruleId**: The ID of the policy configuration.
 	//
-	//         - **paramList**: The collection of policy parameter settings. The value is in JSON format.
+	//         - **paramList**: The policy parameter configurations. The value is in JSON format.
 	//
-	//             - **paramName**: The parameter name.
+	//             - **paramName**: The name of the parameter.
 	//
-	//             - **value**: The parameter settings value.
+	//             - **value**: The value of the parameter settings.
 	//
 	// example:
 	//
 	// [{"typeName":"hc_centos_6_custom","checkDetails":[{"checkId":4,"rules":[{"ruleId":"pass_min_days_login_defs.must.cus","paramList":[{"paramName":"range_val","value":"7"}]}]}]}]
 	RiskCustomParams *string `json:"RiskCustomParams,omitempty" xml:"RiskCustomParams,omitempty"`
-	// The subtype of the check item. You can call the [DescribeRiskType](~~DescribeRiskType~~) operation to obtain the subtype.
+	// The subtype of the check item. You can call the [DescribeRiskType](~~DescribeRiskType~~) operation to obtain the value.
 	//
 	// This parameter is required.
 	//
@@ -132,13 +142,13 @@ type ModifyStrategyRequest struct {
 	//
 	// hc_exploit_redis
 	RiskSubTypeName *string `json:"RiskSubTypeName,omitempty" xml:"RiskSubTypeName,omitempty"`
-	// The source IP address of the request.
+	// The source IP address.
 	//
 	// example:
 	//
 	// 192.168.X.X
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The start time of the policy execution. Format: hh:mm:ss.
+	// The start time of the policy execution. The format is hh:mm:ss.
 	//
 	// This parameter is required.
 	//
@@ -148,9 +158,9 @@ type ModifyStrategyRequest struct {
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The scan method of the policy. Valid values:
 	//
-	// - **groupId**: group-based scan.
+	// - **groupId**: group scan.
 	//
-	// - **uuid**: asset-based scan.
+	// - **uuid**: asset scan.
 	//
 	// This parameter is required.
 	//
@@ -190,6 +200,10 @@ func (s *ModifyStrategyRequest) GetId() *string {
 
 func (s *ModifyStrategyRequest) GetName() *string {
 	return s.Name
+}
+
+func (s *ModifyStrategyRequest) GetResourceDirectoryAccountId() *string {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ModifyStrategyRequest) GetRiskCustomParams() *string {
@@ -239,6 +253,11 @@ func (s *ModifyStrategyRequest) SetId(v string) *ModifyStrategyRequest {
 
 func (s *ModifyStrategyRequest) SetName(v string) *ModifyStrategyRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *ModifyStrategyRequest) SetResourceDirectoryAccountId(v string) *ModifyStrategyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

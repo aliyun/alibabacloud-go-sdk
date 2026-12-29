@@ -11,6 +11,8 @@ type iModifyAutoDelConfigRequest interface {
 	GoString() string
 	SetDays(v int32) *ModifyAutoDelConfigRequest
 	GetDays() *int32
+	SetResourceDirectoryAccountId(v string) *ModifyAutoDelConfigRequest
+	GetResourceDirectoryAccountId() *string
 }
 
 type ModifyAutoDelConfigRequest struct {
@@ -25,7 +27,8 @@ type ModifyAutoDelConfigRequest struct {
 	// example:
 	//
 	// 30
-	Days *int32 `json:"Days,omitempty" xml:"Days,omitempty"`
+	Days                       *int32  `json:"Days,omitempty" xml:"Days,omitempty"`
+	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ModifyAutoDelConfigRequest) String() string {
@@ -40,8 +43,17 @@ func (s *ModifyAutoDelConfigRequest) GetDays() *int32 {
 	return s.Days
 }
 
+func (s *ModifyAutoDelConfigRequest) GetResourceDirectoryAccountId() *string {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyAutoDelConfigRequest) SetDays(v int32) *ModifyAutoDelConfigRequest {
 	s.Days = &v
+	return s
+}
+
+func (s *ModifyAutoDelConfigRequest) SetResourceDirectoryAccountId(v string) *ModifyAutoDelConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

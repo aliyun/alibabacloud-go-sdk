@@ -11,6 +11,8 @@ type iModifyConcernNecessityRequest interface {
 	GoString() string
 	SetConcernNecessity(v string) *ModifyConcernNecessityRequest
 	GetConcernNecessity() *string
+	SetResourceDirectoryAccountId(v string) *ModifyConcernNecessityRequest
+	GetResourceDirectoryAccountId() *string
 }
 
 type ModifyConcernNecessityRequest struct {
@@ -25,7 +27,8 @@ type ModifyConcernNecessityRequest struct {
 	// example:
 	//
 	// asap,nntf
-	ConcernNecessity *string `json:"ConcernNecessity,omitempty" xml:"ConcernNecessity,omitempty"`
+	ConcernNecessity           *string `json:"ConcernNecessity,omitempty" xml:"ConcernNecessity,omitempty"`
+	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ModifyConcernNecessityRequest) String() string {
@@ -40,8 +43,17 @@ func (s *ModifyConcernNecessityRequest) GetConcernNecessity() *string {
 	return s.ConcernNecessity
 }
 
+func (s *ModifyConcernNecessityRequest) GetResourceDirectoryAccountId() *string {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyConcernNecessityRequest) SetConcernNecessity(v string) *ModifyConcernNecessityRequest {
 	s.ConcernNecessity = &v
+	return s
+}
+
+func (s *ModifyConcernNecessityRequest) SetResourceDirectoryAccountId(v string) *ModifyConcernNecessityRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

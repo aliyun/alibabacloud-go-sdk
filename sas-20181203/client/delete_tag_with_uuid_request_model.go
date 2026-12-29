@@ -9,6 +9,8 @@ type iDeleteTagWithUuidRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DeleteTagWithUuidRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTagName(v string) *DeleteTagWithUuidRequest
 	GetTagName() *string
 	SetUuidList(v string) *DeleteTagWithUuidRequest
@@ -16,7 +18,15 @@ type iDeleteTagWithUuidRequest interface {
 }
 
 type DeleteTagWithUuidRequest struct {
-	// The tag name.
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The name of the tag.
 	//
 	// This parameter is required.
 	//
@@ -24,9 +34,9 @@ type DeleteTagWithUuidRequest struct {
 	//
 	// abc
 	TagName *string `json:"TagName,omitempty" xml:"TagName,omitempty"`
-	// The list of server UUIDs.
+	// The UUIDs of the servers.
 	//
-	// > If UuidList is specified, Security Center deletes the tag only from the servers specified in UuidList when you call this operation. If UuidList is empty, Security Center deletes the tag from all servers.
+	// > If UuidList is specified, Security Center deletes the tag only from the servers specified in UuidList when you call this operation. If UuidList is left empty, Security Center deletes the tag from all servers.
 	//
 	// example:
 	//
@@ -42,12 +52,21 @@ func (s DeleteTagWithUuidRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DeleteTagWithUuidRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteTagWithUuidRequest) GetTagName() *string {
 	return s.TagName
 }
 
 func (s *DeleteTagWithUuidRequest) GetUuidList() *string {
 	return s.UuidList
+}
+
+func (s *DeleteTagWithUuidRequest) SetResourceDirectoryAccountId(v int64) *DeleteTagWithUuidRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DeleteTagWithUuidRequest) SetTagName(v string) *DeleteTagWithUuidRequest {

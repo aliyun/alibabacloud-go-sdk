@@ -13,6 +13,8 @@ type iInstallHybridProxyRequest interface {
 	GetClusterName() *string
 	SetInstallCode(v string) *InstallHybridProxyRequest
 	GetInstallCode() *string
+	SetResourceDirectoryAccountId(v int64) *InstallHybridProxyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetYundunUuids(v []*string) *InstallHybridProxyRequest
 	GetYundunUuids() []*string
 }
@@ -33,7 +35,8 @@ type InstallHybridProxyRequest struct {
 	// example:
 	//
 	// Z9c8SA
-	InstallCode *string `json:"InstallCode,omitempty" xml:"InstallCode,omitempty"`
+	InstallCode                *string `json:"InstallCode,omitempty" xml:"InstallCode,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of UUIDs for the proxy machines.
 	//
 	// This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.
@@ -56,6 +59,10 @@ func (s *InstallHybridProxyRequest) GetInstallCode() *string {
 	return s.InstallCode
 }
 
+func (s *InstallHybridProxyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *InstallHybridProxyRequest) GetYundunUuids() []*string {
 	return s.YundunUuids
 }
@@ -67,6 +74,11 @@ func (s *InstallHybridProxyRequest) SetClusterName(v string) *InstallHybridProxy
 
 func (s *InstallHybridProxyRequest) SetInstallCode(v string) *InstallHybridProxyRequest {
 	s.InstallCode = &v
+	return s
+}
+
+func (s *InstallHybridProxyRequest) SetResourceDirectoryAccountId(v int64) *InstallHybridProxyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

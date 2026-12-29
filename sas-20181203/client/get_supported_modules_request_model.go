@@ -11,6 +11,8 @@ type iGetSupportedModulesRequest interface {
 	GoString() string
 	SetLang(v string) *GetSupportedModulesRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetSupportedModulesRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetSupportedModulesRequest struct {
@@ -23,7 +25,8 @@ type GetSupportedModulesRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetSupportedModulesRequest) String() string {
@@ -38,8 +41,17 @@ func (s *GetSupportedModulesRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetSupportedModulesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetSupportedModulesRequest) SetLang(v string) *GetSupportedModulesRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetSupportedModulesRequest) SetResourceDirectoryAccountId(v int64) *GetSupportedModulesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

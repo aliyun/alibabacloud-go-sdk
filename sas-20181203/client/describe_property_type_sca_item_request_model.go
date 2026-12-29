@@ -15,6 +15,8 @@ type iDescribePropertyTypeScaItemRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *DescribePropertyTypeScaItemRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribePropertyTypeScaItemRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribePropertyTypeScaItemRequest struct {
@@ -24,7 +26,7 @@ type DescribePropertyTypeScaItemRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The language of the request and response. Valid values:
+	// The language of the request and response messages. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -34,14 +36,22 @@ type DescribePropertyTypeScaItemRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The paging size, which specifies the maximum number of entries to return per page in a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned.
+	// The maximum number of entries to return on each page during paging. In a paged query, the default value is 20. If you leave this parameter empty, 20 entries are returned by default.
 	//
-	// > Specify a value for this parameter.
+	// > Specify a value for PageSize.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribePropertyTypeScaItemRequest) String() string {
@@ -64,6 +74,10 @@ func (s *DescribePropertyTypeScaItemRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribePropertyTypeScaItemRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribePropertyTypeScaItemRequest) SetCurrentPage(v int32) *DescribePropertyTypeScaItemRequest {
 	s.CurrentPage = &v
 	return s
@@ -76,6 +90,11 @@ func (s *DescribePropertyTypeScaItemRequest) SetLang(v string) *DescribeProperty
 
 func (s *DescribePropertyTypeScaItemRequest) SetPageSize(v int32) *DescribePropertyTypeScaItemRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribePropertyTypeScaItemRequest) SetResourceDirectoryAccountId(v int64) *DescribePropertyTypeScaItemRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -24,9 +24,9 @@ type DescribeVulTargetConfigResponseBody struct {
 	//
 	// 9FBC6E47-7508-58C9-9E76-528E118CB1CC
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// An array that consists of the configurations.
+	// The list of server vulnerability configurations.
 	TargetConfigs []*DescribeVulTargetConfigResponseBodyTargetConfigs `json:"TargetConfigs,omitempty" xml:"TargetConfigs,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of returned results.
 	//
 	// example:
 	//
@@ -83,35 +83,35 @@ func (s *DescribeVulTargetConfigResponseBody) Validate() error {
 }
 
 type DescribeVulTargetConfigResponseBodyTargetConfigs struct {
-	// Indicates whether the vulnerability scan feature is enabled for the server.
+	// The vulnerability switch for the server. Valid values:
 	//
-	// 	- **off**: disabled
+	// - **off**: disabled
 	//
-	// 	- **on**: enabled
+	// - **on**: enabled
 	//
 	// example:
 	//
 	// on
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// Indicates whether the vulnerability scan feature is enabled for all servers. Valid values:
+	// The global switch. Valid values:
 	//
-	// 	- **off**: disabled
+	// - **off**: disabled
 	//
-	// 	- **on**: enabled
+	// - **on**: enabled
 	//
 	// example:
 	//
 	// on
 	OverAllConfig *string `json:"OverAllConfig,omitempty" xml:"OverAllConfig,omitempty"`
-	// The type of the vulnerability. Valid values:
+	// The type of vulnerability to query. Valid values:
 	//
-	// 	- **cve**: Linux software vulnerability
+	// - **cve**: Linux software vulnerability
 	//
-	// 	- **sys**: Windows system vulnerability
+	// - **sys**: Windows system vulnerability
 	//
-	// 	- **cms**: Web-CMS vulnerability
+	// - **cms**: Web-CMS vulnerability
 	//
-	// 	- **emg**: urgent vulnerability
+	// - **emg**: emergency vulnerability
 	//
 	// example:
 	//

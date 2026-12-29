@@ -11,6 +11,8 @@ type iModifyStrategyTargetRequest interface {
 	GoString() string
 	SetConfig(v string) *ModifyStrategyTargetRequest
 	GetConfig() *string
+	SetResourceDirectoryAccountId(v string) *ModifyStrategyTargetRequest
+	GetResourceDirectoryAccountId() *string
 	SetSourceIp(v string) *ModifyStrategyTargetRequest
 	GetSourceIp() *string
 	SetTarget(v string) *ModifyStrategyTargetRequest
@@ -29,7 +31,8 @@ type ModifyStrategyTargetRequest struct {
 	// example:
 	//
 	// {"strategyId":8070645}
-	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
+	Config                     *string `json:"Config,omitempty" xml:"Config,omitempty"`
+	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -78,6 +81,10 @@ func (s *ModifyStrategyTargetRequest) GetConfig() *string {
 	return s.Config
 }
 
+func (s *ModifyStrategyTargetRequest) GetResourceDirectoryAccountId() *string {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyStrategyTargetRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -92,6 +99,11 @@ func (s *ModifyStrategyTargetRequest) GetType() *string {
 
 func (s *ModifyStrategyTargetRequest) SetConfig(v string) *ModifyStrategyTargetRequest {
 	s.Config = &v
+	return s
+}
+
+func (s *ModifyStrategyTargetRequest) SetResourceDirectoryAccountId(v string) *ModifyStrategyTargetRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

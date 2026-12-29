@@ -13,6 +13,8 @@ type iCreateUserSettingRequest interface {
 	GetAlertLevels() *string
 	SetInvalidWarningKeepDays(v int32) *CreateUserSettingRequest
 	GetInvalidWarningKeepDays() *int32
+	SetResourceDirectoryAccountId(v string) *CreateUserSettingRequest
+	GetResourceDirectoryAccountId() *string
 	SetSourceIp(v string) *CreateUserSettingRequest
 	GetSourceIp() *string
 }
@@ -30,6 +32,14 @@ type CreateUserSettingRequest struct {
 	//
 	// 7
 	InvalidWarningKeepDays *int32 `json:"InvalidWarningKeepDays,omitempty" xml:"InvalidWarningKeepDays,omitempty"`
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -54,6 +64,10 @@ func (s *CreateUserSettingRequest) GetInvalidWarningKeepDays() *int32 {
 	return s.InvalidWarningKeepDays
 }
 
+func (s *CreateUserSettingRequest) GetResourceDirectoryAccountId() *string {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateUserSettingRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -65,6 +79,11 @@ func (s *CreateUserSettingRequest) SetAlertLevels(v string) *CreateUserSettingRe
 
 func (s *CreateUserSettingRequest) SetInvalidWarningKeepDays(v int32) *CreateUserSettingRequest {
 	s.InvalidWarningKeepDays = &v
+	return s
+}
+
+func (s *CreateUserSettingRequest) SetResourceDirectoryAccountId(v string) *CreateUserSettingRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

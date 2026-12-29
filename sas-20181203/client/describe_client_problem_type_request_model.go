@@ -11,6 +11,8 @@ type iDescribeClientProblemTypeRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeClientProblemTypeRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeClientProblemTypeRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeClientProblemTypeRequest struct {
@@ -24,6 +26,14 @@ type DescribeClientProblemTypeRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member account in the resource folder (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeClientProblemTypeRequest) String() string {
@@ -38,8 +48,17 @@ func (s *DescribeClientProblemTypeRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeClientProblemTypeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeClientProblemTypeRequest) SetLang(v string) *DescribeClientProblemTypeRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeClientProblemTypeRequest) SetResourceDirectoryAccountId(v int64) *DescribeClientProblemTypeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

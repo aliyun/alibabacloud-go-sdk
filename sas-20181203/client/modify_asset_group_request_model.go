@@ -11,6 +11,8 @@ type iModifyAssetGroupRequest interface {
 	GoString() string
 	SetGroupId(v int64) *ModifyAssetGroupRequest
 	GetGroupId() *int64
+	SetResourceDirectoryAccountId(v int64) *ModifyAssetGroupRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *ModifyAssetGroupRequest
 	GetSourceIp() *string
 	SetUuids(v string) *ModifyAssetGroupRequest
@@ -18,9 +20,9 @@ type iModifyAssetGroupRequest interface {
 }
 
 type ModifyAssetGroupRequest struct {
-	// The ID of the new server group.
+	// The ID of the new group for the servers.
 	//
-	// > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the ID of the server group.
+	// > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to obtain the group ID.
 	//
 	// This parameter is required.
 	//
@@ -28,15 +30,23 @@ type ModifyAssetGroupRequest struct {
 	//
 	// 9586199
 	GroupId *int64 `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
 	//
 	// 10.12.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The UUIDs of the servers whose groups you want to change. Separate multiple UUIDs with commas (,).
+	// The UUIDs of the servers whose group you want to change. Separate multiple UUIDs with commas (,).
 	//
-	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of the servers.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUIDs of the servers.
 	//
 	// This parameter is required.
 	//
@@ -58,6 +68,10 @@ func (s *ModifyAssetGroupRequest) GetGroupId() *int64 {
 	return s.GroupId
 }
 
+func (s *ModifyAssetGroupRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyAssetGroupRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -68,6 +82,11 @@ func (s *ModifyAssetGroupRequest) GetUuids() *string {
 
 func (s *ModifyAssetGroupRequest) SetGroupId(v int64) *ModifyAssetGroupRequest {
 	s.GroupId = &v
+	return s
+}
+
+func (s *ModifyAssetGroupRequest) SetResourceDirectoryAccountId(v int64) *ModifyAssetGroupRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -11,6 +11,8 @@ type iDescribeSummaryInfoRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeSummaryInfoRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v string) *DescribeSummaryInfoRequest
+	GetResourceDirectoryAccountId() *string
 	SetSourceIp(v string) *DescribeSummaryInfoRequest
 	GetSourceIp() *string
 }
@@ -26,6 +28,14 @@ type DescribeSummaryInfoRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -46,12 +56,21 @@ func (s *DescribeSummaryInfoRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeSummaryInfoRequest) GetResourceDirectoryAccountId() *string {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeSummaryInfoRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
 
 func (s *DescribeSummaryInfoRequest) SetLang(v string) *DescribeSummaryInfoRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeSummaryInfoRequest) SetResourceDirectoryAccountId(v string) *DescribeSummaryInfoRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

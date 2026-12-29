@@ -11,6 +11,8 @@ type iGetAssetDetailByUuidRequest interface {
 	GoString() string
 	SetLang(v string) *GetAssetDetailByUuidRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetAssetDetailByUuidRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *GetAssetDetailByUuidRequest
 	GetSourceIp() *string
 	SetUuid(v string) *GetAssetDetailByUuidRequest
@@ -28,6 +30,14 @@ type GetAssetDetailByUuidRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
 	//
 	// example:
@@ -36,7 +46,7 @@ type GetAssetDetailByUuidRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// The UUID of the asset to query.
 	//
-	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the value of this parameter.
+	// > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -58,6 +68,10 @@ func (s *GetAssetDetailByUuidRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *GetAssetDetailByUuidRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetAssetDetailByUuidRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -68,6 +82,11 @@ func (s *GetAssetDetailByUuidRequest) GetUuid() *string {
 
 func (s *GetAssetDetailByUuidRequest) SetLang(v string) *GetAssetDetailByUuidRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetAssetDetailByUuidRequest) SetResourceDirectoryAccountId(v int64) *GetAssetDetailByUuidRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

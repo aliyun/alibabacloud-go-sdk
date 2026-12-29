@@ -19,6 +19,8 @@ type iModifyImageRegistryRequest interface {
 	GetPort() *int32
 	SetRegistryHostIp(v string) *ModifyImageRegistryRequest
 	GetRegistryHostIp() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyImageRegistryRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTransPerHour(v int32) *ModifyImageRegistryRequest
 	GetTransPerHour() *int32
 	SetUserName(v string) *ModifyImageRegistryRequest
@@ -32,7 +34,7 @@ type ModifyImageRegistryRequest struct {
 	//
 	// 114.55.xxx.xxx
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The ID of the image registry. You can call the [PageImageRegistry](https://help.aliyun.com/document_detail/471986.html) operation to obtain the ID.
+	// The ID of the image registry. You can obtain the image registry ID by calling the [PageImageRegistry](https://help.aliyun.com/document_detail/471986.html) operation.
 	//
 	// example:
 	//
@@ -56,6 +58,14 @@ type ModifyImageRegistryRequest struct {
 	//
 	// 192.168.0.1
 	RegistryHostIp *string `json:"RegistryHostIp,omitempty" xml:"RegistryHostIp,omitempty"`
+	// The ID of the member account in the resource folder (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The number of images scanned per hour.
 	//
 	// example:
@@ -98,6 +108,10 @@ func (s *ModifyImageRegistryRequest) GetRegistryHostIp() *string {
 	return s.RegistryHostIp
 }
 
+func (s *ModifyImageRegistryRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyImageRegistryRequest) GetTransPerHour() *int32 {
 	return s.TransPerHour
 }
@@ -128,6 +142,11 @@ func (s *ModifyImageRegistryRequest) SetPort(v int32) *ModifyImageRegistryReques
 
 func (s *ModifyImageRegistryRequest) SetRegistryHostIp(v string) *ModifyImageRegistryRequest {
 	s.RegistryHostIp = &v
+	return s
+}
+
+func (s *ModifyImageRegistryRequest) SetResourceDirectoryAccountId(v int64) *ModifyImageRegistryRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

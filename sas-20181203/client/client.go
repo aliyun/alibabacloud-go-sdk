@@ -660,6 +660,10 @@ func (client *Client) AddCloudVendorAccountAKWithOptions(request *AddCloudVendor
 		query["Regions"] = request.Regions
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SecretId) {
 		query["SecretId"] = request.SecretId
 	}
@@ -1981,11 +1985,11 @@ func (client *Client) AddSasModuleTrial(request *AddSasModuleTrialRequest) (_res
 
 // Summary:
 //
-// Adds a tag to assets.
+// Adds asset tags by UUID.
 //
 // Description:
 //
-// Security Center provides asset importance tags and custom tags. You can call the AddTagWithUuid operation to add only a custom tag to assets.
+// Asset tags are divided into asset importance tags and custom tags. When you call this operation, only custom tags bound to assets are supported.
 //
 // @param request - AddTagWithUuidRequest
 //
@@ -2000,6 +2004,10 @@ func (client *Client) AddTagWithUuidWithOptions(request *AddTagWithUuidRequest, 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TagName) {
 		query["TagName"] = request.TagName
 	}
@@ -2033,11 +2041,11 @@ func (client *Client) AddTagWithUuidWithOptions(request *AddTagWithUuidRequest, 
 
 // Summary:
 //
-// Adds a tag to assets.
+// Adds asset tags by UUID.
 //
 // Description:
 //
-// Security Center provides asset importance tags and custom tags. You can call the AddTagWithUuid operation to add only a custom tag to assets.
+// Asset tags are divided into asset importance tags and custom tags. When you call this operation, only custom tags bound to assets are supported.
 //
 // @param request - AddTagWithUuidRequest
 //
@@ -2080,6 +2088,10 @@ func (client *Client) AddUninstallClientsByUuidsWithOptions(request *AddUninstal
 
 	if !dara.IsNil(request.Region) {
 		query["Region"] = request.Region
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -2737,7 +2749,7 @@ func (client *Client) BindAuthToMachine(request *BindAuthToMachineRequest) (_res
 
 // Summary:
 //
-// Connects servers to a proxy server. After you create a cluster and deploy the proxy server, you can add servers as clients to the proxy cluster to protect the servers by using Security Center through the proxy.
+// Onboards servers to a proxy cluster. After you create a cluster and deploy proxy servers, you can add servers as clients to the proxy cluster to protect the servers by using Security Center through the proxy.
 //
 // @param request - BindHybridProxyRequest
 //
@@ -2754,6 +2766,10 @@ func (client *Client) BindHybridProxyWithOptions(request *BindHybridProxyRequest
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterName) {
 		query["ClusterName"] = request.ClusterName
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.YundunUuids) {
@@ -2785,7 +2801,7 @@ func (client *Client) BindHybridProxyWithOptions(request *BindHybridProxyRequest
 
 // Summary:
 //
-// Connects servers to a proxy server. After you create a cluster and deploy the proxy server, you can add servers as clients to the proxy cluster to protect the servers by using Security Center through the proxy.
+// Onboards servers to a proxy cluster. After you create a cluster and deploy proxy servers, you can add servers as clients to the proxy cluster to protect the servers by using Security Center through the proxy.
 //
 // @param request - BindHybridProxyRequest
 //
@@ -5303,7 +5319,7 @@ func (client *Client) CreateCustomizedDict(request *CreateCustomizedDictRequest)
 
 // Summary:
 //
-// Creates an epoch scan node, including image scans, emergency vulnerability scanning, and virus scans.
+// Creates a periodic scan task, including image scanning, emergency vulnerability scanning, and virus scanning.
 //
 // @param request - CreateCycleTaskRequest
 //
@@ -5344,6 +5360,10 @@ func (client *Client) CreateCycleTaskWithOptions(request *CreateCycleTaskRequest
 
 	if !dara.IsNil(request.PeriodUnit) {
 		query["PeriodUnit"] = request.PeriodUnit
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -5391,7 +5411,7 @@ func (client *Client) CreateCycleTaskWithOptions(request *CreateCycleTaskRequest
 
 // Summary:
 //
-// Creates an epoch scan node, including image scans, emergency vulnerability scanning, and virus scans.
+// Creates a periodic scan task, including image scanning, emergency vulnerability scanning, and virus scanning.
 //
 // @param request - CreateCycleTaskRequest
 //
@@ -9384,6 +9404,10 @@ func (client *Client) CreateUserSettingWithOptions(request *CreateUserSettingReq
 		query["InvalidWarningKeepDays"] = request.InvalidWarningKeepDays
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -11059,6 +11083,10 @@ func (client *Client) DeleteCycleTaskWithOptions(request *DeleteCycleTaskRequest
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ConfigId) {
 		query["ConfigId"] = request.ConfigId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -13302,6 +13330,10 @@ func (client *Client) DeleteStrategyWithOptions(request *DeleteStrategyRequest, 
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -13419,7 +13451,7 @@ func (client *Client) DeleteSuspEventNode(request *DeleteSuspEventNodeRequest) (
 //
 // Description:
 //
-// Asset tags are categorized into importance tags and custom tags. This operation only deletes custom tags bound to assets and does not support deleting importance tags.
+// Asset tags are classified into asset importance tags and custom tags. When you call this operation, you can only delete custom tags bound to assets. Asset importance tags cannot be deleted.
 //
 // @param request - DeleteTagWithUuidRequest
 //
@@ -13434,6 +13466,10 @@ func (client *Client) DeleteTagWithUuidWithOptions(request *DeleteTagWithUuidReq
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TagName) {
 		query["TagName"] = request.TagName
 	}
@@ -13471,7 +13507,7 @@ func (client *Client) DeleteTagWithUuidWithOptions(request *DeleteTagWithUuidReq
 //
 // Description:
 //
-// Asset tags are categorized into importance tags and custom tags. This operation only deletes custom tags bound to assets and does not support deleting importance tags.
+// Asset tags are classified into asset importance tags and custom tags. When you call this operation, you can only delete custom tags bound to assets. Asset importance tags cannot be deleted.
 //
 // @param request - DeleteTagWithUuidRequest
 //
@@ -14412,6 +14448,10 @@ func (client *Client) DescribeAgentInstallStatusWithOptions(request *DescribeAge
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -14840,7 +14880,7 @@ func (client *Client) DescribeAllEntity(request *DescribeAllEntityRequest) (_res
 
 // Summary:
 //
-// Queries the information of all server groups.
+// Queries the information about all server groups.
 //
 // @param request - DescribeAllGroupsRequest
 //
@@ -14857,6 +14897,10 @@ func (client *Client) DescribeAllGroupsWithOptions(request *DescribeAllGroupsReq
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -14884,7 +14928,7 @@ func (client *Client) DescribeAllGroupsWithOptions(request *DescribeAllGroupsReq
 
 // Summary:
 //
-// Queries the information of all server groups.
+// Queries the information about all server groups.
 //
 // @param request - DescribeAllGroupsRequest
 //
@@ -18231,7 +18275,7 @@ func (client *Client) DescribeClientConfStrategy(request *DescribeClientConfStra
 
 // Summary:
 //
-// Retrieves the list of categories for client issue diagnostics.
+// Retrieves the list of client issue diagnostic categories.
 //
 // @param request - DescribeClientProblemTypeRequest
 //
@@ -18248,6 +18292,10 @@ func (client *Client) DescribeClientProblemTypeWithOptions(request *DescribeClie
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -18275,7 +18323,7 @@ func (client *Client) DescribeClientProblemTypeWithOptions(request *DescribeClie
 
 // Summary:
 //
-// Retrieves the list of categories for client issue diagnostics.
+// Retrieves the list of client issue diagnostic categories.
 //
 // @param request - DescribeClientProblemTypeRequest
 //
@@ -18491,6 +18539,10 @@ func (client *Client) DescribeCloudVendorAccountAKListWithOptions(request *Descr
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Status) {
@@ -19502,7 +19554,7 @@ func (client *Client) DescribeCommonTargetResultList(request *DescribeCommonTarg
 
 // Summary:
 //
-// Queries the remediation necessity of vulnerabilities of concern.
+// Queries the necessity of fixing concerned vulnerabilities.
 //
 // @param request - DescribeConcernNecessityRequest
 //
@@ -19519,6 +19571,10 @@ func (client *Client) DescribeConcernNecessityWithOptions(request *DescribeConce
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -19546,7 +19602,7 @@ func (client *Client) DescribeConcernNecessityWithOptions(request *DescribeConce
 
 // Summary:
 //
-// Queries the remediation necessity of vulnerabilities of concern.
+// Queries the necessity of fixing concerned vulnerabilities.
 //
 // @param request - DescribeConcernNecessityRequest
 //
@@ -21067,6 +21123,10 @@ func (client *Client) DescribeCustomizedStrategyTargetsWithOptions(request *Desc
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -21114,7 +21174,7 @@ func (client *Client) DescribeCustomizedStrategyTargets(request *DescribeCustomi
 
 // Summary:
 //
-// Queries the list of general scheduled tasks, including image scans, emergency vulnerability scanning, and virus scanning.
+// Queries the list of general scheduled nodes, including image scanning, emergency vulnerability scanning, and virus scanning.
 //
 // @param request - DescribeCycleTaskListRequest
 //
@@ -21139,6 +21199,10 @@ func (client *Client) DescribeCycleTaskListWithOptions(request *DescribeCycleTas
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TaskName) {
@@ -21174,7 +21238,7 @@ func (client *Client) DescribeCycleTaskListWithOptions(request *DescribeCycleTas
 
 // Summary:
 //
-// Queries the list of general scheduled tasks, including image scans, emergency vulnerability scanning, and virus scanning.
+// Queries the list of general scheduled nodes, including image scanning, emergency vulnerability scanning, and virus scanning.
 //
 // @param request - DescribeCycleTaskListRequest
 //
@@ -28079,6 +28143,10 @@ func (client *Client) DescribeInstanceStatisticsWithOptions(request *DescribeIns
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -28402,7 +28470,7 @@ func (client *Client) DescribeLogShipperStatus(request *DescribeLogShipperStatus
 
 // Summary:
 //
-// Queries the configuration of unusual logon detection rules for servers.
+// Queries the configurations of unusual logon detection rules for servers.
 //
 // @param request - DescribeLoginBaseConfigsRequest
 //
@@ -28423,6 +28491,10 @@ func (client *Client) DescribeLoginBaseConfigsWithOptions(request *DescribeLogin
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Target) {
@@ -28458,7 +28530,7 @@ func (client *Client) DescribeLoginBaseConfigsWithOptions(request *DescribeLogin
 
 // Summary:
 //
-// Queries the configuration of unusual logon detection rules for servers.
+// Queries the configurations of unusual logon detection rules for servers.
 //
 // @param request - DescribeLoginBaseConfigsRequest
 //
@@ -30797,7 +30869,7 @@ func (client *Client) DescribePropertySoftwareItem(request *DescribePropertySoft
 
 // Summary:
 //
-// Queries the middleware types for Asset Fingerprints.
+// Queries the middleware types in Asset Fingerprints.
 //
 // @param request - DescribePropertyTypeScaItemRequest
 //
@@ -30822,6 +30894,10 @@ func (client *Client) DescribePropertyTypeScaItemWithOptions(request *DescribePr
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -30849,7 +30925,7 @@ func (client *Client) DescribePropertyTypeScaItemWithOptions(request *DescribePr
 
 // Summary:
 //
-// Queries the middleware types for Asset Fingerprints.
+// Queries the middleware types in Asset Fingerprints.
 //
 // @param request - DescribePropertyTypeScaItemRequest
 //
@@ -32126,7 +32202,7 @@ func (client *Client) DescribeRiskListCheckResult(request *DescribeRiskListCheck
 
 // Summary:
 //
-// Queries baseline types.
+// Queries the baseline types.
 //
 // @param request - DescribeRiskTypeRequest
 //
@@ -32143,6 +32219,10 @@ func (client *Client) DescribeRiskTypeWithOptions(request *DescribeRiskTypeReque
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -32178,7 +32258,7 @@ func (client *Client) DescribeRiskTypeWithOptions(request *DescribeRiskTypeReque
 
 // Summary:
 //
-// Queries baseline types.
+// Queries the baseline types.
 //
 // @param request - DescribeRiskTypeRequest
 //
@@ -32410,7 +32490,7 @@ func (client *Client) DescribeSasLeftCondition(request *DescribeSasLeftCondition
 
 // Summary:
 //
-// Queries the O&M plug-in status list.
+// Queries the status list of O&M plugins.
 //
 // @param request - DescribeSasPmAgentListRequest
 //
@@ -32427,6 +32507,10 @@ func (client *Client) DescribeSasPmAgentListWithOptions(request *DescribeSasPmAg
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Uuids) {
@@ -32458,7 +32542,7 @@ func (client *Client) DescribeSasPmAgentListWithOptions(request *DescribeSasPmAg
 
 // Summary:
 //
-// Queries the O&M plug-in status list.
+// Queries the status list of O&M plugins.
 //
 // @param request - DescribeSasPmAgentListRequest
 //
@@ -34129,7 +34213,7 @@ func (client *Client) DescribeSoarSubscribedStrategy(request *DescribeSoarSubscr
 
 // Summary:
 //
-// Queries baseline check strategies.
+// Queries baseline check policies.
 //
 // @param request - DescribeStrategyRequest
 //
@@ -34150,6 +34234,10 @@ func (client *Client) DescribeStrategyWithOptions(request *DescribeStrategyReque
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -34185,7 +34273,7 @@ func (client *Client) DescribeStrategyWithOptions(request *DescribeStrategyReque
 
 // Summary:
 //
-// Queries baseline check strategies.
+// Queries baseline check policies.
 //
 // @param request - DescribeStrategyRequest
 //
@@ -34224,6 +34312,10 @@ func (client *Client) DescribeStrategyDetailWithOptions(request *DescribeStrateg
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -34351,7 +34443,7 @@ func (client *Client) DescribeStrategyExecDetail(request *DescribeStrategyExecDe
 
 // Summary:
 //
-// Queries the information about the assets to which the baseline check policy is applied.
+// Queries the information about the assets to which a baseline check policy is applied.
 //
 // @param request - DescribeStrategyTargetRequest
 //
@@ -34368,6 +34460,10 @@ func (client *Client) DescribeStrategyTargetWithOptions(request *DescribeStrateg
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Config) {
 		query["Config"] = request.Config
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -34403,7 +34499,7 @@ func (client *Client) DescribeStrategyTargetWithOptions(request *DescribeStrateg
 
 // Summary:
 //
-// Queries the information about the assets to which the baseline check policy is applied.
+// Queries the information about the assets to which a baseline check policy is applied.
 //
 // @param request - DescribeStrategyTargetRequest
 //
@@ -34496,6 +34592,10 @@ func (client *Client) DescribeSummaryInfoWithOptions(request *DescribeSummaryInf
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -35580,6 +35680,10 @@ func (client *Client) DescribeTargetWithOptions(request *DescribeTargetRequest, 
 		query["Config"] = request.Config
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -36515,7 +36619,7 @@ func (client *Client) DescribeUserBaselineAuthorization(request *DescribeUserBas
 
 // Summary:
 //
-// Retrieves user-defined configurations for baseline checks.
+// Retrieves the custom configurations for baseline checks.
 //
 // @param request - DescribeUserSettingRequest
 //
@@ -36530,6 +36634,10 @@ func (client *Client) DescribeUserSettingWithOptions(request *DescribeUserSettin
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -36559,7 +36667,7 @@ func (client *Client) DescribeUserSettingWithOptions(request *DescribeUserSettin
 
 // Summary:
 //
-// Retrieves user-defined configurations for baseline checks.
+// Retrieves the custom configurations for baseline checks.
 //
 // @param request - DescribeUserSettingRequest
 //
@@ -37329,7 +37437,7 @@ func (client *Client) DescribeVulCheckTaskStatusDetail(request *DescribeVulCheck
 
 // Summary:
 //
-// Queries the vulnerability management configurations.
+// Queries the vulnerability management configuration information.
 //
 // @param request - DescribeVulConfigRequest
 //
@@ -37344,6 +37452,10 @@ func (client *Client) DescribeVulConfigWithOptions(request *DescribeVulConfigReq
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -37377,7 +37489,7 @@ func (client *Client) DescribeVulConfigWithOptions(request *DescribeVulConfigReq
 
 // Summary:
 //
-// Queries the vulnerability management configurations.
+// Queries the vulnerability management configuration information.
 //
 // @param request - DescribeVulConfigRequest
 //
@@ -37543,7 +37655,7 @@ func (client *Client) DescribeVulDetails(request *DescribeVulDetailsRequest) (_r
 //
 // Description:
 //
-// A download link is returned when the status of the export task is success.
+// Returns a download link when the export task status is success.
 //
 // @param request - DescribeVulExportInfoRequest
 //
@@ -37595,7 +37707,7 @@ func (client *Client) DescribeVulExportInfoWithOptions(request *DescribeVulExpor
 //
 // Description:
 //
-// A download link is returned when the status of the export task is success.
+// Returns a download link when the export task status is success.
 //
 // @param request - DescribeVulExportInfoRequest
 //
@@ -38027,7 +38139,7 @@ func (client *Client) DescribeVulNumStatistics(request *DescribeVulNumStatistics
 
 // Summary:
 //
-// Queries the configurations of the vulnerability scan feature for a server.
+// Retrieves the vulnerability switch configuration for a single server.
 //
 // @param request - DescribeVulTargetConfigRequest
 //
@@ -38042,6 +38154,10 @@ func (client *Client) DescribeVulTargetConfigWithOptions(request *DescribeVulTar
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -38075,7 +38191,7 @@ func (client *Client) DescribeVulTargetConfigWithOptions(request *DescribeVulTar
 
 // Summary:
 //
-// Queries the configurations of the vulnerability scan feature for a server.
+// Retrieves the vulnerability switch configuration for a single server.
 //
 // @param request - DescribeVulTargetConfigRequest
 //
@@ -38108,6 +38224,10 @@ func (client *Client) DescribeVulTargetStatisticsWithOptions(request *DescribeVu
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -42809,6 +42929,10 @@ func (client *Client) GetAssetDetailByUuidWithOptions(request *GetAssetDetailByU
 		query["Lang"] = request.Lang
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -43533,6 +43657,138 @@ func (client *Client) GetAttackPathWhitelist(request *GetAttackPathWhitelistRequ
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetAttackPathWhitelistResponse{}
 	_body, _err := client.GetAttackPathWhitelistWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the billing statistics information for attack surface analysis. Returns the total number of assets and billable assets (AssetTotal) based on the specified query scenarios, and the daily trend of excess usage calculated by asset count (PostPaidTrendLicense) or credit quota (PostPaidTrendCredits). Supports querying multiple scenarios simultaneously.
+//
+// @param request - GetAttackSurfaceBillingStatisticsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAttackSurfaceBillingStatisticsResponse
+func (client *Client) GetAttackSurfaceBillingStatisticsWithOptions(request *GetAttackSurfaceBillingStatisticsRequest, runtime *dara.RuntimeOptions) (_result *GetAttackSurfaceBillingStatisticsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndDate) {
+		query["EndDate"] = request.EndDate
+	}
+
+	if !dara.IsNil(request.Scene) {
+		query["Scene"] = request.Scene
+	}
+
+	if !dara.IsNil(request.StartDate) {
+		query["StartDate"] = request.StartDate
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAttackSurfaceBillingStatistics"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAttackSurfaceBillingStatisticsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the billing statistics information for attack surface analysis. Returns the total number of assets and billable assets (AssetTotal) based on the specified query scenarios, and the daily trend of excess usage calculated by asset count (PostPaidTrendLicense) or credit quota (PostPaidTrendCredits). Supports querying multiple scenarios simultaneously.
+//
+// @param request - GetAttackSurfaceBillingStatisticsRequest
+//
+// @return GetAttackSurfaceBillingStatisticsResponse
+func (client *Client) GetAttackSurfaceBillingStatistics(request *GetAttackSurfaceBillingStatisticsRequest) (_result *GetAttackSurfaceBillingStatisticsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetAttackSurfaceBillingStatisticsResponse{}
+	_body, _err := client.GetAttackSurfaceBillingStatisticsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the attack surface analysis billing configuration of the current Alibaba Cloud account, including the instance status, version, authorization quota, credit quota, and elastic switch of the upfront instance, and the pay-as-you-go instance information. When a resource folder (RD) member is billed by the purchaser, the billing type and actual billing account information are returned.
+//
+// @param request - GetAttackSurfaceConfigRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAttackSurfaceConfigResponse
+func (client *Client) GetAttackSurfaceConfigWithOptions(request *GetAttackSurfaceConfigRequest, runtime *dara.RuntimeOptions) (_result *GetAttackSurfaceConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAttackSurfaceConfig"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAttackSurfaceConfigResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the attack surface analysis billing configuration of the current Alibaba Cloud account, including the instance status, version, authorization quota, credit quota, and elastic switch of the upfront instance, and the pay-as-you-go instance information. When a resource folder (RD) member is billed by the purchaser, the billing type and actual billing account information are returned.
+//
+// @param request - GetAttackSurfaceConfigRequest
+//
+// @return GetAttackSurfaceConfigResponse
+func (client *Client) GetAttackSurfaceConfig(request *GetAttackSurfaceConfigRequest) (_result *GetAttackSurfaceConfigResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetAttackSurfaceConfigResponse{}
+	_body, _err := client.GetAttackSurfaceConfigWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -44505,6 +44761,10 @@ func (client *Client) GetCheckSaleWithOptions(request *GetCheckSaleRequest, runt
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -48022,7 +48282,7 @@ func (client *Client) GetImageScanNumInPeriod(request *GetImageScanNumInPeriodRe
 //
 // Description:
 //
-// Before you begin: The UUID must belong to an existing third-party cloud vendor asset under the current account. You can invoke the DescribeCloudCenterInstances operation to query the asset. The Vendor parameter of the asset cannot be ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke the AddInstallCode operation in advance. If the asset does not have a valid installation code, the system automatically creates and returns one.
+// Prerequisites: The Uuid must belong to an existing third-party cloud provider asset under the current account. You can query this by invoking the DescribeCloudCenterInstances operation, where the Vendor is not ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke AddInstallCode in advance. If the asset does not have a valid installation code, the system automatically creates and returns it.
 //
 // @param request - GetInstallCodeForUuidRequest
 //
@@ -48037,6 +48297,10 @@ func (client *Client) GetInstallCodeForUuidWithOptions(request *GetInstallCodeFo
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuid) {
 		query["Uuid"] = request.Uuid
 	}
@@ -48070,7 +48334,7 @@ func (client *Client) GetInstallCodeForUuidWithOptions(request *GetInstallCodeFo
 //
 // Description:
 //
-// Before you begin: The UUID must belong to an existing third-party cloud vendor asset under the current account. You can invoke the DescribeCloudCenterInstances operation to query the asset. The Vendor parameter of the asset cannot be ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke the AddInstallCode operation in advance. If the asset does not have a valid installation code, the system automatically creates and returns one.
+// Prerequisites: The Uuid must belong to an existing third-party cloud provider asset under the current account. You can query this by invoking the DescribeCloudCenterInstances operation, where the Vendor is not ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke AddInstallCode in advance. If the asset does not have a valid installation code, the system automatically creates and returns it.
 //
 // @param request - GetInstallCodeForUuidRequest
 //
@@ -48719,6 +48983,10 @@ func (client *Client) GetModuleConfigWithOptions(request *GetModuleConfigRequest
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -50711,6 +50979,10 @@ func (client *Client) GetSupportedModulesWithOptions(request *GetSupportedModule
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -52733,6 +53005,10 @@ func (client *Client) InstallHybridProxyWithOptions(request *InstallHybridProxyR
 
 	if !dara.IsNil(request.InstallCode) {
 		query["InstallCode"] = request.InstallCode
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.YundunUuids) {
@@ -59656,6 +59932,10 @@ func (client *Client) ListInstanceCatalogWithOptions(request *ListInstanceCatalo
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.AllType) {
+		query["AllType"] = request.AllType
+	}
+
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
 	}
@@ -59670,6 +59950,10 @@ func (client *Client) ListInstanceCatalogWithOptions(request *ListInstanceCatalo
 
 	if !dara.IsNil(request.RequirementIds) {
 		query["RequirementIds"] = request.RequirementIds
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.StandardIds) {
@@ -61424,6 +61708,10 @@ func (client *Client) ListPluginForUuidWithOptions(tmpReq *ListPluginForUuidRequ
 	}
 
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TypesShrink) {
 		query["Types"] = request.TypesShrink
 	}
@@ -64333,7 +64621,7 @@ func (client *Client) ModifyAntiBruteForceRule(request *ModifyAntiBruteForceRule
 
 // Summary:
 //
-// Configures a scan cycle for application vulnerabilities.
+// Configures the settings for the application vulnerability scanning epoch.
 //
 // @param request - ModifyAppVulScanCycleRequest
 //
@@ -64350,6 +64638,10 @@ func (client *Client) ModifyAppVulScanCycleWithOptions(request *ModifyAppVulScan
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Cycle) {
 		query["Cycle"] = request.Cycle
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -64377,7 +64669,7 @@ func (client *Client) ModifyAppVulScanCycleWithOptions(request *ModifyAppVulScan
 
 // Summary:
 //
-// Configures a scan cycle for application vulnerabilities.
+// Configures the settings for the application vulnerability scanning epoch.
 //
 // @param request - ModifyAppVulScanCycleRequest
 //
@@ -64465,11 +64757,11 @@ func (client *Client) ModifyAssetCleanConfig(request *ModifyAssetCleanConfigRequ
 //
 // Description:
 //
-// This operation modifies the group of one or more servers. You can use this operation to change the group to which one or more servers belong. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to change the group of a server.
+// This operation modifies the group of one or more servers. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to change the group to which servers belong.
 //
-// ### QPS limit
+// ### QPS limits
 //
-// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+// The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
 //
 // @param request - ModifyAssetGroupRequest
 //
@@ -64486,6 +64778,10 @@ func (client *Client) ModifyAssetGroupWithOptions(request *ModifyAssetGroupReque
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.GroupId) {
 		query["GroupId"] = request.GroupId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -64525,11 +64821,11 @@ func (client *Client) ModifyAssetGroupWithOptions(request *ModifyAssetGroupReque
 //
 // Description:
 //
-// This operation modifies the group of one or more servers. You can use this operation to change the group to which one or more servers belong. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to change the group of a server.
+// This operation modifies the group of one or more servers. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to change the group to which servers belong.
 //
-// ### QPS limit
+// ### QPS limits
 //
-// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+// The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
 //
 // @param request - ModifyAssetGroupRequest
 //
@@ -64564,6 +64860,10 @@ func (client *Client) ModifyAssetImportantWithOptions(request *ModifyAssetImport
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ImportantCode) {
 		query["ImportantCode"] = request.ImportantCode
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.UuidList) {
@@ -64604,6 +64904,72 @@ func (client *Client) ModifyAssetImportant(request *ModifyAssetImportantRequest)
 	runtime := &dara.RuntimeOptions{}
 	_result = &ModifyAssetImportantResponse{}
 	_body, _err := client.ModifyAssetImportantWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the master switch for elastic metering of an Attack Surface Management (ASM) instance. The system automatically distinguishes between subscription and pay-as-you-go instances based on the instance ID prefix, where pay-as-you-go instances use the asm-postpaid- prefix. Enabling the switch starts elastic metering billing, and disabling it stops the billing. If unreleased subscription instances exist, you cannot enable the metering switch for pay-as-you-go instances.
+//
+// @param request - ModifyAttackSurfacePaidSwitchRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyAttackSurfacePaidSwitchResponse
+func (client *Client) ModifyAttackSurfacePaidSwitchWithOptions(request *ModifyAttackSurfacePaidSwitchRequest, runtime *dara.RuntimeOptions) (_result *ModifyAttackSurfacePaidSwitchResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.TotalSwitch) {
+		query["TotalSwitch"] = request.TotalSwitch
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyAttackSurfacePaidSwitch"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyAttackSurfacePaidSwitchResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the master switch for elastic metering of an Attack Surface Management (ASM) instance. The system automatically distinguishes between subscription and pay-as-you-go instances based on the instance ID prefix, where pay-as-you-go instances use the asm-postpaid- prefix. Enabling the switch starts elastic metering billing, and disabling it stops the billing. If unreleased subscription instances exist, you cannot enable the metering switch for pay-as-you-go instances.
+//
+// @param request - ModifyAttackSurfacePaidSwitchRequest
+//
+// @return ModifyAttackSurfacePaidSwitchResponse
+func (client *Client) ModifyAttackSurfacePaidSwitch(request *ModifyAttackSurfacePaidSwitchRequest) (_result *ModifyAttackSurfacePaidSwitchResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyAttackSurfacePaidSwitchResponse{}
+	_body, _err := client.ModifyAttackSurfacePaidSwitchWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -64720,6 +65086,10 @@ func (client *Client) ModifyAutoDelConfigWithOptions(request *ModifyAutoDelConfi
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Days) {
 		query["Days"] = request.Days
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -65792,6 +66162,10 @@ func (client *Client) ModifyConcernNecessityWithOptions(request *ModifyConcernNe
 		query["ConcernNecessity"] = request.ConcernNecessity
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -66341,7 +66715,7 @@ func (client *Client) ModifyCustomBlockRecord(request *ModifyCustomBlockRecordRe
 
 // Summary:
 //
-// Modifies the execution epoch of periodic nodes, including image scanning, emergency vulnerability scanning, and virus scanning.
+// Modifies the execution cycle of periodic tasks, including image scanning, emergency vulnerability scanning, and virus scanning.
 //
 // @param request - ModifyCycleTaskRequest
 //
@@ -66378,6 +66752,10 @@ func (client *Client) ModifyCycleTaskWithOptions(request *ModifyCycleTaskRequest
 
 	if !dara.IsNil(request.PeriodUnit) {
 		query["PeriodUnit"] = request.PeriodUnit
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TargetEndTime) {
@@ -66421,7 +66799,7 @@ func (client *Client) ModifyCycleTaskWithOptions(request *ModifyCycleTaskRequest
 
 // Summary:
 //
-// Modifies the execution epoch of periodic nodes, including image scanning, emergency vulnerability scanning, and virus scanning.
+// Modifies the execution cycle of periodic tasks, including image scanning, emergency vulnerability scanning, and virus scanning.
 //
 // @param request - ModifyCycleTaskRequest
 //
@@ -66430,6 +66808,68 @@ func (client *Client) ModifyCycleTask(request *ModifyCycleTaskRequest) (_result 
 	runtime := &dara.RuntimeOptions{}
 	_result = &ModifyCycleTaskResponse{}
 	_body, _err := client.ModifyCycleTaskWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Invokes the ModifyDeleteVulWhitelist operation to remove a vulnerability whitelist from the whitelist. After the vulnerability is removed from the whitelist, Security Center resumes detection and alerting for it.
+//
+// @param request - ModifyDeleteVulWhitelistRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyDeleteVulWhitelistResponse
+func (client *Client) ModifyDeleteVulWhitelistWithOptions(request *ModifyDeleteVulWhitelistRequest, runtime *dara.RuntimeOptions) (_result *ModifyDeleteVulWhitelistResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Whitelist) {
+		query["Whitelist"] = request.Whitelist
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyDeleteVulWhitelist"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyDeleteVulWhitelistResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Invokes the ModifyDeleteVulWhitelist operation to remove a vulnerability whitelist from the whitelist. After the vulnerability is removed from the whitelist, Security Center resumes detection and alerting for it.
+//
+// @param request - ModifyDeleteVulWhitelistRequest
+//
+// @return ModifyDeleteVulWhitelistResponse
+func (client *Client) ModifyDeleteVulWhitelist(request *ModifyDeleteVulWhitelistRequest) (_result *ModifyDeleteVulWhitelistResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyDeleteVulWhitelistResponse{}
+	_body, _err := client.ModifyDeleteVulWhitelistWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -67049,7 +67489,7 @@ func (client *Client) ModifyImageFixCycleConfig(request *ModifyImageFixCycleConf
 
 // Summary:
 //
-// Modifies the transfer time configuration of an image registry.
+// Modifies the transmission time configuration of an image registry.
 //
 // @param request - ModifyImageRegistryRequest
 //
@@ -67074,6 +67514,10 @@ func (client *Client) ModifyImageRegistryWithOptions(request *ModifyImageRegistr
 
 	if !dara.IsNil(request.RegistryHostIp) {
 		query["RegistryHostIp"] = request.RegistryHostIp
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	body := map[string]interface{}{}
@@ -67119,7 +67563,7 @@ func (client *Client) ModifyImageRegistryWithOptions(request *ModifyImageRegistr
 
 // Summary:
 //
-// Modifies the transfer time configuration of an image registry.
+// Modifies the transmission time configuration of an image registry.
 //
 // @param request - ModifyImageRegistryRequest
 //
@@ -69210,7 +69654,7 @@ func (client *Client) ModifyStartVulScan(request *ModifyStartVulScanRequest) (_r
 
 // Summary:
 //
-// Modifies a baseline check policy.
+// Modifies the baseline check policy.
 //
 // @param request - ModifyStrategyRequest
 //
@@ -69247,6 +69691,10 @@ func (client *Client) ModifyStrategyWithOptions(request *ModifyStrategyRequest, 
 
 	if !dara.IsNil(request.Name) {
 		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RiskCustomParams) {
@@ -69294,7 +69742,7 @@ func (client *Client) ModifyStrategyWithOptions(request *ModifyStrategyRequest, 
 
 // Summary:
 //
-// Modifies a baseline check policy.
+// Modifies the baseline check policy.
 //
 // @param request - ModifyStrategyRequest
 //
@@ -69329,6 +69777,10 @@ func (client *Client) ModifyStrategyTargetWithOptions(request *ModifyStrategyTar
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Config) {
 		query["Config"] = request.Config
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -69674,6 +70126,10 @@ func (client *Client) ModifyVulConfigWithOptions(request *ModifyVulConfigRequest
 		query["DryRun"] = request.DryRun
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -69738,6 +70194,10 @@ func (client *Client) ModifyVulTargetWithOptions(request *ModifyVulTargetRequest
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Config) {
 		query["Config"] = request.Config
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Target) {
@@ -71030,6 +71490,10 @@ func (client *Client) OperateAgentClientInstallWithOptions(request *OperateAgent
 
 	if !dara.IsNil(request.Region) {
 		query["Region"] = request.Region
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Uuids) {
@@ -76512,6 +76976,10 @@ func (client *Client) UnBindHybridProxyWithOptions(request *UnBindHybridProxyReq
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClusterName) {
 		query["ClusterName"] = request.ClusterName
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.YundunUuids) {

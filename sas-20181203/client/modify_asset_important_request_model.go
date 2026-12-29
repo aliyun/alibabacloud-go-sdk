@@ -11,6 +11,8 @@ type iModifyAssetImportantRequest interface {
 	GoString() string
 	SetImportantCode(v int32) *ModifyAssetImportantRequest
 	GetImportantCode() *int32
+	SetResourceDirectoryAccountId(v int64) *ModifyAssetImportantRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuidList(v string) *ModifyAssetImportantRequest
 	GetUuidList() *string
 }
@@ -27,7 +29,8 @@ type ModifyAssetImportantRequest struct {
 	// example:
 	//
 	// 0
-	ImportantCode *int32 `json:"ImportantCode,omitempty" xml:"ImportantCode,omitempty"`
+	ImportantCode              *int32 `json:"ImportantCode,omitempty" xml:"ImportantCode,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of server UUIDs. Separate multiple UUIDs with commas (,).
 	//
 	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
@@ -50,12 +53,21 @@ func (s *ModifyAssetImportantRequest) GetImportantCode() *int32 {
 	return s.ImportantCode
 }
 
+func (s *ModifyAssetImportantRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyAssetImportantRequest) GetUuidList() *string {
 	return s.UuidList
 }
 
 func (s *ModifyAssetImportantRequest) SetImportantCode(v int32) *ModifyAssetImportantRequest {
 	s.ImportantCode = &v
+	return s
+}
+
+func (s *ModifyAssetImportantRequest) SetResourceDirectoryAccountId(v int64) *ModifyAssetImportantRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

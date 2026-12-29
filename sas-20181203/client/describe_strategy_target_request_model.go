@@ -11,6 +11,8 @@ type iDescribeStrategyTargetRequest interface {
 	GoString() string
 	SetConfig(v string) *DescribeStrategyTargetRequest
 	GetConfig() *string
+	SetResourceDirectoryAccountId(v string) *DescribeStrategyTargetRequest
+	GetResourceDirectoryAccountId() *string
 	SetSourceIp(v string) *DescribeStrategyTargetRequest
 	GetSourceIp() *string
 	SetType(v string) *DescribeStrategyTargetRequest
@@ -26,6 +28,14 @@ type DescribeStrategyTargetRequest struct {
 	//
 	// {"strategyId":8167126}
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -54,6 +64,10 @@ func (s *DescribeStrategyTargetRequest) GetConfig() *string {
 	return s.Config
 }
 
+func (s *DescribeStrategyTargetRequest) GetResourceDirectoryAccountId() *string {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeStrategyTargetRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -64,6 +78,11 @@ func (s *DescribeStrategyTargetRequest) GetType() *string {
 
 func (s *DescribeStrategyTargetRequest) SetConfig(v string) *DescribeStrategyTargetRequest {
 	s.Config = &v
+	return s
+}
+
+func (s *DescribeStrategyTargetRequest) SetResourceDirectoryAccountId(v string) *DescribeStrategyTargetRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

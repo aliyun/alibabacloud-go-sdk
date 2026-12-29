@@ -9,6 +9,8 @@ type iListInstanceCatalogRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAllType(v bool) *ListInstanceCatalogRequest
+	GetAllType() *bool
 	SetLang(v string) *ListInstanceCatalogRequest
 	GetLang() *string
 	SetOnlyCustom(v bool) *ListInstanceCatalogRequest
@@ -17,6 +19,8 @@ type iListInstanceCatalogRequest interface {
 	GetRegionId() *string
 	SetRequirementIds(v []*int64) *ListInstanceCatalogRequest
 	GetRequirementIds() []*int64
+	SetResourceDirectoryAccountId(v int64) *ListInstanceCatalogRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStandardIds(v []*int64) *ListInstanceCatalogRequest
 	GetStandardIds() []*int64
 	SetTaskSources(v []*string) *ListInstanceCatalogRequest
@@ -26,7 +30,17 @@ type iListInstanceCatalogRequest interface {
 }
 
 type ListInstanceCatalogRequest struct {
-	// The language of the request and response. Valid values:
+	// Specifies whether to skip filtering the currently effective predefined asset scope. Valid values:
+	//
+	// - **true**: Skips filtering.
+	//
+	// - **false**: Filters the scope. This is the default value.
+	//
+	// example:
+	//
+	// true
+	AllType *bool `json:"AllType,omitempty" xml:"AllType,omitempty"`
+	// The language of the request and response messages. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -40,29 +54,37 @@ type ListInstanceCatalogRequest struct {
 	//
 	// - **true**: Filters assets that support custom checks.
 	//
-	// - **false**: All checked assets. This is the default value.
+	// - **false**: Includes all checked assets. This is the default value.
 	//
 	// example:
 	//
 	// true
 	OnlyCustom *bool `json:"OnlyCustom,omitempty" xml:"OnlyCustom,omitempty"`
-	// The ID of the region where the instances to query reside. Valid values:
+	// The region ID of the instance to query. Valid values:
 	//
-	// - **cn-hangzhou**: Center.
+	// - **cn-hangzhou**: Center
 	//
-	// - **ap-southeast-1**: Singapore.
+	// - **ap-southeast-1**: Singapore
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The list of requirement IDs.
+	// The IDs of the requirements.
 	RequirementIds []*int64 `json:"RequirementIds,omitempty" xml:"RequirementIds,omitempty" type:"Repeated"`
-	// The list of standard IDs.
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The IDs of the standards.
 	StandardIds []*int64 `json:"StandardIds,omitempty" xml:"StandardIds,omitempty" type:"Repeated"`
-	// The list of task sources.
+	// The sources of the tasks.
 	TaskSources []*string `json:"TaskSources,omitempty" xml:"TaskSources,omitempty" type:"Repeated"`
-	// The list of types to which the check standards belong.
+	// The types of the check standards.
 	Types []*string `json:"Types,omitempty" xml:"Types,omitempty" type:"Repeated"`
 }
 
@@ -72,6 +94,10 @@ func (s ListInstanceCatalogRequest) String() string {
 
 func (s ListInstanceCatalogRequest) GoString() string {
 	return s.String()
+}
+
+func (s *ListInstanceCatalogRequest) GetAllType() *bool {
+	return s.AllType
 }
 
 func (s *ListInstanceCatalogRequest) GetLang() *string {
@@ -90,6 +116,10 @@ func (s *ListInstanceCatalogRequest) GetRequirementIds() []*int64 {
 	return s.RequirementIds
 }
 
+func (s *ListInstanceCatalogRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListInstanceCatalogRequest) GetStandardIds() []*int64 {
 	return s.StandardIds
 }
@@ -100,6 +130,11 @@ func (s *ListInstanceCatalogRequest) GetTaskSources() []*string {
 
 func (s *ListInstanceCatalogRequest) GetTypes() []*string {
 	return s.Types
+}
+
+func (s *ListInstanceCatalogRequest) SetAllType(v bool) *ListInstanceCatalogRequest {
+	s.AllType = &v
+	return s
 }
 
 func (s *ListInstanceCatalogRequest) SetLang(v string) *ListInstanceCatalogRequest {
@@ -119,6 +154,11 @@ func (s *ListInstanceCatalogRequest) SetRegionId(v string) *ListInstanceCatalogR
 
 func (s *ListInstanceCatalogRequest) SetRequirementIds(v []*int64) *ListInstanceCatalogRequest {
 	s.RequirementIds = v
+	return s
+}
+
+func (s *ListInstanceCatalogRequest) SetResourceDirectoryAccountId(v int64) *ListInstanceCatalogRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

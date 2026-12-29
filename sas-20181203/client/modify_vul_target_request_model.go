@@ -11,6 +11,8 @@ type iModifyVulTargetRequest interface {
 	GoString() string
 	SetConfig(v string) *ModifyVulTargetRequest
 	GetConfig() *string
+	SetResourceDirectoryAccountId(v string) *ModifyVulTargetRequest
+	GetResourceDirectoryAccountId() *string
 	SetTarget(v string) *ModifyVulTargetRequest
 	GetTarget() *string
 }
@@ -31,7 +33,8 @@ type ModifyVulTargetRequest struct {
 	// example:
 	//
 	// {\"vulType\":\"sys\"}
-	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
+	Config                     *string `json:"Config,omitempty" xml:"Config,omitempty"`
+	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The operation target. This parameter is in JSON format and contains the following fields:
 	//
 	// - **target**: The UUID of the target machine.
@@ -62,12 +65,21 @@ func (s *ModifyVulTargetRequest) GetConfig() *string {
 	return s.Config
 }
 
+func (s *ModifyVulTargetRequest) GetResourceDirectoryAccountId() *string {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyVulTargetRequest) GetTarget() *string {
 	return s.Target
 }
 
 func (s *ModifyVulTargetRequest) SetConfig(v string) *ModifyVulTargetRequest {
 	s.Config = &v
+	return s
+}
+
+func (s *ModifyVulTargetRequest) SetResourceDirectoryAccountId(v string) *ModifyVulTargetRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

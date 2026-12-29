@@ -15,6 +15,8 @@ type iAddUninstallClientsByUuidsRequest interface {
 	GetFeedback() *string
 	SetRegion(v string) *AddUninstallClientsByUuidsRequest
 	GetRegion() *string
+	SetResourceDirectoryAccountId(v int64) *AddUninstallClientsByUuidsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *AddUninstallClientsByUuidsRequest
 	GetSourceIp() *string
 	SetUuids(v string) *AddUninstallClientsByUuidsRequest
@@ -39,7 +41,8 @@ type AddUninstallClientsByUuidsRequest struct {
 	// example:
 	//
 	// cn-hangzhou
-	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
+	Region                     *string `json:"Region,omitempty" xml:"Region,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
 	//
 	// example:
@@ -78,6 +81,10 @@ func (s *AddUninstallClientsByUuidsRequest) GetRegion() *string {
 	return s.Region
 }
 
+func (s *AddUninstallClientsByUuidsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *AddUninstallClientsByUuidsRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -98,6 +105,11 @@ func (s *AddUninstallClientsByUuidsRequest) SetFeedback(v string) *AddUninstallC
 
 func (s *AddUninstallClientsByUuidsRequest) SetRegion(v string) *AddUninstallClientsByUuidsRequest {
 	s.Region = &v
+	return s
+}
+
+func (s *AddUninstallClientsByUuidsRequest) SetResourceDirectoryAccountId(v int64) *AddUninstallClientsByUuidsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

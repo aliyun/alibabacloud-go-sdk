@@ -13,6 +13,8 @@ type iDescribeInstanceStatisticsRequest interface {
 	GetFrom() *string
 	SetLang(v string) *DescribeInstanceStatisticsRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeInstanceStatisticsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeInstanceStatisticsRequest
 	GetSourceIp() *string
 	SetUuid(v string) *DescribeInstanceStatisticsRequest
@@ -37,7 +39,8 @@ type DescribeInstanceStatisticsRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -72,6 +75,10 @@ func (s *DescribeInstanceStatisticsRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeInstanceStatisticsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeInstanceStatisticsRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -87,6 +94,11 @@ func (s *DescribeInstanceStatisticsRequest) SetFrom(v string) *DescribeInstanceS
 
 func (s *DescribeInstanceStatisticsRequest) SetLang(v string) *DescribeInstanceStatisticsRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeInstanceStatisticsRequest) SetResourceDirectoryAccountId(v int64) *DescribeInstanceStatisticsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

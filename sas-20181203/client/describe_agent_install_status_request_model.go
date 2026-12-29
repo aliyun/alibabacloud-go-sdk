@@ -11,6 +11,8 @@ type iDescribeAgentInstallStatusRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeAgentInstallStatusRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeAgentInstallStatusRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeAgentInstallStatusRequest
 	GetSourceIp() *string
 	SetUuids(v string) *DescribeAgentInstallStatusRequest
@@ -27,7 +29,8 @@ type DescribeAgentInstallStatusRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -58,6 +61,10 @@ func (s *DescribeAgentInstallStatusRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeAgentInstallStatusRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeAgentInstallStatusRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -68,6 +75,11 @@ func (s *DescribeAgentInstallStatusRequest) GetUuids() *string {
 
 func (s *DescribeAgentInstallStatusRequest) SetLang(v string) *DescribeAgentInstallStatusRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeAgentInstallStatusRequest) SetResourceDirectoryAccountId(v int64) *DescribeAgentInstallStatusRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

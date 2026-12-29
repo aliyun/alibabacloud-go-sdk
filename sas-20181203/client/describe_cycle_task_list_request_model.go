@@ -15,6 +15,8 @@ type iDescribeCycleTaskListRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *DescribeCycleTaskListRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeCycleTaskListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTaskName(v string) *DescribeCycleTaskListRequest
 	GetTaskName() *string
 	SetTaskType(v string) *DescribeCycleTaskListRequest
@@ -24,29 +26,37 @@ type iDescribeCycleTaskListRequest interface {
 type DescribeCycleTaskListRequest struct {
 	// The ID of the configuration.
 	//
-	// > You can obtain this parameter by calling the [CreateCycleTask](~~CreateCycleTask~~) operation.
+	// > You can call the [CreateCycleTask](~~CreateCycleTask~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// f93b6ee24cfd0aad44b897ad5051****
 	ConfigId *string `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
-	// The page number of the current page for a paging query.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries to return on each page for a paging query. Default value: 20.
+	// The maximum number of entries to return on each page in a paging query. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The task name. Valid values:
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The node name. Valid values:
 	//
 	// - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
 	//
-	// - **IMAGE_SCAN**: image scan.
+	// - **IMAGE_SCAN**: image scanning.
 	//
 	// - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
 	//
@@ -54,11 +64,11 @@ type DescribeCycleTaskListRequest struct {
 	//
 	// IMAGE_SCAN
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The task type. Valid values:
+	// The node type. Valid values:
 	//
 	// - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
 	//
-	// - **IMAGE_SCAN**: image scan.
+	// - **IMAGE_SCAN**: image scanning.
 	//
 	// - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
 	//
@@ -88,6 +98,10 @@ func (s *DescribeCycleTaskListRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeCycleTaskListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeCycleTaskListRequest) GetTaskName() *string {
 	return s.TaskName
 }
@@ -108,6 +122,11 @@ func (s *DescribeCycleTaskListRequest) SetCurrentPage(v int32) *DescribeCycleTas
 
 func (s *DescribeCycleTaskListRequest) SetPageSize(v int32) *DescribeCycleTaskListRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeCycleTaskListRequest) SetResourceDirectoryAccountId(v int64) *DescribeCycleTaskListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

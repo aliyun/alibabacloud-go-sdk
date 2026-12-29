@@ -11,6 +11,8 @@ type iBindHybridProxyRequest interface {
 	GoString() string
 	SetClusterName(v string) *BindHybridProxyRequest
 	GetClusterName() *string
+	SetResourceDirectoryAccountId(v int64) *BindHybridProxyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetYundunUuids(v []*string) *BindHybridProxyRequest
 	GetYundunUuids() []*string
 }
@@ -24,7 +26,15 @@ type BindHybridProxyRequest struct {
 	//
 	// sas-proxy
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The UUIDs of the servers connected to the proxy.
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The UUIDs of the machines to connect to the proxy.
 	//
 	// This parameter is required.
 	YundunUuids []*string `json:"YundunUuids,omitempty" xml:"YundunUuids,omitempty" type:"Repeated"`
@@ -42,12 +52,21 @@ func (s *BindHybridProxyRequest) GetClusterName() *string {
 	return s.ClusterName
 }
 
+func (s *BindHybridProxyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *BindHybridProxyRequest) GetYundunUuids() []*string {
 	return s.YundunUuids
 }
 
 func (s *BindHybridProxyRequest) SetClusterName(v string) *BindHybridProxyRequest {
 	s.ClusterName = &v
+	return s
+}
+
+func (s *BindHybridProxyRequest) SetResourceDirectoryAccountId(v int64) *BindHybridProxyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

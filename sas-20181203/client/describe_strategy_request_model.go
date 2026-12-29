@@ -13,6 +13,8 @@ type iDescribeStrategyRequest interface {
 	GetCustomType() *string
 	SetLang(v string) *DescribeStrategyRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v string) *DescribeStrategyRequest
+	GetResourceDirectoryAccountId() *string
 	SetSourceIp(v string) *DescribeStrategyRequest
 	GetSourceIp() *string
 	SetStrategyIds(v string) *DescribeStrategyRequest
@@ -20,11 +22,11 @@ type iDescribeStrategyRequest interface {
 }
 
 type DescribeStrategyRequest struct {
-	// The type of the strategies to query. Valid values:
+	// The type of the policies to query. Valid values:
 	//
-	// - **common**: standard strategy
+	// - **common**: standard policy
 	//
-	// - **custom**: custom strategy
+	// - **custom**: custom policy
 	//
 	// example:
 	//
@@ -40,13 +42,21 @@ type DescribeStrategyRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The source IP address of the request.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
 	// 1.2.X.X
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The IDs of the strategies to query. Separate multiple IDs with commas (,).
+	// The IDs of the policies to query. Separate multiple IDs with commas (,).
 	//
 	// example:
 	//
@@ -70,6 +80,10 @@ func (s *DescribeStrategyRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeStrategyRequest) GetResourceDirectoryAccountId() *string {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeStrategyRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -85,6 +99,11 @@ func (s *DescribeStrategyRequest) SetCustomType(v string) *DescribeStrategyReque
 
 func (s *DescribeStrategyRequest) SetLang(v string) *DescribeStrategyRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeStrategyRequest) SetResourceDirectoryAccountId(v string) *DescribeStrategyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

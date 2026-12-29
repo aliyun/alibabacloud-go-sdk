@@ -15,6 +15,8 @@ type iModifyVulConfigRequest interface {
 	GetConfig() *string
 	SetDryRun(v bool) *ModifyVulConfigRequest
 	GetDryRun() *bool
+	SetResourceDirectoryAccountId(v string) *ModifyVulConfigRequest
+	GetResourceDirectoryAccountId() *string
 	SetType(v string) *ModifyVulConfigRequest
 	GetType() *string
 }
@@ -47,7 +49,8 @@ type ModifyVulConfigRequest struct {
 	// - true: Performs only a dry run and does not perform the actual operation.
 	//
 	// - false: Performs the actual operation.
-	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	DryRun                     *bool   `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The type of vulnerability to modify. Valid values:
 	//
 	// - **cve**: Linux vulnerability.
@@ -90,6 +93,10 @@ func (s *ModifyVulConfigRequest) GetDryRun() *bool {
 	return s.DryRun
 }
 
+func (s *ModifyVulConfigRequest) GetResourceDirectoryAccountId() *string {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyVulConfigRequest) GetType() *string {
 	return s.Type
 }
@@ -106,6 +113,11 @@ func (s *ModifyVulConfigRequest) SetConfig(v string) *ModifyVulConfigRequest {
 
 func (s *ModifyVulConfigRequest) SetDryRun(v bool) *ModifyVulConfigRequest {
 	s.DryRun = &v
+	return s
+}
+
+func (s *ModifyVulConfigRequest) SetResourceDirectoryAccountId(v string) *ModifyVulConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

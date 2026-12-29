@@ -28,7 +28,7 @@ type ListPluginForUuidResponseBody struct {
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The detailed information of the error code.
+	// The detailed information about the error code.
 	//
 	// example:
 	//
@@ -104,9 +104,9 @@ type ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList struct {
 	AegisSuspiciousConfigList []*ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSuspiciousConfigList `json:"AegisSuspiciousConfigList,omitempty" xml:"AegisSuspiciousConfigList,omitempty" type:"Repeated"`
 	// The runtime mode last reported by the plug-in. Valid values:
 	//
-	// - **1**: eBPF mode
+	// - **1**: eBPF mode.
 	//
-	// - **0**: kernel driver mode
+	// - **0**: Kernel driver mode.
 	//
 	// If this field is not returned, the runtime mode has not been reported.
 	//
@@ -122,11 +122,11 @@ type ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList struct {
 	PluginInstallCode *string `json:"PluginInstallCode,omitempty" xml:"PluginInstallCode,omitempty"`
 	// The name of the plugin type. Valid values:
 	//
-	// - **alihips**: executes virus and trojan protection features
+	// - **alihips**: Executes virus and trojan protection features.
 	//
-	// - **alisecguard**: executes attack prevention features
+	// - **alisecguard**: Executes attack prevention features.
 	//
-	// - **alinet**: protects servers against network-side attacks
+	// - **alinet**: Defends against network-side attacks on the server.
 	//
 	// example:
 	//
@@ -134,9 +134,9 @@ type ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList struct {
 	PluginName *string `json:"PluginName,omitempty" xml:"PluginName,omitempty"`
 	// Indicates whether the plug-in is installed. Valid values:
 	//
-	// - **true**: installed
+	// - **true**: Installed.
 	//
-	// - **false**: not installed
+	// - **false**: Not installed.
 	//
 	// example:
 	//
@@ -144,15 +144,15 @@ type ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList struct {
 	PluginOnlineInstalled *bool `json:"PluginOnlineInstalled,omitempty" xml:"PluginOnlineInstalled,omitempty"`
 	// Indicates whether the plug-in is online. Valid values:
 	//
-	// - **true**: online
+	// - **true**: Online.
 	//
-	// - **false**: offline
+	// - **false**: Offline.
 	//
 	// example:
 	//
 	// true
 	PluginOnlineStatus *bool `json:"PluginOnlineStatus,omitempty" xml:"PluginOnlineStatus,omitempty"`
-	// The version of the plug-in.
+	// The plug-in version.
 	//
 	// example:
 	//
@@ -247,9 +247,9 @@ func (s *ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList) Validate(
 type ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSuspiciousConfigList struct {
 	// Indicates whether the plug-in is enabled. Valid values:
 	//
-	// - **true**: enabled
+	// - **true**: Enabled.
 	//
-	// - **false**: disabled
+	// - **false**: Disabled.
 	//
 	// example:
 	//
@@ -257,13 +257,13 @@ type ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSuspicious
 	Config *bool `json:"Config,omitempty" xml:"Config,omitempty"`
 	// The authorization and binding information of the plug-in. Valid values:
 	//
-	// - **authorized**: authorized
+	// - **authorized**: Authorized.
 	//
-	// - **unauthorized**: unauthorized
+	// - **unauthorized**: Unauthorized.
 	//
-	// - **unbind**: unbound
+	// - **unbind**: Unbound.
 	//
-	// - **nonsupport**: not supported
+	// - **nonsupport**: Not supported.
 	//
 	// example:
 	//
@@ -271,9 +271,9 @@ type ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSuspicious
 	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
 	// Indicates whether the configuration is global. Valid values:
 	//
-	// - **true**: yes
+	// - **true**: Yes.
 	//
-	// - **false**: no
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -281,11 +281,11 @@ type ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSuspicious
 	OverallConfig *bool `json:"OverallConfig,omitempty" xml:"OverallConfig,omitempty"`
 	// The name of the plugin type. Valid values:
 	//
-	// - **alihips**: executes virus and trojan protection features
+	// - **alihips**: Executes virus and trojan protection features.
 	//
-	// - **alisecguard**: executes attack prevention features
+	// - **alisecguard**: Executes attack prevention features.
 	//
-	// - **alinet**: protects servers against network-side attacks
+	// - **alinet**: Defends against network-side attacks on the server.
 	//
 	// example:
 	//
