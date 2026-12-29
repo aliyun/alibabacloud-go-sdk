@@ -11,6 +11,8 @@ type iGetTableColumnsRequest interface {
 	GoString() string
 	SetCatalog(v string) *GetTableColumnsRequest
 	GetCatalog() *string
+	SetIncludeStandards(v bool) *GetTableColumnsRequest
+	GetIncludeStandards() *bool
 	SetOpTenantId(v int64) *GetTableColumnsRequest
 	GetOpTenantId() *int64
 	SetOpUserId(v string) *GetTableColumnsRequest
@@ -22,12 +24,18 @@ type iGetTableColumnsRequest interface {
 }
 
 type GetTableColumnsRequest struct {
-	// The catalog of the asset table, which is the name of the business unit or project space.
+	// The catalog of the asset table, which is the name of the business unit or project.
 	//
 	// example:
 	//
 	// LD_test01_dev
 	Catalog *string `json:"Catalog,omitempty" xml:"Catalog,omitempty"`
+	// Specifies whether to return the standards associated with the fields. Default value: false. Standards are queried only when this parameter is set to true.
+	//
+	// example:
+	//
+	// false
+	IncludeStandards *bool `json:"IncludeStandards,omitempty" xml:"IncludeStandards,omitempty"`
 	// The tenant ID.
 	//
 	// This parameter is required.
@@ -36,13 +44,13 @@ type GetTableColumnsRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The ID of the operating user.
+	// The ID of the operator.
 	//
 	// example:
 	//
 	// 30001011
 	OpUserId *string `json:"OpUserId,omitempty" xml:"OpUserId,omitempty"`
-	// The GUID of the table. If this parameter is specified, it is used for priority query, and the Catalog and TableName parameters are not required and will be ignored even if specified.
+	// The GUID of the table. If this parameter is specified, it takes precedence, and the Catalog and TableName parameters are ignored even if they are specified.
 	//
 	// example:
 	//
@@ -68,6 +76,10 @@ func (s *GetTableColumnsRequest) GetCatalog() *string {
 	return s.Catalog
 }
 
+func (s *GetTableColumnsRequest) GetIncludeStandards() *bool {
+	return s.IncludeStandards
+}
+
 func (s *GetTableColumnsRequest) GetOpTenantId() *int64 {
 	return s.OpTenantId
 }
@@ -86,6 +98,11 @@ func (s *GetTableColumnsRequest) GetTableName() *string {
 
 func (s *GetTableColumnsRequest) SetCatalog(v string) *GetTableColumnsRequest {
 	s.Catalog = &v
+	return s
+}
+
+func (s *GetTableColumnsRequest) SetIncludeStandards(v bool) *GetTableColumnsRequest {
+	s.IncludeStandards = &v
 	return s
 }
 

@@ -24,7 +24,7 @@ type iListResourcePermissionOperationLogResponseBody interface {
 }
 
 type ListResourcePermissionOperationLogResponseBody struct {
-	// The error code. A value of OK indicates that the request was successful.
+	// The error code. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
@@ -36,13 +36,13 @@ type ListResourcePermissionOperationLogResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The error message returned if the request failed.
+	// The error message.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The paged query result.
+	// The paging query result.
 	PageResult *ListResourcePermissionOperationLogResponseBodyPageResult `json:"PageResult,omitempty" xml:"PageResult,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -50,7 +50,7 @@ type ListResourcePermissionOperationLogResponseBody struct {
 	//
 	// 75DD06F8-1661-5A6E-B0A6-7E23133BDC60
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ func (s *ListResourcePermissionOperationLogResponseBody) Validate() error {
 }
 
 type ListResourcePermissionOperationLogResponseBodyPageResult struct {
-	// The paged records.
+	// The paginated records.
 	Data []*ListResourcePermissionOperationLogResponseBodyPageResultData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The total number of records.
 	//
@@ -182,13 +182,13 @@ func (s *ListResourcePermissionOperationLogResponseBodyPageResult) Validate() er
 type ListResourcePermissionOperationLogResponseBodyPageResultData struct {
 	// The operator.
 	Account *ListResourcePermissionOperationLogResponseBodyPageResultDataAccount `json:"Account,omitempty" xml:"Account,omitempty" type:"Struct"`
-	// The authorization scope of the table. Valid values:
+	// The authorization scope for tables. Valid values:
 	//
-	// - selectTable: specified table
+	// - selectTable: Specified table.
 	//
-	// - projectAllTable: all tables in the project
+	// - projectAllTable: All tables in the project.
 	//
-	// - bizUnitAllLogicTable: all logical tables in the business unit
+	// - bizUnitAllLogicTable: All logical tables in the business unit.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ type ListResourcePermissionOperationLogResponseBodyPageResultData struct {
 	//
 	// 123133
 	OperateId *int64 `json:"OperateId,omitempty" xml:"OperateId,omitempty"`
-	// The operation time.
+	// The operation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -208,9 +208,9 @@ type ListResourcePermissionOperationLogResponseBodyPageResultData struct {
 	OperateTime *int64 `json:"OperateTime,omitempty" xml:"OperateTime,omitempty"`
 	// The operation type. Valid values:
 	//
-	// - APPLY: apply.
+	// - APPLY: application
 	//
-	// - GRANT: grant.
+	// - GRANT: authorization
 	//
 	// example:
 	//
@@ -222,11 +222,11 @@ type ListResourcePermissionOperationLogResponseBodyPageResultData struct {
 	//
 	// example:
 	//
-	// xxTest
+	// xx test
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
 	// The permission resource.
 	ResourceInfo *ListResourcePermissionOperationLogResponseBodyPageResultDataResourceInfo `json:"ResourceInfo,omitempty" xml:"ResourceInfo,omitempty" type:"Struct"`
-	// The authorized object.
+	// The authorization target.
 	TargetAccount *ListResourcePermissionOperationLogResponseBodyPageResultDataTargetAccount `json:"TargetAccount,omitempty" xml:"TargetAccount,omitempty" type:"Struct"`
 }
 
@@ -344,7 +344,13 @@ func (s *ListResourcePermissionOperationLogResponseBodyPageResultData) Validate(
 }
 
 type ListResourcePermissionOperationLogResponseBodyPageResultDataAccount struct {
-	// The account ID. For a personal account, this is the Dataphin-side userId. For a production account, this is the UserId obtained through the GetProjectProduceUser operation. For a user group, this is the user group ID obtained through the ListUserGroup operation.
+	// The account ID.
+	//
+	// - Individual account: the userId in Dataphin.
+	//
+	// - Production account: the UserId, which can be obtained by calling the GetProjectProduceUser operation.
+	//
+	// - User group: the user group ID, which can be obtained by calling the ListUserGroup operation.
 	//
 	// example:
 	//
@@ -354,15 +360,15 @@ type ListResourcePermissionOperationLogResponseBodyPageResultDataAccount struct 
 	//
 	// example:
 	//
-	// xx
+	// Wu Shiwu
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The authorized account type. Valid values:
+	// The authorization account type. Valid values:
 	//
-	// - PERSONAL: personal account.
+	// - PERSONAL: individual account
 	//
-	// - PRODUCE: production account.
+	// - PRODUCE: production account
 	//
-	// - USER_GROUP: user group.
+	// - USER_GROUP: user group
 	//
 	// example:
 	//
@@ -410,7 +416,7 @@ func (s *ListResourcePermissionOperationLogResponseBodyPageResultDataAccount) Va
 }
 
 type ListResourcePermissionOperationLogResponseBodyPageResultDataPeriod struct {
-	// The expiration time.
+	// The expiration time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -418,15 +424,15 @@ type ListResourcePermissionOperationLogResponseBodyPageResultDataPeriod struct {
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// The validity period type. Valid values:
 	//
-	// - CUSTOM: custom
+	// - CUSTOM: Custom.
 	//
-	// - LONG_TERM: long-term validity
+	// - LONG_TERM: Long-term.
 	//
-	// - DAYS_30: valid for 30 days
+	// - DAYS_30: 30 days.
 	//
-	// - DAYS_90: valid for 90 days
+	// - DAYS_90: 90 days.
 	//
-	// - DAYS_180: valid for 180 days
+	// - DAYS_180: 180 days.
 	//
 	// example:
 	//
@@ -475,21 +481,21 @@ type ListResourcePermissionOperationLogResponseBodyPageResultDataResourceInfo st
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
 	// The resource environment. Valid values:
 	//
-	// - DEV: development.
+	// - DEV
 	//
-	// - PROD: production.
+	// - PROD
 	//
 	// example:
 	//
 	// DEV
 	Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
-	// The permission resource ID.
+	// The ID of the permission resource.
 	//
 	// example:
 	//
 	// a.tb1
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The permission resource name.
+	// The name of the permission resource.
 	//
 	// example:
 	//
@@ -499,19 +505,19 @@ type ListResourcePermissionOperationLogResponseBodyPageResultDataResourceInfo st
 	ProjectInfo *ListResourcePermissionOperationLogResponseBodyPageResultDataResourceInfoProjectInfo `json:"ProjectInfo,omitempty" xml:"ProjectInfo,omitempty" type:"Struct"`
 	// The resource type. Valid values:
 	//
-	// - PHYSICAL_TABLE: physical table.
+	// - PHYSICAL_TABLE: physical table
 	//
-	// - PHYSICAL_VIEW: physical view.
+	// - PHYSICAL_VIEW: physical view
 	//
-	// - LOGICAL_TABLE: fact logical table.
+	// - LOGICAL_TABLE: logical fact table
 	//
-	// - LOGICAL_VIEW: fact logical view.
+	// - LOGICAL_VIEW: logical fact view
 	//
-	// - REALTIME_LOGICAL_TABLE: real-time meta table.
+	// - REALTIME_LOGICAL_TABLE: real-time metadata table
 	//
-	// - REALTIME_MIRROR_TABLE: real-time meta table.
+	// - REALTIME_MIRROR_TABLE: real-time mirror table
 	//
-	// - DATASOURCE: data source.
+	// - DATASOURCE: data source
 	//
 	// example:
 	//
@@ -609,13 +615,13 @@ type ListResourcePermissionOperationLogResponseBodyPageResultDataResourceInfoBiz
 	//
 	// example:
 	//
-	// xx
+	// SampleDisplayName
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
 	// The environment identifier. Valid values:
 	//
-	// - DEV: development.
+	// - DEV
 	//
-	// - PROD: production.
+	// - PROD
 	//
 	// example:
 	//
@@ -631,7 +637,7 @@ type ListResourcePermissionOperationLogResponseBodyPageResultDataResourceInfoBiz
 	//
 	// example:
 	//
-	// xx
+	// SampleName
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 }
 
@@ -688,13 +694,13 @@ type ListResourcePermissionOperationLogResponseBodyPageResultDataResourceInfoPro
 	//
 	// example:
 	//
-	// xx
+	// SampleDisplayName
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
 	// The environment identifier. Valid values:
 	//
-	// - DEV: development.
+	// - DEV
 	//
-	// - PROD: production.
+	// - PROD
 	//
 	// example:
 	//
@@ -710,7 +716,7 @@ type ListResourcePermissionOperationLogResponseBodyPageResultDataResourceInfoPro
 	//
 	// example:
 	//
-	// xx
+	// SampleName
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 }
 
@@ -763,7 +769,7 @@ func (s *ListResourcePermissionOperationLogResponseBodyPageResultDataResourceInf
 }
 
 type ListResourcePermissionOperationLogResponseBodyPageResultDataTargetAccount struct {
-	// The account ID. For a personal account, this is the Dataphin-side userId. For a production account, this is the UserId obtained through the GetProjectProduceUser operation. For a user group, this is the user group ID obtained through the ListUserGroup operation.
+	// The account ID.
 	//
 	// example:
 	//
@@ -773,15 +779,9 @@ type ListResourcePermissionOperationLogResponseBodyPageResultDataTargetAccount s
 	//
 	// example:
 	//
-	// xx
+	// tftrcxzau_rvrjq
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The authorized account type. Valid values:
-	//
-	// - PERSONAL: personal account.
-	//
-	// - PRODUCE: production account.
-	//
-	// - USER_GROUP: user group.
+	// The authorized account type.
 	//
 	// example:
 	//

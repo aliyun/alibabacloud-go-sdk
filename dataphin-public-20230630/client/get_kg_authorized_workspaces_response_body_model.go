@@ -182,13 +182,13 @@ type GetKgAuthorizedWorkspacesResponseBodyDataWorkspaceList struct {
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The time when the graph workspace was created.
+	// The creation time of the graph workspace.
 	//
 	// example:
 	//
 	// 2026-08-25 12:34:56
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The latest publish time of the graph workspace. This parameter is empty if the workspace has never been successfully published.
+	// The latest publish time of the graph workspace. This parameter is empty if the workspace has never been successfully published. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//

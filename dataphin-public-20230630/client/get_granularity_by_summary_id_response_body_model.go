@@ -24,7 +24,7 @@ type iGetGranularityBySummaryIdResponseBody interface {
 }
 
 type GetGranularityBySummaryIdResponseBody struct {
-	// The error code. OK indicates that the request is successful.
+	// The error code of the request. A value of OK indicates that the request is normal.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type GetGranularityBySummaryIdResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The error message.
+	// The error message of the request.
 	//
 	// example:
 	//

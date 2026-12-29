@@ -22,11 +22,11 @@ type iUpdateFactTableShrinkRequest interface {
 }
 
 type UpdateFactTableShrinkRequest struct {
-	// 必填，以 JSON 对象传入。至少填写一项要修改的内容，未传的字段保留原值。以下示例会替换全部上游依赖。示例 {"Schedule":{"UpstreamNodes":[{"NodeId":"node_123"}]}}。示例中的 ID、名称和表达式请替换为实际值。
+	// Required. The command passed as a JSON object. Specify at least one item to be modified. Unspecified fields retain their original values. The following example replaces all upstream dependencies. Example: {"Schedule":{"UpstreamNodes":[{"NodeId":"node_123"}]}}. Replace the IDs, names, and expressions in the example with actual values.
 	//
 	// This parameter is required.
 	CommandShrink *string `json:"Command,omitempty" xml:"Command,omitempty"`
-	// 必填，传事实表的 ModelId，可取自 CreateFactTable 或 ListLogicalTables 的 FACT 行。
+	// Required. The model ID of the fact table. You can obtain this value from the CreateFactTable operation or the FACT row in the response of the ListLogicalTables operation.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type UpdateFactTableShrinkRequest struct {
 	//
 	// 223390
 	ModelId *int64 `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
-	// 必填，操作所在的租户 ID。项目、业务板块及引用的模型必须属于该租户。后续查询和提交使用同一租户。
+	// The tenant ID.
 	//
 	// This parameter is required.
 	//
@@ -42,13 +42,13 @@ type UpdateFactTableShrinkRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// 选填，实际操作用户的 ID 字符串。操作后查询异步结果时，须保持操作用户一致。
+	// The ID of the operator.
 	//
 	// example:
 	//
 	// 30001011
 	OpUserId *string `json:"OpUserId,omitempty" xml:"OpUserId,omitempty"`
-	// 必填，传目标项目的正整数 ID。基础模式操作生产环境，标准模式操作开发环境，无需另传 Env。
+	// Required. The positive integer ID of the target project. In Basic mode, operations are performed in the production environment. In Standard mode, operations are performed in the development environment. You do not need to specify the Env parameter.
 	//
 	// This parameter is required.
 	//

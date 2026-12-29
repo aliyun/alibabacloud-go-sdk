@@ -86,13 +86,9 @@ type ListResourcePermissionOperationLogRequestListQuery struct {
 	//
 	// example:
 	//
-	// xxTest
+	// xx test
 	SearchText *string `json:"SearchText,omitempty" xml:"SearchText,omitempty"`
-	// The tab type. Valid values:
-	//
-	// - TABLE: table.
-	//
-	// - DATASOURCE: data source.
+	// The tab name. Valid values: TABLE: table. DATASOURCE: data source.
 	//
 	// This parameter is required.
 	//

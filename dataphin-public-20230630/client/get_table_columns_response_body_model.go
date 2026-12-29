@@ -30,7 +30,7 @@ type GetTableColumnsResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The list of columns in the asset table.
+	// The list of asset table columns.
 	ColumnList []*GetTableColumnsResponseBodyColumnList `json:"ColumnList,omitempty" xml:"ColumnList,omitempty" type:"Repeated"`
 	// The HTTP status code.
 	//
@@ -38,7 +38,7 @@ type GetTableColumnsResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The details of the backend response exception.
+	// The backend exception details.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type GetTableColumnsResponseBody struct {
 	//
 	// 82E78D6B-AA8F-1FEF-8AA3-5C9DA2A79140
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Specifies whether the request is successful.
+	// Indicates whether the request is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -130,13 +130,13 @@ func (s *GetTableColumnsResponseBody) Validate() error {
 }
 
 type GetTableColumnsResponseBodyColumnList struct {
-	// The data classification ID.
+	// The ID of the data classification.
 	//
 	// example:
 	//
 	// 12345
 	ClassifyId *int64 `json:"ClassifyId,omitempty" xml:"ClassifyId,omitempty"`
-	// The data classification name.
+	// The name of the data classification.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type GetTableColumnsResponseBodyColumnList struct {
 	//
 	// test
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The creation time, in the YYYY-MM-DD HH:mm:ss format.
+	// The creation time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -160,13 +160,13 @@ type GetTableColumnsResponseBodyColumnList struct {
 	//
 	// 30012011
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
-	// The data source ID.
+	// The ID of the data source.
 	//
 	// example:
 	//
 	// 3301
 	DataSourceId *int64 `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-	// The data source type.
+	// The type of the data source.
 	//
 	// example:
 	//
@@ -190,7 +190,7 @@ type GetTableColumnsResponseBodyColumnList struct {
 	//
 	// Age
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The environment to which the table belongs. Valid values: dev and prod.
+	// The environment to which the column belongs. Valid values: dev and prod.
 	//
 	// example:
 	//
@@ -202,44 +202,46 @@ type GetTableColumnsResponseBodyColumnList struct {
 	//
 	// 1121.col1
 	Guid *string `json:"Guid,omitempty" xml:"Guid,omitempty"`
-	// Specifies whether the column is a foreign key.
+	// Indicates whether the field is a foreign key.
 	IsForeignKey *bool `json:"IsForeignKey,omitempty" xml:"IsForeignKey,omitempty"`
-	// Specifies whether the column is a partition key.
+	// Indicates whether the field is a partition key.
 	IsPartitionColumn *bool `json:"IsPartitionColumn,omitempty" xml:"IsPartitionColumn,omitempty"`
-	// Specifies whether the column is a primary key.
+	// Indicates whether the field is a primary key.
 	IsPrimaryKey *bool `json:"IsPrimaryKey,omitempty" xml:"IsPrimaryKey,omitempty"`
-	// The last modifier.
+	// The user who last modified the field.
 	//
 	// example:
 	//
 	// 30012011
 	LastModifier *string `json:"LastModifier,omitempty" xml:"LastModifier,omitempty"`
-	// The abbreviation of the data classification level.
+	// The abbreviation of the data level.
 	//
 	// example:
 	//
 	// L1
 	LevelAbbreviation *string `json:"LevelAbbreviation,omitempty" xml:"LevelAbbreviation,omitempty"`
-	// The modification time, in the YYYY-MM-DD HH:mm:ss format.
+	// The update time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2025-06-30 00:00:00
 	ModifyTime *string `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The field name.
+	// The name of the field.
 	//
 	// example:
 	//
 	// age
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Specifies whether the column can be null.
+	// Indicates whether the field is nullable.
 	Nullable *bool `json:"Nullable,omitempty" xml:"Nullable,omitempty"`
-	// The ordinal number.
+	// The sequence number.
 	//
 	// example:
 	//
 	// 1
 	SeqNumber *int32 `json:"SeqNumber,omitempty" xml:"SeqNumber,omitempty"`
+	// The summary of the standard associated with the field. If the query is not enabled, this parameter is empty. If the query is enabled but no standard is associated, an empty array is returned.
+	StandardRuleInfo []*GetTableColumnsResponseBodyColumnListStandardRuleInfo `json:"StandardRuleInfo,omitempty" xml:"StandardRuleInfo,omitempty" type:"Repeated"`
 	// The GUID of the table.
 	//
 	// example:
@@ -350,6 +352,10 @@ func (s *GetTableColumnsResponseBodyColumnList) GetNullable() *bool {
 
 func (s *GetTableColumnsResponseBodyColumnList) GetSeqNumber() *int32 {
 	return s.SeqNumber
+}
+
+func (s *GetTableColumnsResponseBodyColumnList) GetStandardRuleInfo() []*GetTableColumnsResponseBodyColumnListStandardRuleInfo {
+	return s.StandardRuleInfo
 }
 
 func (s *GetTableColumnsResponseBodyColumnList) GetTableGuid() *string {
@@ -469,6 +475,11 @@ func (s *GetTableColumnsResponseBodyColumnList) SetSeqNumber(v int32) *GetTableC
 	return s
 }
 
+func (s *GetTableColumnsResponseBodyColumnList) SetStandardRuleInfo(v []*GetTableColumnsResponseBodyColumnListStandardRuleInfo) *GetTableColumnsResponseBodyColumnList {
+	s.StandardRuleInfo = v
+	return s
+}
+
 func (s *GetTableColumnsResponseBodyColumnList) SetTableGuid(v string) *GetTableColumnsResponseBodyColumnList {
 	s.TableGuid = &v
 	return s
@@ -485,5 +496,104 @@ func (s *GetTableColumnsResponseBodyColumnList) SetVisitCount30d(v int64) *GetTa
 }
 
 func (s *GetTableColumnsResponseBodyColumnList) Validate() error {
+	if s.StandardRuleInfo != nil {
+		for _, item := range s.StandardRuleInfo {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type GetTableColumnsResponseBodyColumnListStandardRuleInfo struct {
+	// The code of the standard.
+	//
+	// example:
+	//
+	// PHONE
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The stage of the standard. Valid values: PROD and DEV. This parameter corresponds to the StandardStage parameter in the GetStandard operation.
+	//
+	// example:
+	//
+	// PROD
+	Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
+	// The ID of the standard. You can use this ID to query the standard details.
+	//
+	// example:
+	//
+	// 123
+	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+	// The name of the standard.
+	//
+	// example:
+	//
+	// Mobile Phone Number
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The ID of the standard set.
+	//
+	// example:
+	//
+	// 456
+	StandardSetId *int64 `json:"StandardSetId,omitempty" xml:"StandardSetId,omitempty"`
+}
+
+func (s GetTableColumnsResponseBodyColumnListStandardRuleInfo) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetTableColumnsResponseBodyColumnListStandardRuleInfo) GoString() string {
+	return s.String()
+}
+
+func (s *GetTableColumnsResponseBodyColumnListStandardRuleInfo) GetCode() *string {
+	return s.Code
+}
+
+func (s *GetTableColumnsResponseBodyColumnListStandardRuleInfo) GetEnv() *string {
+	return s.Env
+}
+
+func (s *GetTableColumnsResponseBodyColumnListStandardRuleInfo) GetId() *int64 {
+	return s.Id
+}
+
+func (s *GetTableColumnsResponseBodyColumnListStandardRuleInfo) GetName() *string {
+	return s.Name
+}
+
+func (s *GetTableColumnsResponseBodyColumnListStandardRuleInfo) GetStandardSetId() *int64 {
+	return s.StandardSetId
+}
+
+func (s *GetTableColumnsResponseBodyColumnListStandardRuleInfo) SetCode(v string) *GetTableColumnsResponseBodyColumnListStandardRuleInfo {
+	s.Code = &v
+	return s
+}
+
+func (s *GetTableColumnsResponseBodyColumnListStandardRuleInfo) SetEnv(v string) *GetTableColumnsResponseBodyColumnListStandardRuleInfo {
+	s.Env = &v
+	return s
+}
+
+func (s *GetTableColumnsResponseBodyColumnListStandardRuleInfo) SetId(v int64) *GetTableColumnsResponseBodyColumnListStandardRuleInfo {
+	s.Id = &v
+	return s
+}
+
+func (s *GetTableColumnsResponseBodyColumnListStandardRuleInfo) SetName(v string) *GetTableColumnsResponseBodyColumnListStandardRuleInfo {
+	s.Name = &v
+	return s
+}
+
+func (s *GetTableColumnsResponseBodyColumnListStandardRuleInfo) SetStandardSetId(v int64) *GetTableColumnsResponseBodyColumnListStandardRuleInfo {
+	s.StandardSetId = &v
+	return s
+}
+
+func (s *GetTableColumnsResponseBodyColumnListStandardRuleInfo) Validate() error {
 	return dara.Validate(s)
 }

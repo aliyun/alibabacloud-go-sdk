@@ -3343,7 +3343,7 @@ type GetDimTableResponseBodyDataDimDTOEnumDimensionValueList struct {
 	//
 	// example:
 	//
-	// 已支付
+	// Paid
 	EnumDesc *string `json:"EnumDesc,omitempty" xml:"EnumDesc,omitempty"`
 	// The enumeration code.
 	//

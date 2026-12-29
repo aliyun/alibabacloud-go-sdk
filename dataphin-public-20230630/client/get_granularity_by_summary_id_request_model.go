@@ -46,7 +46,7 @@ type GetGranularityBySummaryIdRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The operator ID.
+	// The ID of the operator user.
 	//
 	// example:
 	//

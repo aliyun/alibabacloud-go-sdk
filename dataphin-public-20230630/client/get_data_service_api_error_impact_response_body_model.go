@@ -24,13 +24,13 @@ type iGetDataServiceApiErrorImpactResponseBody interface {
 }
 
 type GetDataServiceApiErrorImpactResponseBody struct {
-	// The backend response code.
+	// The backend status code.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The summary of API exception impacts.
+	// The summary of invocation error impacts.
 	Data *GetDataServiceApiErrorImpactResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -38,7 +38,7 @@ type GetDataServiceApiErrorImpactResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The backend exception details.
+	// The backend error details.
 	//
 	// example:
 	//
@@ -126,9 +126,9 @@ func (s *GetDataServiceApiErrorImpactResponseBody) Validate() error {
 }
 
 type GetDataServiceApiErrorImpactResponseBodyData struct {
-	// The APIs affected by the exceptions.
+	// The APIs impacted by errors.
 	ErrorApiList []*GetDataServiceApiErrorImpactResponseBodyDataErrorApiList `json:"ErrorApiList,omitempty" xml:"ErrorApiList,omitempty" type:"Repeated"`
-	// The applications affected by the exceptions.
+	// The applications impacted by errors.
 	ErrorAppList []*GetDataServiceApiErrorImpactResponseBodyDataErrorAppList `json:"ErrorAppList,omitempty" xml:"ErrorAppList,omitempty" type:"Repeated"`
 }
 
@@ -187,13 +187,13 @@ type GetDataServiceApiErrorImpactResponseBodyDataErrorApiList struct {
 	//
 	// test
 	ApiName *string `json:"ApiName,omitempty" xml:"ApiName,omitempty"`
-	// The ID of the API.
+	// The code of the API.
 	//
 	// example:
 	//
 	// 2012
 	AppId *int64 `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The number of exceptions for the API.
+	// The number of errors for the API.
 	//
 	// example:
 	//
@@ -259,7 +259,7 @@ type GetDataServiceApiErrorImpactResponseBodyDataErrorAppList struct {
 	//
 	// app1
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The number of exceptions for the application.
+	// The number of errors for the application.
 	//
 	// example:
 	//

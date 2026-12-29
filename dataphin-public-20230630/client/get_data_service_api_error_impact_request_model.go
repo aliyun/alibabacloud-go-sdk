@@ -44,7 +44,7 @@ type GetDataServiceApiErrorImpactRequest struct {
 	//
 	// 30001011
 	OpUserId *string `json:"OpUserId,omitempty" xml:"OpUserId,omitempty"`
-	// The ID of the data service project.
+	// The data service project ID.
 	//
 	// This parameter is required.
 	//
