@@ -536,7 +536,8 @@ type ChangeDetailResponseBodyDataChangeFeeDetailsChangeFee struct {
 	// example:
 	//
 	// 50
-	ServiceFee     *float64 `json:"service_fee,omitempty" xml:"service_fee,omitempty"`
+	ServiceFee *float64 `json:"service_fee,omitempty" xml:"service_fee,omitempty"`
+	// The Suez rescheduling service fee.
 	SuezServiceFee *float64 `json:"suez_service_fee,omitempty" xml:"suez_service_fee,omitempty"`
 	// The change tax fee.
 	//

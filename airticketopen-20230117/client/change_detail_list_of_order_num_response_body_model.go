@@ -26,6 +26,8 @@ type iChangeDetailListOfOrderNumResponseBody interface {
 }
 
 type ChangeDetailListOfOrderNumResponseBody struct {
+	// The request ID.
+	//
 	// example:
 	//
 	// 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
@@ -587,7 +589,8 @@ type ChangeDetailListOfOrderNumResponseBodyDataListChangeFeeDetailsChangeFee str
 	// example:
 	//
 	// 50
-	ServiceFee     *float64 `json:"service_fee,omitempty" xml:"service_fee,omitempty"`
+	ServiceFee *float64 `json:"service_fee,omitempty" xml:"service_fee,omitempty"`
+	// The Suez change service fee.
 	SuezServiceFee *float64 `json:"suez_service_fee,omitempty" xml:"suez_service_fee,omitempty"`
 	// The change tax fee.
 	//

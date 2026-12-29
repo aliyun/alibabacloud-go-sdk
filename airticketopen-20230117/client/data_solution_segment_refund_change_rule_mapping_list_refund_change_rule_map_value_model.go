@@ -20,13 +20,13 @@ type iDataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValue int
 }
 
 type DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValue struct {
-	// The refund rules for the entirely unused trip.
+	// The refund rules for a fully unused journey
 	RefundRuleAllUnusedList []*DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRuleAllUnusedList `json:"refund_rule_all_unused_list,omitempty" xml:"refund_rule_all_unused_list,omitempty" type:"Repeated"`
-	// The refund rules for the partially unused trip.
+	// The refund rules for a partially used journey
 	RefundRulePartUnusedList []*DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRulePartUnusedList `json:"refund_rule_part_unused_list,omitempty" xml:"refund_rule_part_unused_list,omitempty" type:"Repeated"`
-	// The change rules for the unused return trip.
+	// The change rules for an unused return trip
 	ChangeRuleInUnusedList []*DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleInUnusedList `json:"change_rule_in_unused_list,omitempty" xml:"change_rule_in_unused_list,omitempty" type:"Repeated"`
-	// The change rules for the unused outbound trip.
+	// The change rules for an unused outbound trip
 	ChangeRuleOutUnusedList []*DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleOutUnusedList `json:"change_rule_out_unused_list,omitempty" xml:"change_rule_out_unused_list,omitempty" type:"Repeated"`
 }
 
@@ -115,49 +115,49 @@ func (s *DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValue)
 }
 
 type DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRuleAllUnusedList struct {
-	// The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
+	// The journey usage type to which the refund rule applies. Valid values: 0: fully unused; 1: partially used
 	//
 	// example:
 	//
 	// 0
 	Type *int32 `json:"type,omitempty" xml:"type,omitempty"`
-	// The unit of time: day/hour.
+	// The time unit: day/hour
 	//
 	// example:
 	//
 	// hour
 	TimeUnit *string `json:"time_unit,omitempty" xml:"time_unit,omitempty"`
-	// The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+	// The start of the refund time range to which the refund rule applies. Unit: days or hours
 	//
 	// example:
 	//
 	// 36
 	RuleStartTime *int32 `json:"rule_start_time,omitempty" xml:"rule_start_time,omitempty"`
-	// The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+	// The end of the refund time range to which the refund rule applies. Unit: days or hours
 	//
 	// example:
 	//
 	// 12
 	RuleEndTime *int32 `json:"rule_end_time,omitempty" xml:"rule_end_time,omitempty"`
-	// Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
+	// Indicates whether the ticket can be refunded X to Y hours (days) before departure
 	//
 	// example:
 	//
 	// true
 	CanRefund *bool `json:"can_refund,omitempty" xml:"can_refund,omitempty"`
-	// The refund handling fee within X-Y hours (days) before departure.
+	// The refund handling fee X to Y hours (days) before departure
 	//
 	// example:
 	//
 	// 200
 	RefundFee *float64 `json:"refund_fee,omitempty" xml:"refund_fee,omitempty"`
-	// Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
+	// Indicates whether the tax is fully refundable X to Y hours (days) before departure
 	//
 	// example:
 	//
 	// true
 	CanReturnAllTax *bool `json:"can_return_all_tax,omitempty" xml:"can_return_all_tax,omitempty"`
-	// The partially refundable tax amount within X-Y hours (days) before departure.
+	// The partially refundable tax amount X to Y hours (days) before departure
 	//
 	// example:
 	//
@@ -250,49 +250,49 @@ func (s *DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueR
 }
 
 type DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRulePartUnusedList struct {
-	// The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
+	// The journey usage type to which the refund rule applies. Valid values: 0: fully unused; 1: partially used
 	//
 	// example:
 	//
 	// 0
 	Type *int32 `json:"type,omitempty" xml:"type,omitempty"`
-	// The unit of time: day/hour.
+	// The time unit: day/hour
 	//
 	// example:
 	//
 	// hour
 	TimeUnit *string `json:"time_unit,omitempty" xml:"time_unit,omitempty"`
-	// The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+	// The start of the refund time range to which the refund rule applies. Unit: days or hours
 	//
 	// example:
 	//
 	// 36
 	RuleStartTime *int32 `json:"rule_start_time,omitempty" xml:"rule_start_time,omitempty"`
-	// The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+	// The end of the refund time range to which the refund rule applies. Unit: days or hours
 	//
 	// example:
 	//
 	// 12
 	RuleEndTime *int32 `json:"rule_end_time,omitempty" xml:"rule_end_time,omitempty"`
-	// Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
+	// Indicates whether the ticket can be refunded X to Y hours (days) before departure
 	//
 	// example:
 	//
 	// true
 	CanRefund *bool `json:"can_refund,omitempty" xml:"can_refund,omitempty"`
-	// The refund handling fee within X-Y hours (days) before departure.
+	// The refund handling fee X to Y hours (days) before departure
 	//
 	// example:
 	//
 	// 200
 	RefundFee *float64 `json:"refund_fee,omitempty" xml:"refund_fee,omitempty"`
-	// Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
+	// Indicates whether the tax is fully refundable X to Y hours (days) before departure
 	//
 	// example:
 	//
 	// true
 	CanReturnAllTax *bool `json:"can_return_all_tax,omitempty" xml:"can_return_all_tax,omitempty"`
-	// The partially refundable tax amount within X-Y hours (days) before departure.
+	// The partially refundable tax amount X to Y hours (days) before departure
 	//
 	// example:
 	//
@@ -385,37 +385,37 @@ func (s *DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueR
 }
 
 type DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleInUnusedList struct {
-	// The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
+	// The journey usage type to which the change rule applies. Valid values: 2: unused outbound trip; 3: unused return trip
 	//
 	// example:
 	//
 	// 2
 	Type *int32 `json:"type,omitempty" xml:"type,omitempty"`
-	// The unit of time: day/hour.
+	// The time unit: day/hour
 	//
 	// example:
 	//
 	// hour
 	TimeUnit *string `json:"time_unit,omitempty" xml:"time_unit,omitempty"`
-	// The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+	// The start of the refund time range to which the refund rule applies. Unit: days or hours
 	//
 	// example:
 	//
 	// 36
 	RuleStartTime *int32 `json:"rule_start_time,omitempty" xml:"rule_start_time,omitempty"`
-	// The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+	// The end of the refund time range to which the refund rule applies. Unit: days or hours
 	//
 	// example:
 	//
 	// 12
 	RuleEndTime *int32 `json:"rule_end_time,omitempty" xml:"rule_end_time,omitempty"`
-	// Indicates whether the ticket can be changed within X-Y hours (days) before departure.
+	// Indicates whether the ticket can be changed X to Y hours (days) before departure
 	//
 	// example:
 	//
 	// true
 	CanChange *bool `json:"can_change,omitempty" xml:"can_change,omitempty"`
-	// The change fee within X-Y hours (days) before departure.
+	// The change fee X to Y hours (days) before departure
 	//
 	// example:
 	//
@@ -490,37 +490,37 @@ func (s *DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueC
 }
 
 type DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleOutUnusedList struct {
-	// The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
+	// The journey usage type to which the change rule applies. Valid values: 2: unused outbound trip; 3: unused return trip
 	//
 	// example:
 	//
 	// 2
 	Type *int32 `json:"type,omitempty" xml:"type,omitempty"`
-	// The unit of time: day/hour.
+	// The time unit: day/hour
 	//
 	// example:
 	//
 	// hour
 	TimeUnit *string `json:"time_unit,omitempty" xml:"time_unit,omitempty"`
-	// The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+	// The start of the refund time range to which the refund rule applies. Unit: days or hours
 	//
 	// example:
 	//
 	// 36
 	RuleStartTime *int32 `json:"rule_start_time,omitempty" xml:"rule_start_time,omitempty"`
-	// The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+	// The end of the refund time range to which the refund rule applies. Unit: days or hours
 	//
 	// example:
 	//
 	// 12
 	RuleEndTime *int32 `json:"rule_end_time,omitempty" xml:"rule_end_time,omitempty"`
-	// Indicates whether the ticket can be changed within X-Y hours (days) before departure.
+	// Indicates whether the ticket can be changed X to Y hours (days) before departure
 	//
 	// example:
 	//
 	// true
 	CanChange *bool `json:"can_change,omitempty" xml:"can_change,omitempty"`
-	// The change fee within X-Y hours (days) before departure.
+	// The change fee X to Y hours (days) before departure
 	//
 	// example:
 	//

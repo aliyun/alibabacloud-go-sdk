@@ -44,82 +44,98 @@ type iDataBaggageAllowanceMapValue interface {
 }
 
 type DataBaggageAllowanceMapValue struct {
-	// The number of checked baggage pieces.
+	// The number of pieces of checked baggage
 	//
 	// example:
 	//
 	// 1
 	BaggageAmount *int32 `json:"baggage_amount,omitempty" xml:"baggage_amount,omitempty"`
-	// The weight of checked baggage.
+	// The weight of checked baggage
 	//
 	// example:
 	//
 	// 10
 	BaggageWeight *int32 `json:"baggage_weight,omitempty" xml:"baggage_weight,omitempty"`
-	// The unit of the weight of checked baggage.
+	// The unit of weight for checked baggage.
 	//
 	// example:
 	//
 	// KG
 	BaggageWeightUnit *string `json:"baggage_weight_unit,omitempty" xml:"baggage_weight_unit,omitempty"`
-	// Indicates whether the weight applies to all checked baggage.
+	// Indicates whether this is the weight of all checked baggage
 	//
 	// example:
 	//
 	// true
 	IsAllWeight *bool `json:"is_all_weight,omitempty" xml:"is_all_weight,omitempty"`
-	// The number of carry-on baggage pieces.
+	// The number of pieces of carry-on baggage
 	//
 	// example:
 	//
 	// 1
 	CarryOnAmount *int32 `json:"carry_on_amount,omitempty" xml:"carry_on_amount,omitempty"`
-	// The weight of carry-on baggage.
+	// The weight of carry-on baggage
 	//
 	// example:
 	//
 	// 5
 	CarryOnWeight *int32 `json:"carry_on_weight,omitempty" xml:"carry_on_weight,omitempty"`
-	// The unit of the weight of carry-on baggage.
+	// The unit of weight for carry-on baggage.
 	//
 	// example:
 	//
 	// KG
 	CarryOnWeightUnit *string `json:"carry_on_weight_unit,omitempty" xml:"carry_on_weight_unit,omitempty"`
-	// Indicates whether the weight applies to all carry-on baggage.
+	// Indicates whether this is the weight of all carry-on baggage
 	//
 	// example:
 	//
 	// true
 	IsAllCarryOnWeight *bool `json:"is_all_carry_on_weight,omitempty" xml:"is_all_carry_on_weight,omitempty"`
+	// The length limit for carry-on baggage in centimeters.
+	//
 	// example:
 	//
 	// 55
 	CarryLength *int32 `json:"carry_length,omitempty" xml:"carry_length,omitempty"`
+	// The width limit for carry-on baggage in centimeters.
+	//
 	// example:
 	//
 	// 40
 	CarryWidth *int32 `json:"carry_width,omitempty" xml:"carry_width,omitempty"`
+	// The height limit for carry-on baggage in centimeters.
+	//
 	// example:
 	//
 	// 20
 	CarryHeight *int32 `json:"carry_height,omitempty" xml:"carry_height,omitempty"`
+	// The sum of the length, width, and height limits for carry-on baggage in centimeters.
+	//
 	// example:
 	//
 	// 115
 	CarrySumOfLengthWidthHeight *int32 `json:"carry_sum_of_length_width_height,omitempty" xml:"carry_sum_of_length_width_height,omitempty"`
+	// The length limit for checked baggage in centimeters.
+	//
 	// example:
 	//
 	// 60
 	Length *int32 `json:"length,omitempty" xml:"length,omitempty"`
+	// The width limit for checked baggage in centimeters.
+	//
 	// example:
 	//
 	// 40
 	Width *int32 `json:"width,omitempty" xml:"width,omitempty"`
+	// The height limit for checked baggage in centimeters.
+	//
 	// example:
 	//
 	// 60
 	Height *int32 `json:"height,omitempty" xml:"height,omitempty"`
+	// The sum of the length, width, and height limits for checked baggage in centimeters.
+	//
 	// example:
 	//
 	// 200

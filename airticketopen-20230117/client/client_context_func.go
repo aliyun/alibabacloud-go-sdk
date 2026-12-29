@@ -709,7 +709,7 @@ func (client *Client) ChangeDetailListOfOrderNumWithContext(ctx context.Context,
 //
 // Description:
 //
-// Collects lowest-price flight information.
+// The data collection for low-cost flight information.
 //
 // @param tmpReq - CollectFlightLowestPriceRequest
 //
@@ -1044,7 +1044,7 @@ func (client *Client) GetTokenWithContext(ctx context.Context, request *GetToken
 //
 // Description:
 //
-// Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.
+// Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.
 //
 // @param tmpReq - LuggageDirectRequest
 //
@@ -1970,7 +1970,7 @@ func (client *Client) TicketCreateOrderWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
-// Queries ticket products by paging.
+// Performs a paging query of ticket products.
 //
 // @param request - TicketPageQueryProductRequest
 //
@@ -4338,6 +4338,743 @@ func (client *Client) SearchHotelListWithContext(ctx context.Context, request *S
 		BodyType:    dara.String("json"),
 	}
 	_result = &SearchHotelListResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 创建预订·验价预占
+//
+// @param tmpReq - TravelokaBookRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TravelokaBookResponse
+func (client *Client) TravelokaBookWithContext(ctx context.Context, tmpReq *TravelokaBookRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *TravelokaBookResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &TravelokaBookShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ChildrenAges) {
+		request.ChildrenAgesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ChildrenAges, dara.String("childrenAges"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Contact) {
+		request.ContactShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Contact, dara.String("contact"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Guests) {
+		request.GuestsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Guests, dara.String("guests"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.RoomSpecs) {
+		request.RoomSpecsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.RoomSpecs, dara.String("roomSpecs"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CheckInDate) {
+		body["checkInDate"] = request.CheckInDate
+	}
+
+	if !dara.IsNil(request.CheckOutDate) {
+		body["checkOutDate"] = request.CheckOutDate
+	}
+
+	if !dara.IsNil(request.ChildrenAgesShrink) {
+		body["childrenAges"] = request.ChildrenAgesShrink
+	}
+
+	if !dara.IsNil(request.ContactShrink) {
+		body["contact"] = request.ContactShrink
+	}
+
+	if !dara.IsNil(request.GuestsShrink) {
+		body["guests"] = request.GuestsShrink
+	}
+
+	if !dara.IsNil(request.NumAdults) {
+		body["numAdults"] = request.NumAdults
+	}
+
+	if !dara.IsNil(request.NumChildren) {
+		body["numChildren"] = request.NumChildren
+	}
+
+	if !dara.IsNil(request.NumRooms) {
+		body["numRooms"] = request.NumRooms
+	}
+
+	if !dara.IsNil(request.ProviderHotelId) {
+		body["providerHotelId"] = request.ProviderHotelId
+	}
+
+	if !dara.IsNil(request.RoomSpecsShrink) {
+		body["roomSpecs"] = request.RoomSpecsShrink
+	}
+
+	if !dara.IsNil(request.SpecialRequest) {
+		body["specialRequest"] = request.SpecialRequest
+	}
+
+	if !dara.IsNil(request.UniqueId) {
+		body["uniqueId"] = request.UniqueId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("travelokaBook"),
+		Version:     dara.String("2023-01-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/traveloka/book"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TravelokaBookResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 预订摘要
+//
+// @param request - TravelokaBookingSummaryRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TravelokaBookingSummaryResponse
+func (client *Client) TravelokaBookingSummaryWithContext(ctx context.Context, request *TravelokaBookingSummaryRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *TravelokaBookingSummaryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AvailabilityToken) {
+		body["availabilityToken"] = request.AvailabilityToken
+	}
+
+	if !dara.IsNil(request.BookingToken) {
+		body["bookingToken"] = request.BookingToken
+	}
+
+	if !dara.IsNil(request.IssuanceId) {
+		body["issuanceId"] = request.IssuanceId
+	}
+
+	if !dara.IsNil(request.UniqueId) {
+		body["uniqueId"] = request.UniqueId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("travelokaBookingSummary"),
+		Version:     dara.String("2023-01-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/traveloka/booking-summary"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TravelokaBookingSummaryResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量房型搜索
+//
+// @param tmpReq - TravelokaBulkRoomListRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TravelokaBulkRoomListResponse
+func (client *Client) TravelokaBulkRoomListWithContext(ctx context.Context, tmpReq *TravelokaBulkRoomListRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *TravelokaBulkRoomListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &TravelokaBulkRoomListShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ChildrenAges) {
+		request.ChildrenAgesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ChildrenAges, dara.String("childrenAges"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.ProviderHotelIds) {
+		request.ProviderHotelIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ProviderHotelIds, dara.String("providerHotelIds"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.RateTypes) {
+		request.RateTypesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.RateTypes, dara.String("rateTypes"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Cache) {
+		body["cache"] = request.Cache
+	}
+
+	if !dara.IsNil(request.CheapestOnly) {
+		body["cheapestOnly"] = request.CheapestOnly
+	}
+
+	if !dara.IsNil(request.CheckInDate) {
+		body["checkInDate"] = request.CheckInDate
+	}
+
+	if !dara.IsNil(request.CheckOutDate) {
+		body["checkOutDate"] = request.CheckOutDate
+	}
+
+	if !dara.IsNil(request.ChildrenAgesShrink) {
+		body["childrenAges"] = request.ChildrenAgesShrink
+	}
+
+	if !dara.IsNil(request.Currency) {
+		body["currency"] = request.Currency
+	}
+
+	if !dara.IsNil(request.HotelRatePlanType) {
+		body["hotelRatePlanType"] = request.HotelRatePlanType
+	}
+
+	if !dara.IsNil(request.Locale) {
+		body["locale"] = request.Locale
+	}
+
+	if !dara.IsNil(request.NumAdults) {
+		body["numAdults"] = request.NumAdults
+	}
+
+	if !dara.IsNil(request.NumChildren) {
+		body["numChildren"] = request.NumChildren
+	}
+
+	if !dara.IsNil(request.NumRooms) {
+		body["numRooms"] = request.NumRooms
+	}
+
+	if !dara.IsNil(request.ProviderHotelIdsShrink) {
+		body["providerHotelIds"] = request.ProviderHotelIdsShrink
+	}
+
+	if !dara.IsNil(request.RateTypesShrink) {
+		body["rateTypes"] = request.RateTypesShrink
+	}
+
+	if !dara.IsNil(request.SourceMarket) {
+		body["sourceMarket"] = request.SourceMarket
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("travelokaBulkRoomList"),
+		Version:     dara.String("2023-01-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/traveloka/bulk-room-list"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TravelokaBulkRoomListResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 取消预订
+//
+// @param tmpReq - TravelokaCancelRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TravelokaCancelResponse
+func (client *Client) TravelokaCancelWithContext(ctx context.Context, tmpReq *TravelokaCancelRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *TravelokaCancelResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &TravelokaCancelShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.HotelBooking) {
+		request.HotelBookingShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.HotelBooking, dara.String("hotelBooking"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.HotelBookingShrink) {
+		body["hotelBooking"] = request.HotelBookingShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("travelokaCancel"),
+		Version:     dara.String("2023-01-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/traveloka/cancel"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TravelokaCancelResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 酒店列表搜索
+//
+// @param tmpReq - TravelokaHotelListRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TravelokaHotelListResponse
+func (client *Client) TravelokaHotelListWithContext(ctx context.Context, tmpReq *TravelokaHotelListRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *TravelokaHotelListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &TravelokaHotelListShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ChildrenAges) {
+		request.ChildrenAgesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ChildrenAges, dara.String("childrenAges"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.ProviderHotelIds) {
+		request.ProviderHotelIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ProviderHotelIds, dara.String("providerHotelIds"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.RateTypes) {
+		request.RateTypesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.RateTypes, dara.String("rateTypes"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Cache) {
+		body["cache"] = request.Cache
+	}
+
+	if !dara.IsNil(request.CheckInDate) {
+		body["checkInDate"] = request.CheckInDate
+	}
+
+	if !dara.IsNil(request.CheckOutDate) {
+		body["checkOutDate"] = request.CheckOutDate
+	}
+
+	if !dara.IsNil(request.ChildrenAgesShrink) {
+		body["childrenAges"] = request.ChildrenAgesShrink
+	}
+
+	if !dara.IsNil(request.Currency) {
+		body["currency"] = request.Currency
+	}
+
+	if !dara.IsNil(request.HotelRatePlanType) {
+		body["hotelRatePlanType"] = request.HotelRatePlanType
+	}
+
+	if !dara.IsNil(request.Locale) {
+		body["locale"] = request.Locale
+	}
+
+	if !dara.IsNil(request.NumAdults) {
+		body["numAdults"] = request.NumAdults
+	}
+
+	if !dara.IsNil(request.NumChildren) {
+		body["numChildren"] = request.NumChildren
+	}
+
+	if !dara.IsNil(request.NumRooms) {
+		body["numRooms"] = request.NumRooms
+	}
+
+	if !dara.IsNil(request.ProviderHotelIdsShrink) {
+		body["providerHotelIds"] = request.ProviderHotelIdsShrink
+	}
+
+	if !dara.IsNil(request.RateTypesShrink) {
+		body["rateTypes"] = request.RateTypesShrink
+	}
+
+	if !dara.IsNil(request.SourceMarket) {
+		body["sourceMarket"] = request.SourceMarket
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("travelokaHotelList"),
+		Version:     dara.String("2023-01-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/traveloka/hotel-list"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TravelokaHotelListResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 静态数据导入V2
+//
+// @param tmpReq - TravelokaHotelOperationV2Request
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TravelokaHotelOperationV2Response
+func (client *Client) TravelokaHotelOperationV2WithContext(ctx context.Context, tmpReq *TravelokaHotelOperationV2Request, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *TravelokaHotelOperationV2Response, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &TravelokaHotelOperationV2ShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.CountryISOs) {
+		request.CountryISOsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.CountryISOs, dara.String("countryISOs"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Fields) {
+		request.FieldsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Fields, dara.String("fields"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.ProviderHotelIds) {
+		request.ProviderHotelIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ProviderHotelIds, dara.String("providerHotelIds"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CountryISOsShrink) {
+		body["countryISOs"] = request.CountryISOsShrink
+	}
+
+	if !dara.IsNil(request.FieldsShrink) {
+		body["fields"] = request.FieldsShrink
+	}
+
+	if !dara.IsNil(request.From) {
+		body["from"] = request.From
+	}
+
+	if !dara.IsNil(request.LastUpdateTime) {
+		body["lastUpdateTime"] = request.LastUpdateTime
+	}
+
+	if !dara.IsNil(request.Locale) {
+		body["locale"] = request.Locale
+	}
+
+	if !dara.IsNil(request.ProviderHotelIdsShrink) {
+		body["providerHotelIds"] = request.ProviderHotelIdsShrink
+	}
+
+	if !dara.IsNil(request.To) {
+		body["to"] = request.To
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("travelokaHotelOperationV2"),
+		Version:     dara.String("2023-01-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/traveloka/hotel-operation-v2"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TravelokaHotelOperationV2Response{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 出票确认·正式创单
+//
+// @param tmpReq - TravelokaIssueRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TravelokaIssueResponse
+func (client *Client) TravelokaIssueWithContext(ctx context.Context, tmpReq *TravelokaIssueRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *TravelokaIssueResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &TravelokaIssueShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.HotelBooking) {
+		request.HotelBookingShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.HotelBooking, dara.String("hotelBooking"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.HotelBookingShrink) {
+		body["hotelBooking"] = request.HotelBookingShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("travelokaIssue"),
+		Version:     dara.String("2023-01-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/traveloka/issue"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TravelokaIssueResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 出票状态检查
+//
+// @param request - TravelokaIssueCheckRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TravelokaIssueCheckResponse
+func (client *Client) TravelokaIssueCheckWithContext(ctx context.Context, request *TravelokaIssueCheckRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *TravelokaIssueCheckResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.UniqueId) {
+		body["uniqueId"] = request.UniqueId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("travelokaIssueCheck"),
+		Version:     dara.String("2023-01-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/traveloka/issue-check"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TravelokaIssueCheckResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 房型列表搜索
+//
+// @param tmpReq - TravelokaRoomListRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TravelokaRoomListResponse
+func (client *Client) TravelokaRoomListWithContext(ctx context.Context, tmpReq *TravelokaRoomListRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *TravelokaRoomListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &TravelokaRoomListShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ChildrenAges) {
+		request.ChildrenAgesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ChildrenAges, dara.String("childrenAges"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.RateTypes) {
+		request.RateTypesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.RateTypes, dara.String("rateTypes"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AccountNo) {
+		body["AccountNo"] = request.AccountNo
+	}
+
+	if !dara.IsNil(request.AvailabilityToken) {
+		body["availabilityToken"] = request.AvailabilityToken
+	}
+
+	if !dara.IsNil(request.Cache) {
+		body["cache"] = request.Cache
+	}
+
+	if !dara.IsNil(request.CheckInDate) {
+		body["checkInDate"] = request.CheckInDate
+	}
+
+	if !dara.IsNil(request.CheckOutDate) {
+		body["checkOutDate"] = request.CheckOutDate
+	}
+
+	if !dara.IsNil(request.ChildrenAgesShrink) {
+		body["childrenAges"] = request.ChildrenAgesShrink
+	}
+
+	if !dara.IsNil(request.Currency) {
+		body["currency"] = request.Currency
+	}
+
+	if !dara.IsNil(request.Locale) {
+		body["locale"] = request.Locale
+	}
+
+	if !dara.IsNil(request.NumAdults) {
+		body["numAdults"] = request.NumAdults
+	}
+
+	if !dara.IsNil(request.NumChildren) {
+		body["numChildren"] = request.NumChildren
+	}
+
+	if !dara.IsNil(request.NumRooms) {
+		body["numRooms"] = request.NumRooms
+	}
+
+	if !dara.IsNil(request.ProviderHotelId) {
+		body["providerHotelId"] = request.ProviderHotelId
+	}
+
+	if !dara.IsNil(request.ProviderHotelRoomId) {
+		body["providerHotelRoomId"] = request.ProviderHotelRoomId
+	}
+
+	if !dara.IsNil(request.RateTypesShrink) {
+		body["rateTypes"] = request.RateTypesShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("travelokaRoomList"),
+		Version:     dara.String("2023-01-17"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/traveloka/room-list"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TravelokaRoomListResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

@@ -273,13 +273,13 @@ type ChangeApplyRequestChangedJourneysSegmentList struct {
 	//
 	// T1
 	ArriveTerminal *string `json:"arrive_terminal,omitempty" xml:"arrive_terminal,omitempty"`
-	// (Deprecated) The arrival date and time of the flight. The value is a UTC timestamp.
+	// (This attribute is deprecated) The arrival date and time of the flight, in UTC timestamp.
 	//
 	// example:
 	//
 	// 1677232999000
 	ArriveTime *int64 `json:"arrive_time,omitempty" xml:"arrive_time,omitempty"`
-	// (Required) The arrival date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.
+	// (Required) The arrival date and time of the flight (the travel time of the flight), in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -307,14 +307,6 @@ type ChangeApplyRequestChangedJourneysSegmentList struct {
 	DepartureCity *string `json:"departure_city,omitempty" xml:"departure_city,omitempty"`
 	// The departure date (for example, yyyyMMdd).
 	//
-	// [_single.params.changed_journeys.items.segment_list.items.departure_time.desc](Deprecated) The departure date and time of the flight, in UTC timestamp.
-	//
-	// [_single.params.changed_journeys.items.segment_list.items.departure_time_str.desc](Required) The departure date and time of the flight, in local travel time. Format: yyyy-MM-dd HH:mm:ss.
-	//
-	// [_single.params.changed_journeys.items.segment_list.items.arrive_time.desc](Deprecated) The arrival date and time of the flight, in UTC timestamp.
-	//
-	// [_single.params.changed_journeys.items.segment_list.items.arrive_time_str.desc](Required) The arrival date and time of the flight, in local travel time. Format: yyyy-MM-dd HH:mm:ss.
-	//
 	// This parameter is required.
 	//
 	// example:
@@ -327,13 +319,13 @@ type ChangeApplyRequestChangedJourneysSegmentList struct {
 	//
 	// T2
 	DepartureTerminal *string `json:"departure_terminal,omitempty" xml:"departure_terminal,omitempty"`
-	// (Deprecated) The departure date of the flight. The value is a UTC timestamp.
+	// (This attribute is deprecated) The departure date of the flight, in UTC timestamp.
 	//
 	// example:
 	//
 	// 1677232998000
 	DepartureTime *int64 `json:"departure_time,omitempty" xml:"departure_time,omitempty"`
-	// (Required) The departure date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.
+	// (Required) The departure date and time of the flight (the travel time of the flight), in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//

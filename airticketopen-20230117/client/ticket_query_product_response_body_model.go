@@ -152,21 +152,23 @@ type TicketQueryProductResponseBodyDataProduct struct {
 	BookingType *int32 `json:"BookingType,omitempty" xml:"BookingType,omitempty"`
 	// The product purchase rules.
 	BuyRule *TicketQueryProductResponseBodyDataProductBuyRule `json:"BuyRule,omitempty" xml:"BuyRule,omitempty" type:"Struct"`
-	// The supplementary description of cost inclusions.
+	// The supplementary description of included fees.
 	//
 	// example:
 	//
-	// Includes one main admission ticket for the scenic spot
+	// Includes one general admission ticket to the scenic spot
 	CostIncludeRemark *string `json:"CostIncludeRemark,omitempty" xml:"CostIncludeRemark,omitempty"`
-	// The ticket issuance guarantee period in minutes.
+	// The ticket issuance guarantee time in minutes.
 	//
 	// example:
 	//
 	// 120
 	DeliverGuaranteeMinutes *int32 `json:"DeliverGuaranteeMinutes,omitempty" xml:"DeliverGuaranteeMinutes,omitempty"`
+	// The product description.
+	//
 	// example:
 	//
-	// 西湖游船成人票，含茶点
+	// West Lake cruise adult ticket, including refreshments
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The product images.
 	//
@@ -174,7 +176,7 @@ type TicketQueryProductResponseBodyDataProduct struct {
 	//
 	// ["https://example.com/detail1.jpg"]
 	Images []*string `json:"Images,omitempty" xml:"Images,omitempty" type:"Repeated"`
-	// The invoice issuer type. Valid values: 1: Ali Travel. 2: Merchant.
+	// The invoice issuer type. Valid values: 1: Alitrip. 2: Merchant.
 	//
 	// example:
 	//
@@ -450,13 +452,13 @@ func (s *TicketQueryProductResponseBodyDataProduct) Validate() error {
 }
 
 type TicketQueryProductResponseBodyDataProductBuyRule struct {
-	// The advance purchase time rule.
+	// The advance purchase time point rule.
 	AheadBuyTimePointRule *TicketQueryProductResponseBodyDataProductBuyRuleAheadBuyTimePointRule `json:"AheadBuyTimePointRule,omitempty" xml:"AheadBuyTimePointRule,omitempty" type:"Struct"`
 	// The contact rule.
 	ContactRule *TicketQueryProductResponseBodyDataProductBuyRuleContactRule `json:"ContactRule,omitempty" xml:"ContactRule,omitempty" type:"Struct"`
 	// The cross-order purchase quantity limit rules.
 	CrossOrderBuyQuantityLimitRules []*TicketQueryProductResponseBodyDataProductBuyRuleCrossOrderBuyQuantityLimitRules `json:"CrossOrderBuyQuantityLimitRules,omitempty" xml:"CrossOrderBuyQuantityLimitRules,omitempty" type:"Repeated"`
-	// The per-order purchase quantity limit rule.
+	// The purchase quantity limit rule per order.
 	PerOrderBuyQuantityLimitRule *TicketQueryProductResponseBodyDataProductBuyRulePerOrderBuyQuantityLimitRule `json:"PerOrderBuyQuantityLimitRule,omitempty" xml:"PerOrderBuyQuantityLimitRule,omitempty" type:"Struct"`
 	// The traveler rule.
 	TravelerRule *TicketQueryProductResponseBodyDataProductBuyRuleTravelerRule `json:"TravelerRule,omitempty" xml:"TravelerRule,omitempty" type:"Struct"`
@@ -549,7 +551,7 @@ func (s *TicketQueryProductResponseBodyDataProductBuyRule) Validate() error {
 }
 
 type TicketQueryProductResponseBodyDataProductBuyRuleAheadBuyTimePointRule struct {
-	// The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+	// The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
 	//
 	// example:
 	//
@@ -567,7 +569,7 @@ type TicketQueryProductResponseBodyDataProductBuyRuleAheadBuyTimePointRule struc
 	//
 	// 18:00
 	OffsetDayOfTime *string `json:"OffsetDayOfTime,omitempty" xml:"OffsetDayOfTime,omitempty"`
-	// The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+	// The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
 	//
 	// example:
 	//
@@ -670,13 +672,13 @@ func (s *TicketQueryProductResponseBodyDataProductBuyRuleContactRule) Validate()
 }
 
 type TicketQueryProductResponseBodyDataProductBuyRuleContactRuleContactFieldRule struct {
-	// Specifies whether the ID document is required.
+	// Specifies whether the certificate is required.
 	//
 	// example:
 	//
 	// true
 	Certificate *bool `json:"Certificate,omitempty" xml:"Certificate,omitempty"`
-	// The supported ID document types. Valid values: 1: ID card, 2: passport, 3: student ID, 4: military ID, 5: Home Return Permit, 6: Mainland Travel Permit for Taiwan Residents, 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao, 8: International Seafarer Certificate, 9: Foreign Permanent Resident ID Card, 10: police officer ID, 11: soldier ID, 12: Exit-Entry Permit for Travelling to Taiwan, 13: Exit-Entry Permit for Taiwan, 14: household register, 15: birth certificate, 16: driver\"s license, 17: Residence Permit for Hong Kong and Macao Residents, 18: Residence Permit for Taiwan Residents, 1000: other.
+	// The supported certificate types. Valid values: 1: ID card. 2: passport. 3: student ID card. 4: military ID card. 5: Home Return Permit. 6: Mainland Travel Permit for Taiwan Residents. 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 8: international seafarer certificate. 9: foreign permanent resident ID card. 10: police officer certificate. 11: soldier certificate. 12: travel permit to Taiwan. 13: entry permit to Taiwan. 14: household register. 15: birth certificate. 16: driver\"s license. 17: residence permit for Hong Kong and Macao residents. 18: residence permit for Taiwan residents. 1000: other.
 	//
 	// example:
 	//
@@ -694,19 +696,19 @@ type TicketQueryProductResponseBodyDataProductBuyRuleContactRuleContactFieldRule
 	//
 	// false
 	Email *bool `json:"Email,omitempty" xml:"Email,omitempty"`
-	// Specifies whether the first name in English is required.
-	//
-	// example:
-	//
-	// false
-	FirstName *bool `json:"FirstName,omitempty" xml:"FirstName,omitempty"`
 	// Specifies whether the last name in English is required.
 	//
 	// example:
 	//
 	// false
+	FirstName *bool `json:"FirstName,omitempty" xml:"FirstName,omitempty"`
+	// Specifies whether the first name in English is required.
+	//
+	// example:
+	//
+	// false
 	LastName *bool `json:"LastName,omitempty" xml:"LastName,omitempty"`
-	// Specifies whether the mobile number is required.
+	// Specifies whether the mobile phone number is required.
 	//
 	// example:
 	//
@@ -967,7 +969,7 @@ type TicketQueryProductResponseBodyDataProductBuyRuleTravelerRule struct {
 	NeedFillTraveler *bool `json:"NeedFillTraveler,omitempty" xml:"NeedFillTraveler,omitempty"`
 	// The traveler field rule.
 	TravelerFieldRule *TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleTravelerFieldRule `json:"TravelerFieldRule,omitempty" xml:"TravelerFieldRule,omitempty" type:"Struct"`
-	// The dimension for filling in traveler information. Valid values: 1: order dimension, 2: copy dimension.
+	// The dimension for filling in traveler information. Valid values: 1: order dimension. 2: item dimension.
 	//
 	// example:
 	//
@@ -1071,31 +1073,31 @@ func (s *TicketQueryProductResponseBodyDataProductBuyRuleTravelerRule) Validate(
 }
 
 type TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleCrowdLimitRules struct {
-	// The base time type for age calculation. Valid values: 1: order date, 2: travel date.
+	// The base time type for age calculation. Valid values: 1: order placement date. 2: travel date.
 	//
 	// example:
 	//
 	// 2
 	AgeBaseTimeType *int32 `json:"AgeBaseTimeType,omitempty" xml:"AgeBaseTimeType,omitempty"`
-	// The age calculation method. Valid values: 1: by birthday, 2: by year.
+	// The age calculation method. Valid values: 1: by birthday. 2: by year.
 	//
 	// example:
 	//
 	// 1
 	AgeCalculateType *int32 `json:"AgeCalculateType,omitempty" xml:"AgeCalculateType,omitempty"`
-	// The maximum age for the limit range. A value of null indicates no limit.
+	// The maximum age in the limit range. A null value indicates no limit.
 	//
 	// example:
 	//
 	// 65
 	AgeMax *int32 `json:"AgeMax,omitempty" xml:"AgeMax,omitempty"`
-	// The minimum age for the limit range. A value of null indicates no limit.
+	// The minimum age in the limit range. A null value indicates no limit.
 	//
 	// example:
 	//
 	// 18
 	AgeMin *int32 `json:"AgeMin,omitempty" xml:"AgeMin,omitempty"`
-	// The crowd name.
+	// The name of the crowd.
 	//
 	// example:
 	//
@@ -1161,7 +1163,7 @@ func (s *TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleCrowdLimitR
 }
 
 type TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleCrowdQuantityLimits struct {
-	// The crowd name.
+	// The name of the crowd.
 	//
 	// example:
 	//
@@ -1212,13 +1214,13 @@ type TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleTravelerFieldRu
 	//
 	// false
 	Birthday *bool `json:"Birthday,omitempty" xml:"Birthday,omitempty"`
-	// Specifies whether the ID document is required.
+	// Specifies whether the certificate is required.
 	//
 	// example:
 	//
 	// true
 	Certificate *bool `json:"Certificate,omitempty" xml:"Certificate,omitempty"`
-	// The supported ID document types. Valid values: 1: ID card, 2: passport, 3: student ID, 4: military ID, 5: Home Return Permit, 6: Mainland Travel Permit for Taiwan Residents, 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao, 8: International Seafarer Certificate, 9: Foreign Permanent Resident ID Card, 10: police officer ID, 11: soldier ID, 12: Exit-Entry Permit for Travelling to Taiwan, 13: Exit-Entry Permit for Taiwan, 14: household register, 15: birth certificate, 16: driver\"s license, 17: Residence Permit for Hong Kong and Macao Residents, 18: Residence Permit for Taiwan Residents, 1000: other.
+	// The supported certificate types. Valid values: 1: ID card. 2: passport. 3: student ID card. 4: military ID card. 5: Home Return Permit. 6: Mainland Travel Permit for Taiwan Residents. 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 8: international seafarer certificate. 9: foreign permanent resident ID card. 10: police officer certificate. 11: soldier certificate. 12: travel permit to Taiwan. 13: entry permit to Taiwan. 14: household register. 15: birth certificate. 16: driver\"s license. 17: residence permit for Hong Kong and Macao residents. 18: residence permit for Taiwan residents. 1000: other.
 	//
 	// example:
 	//
@@ -1236,7 +1238,7 @@ type TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleTravelerFieldRu
 	//
 	// false
 	Email *bool `json:"Email,omitempty" xml:"Email,omitempty"`
-	// Specifies whether the traveler first name in English is required.
+	// Specifies whether the traveler last name in English is required.
 	//
 	// example:
 	//
@@ -1248,13 +1250,13 @@ type TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleTravelerFieldRu
 	//
 	// false
 	Gender *bool `json:"Gender,omitempty" xml:"Gender,omitempty"`
-	// Specifies whether the traveler last name in English is required.
+	// Specifies whether the traveler first name in English is required.
 	//
 	// example:
 	//
 	// false
 	LastName *bool `json:"LastName,omitempty" xml:"LastName,omitempty"`
-	// Specifies whether the traveler mobile number is required.
+	// Specifies whether the traveler mobile phone number is required.
 	//
 	// example:
 	//
@@ -1388,7 +1390,7 @@ func (s *TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleTravelerFie
 type TicketQueryProductResponseBodyDataProductRefundRule struct {
 	// The refund rules.
 	RefundStageRules []*TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRules `json:"RefundStageRules,omitempty" xml:"RefundStageRules,omitempty" type:"Repeated"`
-	// The refund type. Valid values: 1: Refundable at any time. 2: Conditionally refundable. 3: Non-refundable.
+	// The refund type. Valid values: 1: Anytime, 2: Conditional, 3: Non-refundable.
 	//
 	// example:
 	//
@@ -1436,27 +1438,27 @@ func (s *TicketQueryProductResponseBodyDataProductRefundRule) Validate() error {
 }
 
 type TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRules struct {
-	// The fee value. The semantics are determined by FeeType.
+	// The fee value. The meaning is determined by feeType.
 	//
 	// example:
 	//
 	// 0.2056
 	Fee *float64 `json:"Fee,omitempty" xml:"Fee,omitempty"`
-	// The fee base. Valid values: 1: Single ticket. 2: Order.
+	// The fee base. Valid values: 1: Single ticket, 2: Order.
 	//
 	// example:
 	//
 	// 1
 	FeeBase *int32 `json:"FeeBase,omitempty" xml:"FeeBase,omitempty"`
-	// The refund fee type. Valid values: 1: Percentage. 2: Fixed amount.
+	// The refund fee type. Valid values: 1: Percentage, 2: Fixed amount.
 	//
 	// example:
 	//
 	// 1
 	FeeType *int32 `json:"FeeType,omitempty" xml:"FeeType,omitempty"`
-	// The start time of the stage. A value of null indicates no limit.
+	// The tier start time. A value of null indicates no limit.
 	From *TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesFrom `json:"From,omitempty" xml:"From,omitempty" type:"Struct"`
-	// The end time of the stage. A value of null indicates no limit.
+	// The tier end time. A value of null indicates no limit.
 	To *TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesTo `json:"To,omitempty" xml:"To,omitempty" type:"Struct"`
 }
 
@@ -1528,7 +1530,7 @@ func (s *TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRules) Va
 }
 
 type TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesFrom struct {
-	// The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+	// The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
 	//
 	// example:
 	//
@@ -1546,7 +1548,7 @@ type TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesFrom str
 	//
 	// 18:00
 	OffsetDayOfTime *string `json:"OffsetDayOfTime,omitempty" xml:"OffsetDayOfTime,omitempty"`
-	// The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+	// The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
 	//
 	// example:
 	//
@@ -1618,7 +1620,7 @@ func (s *TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesFrom
 }
 
 type TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesTo struct {
-	// The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+	// The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
 	//
 	// example:
 	//
@@ -1636,7 +1638,7 @@ type TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesTo struc
 	//
 	// 18:00
 	OffsetDayOfTime *string `json:"OffsetDayOfTime,omitempty" xml:"OffsetDayOfTime,omitempty"`
-	// The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+	// The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
 	//
 	// example:
 	//
@@ -1744,7 +1746,7 @@ type TicketQueryProductResponseBodyDataProductSellerAgent struct {
 	//
 	// Fliggy Scenic Area and Theme Park Flagship Store
 	AgentName *string `json:"AgentName,omitempty" xml:"AgentName,omitempty"`
-	// The store type. Valid values: 1: Self-operated. 2: Official flagship. 3: Third-party. A value of null indicates empty.
+	// The store type. Valid values: 1: Self-operated, 2: Official flagship, 3: Third-party. A value of null indicates empty.
 	//
 	// example:
 	//
@@ -1847,25 +1849,25 @@ type TicketQueryProductResponseBodyDataProductSpu struct {
 	//
 	// example:
 	//
-	// Admission ticket
+	// Ticket
 	PrimaryTypeName *string `json:"PrimaryTypeName,omitempty" xml:"PrimaryTypeName,omitempty"`
 	// The reservation details.
 	//
 	// example:
 	//
-	// Ticket tier calendar details
+	// Ticket level calendar details
 	ReserveDetail *string `json:"ReserveDetail,omitempty" xml:"ReserveDetail,omitempty"`
 	// The reservation title.
 	//
 	// example:
 	//
-	// Ticket tier calendar description
+	// Ticket level calendar description
 	ReserveTitle *string `json:"ReserveTitle,omitempty" xml:"ReserveTitle,omitempty"`
 	// The secondary type name.
 	//
 	// example:
 	//
-	// Main admission ticket
+	// First-entry ticket
 	SecondaryTypeName *string `json:"SecondaryTypeName,omitempty" xml:"SecondaryTypeName,omitempty"`
 	// The charge item ID.
 	//
@@ -1877,7 +1879,7 @@ type TicketQueryProductResponseBodyDataProductSpu struct {
 	//
 	// example:
 	//
-	// 1-Day Ticket
+	// 1-day ticket
 	SpuName *string `json:"SpuName,omitempty" xml:"SpuName,omitempty"`
 }
 
@@ -1952,7 +1954,7 @@ type TicketQueryProductResponseBodyDataProductTicketKind struct {
 	//
 	// example:
 	//
-	// Applicable to visitors aged 18 to 59, inclusive
+	// Applicable to visitors aged 18 (inclusive) to 59 (inclusive)
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The ticket type ID.
 	//
@@ -2024,13 +2026,13 @@ type TicketQueryProductResponseBodyDataProductUseRule struct {
 	EntryRemark *string `json:"EntryRemark,omitempty" xml:"EntryRemark,omitempty"`
 	// The entry time periods.
 	EntryTimePeriods []*TicketQueryProductResponseBodyDataProductUseRuleEntryTimePeriods `json:"EntryTimePeriods,omitempty" xml:"EntryTimePeriods,omitempty" type:"Repeated"`
-	// The entry method. Valid values: 1: Ticket pickup. 2: Voucher.
+	// The entry method. Valid values: 1: Ticket collection. 2: Voucher.
 	//
 	// example:
 	//
 	// 1
 	EntryType *int32 `json:"EntryType,omitempty" xml:"EntryType,omitempty"`
-	// The entry rules for using a voucher.
+	// The rules for entering with a voucher.
 	EntryWithVoucherRule *TicketQueryProductResponseBodyDataProductUseRuleEntryWithVoucherRule `json:"EntryWithVoucherRule,omitempty" xml:"EntryWithVoucherRule,omitempty" type:"Struct"`
 	// Specifies whether group assembly is required for entry.
 	//
@@ -2048,9 +2050,9 @@ type TicketQueryProductResponseBodyDataProductUseRule struct {
 	//
 	// example:
 	//
-	// Bring a valid identity document
+	// Bring a valid ID card
 	OtherNote *string `json:"OtherNote,omitempty" xml:"OtherNote,omitempty"`
-	// The ticket pickup rules.
+	// The ticket collection rules.
 	PickupsRule *TicketQueryProductResponseBodyDataProductUseRulePickupsRule `json:"PickupsRule,omitempty" xml:"PickupsRule,omitempty" type:"Struct"`
 	// The validity period rules.
 	ValidityPeriodRule *TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRule `json:"ValidityPeriodRule,omitempty" xml:"ValidityPeriodRule,omitempty" type:"Struct"`
@@ -2197,7 +2199,7 @@ func (s *TicketQueryProductResponseBodyDataProductUseRule) Validate() error {
 }
 
 type TicketQueryProductResponseBodyDataProductUseRuleEffectTimePointRule struct {
-	// The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+	// The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
 	//
 	// example:
 	//
@@ -2215,7 +2217,7 @@ type TicketQueryProductResponseBodyDataProductUseRuleEffectTimePointRule struct 
 	//
 	// 18:00
 	OffsetDayOfTime *string `json:"OffsetDayOfTime,omitempty" xml:"OffsetDayOfTime,omitempty"`
-	// The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+	// The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
 	//
 	// example:
 	//
@@ -2377,17 +2379,17 @@ func (s *TicketQueryProductResponseBodyDataProductUseRuleEntryWithVoucherRule) V
 }
 
 type TicketQueryProductResponseBodyDataProductUseRulePickupsRule struct {
-	// The list of ticket pickup addresses.
+	// The list of ticket collection addresses.
 	//
 	// example:
 	//
-	// Visitor center of the scenic area
+	// Scenic area visitor center
 	PickupsAddress *string `json:"PickupsAddress,omitempty" xml:"PickupsAddress,omitempty"`
 	// The supplementary information for the voucher.
 	//
 	// example:
 	//
-	// Pick up tickets with an SMS message
+	// Collect tickets with SMS
 	VoucherRemark *string `json:"VoucherRemark,omitempty" xml:"VoucherRemark,omitempty"`
 	// The voucher types.
 	//
@@ -2437,7 +2439,7 @@ func (s *TicketQueryProductResponseBodyDataProductUseRulePickupsRule) Validate()
 }
 
 type TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRule struct {
-	// The available days of the week. Valid values: 1 to 7, where 1 represents Monday and 7 represents Sunday.
+	// The available days of the week. Valid values: 1: Monday ... 7: Sunday.
 	//
 	// example:
 	//
@@ -2514,7 +2516,7 @@ func (s *TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRule) Val
 }
 
 type TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleFrom struct {
-	// The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+	// The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
 	//
 	// example:
 	//
@@ -2532,7 +2534,7 @@ type TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleFrom stru
 	//
 	// 18:00
 	OffsetDayOfTime *string `json:"OffsetDayOfTime,omitempty" xml:"OffsetDayOfTime,omitempty"`
-	// The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+	// The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
 	//
 	// example:
 	//
@@ -2604,7 +2606,7 @@ func (s *TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleFrom)
 }
 
 type TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleTo struct {
-	// The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+	// The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
 	//
 	// example:
 	//
@@ -2622,7 +2624,7 @@ type TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleTo struct
 	//
 	// 18:00
 	OffsetDayOfTime *string `json:"OffsetDayOfTime,omitempty" xml:"OffsetDayOfTime,omitempty"`
-	// The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+	// The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
 	//
 	// example:
 	//

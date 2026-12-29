@@ -165,17 +165,7 @@ type OrderDetailResponseBodyData struct {
 	//
 	// 4966***617111
 	OrderNum *int64 `json:"order_num,omitempty" xml:"order_num,omitempty"`
-	// The order status. Valid values:
-	//
-	// - 1: Booking in progress.
-	//
-	// - 2: Booking succeeded.
-	//
-	// - 3: Order paid.
-	//
-	// - 4: Order succeeded.
-	//
-	// - 5: Order closed.
+	// The order status. Valid values: 1: Booking in progress. 2: Booking successful. 3: Order paid. 4: Order successful. 5: Order closed.
 	//
 	// example:
 	//
@@ -189,15 +179,7 @@ type OrderDetailResponseBodyData struct {
 	OutOrderNum *string `json:"out_order_num,omitempty" xml:"out_order_num,omitempty"`
 	// The passenger list.
 	PassengerList []*OrderDetailResponseBodyDataPassengerList `json:"passenger_list,omitempty" xml:"passenger_list,omitempty" type:"Repeated"`
-	// The payment status. Valid values:
-	//
-	// - 0: Initialized.
-	//
-	// - 1: Created.
-	//
-	// - 2: Payment succeeded.
-	//
-	// - 4: Transaction closed.
+	// The payment status. Valid values: 0: Initialized. 1: Created. 2: Payment successful. 4: Transaction closed.
 	//
 	// example:
 	//
@@ -836,21 +818,7 @@ type OrderDetailResponseBodyDataAncillaryItemDetailListPassengerCredential struc
 	//
 	// E1***5674
 	CredentialNum *string `json:"credential_num,omitempty" xml:"credential_num,omitempty"`
-	// The credential type. Valid values:
-	//
-	// - 0: ID card.
-	//
-	// - 1: passport.
-	//
-	// - 4: Home Return Permit.
-	//
-	// - 5: Mainland Travel Permit for Taiwan Residents.
-	//
-	// - 6: Exit-Entry Permit for Hong Kong and Macao Residents.
-	//
-	// - 12: Taiwan Travel Permit.
-	//
-	// - 19: no credential.
+	// The credential type. Valid values: 0: ID card. 1: Passport. 4: Home Return Permit. 5: Mainland Travel Permit for Taiwan Residents. 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 12: Exit-Entry Permit for Travelling to and from Taiwan. 19: No credential.
 	//
 	// example:
 	//
@@ -1336,21 +1304,7 @@ type OrderDetailResponseBodyDataFlightItemDetailListPassengerCredential struct {
 	//
 	// E1***5674
 	CredentialNum *string `json:"credential_num,omitempty" xml:"credential_num,omitempty"`
-	// The credential type. Valid values:
-	//
-	// - 0: ID card.
-	//
-	// - 1: passport.
-	//
-	// - 4: Home Return Permit.
-	//
-	// - 5: Mainland Travel Permit for Taiwan Residents.
-	//
-	// - 6: Exit-Entry Permit for Hong Kong and Macao Residents.
-	//
-	// - 12: Taiwan Travel Permit.
-	//
-	// - 19: no credential.
+	// The credential type. Valid values: 0: ID card. 1: Passport. 4: Home Return Permit. 5: Mainland Travel Permit for Taiwan Residents. 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 12: Exit-Entry Permit for Travelling to and from Taiwan. 19: No credential.
 	//
 	// example:
 	//
@@ -1586,21 +1540,7 @@ type OrderDetailResponseBodyDataPassengerListCredential struct {
 	//
 	// E1***5674
 	CredentialNum *string `json:"credential_num,omitempty" xml:"credential_num,omitempty"`
-	// The credential type. Valid values:
-	//
-	// - 0: ID card.
-	//
-	// - 1: passport.
-	//
-	// - 4: Home Return Permit.
-	//
-	// - 5: Mainland Travel Permit for Taiwan Residents.
-	//
-	// - 6: Exit-Entry Permit for Hong Kong and Macao Residents.
-	//
-	// - 12: Taiwan Travel Permit.
-	//
-	// - 19: no credential.
+	// The credential type. Valid values: 0: ID card. 1: Passport. 4: Home Return Permit. 5: Mainland Travel Permit for Taiwan Residents. 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 12: Exit-Entry Permit for Travelling to and from Taiwan. 19: No credential.
 	//
 	// example:
 	//
@@ -1707,7 +1647,8 @@ type OrderDetailResponseBodyDataSolution struct {
 	SegmentBaggageMappingList []*OrderDetailResponseBodyDataSolutionSegmentBaggageMappingList `json:"segment_baggage_mapping_list,omitempty" xml:"segment_baggage_mapping_list,omitempty" type:"Repeated"`
 	// The refund and change rules.
 	SegmentRefundChangeRuleMappingList []*OrderDetailResponseBodyDataSolutionSegmentRefundChangeRuleMappingList `json:"segment_refund_change_rule_mapping_list,omitempty" xml:"segment_refund_change_rule_mapping_list,omitempty" type:"Repeated"`
-	SolutionAttribute                  *OrderDetailResponseBodyDataSolutionSolutionAttribute                    `json:"solution_attribute,omitempty" xml:"solution_attribute,omitempty" type:"Struct"`
+	// The quote attributes.
+	SolutionAttribute *OrderDetailResponseBodyDataSolutionSolutionAttribute `json:"solution_attribute,omitempty" xml:"solution_attribute,omitempty" type:"Struct"`
 	// solution_id
 	//
 	// example:
@@ -1952,7 +1893,7 @@ type OrderDetailResponseBodyDataSolutionJourneyListSegmentList struct {
 	//
 	// 2023-03-10 10:40:00
 	ArrivalTime *string `json:"arrival_time,omitempty" xml:"arrival_time,omitempty"`
-	// The number of remaining seats.
+	// The number of available seats. Valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, and A. A indicates that more than 9 seats are available.
 	//
 	// example:
 	//
@@ -2396,8 +2337,10 @@ func (s *OrderDetailResponseBodyDataSolutionSegmentRefundChangeRuleMappingList) 
 }
 
 type OrderDetailResponseBodyDataSolutionSolutionAttribute struct {
-	IssueTimeInfo    *OrderDetailResponseBodyDataSolutionSolutionAttributeIssueTimeInfo `json:"issue_time_info,omitempty" xml:"issue_time_info,omitempty" type:"Struct"`
-	SupplySourceType *string                                                            `json:"supply_source_type,omitempty" xml:"supply_source_type,omitempty"`
+	// The ticketing time information.
+	IssueTimeInfo *OrderDetailResponseBodyDataSolutionSolutionAttributeIssueTimeInfo `json:"issue_time_info,omitempty" xml:"issue_time_info,omitempty" type:"Struct"`
+	// The type of the supply source. Valid values: 1: Self-operated. 2: Agent. 3: Flagship store.
+	SupplySourceType *string `json:"supply_source_type,omitempty" xml:"supply_source_type,omitempty"`
 }
 
 func (s OrderDetailResponseBodyDataSolutionSolutionAttribute) String() string {
@@ -2436,8 +2379,10 @@ func (s *OrderDetailResponseBodyDataSolutionSolutionAttribute) Validate() error 
 }
 
 type OrderDetailResponseBodyDataSolutionSolutionAttributeIssueTimeInfo struct {
+	// The ticketing type. Valid values: 1: After payment. 2: Before departure. -1: Unknown.
 	IssueTicketType *int32 `json:"issue_ticket_type,omitempty" xml:"issue_ticket_type,omitempty"`
-	IssueTimeLimit  *int32 `json:"issue_time_limit,omitempty" xml:"issue_time_limit,omitempty"`
+	// The estimated ticketing time in minutes.
+	IssueTimeLimit *int32 `json:"issue_time_limit,omitempty" xml:"issue_time_limit,omitempty"`
 }
 
 func (s OrderDetailResponseBodyDataSolutionSolutionAttributeIssueTimeInfo) String() string {
