@@ -62,7 +62,7 @@ func (s *GetCloudPermissionTemplateResponseBody) Validate() error {
 }
 
 type GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate struct {
-	// Specifies whether users are allowed to apply for the permission template.
+	// Specifies whether users are allowed to apply.
 	//
 	// example:
 	//
@@ -70,13 +70,13 @@ type GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate struct {
 	AllowRequest *bool `json:"AllowRequest,omitempty" xml:"AllowRequest,omitempty"`
 	// The applicable scope of the permission template.
 	ApplicableScope *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplicableScope `json:"ApplicableScope,omitempty" xml:"ApplicableScope,omitempty" type:"Struct"`
-	// The approval exemption status for the template. Valid values: enabled and disabled. Default value: disabled.
+	// The approval exemption status of the template. Valid values: enabled and disabled. Default value: disabled.
 	//
 	// example:
 	//
 	// disabled
 	ApprovalExemptStatus *string `json:"ApprovalExemptStatus,omitempty" xml:"ApprovalExemptStatus,omitempty"`
-	// The ID of the cloud account.
+	// The ID of the cloud account to which the template belongs.
 	//
 	// example:
 	//
@@ -172,7 +172,7 @@ type GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate struct {
 	//
 	// cloud_account_role
 	PermissionEntityType *string `json:"PermissionEntityType,omitempty" xml:"PermissionEntityType,omitempty"`
-	// The maximum session duration of the role, in seconds. For human users, it specifies the upper limit for the role SSO session duration and the cloud role session duration. For machine users, it specifies the upper limit for the STS role session duration. This parameter may not be returned if it is not configured.
+	// The maximum session duration of the role, in seconds. For human users, it specifies the upper limit of the role SSO session duration and the cloud role session duration. For machine users, it specifies the upper limit of the STS role session duration. This parameter may not be returned if it is not configured.
 	//
 	// example:
 	//
@@ -184,7 +184,7 @@ type GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate struct {
 	//
 	// enabled
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.
+	// The default validity period of the STS token for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. This parameter may not be returned if it is not configured.
 	//
 	// example:
 	//
@@ -499,11 +499,7 @@ type GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissio
 	//
 	// root
 	CreatorName *string `json:"CreatorName,omitempty" xml:"CreatorName,omitempty"`
-	// The type of the creator. Valid values:
-	//
-	// - idaas_admin: Created by an administrator.
-	//
-	// - idaas_user: Created by a user.
+	// The type of the creator. Valid values: idaas_admin and idaas_user.
 	//
 	// example:
 	//
@@ -551,13 +547,13 @@ func (s *GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermi
 }
 
 type GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissionTemplateInitResult struct {
-	// The error code returned when the initialization fails.
+	// The error code returned when initialization fails.
 	//
 	// example:
 	//
 	// CloudPermissionTemplate.AsyncInitError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned when the initialization fails.
+	// The error message returned when initialization fails.
 	//
 	// example:
 	//

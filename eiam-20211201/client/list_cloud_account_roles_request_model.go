@@ -36,13 +36,13 @@ type ListCloudAccountRolesRequest struct {
 	//
 	// ca_01kmegjc11qa1txxxxx
 	CloudAccountId *string `json:"CloudAccountId,omitempty" xml:"CloudAccountId,omitempty"`
-	// The health status of the cloud role. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.
+	// The health status of the cloud account role.
 	//
 	// example:
 	//
 	// healthy
 	CloudAccountRoleHealth *string `json:"CloudAccountRoleHealth,omitempty" xml:"CloudAccountRoleHealth,omitempty"`
-	// The prefix of the cloud role name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.
+	// The prefix of the cloud account role name.
 	//
 	// example:
 	//
@@ -58,17 +58,17 @@ type ListCloudAccountRolesRequest struct {
 	//
 	// idaas_ue2jvisn35ea5lmthk267xxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The maximum number of entries to return per page.
+	// The maximum number of entries per page.
 	//
-	// - If you do not specify this parameter, the default value is 20.
+	// - Default value: 20.
 	//
-	// - The maximum value is 100.
+	// - Maximum value: 100.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that specifies the starting position of the next page.
+	// The token used to mark the starting position of the next page.
 	//
 	// - If you do not specify this parameter, the query starts from the first page by default.
 	//
@@ -76,7 +76,7 @@ type ListCloudAccountRolesRequest struct {
 	//
 	// NTxxxxxexample
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The status of the cloud role. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.
+	// The status of the cloud account role.
 	//
 	// example:
 	//
@@ -180,13 +180,13 @@ func (s *ListCloudAccountRolesRequest) Validate() error {
 type ListCloudAccountRolesRequestFilter struct {
 	// The name of the filter field. Valid values:
 	//
-	// - CloudAccountRoleId: the cloud role ID.
+	// - CloudAccountRoleId: the cloud account role ID.
 	//
-	// - CloudAccountRoleName: the cloud role name.
+	// - CloudAccountRoleName: the cloud account role name.
 	//
-	// - CloudAccountRoleExternalId: the business identifier of the cloud role.
+	// - CloudAccountRoleExternalId: the business identifier of the cloud account role.
 	//
-	// - CloudAccountRoleUsageType: the usage type of the cloud role.
+	// - CloudAccountRoleUsageType: the usage type of the cloud account role.
 	//
 	// example:
 	//

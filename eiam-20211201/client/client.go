@@ -2553,6 +2553,10 @@ func (client *Client) CreateCloudPermissionTemplateWithOptions(request *CreateCl
 		query["InstanceId"] = request.InstanceId
 	}
 
+	if !dara.IsNil(request.PermissionEntityType) {
+		query["PermissionEntityType"] = request.PermissionEntityType
+	}
+
 	if !dara.IsNil(request.RoleMaxSessionDurationSeconds) {
 		query["RoleMaxSessionDurationSeconds"] = request.RoleMaxSessionDurationSeconds
 	}
@@ -16805,7 +16809,7 @@ func (client *Client) ListClientPublicKeys(request *ListClientPublicKeysRequest)
 
 // Summary:
 //
-// Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.
+// Queries the cloud account resource list with paging.
 //
 // @param request - ListCloudAccountResourcesRequest
 //
@@ -16826,6 +16830,10 @@ func (client *Client) ListCloudAccountResourcesWithOptions(request *ListCloudAcc
 
 	if !dara.IsNil(request.CloudAccountResourceEntityType) {
 		query["CloudAccountResourceEntityType"] = request.CloudAccountResourceEntityType
+	}
+
+	if !dara.IsNil(request.CloudAccountResourceIds) {
+		query["CloudAccountResourceIds"] = request.CloudAccountResourceIds
 	}
 
 	if !dara.IsNil(request.CloudAccountResourceNameContains) {
@@ -16873,7 +16881,7 @@ func (client *Client) ListCloudAccountResourcesWithOptions(request *ListCloudAcc
 
 // Summary:
 //
-// Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.
+// Queries the cloud account resource list with paging.
 //
 // @param request - ListCloudAccountResourcesRequest
 //
@@ -16973,7 +16981,7 @@ func (client *Client) ListCloudAccountResourcesForCloudPermissionTemplate(reques
 
 // Summary:
 //
-// Queries the information of one or more cloud roles by using paging.
+// Queries the information of one or more cloud account roles by using paging.
 //
 // @param request - ListCloudAccountRolesRequest
 //
@@ -17045,7 +17053,7 @@ func (client *Client) ListCloudAccountRolesWithOptions(request *ListCloudAccount
 
 // Summary:
 //
-// Queries the information of one or more cloud roles by using paging.
+// Queries the information of one or more cloud account roles by using paging.
 //
 // @param request - ListCloudAccountRolesRequest
 //
@@ -17063,7 +17071,7 @@ func (client *Client) ListCloudAccountRoles(request *ListCloudAccountRolesReques
 
 // Summary:
 //
-// Queries the information about one or more cloud accounts by using paging.
+// Queries the information of one or more cloud accounts by using paging.
 //
 // @param request - ListCloudAccountsRequest
 //
@@ -17131,7 +17139,7 @@ func (client *Client) ListCloudAccountsWithOptions(request *ListCloudAccountsReq
 
 // Summary:
 //
-// Queries the information about one or more cloud accounts by using paging.
+// Queries the information of one or more cloud accounts by using paging.
 //
 // @param request - ListCloudAccountsRequest
 //
@@ -17149,7 +17157,7 @@ func (client *Client) ListCloudAccounts(request *ListCloudAccountsRequest) (_res
 
 // Summary:
 //
-// Queries the information of one or more permission templates by using a paged query. This operation supports paging.
+// Queries the information of one or more permission templates by paging.
 //
 // @param request - ListCloudPermissionTemplatesRequest
 //
@@ -17229,7 +17237,7 @@ func (client *Client) ListCloudPermissionTemplatesWithOptions(request *ListCloud
 
 // Summary:
 //
-// Queries the information of one or more permission templates by using a paged query. This operation supports paging.
+// Queries the information of one or more permission templates by paging.
 //
 // @param request - ListCloudPermissionTemplatesRequest
 //

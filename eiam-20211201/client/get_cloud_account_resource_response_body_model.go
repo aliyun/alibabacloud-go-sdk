@@ -62,13 +62,25 @@ func (s *GetCloudAccountResourceResponseBody) Validate() error {
 }
 
 type GetCloudAccountResourceResponseBodyCloudAccountResource struct {
+	// Returned only for RAM users. Valid values:
+	//
+	// - active: At least one access key is enabled.
+	//
+	// - inactive: No access keys are enabled, including the case where no access keys exist.
+	//
+	// - unknown: The status cannot be confirmed.
+	//
+	// example:
+	//
+	// active
+	AccessKeyStatus *string `json:"AccessKeyStatus,omitempty" xml:"AccessKeyStatus,omitempty"`
 	// The cloud account ID.
 	//
 	// example:
 	//
 	// 123456789012xxxx
 	CloudAccountId *string `json:"CloudAccountId,omitempty" xml:"CloudAccountId,omitempty"`
-	// The unique remote identifier of the resource entity.
+	// The resource entity identifier, which is a unique identifier on the remote end.
 	//
 	// example:
 	//
@@ -122,6 +134,10 @@ func (s GetCloudAccountResourceResponseBodyCloudAccountResource) GoString() stri
 	return s.String()
 }
 
+func (s *GetCloudAccountResourceResponseBodyCloudAccountResource) GetAccessKeyStatus() *string {
+	return s.AccessKeyStatus
+}
+
 func (s *GetCloudAccountResourceResponseBodyCloudAccountResource) GetCloudAccountId() *string {
 	return s.CloudAccountId
 }
@@ -156,6 +172,11 @@ func (s *GetCloudAccountResourceResponseBodyCloudAccountResource) GetDescription
 
 func (s *GetCloudAccountResourceResponseBodyCloudAccountResource) GetUpdateTime() *int64 {
 	return s.UpdateTime
+}
+
+func (s *GetCloudAccountResourceResponseBodyCloudAccountResource) SetAccessKeyStatus(v string) *GetCloudAccountResourceResponseBodyCloudAccountResource {
+	s.AccessKeyStatus = &v
+	return s
 }
 
 func (s *GetCloudAccountResourceResponseBodyCloudAccountResource) SetCloudAccountId(v string) *GetCloudAccountResourceResponseBodyCloudAccountResource {
@@ -213,37 +234,37 @@ func (s *GetCloudAccountResourceResponseBodyCloudAccountResource) Validate() err
 }
 
 type GetCloudAccountResourceResponseBodyCloudAccountResourceCloudAccountResourceMeta struct {
-	// The Tencent Cloud CAM policy document in JSON format. This parameter is returned only for Tencent Cloud accounts.
+	// The JSON string of the Tencent Cloud CAM policy document. Returned only for Tencent Cloud accounts.
 	//
 	// example:
 	//
 	// {"Version":"1","Statement":[]}
 	CamPolicyDocument *string `json:"CamPolicyDocument,omitempty" xml:"CamPolicyDocument,omitempty"`
-	// The Tencent Cloud CAM policy type. Valid values: qcs and local. This parameter is returned only for Tencent Cloud accounts.
+	// The Tencent Cloud CAM policy type. Valid values: qcs, local. Returned only for Tencent Cloud accounts.
 	//
 	// example:
 	//
 	// qcs
 	CamPolicyType *string `json:"CamPolicyType,omitempty" xml:"CamPolicyType,omitempty"`
-	// The AWS IAM policy document in JSON format. This parameter is returned only for AWS cloud accounts.
+	// The JSON string of the AWS IAM policy document. Returned only for AWS cloud accounts.
 	//
 	// example:
 	//
 	// {"Version":"2012-10-17","Statement":[]}
 	IamPolicyDocument *string `json:"IamPolicyDocument,omitempty" xml:"IamPolicyDocument,omitempty"`
-	// The AWS IAM policy type. Valid values: aws and local. This parameter is returned only for AWS cloud accounts.
+	// The AWS IAM policy type. Valid values: aws, local. Returned only for AWS cloud accounts.
 	//
 	// example:
 	//
 	// aws
 	IamPolicyType *string `json:"IamPolicyType,omitempty" xml:"IamPolicyType,omitempty"`
-	// The RAM policy document in JSON format. This parameter is returned only by the Get operation.
+	// The JSON string of the RAM policy document. Returned only by the Get operation.
 	//
 	// example:
 	//
 	// {"Version":"1","Statement":[]}
 	RamPolicyDocument *string `json:"RamPolicyDocument,omitempty" xml:"RamPolicyDocument,omitempty"`
-	// The RAM policy type. Valid values: system and custom.
+	// The RAM policy type. Valid values: system, custom.
 	//
 	// example:
 	//

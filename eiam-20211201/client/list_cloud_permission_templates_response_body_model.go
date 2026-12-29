@@ -30,7 +30,7 @@ type ListCloudPermissionTemplatesResponseBody struct {
 	//
 	// 20
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token returned by the current call for the next paged query.
+	// The pagination token returned by the current call. Use this token to retrieve the next page.
 	//
 	// example:
 	//
@@ -117,17 +117,17 @@ func (s *ListCloudPermissionTemplatesResponseBody) Validate() error {
 }
 
 type ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates struct {
-	// Specifies whether users are allowed to apply for the template.
+	// Specifies whether users are allowed to apply for the permission template.
 	AllowRequest *bool `json:"AllowRequest,omitempty" xml:"AllowRequest,omitempty"`
 	// The applicable scope of the permission template.
 	ApplicableScope *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope `json:"ApplicableScope,omitempty" xml:"ApplicableScope,omitempty" type:"Struct"`
-	// The approval exemption configuration of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.
+	// Specifies whether the template is exempt from approval.
 	//
 	// example:
 	//
 	// disabled
 	ApprovalExemptStatus *string `json:"ApprovalExemptStatus,omitempty" xml:"ApprovalExemptStatus,omitempty"`
-	// The ID of the associated cloud account.
+	// The ID of the cloud account to which the template belongs.
 	//
 	// example:
 	//
@@ -149,7 +149,7 @@ type ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates struct {
 	//
 	// AdminAccessTemplate
 	CloudPermissionTemplateName *string `json:"CloudPermissionTemplateName,omitempty" xml:"CloudPermissionTemplateName,omitempty"`
-	// The ID of the application to which the exclusive template belongs. This parameter is empty for shared templates.
+	// The ID of the application that owns the exclusive template. This parameter is empty for shared templates.
 	//
 	// example:
 	//
@@ -203,13 +203,13 @@ type ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates struct {
 	//
 	// carole_01kmek49aq4r8gxxxx
 	PermissionEntityId *string `json:"PermissionEntityId,omitempty" xml:"PermissionEntityId,omitempty"`
-	// The type of the permission entity. Fixed value: cloud_account_role.
+	// The type of the permission entity. Valid value: cloud_account_role.
 	//
 	// example:
 	//
 	// cloud_account_role
 	PermissionEntityType *string `json:"PermissionEntityType,omitempty" xml:"PermissionEntityType,omitempty"`
-	// The maximum session duration of the role, in seconds. For human users, it is the SSO session duration and the cloud role limit. For machine users, it is the STS role limit. This parameter may not be returned if it is not configured.
+	// The maximum session duration of the role.
 	//
 	// example:
 	//
@@ -221,7 +221,7 @@ type ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates struct {
 	//
 	// enabled
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.
+	// The default validity duration of the Security Token Service (STS) token for applications.
 	//
 	// example:
 	//
@@ -461,9 +461,9 @@ func (s *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates) Valid
 }
 
 type ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope struct {
-	// The list of specified group IDs. This parameter has a value when ScopeType is set to custom.
+	// The list of specified group IDs. This parameter has a value only when ScopeType is set to custom.
 	GroupIds []*string `json:"GroupIds,omitempty" xml:"GroupIds,omitempty" type:"Repeated"`
-	// The list of specified organizational unit IDs. This parameter has a value when ScopeType is set to custom.
+	// The list of specified organizational unit IDs. This parameter has a value only when ScopeType is set to custom.
 	OrganizationalUnitIds []*string `json:"OrganizationalUnitIds,omitempty" xml:"OrganizationalUnitIds,omitempty" type:"Repeated"`
 	// The type of the applicable scope. Valid values: global and custom.
 	//
@@ -471,7 +471,7 @@ type ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableS
 	//
 	// custom
 	ScopeType *string `json:"ScopeType,omitempty" xml:"ScopeType,omitempty"`
-	// The list of specified user IDs. This parameter has a value when ScopeType is set to custom.
+	// The list of specified user IDs. This parameter has a value only when ScopeType is set to custom.
 	UserIds []*string `json:"UserIds,omitempty" xml:"UserIds,omitempty" type:"Repeated"`
 }
 
@@ -534,7 +534,7 @@ type ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermis
 	//
 	// example:
 	//
-	// John Doe
+	// Zhang San
 	CreatorName *string `json:"CreatorName,omitempty" xml:"CreatorName,omitempty"`
 	// The type of the creator. Valid values: idaas_admin and idaas_user.
 	//
@@ -584,17 +584,17 @@ func (s *ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPe
 }
 
 type ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermissionTemplateInitResult struct {
-	// The error code returned when initialization fails.
+	// The error code returned when the initialization fails.
 	//
 	// example:
 	//
 	// CloudPermissionTemplate.AsyncInitError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned when initialization fails.
+	// The error message returned when the initialization fails.
 	//
 	// example:
 	//
-	// Failed to initialize the permission template. Try again later
+	// The permission template initialization failed. Try again later
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
 	// The initialization result. Valid values: success and failed.
 	//

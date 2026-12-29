@@ -1928,6 +1928,10 @@ func (client *Client) CreateCloudPermissionTemplateWithContext(ctx context.Conte
 		query["InstanceId"] = request.InstanceId
 	}
 
+	if !dara.IsNil(request.PermissionEntityType) {
+		query["PermissionEntityType"] = request.PermissionEntityType
+	}
+
 	if !dara.IsNil(request.RoleMaxSessionDurationSeconds) {
 		query["RoleMaxSessionDurationSeconds"] = request.RoleMaxSessionDurationSeconds
 	}
@@ -12472,7 +12476,7 @@ func (client *Client) ListClientPublicKeysWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.
+// Queries the cloud account resource list with paging.
 //
 // @param request - ListCloudAccountResourcesRequest
 //
@@ -12493,6 +12497,10 @@ func (client *Client) ListCloudAccountResourcesWithContext(ctx context.Context, 
 
 	if !dara.IsNil(request.CloudAccountResourceEntityType) {
 		query["CloudAccountResourceEntityType"] = request.CloudAccountResourceEntityType
+	}
+
+	if !dara.IsNil(request.CloudAccountResourceIds) {
+		query["CloudAccountResourceIds"] = request.CloudAccountResourceIds
 	}
 
 	if !dara.IsNil(request.CloudAccountResourceNameContains) {
@@ -12604,7 +12612,7 @@ func (client *Client) ListCloudAccountResourcesForCloudPermissionTemplateWithCon
 
 // Summary:
 //
-// Queries the information of one or more cloud roles by using paging.
+// Queries the information of one or more cloud account roles by using paging.
 //
 // @param request - ListCloudAccountRolesRequest
 //
@@ -12676,7 +12684,7 @@ func (client *Client) ListCloudAccountRolesWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the information about one or more cloud accounts by using paging.
+// Queries the information of one or more cloud accounts by using paging.
 //
 // @param request - ListCloudAccountsRequest
 //
@@ -12744,7 +12752,7 @@ func (client *Client) ListCloudAccountsWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the information of one or more permission templates by using a paged query. This operation supports paging.
+// Queries the information of one or more permission templates by paging.
 //
 // @param request - ListCloudPermissionTemplatesRequest
 //

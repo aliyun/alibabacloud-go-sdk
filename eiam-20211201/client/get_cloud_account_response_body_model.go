@@ -70,11 +70,11 @@ type GetCloudAccountResponseBodyCloudAccount struct {
 	CloudAccountExternalId *string `json:"CloudAccountExternalId,omitempty" xml:"CloudAccountExternalId,omitempty"`
 	// The health status of the cloud account. Valid values:
 	//
-	// - healthy: Healthy.
+	// - healthy: Healthy
 	//
-	// - unhealthy: Unhealthy.
+	// - unhealthy: Unhealthy
 	//
-	// - unknown: Unknown.
+	// - unknown: Unknown
 	//
 	// example:
 	//
@@ -106,9 +106,9 @@ type GetCloudAccountResponseBodyCloudAccount struct {
 	CloudAccountProviderName *string `json:"CloudAccountProviderName,omitempty" xml:"CloudAccountProviderName,omitempty"`
 	// The cloud account site. Valid values:
 	//
-	// - china_mainland: The Chinese mainland.
+	// - china_mainland: The Chinese mainland
 	//
-	// - global: Global.
+	// - global: Global
 	//
 	// example:
 	//
@@ -116,7 +116,7 @@ type GetCloudAccountResponseBodyCloudAccount struct {
 	CloudAccountSite *string `json:"CloudAccountSite,omitempty" xml:"CloudAccountSite,omitempty"`
 	// The cloud account type. Valid values:
 	//
-	// - alibaba_cloud: Alibaba Cloud.
+	// - alibaba_cloud: Alibaba Cloud
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ type GetCloudAccountResponseBodyCloudAccount struct {
 	//
 	// 1649830225000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The description of the cloud account.
+	// The cloud account description.
 	//
 	// example:
 	//
@@ -148,15 +148,15 @@ type GetCloudAccountResponseBodyCloudAccount struct {
 	//
 	// - hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.
 	//
-	// - hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before entering the final state.
+	// - hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete to enter the final state.
 	//
 	// - hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.
 	//
 	// - hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.
 	//
-	// - hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before entering the final state.
+	// - hosting_removing: Removing. The task to remove hosting is submitted and being executed asynchronously. Wait for the removal process to complete to enter the final state.
 	//
-	// - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.
+	// - hosting_remove_failed: Removal failed. The process to remove hosting encounters an exception. You can view the cause of the failure and initiate removal again.
 	//
 	// example:
 	//
@@ -164,9 +164,9 @@ type GetCloudAccountResponseBodyCloudAccount struct {
 	PrivilegeHostingState *string `json:"PrivilegeHostingState,omitempty" xml:"PrivilegeHostingState,omitempty"`
 	// The privilege switch status. Valid values:
 	//
-	// - enabled: Enabled. The resource is in the effective state and can be used normally.
+	// - enabled: Enabled. The resource is in an active state and can be used normally.
 	//
-	// - disabled: Disabled. The resource is in the disabled state and no longer takes effect. You can re-enable it to restore it.
+	// - disabled: Disabled. The resource is in a stopped state and no longer takes effect. You can re-enable it to restore the resource.
 	//
 	// example:
 	//
@@ -178,6 +178,14 @@ type GetCloudAccountResponseBodyCloudAccount struct {
 	//
 	// 1649830227000
 	UpdateTime *int64 `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
+	// The user SSO operation error.
+	UserSsoError *GetCloudAccountResponseBodyCloudAccountUserSsoError `json:"UserSsoError,omitempty" xml:"UserSsoError,omitempty" type:"Struct"`
+	// The user SSO accessed state. Valid values: init (Not prepared), preparing (Preparing), prepared (Prepared), prepare_failed (Preparation failed), enabling (Enabling), enabled (Enabled), enable_failed (Enabling failed), disabled (Disabled), rolling_back (In backoff), and rollback_failed (Backoff failed). Call GetCloudAccount to query the asynchronous result.
+	//
+	// example:
+	//
+	// prepare_failed
+	UserSsoStatus *string `json:"UserSsoStatus,omitempty" xml:"UserSsoStatus,omitempty"`
 }
 
 func (s GetCloudAccountResponseBodyCloudAccount) String() string {
@@ -258,6 +266,14 @@ func (s *GetCloudAccountResponseBodyCloudAccount) GetPrivilegeStatus() *string {
 
 func (s *GetCloudAccountResponseBodyCloudAccount) GetUpdateTime() *int64 {
 	return s.UpdateTime
+}
+
+func (s *GetCloudAccountResponseBodyCloudAccount) GetUserSsoError() *GetCloudAccountResponseBodyCloudAccountUserSsoError {
+	return s.UserSsoError
+}
+
+func (s *GetCloudAccountResponseBodyCloudAccount) GetUserSsoStatus() *string {
+	return s.UserSsoStatus
 }
 
 func (s *GetCloudAccountResponseBodyCloudAccount) SetCloudAccountExternalId(v string) *GetCloudAccountResponseBodyCloudAccount {
@@ -350,6 +366,16 @@ func (s *GetCloudAccountResponseBodyCloudAccount) SetUpdateTime(v int64) *GetClo
 	return s
 }
 
+func (s *GetCloudAccountResponseBodyCloudAccount) SetUserSsoError(v *GetCloudAccountResponseBodyCloudAccountUserSsoError) *GetCloudAccountResponseBodyCloudAccount {
+	s.UserSsoError = v
+	return s
+}
+
+func (s *GetCloudAccountResponseBodyCloudAccount) SetUserSsoStatus(v string) *GetCloudAccountResponseBodyCloudAccount {
+	s.UserSsoStatus = &v
+	return s
+}
+
 func (s *GetCloudAccountResponseBodyCloudAccount) Validate() error {
 	if s.CloudAccountHealthCheckResult != nil {
 		if err := s.CloudAccountHealthCheckResult.Validate(); err != nil {
@@ -371,11 +397,16 @@ func (s *GetCloudAccountResponseBodyCloudAccount) Validate() error {
 			return err
 		}
 	}
+	if s.UserSsoError != nil {
+		if err := s.UserSsoError.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
 type GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult struct {
-	// The error cause. This field returns a value when the health check status is unhealthy.
+	// The error reason. This field returns a value when the health check status is unhealthy.
 	ErrorReason *GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResultErrorReason `json:"ErrorReason,omitempty" xml:"ErrorReason,omitempty" type:"Struct"`
 	// The last check time. The value is a UNIX timestamp in milliseconds.
 	//
@@ -385,9 +416,9 @@ type GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult struct
 	LastCheckTime *int64 `json:"LastCheckTime,omitempty" xml:"LastCheckTime,omitempty"`
 	// The health check result of the cloud account. Valid values:
 	//
-	// - success: Succeeded.
+	// - success: Success
 	//
-	// - failed: Failed.
+	// - failed: Failed
 	//
 	// example:
 	//
@@ -627,5 +658,50 @@ func (s *GetCloudAccountResponseBodyCloudAccountPrivilegeHostingError) SetErrorM
 }
 
 func (s *GetCloudAccountResponseBodyCloudAccountPrivilegeHostingError) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetCloudAccountResponseBodyCloudAccountUserSsoError struct {
+	// The error code.
+	//
+	// example:
+	//
+	// UserSso.PrepareFailed
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The error cause.
+	//
+	// example:
+	//
+	// Failed to prepare the user SSO application. Retry preparation.
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+}
+
+func (s GetCloudAccountResponseBodyCloudAccountUserSsoError) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetCloudAccountResponseBodyCloudAccountUserSsoError) GoString() string {
+	return s.String()
+}
+
+func (s *GetCloudAccountResponseBodyCloudAccountUserSsoError) GetCode() *string {
+	return s.Code
+}
+
+func (s *GetCloudAccountResponseBodyCloudAccountUserSsoError) GetMessage() *string {
+	return s.Message
+}
+
+func (s *GetCloudAccountResponseBodyCloudAccountUserSsoError) SetCode(v string) *GetCloudAccountResponseBodyCloudAccountUserSsoError {
+	s.Code = &v
+	return s
+}
+
+func (s *GetCloudAccountResponseBodyCloudAccountUserSsoError) SetMessage(v string) *GetCloudAccountResponseBodyCloudAccountUserSsoError {
+	s.Message = &v
+	return s
+}
+
+func (s *GetCloudAccountResponseBodyCloudAccountUserSsoError) Validate() error {
 	return dara.Validate(s)
 }

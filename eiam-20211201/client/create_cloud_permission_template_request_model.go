@@ -29,6 +29,8 @@ type iCreateCloudPermissionTemplateRequest interface {
 	GetDescription() *string
 	SetInstanceId(v string) *CreateCloudPermissionTemplateRequest
 	GetInstanceId() *string
+	SetPermissionEntityType(v string) *CreateCloudPermissionTemplateRequest
+	GetPermissionEntityType() *string
 	SetRoleMaxSessionDurationSeconds(v int32) *CreateCloudPermissionTemplateRequest
 	GetRoleMaxSessionDurationSeconds() *int32
 	SetStsTokenDefaultDurationSeconds(v int32) *CreateCloudPermissionTemplateRequest
@@ -36,7 +38,7 @@ type iCreateCloudPermissionTemplateRequest interface {
 }
 
 type CreateCloudPermissionTemplateRequest struct {
-	// Specifies whether users are allowed to apply for the permission template. Default value: true.
+	// Specifies whether to allow users to apply for the permission template. Default value: true.
 	//
 	// example:
 	//
@@ -44,7 +46,7 @@ type CreateCloudPermissionTemplateRequest struct {
 	AllowRequest *bool `json:"AllowRequest,omitempty" xml:"AllowRequest,omitempty"`
 	// The applicable scope of the permission template, including the scope type and the specified users, groups, or organizational units.
 	ApplicableScope *CreateCloudPermissionTemplateRequestApplicableScope `json:"ApplicableScope,omitempty" xml:"ApplicableScope,omitempty" type:"Struct"`
-	// The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.
+	// The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this parameter is set to enabled, confirmed high-risk policies are rejected.
 	//
 	// example:
 	//
@@ -94,13 +96,19 @@ type CreateCloudPermissionTemplateRequest struct {
 	//
 	// idaas_ue2jvisn35ea5lmthk267xxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The maximum session duration of the role, in seconds. For human users, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine users, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value for human users: 7200. Default value for machine users: 43200.
+	// The permission entity type. A value of cloud_account_role indicates a cloud role, and a value of cloud_account_user_group indicates a RAM user group. Default value: cloud_account_role.
+	//
+	// example:
+	//
+	// cloud_account_user_group
+	PermissionEntityType *string `json:"PermissionEntityType,omitempty" xml:"PermissionEntityType,omitempty"`
+	// This parameter is ignored for user group templates. Unit: seconds. For human roles, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine roles, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200 for human roles and 43200 for machine roles.
 	//
 	// example:
 	//
 	// 43200
 	RoleMaxSessionDurationSeconds *int32 `json:"RoleMaxSessionDurationSeconds,omitempty" xml:"RoleMaxSessionDurationSeconds,omitempty"`
-	// The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.
+	// This parameter is ignored for user group templates. Unit: seconds. This parameter applies only to machine templates and cannot be greater than the maximum session duration of the role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.
 	//
 	// example:
 	//
@@ -154,6 +162,10 @@ func (s *CreateCloudPermissionTemplateRequest) GetDescription() *string {
 
 func (s *CreateCloudPermissionTemplateRequest) GetInstanceId() *string {
 	return s.InstanceId
+}
+
+func (s *CreateCloudPermissionTemplateRequest) GetPermissionEntityType() *string {
+	return s.PermissionEntityType
 }
 
 func (s *CreateCloudPermissionTemplateRequest) GetRoleMaxSessionDurationSeconds() *int32 {
@@ -214,6 +226,11 @@ func (s *CreateCloudPermissionTemplateRequest) SetInstanceId(v string) *CreateCl
 	return s
 }
 
+func (s *CreateCloudPermissionTemplateRequest) SetPermissionEntityType(v string) *CreateCloudPermissionTemplateRequest {
+	s.PermissionEntityType = &v
+	return s
+}
+
 func (s *CreateCloudPermissionTemplateRequest) SetRoleMaxSessionDurationSeconds(v int32) *CreateCloudPermissionTemplateRequest {
 	s.RoleMaxSessionDurationSeconds = &v
 	return s
@@ -255,13 +272,13 @@ type CreateCloudPermissionTemplateRequestApplicableScope struct {
 	//
 	// ["ou_d6sbsuudfgf4h66ec3il7yxxxx"]
 	OrganizationalUnitIds []*string `json:"OrganizationalUnitIds,omitempty" xml:"OrganizationalUnitIds,omitempty" type:"Repeated"`
-	// The type of the applicable scope. Valid values: global and custom.
+	// The type of the application scope. Valid values: global and custom.
 	//
 	// example:
 	//
 	// global
 	ScopeType *string `json:"ScopeType,omitempty" xml:"ScopeType,omitempty"`
-	// The list of user IDs.
+	// The list of account IDs.
 	//
 	// example:
 	//

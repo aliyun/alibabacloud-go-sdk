@@ -24,13 +24,13 @@ type iListCloudAccountsResponseBody interface {
 type ListCloudAccountsResponseBody struct {
 	// The list of cloud accounts.
 	CloudAccounts []*ListCloudAccountsResponseBodyCloudAccounts `json:"CloudAccounts,omitempty" xml:"CloudAccounts,omitempty" type:"Repeated"`
-	// The number of entries per page in paging.
+	// The number of entries to return per page during paging in a paged query.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token returned for the next query.
+	// The pagination token returned by the current request.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListCloudAccountsResponseBody struct {
 	//
 	// 0441BD79-92F3-53AA-8657-F8CE4A2B912A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries.
+	// The total number of items.
 	//
 	// example:
 	//
@@ -125,11 +125,11 @@ type ListCloudAccountsResponseBodyCloudAccounts struct {
 	CloudAccountExternalId *string `json:"CloudAccountExternalId,omitempty" xml:"CloudAccountExternalId,omitempty"`
 	// The health status of the cloud account. Valid values:
 	//
-	// - healthy: healthy
+	// - healthy: Healthy
 	//
-	// - unhealthy: unhealthy
+	// - unhealthy: Unhealthy
 	//
-	// - unknown: unknown
+	// - unknown: Unknown
 	//
 	// example:
 	//
@@ -137,37 +137,37 @@ type ListCloudAccountsResponseBodyCloudAccounts struct {
 	CloudAccountHealth *string `json:"CloudAccountHealth,omitempty" xml:"CloudAccountHealth,omitempty"`
 	// The health check result of the cloud account.
 	CloudAccountHealthCheckResult *ListCloudAccountsResponseBodyCloudAccountsCloudAccountHealthCheckResult `json:"CloudAccountHealthCheckResult,omitempty" xml:"CloudAccountHealthCheckResult,omitempty" type:"Struct"`
-	// The ID of the cloud account.
+	// The cloud account ID.
 	//
 	// example:
 	//
 	// ca_01kmegjc11qa1txxxxx
 	CloudAccountId *string `json:"CloudAccountId,omitempty" xml:"CloudAccountId,omitempty"`
-	// The name of the cloud account.
+	// The cloud account name.
 	//
 	// example:
 	//
 	// cloud_accout_xxxx
 	CloudAccountName *string `json:"CloudAccountName,omitempty" xml:"CloudAccountName,omitempty"`
-	// The name of the identity provider.
+	// The identity provider name.
 	//
 	// example:
 	//
 	// idaas-eiam-oidc-provider
 	CloudAccountProviderName *string `json:"CloudAccountProviderName,omitempty" xml:"CloudAccountProviderName,omitempty"`
-	// The site of the cloud account. Valid values:
+	// The cloud account site. Valid values:
 	//
-	// - china_mainland: the Chinese mainland
+	// - china_mainland: The Chinese mainland
 	//
-	// - global: global
+	// - global: Global
 	//
 	// example:
 	//
 	// china_mainland
 	CloudAccountSite *string `json:"CloudAccountSite,omitempty" xml:"CloudAccountSite,omitempty"`
-	// The type of the cloud account. Valid values:
+	// The cloud account type. Valid values:
 	//
-	// - alibaba_cloud: Alibaba Cloud.
+	// - alibaba_cloud: Alibaba Cloud
 	//
 	// example:
 	//
@@ -179,7 +179,7 @@ type ListCloudAccountsResponseBodyCloudAccounts struct {
 	//
 	// 1649830225000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The description of the cloud account.
+	// The cloud account description.
 	//
 	// example:
 	//
@@ -191,33 +191,33 @@ type ListCloudAccountsResponseBodyCloudAccounts struct {
 	//
 	// idaas_ue2jvisn35ea5lmthk267xxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The list of IDs of the associated privilege applications.
+	// The list of associated privilege application IDs.
 	PrivilegeApplicationIds []*string `json:"PrivilegeApplicationIds,omitempty" xml:"PrivilegeApplicationIds,omitempty" type:"Repeated"`
 	// The cause of the privilege hosting or removal failure.
 	PrivilegeHostingError *ListCloudAccountsResponseBodyCloudAccountsPrivilegeHostingError `json:"PrivilegeHostingError,omitempty" xml:"PrivilegeHostingError,omitempty" type:"Struct"`
-	// The hosting status of the cloud account. Default value: hosting_unmanaged. Valid values:
+	// The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:
 	//
 	// - hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.
 	//
-	// - hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before it enters the final state.
+	// - hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete before entering the final state.
 	//
-	// - hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the relevant permission templates and hosting bindings have taken effect.
+	// - hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.
 	//
 	// - hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.
 	//
-	// - hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before it enters the final state.
+	// - hosting_removing: Removing. The task to remove hosting is submitted and being executed asynchronously. Wait for the removal process to complete before entering the final state.
 	//
-	// - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate removal again.
+	// - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.
 	//
 	// example:
 	//
 	// hosting_unmanaged
 	PrivilegeHostingState *string `json:"PrivilegeHostingState,omitempty" xml:"PrivilegeHostingState,omitempty"`
-	// The status of the privilege switch. Valid values:
+	// The privilege switch status. Valid values:
 	//
-	// - enabled: Enabled. The resource is in effect and can be used normally.
+	// - enabled: Enabled. The resource is in the active state and can be used normally.
 	//
-	// - disabled: Disabled. The resource is deactivated and no longer takes effect. You can re-enable it to restore the resource.
+	// - disabled: Disabled. The resource is in the stopped state and no longer takes effect. You can re-enable it to restore the resource.
 	//
 	// example:
 	//
@@ -229,6 +229,14 @@ type ListCloudAccountsResponseBodyCloudAccounts struct {
 	//
 	// 1649830227000
 	UpdateTime *int64 `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
+	// The user SSO operation error.
+	UserSsoError *ListCloudAccountsResponseBodyCloudAccountsUserSsoError `json:"UserSsoError,omitempty" xml:"UserSsoError,omitempty" type:"Struct"`
+	// The user SSO accessed state.
+	//
+	// example:
+	//
+	// prepare_failed
+	UserSsoStatus *string `json:"UserSsoStatus,omitempty" xml:"UserSsoStatus,omitempty"`
 }
 
 func (s ListCloudAccountsResponseBodyCloudAccounts) String() string {
@@ -301,6 +309,14 @@ func (s *ListCloudAccountsResponseBodyCloudAccounts) GetPrivilegeStatus() *strin
 
 func (s *ListCloudAccountsResponseBodyCloudAccounts) GetUpdateTime() *int64 {
 	return s.UpdateTime
+}
+
+func (s *ListCloudAccountsResponseBodyCloudAccounts) GetUserSsoError() *ListCloudAccountsResponseBodyCloudAccountsUserSsoError {
+	return s.UserSsoError
+}
+
+func (s *ListCloudAccountsResponseBodyCloudAccounts) GetUserSsoStatus() *string {
+	return s.UserSsoStatus
 }
 
 func (s *ListCloudAccountsResponseBodyCloudAccounts) SetCloudAccountExternalId(v string) *ListCloudAccountsResponseBodyCloudAccounts {
@@ -383,6 +399,16 @@ func (s *ListCloudAccountsResponseBodyCloudAccounts) SetUpdateTime(v int64) *Lis
 	return s
 }
 
+func (s *ListCloudAccountsResponseBodyCloudAccounts) SetUserSsoError(v *ListCloudAccountsResponseBodyCloudAccountsUserSsoError) *ListCloudAccountsResponseBodyCloudAccounts {
+	s.UserSsoError = v
+	return s
+}
+
+func (s *ListCloudAccountsResponseBodyCloudAccounts) SetUserSsoStatus(v string) *ListCloudAccountsResponseBodyCloudAccounts {
+	s.UserSsoStatus = &v
+	return s
+}
+
 func (s *ListCloudAccountsResponseBodyCloudAccounts) Validate() error {
 	if s.CloudAccountHealthCheckResult != nil {
 		if err := s.CloudAccountHealthCheckResult.Validate(); err != nil {
@@ -394,13 +420,18 @@ func (s *ListCloudAccountsResponseBodyCloudAccounts) Validate() error {
 			return err
 		}
 	}
+	if s.UserSsoError != nil {
+		if err := s.UserSsoError.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
 type ListCloudAccountsResponseBodyCloudAccountsCloudAccountHealthCheckResult struct {
-	// The error cause. This field is returned only when the health check status is unhealthy.
+	// The error reason. This field returns a value when the health check status is unhealthy.
 	ErrorReason *ListCloudAccountsResponseBodyCloudAccountsCloudAccountHealthCheckResultErrorReason `json:"ErrorReason,omitempty" xml:"ErrorReason,omitempty" type:"Struct"`
-	// The time of the last health check. The value is a UNIX timestamp in milliseconds.
+	// The last check time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -408,9 +439,9 @@ type ListCloudAccountsResponseBodyCloudAccountsCloudAccountHealthCheckResult str
 	LastCheckTime *int64 `json:"LastCheckTime,omitempty" xml:"LastCheckTime,omitempty"`
 	// The health check result of the cloud account. Valid values:
 	//
-	// - success: success
+	// - success: Success
 	//
-	// - failed: failed
+	// - failed: Failure
 	//
 	// example:
 	//
@@ -514,7 +545,7 @@ type ListCloudAccountsResponseBodyCloudAccountsPrivilegeHostingError struct {
 	//
 	// Error
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message of the failure.
+	// The failure message.
 	//
 	// example:
 	//
@@ -549,5 +580,50 @@ func (s *ListCloudAccountsResponseBodyCloudAccountsPrivilegeHostingError) SetErr
 }
 
 func (s *ListCloudAccountsResponseBodyCloudAccountsPrivilegeHostingError) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListCloudAccountsResponseBodyCloudAccountsUserSsoError struct {
+	// The error code.
+	//
+	// example:
+	//
+	// UserSso.PrepareFailed
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The error reason.
+	//
+	// example:
+	//
+	// Failed to prepare the user SSO application. Retry preparation.
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+}
+
+func (s ListCloudAccountsResponseBodyCloudAccountsUserSsoError) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListCloudAccountsResponseBodyCloudAccountsUserSsoError) GoString() string {
+	return s.String()
+}
+
+func (s *ListCloudAccountsResponseBodyCloudAccountsUserSsoError) GetCode() *string {
+	return s.Code
+}
+
+func (s *ListCloudAccountsResponseBodyCloudAccountsUserSsoError) GetMessage() *string {
+	return s.Message
+}
+
+func (s *ListCloudAccountsResponseBodyCloudAccountsUserSsoError) SetCode(v string) *ListCloudAccountsResponseBodyCloudAccountsUserSsoError {
+	s.Code = &v
+	return s
+}
+
+func (s *ListCloudAccountsResponseBodyCloudAccountsUserSsoError) SetMessage(v string) *ListCloudAccountsResponseBodyCloudAccountsUserSsoError {
+	s.Message = &v
+	return s
+}
+
+func (s *ListCloudAccountsResponseBodyCloudAccountsUserSsoError) Validate() error {
 	return dara.Validate(s)
 }

@@ -26,13 +26,13 @@ type iListCloudAccountsRequest interface {
 }
 
 type ListCloudAccountsRequest struct {
-	// The health status of the cloud account. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.
+	// The health status of the cloud account.
 	//
 	// example:
 	//
 	// healthy
 	CloudAccountHealth *string `json:"CloudAccountHealth,omitempty" xml:"CloudAccountHealth,omitempty"`
-	// The prefix of the cloud account name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.
+	// The prefix of the cloud account name.
 	//
 	// example:
 	//
@@ -60,13 +60,13 @@ type ListCloudAccountsRequest struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The token that specifies the starting position of the next page.
 	//
-	// - If this parameter is not specified, the query starts from the first page by default.
+	// - If this parameter is not specified, the query starts from the first page.
 	//
 	// example:
 	//
 	// NTxxxxxexample
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The privilege status. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.
+	// The privilege status.
 	//
 	// example:
 	//
@@ -171,7 +171,7 @@ type ListCloudAccountsRequestFilter struct {
 	//
 	// CloudAccountId
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The list of values for the filter field.
+	// The values of the filter field.
 	Value []*string `json:"Value,omitempty" xml:"Value,omitempty" type:"Repeated"`
 }
 

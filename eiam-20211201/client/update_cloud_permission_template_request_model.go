@@ -36,7 +36,7 @@ type iUpdateCloudPermissionTemplateRequest interface {
 }
 
 type UpdateCloudPermissionTemplateRequest struct {
-	// Specifies whether users are allowed to apply for the permission template.
+	// Specifies whether users can apply for the permissions.
 	//
 	// example:
 	//
@@ -44,13 +44,13 @@ type UpdateCloudPermissionTemplateRequest struct {
 	AllowRequest *bool `json:"AllowRequest,omitempty" xml:"AllowRequest,omitempty"`
 	// The applicable scope of the permission template, including the scope type and specified users, groups, or organizational units.
 	ApplicableScope *UpdateCloudPermissionTemplateRequestApplicableScope `json:"ApplicableScope,omitempty" xml:"ApplicableScope,omitempty" type:"Struct"`
-	// Specifies whether to exempt the template from approval. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can be exempted from approval. Disabling this feature does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.
+	// The approval exemption switch for the template. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can have this switch enabled. Disabling this switch does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.
 	//
 	// example:
 	//
 	// disabled
 	ApprovalExemptStatus *string `json:"ApprovalExemptStatus,omitempty" xml:"ApprovalExemptStatus,omitempty"`
-	// The client token that is used to ensure idempotence.
+	// The idempotency token.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type UpdateCloudPermissionTemplateRequest struct {
 	CloudAccountId *string `json:"CloudAccountId,omitempty" xml:"CloudAccountId,omitempty"`
 	// The list of cloud account resources.
 	CloudAccountResources []*UpdateCloudPermissionTemplateRequestCloudAccountResources `json:"CloudAccountResources,omitempty" xml:"CloudAccountResources,omitempty" type:"Repeated"`
-	// The ID of the permission template.
+	// The permission template ID.
 	//
 	// This parameter is required.
 	//
@@ -94,13 +94,13 @@ type UpdateCloudPermissionTemplateRequest struct {
 	//
 	// idaas_ue2jvisn35ea5lmthk267xxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The maximum session duration of the role, in seconds. For human users, this is the upper limit for role SSO session duration and cloud role session duration. For machine users, this is the upper limit for Security Token Service (STS) role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. If this parameter is not specified, the original value is retained.
+	// For human users: the maximum session duration of the role. For machine users: the maximum validity period of the Security Token Service (STS) token.
 	//
 	// example:
 	//
 	// 43200
 	RoleMaxSessionDurationSeconds *int32 `json:"RoleMaxSessionDurationSeconds,omitempty" xml:"RoleMaxSessionDurationSeconds,omitempty"`
-	// The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. If this parameter is not specified, the original value is retained.
+	// The default validity period of the STS token for machine users.
 	//
 	// example:
 	//
@@ -261,7 +261,7 @@ type UpdateCloudPermissionTemplateRequestApplicableScope struct {
 	//
 	// global
 	ScopeType *string `json:"ScopeType,omitempty" xml:"ScopeType,omitempty"`
-	// The list of user IDs.
+	// The list of account IDs.
 	//
 	// example:
 	//
@@ -318,7 +318,7 @@ func (s *UpdateCloudPermissionTemplateRequestApplicableScope) Validate() error {
 }
 
 type UpdateCloudPermissionTemplateRequestCloudAccountResources struct {
-	// The ID of the cloud account resource.
+	// The cloud account resource ID.
 	//
 	// example:
 	//

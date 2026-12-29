@@ -13,6 +13,8 @@ type iListCloudAccountResourcesRequest interface {
 	GetCloudAccountId() *string
 	SetCloudAccountResourceEntityType(v string) *ListCloudAccountResourcesRequest
 	GetCloudAccountResourceEntityType() *string
+	SetCloudAccountResourceIds(v []*string) *ListCloudAccountResourcesRequest
+	GetCloudAccountResourceIds() []*string
 	SetCloudAccountResourceNameContains(v string) *ListCloudAccountResourcesRequest
 	GetCloudAccountResourceNameContains() *string
 	SetCloudAccountResourceNamePrefix(v string) *ListCloudAccountResourcesRequest
@@ -40,13 +42,19 @@ type ListCloudAccountResourcesRequest struct {
 	//
 	// ram_policy
 	CloudAccountResourceEntityType *string `json:"CloudAccountResourceEntityType,omitempty" xml:"CloudAccountResourceEntityType,omitempty"`
-	// Fuzzy matches the resource name. This is equivalent to LIKE \"%value%\".
+	// The list of CMDB resource IDs. You can specify 1 to 100 CMDB resource IDs. The results are intersected with other filter conditions.
+	//
+	// example:
+	//
+	// ["car_mkv7rgt4d7i4u7zqtzev2mxxxx"]
+	CloudAccountResourceIds []*string `json:"CloudAccountResourceIds,omitempty" xml:"CloudAccountResourceIds,omitempty" type:"Repeated"`
+	// The keyword used for fuzzy matching the resource name. This is equivalent to the LIKE \"%value%\" condition.
 	//
 	// example:
 	//
 	// sso
 	CloudAccountResourceNameContains *string `json:"CloudAccountResourceNameContains,omitempty" xml:"CloudAccountResourceNameContains,omitempty"`
-	// Matches resources by the prefix of the resource name.
+	// The prefix of the resource name used for matching.
 	//
 	// example:
 	//
@@ -60,7 +68,7 @@ type ListCloudAccountResourcesRequest struct {
 	//
 	// idaas_ue2jvisn35ea5lmthk267xxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The maximum number of entries per page for paging in a paged query. Default value: 20. Maximum value: 100.
+	// The maximum number of entries to return per page in a paging query. Default value: 20. Maximum value: 100.
 	//
 	// example:
 	//
@@ -90,6 +98,10 @@ func (s *ListCloudAccountResourcesRequest) GetCloudAccountResourceEntityType() *
 	return s.CloudAccountResourceEntityType
 }
 
+func (s *ListCloudAccountResourcesRequest) GetCloudAccountResourceIds() []*string {
+	return s.CloudAccountResourceIds
+}
+
 func (s *ListCloudAccountResourcesRequest) GetCloudAccountResourceNameContains() *string {
 	return s.CloudAccountResourceNameContains
 }
@@ -117,6 +129,11 @@ func (s *ListCloudAccountResourcesRequest) SetCloudAccountId(v string) *ListClou
 
 func (s *ListCloudAccountResourcesRequest) SetCloudAccountResourceEntityType(v string) *ListCloudAccountResourcesRequest {
 	s.CloudAccountResourceEntityType = &v
+	return s
+}
+
+func (s *ListCloudAccountResourcesRequest) SetCloudAccountResourceIds(v []*string) *ListCloudAccountResourcesRequest {
+	s.CloudAccountResourceIds = v
 	return s
 }
 
