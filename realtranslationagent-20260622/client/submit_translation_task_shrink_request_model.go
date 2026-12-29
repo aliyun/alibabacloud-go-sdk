@@ -24,15 +24,15 @@ type iSubmitTranslationTaskShrinkRequest interface {
 }
 
 type SubmitTranslationTaskShrinkRequest struct {
-	// The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.
+	// The API key that represents the identity of member accounts. You can obtain the API key from the Machine Translation console.
 	//
 	// example:
 	//
 	// sk-0123456789ab****0123456789abcdef
 	APIKey *string `json:"APIKey,omitempty" xml:"APIKey,omitempty"`
-	// The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.
+	// The ID of a previously submitted translation task. Pass this parameter when you resubmit a translation task.
 	//
-	// - Specify either this parameter or TaskId.
+	// - You must specify either this parameter or TaskId.
 	//
 	// example:
 	//
@@ -66,15 +66,16 @@ type SubmitTranslationTaskShrinkRequest struct {
 	CustomTermsShrink *string `json:"CustomTerms,omitempty" xml:"CustomTerms,omitempty"`
 	// The translation task ID.
 	//
-	// - The task ID obtained from UploadTranslationFile.
+	// - The task ID obtained from the UploadTranslationFile operation.
 	//
-	// - Specify either this parameter or BaseTaskId.
+	// - You must specify either this parameter or BaseTaskId.
 	//
 	// example:
 	//
 	// f9c35b0453b
-	TaskId               *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	UseNewCommercialFlow *bool   `json:"UseNewCommercialFlow,omitempty" xml:"UseNewCommercialFlow,omitempty"`
+	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	// Specifies whether to use the new commercial billing. If you set this parameter to true, members without bound seats are allowed to submit translations, and billing occurs when the download link for the translated text is obtained for the first time. If you set this parameter to false or do not pass this parameter, the legacy billing method is used.
+	UseNewCommercialFlow *bool `json:"UseNewCommercialFlow,omitempty" xml:"UseNewCommercialFlow,omitempty"`
 }
 
 func (s SubmitTranslationTaskShrinkRequest) String() string {

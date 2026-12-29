@@ -34,21 +34,19 @@ type iListTranslationTasksRequest interface {
 }
 
 type ListTranslationTasksRequest struct {
-	// The API key that identifies the identity of member accounts. You can obtain it from the RuiYiBao console.
+	// The API key that serves as the identity for member accounts. You can obtain the API key from the Ruiyibao console.
 	//
 	// example:
 	//
 	// sk-1***s
 	APIKey *string `json:"APIKey,omitempty" xml:"APIKey,omitempty"`
-	// The end time of the task.
-	//
-	// - Format: YYYY-MM-dd HH:mm:ss.
+	// The end time of the task. Format: YYYY-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
 	// 2026-06-27 00:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The maximum number of results to return per request when using the NextToken-based pagination.
+	// The maximum number of results to return per query when you use the NextToken parameter for pagination.
 	//
 	// Valid values: 1 to 100.
 	//
@@ -76,27 +74,25 @@ type ListTranslationTasksRequest struct {
 	//
 	// zh
 	SourceLanguage *string `json:"SourceLanguage,omitempty" xml:"SourceLanguage,omitempty"`
-	// The start time of the task.
-	//
-	// - Format: YYYY-MM-dd HH:mm:ss.
+	// The start time of the task. Format: YYYY-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
 	// 2026-06-26 00:00:00
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The task status. Valid values:
+	// The status of the task. Valid values:
 	//
-	// - CANCELLED: Cancelled.
+	// - CANCELLED: The task is canceled.
 	//
-	// - COMPLETED: Completed.
+	// - COMPLETED: The task is completed.
 	//
-	// - FAILED: Failed.
+	// - FAILED: The task failed.
 	//
-	// - PROCESSING: Processing.
+	// - PROCESSING: The task is being processed.
 	//
-	// - PENDING: Pending.
+	// - PENDING: The task is pending.
 	//
-	// - ANALYZED: Analyzed.
+	// - ANALYZED: The task is analyzed.
 	//
 	// example:
 	//
@@ -108,13 +104,18 @@ type ListTranslationTasksRequest struct {
 	//
 	// en
 	TargetLanguage *string `json:"TargetLanguage,omitempty" xml:"TargetLanguage,omitempty"`
-	// The translation task ID, which is the TaskId obtained from UploadTranslationFile.
+	// The ID of the translation task, which is obtained from the TaskId returned by UploadTranslationFile.
 	//
 	// example:
 	//
 	// f9c35b0453b
-	TaskId               *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	UseNewCommercialFlow *bool   `json:"UseNewCommercialFlow,omitempty" xml:"UseNewCommercialFlow,omitempty"`
+	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	// Specifies whether to use the new commercial flow. If you set this parameter to true, the seat tier of the current member and the concurrent usage of each task type are returned. If you set this parameter to false or leave it empty, the original list query is used.
+	//
+	// example:
+	//
+	// true
+	UseNewCommercialFlow *bool `json:"UseNewCommercialFlow,omitempty" xml:"UseNewCommercialFlow,omitempty"`
 }
 
 func (s ListTranslationTasksRequest) String() string {

@@ -22,7 +22,7 @@ type iListTranslationTasksResponseBody interface {
 }
 
 type ListTranslationTasksResponseBody struct {
-	// The return code.
+	// The response code.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type ListTranslationTasksResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The business data.
 	Data *ListTranslationTasksResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The return message.
+	// The response message.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListTranslationTasksResponseBody struct {
 	//
 	// 50ABF118-2F9D-51DF-B1FB-1E389817DC47
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -113,20 +113,25 @@ func (s *ListTranslationTasksResponseBody) Validate() error {
 }
 
 type ListTranslationTasksResponseBodyData struct {
+	// The concurrent usage of the current member. This parameter is returned only when UseNewCommercialFlow is set to true.
+	//
+	// example:
+	//
+	// {"SeatTier":"FREE","Categories":[{"Type":"OFFICE","Limit":1,"ProcessingTaskCount":1}]}
 	Concurrency *ListTranslationTasksResponseBodyDataConcurrency `json:"Concurrency,omitempty" xml:"Concurrency,omitempty" type:"Struct"`
 	// The data list.
 	List []*ListTranslationTasksResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// The maximum number of results returned per request when using the NextToken-based pagination.
+	// The maximum number of results to return per query when you use the NextToken parameter for pagination.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// Indicates whether a token exists for the next query. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no next query exists.
+	// - If **NextToken*	- is empty, no next query is available.
 	//
-	// - If **NextToken*	- has a value, the value is the token for the next query.
+	// - If **NextToken*	- returns a value, the value is the token for the next query.
 	//
 	// example:
 	//
@@ -212,7 +217,14 @@ func (s *ListTranslationTasksResponseBodyData) Validate() error {
 }
 
 type ListTranslationTasksResponseBodyDataConcurrency struct {
+	// The concurrency limit and actual usage of translation tasks in each category for the current member.
+	//
+	// example:
+	//
+	// [{"Type":"OFFICE","Limit":1,"ProcessingTaskCount":1},{"Type":"PDF_IMAGE","Limit":1,"ProcessingTaskCount":0},{"Type":"VIDEO","Limit":1,"ProcessingTaskCount":0},{"Type":"REALTIME","Limit":1,"ProcessingTaskCount":0}]
 	Categories []*ListTranslationTasksResponseBodyDataConcurrencyCategories `json:"Categories,omitempty" xml:"Categories,omitempty" type:"Repeated"`
+	// The seat tier. Valid values: FREE, PRO, and MAX.
+	//
 	// example:
 	//
 	// FREE
@@ -259,14 +271,20 @@ func (s *ListTranslationTasksResponseBodyDataConcurrency) Validate() error {
 }
 
 type ListTranslationTasksResponseBodyDataConcurrencyCategories struct {
+	// The concurrency limit for the current member in this category.
+	//
 	// example:
 	//
 	// 1
 	Limit *int32 `json:"Limit,omitempty" xml:"Limit,omitempty"`
+	// The number of tasks being processed in this category. Each simultaneous interpretation session is counted as one task.
+	//
 	// example:
 	//
 	// 1
 	ProcessingTaskCount *int64 `json:"ProcessingTaskCount,omitempty" xml:"ProcessingTaskCount,omitempty"`
+	// The task category. Valid values: OFFICE, PDF_IMAGE, VIDEO, and REALTIME.
+	//
 	// example:
 	//
 	// OFFICE
@@ -313,67 +331,73 @@ func (s *ListTranslationTasksResponseBodyDataConcurrencyCategories) Validate() e
 }
 
 type ListTranslationTasksResponseBodyDataList struct {
-	// The task completion time, in 13-digit timestamp format.
+	// The time when the task was completed. The value is a 13-digit timestamp.
 	//
 	// example:
 	//
 	// 1782459562000
 	CompleteTime *string `json:"CompleteTime,omitempty" xml:"CompleteTime,omitempty"`
-	// The credits consumed by this task.
+	// The number of credits consumed by the task.
 	//
 	// example:
 	//
 	// 81.2992
 	CostCredits *float64 `json:"CostCredits,omitempty" xml:"CostCredits,omitempty"`
-	// The time consumed, in milliseconds.
+	// The time consumed by the task, in milliseconds.
 	//
 	// example:
 	//
 	// 196
 	CostTime *int64 `json:"CostTime,omitempty" xml:"CostTime,omitempty"`
-	// The creator ID.
+	// The ID of the creator.
 	//
 	// example:
 	//
 	// acc_93****c936
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
-	// The creator name.
+	// The name of the creator.
 	//
 	// example:
 	//
 	// tes_account@test.com
 	CreatorName *string `json:"CreatorName,omitempty" xml:"CreatorName,omitempty"`
-	// The error message when the task fails.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
 	// device offline
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
+	// The failure code. This parameter has a value only when the task is blocked because no human voice is detected. Valid value: VIDEO_NO_SPEECH.
+	//
+	// example:
+	//
+	// VIDEO_NO_SPEECH
+	FailureCode *string `json:"FailureCode,omitempty" xml:"FailureCode,omitempty"`
 	// The parsed file format.
 	//
 	// example:
 	//
 	// PPTX
 	FileFormat *string `json:"FileFormat,omitempty" xml:"FileFormat,omitempty"`
-	// The file name.
+	// The name of the file.
 	//
 	// example:
 	//
 	// translated_a_file.pptx
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The task creation time, in 13-digit timestamp format.
+	// The time when the task was created. The value is a 13-digit timestamp.
 	//
 	// example:
 	//
 	// 1782459562000
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The organization ID.
+	// The ID of the organization.
 	//
 	// example:
 	//
 	// org_c6******cdc2ce7
 	OrgId *string `json:"OrgId,omitempty" xml:"OrgId,omitempty"`
-	// The source file address.
+	// The address of the source file.
 	//
 	// example:
 	//
@@ -385,7 +409,7 @@ type ListTranslationTasksResponseBodyDataList struct {
 	//
 	// 21
 	PageCount *int64 `json:"PageCount,omitempty" xml:"PageCount,omitempty"`
-	// The task progress.
+	// The progress of the task.
 	//
 	// example:
 	//
@@ -397,25 +421,25 @@ type ListTranslationTasksResponseBodyDataList struct {
 	//
 	// zh
 	SourceLanguage *string `json:"SourceLanguage,omitempty" xml:"SourceLanguage,omitempty"`
-	// The task start time, in 13-digit timestamp format.
+	// The start time of the task. The value is a 13-digit timestamp.
 	//
 	// example:
 	//
 	// 1782459562000
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The task status. Valid values:
+	// The status of the task. Valid values:
 	//
-	// - CANCELLED: Cancelled.
+	// - CANCELLED: The task is canceled.
 	//
-	// - COMPLETED: Completed.
+	// - COMPLETED: The task is completed.
 	//
-	// - FAILED: Failed.
+	// - FAILED: The task failed.
 	//
-	// - PROCESSING: Processing.
+	// - PROCESSING: The task is being processed.
 	//
-	// - PENDING: Pending.
+	// - PENDING: The task is pending.
 	//
-	// - ANALYZED: Analyzed.
+	// - ANALYZED: The task is analyzed.
 	//
 	// example:
 	//
@@ -427,15 +451,15 @@ type ListTranslationTasksResponseBodyDataList struct {
 	//
 	// en
 	TargetLanguage *string `json:"TargetLanguage,omitempty" xml:"TargetLanguage,omitempty"`
-	// The translation task ID.
+	// The ID of the translation task.
 	//
 	// example:
 	//
 	// f9c35b0453b
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The task type. Valid values:
+	// The type of the task. Valid values:
 	//
-	// - DOCUMENT: document type.
+	// - DOCUMENT: Document.
 	//
 	// example:
 	//
@@ -455,7 +479,7 @@ type ListTranslationTasksResponseBodyDataList struct {
 	//
 	// 1600
 	WordCount *int64 `json:"WordCount,omitempty" xml:"WordCount,omitempty"`
-	// The workspace ID.
+	// The ID of the workspace.
 	//
 	// example:
 	//
@@ -493,6 +517,10 @@ func (s *ListTranslationTasksResponseBodyDataList) GetCreatorName() *string {
 
 func (s *ListTranslationTasksResponseBodyDataList) GetErrorMessage() *string {
 	return s.ErrorMessage
+}
+
+func (s *ListTranslationTasksResponseBodyDataList) GetFailureCode() *string {
+	return s.FailureCode
 }
 
 func (s *ListTranslationTasksResponseBodyDataList) GetFileFormat() *string {
@@ -586,6 +614,11 @@ func (s *ListTranslationTasksResponseBodyDataList) SetCreatorName(v string) *Lis
 
 func (s *ListTranslationTasksResponseBodyDataList) SetErrorMessage(v string) *ListTranslationTasksResponseBodyDataList {
 	s.ErrorMessage = &v
+	return s
+}
+
+func (s *ListTranslationTasksResponseBodyDataList) SetFailureCode(v string) *ListTranslationTasksResponseBodyDataList {
+	s.FailureCode = &v
 	return s
 }
 

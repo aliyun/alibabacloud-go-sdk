@@ -22,7 +22,7 @@ type iGetTranslationTaskResponseBody interface {
 }
 
 type GetTranslationTaskResponseBody struct {
-	// The return code.
+	// The response code.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type GetTranslationTaskResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The business data.
 	Data *GetTranslationTaskResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The return message.
+	// The response message.
 	//
 	// example:
 	//
@@ -113,25 +113,25 @@ func (s *GetTranslationTaskResponseBody) Validate() error {
 }
 
 type GetTranslationTaskResponseBodyData struct {
-	// The request ID of the agent platform for document body translation. This field is empty if the ID is not obtained. This ID is different from the RequestId of the current query.
+	// The request ID of the agent platform for document body translation. This value is empty if not obtained. It is different from the RequestId of the current query.
 	//
 	// example:
 	//
 	// mq-408cc8807278e81cdfab3940af825d03ecc33aa2d9d35d95f57bac406587
 	AgentRequestId *string `json:"AgentRequestId,omitempty" xml:"AgentRequestId,omitempty"`
-	// The session ID of the agent used for document body translation. This field is empty if the ID is not obtained.
+	// The session ID of the agent used for document body translation. This value is empty if not obtained.
 	//
 	// example:
 	//
 	// word-62199-1797410206185
 	AgentSessionId *string `json:"AgentSessionId,omitempty" xml:"AgentSessionId,omitempty"`
-	// The trace ID of the agent platform for document body translation. This field is empty if the ID is not obtained.
+	// The trace ID of the agent platform for document body translation. This value is empty if not obtained.
 	//
 	// example:
 	//
 	// cc8e9885-a08c-393a-b9cf-eea9a37a0f74
 	AgentTraceId *string `json:"AgentTraceId,omitempty" xml:"AgentTraceId,omitempty"`
-	// The ID of the original translation task. This field is returned when a translation task is resubmitted.
+	// The ID of the previously submitted translation task. This parameter is passed when a translation task is resubmitted.
 	//
 	// example:
 	//
@@ -139,20 +139,21 @@ type GetTranslationTaskResponseBodyData struct {
 	BaseTaskId *string `json:"BaseTaskId,omitempty" xml:"BaseTaskId,omitempty"`
 	// The translation configuration.
 	Config *GetTranslationTaskResponseBodyDataConfig `json:"Config,omitempty" xml:"Config,omitempty" type:"Struct"`
-	// The number of credits consumed by the task.
+	// The number of credits consumed by the current task.
 	//
 	// example:
 	//
 	// 2.5510
 	CostCredits *float64 `json:"CostCredits,omitempty" xml:"CostCredits,omitempty"`
-	// The time consumed, in milliseconds.
+	// The time consumed in milliseconds.
 	//
 	// example:
 	//
 	// 43
-	CostTime        *int64 `json:"CostTime,omitempty" xml:"CostTime,omitempty"`
-	CreditsDeducted *bool  `json:"CreditsDeducted,omitempty" xml:"CreditsDeducted,omitempty"`
-	// The error message returned when the task fails.
+	CostTime *int64 `json:"CostTime,omitempty" xml:"CostTime,omitempty"`
+	// Specifies whether the credits for the task have been confirmed and deducted.
+	CreditsDeducted *bool `json:"CreditsDeducted,omitempty" xml:"CreditsDeducted,omitempty"`
+	// The error message when the task fails.
 	//
 	// example:
 	//
@@ -164,33 +165,39 @@ type GetTranslationTaskResponseBodyData struct {
 	//
 	// 2.5510
 	EstimatedCostCredits *float64 `json:"EstimatedCostCredits,omitempty" xml:"EstimatedCostCredits,omitempty"`
-	// The estimated translation time, in **seconds**.
+	// The estimated translation time in **seconds**.
 	//
 	// example:
 	//
 	// 40000
 	EstimatedTime *int64 `json:"EstimatedTime,omitempty" xml:"EstimatedTime,omitempty"`
-	// The terms used in the task.
+	// The terms used in the current task.
 	ExtractedTerms []*GetTranslationTaskResponseBodyDataExtractedTerms `json:"ExtractedTerms,omitempty" xml:"ExtractedTerms,omitempty" type:"Repeated"`
+	// The failure code. This parameter has a value only when the task is blocked due to no human voice detected. The value is VIDEO_NO_SPEECH.
+	//
+	// example:
+	//
+	// VIDEO_NO_SPEECH
+	FailureCode *string `json:"FailureCode,omitempty" xml:"FailureCode,omitempty"`
 	// The parsed file format.
 	//
 	// example:
 	//
 	// PPTX
 	FileFormat *string `json:"FileFormat,omitempty" xml:"FileFormat,omitempty"`
-	// The name of the file.
+	// The file name.
 	//
 	// example:
 	//
 	// translated_a_file.pptx
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The time when the task was completed. The value is a 13-digit timestamp.
+	// The task completion time. The value is a 13-digit timestamp.
 	//
 	// example:
 	//
 	// 1774147442
 	FinishedAt *string `json:"FinishedAt,omitempty" xml:"FinishedAt,omitempty"`
-	// The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently, the supported languages are English, French, Indonesian, and Japanese.
+	// The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently supported languages include English, French, Indonesian, and Japanese.
 	//
 	// example:
 	//
@@ -247,15 +254,16 @@ type GetTranslationTaskResponseBodyData struct {
 	//     ]
 	//
 	// }
-	Fonts              map[string][]*string `json:"Fonts,omitempty" xml:"Fonts,omitempty"`
-	FullPreviewAllowed *bool                `json:"FullPreviewAllowed,omitempty" xml:"FullPreviewAllowed,omitempty"`
-	// The ID of the organization to which the task belongs.
+	Fonts map[string][]*string `json:"Fonts,omitempty" xml:"Fonts,omitempty"`
+	// Specifies whether a full preview of the translated text is allowed. In scenarios such as free retranslation, a full preview is allowed even if no fees have been deducted.
+	FullPreviewAllowed *bool `json:"FullPreviewAllowed,omitempty" xml:"FullPreviewAllowed,omitempty"`
+	// The ID of the organization.
 	//
 	// example:
 	//
 	// org_e5b74*****9c94209
 	OrgId *string `json:"OrgId,omitempty" xml:"OrgId,omitempty"`
-	// The URL of the source file.
+	// The source file URL.
 	//
 	// example:
 	//
@@ -267,13 +275,13 @@ type GetTranslationTaskResponseBodyData struct {
 	//
 	// 0
 	PageCount *int64 `json:"PageCount,omitempty" xml:"PageCount,omitempty"`
-	// The progress of the task, represented as a percentage.
+	// The progress percentage.
 	//
 	// example:
 	//
 	// 90
 	Progress *int32 `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The status of the task.
+	// The task status.
 	//
 	// example:
 	//
@@ -285,7 +293,7 @@ type GetTranslationTaskResponseBodyData struct {
 	//
 	// f9c35b0453b
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The type of the task. Valid values:
+	// The task type. Valid values:
 	//
 	// - DOCUMENT: Document.
 	//
@@ -299,7 +307,7 @@ type GetTranslationTaskResponseBodyData struct {
 	//
 	// 1600
 	WordCount *int64 `json:"WordCount,omitempty" xml:"WordCount,omitempty"`
-	// The ID of the workspace to which the task belongs.
+	// The ID of the workspace.
 	//
 	// example:
 	//
@@ -361,6 +369,10 @@ func (s *GetTranslationTaskResponseBodyData) GetEstimatedTime() *int64 {
 
 func (s *GetTranslationTaskResponseBodyData) GetExtractedTerms() []*GetTranslationTaskResponseBodyDataExtractedTerms {
 	return s.ExtractedTerms
+}
+
+func (s *GetTranslationTaskResponseBodyData) GetFailureCode() *string {
+	return s.FailureCode
 }
 
 func (s *GetTranslationTaskResponseBodyData) GetFileFormat() *string {
@@ -479,6 +491,11 @@ func (s *GetTranslationTaskResponseBodyData) SetExtractedTerms(v []*GetTranslati
 	return s
 }
 
+func (s *GetTranslationTaskResponseBodyData) SetFailureCode(v string) *GetTranslationTaskResponseBodyData {
+	s.FailureCode = &v
+	return s
+}
+
 func (s *GetTranslationTaskResponseBodyData) SetFileFormat(v string) *GetTranslationTaskResponseBodyData {
 	s.FileFormat = &v
 	return s
@@ -582,11 +599,11 @@ type GetTranslationTaskResponseBodyDataConfig struct {
 	//
 	// zh
 	SourceLanguage *string `json:"SourceLanguage,omitempty" xml:"SourceLanguage,omitempty"`
-	// The translation style. This setting takes effect only when the translated file is a PPT file. Valid values:
+	// The translation style. This parameter takes effect only when the translated file is a PPT file. Valid values:
 	//
-	// - normal: Standard. Complete original information is preserved.
+	// - normal: Standard. The original information is fully preserved.
 	//
-	// - minimal: Minimalist. Information is more concise and the layout is more visually appealing.
+	// - minimal: Concise. The information is more concise and the layout is more visually appealing.
 	//
 	// example:
 	//
@@ -606,6 +623,8 @@ type GetTranslationTaskResponseBodyDataConfig struct {
 	//
 	// common
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
+	// The video subtitle and dubbing options. This parameter takes effect only for video tasks.
+	VideoOutput *GetTranslationTaskResponseBodyDataConfigVideoOutput `json:"VideoOutput,omitempty" xml:"VideoOutput,omitempty" type:"Struct"`
 }
 
 func (s GetTranslationTaskResponseBodyDataConfig) String() string {
@@ -636,6 +655,10 @@ func (s *GetTranslationTaskResponseBodyDataConfig) GetTemplate() *string {
 	return s.Template
 }
 
+func (s *GetTranslationTaskResponseBodyDataConfig) GetVideoOutput() *GetTranslationTaskResponseBodyDataConfigVideoOutput {
+	return s.VideoOutput
+}
+
 func (s *GetTranslationTaskResponseBodyDataConfig) SetSecurityLevel(v string) *GetTranslationTaskResponseBodyDataConfig {
 	s.SecurityLevel = &v
 	return s
@@ -661,7 +684,143 @@ func (s *GetTranslationTaskResponseBodyDataConfig) SetTemplate(v string) *GetTra
 	return s
 }
 
+func (s *GetTranslationTaskResponseBodyDataConfig) SetVideoOutput(v *GetTranslationTaskResponseBodyDataConfigVideoOutput) *GetTranslationTaskResponseBodyDataConfig {
+	s.VideoOutput = v
+	return s
+}
+
 func (s *GetTranslationTaskResponseBodyDataConfig) Validate() error {
+	if s.VideoOutput != nil {
+		if err := s.VideoOutput.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type GetTranslationTaskResponseBodyDataConfigVideoOutput struct {
+	// The number of custom subtitle cues. This parameter is returned only when custom subtitles are enabled.
+	//
+	// example:
+	//
+	// 20
+	CustomSubtitleCueCount *int32 `json:"CustomSubtitleCueCount,omitempty" xml:"CustomSubtitleCueCount,omitempty"`
+	// Specifies whether custom subtitles are used.
+	CustomSubtitleEnabled *bool `json:"CustomSubtitleEnabled,omitempty" xml:"CustomSubtitleEnabled,omitempty"`
+	// Specifies whether to generate dubbing in the target language.
+	DubbingEnabled *bool `json:"DubbingEnabled,omitempty" xml:"DubbingEnabled,omitempty"`
+	// Specifies whether lip sync is enabled for the current task.
+	LipSyncEnabled *bool `json:"LipSyncEnabled,omitempty" xml:"LipSyncEnabled,omitempty"`
+	// Specifies whether to erase the original subtitles in the video.
+	SourceSubtitleErased *bool `json:"SourceSubtitleErased,omitempty" xml:"SourceSubtitleErased,omitempty"`
+	// Specifies whether to display only the translated text or bilingual subtitles.
+	//
+	// example:
+	//
+	// TARGET
+	SubtitleContent *string `json:"SubtitleContent,omitempty" xml:"SubtitleContent,omitempty"`
+	// Specifies whether to display subtitles on the screen.
+	SubtitleEnabled *bool `json:"SubtitleEnabled,omitempty" xml:"SubtitleEnabled,omitempty"`
+	// Specifies whether to deliver additional SRT and ASS subtitle files.
+	SubtitleFileEnabled *bool `json:"SubtitleFileEnabled,omitempty" xml:"SubtitleFileEnabled,omitempty"`
+	// The position of the subtitles.
+	//
+	// example:
+	//
+	// BOTTOM
+	SubtitlePosition *string `json:"SubtitlePosition,omitempty" xml:"SubtitlePosition,omitempty"`
+}
+
+func (s GetTranslationTaskResponseBodyDataConfigVideoOutput) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetTranslationTaskResponseBodyDataConfigVideoOutput) GoString() string {
+	return s.String()
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) GetCustomSubtitleCueCount() *int32 {
+	return s.CustomSubtitleCueCount
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) GetCustomSubtitleEnabled() *bool {
+	return s.CustomSubtitleEnabled
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) GetDubbingEnabled() *bool {
+	return s.DubbingEnabled
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) GetLipSyncEnabled() *bool {
+	return s.LipSyncEnabled
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) GetSourceSubtitleErased() *bool {
+	return s.SourceSubtitleErased
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) GetSubtitleContent() *string {
+	return s.SubtitleContent
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) GetSubtitleEnabled() *bool {
+	return s.SubtitleEnabled
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) GetSubtitleFileEnabled() *bool {
+	return s.SubtitleFileEnabled
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) GetSubtitlePosition() *string {
+	return s.SubtitlePosition
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) SetCustomSubtitleCueCount(v int32) *GetTranslationTaskResponseBodyDataConfigVideoOutput {
+	s.CustomSubtitleCueCount = &v
+	return s
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) SetCustomSubtitleEnabled(v bool) *GetTranslationTaskResponseBodyDataConfigVideoOutput {
+	s.CustomSubtitleEnabled = &v
+	return s
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) SetDubbingEnabled(v bool) *GetTranslationTaskResponseBodyDataConfigVideoOutput {
+	s.DubbingEnabled = &v
+	return s
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) SetLipSyncEnabled(v bool) *GetTranslationTaskResponseBodyDataConfigVideoOutput {
+	s.LipSyncEnabled = &v
+	return s
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) SetSourceSubtitleErased(v bool) *GetTranslationTaskResponseBodyDataConfigVideoOutput {
+	s.SourceSubtitleErased = &v
+	return s
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) SetSubtitleContent(v string) *GetTranslationTaskResponseBodyDataConfigVideoOutput {
+	s.SubtitleContent = &v
+	return s
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) SetSubtitleEnabled(v bool) *GetTranslationTaskResponseBodyDataConfigVideoOutput {
+	s.SubtitleEnabled = &v
+	return s
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) SetSubtitleFileEnabled(v bool) *GetTranslationTaskResponseBodyDataConfigVideoOutput {
+	s.SubtitleFileEnabled = &v
+	return s
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) SetSubtitlePosition(v string) *GetTranslationTaskResponseBodyDataConfigVideoOutput {
+	s.SubtitlePosition = &v
+	return s
+}
+
+func (s *GetTranslationTaskResponseBodyDataConfigVideoOutput) Validate() error {
 	return dara.Validate(s)
 }
 
@@ -670,7 +829,7 @@ type GetTranslationTaskResponseBodyDataExtractedTerms struct {
 	//
 	// example:
 	//
-	// puppy
+	// Puppy
 	SourceTerm *string `json:"SourceTerm,omitempty" xml:"SourceTerm,omitempty"`
 	// The target term.
 	//

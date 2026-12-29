@@ -24,15 +24,15 @@ type iSubmitTranslationTaskRequest interface {
 }
 
 type SubmitTranslationTaskRequest struct {
-	// The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.
+	// The API key that represents the identity of member accounts. You can obtain the API key from the Machine Translation console.
 	//
 	// example:
 	//
 	// sk-0123456789ab****0123456789abcdef
 	APIKey *string `json:"APIKey,omitempty" xml:"APIKey,omitempty"`
-	// The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.
+	// The ID of a previously submitted translation task. Pass this parameter when you resubmit a translation task.
 	//
-	// - Specify either this parameter or TaskId.
+	// - You must specify either this parameter or TaskId.
 	//
 	// example:
 	//
@@ -66,15 +66,16 @@ type SubmitTranslationTaskRequest struct {
 	CustomTerms []*SubmitTranslationTaskRequestCustomTerms `json:"CustomTerms,omitempty" xml:"CustomTerms,omitempty" type:"Repeated"`
 	// The translation task ID.
 	//
-	// - The task ID obtained from UploadTranslationFile.
+	// - The task ID obtained from the UploadTranslationFile operation.
 	//
-	// - Specify either this parameter or BaseTaskId.
+	// - You must specify either this parameter or BaseTaskId.
 	//
 	// example:
 	//
 	// f9c35b0453b
-	TaskId               *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	UseNewCommercialFlow *bool   `json:"UseNewCommercialFlow,omitempty" xml:"UseNewCommercialFlow,omitempty"`
+	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	// Specifies whether to use the new commercial billing. If you set this parameter to true, members without bound seats are allowed to submit translations, and billing occurs when the download link for the translated text is obtained for the first time. If you set this parameter to false or do not pass this parameter, the legacy billing method is used.
+	UseNewCommercialFlow *bool `json:"UseNewCommercialFlow,omitempty" xml:"UseNewCommercialFlow,omitempty"`
 }
 
 func (s SubmitTranslationTaskRequest) String() string {
@@ -158,8 +159,13 @@ func (s *SubmitTranslationTaskRequest) Validate() error {
 }
 
 type SubmitTranslationTaskRequestConfig struct {
+	// The agent ID explicitly passed to the Agent Console platform.
+	//
+	// example:
+	//
+	// app-11111111
 	Agent *string `json:"Agent,omitempty" xml:"Agent,omitempty"`
-	// The agent ID of the Agent Console platform.
+	// The agent ID explicitly passed to the Agent Console platform.
 	//
 	// example:
 	//
@@ -167,9 +173,9 @@ type SubmitTranslationTaskRequestConfig struct {
 	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
 	// The font.
 	//
-	// - For a new task, obtain the font from UploadTranslationFile.
+	// - For a new task, obtain the font from the UploadTranslationFile operation.
 	//
-	// - For a resubmitted historical task, obtain the font from GetTranslationTask.
+	// - For a historical task that is resubmitted for translation, obtain the font from the GetTranslationTask operation.
 	//
 	// example:
 	//
@@ -197,6 +203,8 @@ type SubmitTranslationTaskRequestConfig struct {
 	//
 	// en
 	TargetLanguage *string `json:"TargetLanguage,omitempty" xml:"TargetLanguage,omitempty"`
+	// The video subtitle and dubbing options. This parameter takes effect only for video tasks.
+	VideoOutput *SubmitTranslationTaskRequestConfigVideoOutput `json:"VideoOutput,omitempty" xml:"VideoOutput,omitempty" type:"Struct"`
 }
 
 func (s SubmitTranslationTaskRequestConfig) String() string {
@@ -231,6 +239,10 @@ func (s *SubmitTranslationTaskRequestConfig) GetTargetLanguage() *string {
 	return s.TargetLanguage
 }
 
+func (s *SubmitTranslationTaskRequestConfig) GetVideoOutput() *SubmitTranslationTaskRequestConfigVideoOutput {
+	return s.VideoOutput
+}
+
 func (s *SubmitTranslationTaskRequestConfig) SetAgent(v string) *SubmitTranslationTaskRequestConfig {
 	s.Agent = &v
 	return s
@@ -261,7 +273,128 @@ func (s *SubmitTranslationTaskRequestConfig) SetTargetLanguage(v string) *Submit
 	return s
 }
 
+func (s *SubmitTranslationTaskRequestConfig) SetVideoOutput(v *SubmitTranslationTaskRequestConfigVideoOutput) *SubmitTranslationTaskRequestConfig {
+	s.VideoOutput = v
+	return s
+}
+
 func (s *SubmitTranslationTaskRequestConfig) Validate() error {
+	if s.VideoOutput != nil {
+		if err := s.VideoOutput.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type SubmitTranslationTaskRequestConfigVideoOutput struct {
+	// Specifies whether to use custom subtitles.
+	CustomSubtitleEnabled *bool `json:"CustomSubtitleEnabled,omitempty" xml:"CustomSubtitleEnabled,omitempty"`
+	// Specifies whether to generate dubbing for the translated text.
+	DubbingEnabled *bool `json:"DubbingEnabled,omitempty" xml:"DubbingEnabled,omitempty"`
+	// Specifies whether to enable lip sync.
+	LipSyncEnabled *bool `json:"LipSyncEnabled,omitempty" xml:"LipSyncEnabled,omitempty"`
+	// Specifies whether to erase the subtitles in the original video.
+	SourceSubtitleErased *bool `json:"SourceSubtitleErased,omitempty" xml:"SourceSubtitleErased,omitempty"`
+	// Specifies whether to display only the translated text or bilingual subtitles.
+	//
+	// example:
+	//
+	// TARGET
+	SubtitleContent *string `json:"SubtitleContent,omitempty" xml:"SubtitleContent,omitempty"`
+	// Specifies whether to display subtitles on the screen.
+	SubtitleEnabled *bool `json:"SubtitleEnabled,omitempty" xml:"SubtitleEnabled,omitempty"`
+	// Specifies whether to deliver additional SRT and ASS subtitle files.
+	SubtitleFileEnabled *bool `json:"SubtitleFileEnabled,omitempty" xml:"SubtitleFileEnabled,omitempty"`
+	// The position of the subtitles.
+	//
+	// example:
+	//
+	// BOTTOM
+	SubtitlePosition *string `json:"SubtitlePosition,omitempty" xml:"SubtitlePosition,omitempty"`
+}
+
+func (s SubmitTranslationTaskRequestConfigVideoOutput) String() string {
+	return dara.Prettify(s)
+}
+
+func (s SubmitTranslationTaskRequestConfigVideoOutput) GoString() string {
+	return s.String()
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) GetCustomSubtitleEnabled() *bool {
+	return s.CustomSubtitleEnabled
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) GetDubbingEnabled() *bool {
+	return s.DubbingEnabled
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) GetLipSyncEnabled() *bool {
+	return s.LipSyncEnabled
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) GetSourceSubtitleErased() *bool {
+	return s.SourceSubtitleErased
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) GetSubtitleContent() *string {
+	return s.SubtitleContent
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) GetSubtitleEnabled() *bool {
+	return s.SubtitleEnabled
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) GetSubtitleFileEnabled() *bool {
+	return s.SubtitleFileEnabled
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) GetSubtitlePosition() *string {
+	return s.SubtitlePosition
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) SetCustomSubtitleEnabled(v bool) *SubmitTranslationTaskRequestConfigVideoOutput {
+	s.CustomSubtitleEnabled = &v
+	return s
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) SetDubbingEnabled(v bool) *SubmitTranslationTaskRequestConfigVideoOutput {
+	s.DubbingEnabled = &v
+	return s
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) SetLipSyncEnabled(v bool) *SubmitTranslationTaskRequestConfigVideoOutput {
+	s.LipSyncEnabled = &v
+	return s
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) SetSourceSubtitleErased(v bool) *SubmitTranslationTaskRequestConfigVideoOutput {
+	s.SourceSubtitleErased = &v
+	return s
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) SetSubtitleContent(v string) *SubmitTranslationTaskRequestConfigVideoOutput {
+	s.SubtitleContent = &v
+	return s
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) SetSubtitleEnabled(v bool) *SubmitTranslationTaskRequestConfigVideoOutput {
+	s.SubtitleEnabled = &v
+	return s
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) SetSubtitleFileEnabled(v bool) *SubmitTranslationTaskRequestConfigVideoOutput {
+	s.SubtitleFileEnabled = &v
+	return s
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) SetSubtitlePosition(v string) *SubmitTranslationTaskRequestConfigVideoOutput {
+	s.SubtitlePosition = &v
+	return s
+}
+
+func (s *SubmitTranslationTaskRequestConfigVideoOutput) Validate() error {
 	return dara.Validate(s)
 }
 
