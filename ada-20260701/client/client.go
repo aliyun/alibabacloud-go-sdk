@@ -1914,7 +1914,7 @@ func (client *Client) ExecuteDashboardQueries(request *ExecuteDashboardQueriesRe
 
 // Summary:
 //
-// Queries agents visible to the current identity by name.
+// Queries the agents visible to the current identity by name.
 //
 // Description:
 //
@@ -1962,7 +1962,7 @@ func (client *Client) GetAgentWithOptions(request *GetAgentRequest, runtime *dar
 
 // Summary:
 //
-// Queries agents visible to the current identity by name.
+// Queries the agents visible to the current identity by name.
 //
 // Description:
 //
@@ -2923,15 +2923,15 @@ func (client *Client) ListAgentSessions(request *ListAgentSessionsRequest) (_res
 
 // Summary:
 //
-// Queries the agents visible to the current identity by using paging.
+// Performs a paged query for agents visible to the current identity by using paging.
 //
 // Description:
 //
-// - By default, the API returns the official agents provided by the platform and the tenant agents visible to the current identity.
+// - By default, returns official agents provided by the platform and tenant agents visible to the current identity.
 //
-// - If Scope is set to SYSTEM, only official agents are queried. If Scope is set to CUSTOM, only custom agents are queried.
+// - If `Scope=SYSTEM`, only official agents are queried. If `Scope=CUSTOM`, only custom agents are queried.
 //
-// - Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the NextToken value exactly as returned in the next request, and keep the calling identity, filter conditions, and MaxResults unchanged.
+// - Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the `NextToken` value exactly as returned in the next request, and keep the calling identity, filter conditions, and `MaxResults` unchanged.
 //
 // @param request - ListAgentsRequest
 //
@@ -2978,6 +2978,10 @@ func (client *Client) ListAgentsWithOptions(request *ListAgentsRequest, runtime 
 		query["Scope"] = request.Scope
 	}
 
+	if !dara.IsNil(request.Tag) {
+		query["Tag"] = request.Tag
+	}
+
 	if !dara.IsNil(request.Visibility) {
 		query["Visibility"] = request.Visibility
 	}
@@ -3007,15 +3011,15 @@ func (client *Client) ListAgentsWithOptions(request *ListAgentsRequest, runtime 
 
 // Summary:
 //
-// Queries the agents visible to the current identity by using paging.
+// Performs a paged query for agents visible to the current identity by using paging.
 //
 // Description:
 //
-// - By default, the API returns the official agents provided by the platform and the tenant agents visible to the current identity.
+// - By default, returns official agents provided by the platform and tenant agents visible to the current identity.
 //
-// - If Scope is set to SYSTEM, only official agents are queried. If Scope is set to CUSTOM, only custom agents are queried.
+// - If `Scope=SYSTEM`, only official agents are queried. If `Scope=CUSTOM`, only custom agents are queried.
 //
-// - Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the NextToken value exactly as returned in the next request, and keep the calling identity, filter conditions, and MaxResults unchanged.
+// - Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the `NextToken` value exactly as returned in the next request, and keep the calling identity, filter conditions, and `MaxResults` unchanged.
 //
 // @param request - ListAgentsRequest
 //

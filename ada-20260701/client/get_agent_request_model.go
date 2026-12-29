@@ -14,7 +14,7 @@ type iGetAgentRequest interface {
 }
 
 type GetAgentRequest struct {
-	// The name of the agent.
+	// The agent name.
 	//
 	// This parameter is required.
 	//

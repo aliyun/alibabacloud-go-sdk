@@ -26,7 +26,11 @@ type iListAgentsResponseBody interface {
 }
 
 type ListAgentsResponseBody struct {
-	// The list of agent summaries. For field details of each element, see the supplementary description of response parameters.
+	// The list of agent summaries. For element fields, refer to the supplementary description of response parameters.
+	//
+	// example:
+	//
+	// [{"name":"agent-a","tags":["flink","sql"]}]
 	Agents []interface{} `json:"Agents,omitempty" xml:"Agents,omitempty" type:"Repeated"`
 	// The actual page size used for cursor-based pagination.
 	//
@@ -34,7 +38,7 @@ type ListAgentsResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The next token. An empty string is returned if there are no more pages.
+	// The next page token. An empty string is returned if no next page exists.
 	//
 	// example:
 	//
@@ -58,7 +62,7 @@ type ListAgentsResponseBody struct {
 	//
 	// 0A1B2C3D-4E5F-6789-ABCD-EF0123456789
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of agents that match the filter conditions.
+	// The total number of agents that meet the conditions.
 	//
 	// example:
 	//

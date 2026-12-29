@@ -25,12 +25,14 @@ type iListAgentsRequest interface {
 	GetRequiredRuntime() *string
 	SetScope(v string) *ListAgentsRequest
 	GetScope() *string
+	SetTag(v string) *ListAgentsRequest
+	GetTag() *string
 	SetVisibility(v string) *ListAgentsRequest
 	GetVisibility() *string
 }
 
 type ListAgentsRequest struct {
-	// Filters agents by the exact creator ID.
+	// Filters the results by the exact creator ID.
 	//
 	// example:
 	//
@@ -42,7 +44,7 @@ type ListAgentsRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The next token returned in the previous response.
+	// The next page token returned in the previous response.
 	//
 	// example:
 	//
@@ -66,19 +68,25 @@ type ListAgentsRequest struct {
 	//
 	// Code review
 	Q *string `json:"Q,omitempty" xml:"Q,omitempty"`
-	// Filters agents by the runtime tag.
+	// Filters the results by runtime tag.
 	//
 	// example:
 	//
 	// qwen
 	RequiredRuntime *string `json:"RequiredRuntime,omitempty" xml:"RequiredRuntime,omitempty"`
-	// The query scope. Valid values: SYSTEM and CUSTOM.
+	// The query scope. Valid values: `SYSTEM` and `CUSTOM`.
 	//
 	// example:
 	//
 	// CUSTOM
 	Scope *string `json:"Scope,omitempty" xml:"Scope,omitempty"`
-	// Filters agents by visibility scope. Valid values: user and tenant.
+	// Optional. Specifies a single tag for exact match. Leading and trailing spaces are removed, and the match is case-sensitive, such as flink. A blank value causes a parameter error. This condition intersects with other existing filter conditions such as Q, CreatorId, Visibility, Scope, and RequiredRuntime. If this parameter is not specified, agents are not filtered by tag.
+	//
+	// example:
+	//
+	// flink
+	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
+	// Filters the results by visibility scope. Valid values: `user` and `tenant`.
 	//
 	// example:
 	//
@@ -126,6 +134,10 @@ func (s *ListAgentsRequest) GetScope() *string {
 	return s.Scope
 }
 
+func (s *ListAgentsRequest) GetTag() *string {
+	return s.Tag
+}
+
 func (s *ListAgentsRequest) GetVisibility() *string {
 	return s.Visibility
 }
@@ -167,6 +179,11 @@ func (s *ListAgentsRequest) SetRequiredRuntime(v string) *ListAgentsRequest {
 
 func (s *ListAgentsRequest) SetScope(v string) *ListAgentsRequest {
 	s.Scope = &v
+	return s
+}
+
+func (s *ListAgentsRequest) SetTag(v string) *ListAgentsRequest {
+	s.Tag = &v
 	return s
 }
 

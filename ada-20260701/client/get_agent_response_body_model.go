@@ -41,6 +41,8 @@ type iGetAgentResponseBody interface {
 	GetStatus() *string
 	SetSystemPrompt(v string) *GetAgentResponseBody
 	GetSystemPrompt() *string
+	SetTags(v []*string) *GetAgentResponseBody
+	GetTags() []*string
 	SetTools(v interface{}) *GetAgentResponseBody
 	GetTools() interface{}
 	SetUpdatedAt(v int64) *GetAgentResponseBody
@@ -62,13 +64,13 @@ type GetAgentResponseBody struct {
 	//
 	// 2
 	AgentVersion *int64 `json:"AgentVersion,omitempty" xml:"AgentVersion,omitempty"`
-	// Specifies whether the current identity can delete the agent.
+	// Indicates whether the current identity can delete the agent.
 	//
 	// example:
 	//
 	// true
 	CanDelete *bool `json:"CanDelete,omitempty" xml:"CanDelete,omitempty"`
-	// Specifies whether the current identity can modify the agent.
+	// Indicates whether the current identity can modify the agent.
 	//
 	// example:
 	//
@@ -84,39 +86,39 @@ type GetAgentResponseBody struct {
 	//
 	// example:
 	//
-	// Analyzes code changes and generates CR review comments
+	// Analyze code changes and generate CR review comments
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The display name of the agent. This field may not be returned if it is not configured.
 	//
 	// example:
 	//
-	// CR code review agent
+	// CR Code Review Agent
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The list of knowledge base references. The list contains at most one element.
+	// The list of knowledge base references. This list contains at most one element.
 	//
 	// example:
 	//
 	// [{"name":"code-review-guidelines"}]
 	KnowledgeBases interface{} `json:"KnowledgeBases,omitempty" xml:"KnowledgeBases,omitempty"`
-	// The display metadata of the agent. For specific fields, see the supplementary description of response parameters.
+	// The display metadata of the agent. For specific fields, refer to the supplementary description of response parameters.
 	//
 	// example:
 	//
 	// {"iconUrl":"https://example.com/icons/code-review-agent.png"}
 	Metadata interface{} `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
-	// The saved model configuration. This information is returned only for official agents. Object arrays are supported, and historical single objects and strings are compatible. An empty array returns [ \]. Object arrays retain the original order, duplicate names, and object fields.
+	// The saved model configuration. This information is returned only for official agents. Supports an array of objects and is compatible with legacy single objects and strings. An empty array returns [ \]. The object array retains the original order, duplicate names, and object fields.
 	//
 	// example:
 	//
 	// [{"name":"base","default":true},{"name":"base"},{"name":"base","settings":{"thinking":false,"topK":5}}]
 	Model interface{} `json:"Model,omitempty" xml:"Model,omitempty"`
-	// The name of the agent.
+	// The agent name.
 	//
 	// example:
 	//
 	// code-review-agent
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Specifies whether the agent is an official agent provided by the platform.
+	// Indicates whether the agent is an official agent provided by the platform.
 	//
 	// example:
 	//
@@ -128,7 +130,7 @@ type GetAgentResponseBody struct {
 	//
 	// 0A1B2C3D-4E5F-6789-ABCD-EF0123456789
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of skill references. For specific fields, see the supplementary description of response parameters.
+	// The list of skill references. For specific fields, refer to the supplementary description of response parameters.
 	//
 	// example:
 	//
@@ -144,8 +146,14 @@ type GetAgentResponseBody struct {
 	//
 	// example:
 	//
-	// Please check the correctness, security, and maintainability of the code changes in the CR, and provide review comments based on severity
+	// Check the correctness, security, and maintainability of the code changes in the CR, and provide review comments based on severity
 	SystemPrompt *string `json:"SystemPrompt,omitempty" xml:"SystemPrompt,omitempty"`
+	// The list of tags.
+	//
+	// example:
+	//
+	// ["flink","sql"]
+	Tags []*string `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The list of MCP server and connector name references. For element fields, see the following sections.
 	//
 	// example:
@@ -238,6 +246,10 @@ func (s *GetAgentResponseBody) GetSystemPrompt() *string {
 	return s.SystemPrompt
 }
 
+func (s *GetAgentResponseBody) GetTags() []*string {
+	return s.Tags
+}
+
 func (s *GetAgentResponseBody) GetTools() interface{} {
 	return s.Tools
 }
@@ -327,6 +339,11 @@ func (s *GetAgentResponseBody) SetStatus(v string) *GetAgentResponseBody {
 
 func (s *GetAgentResponseBody) SetSystemPrompt(v string) *GetAgentResponseBody {
 	s.SystemPrompt = &v
+	return s
+}
+
+func (s *GetAgentResponseBody) SetTags(v []*string) *GetAgentResponseBody {
+	s.Tags = v
 	return s
 }
 
