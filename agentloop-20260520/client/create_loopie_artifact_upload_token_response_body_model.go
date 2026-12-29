@@ -52,7 +52,7 @@ type CreateLoopieArtifactUploadTokenResponseBody struct {
 	//
 	// example/upload/
 	Dir *string `json:"dir,omitempty" xml:"dir,omitempty"`
-	// The expiration time of the upload credential. The value is a UNIX timestamp in seconds.
+	// The expiration time of the upload credential, which is a UNIX timestamp in seconds.
 	//
 	// example:
 	//

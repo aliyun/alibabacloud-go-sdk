@@ -24,26 +24,38 @@ type iCreateLoopieAgentResponseBody interface {
 }
 
 type CreateLoopieAgentResponseBody struct {
+	// The time when the agent was created. This field may be omitted in the creation response. You can call GetLoopieAgent to query it.
+	//
 	// example:
 	//
 	// 2026-12-01T08:00:00Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
+	// The description submitted in the current request. After a repeated creation, you can call GetLoopieAgent to query the saved description.
+	//
 	// example:
 	//
-	// AgentLoop 全局助手
+	// AgentLoop global assistant
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The business name of the Loopie assistant. This name is used when creating a session.
+	//
 	// example:
 	//
 	// agentloop_bot
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The unique identifier of the request, which is used for troubleshooting.
+	//
 	// example:
 	//
 	// 7B6B5D4C-3F28-4AE2-9BCF-98B4A7A3C211
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// The time when the agent was last updated. This field may be omitted in the creation response. You can call GetLoopieAgent to query it.
+	//
 	// example:
 	//
 	// 2026-12-01T09:00:00Z
 	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
+	// The ID of the Alibaba Cloud account to which the agent belongs.
+	//
 	// example:
 	//
 	// 1234567890123456

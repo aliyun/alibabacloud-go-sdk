@@ -20,19 +20,19 @@ type iListLoopieArtifactsResponseBody interface {
 }
 
 type ListLoopieArtifactsResponseBody struct {
-	// The list of files and subdirectories in the current folder.
+	// The list of files and subdirectories in the current directory.
 	//
 	// example:
 	//
 	// [{"path":"threads/thread-abc123/report.md","size":2048,"lastModified":"2026-12-01T08:05:00Z","isDirectory":false}]
 	Artifacts []*ListLoopieArtifactsResponseBodyArtifacts `json:"artifacts,omitempty" xml:"artifacts,omitempty" type:"Repeated"`
-	// The maximum number of files and folders to return per page.
+	// The maximum number of files and directories to return per page.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token for the next page. If this parameter is not returned or is empty, the last page is reached.
+	// The pagination token for the next page. If this parameter is not returned or is empty, it indicates that the last page is reached.
 	//
 	// example:
 	//
@@ -104,19 +104,19 @@ func (s *ListLoopieArtifactsResponseBody) Validate() error {
 }
 
 type ListLoopieArtifactsResponseBodyArtifacts struct {
-	// Indicates whether the item is a folder. A value of true indicates a folder, and a value of false indicates a file.
+	// Indicates whether the item is a directory. A value of true indicates a directory, and a value of false indicates a file.
 	//
 	// example:
 	//
 	// false
 	IsDirectory *bool `json:"isDirectory,omitempty" xml:"isDirectory,omitempty"`
-	// The last modified time of the file. An empty string may be returned for a folder.
+	// The last modified time of the file. An empty string may be returned for a directory.
 	//
 	// example:
 	//
 	// 2026-12-01T08:05:00Z
 	LastModified *string `json:"lastModified,omitempty" xml:"lastModified,omitempty"`
-	// The relative path of the file or folder. When downloading a file, pass the file path as artifactPath.
+	// The relative path of the file or directory. When downloading a file, pass the file path as the artifactPath parameter.
 	//
 	// example:
 	//

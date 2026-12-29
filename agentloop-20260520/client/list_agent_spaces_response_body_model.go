@@ -22,7 +22,7 @@ type iListAgentSpacesResponseBody interface {
 }
 
 type ListAgentSpacesResponseBody struct {
-	// The AgentSpaces information.
+	// The AgentSpace information.
 	AgentSpaces []*ListAgentSpacesResponseBodyAgentSpaces `json:"agentSpaces,omitempty" xml:"agentSpaces,omitempty" type:"Repeated"`
 	// The maximum number of returned results.
 	//
@@ -30,7 +30,7 @@ type ListAgentSpacesResponseBody struct {
 	//
 	// 100
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token. This parameter is empty if no next page exists.
+	// The pagination token. This parameter is empty if there is no next page.
 	//
 	// example:
 	//
@@ -151,13 +151,19 @@ type ListAgentSpacesResponseBodyAgentSpaces struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// The resource group ID.
+	//
+	// example:
+	//
+	// rg-aek65sd6g6cmnhi
+	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
 	// The name of the Simple Log Service project.
 	//
 	// example:
 	//
 	// default-cms-1152309027070167-cn-beijing
 	SlsProject *string `json:"slsProject,omitempty" xml:"slsProject,omitempty"`
-	// Returns only AgentSpace tags that are active in the current region and match the local instance. An empty array is returned when it is confirmed that no tags exist. This field is omitted for entries in other regions, inactive entries, or entries that do not match the local instance. Omission of this field does not indicate the absence of tags.
+	// Returns only the tags of AgentSpaces that are active in the current region and match the local instance. The value is an empty array if it is confirmed that no tags exist. This field is omitted for entries in other regions, inactive entries, or entries that do not match the local instance. The omission of this field does not indicate the absence of tags.
 	//
 	// example:
 	//
@@ -205,6 +211,10 @@ func (s *ListAgentSpacesResponseBodyAgentSpaces) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *ListAgentSpacesResponseBodyAgentSpaces) GetResourceGroupId() *string {
+	return s.ResourceGroupId
+}
+
 func (s *ListAgentSpacesResponseBodyAgentSpaces) GetSlsProject() *string {
 	return s.SlsProject
 }
@@ -247,6 +257,11 @@ func (s *ListAgentSpacesResponseBodyAgentSpaces) SetRegionId(v string) *ListAgen
 	return s
 }
 
+func (s *ListAgentSpacesResponseBodyAgentSpaces) SetResourceGroupId(v string) *ListAgentSpacesResponseBodyAgentSpaces {
+	s.ResourceGroupId = &v
+	return s
+}
+
 func (s *ListAgentSpacesResponseBodyAgentSpaces) SetSlsProject(v string) *ListAgentSpacesResponseBodyAgentSpaces {
 	s.SlsProject = &v
 	return s
@@ -281,7 +296,7 @@ func (s *ListAgentSpacesResponseBodyAgentSpaces) Validate() error {
 }
 
 type ListAgentSpacesResponseBodyAgentSpacesMseNamespace struct {
-	// The attach method for the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that an existing namespace is selected and attached when the AgentSpace is created.
+	// The binding method of the MSE namespace. AutoCreated indicates that the namespace is automatically created by AgentLoop. UserSelected indicates that an existing namespace is selected and bound during the creation of the AgentSpace.
 	//
 	// example:
 	//

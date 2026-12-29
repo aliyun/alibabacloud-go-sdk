@@ -42,9 +42,9 @@ type GetDatasetResponseBody struct {
 	//
 	// sop-agent
 	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
-	// 复制自数据广场时的开源许可证与来源归属快照信息。
+	// The snapshot information of the open-source license and source attribution when copied from the data marketplace.
 	Attribution *GetDatasetResponseBodyAttribution `json:"attribution,omitempty" xml:"attribution,omitempty" type:"Struct"`
-	// The time when the resource was created in RFC 3339 format.
+	// The time when the resource was created, in RFC 3339 format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -86,7 +86,7 @@ type GetDatasetResponseBody struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ type GetDatasetResponseBody struct {
 	//
 	// 7
 	TtlDays *int32 `json:"ttlDays,omitempty" xml:"ttlDays,omitempty"`
-	// The time when the resource was last updated in RFC 3339 format.
+	// The time when the resource was last updated, in RFC 3339 format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -264,42 +264,62 @@ func (s *GetDatasetResponseBody) Validate() error {
 }
 
 type GetDatasetResponseBodyAttribution struct {
+	// The author or publisher of the dataset.
+	//
 	// example:
 	//
 	// Datacurve AI
 	Author *string `json:"author,omitempty" xml:"author,omitempty"`
+	// The ID of the source entry in the data marketplace.
+	//
 	// example:
 	//
 	// deepswe
 	CatalogId *string `json:"catalogId,omitempty" xml:"catalogId,omitempty"`
+	// The SPDX identifier of the open-source license.
+	//
 	// example:
 	//
 	// Apache-2.0
 	License *string `json:"license,omitempty" xml:"license,omitempty"`
+	// The full text of the open-source license.
+	//
 	// example:
 	//
 	// Apache License, Version 2.0
 	LicenseText *string `json:"licenseText,omitempty" xml:"licenseText,omitempty"`
+	// The name of the source dataset.
+	//
 	// example:
 	//
 	// DeepSWE
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The content of the open-source attribution notice.
+	//
 	// example:
 	//
 	// DeepSWE by Datacurve AI, licensed under Apache-2.0
 	Notice *string `json:"notice,omitempty" xml:"notice,omitempty"`
+	// The version identifier of the source dataset.
+	//
 	// example:
 	//
 	// 2026-12-21
 	ReleaseId *string `json:"releaseId,omitempty" xml:"releaseId,omitempty"`
+	// The SHA-256 checksum of the source data package.
+	//
 	// example:
 	//
 	// 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 	Sha256 *string `json:"sha256,omitempty" xml:"sha256,omitempty"`
+	// The URL of the upstream open-source repository.
+	//
 	// example:
 	//
 	// https://github.com/datacurve-ai/deep-swe
 	SourceUrl *string `json:"sourceUrl,omitempty" xml:"sourceUrl,omitempty"`
+	// The variant identifier of the source dataset.
+	//
 	// example:
 	//
 	// sample-20

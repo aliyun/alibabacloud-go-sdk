@@ -16,10 +16,14 @@ type iCreateLoopieAgentRequest interface {
 }
 
 type CreateLoopieAgentRequest struct {
+	// The description of the agent. The existing description is not updated when you repeatedly create the agent.
+	//
 	// example:
 	//
-	// AgentLoop 全局助手
+	// AgentLoop global assistant
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The business name of the Loopie assistant. This parameter is required. Set this parameter to agentloop_bot.
+	//
 	// example:
 	//
 	// agentloop_bot

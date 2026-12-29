@@ -201,6 +201,10 @@ func (client *Client) CreateAgentSpaceWithContext(ctx context.Context, request *
 		body["mseNamespaceId"] = request.MseNamespaceId
 	}
 
+	if !dara.IsNil(request.ResourceGroupId) {
+		body["resourceGroupId"] = request.ResourceGroupId
+	}
+
 	if !dara.IsNil(request.TrajectoryEmbeddingEnabled) {
 		body["trajectoryEmbeddingEnabled"] = request.TrajectoryEmbeddingEnabled
 	}
@@ -236,13 +240,13 @@ func (client *Client) CreateAgentSpaceWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).
+// Sends a message to a Loopie session and receives responses through Server-Sent Events (SSE).
 //
 // Description:
 //
-// Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
+// Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
 //
-// Sending `create` concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop the generation, set the action to `stop`.
+// Sending concurrent `create` requests in the same session aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop, set the action to `stop`.
 //
 // @param request - CreateChatRequest
 //
@@ -259,13 +263,13 @@ func (client *Client) CreateChatWithSSECtx(ctx context.Context, request *CreateC
 
 // Summary:
 //
-// Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).
+// Sends a message to a Loopie session and receives responses through Server-Sent Events (SSE).
 //
 // Description:
 //
-// Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
+// Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
 //
-// Sending `create` concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop the generation, set the action to `stop`.
+// Sending concurrent `create` requests in the same session aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop, set the action to `stop`.
 //
 // @param request - CreateChatRequest
 //
@@ -1094,11 +1098,11 @@ func (client *Client) CreateGymWithContext(ctx context.Context, agentSpace *stri
 
 // Summary:
 //
-// 为当前主账号创建 Loopie 智能体。
+// Creates a Loopie agent for the current Alibaba Cloud account.
 //
 // Description:
 //
-// 首次使用全局助手前调用一次，将 `name` 设为 `agentloop_bot`。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 `GetLoopieAgent` 查询，或调用 `CreateLoopieThread` 创建会话。
+// Call this operation once before using the global assistant for the first time, and set name to agentloop_bot. Repeatedly creating an agent with the same name under the same Alibaba Cloud account returns a success response and retains the existing configurations. After creation, you can call GetLoopieAgent to query the agent or call CreateLoopieThread to create a session.
 //
 // @param request - CreateLoopieAgentRequest
 //
@@ -1149,11 +1153,11 @@ func (client *Client) CreateLoopieAgentWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.
+// Requests temporary upload credentials to directly upload files to the Loopie artifact directory.
 //
 // Description:
 //
-// Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.
+// Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format, and ensure that the file field is placed at the end. The form key is the dir concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.
 //
 // @param request - CreateLoopieArtifactUploadTokenRequest
 //
@@ -1204,11 +1208,11 @@ func (client *Client) CreateLoopieArtifactUploadTokenWithContext(ctx context.Con
 
 // Summary:
 //
-// Creates a Loopie session and returns the session ID for sending messages and querying history.
+// Creates a Loopie session and returns the session ID used to send messages and query history.
 //
 // Description:
 //
-// Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.
+// Before using this operation for the first time, call `CreateLoopieAgent` to initialize `agentloop_bot`. In `attributes`, `agentspace`, `entry_type` (fixed to `global_assistant`), and `business_region` are required. Save the returned `threadId` and reuse it in subsequent conversations. Repeated calls create multiple sessions.
 //
 // @param request - CreateLoopieThreadRequest
 //
@@ -2508,7 +2512,7 @@ func (client *Client) ExecuteQueryWithContext(ctx context.Context, agentSpace *s
 
 // Summary:
 //
-// Queries the AgentSpace.
+// Queries an AgentSpace.
 //
 // @param request - GetAgentSpaceRequest
 //
@@ -2690,7 +2694,7 @@ func (client *Client) GetContextStoreAPIKeyWithContext(ctx context.Context, agen
 //
 // Description:
 //
-// If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.
+// If no version is specified, this operation queries the current dataset. If a created version number is provided, it queries the corresponding historical version. You can obtain the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.
 //
 // @param request - GetDatasetRequest
 //
@@ -3158,11 +3162,11 @@ func (client *Client) GetLoopieArtifactDownloadUrlWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the title, status, and context of a Loopie session by session ID.
+// Queries the title, status, and context of a Loopie thread based on the thread ID.
 //
 // Description:
 //
-// Obtain the `threadId` through `CreateLoopieThread` or `ListLoopieThreads`. To read historical messages, call `GetLoopieThreadData`.
+// Obtain the threadId from CreateLoopieThread or ListLoopieThreads. To read historical messages, call GetLoopieThreadData.
 //
 // @param request - GetLoopieThreadRequest
 //
@@ -3207,7 +3211,7 @@ func (client *Client) GetLoopieThreadWithContext(ctx context.Context, name *stri
 //
 // Description:
 //
-// Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\\"s historical message may start with the `<entry_context>...</entry_context>` system context tag, which can be stripped during display as needed.
+// Use the `threadId` returned by `CreateLoopieThread` or `ListLoopieThreads`. Omit `nextToken` in the first request. If a non-empty `nextToken` is returned, use it to query the next page of the same session. The structure of a single message is consistent with the `CreateChat` response. The text of a user\\"s historical message may start with the `<entry_context>...</entry_context>` system context tag, which can be stripped during display as needed.
 //
 // @param request - GetLoopieThreadDataRequest
 //
@@ -3677,6 +3681,10 @@ func (client *Client) ListAgentSpacesWithContext(ctx context.Context, tmpReq *Li
 
 	if !dara.IsNil(request.RegionId) {
 		query["regionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceGroupId) {
+		query["resourceGroupId"] = request.ResourceGroupId
 	}
 
 	if !dara.IsNil(request.TagShrink) {
@@ -4420,11 +4428,11 @@ func (client *Client) ListGymsWithContext(ctx context.Context, agentSpace *strin
 
 // Summary:
 //
-// Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.
+// Queries the Loopie artifact files and subdirectory in a specified folder by using paging.
 //
 // Description:
 //
-// The session artifact folder uses `threads/{threadId}/`, and the upload folder uses `upload/` (replace the placeholder with the actual session ID). The path must not contain `..`, backslashes, or control characters. When downloading a file, pass the returned file `path` to `GetLoopieArtifactDownloadUrl`.
+// The session artifact directory uses `threads/{threadId}/`, and the upload directory uses `upload/` (replace the placeholder with the actual session ID). The path must not contain `..`, backslashes, or control characters. When downloading a file, pass the returned file `path` to `GetLoopieArtifactDownloadUrl`.
 //
 // @param request - ListLoopieArtifactsRequest
 //
@@ -4479,11 +4487,11 @@ func (client *Client) ListLoopieArtifactsWithContext(ctx context.Context, name *
 
 // Summary:
 //
-// Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.
+// Queries the Loopie session list by paging to retrieve information such as session IDs, titles, and statuses.
 //
 // Description:
 //
-// Omit `nextToken` in the first request. If a non-empty `nextToken` is returned, keep the filter conditions unchanged and continue to paginate, even if the `threads` array on the current page is empty. When filtering for global assistant sessions, filter by `attributes.entry_type` being `global_assistant` in the returned items.
+// Omit nextToken in the first request. If a non-empty nextToken is returned, continue pagination with the same filter conditions, even if the threads array on the current page is empty. When filtering for global assistant sessions, filter by attributes.entry_type equal to global_assistant in the returned items.
 //
 // @param request - ListLoopieThreadsRequest
 //

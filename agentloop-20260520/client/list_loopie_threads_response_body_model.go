@@ -138,7 +138,7 @@ func (s *ListLoopieThreadsResponseBody) Validate() error {
 }
 
 type ListLoopieThreadsResponseBodyThreads struct {
-	// The session attributes. For global assistant sessions, the entry_type is global_assistant. The agentspace and business_region attributes represent the business workspace and region, respectively.
+	// The session attributes. For global assistant sessions, the entry_type attribute is global_assistant. The agentspace and business_region attributes indicate the business workspace and region, respectively.
 	//
 	// example:
 	//
@@ -174,13 +174,13 @@ type ListLoopieThreadsResponseBodyThreads struct {
 	//
 	// 2026-12-01T08:05:00Z
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
-	// The project and workspace information associated with the session.
+	// The information about the project and workspace associated with the session.
 	//
 	// example:
 	//
 	// {"project":"demo-project","workspace":"demo-workspace"}
 	Variables *ListLoopieThreadsResponseBodyThreadsVariables `json:"variables,omitempty" xml:"variables,omitempty" type:"Struct"`
-	// The session version number. The server generates this value when creating or updating a session. It may be a 19-digit integer. Read it as a 64-bit signed integer.
+	// The session version number. The server generates this value when creating or updating a session. The value may be a 19-digit integer. Read this value as a 64-bit signed integer.
 	//
 	// example:
 	//

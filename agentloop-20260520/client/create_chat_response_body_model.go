@@ -18,13 +18,13 @@ type iCreateChatResponseBody interface {
 }
 
 type CreateChatResponseBody struct {
-	// The messages contained in the current event. The text may be partial, so you must continue to read subsequent events.
+	// The messages contained in the current event. It may contain only partial text, so you must continue to read subsequent events.
 	//
 	// example:
 	//
-	// [{"role":"assistant","version":"v0.1.0","contents":[{"type":"text","value":"There is a dataset in the current workspace."}]}]
+	// [{"role":"assistant","version":"v0.1.0","contents":[{"type":"text","value":"There is one dataset in the current workspace."}]}]
 	Messages []*CreateChatResponseBodyMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the current request.
 	//
 	// example:
 	//
@@ -99,19 +99,19 @@ type CreateChatResponseBodyMessages struct {
 	//
 	// []
 	Artifacts []map[string]interface{} `json:"artifacts,omitempty" xml:"artifacts,omitempty" type:"Repeated"`
-	// The current call ID.
+	// The ID of the current call.
 	//
 	// example:
 	//
 	// call-abc123
 	CallId *string `json:"callId,omitempty" xml:"callId,omitempty"`
-	// The list of message contents. Read the value field in segments where the type is text to obtain the text.
+	// The list of message contents. Read the value field in the fragment where type is text to obtain the text.
 	//
 	// example:
 	//
-	// [{"type":"text","value":"There is a dataset in the current workspace."}]
+	// [{"type":"text","value":"There is one dataset in the current workspace."}]
 	Contents []map[string]interface{} `json:"contents,omitempty" xml:"contents,omitempty" type:"Repeated"`
-	// The supplementary description of the message. This field may not be returned.
+	// The supplementary description of the message, which may not be returned.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type CreateChatResponseBodyMessages struct {
 	//
 	// [{"type":"task_finished","payload":{"success":true}}]
 	Events []map[string]interface{} `json:"events,omitempty" xml:"events,omitempty" type:"Repeated"`
-	// The parent call ID.
+	// The ID of the parent call.
 	//
 	// example:
 	//
@@ -135,13 +135,13 @@ type CreateChatResponseBodyMessages struct {
 	//
 	// assistant
 	Role *string `json:"role,omitempty" xml:"role,omitempty"`
-	// The legacy message sequence number. This field may not be returned. Process messages in the order they arrive.
+	// The legacy message sequence number, which may not be returned. Process messages in the order they arrive.
 	//
 	// example:
 	//
 	// 1
 	Seq *int32 `json:"seq,omitempty" xml:"seq,omitempty"`
-	// The message timestamp as a string in nanoseconds.
+	// The message timestamp, represented as a string in nanoseconds.
 	//
 	// example:
 	//
@@ -153,7 +153,7 @@ type CreateChatResponseBodyMessages struct {
 	//
 	// []
 	Tools []map[string]interface{} `json:"tools,omitempty" xml:"tools,omitempty" type:"Repeated"`
-	// The message type. This field may not be returned. Determine the content type based on the type field in contents.
+	// The message type, which may not be returned. Determine the content type based on the type field in contents.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type CreateLoopieThreadResponseBody struct {
 	//
 	// A1B2C3D4-1234-5678-90AB-CDEF12345678
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The ID of the new session. Pass this value when you call CreateChat to send messages.
+	// The ID of the new session. Pass this value when you call CreateChat to send a message.
 	//
 	// example:
 	//

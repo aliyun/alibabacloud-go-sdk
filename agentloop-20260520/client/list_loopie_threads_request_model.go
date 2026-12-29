@@ -46,7 +46,7 @@ type ListLoopieThreadsRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token. Omit this parameter in the first query. In subsequent queries, pass the nextToken value from the previous response and keep the filter conditions unchanged.
+	// The pagination token. Omit this parameter in the first query. For subsequent queries, pass the nextToken value from the previous response and keep the filter conditions unchanged.
 	//
 	// example:
 	//

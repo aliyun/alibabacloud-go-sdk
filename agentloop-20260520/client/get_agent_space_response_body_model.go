@@ -25,6 +25,8 @@ type iGetAgentSpaceResponseBody interface {
 	GetRegionId() *string
 	SetRequestId(v string) *GetAgentSpaceResponseBody
 	GetRequestId() *string
+	SetResourceGroupId(v string) *GetAgentSpaceResponseBody
+	GetResourceGroupId() *string
 	SetSlsProject(v string) *GetAgentSpaceResponseBody
 	GetSlsProject() *string
 	SetTags(v []*GetAgentSpaceResponseBodyTags) *GetAgentSpaceResponseBody
@@ -80,6 +82,12 @@ type GetAgentSpaceResponseBody struct {
 	//
 	// D0173835-9E0F-508F-8BFA-9F556E59C302
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// The ID of the resource group.
+	//
+	// example:
+	//
+	// rg-acfmzmhzoaad5oq
+	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
 	// The name of the Simple Log Service project.
 	//
 	// example:
@@ -142,6 +150,10 @@ func (s *GetAgentSpaceResponseBody) GetRequestId() *string {
 	return s.RequestId
 }
 
+func (s *GetAgentSpaceResponseBody) GetResourceGroupId() *string {
+	return s.ResourceGroupId
+}
+
 func (s *GetAgentSpaceResponseBody) GetSlsProject() *string {
 	return s.SlsProject
 }
@@ -194,6 +206,11 @@ func (s *GetAgentSpaceResponseBody) SetRequestId(v string) *GetAgentSpaceRespons
 	return s
 }
 
+func (s *GetAgentSpaceResponseBody) SetResourceGroupId(v string) *GetAgentSpaceResponseBody {
+	s.ResourceGroupId = &v
+	return s
+}
+
 func (s *GetAgentSpaceResponseBody) SetSlsProject(v string) *GetAgentSpaceResponseBody {
 	s.SlsProject = &v
 	return s
@@ -228,7 +245,7 @@ func (s *GetAgentSpaceResponseBody) Validate() error {
 }
 
 type GetAgentSpaceResponseBodyMseNamespace struct {
-	// The attach type of the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that you select and attach an existing namespace when creating the AgentSpace.
+	// The attach type of the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that an existing namespace is selected and attached when the AgentSpace is created.
 	//
 	// example:
 	//

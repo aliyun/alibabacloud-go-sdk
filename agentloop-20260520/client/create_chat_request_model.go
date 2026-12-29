@@ -24,37 +24,37 @@ type iCreateChatRequest interface {
 }
 
 type CreateChatRequest struct {
-	// The action type. Set to create to send a new message (default), reconnect to reconnect to a running conversation, stop to stop generation, or interact to submit interaction results and continue execution.
+	// The operation type. create sends a new message (default), reconnect reconnects to a running conversation, stop stops generation, and interact submits interaction results and continues execution.
 	//
 	// example:
 	//
 	// create
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// **[Deprecated]*	- Use name.
+	// **[Deprecated]*	- Use name instead.
 	//
 	// example:
 	//
 	// agentloop_bot
 	DigitalEmployeeName *string `json:"digitalEmployeeName,omitempty" xml:"digitalEmployeeName,omitempty"`
-	// The messages to be sent in this request. When the action is create, you must pass at least one user text message. For other actions, you do not need to send messages repeatedly.
+	// The messages to be sent in this request. At least one user text message must be provided when the action is create. You do not need to resend messages for other operations.
 	//
 	// example:
 	//
 	// [{"role":"user","contents":[{"type":"text","value":"List the datasets in the current workspace"}]}]
 	Messages []*CreateChatRequestMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
-	// The business name of the Loopie assistant. Currently, set this parameter to agentloop_bot, which must be the same as the name used when creating the conversation.
+	// The business name of the Loopie assistant. Currently, this parameter is fixed to agentloop_bot and must be the same as the name used when creating the session.
 	//
 	// example:
 	//
 	// agentloop_bot
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The conversation ID. Required when using a global assistant.
+	// The session ID. Required when using the global assistant.
 	//
 	// example:
 	//
 	// thread-abc123
 	ThreadId *string `json:"threadId,omitempty" xml:"threadId,omitempty"`
-	// The conversation variables. This parameter can be omitted for regular conversations. The server automatically uses the workspace and region bound to the conversation. If you specify agentspace or region, they must match the conversation. Otherwise, a 403 error is returned. When the action is interact, pass the interaction results serialized as a JSON string through userInteractive.
+	// The conversation variables. This parameter can be omitted for regular conversations. The server automatically uses the workspace and region bound to the session. If you specify agentspace or region, the values must match those of the session. Otherwise, a 403 error is returned. When the action is interact, pass the interaction result serialized as a JSON string by using userInteractive.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type CreateChatRequestMessages struct {
 	//
 	// msg-abc123
 	MessageId *string `json:"messageId,omitempty" xml:"messageId,omitempty"`
-	// The role of the sender. Set this parameter to user when sending a user message.
+	// The role of the sender. Set this parameter to user when sending user messages.
 	//
 	// example:
 	//

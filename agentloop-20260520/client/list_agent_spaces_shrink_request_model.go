@@ -17,6 +17,8 @@ type iListAgentSpacesShrinkRequest interface {
 	GetNextToken() *string
 	SetRegionId(v string) *ListAgentSpacesShrinkRequest
 	GetRegionId() *string
+	SetResourceGroupId(v string) *ListAgentSpacesShrinkRequest
+	GetResourceGroupId() *string
 	SetTagShrink(v string) *ListAgentSpacesShrinkRequest
 	GetTagShrink() *string
 }
@@ -46,7 +48,13 @@ type ListAgentSpacesShrinkRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// Filters only active AgentSpaces in the current region. Multiple conditions are combined with AND, and keys must be unique. Omitting the value matches the existence of the key, and an empty character string is an exact match for an empty value. An empty array is equivalent to not using label filtering and retains the original cross-region resources.
+	// The resource group ID.
+	//
+	// example:
+	//
+	// rg-aek6mczl453i6ny
+	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
+	// Filters only active AgentSpaces in the current region. Multiple conditions are combined with the AND operator, and keys cannot be repeated. If the value is omitted, the filter matches the existence of the key. An empty character string is an exact match for an empty value. An empty array is equivalent to not using tag filtering and retains the original cross-region resources.
 	//
 	// example:
 	//
@@ -78,6 +86,10 @@ func (s *ListAgentSpacesShrinkRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *ListAgentSpacesShrinkRequest) GetResourceGroupId() *string {
+	return s.ResourceGroupId
+}
+
 func (s *ListAgentSpacesShrinkRequest) GetTagShrink() *string {
 	return s.TagShrink
 }
@@ -99,6 +111,11 @@ func (s *ListAgentSpacesShrinkRequest) SetNextToken(v string) *ListAgentSpacesSh
 
 func (s *ListAgentSpacesShrinkRequest) SetRegionId(v string) *ListAgentSpacesShrinkRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *ListAgentSpacesShrinkRequest) SetResourceGroupId(v string) *ListAgentSpacesShrinkRequest {
+	s.ResourceGroupId = &v
 	return s
 }
 

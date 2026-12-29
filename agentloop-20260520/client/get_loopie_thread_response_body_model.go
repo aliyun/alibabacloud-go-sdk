@@ -30,13 +30,13 @@ type iGetLoopieThreadResponseBody interface {
 }
 
 type GetLoopieThreadResponseBody struct {
-	// The session attributes. For a global assistant session, the entry_type is global_assistant. The agentspace and business_region represent the business space and region, respectively.
+	// The thread attributes. For a global assistant thread, the entry_type is global_assistant. The agentspace and business_region fields represent the business workspace and region, respectively.
 	//
 	// example:
 	//
 	// {"agentspace":"demo-space","entry_type":"global_assistant","business_region":"cn-beijing"}
 	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
-	// The time when the session was created.
+	// The time when the thread was created.
 	//
 	// example:
 	//
@@ -48,37 +48,37 @@ type GetLoopieThreadResponseBody struct {
 	//
 	// 7B6B5D4C-3F28-4AE2-9BCF-98B4A7A3C211
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The session status, such as active or archived. The status of a completed session may be archived. This field can be empty if it is not set.
+	// The thread status, such as active or archived. The status of a thread with completed conversations may be archived. If the status is not set, this field may be empty.
 	//
 	// example:
 	//
 	// active
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The session ID.
+	// The thread ID.
 	//
 	// example:
 	//
 	// thread-abc123
 	ThreadId *string `json:"threadId,omitempty" xml:"threadId,omitempty"`
-	// The session title.
+	// The thread title.
 	//
 	// example:
 	//
 	// Query dataset
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The time when the session was last updated.
+	// The time when the thread was last updated.
 	//
 	// example:
 	//
 	// 2026-12-01T08:05:00Z
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
-	// The project and workspace information associated with the session.
+	// The project and workspace information associated with the thread.
 	//
 	// example:
 	//
 	// {"project":"demo-project","workspace":"demo-workspace"}
 	Variables *GetLoopieThreadResponseBodyVariables `json:"variables,omitempty" xml:"variables,omitempty" type:"Struct"`
-	// The session version number. The server generates this value when a session is created or updated. It may be a 19-digit integer. Read this value as a 64-bit signed integer.
+	// The thread version number. The server generates this value when a thread is created or updated. The value may be a 19-digit integer. Read this value as a 64-bit signed integer.
 	//
 	// example:
 	//

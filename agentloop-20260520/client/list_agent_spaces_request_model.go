@@ -17,6 +17,8 @@ type iListAgentSpacesRequest interface {
 	GetNextToken() *string
 	SetRegionId(v string) *ListAgentSpacesRequest
 	GetRegionId() *string
+	SetResourceGroupId(v string) *ListAgentSpacesRequest
+	GetResourceGroupId() *string
 	SetTag(v []*ListAgentSpacesRequestTag) *ListAgentSpacesRequest
 	GetTag() []*ListAgentSpacesRequestTag
 }
@@ -46,7 +48,13 @@ type ListAgentSpacesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// Filters only active AgentSpaces in the current region. Multiple conditions are combined with AND, and keys must be unique. Omitting the value matches the existence of the key, and an empty character string is an exact match for an empty value. An empty array is equivalent to not using label filtering and retains the original cross-region resources.
+	// The resource group ID.
+	//
+	// example:
+	//
+	// rg-aek6mczl453i6ny
+	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
+	// Filters only active AgentSpaces in the current region. Multiple conditions are combined with the AND operator, and keys cannot be repeated. If the value is omitted, the filter matches the existence of the key. An empty character string is an exact match for an empty value. An empty array is equivalent to not using tag filtering and retains the original cross-region resources.
 	//
 	// example:
 	//
@@ -78,6 +86,10 @@ func (s *ListAgentSpacesRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *ListAgentSpacesRequest) GetResourceGroupId() *string {
+	return s.ResourceGroupId
+}
+
 func (s *ListAgentSpacesRequest) GetTag() []*ListAgentSpacesRequestTag {
 	return s.Tag
 }
@@ -99,6 +111,11 @@ func (s *ListAgentSpacesRequest) SetNextToken(v string) *ListAgentSpacesRequest 
 
 func (s *ListAgentSpacesRequest) SetRegionId(v string) *ListAgentSpacesRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *ListAgentSpacesRequest) SetResourceGroupId(v string) *ListAgentSpacesRequest {
+	s.ResourceGroupId = &v
 	return s
 }
 
