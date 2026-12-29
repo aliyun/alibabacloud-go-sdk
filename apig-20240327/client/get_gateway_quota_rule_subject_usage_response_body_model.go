@@ -100,7 +100,7 @@ func (s *GetGatewayQuotaRuleSubjectUsageResponseBody) Validate() error {
 }
 
 type GetGatewayQuotaRuleSubjectUsageResponseBodyData struct {
-	// The total number of cached tokens consumed.
+	// The total cached token consumption.
 	//
 	// example:
 	//
@@ -112,13 +112,13 @@ type GetGatewayQuotaRuleSubjectUsageResponseBodyData struct {
 	//
 	// 20.5
 	CachedAmountDecimal *float64 `json:"cachedAmountDecimal,omitempty" xml:"cachedAmountDecimal,omitempty"`
-	// The paginated consumption details.
+	// The pagination of consumption details.
 	//
 	// example:
 	//
 	// {"totalSize":100}
 	Details *GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetails `json:"details,omitempty" xml:"details,omitempty" type:"Struct"`
-	// The total number of input tokens consumed.
+	// The total input token consumption.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type GetGatewayQuotaRuleSubjectUsageResponseBodyData struct {
 	//
 	// 300.5
 	InputAmountDecimal *float64 `json:"inputAmountDecimal,omitempty" xml:"inputAmountDecimal,omitempty"`
-	// The total number of output tokens consumed.
+	// The total output token consumption.
 	//
 	// example:
 	//
@@ -142,19 +142,21 @@ type GetGatewayQuotaRuleSubjectUsageResponseBodyData struct {
 	//
 	// 180.5
 	OutputAmountDecimal *float64 `json:"outputAmountDecimal,omitempty" xml:"outputAmountDecimal,omitempty"`
-	// Indicates whether the quota is exceeded.
+	// Specifies whether the limit is exceeded.
 	//
 	// example:
 	//
 	// false
 	OverLimit *bool `json:"overLimit,omitempty" xml:"overLimit,omitempty"`
-	// The quota dimension. Valid values: token or credit.
+	// The current bound period credit usage and one-time top-up conditions. This field is not returned for token rules.
+	PeriodCredit *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit `json:"periodCredit,omitempty" xml:"periodCredit,omitempty" type:"Struct"`
+	// The quota dimension. Valid values: token and credit.
 	//
 	// example:
 	//
 	// token
 	QuotaDimension *string `json:"quotaDimension,omitempty" xml:"quotaDimension,omitempty"`
-	// The subject type. Valid values: consumer or consumer_group.
+	// The subject type. Valid values: consumer and consumer_group.
 	//
 	// example:
 	//
@@ -220,6 +222,10 @@ func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyData) GetOverLimit() *bool {
 	return s.OverLimit
 }
 
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyData) GetPeriodCredit() *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit {
+	return s.PeriodCredit
+}
+
 func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyData) GetQuotaDimension() *string {
 	return s.QuotaDimension
 }
@@ -280,6 +286,11 @@ func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyData) SetOverLimit(v bool) *
 	return s
 }
 
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyData) SetPeriodCredit(v *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) *GetGatewayQuotaRuleSubjectUsageResponseBodyData {
+	s.PeriodCredit = v
+	return s
+}
+
 func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyData) SetQuotaDimension(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyData {
 	s.QuotaDimension = &v
 	return s
@@ -311,6 +322,11 @@ func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyData) Validate() error {
 			return err
 		}
 	}
+	if s.PeriodCredit != nil {
+		if err := s.PeriodCredit.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -319,7 +335,7 @@ type GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetails struct {
 	//
 	// example:
 	//
-	// [{"model":"qwen-plus",\"usedAmount\":210}]
+	// [{"model":"qwen-plus","usedAmount":210}]
 	Items []*GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
 	// The current page number.
 	//
@@ -327,7 +343,7 @@ type GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetails struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The current page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -399,7 +415,7 @@ func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetails) Validate() erro
 }
 
 type GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems struct {
-	// The number of cached tokens consumed.
+	// The cached token consumption.
 	//
 	// example:
 	//
@@ -417,7 +433,7 @@ type GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems struct {
 	//
 	// consumer-a
 	Consumer *string `json:"consumer,omitempty" xml:"consumer,omitempty"`
-	// The number of input tokens consumed.
+	// The input token consumption.
 	//
 	// example:
 	//
@@ -435,25 +451,25 @@ type GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems struct {
 	//
 	// qwen-plus
 	Model *string `json:"model,omitempty" xml:"model,omitempty"`
-	// The ID of the executed model card.
+	// The ID of the model card that is actually executed.
 	//
 	// example:
 	//
 	// msc-d00000000000000000000
 	ModelCardId *string `json:"modelCardId,omitempty" xml:"modelCardId,omitempty"`
-	// The ID of the model source at execution. This field is empty for legacy records.
+	// The ID of the model source during execution. This field is empty for legacy records.
 	//
 	// example:
 	//
 	// ms-d00000000000000000000
 	ModelSourceId *string `json:"modelSourceId,omitempty" xml:"modelSourceId,omitempty"`
-	// The snapshot of the model source name at execution.
+	// The snapshot of the model source name during execution.
 	//
 	// example:
 	//
 	// Model Studio model source
 	ModelSourceName *string `json:"modelSourceName,omitempty" xml:"modelSourceName,omitempty"`
-	// The number of output tokens consumed.
+	// The output token consumption.
 	//
 	// example:
 	//
@@ -471,7 +487,7 @@ type GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems struct {
 	//
 	// req-123456
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The ID of the executed service.
+	// The ID of the service that is actually executed.
 	//
 	// example:
 	//
@@ -650,5 +666,412 @@ func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems) SetUsedAmo
 }
 
 func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit struct {
+	// The sum of the remaining base quota and the remaining top-up package quota for this rule, in credits. This field is not returned when the value cannot be confirmed. A missing field does not indicate 0.
+	//
+	// example:
+	//
+	// 11.6
+	Available *string `json:"available,omitempty" xml:"available,omitempty"`
+	// The base quota and its usage for the current period, excluding the usage covered by the top-up package.
+	Base *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase `json:"base,omitempty" xml:"base,omitempty" type:"Struct"`
+	// Indicates whether the current gateway and binding are eligible for a top-up.
+	//
+	// example:
+	//
+	// true
+	CanRecharge *bool `json:"canRecharge,omitempty" xml:"canRecharge,omitempty"`
+	// The configuration and usage of the top-up package for the current period. This field is not returned if there is no active package.
+	Package *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage `json:"package,omitempty" xml:"package,omitempty" type:"Struct"`
+	// Indicates whether the current top-up package has an accepted top-up operation that is not yet confirmed and delivered.
+	//
+	// example:
+	//
+	// false
+	PendingRecharge *bool `json:"pendingRecharge,omitempty" xml:"pendingRecharge,omitempty"`
+	// The period type. Valid values: day, week, and month.
+	//
+	// example:
+	//
+	// day
+	PeriodType *string `json:"periodType,omitempty" xml:"periodType,omitempty"`
+	// The validation value that identifies the current binding and metering period. Pass this value as-is in the top-up request to lock the top-up target.
+	//
+	// example:
+	//
+	// opaque-window-context
+	RechargeContext *string `json:"rechargeContext,omitempty" xml:"rechargeContext,omitempty"`
+	// The time zone used by the rule.
+	//
+	// example:
+	//
+	// UTC+8
+	Timezone *string `json:"timezone,omitempty" xml:"timezone,omitempty"`
+	// The total amount of credits actually consumed in the current period, including the usage and overage covered by the base quota and the top-up package.
+	//
+	// example:
+	//
+	// 88.4
+	TotalUsed *string `json:"totalUsed,omitempty" xml:"totalUsed,omitempty"`
+	// The usage status. If the usage data is abnormal, such as a format error, Invalid is returned. In this case, available is not returned, and canRecharge is false. This field is not returned when the usage is normal.
+	//
+	// example:
+	//
+	// Invalid
+	UsageStatus *string `json:"usageStatus,omitempty" xml:"usageStatus,omitempty"`
+	// The period alignment method. Valid values: calendar for natural periods and epoch for custom periods.
+	//
+	// example:
+	//
+	// calendar
+	WindowAlignment *string `json:"windowAlignment,omitempty" xml:"windowAlignment,omitempty"`
+	// The end time of the metering period. The value is a UNIX timestamp in seconds. The top-up package expires at this time.
+	//
+	// example:
+	//
+	// 1797350400
+	WindowEnd *int64 `json:"windowEnd,omitempty" xml:"windowEnd,omitempty"`
+	// The start time of the metering period. The value is a UNIX timestamp in seconds.
+	//
+	// example:
+	//
+	// 1797264000
+	WindowStart *int64 `json:"windowStart,omitempty" xml:"windowStart,omitempty"`
+}
+
+func (s GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) GoString() string {
+	return s.String()
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) GetAvailable() *string {
+	return s.Available
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) GetBase() *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase {
+	return s.Base
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) GetCanRecharge() *bool {
+	return s.CanRecharge
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) GetPackage() *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage {
+	return s.Package
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) GetPendingRecharge() *bool {
+	return s.PendingRecharge
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) GetPeriodType() *string {
+	return s.PeriodType
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) GetRechargeContext() *string {
+	return s.RechargeContext
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) GetTimezone() *string {
+	return s.Timezone
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) GetTotalUsed() *string {
+	return s.TotalUsed
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) GetUsageStatus() *string {
+	return s.UsageStatus
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) GetWindowAlignment() *string {
+	return s.WindowAlignment
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) GetWindowEnd() *int64 {
+	return s.WindowEnd
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) GetWindowStart() *int64 {
+	return s.WindowStart
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) SetAvailable(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit {
+	s.Available = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) SetBase(v *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit {
+	s.Base = v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) SetCanRecharge(v bool) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit {
+	s.CanRecharge = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) SetPackage(v *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit {
+	s.Package = v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) SetPendingRecharge(v bool) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit {
+	s.PendingRecharge = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) SetPeriodType(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit {
+	s.PeriodType = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) SetRechargeContext(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit {
+	s.RechargeContext = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) SetTimezone(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit {
+	s.Timezone = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) SetTotalUsed(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit {
+	s.TotalUsed = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) SetUsageStatus(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit {
+	s.UsageStatus = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) SetWindowAlignment(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit {
+	s.WindowAlignment = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) SetWindowEnd(v int64) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit {
+	s.WindowEnd = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) SetWindowStart(v int64) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit {
+	s.WindowStart = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit) Validate() error {
+	if s.Base != nil {
+		if err := s.Base.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Package != nil {
+		if err := s.Package.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase struct {
+	// The amount by which the base usage exceeds the base quota, in credits. The value is 0 if there is no overage.
+	//
+	// example:
+	//
+	// 0
+	Overage *string `json:"overage,omitempty" xml:"overage,omitempty"`
+	// The base quota configured for the period rule, in credits, excluding the top-up package quota.
+	//
+	// example:
+	//
+	// 50
+	Quota *string `json:"quota,omitempty" xml:"quota,omitempty"`
+	// The remaining amount of the base quota, in credits. The value is 0 if the quota is exhausted or exceeded.
+	//
+	// example:
+	//
+	// 0
+	Remaining *string `json:"remaining,omitempty" xml:"remaining,omitempty"`
+	// The actual credit usage covered by the base quota in the current period, including the overage of the base quota.
+	//
+	// example:
+	//
+	// 50
+	Used *string `json:"used,omitempty" xml:"used,omitempty"`
+}
+
+func (s GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase) GoString() string {
+	return s.String()
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase) GetOverage() *string {
+	return s.Overage
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase) GetQuota() *string {
+	return s.Quota
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase) GetRemaining() *string {
+	return s.Remaining
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase) GetUsed() *string {
+	return s.Used
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase) SetOverage(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase {
+	s.Overage = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase) SetQuota(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase {
+	s.Quota = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase) SetRemaining(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase {
+	s.Remaining = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase) SetUsed(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase {
+	s.Used = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage struct {
+	// The cumulative configured quota accepted for the top-up package, which may include top-ups that are not yet confirmed and delivered.
+	//
+	// example:
+	//
+	// 70
+	ConfiguredQuota *string `json:"configuredQuota,omitempty" xml:"configuredQuota,omitempty"`
+	// The amount by which the top-up package usage exceeds the confirmed quota, in credits. The value is 0 if there is no overage.
+	//
+	// example:
+	//
+	// 0
+	Overage *string `json:"overage,omitempty" xml:"overage,omitempty"`
+	// The confirmed and delivered quota of the top-up package, in credits. If a subsequent top-up is pending confirmation, the previously confirmed quota is displayed. This field may not be returned if the initial top-up or reset is not yet confirmed.
+	//
+	// example:
+	//
+	// 50
+	Quota *string `json:"quota,omitempty" xml:"quota,omitempty"`
+	// The remaining quota of the top-up package, in credits. The value is 0 if the quota is exhausted or exceeded.
+	//
+	// example:
+	//
+	// 11.6
+	Remaining *string `json:"remaining,omitempty" xml:"remaining,omitempty"`
+	// The start time of the top-up package. The value is a UNIX timestamp in seconds. It is recorded during the initial top-up, remains unchanged for subsequent top-ups, and is updated to the reset time when a reset and period switch occur.
+	//
+	// example:
+	//
+	// 1797314400
+	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	// The delivery status of the top-up package configuration. Valid values: Pending (to be delivered), Unknown (result to be verified), and Effective (confirmed and delivered).
+	//
+	// example:
+	//
+	// Pending
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The actual credit usage covered by the top-up package in the current period, including the amount that exceeds the top-up package quota.
+	//
+	// example:
+	//
+	// 38.4
+	Used *string `json:"used,omitempty" xml:"used,omitempty"`
+}
+
+func (s GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) GoString() string {
+	return s.String()
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) GetConfiguredQuota() *string {
+	return s.ConfiguredQuota
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) GetOverage() *string {
+	return s.Overage
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) GetQuota() *string {
+	return s.Quota
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) GetRemaining() *string {
+	return s.Remaining
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) GetStartTime() *int64 {
+	return s.StartTime
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) GetStatus() *string {
+	return s.Status
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) GetUsed() *string {
+	return s.Used
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) SetConfiguredQuota(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage {
+	s.ConfiguredQuota = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) SetOverage(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage {
+	s.Overage = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) SetQuota(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage {
+	s.Quota = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) SetRemaining(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage {
+	s.Remaining = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) SetStartTime(v int64) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage {
+	s.StartTime = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) SetStatus(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage {
+	s.Status = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) SetUsed(v string) *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage {
+	s.Used = &v
+	return s
+}
+
+func (s *GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage) Validate() error {
 	return dara.Validate(s)
 }

@@ -51,6 +51,8 @@ type iHttpApiDeployConfig interface {
 	GetSubDomains() []*HttpApiDeployConfigSubDomains
 	SetSystemModelTiers(v []*string) *HttpApiDeployConfig
 	GetSystemModelTiers() []*string
+	SetTaskDifficultyRouting(v *TaskDifficultyRouting) *HttpApiDeployConfig
+	GetTaskDifficultyRouting() *TaskDifficultyRouting
 	SetTaskScenarioRouting(v *TaskScenarioRouting) *HttpApiDeployConfig
 	GetTaskScenarioRouting() *TaskScenarioRouting
 }
@@ -62,7 +64,7 @@ type HttpApiDeployConfig struct {
 	//
 	// TaskScenario
 	AiAutoRouterSubtype *string `json:"aiAutoRouterSubtype,omitempty" xml:"aiAutoRouterSubtype,omitempty"`
-	// Specifies whether to automatically deploy.
+	// Specifies whether to deploy automatically.
 	//
 	// example:
 	//
@@ -78,9 +80,9 @@ type HttpApiDeployConfig struct {
 	BuiltinRouteNames []*string `json:"builtinRouteNames,omitempty" xml:"builtinRouteNames,omitempty" type:"Repeated"`
 	// The list of custom domain IDs.
 	CustomDomainIds []*string `json:"customDomainIds,omitempty" xml:"customDomainIds,omitempty" type:"Repeated"`
-	// The list of custom domain information.
+	// The list of custom domain content.
 	CustomDomainInfos []*HttpApiDeployConfigCustomDomainInfos `json:"customDomainInfos,omitempty" xml:"customDomainInfos,omitempty" type:"Repeated"`
-	// The fixed dynamic forwarding and ExtProc combination. For REST APIs, submit in the deployConfigs of the operation. For ModelAPIs, submit in the deployConfigs of the API. When creating either, you must submit both gatewayId and dfpConfig.serviceId in the same configuration item. The server verifies that the gateway and service belong to the same entity and determines the default environment and backend. GetHttpApiOperation, ListHttpApiOperations, GetHttpApi, and ListHttpApis return the entire object only when the corresponding resource is precisely mounted with the current gateway-bound plugin. This field is not supported for API-level configurations of standard HTTP APIs.
+	// The combination of fixed dynamic forwarding and ExtProc. For REST APIs, this is submitted in the deployConfigs of the operation. For ModelAPIs, this is submitted in the deployConfigs of the API. When creating either, both gatewayId and dfpConfig.serviceId must be submitted in the same configuration item. The server verifies that the gateway and service belong to the same entity and determines the default environment and backend. GetHttpApiOperation, ListHttpApiOperations, GetHttpApi, and ListHttpApis return the entire object only when the corresponding resource is precisely mounted with the plugin bound to the current gateway. API-level configurations for standard HTTP APIs do not support this field.
 	DfpConfig *HttpApiDeployConfigDfpConfig `json:"dfpConfig,omitempty" xml:"dfpConfig,omitempty" type:"Struct"`
 	// Specifies whether to enable gateway system models. This takes effect only when the publish scenario is AiAutoRouter. Default value: false. This field is used for backward compatibility with older clients. If systemModelTiers is not submitted, true indicates that all three tiers of system models are enabled, and false indicates that none are enabled.
 	//
@@ -124,7 +126,7 @@ type HttpApiDeployConfig struct {
 	Mock *HttpApiMockContract `json:"mock,omitempty" xml:"mock,omitempty"`
 	// The list of policy configurations.
 	PolicyConfigs []*HttpApiPolicyConfigs `json:"policyConfigs,omitempty" xml:"policyConfigs,omitempty" type:"Repeated"`
-	// The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates a single prefix route for the API. This field is not returned for non-REST APIs.
+	// The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates single-prefix routing for the API. This field is not returned for non-REST APIs.
 	//
 	// example:
 	//
@@ -139,13 +141,15 @@ type HttpApiDeployConfig struct {
 	ServiceConfigs []*HttpApiDeployConfigServiceConfigs `json:"serviceConfigs,omitempty" xml:"serviceConfigs,omitempty" type:"Repeated"`
 	// The list of subdomains.
 	SubDomains []*HttpApiDeployConfigSubDomains `json:"subDomains,omitempty" xml:"subDomains,omitempty" type:"Repeated"`
-	// The explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.
+	// The collection of explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.
 	//
 	// example:
 	//
 	// ["economy","standard","premium"]
 	SystemModelTiers []*string `json:"systemModelTiers,omitempty" xml:"systemModelTiers,omitempty" type:"Repeated"`
-	// The task scenario routing configuration. Includes up to 10 customer categories and one required fallback model.
+	// The three-tier target configuration by task difficulty. This applies only to dedicated instances that support this capability and have only Chat enabled. If the entire item is omitted during an update, the original configuration is retained.
+	TaskDifficultyRouting *TaskDifficultyRouting `json:"taskDifficultyRouting,omitempty" xml:"taskDifficultyRouting,omitempty"`
+	// The routing configuration by task scenario. This includes up to 10 customer categories and one required fallback model.
 	TaskScenarioRouting *TaskScenarioRouting `json:"taskScenarioRouting,omitempty" xml:"taskScenarioRouting,omitempty"`
 }
 
@@ -239,6 +243,10 @@ func (s *HttpApiDeployConfig) GetSubDomains() []*HttpApiDeployConfigSubDomains {
 
 func (s *HttpApiDeployConfig) GetSystemModelTiers() []*string {
 	return s.SystemModelTiers
+}
+
+func (s *HttpApiDeployConfig) GetTaskDifficultyRouting() *TaskDifficultyRouting {
+	return s.TaskDifficultyRouting
 }
 
 func (s *HttpApiDeployConfig) GetTaskScenarioRouting() *TaskScenarioRouting {
@@ -350,6 +358,11 @@ func (s *HttpApiDeployConfig) SetSystemModelTiers(v []*string) *HttpApiDeployCon
 	return s
 }
 
+func (s *HttpApiDeployConfig) SetTaskDifficultyRouting(v *TaskDifficultyRouting) *HttpApiDeployConfig {
+	s.TaskDifficultyRouting = v
+	return s
+}
+
 func (s *HttpApiDeployConfig) SetTaskScenarioRouting(v *TaskScenarioRouting) *HttpApiDeployConfig {
 	s.TaskScenarioRouting = v
 	return s
@@ -421,6 +434,11 @@ func (s *HttpApiDeployConfig) Validate() error {
 			}
 		}
 	}
+	if s.TaskDifficultyRouting != nil {
+		if err := s.TaskDifficultyRouting.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.TaskScenarioRouting != nil {
 		if err := s.TaskScenarioRouting.Validate(); err != nil {
 			return err
@@ -490,7 +508,7 @@ func (s *HttpApiDeployConfigCustomDomainInfos) Validate() error {
 }
 
 type HttpApiDeployConfigDfpConfig struct {
-	// The imported ExtProc gRPC service ID. Required when creating a REST operation or ModelAPI. Must match the service currently bound to the resource during updates.
+	// The imported ExtProc gRPC service ID. This is required when creating a REST operation or ModelAPI. During an update, it must match the service currently bound to the resource.
 	//
 	// example:
 	//
@@ -580,7 +598,7 @@ func (s *HttpApiDeployConfigEnvDomainInfos) Validate() error {
 }
 
 type HttpApiDeployConfigServiceConfigs struct {
-	// The capability tier for intelligent routing candidates. Specify only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.
+	// The capability tier for intelligent routing candidates. Specify this only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.
 	//
 	// example:
 	//

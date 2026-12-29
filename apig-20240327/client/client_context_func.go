@@ -754,7 +754,11 @@ func (client *Client) BatchUpdateHttpApiOperationWithContext(ctx context.Context
 
 // Summary:
 //
-// Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription period is fixed at one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order is accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance slot is reserved until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+// Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription is fixed for one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order has been accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance lock is retained until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+//
+// Description:
+//
+// Converts a specified pay-as-you-go gateway to a subscription gateway in place. The conversion is fixed for one month and auto-renewal is disabled. A successful response only indicates that the order has been accepted. Payment and fulfillment are completed asynchronously.
 //
 // @param request - ChangeGatewayChargeTypeRequest
 //
@@ -6353,9 +6357,7 @@ func (client *Client) GetGatewayQuotaRuleWithContext(ctx context.Context, gatewa
 //
 // Description:
 //
-// This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19.
-//
-// Before you begin: Make sure that the target gateway has enabled the Simple Log Service (SLS) log delivery feature by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
+// This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before calling this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
 //
 // @param request - GetGatewayQuotaRuleSubjectUsageRequest
 //
@@ -6655,7 +6657,7 @@ func (client *Client) GetHiMarketConsumerCredentialWithContext(ctx context.Conte
 
 // Summary:
 //
-// Retrieves HTTP API information.
+// Retrieves the HTTP API information.
 //
 // Description:
 //
@@ -9699,6 +9701,61 @@ func (client *Client) ListGatewayLoadBalancersWithContext(ctx context.Context, g
 
 // Summary:
 //
+// Queries all operation records of the current add-on package under a gateway quota rule.
+//
+// Description:
+//
+// Paginates results in descending order of operation time and record ID. The current add-on package retains all original operations when the cycle is reset. Original package records are not returned after a natural cycle transition or rebinding. An empty page is returned if no package currently exists.
+//
+// @param request - ListGatewayQuotaRuleSubjectPackageOperationsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListGatewayQuotaRuleSubjectPackageOperationsResponse
+func (client *Client) ListGatewayQuotaRuleSubjectPackageOperationsWithContext(ctx context.Context, gatewayId *string, ruleId *string, subjectId *string, request *ListGatewayQuotaRuleSubjectPackageOperationsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListGatewayQuotaRuleSubjectPackageOperationsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListGatewayQuotaRuleSubjectPackageOperations"),
+		Version:     dara.String("2024-03-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/gateways/" + dara.PercentEncode(dara.StringValue(gatewayId)) + "/quota-rules/" + dara.PercentEncode(dara.StringValue(ruleId)) + "/subjects/" + dara.PercentEncode(dara.StringValue(subjectId)) + "/package-operations"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListGatewayQuotaRuleSubjectPackageOperationsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the FinOps quota rules associated with a gateway.
 //
 // Description:
@@ -10175,7 +10232,7 @@ func (client *Client) ListHiMarketConsumersWithContext(ctx context.Context, requ
 //
 // Description:
 //
-// Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+// Queries the API operations of a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
 //
 // @param request - ListHttpApiOperationsRequest
 //
@@ -10373,7 +10430,7 @@ func (client *Client) ListHttpApiRoutesWithContext(ctx context.Context, httpApiI
 
 // Summary:
 //
-// Retrieves a list of HTTP APIs.
+// Retrieves the list of HTTP APIs.
 //
 // @param request - ListHttpApisRequest
 //
@@ -10883,7 +10940,11 @@ func (client *Client) ListModelApisWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.
+// Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier.
+//
+// Description:
+//
+// Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each model card. Supports filtering by model provider and gateway.
 //
 // @param request - ListModelCardsRequest
 //
@@ -12938,6 +12999,69 @@ func (client *Client) QueryConsumerAuthorizationRulesWithContext(ctx context.Con
 
 // Summary:
 //
+// Recharges a supplemental package for a consumer or consumer group under a gateway quota rule.
+//
+// Description:
+//
+// Adds quota only to the currently valid credit binding. Direct recharge example: {"amount":"20","clientToken":"recharge-uuid-001"}. Example for binding and period restriction during query: {"amount":"20","clientToken":"recharge-uuid-002","rechargeContext":"opaque-window-context"}. Replace the example validation values with actual query values. If no validation value is provided and the period has expired or the binding has changed upon initial acceptance, the quota is added to the valid target at the time of acceptance. If a timeout occurs, retry with the original parameters and the original clientToken. A single accepted recharge increases the quota only once.
+//
+// @param request - RechargeGatewayQuotaRuleSubjectPackageRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RechargeGatewayQuotaRuleSubjectPackageResponse
+func (client *Client) RechargeGatewayQuotaRuleSubjectPackageWithContext(ctx context.Context, gatewayId *string, ruleId *string, subjectId *string, request *RechargeGatewayQuotaRuleSubjectPackageRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RechargeGatewayQuotaRuleSubjectPackageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Amount) {
+		body["amount"] = request.Amount
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		body["clientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.RechargeContext) {
+		body["rechargeContext"] = request.RechargeContext
+	}
+
+	if !dara.IsNil(request.Remark) {
+		body["remark"] = request.Remark
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RechargeGatewayQuotaRuleSubjectPackage"),
+		Version:     dara.String("2024-03-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/gateways/" + dara.PercentEncode(dara.StringValue(gatewayId)) + "/quota-rules/" + dara.PercentEncode(dara.StringValue(ruleId)) + "/subjects/" + dara.PercentEncode(dara.StringValue(subjectId)) + "/package-recharges"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RechargeGatewayQuotaRuleSubjectPackageResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Refreshes the OAuth code for the plugin hosted repository.
 //
 // @param request - RefreshPluginOAuthCodeRequest
@@ -14619,6 +14743,10 @@ func (client *Client) UpdateGatewayElasticPolicyWithContext(ctx context.Context,
 // Summary:
 //
 // Updates the feature parameters of a gateway.
+//
+// Description:
+//
+// Updates the feature parameters of a specified gateway. You can specify the feature parameter to modify by its name and set its value.
 //
 // @param request - UpdateGatewayFeatureRequest
 //

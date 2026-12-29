@@ -18,19 +18,19 @@ type iChangeGatewayChargeTypeResponseBody interface {
 }
 
 type ChangeGatewayChargeTypeResponseBody struct {
-	// The response code.
+	// The response code. Ok is returned if the request is successful.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response message.
+	// The response message, which describes the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//

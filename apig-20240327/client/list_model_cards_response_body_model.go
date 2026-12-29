@@ -20,21 +20,21 @@ type iListModelCardsResponseBody interface {
 }
 
 type ListModelCardsResponseBody struct {
-	// The response status code.
+	// The response status code. Returns OK when the request is successful.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The response data, which contains the list of model cards.
 	Data []*ListModelCardsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The response message.
+	// The response message that describes the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request ID used to track the call.
 	//
 	// example:
 	//
@@ -100,9 +100,9 @@ func (s *ListModelCardsResponseBody) Validate() error {
 }
 
 type ListModelCardsResponseBodyData struct {
-	// The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.
+	// The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for determining availability.
 	AvailablePaths []*ListModelCardsResponseBodyDataAvailablePaths `json:"availablePaths,omitempty" xml:"availablePaths,omitempty" type:"Repeated"`
-	// The endpoint declaration version. The default value or 1 follows the original rules, and 2 uses the confirmed invocation method.
+	// The endpoint declaration version. A default value or 1 follows the original rules, and 2 uses the confirmed invocation method.
 	//
 	// example:
 	//
@@ -116,7 +116,7 @@ type ListModelCardsResponseBodyData struct {
 	Features map[string]interface{} `json:"features,omitempty" xml:"features,omitempty"`
 	// The metadata container of the model card. The API definition in this document declares only the description member.
 	Meta *ListModelCardsResponseBodyDataMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
-	// The model name.
+	// The model name, such as qwen-plus.
 	//
 	// example:
 	//
@@ -136,15 +136,15 @@ type ListModelCardsResponseBodyData struct {
 	//
 	// example:
 	//
-	// provider-xxxxxxxx
+	// qwen
 	Provider *string `json:"provider,omitempty" xml:"provider,omitempty"`
-	// The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.
+	// The list of snapshots for the model card. Array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.
 	Snapshots []map[string]interface{} `json:"snapshots,omitempty" xml:"snapshots,omitempty" type:"Repeated"`
 	// The source identifier of the model card. The set of valid values is not declared in the API definition.
 	//
 	// example:
 	//
-	// source-xxxxxxxx
+	// user
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
 }
 
@@ -265,7 +265,7 @@ func (s *ListModelCardsResponseBodyData) Validate() error {
 }
 
 type ListModelCardsResponseBodyDataAvailablePaths struct {
-	// Specifies /v1/chat/completions only when converting new Messages.
+	// Specify /v1/chat/completions only when converting to the new Messages format.
 	//
 	// example:
 	//
@@ -277,11 +277,11 @@ type ListModelCardsResponseBodyDataAvailablePaths struct {
 	//
 	// /v1/chat/completions
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The type identifier of the available paths record. The set of valid values is not declared in the API definition.
+	// The type identifier of the available path record. The set of valid values is not declared in the API definition.
 	//
 	// example:
 	//
-	// type-xxxxxxxx
+	// OpenAICompatible
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
 }
 
@@ -329,7 +329,7 @@ type ListModelCardsResponseBodyDataMeta struct {
 	//
 	// example:
 	//
-	// The sample description text of the model card
+	// Sample description text for the model card
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 }
 
