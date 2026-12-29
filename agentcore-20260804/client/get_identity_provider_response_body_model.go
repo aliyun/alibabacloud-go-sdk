@@ -126,7 +126,7 @@ func (s *GetIdentityProviderResponseBody) Validate() error {
 }
 
 type GetIdentityProviderResponseBodyData struct {
-	// The actual upstream configuration. The actual SAML configuration is read on demand only in GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
+	// The actual SAML configuration is read on demand only in GetIdentityProvider. SCIM queries and preparations return the actual received status and URLs.
 	Configuration *GetIdentityProviderResponseBodyDataConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty" type:"Struct"`
 	// The creation time in UTC format based on RFC 3339.
 	//
@@ -134,7 +134,7 @@ type GetIdentityProviderResponseBodyData struct {
 	//
 	// 2026-08-12T03:04:05Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The event subscription callback URL. You must configure this URL in the application of the external identity provider to receive organization change events. An empty string is returned if the user pool is not activated.
+	// The event subscription callback URL. You must configure this URL in the application of the external identity provider to receive organization change events. An empty string is returned if the user pool is not yet activated.
 	//
 	// example:
 	//
@@ -146,19 +146,19 @@ type GetIdentityProviderResponseBodyData struct {
 	//
 	// DingTalk
 	IdentityProviderType *string `json:"identityProviderType,omitempty" xml:"identityProviderType,omitempty"`
-	// The logon callback URL. You must configure this URL in the application of the external identity provider. An empty string is returned if the user pool is not activated.
+	// The logon callback URL. You must configure this URL in the application of the external identity provider. An empty string is returned if the user pool is not yet activated.
 	//
 	// example:
 	//
 	// https://signin-cn-hangzhou.aliyunagentid.com/up-123456/dingtalk/callback
 	LoginCallbackUrl *string `json:"loginCallbackUrl,omitempty" xml:"loginCallbackUrl,omitempty"`
-	// Specifies whether workspace users are allowed to log on through the external identity provider.
+	// Specifies whether workspace users are allowed to log on through this external identity provider.
 	LoginEnabled *bool `json:"loginEnabled,omitempty" xml:"loginEnabled,omitempty"`
 	// The application configuration of the external identity provider. Application secret configurations are not returned.
 	Metadata *GetIdentityProviderResponseBodyDataMetadata `json:"metadata,omitempty" xml:"metadata,omitempty" type:"Struct"`
 	// The security summary of the expected configuration. Credentials are not included. The original SAML fields and meanings are retained.
 	Oidc *GetIdentityProviderResponseBodyDataOidc `json:"oidc,omitempty" xml:"oidc,omitempty" type:"Struct"`
-	// The security summary queried in real time from AgentIdentity. Secrets, private keys, and JIT fields are not included. This parameter can be empty when it is not configured or during unbinding.
+	// The security summary queried in real time from AgentIdentity. Secrets and private keys are not included. This parameter can be empty when it is not configured or during unbinding.
 	OidcConfiguration *GetIdentityProviderResponseBodyDataOidcConfiguration `json:"oidcConfiguration,omitempty" xml:"oidcConfiguration,omitempty" type:"Struct"`
 	// Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. Placeholder initialization with OIDC is not supported.
 	//
@@ -166,35 +166,35 @@ type GetIdentityProviderResponseBodyData struct {
 	//
 	// SAML
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// The input supports either XML or complete manual entry. Queries return standardized configurations and do not echo the original XML. This field can be omitted if not configured.
+	// The input supports either XML or complete manual entry. Queries return the standardized configuration and do not echo the original XML. This field can be omitted if not configured.
 	Saml *GetIdentityProviderResponseBodyDataSaml `json:"saml,omitempty" xml:"saml,omitempty" type:"Struct"`
 	// The status. Valid values:
 	//
-	// - CONFIGURED: The configuration is accepted and waiting for the user pool to be activated.
+	// - CONFIGURED: the configuration is accepted and waiting for the user pool to be activated.
 	//
-	// - SYNCING: Organization members are being synchronized.
+	// - SYNCING: organization members are being synchronized.
 	//
-	// - SYNCED: Organization member synchronization is completed.
+	// - SYNCED: organization member synchronization is completed.
 	//
-	// - READY: The binding is effective.
+	// - READY: the binding is effective.
 	//
-	// - SYNC_FAILED: Organization member synchronization failed.
+	// - SYNC_FAILED: organization member synchronization failed.
 	//
-	// - UPDATING: The configuration is being updated.
+	// - UPDATING: the configuration is being updated.
 	//
-	// - UPDATE_FAILED: Configuration update failed.
+	// - UPDATE_FAILED: configuration update failed.
 	//
-	// - DISCONNECTING: The binding is being disconnected.
+	// - DISCONNECTING: the binding is being disconnected.
 	//
-	// - DISCONNECT_FAILED: Disconnection failed.
+	// - DISCONNECT_FAILED: disconnection failed.
 	//
 	// example:
 	//
 	// READY
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// Specifies whether organization member synchronization is enabled. If enabled, organization members are synchronized as workspace users by the external identity provider.
+	// Specifies whether organization member synchronization is enabled. If enabled, organization members are synchronized as workspace users by this external identity provider.
 	SyncEnabled *bool `json:"syncEnabled,omitempty" xml:"syncEnabled,omitempty"`
-	// The synchronization scope definition by department. If omitted during creation, the default value is AllAuthorized, and the first vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger full synchronization.
+	// Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized, and the first vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.
 	SyncScope *GetIdentityProviderResponseBodyDataSyncScope `json:"syncScope,omitempty" xml:"syncScope,omitempty" type:"Struct"`
 	// The time of the last modification in UTC format based on RFC 3339.
 	//
@@ -397,19 +397,25 @@ func (s *GetIdentityProviderResponseBodyData) Validate() error {
 }
 
 type GetIdentityProviderResponseBodyDataConfiguration struct {
-	// The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This parameter is required for manual configuration. The response returns the short name.
+	// The SAML binding type, such as HTTP-Redirect or HTTP-POST. This parameter is required for manual configuration. The query returns the short name.
 	//
 	// example:
 	//
 	// HTTP-Redirect
 	BindingType *string `json:"bindingType,omitempty" xml:"bindingType,omitempty"`
-	// Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from the local Entity ID queried by the SP.
+	// Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
 	//
 	// example:
 	//
 	// https://idp.example.com/entity
 	EntityId *string `json:"entityId,omitempty" xml:"entityId,omitempty"`
-	// Required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+	// The actual upstream status. Valid values: Enabled and Disabled.
+	//
+	// example:
+	//
+	// Enabled
+	JitProvisionStatus *string `json:"jitProvisionStatus,omitempty" xml:"jitProvisionStatus,omitempty"`
+	// Required when manually filled in. It must be an absolute HTTPS URL and must not contain user credentials or fragments.
 	//
 	// example:
 	//
@@ -439,6 +445,10 @@ func (s *GetIdentityProviderResponseBodyDataConfiguration) GetEntityId() *string
 	return s.EntityId
 }
 
+func (s *GetIdentityProviderResponseBodyDataConfiguration) GetJitProvisionStatus() *string {
+	return s.JitProvisionStatus
+}
+
 func (s *GetIdentityProviderResponseBodyDataConfiguration) GetLoginUrl() *string {
 	return s.LoginUrl
 }
@@ -457,6 +467,11 @@ func (s *GetIdentityProviderResponseBodyDataConfiguration) SetEntityId(v string)
 	return s
 }
 
+func (s *GetIdentityProviderResponseBodyDataConfiguration) SetJitProvisionStatus(v string) *GetIdentityProviderResponseBodyDataConfiguration {
+	s.JitProvisionStatus = &v
+	return s
+}
+
 func (s *GetIdentityProviderResponseBodyDataConfiguration) SetLoginUrl(v string) *GetIdentityProviderResponseBodyDataConfiguration {
 	s.LoginUrl = &v
 	return s
@@ -472,7 +487,7 @@ func (s *GetIdentityProviderResponseBodyDataConfiguration) Validate() error {
 }
 
 type GetIdentityProviderResponseBodyDataMetadata struct {
-	// The identifier of the self-built application used by WeCom.
+	// The self-built application identifier used by WeCom.
 	//
 	// example:
 	//
@@ -490,13 +505,13 @@ type GetIdentityProviderResponseBodyDataMetadata struct {
 	//
 	// dingexampleappkey01
 	AppKey *string `json:"appKey,omitempty" xml:"appKey,omitempty"`
-	// The SAML Binding URI in the historical metadata snapshot. Use saml.bindingType for CustomSSO updates.
+	// The SAML Binding URI in the historical metadata snapshot. For CustomSSO updates, use saml.bindingType.
 	//
 	// example:
 	//
 	// urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect
 	Binding *string `json:"binding,omitempty" xml:"binding,omitempty"`
-	// The certificate string in the historical metadata snapshot. Use saml.x509Certificates to edit the configuration and do not submit the old metadata.
+	// The certificate string in the historical metadata snapshot. To edit the configuration, use saml.x509Certificates and do not submit the old metadata.
 	//
 	// example:
 	//
@@ -508,19 +523,19 @@ type GetIdentityProviderResponseBodyDataMetadata struct {
 	//
 	// dingexamplecorpid01
 	CorpId *string `json:"corpId,omitempty" xml:"corpId,omitempty"`
-	// Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from the local Entity ID queried by the SP.
+	// Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
 	//
 	// example:
 	//
 	// https://idp.example.com/entity
 	EntityId *string `json:"entityId,omitempty" xml:"entityId,omitempty"`
-	// Required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+	// Required when manually filled in. It must be an absolute HTTPS URL and must not contain user credentials or fragments.
 	//
 	// example:
 	//
 	// https://idp.example.com/sso
 	LoginUrl *string `json:"loginUrl,omitempty" xml:"loginUrl,omitempty"`
-	// The HTTP or HTTPS address of the customer-built proxy used to call WeCom APIs.
+	// The HTTP or HTTPS address of the customer\"s self-built proxy, used to call WeCom APIs.
 	//
 	// example:
 	//
@@ -622,13 +637,13 @@ func (s *GetIdentityProviderResponseBodyDataMetadata) Validate() error {
 }
 
 type GetIdentityProviderResponseBodyDataOidc struct {
-	// The absolute HTTPS URL. This parameter is required in manual mode. Do not specify this parameter in discovery mode.
+	// The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
 	//
 	// example:
 	//
 	// https://idp.example.com/authorize
 	AuthorizationEndpoint *string `json:"authorizationEndpoint,omitempty" xml:"authorizationEndpoint,omitempty"`
-	// The client authentication method. Default value: client_secret_post. If you set this parameter to none, you must enable PKCE.
+	// The client authentication method. Default value: client_secret_post. If the value is none, PKCE must be enabled.
 	//
 	// example:
 	//
@@ -640,7 +655,7 @@ type GetIdentityProviderResponseBodyDataOidc struct {
 	//
 	// example-client
 	ClientId *string `json:"clientId,omitempty" xml:"clientId,omitempty"`
-	// The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually entered endpoints.
+	// The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually specified endpoints.
 	//
 	// example:
 	//
@@ -652,7 +667,9 @@ type GetIdentityProviderResponseBodyDataOidc struct {
 	//
 	// https://idp.example.com
 	Issuer *string `json:"issuer,omitempty" xml:"issuer,omitempty"`
-	// The absolute HTTPS URL. This parameter is required in manual mode. Do not specify this parameter in discovery mode.
+	// Disabled by default during initial configuration. If omitted during an update, the saved value is retained.
+	JitProvisionEnabled *bool `json:"jitProvisionEnabled,omitempty" xml:"jitProvisionEnabled,omitempty"`
+	// The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
 	//
 	// example:
 	//
@@ -670,19 +687,19 @@ type GetIdentityProviderResponseBodyDataOidc struct {
 	//
 	// ["openid","profile","email"]
 	Scopes []*string `json:"scopes,omitempty" xml:"scopes,omitempty" type:"Repeated"`
-	// The claim name in the ID token used to match the SCIM externalId. If omitted during the initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. When you query oidc, the saved value is returned. When you query oidcConfiguration, the actual upstream value is returned, which may be empty.
+	// The claim name in the ID token used to match the SCIM externalId. If omitted during initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When you query oidc, the saved value is returned. When you query oidcConfiguration, the actual upstream value is returned, which may be empty.
 	//
 	// example:
 	//
 	// oid
 	SsoMappingClaim *string `json:"ssoMappingClaim,omitempty" xml:"ssoMappingClaim,omitempty"`
-	// The absolute HTTPS URL. This parameter is required in manual mode. Do not specify this parameter in discovery mode.
+	// The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
 	//
 	// example:
 	//
 	// https://idp.example.com/token
 	TokenEndpoint *string `json:"tokenEndpoint,omitempty" xml:"tokenEndpoint,omitempty"`
-	// The absolute HTTPS URL. This parameter is optional in manual mode. Do not specify this parameter in discovery mode.
+	// The optional absolute HTTPS URL in manual mode. Do not specify this parameter in discovery mode.
 	//
 	// example:
 	//
@@ -716,6 +733,10 @@ func (s *GetIdentityProviderResponseBodyDataOidc) GetDiscoveryEndpoint() *string
 
 func (s *GetIdentityProviderResponseBodyDataOidc) GetIssuer() *string {
 	return s.Issuer
+}
+
+func (s *GetIdentityProviderResponseBodyDataOidc) GetJitProvisionEnabled() *bool {
+	return s.JitProvisionEnabled
 }
 
 func (s *GetIdentityProviderResponseBodyDataOidc) GetJwksUri() *string {
@@ -767,6 +788,11 @@ func (s *GetIdentityProviderResponseBodyDataOidc) SetIssuer(v string) *GetIdenti
 	return s
 }
 
+func (s *GetIdentityProviderResponseBodyDataOidc) SetJitProvisionEnabled(v bool) *GetIdentityProviderResponseBodyDataOidc {
+	s.JitProvisionEnabled = &v
+	return s
+}
+
 func (s *GetIdentityProviderResponseBodyDataOidc) SetJwksUri(v string) *GetIdentityProviderResponseBodyDataOidc {
 	s.JwksUri = &v
 	return s
@@ -802,13 +828,13 @@ func (s *GetIdentityProviderResponseBodyDataOidc) Validate() error {
 }
 
 type GetIdentityProviderResponseBodyDataOidcConfiguration struct {
-	// The absolute HTTPS URL. This parameter is required in manual mode. Do not specify this parameter in discovery mode.
+	// The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
 	//
 	// example:
 	//
 	// https://idp.example.com/authorize
 	AuthorizationEndpoint *string `json:"authorizationEndpoint,omitempty" xml:"authorizationEndpoint,omitempty"`
-	// The client authentication method. Default value: client_secret_post. If you set this parameter to none, you must enable PKCE.
+	// The client authentication method. Default value: client_secret_post. If the value is none, PKCE must be enabled.
 	//
 	// example:
 	//
@@ -820,19 +846,19 @@ type GetIdentityProviderResponseBodyDataOidcConfiguration struct {
 	//
 	// example-client
 	ClientId *string `json:"clientId,omitempty" xml:"clientId,omitempty"`
-	// The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually entered endpoints.
+	// The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually specified endpoints.
 	//
 	// example:
 	//
 	// https://idp.example.com/.well-known/openid-configuration
 	DiscoveryEndpoint *string `json:"discoveryEndpoint,omitempty" xml:"discoveryEndpoint,omitempty"`
-	// Indicates whether the client secret is saved. Only the existence status is returned. The plaintext is not returned.
+	// Indicates whether the client secret is saved. Only the existence status is returned, not the plaintext.
 	//
 	// example:
 	//
 	// false
 	HasClientPrivateKey *bool `json:"hasClientPrivateKey,omitempty" xml:"hasClientPrivateKey,omitempty"`
-	// Indicates whether the client secret is saved. Only the existence status is returned. The plaintext is not returned.
+	// Indicates whether the client secret is saved. Only the existence status is returned, not the plaintext.
 	//
 	// example:
 	//
@@ -844,7 +870,13 @@ type GetIdentityProviderResponseBodyDataOidcConfiguration struct {
 	//
 	// https://idp.example.com
 	Issuer *string `json:"issuer,omitempty" xml:"issuer,omitempty"`
-	// The absolute HTTPS URL. This parameter is required in manual mode. Do not specify this parameter in discovery mode.
+	// The actual upstream status. Valid values: Enabled and Disabled.
+	//
+	// example:
+	//
+	// Enabled
+	JitProvisionStatus *string `json:"jitProvisionStatus,omitempty" xml:"jitProvisionStatus,omitempty"`
+	// The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
 	//
 	// example:
 	//
@@ -862,25 +894,25 @@ type GetIdentityProviderResponseBodyDataOidcConfiguration struct {
 	//
 	// ["openid","profile","email"]
 	Scopes []*string `json:"scopes,omitempty" xml:"scopes,omitempty" type:"Repeated"`
-	// The claim name in the ID token used to match the SCIM externalId. If omitted during the initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. When you query oidc, the saved value is returned. When you query oidcConfiguration, the actual upstream value is returned, which may be empty.
+	// The claim name in the ID token used to match the SCIM externalId. If omitted during initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When you query oidc, the saved value is returned. When you query oidcConfiguration, the actual upstream value is returned, which may be empty.
 	//
 	// example:
 	//
 	// oid
 	SsoMappingClaim *string `json:"ssoMappingClaim,omitempty" xml:"ssoMappingClaim,omitempty"`
-	// The current logon switch of the upstream. Valid values: Enabled and Disabled.
+	// The current upstream logon switch. Valid values: Enabled and Disabled.
 	//
 	// example:
 	//
 	// Disabled
 	SsoStatus *string `json:"ssoStatus,omitempty" xml:"ssoStatus,omitempty"`
-	// The absolute HTTPS URL. This parameter is required in manual mode. Do not specify this parameter in discovery mode.
+	// The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
 	//
 	// example:
 	//
 	// https://idp.example.com/token
 	TokenEndpoint *string `json:"tokenEndpoint,omitempty" xml:"tokenEndpoint,omitempty"`
-	// The absolute HTTPS URL. This parameter is optional in manual mode. Do not specify this parameter in discovery mode.
+	// The optional absolute HTTPS URL in manual mode. Do not specify this parameter in discovery mode.
 	//
 	// example:
 	//
@@ -922,6 +954,10 @@ func (s *GetIdentityProviderResponseBodyDataOidcConfiguration) GetHasClientSecre
 
 func (s *GetIdentityProviderResponseBodyDataOidcConfiguration) GetIssuer() *string {
 	return s.Issuer
+}
+
+func (s *GetIdentityProviderResponseBodyDataOidcConfiguration) GetJitProvisionStatus() *string {
+	return s.JitProvisionStatus
 }
 
 func (s *GetIdentityProviderResponseBodyDataOidcConfiguration) GetJwksUri() *string {
@@ -987,6 +1023,11 @@ func (s *GetIdentityProviderResponseBodyDataOidcConfiguration) SetIssuer(v strin
 	return s
 }
 
+func (s *GetIdentityProviderResponseBodyDataOidcConfiguration) SetJitProvisionStatus(v string) *GetIdentityProviderResponseBodyDataOidcConfiguration {
+	s.JitProvisionStatus = &v
+	return s
+}
+
 func (s *GetIdentityProviderResponseBodyDataOidcConfiguration) SetJwksUri(v string) *GetIdentityProviderResponseBodyDataOidcConfiguration {
 	s.JwksUri = &v
 	return s
@@ -1027,25 +1068,27 @@ func (s *GetIdentityProviderResponseBodyDataOidcConfiguration) Validate() error 
 }
 
 type GetIdentityProviderResponseBodyDataSaml struct {
-	// The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This parameter is required for manual configuration. The response returns the short name.
+	// The SAML binding type, such as HTTP-Redirect or HTTP-POST. This parameter is required for manual configuration. The query returns the short name.
 	//
 	// example:
 	//
 	// HTTP-Redirect
 	BindingType *string `json:"bindingType,omitempty" xml:"bindingType,omitempty"`
-	// Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from the local Entity ID queried by the SP.
+	// Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
 	//
 	// example:
 	//
 	// https://idp.example.com/entity
 	EntityId *string `json:"entityId,omitempty" xml:"entityId,omitempty"`
-	// Required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+	// Disabled by default during initial configuration. If omitted during an update, the saved value is retained.
+	JitProvisionEnabled *bool `json:"jitProvisionEnabled,omitempty" xml:"jitProvisionEnabled,omitempty"`
+	// Required when manually filled in. It must be an absolute HTTPS URL and must not contain user credentials or fragments.
 	//
 	// example:
 	//
 	// https://idp.example.com/sso
 	LoginUrl *string `json:"loginUrl,omitempty" xml:"loginUrl,omitempty"`
-	// The list of IdP signing certificates. A non-empty array is required for manual configuration. Use PEM X.509 certificate text. The system verifies the current validity period. A maximum of two unique certificates are allowed.
+	// The list of IdP signing certificates. A non-empty array is required for manual configuration. Use PEM X.509 certificate text. The system validates the current validity period and allows a maximum of two certificates after deduplication.
 	//
 	// example:
 	//
@@ -1069,6 +1112,10 @@ func (s *GetIdentityProviderResponseBodyDataSaml) GetEntityId() *string {
 	return s.EntityId
 }
 
+func (s *GetIdentityProviderResponseBodyDataSaml) GetJitProvisionEnabled() *bool {
+	return s.JitProvisionEnabled
+}
+
 func (s *GetIdentityProviderResponseBodyDataSaml) GetLoginUrl() *string {
 	return s.LoginUrl
 }
@@ -1087,6 +1134,11 @@ func (s *GetIdentityProviderResponseBodyDataSaml) SetEntityId(v string) *GetIden
 	return s
 }
 
+func (s *GetIdentityProviderResponseBodyDataSaml) SetJitProvisionEnabled(v bool) *GetIdentityProviderResponseBodyDataSaml {
+	s.JitProvisionEnabled = &v
+	return s
+}
+
 func (s *GetIdentityProviderResponseBodyDataSaml) SetLoginUrl(v string) *GetIdentityProviderResponseBodyDataSaml {
 	s.LoginUrl = &v
 	return s
@@ -1102,7 +1154,7 @@ func (s *GetIdentityProviderResponseBodyDataSaml) Validate() error {
 }
 
 type GetIdentityProviderResponseBodyDataSyncScope struct {
-	// When the mode is SelectedDepartments, the list must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
+	// When the mode is SelectedDepartments, this list must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
 	//
 	// example:
 	//
@@ -1110,11 +1162,11 @@ type GetIdentityProviderResponseBodyDataSyncScope struct {
 	DepartmentIds []*string `json:"departmentIds,omitempty" xml:"departmentIds,omitempty" type:"Repeated"`
 	// The scope mode. Valid values:
 	//
-	// - AllAuthorized: all authorized scopes, subject to application address book authorization limits.
+	// - AllAuthorized: all authorized scope, limited by the application address book authorization.
 	//
 	// - SelectedDepartments: selected departments and all their sub-departments.
 	//
-	// A valid mode must be provided when explicitly submitting syncScope and is verified by the backend.
+	// When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.
 	//
 	// example:
 	//

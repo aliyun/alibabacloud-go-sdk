@@ -30,7 +30,7 @@ type UpdateAssetResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The management attributes, chunking configuration snapshot, and processing status. Metadata is returned based on the effective view. Patches that affect retrieval return the previous effective values until asynchronous publishing is complete. Acceptance does not indicate that the new result is published. Poll the status in GetAsset until it reaches COMPLETED or FAILED. For the cause of failure, refer to lastError.
+	// The asset details, including management attributes, chunking configuration snapshot, and processing status. Metadata is echoed based on the effective view. Patches that affect retrieval return the previous effective values until asynchronous publishing is complete. Acceptance of the request does not indicate that the new result is published. Poll the status of GetAsset until it reaches COMPLETED or FAILED. For the cause of a failure, refer to lastError.
 	Data *UpdateAssetResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The actual HTTP status code.
 	//
@@ -44,7 +44,7 @@ type UpdateAssetResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type UpdateAssetResponseBodyData struct {
 	AudioChunkCount *int32 `json:"audioChunkCount,omitempty" xml:"audioChunkCount,omitempty"`
 	// The effective chunking configuration used for the current asset processing. Explicitly uploaded configurations take precedence over the knowledge base default values. Subsequent modifications to the knowledge base configuration do not change this snapshot.
 	ChunkConfiguration *UpdateAssetResponseBodyDataChunkConfiguration `json:"chunkConfiguration,omitempty" xml:"chunkConfiguration,omitempty" type:"Struct"`
-	// The total number of chunks in the currently published result. This value is 0 before the first publishing. During re-chunking or editing, the count still reflects the published result.
+	// The total number of chunks in the currently published result. This value is 0 before the first publishing. During re-chunking or editing, the published result is still counted.
 	//
 	// example:
 	//
@@ -164,7 +164,7 @@ type UpdateAssetResponseBodyData struct {
 	//
 	// 3600000
 	DurationMs *int64 `json:"durationMs,omitempty" xml:"durationMs,omitempty"`
-	// Indicates whether the asset is enabled. If disabled, the asset is excluded from normal viewing, retrieval, and downloading. Management APIs remain subject to management permissions.
+	// Indicates whether the asset is enabled. If disabled, the asset is excluded from regular viewing, retrieval, and downloading. Management APIs remain subject to management permissions.
 	//
 	// example:
 	//
@@ -188,9 +188,9 @@ type UpdateAssetResponseBodyData struct {
 	//
 	// kb-001
 	KnowledgeBaseId *string `json:"knowledgeBaseId,omitempty" xml:"knowledgeBaseId,omitempty"`
-	// The data masking error for the current upload or processing. This does not include internal credentials, paths, and run IDs.
+	// The data masking error for the current upload or processing. This error does not contain internal credentials, paths, or run IDs.
 	LastError *UpdateAssetResponseBodyDataLastError `json:"lastError,omitempty" xml:"lastError,omitempty" type:"Struct"`
-	// The complete list of effective metadata key-value pairs, including constants and system variable results. Patches involving retrieval projections do not overwrite previous effective values until new results are published.
+	// The complete list of effective metadata key-value pairs, including constants and system variable results. Patches related to retrieval projections do not overwrite previous effective values until new results are published.
 	//
 	// example:
 	//
@@ -202,7 +202,7 @@ type UpdateAssetResponseBodyData struct {
 	//
 	// guide.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Indicates whether the published result is available. This value is true if a published version exists and the asset is neither disabled nor deleted. This value may still be true if re-chunking or editing fails, and is false if the first processing fails.
+	// Indicates whether the published result is available. This value is true when a published version exists and the asset is neither disabled nor deleted. This value may still be true when re-chunking or editing fails, and is false when the first processing fails.
 	//
 	// example:
 	//
@@ -220,30 +220,24 @@ type UpdateAssetResponseBodyData struct {
 	//
 	// 1793066400000
 	SourceModifiedTime *int64 `json:"sourceModifiedTime,omitempty" xml:"sourceModifiedTime,omitempty"`
-	// The import channel of the asset, such as UPLOAD or OSS. This is recorded by the platform based on the trusted access path and is not used to grant access permissions.
+	// The import channel of the asset, such as UPLOAD or OSS. This value is recorded by the platform based on the trusted access path and is not used to grant access permissions.
 	//
 	// example:
 	//
 	// UPLOAD
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The URI of the original source. This is used only for tracing, does not authorize downloads, and does not trigger server-side fetching.
+	// The URI of the original file source. This URI is used only for tracing. It does not serve as download authorization and does not trigger server-side fetching.
 	//
 	// example:
 	//
 	// oss://source-bucket/path/guide.pdf
 	SourceUri *string `json:"sourceUri,omitempty" xml:"sourceUri,omitempty"`
-	// The current upload or processing status of the document. Poll GetAsset for upload, rebuild, and chunk text editing operations. PENDING indicates waiting for processing, PROCESSING indicates processing in progress, COMPLETED indicates that publishing is complete, and FAILED indicates a final failure with the cause returned in lastError. This does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after a failure, the published result remains readable if the enabled and deletion statuses allow it.
+	// The current upload or processing status of the document. You can poll GetAsset for the status of uploads, rebuilds, and chunk text edits. PENDING indicates that the task is waiting to be processed. PROCESSING indicates that the task is being processed. COMPLETED indicates that publishing is complete. FAILED indicates that the task ultimately failed, and lastError is returned. This status does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite uploads, rebuilds, or edits, and after a failure, the published result remains readable if the enabled and deletion statuses allow it.
 	//
 	// example:
 	//
 	// PROCESSING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The currently published tags of the asset. This is an empty array if no tags are added.
-	//
-	// example:
-	//
-	// ["设备维护"]
-	Tags []*string `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
 	// The time in ISO 8601 UTC format.
 	//
 	// example:
@@ -350,10 +344,6 @@ func (s *UpdateAssetResponseBodyData) GetSourceUri() *string {
 
 func (s *UpdateAssetResponseBodyData) GetStatus() *string {
 	return s.Status
-}
-
-func (s *UpdateAssetResponseBodyData) GetTags() []*string {
-	return s.Tags
 }
 
 func (s *UpdateAssetResponseBodyData) GetUpdatedAt() *string {
@@ -468,11 +458,6 @@ func (s *UpdateAssetResponseBodyData) SetStatus(v string) *UpdateAssetResponseBo
 	return s
 }
 
-func (s *UpdateAssetResponseBodyData) SetTags(v []*string) *UpdateAssetResponseBodyData {
-	s.Tags = v
-	return s
-}
-
 func (s *UpdateAssetResponseBodyData) SetUpdatedAt(v string) *UpdateAssetResponseBodyData {
 	s.UpdatedAt = &v
 	return s
@@ -512,33 +497,33 @@ func (s *UpdateAssetResponseBodyData) Validate() error {
 }
 
 type UpdateAssetResponseBodyDataChunkConfiguration struct {
-	// Required for the BY_HEADING strategy. The value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. This field is ignored for other strategies and is validated by the backend according to the strategy.
+	// Required for BY_HEADING, with a range of 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. Ignored for other strategies and validated by the backend according to the strategy.
 	//
 	// example:
 	//
 	// 2
 	HeadingLevel *int32 `json:"headingLevel,omitempty" xml:"headingLevel,omitempty"`
-	// The maximum chunk size ranges from 1 to 6000 characters. This follows the character length metric of EB and is not the number of tokens. If omitted, the server default value is used.
+	// Ranges from 1 to 6,000 characters. Uses the character length metric of EB, not the token count. If omitted, the server default value is used.
 	//
 	// example:
 	//
 	// 512
 	MaxChunkSize *int32 `json:"maxChunkSize,omitempty" xml:"maxChunkSize,omitempty"`
-	// Valid only for the BY_LENGTH strategy. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This field is ignored for other strategies and is validated by the backend according to the strategy.
+	// Takes effect only for BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk size. Ignored for other strategies and validated by the backend according to the strategy.
 	//
 	// example:
 	//
 	// 40
 	OverlapSize *int32 `json:"overlapSize,omitempty" xml:"overlapSize,omitempty"`
-	// The text preprocessing rules applied before chunking.
+	// The text preprocessing rules before chunking.
 	PreprocessRules *UpdateAssetResponseBodyDataChunkConfigurationPreprocessRules `json:"preprocessRules,omitempty" xml:"preprocessRules,omitempty" type:"Struct"`
-	// Required and non-empty when the strategy is BY_SEPARATOR. The separator is matched as a whole literal string without using regular expressions. This field is ignored for other strategies.
+	// Required and non-empty for BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.
 	//
 	// example:
 	//
 	// \n\n
 	Separator *string `json:"separator,omitempty" xml:"separator,omitempty"`
-	// The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration in the first phase, only AUTO and BY_SEPARATOR are accepted.
+	// Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates delimiter-based chunking. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration, only AUTO and BY_SEPARATOR are accepted in the first phase.
 	//
 	// This parameter is required.
 	//
@@ -665,13 +650,13 @@ func (s *UpdateAssetResponseBodyDataChunkConfigurationPreprocessRules) Validate(
 }
 
 type UpdateAssetResponseBodyDataLastError struct {
-	// The stable product error code. It does not return internal task identifiers, call stacks, or storage addresses.
+	// The stable product error code. Internal task IDs, stacks, or storage addresses are not returned.
 	//
 	// example:
 	//
 	// ProcessingFailed
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The redacted error summary that can be displayed to users.
+	// The data masking error summary that can be displayed to users.
 	//
 	// example:
 	//
@@ -718,7 +703,7 @@ type UpdateAssetResponseBodyDataMetadata struct {
 	//
 	// department
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// The string parsed according to the schema type. If omitted or empty during upload, it indicates that no value is assigned and the field is populated by the schema. In UpdateAsset, if the value is omitted, null, or an empty string, the key is deleted. Unsubmitted keys remain unchanged. For DATETIME, ISO 8601 format with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.
+	// The string parsed according to the schema type. If omitted or empty during upload, it indicates no value is assigned and is populated by the schema. In UpdateAsset, if omitted, null, or an empty string, the key is deleted. Unsubmitted keys remain unchanged. For DATETIME, ISO 8601 with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.
 	//
 	// example:
 	//

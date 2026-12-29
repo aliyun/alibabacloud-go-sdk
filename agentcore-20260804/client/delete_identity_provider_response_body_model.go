@@ -136,33 +136,15 @@ type DeleteIdentityProviderResponseBodyData struct {
 	IdentityProviderType *string `json:"identityProviderType,omitempty" xml:"identityProviderType,omitempty"`
 	// The security summary of the expected configuration. It does not contain credentials. The original SAML fields and meanings are retained.
 	Oidc *DeleteIdentityProviderResponseBodyDataOidc `json:"oidc,omitempty" xml:"oidc,omitempty" type:"Struct"`
-	// Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. OIDC placeholder initialization is not supported.
+	// Currently, only SAML is supported. This field may not be returned when no valid configuration is saved. Initialization with an OIDC placeholder is not supported.
 	//
 	// example:
 	//
 	// SAML
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// The input supports either XML or full manual entry. Queries return the standardized configuration and do not echo the original XML. This field can be omitted if it is not configured.
+	// The input supports either XML or full manual entry. Queries return the standardized configuration and do not echo the original XML. This field can be omitted when not configured.
 	Saml *DeleteIdentityProviderResponseBodyDataSaml `json:"saml,omitempty" xml:"saml,omitempty" type:"Struct"`
-	// The status. Valid values:
-	//
-	// - CONFIGURED: The configuration is accepted and waiting for the user pool to be activated.
-	//
-	// - SYNCING: Organization members are being synchronized.
-	//
-	// - SYNCED: Organization member synchronization is complete.
-	//
-	// - READY: The binding is in effect.
-	//
-	// - SYNC_FAILED: Organization member synchronization failed.
-	//
-	// - UPDATING: The configuration is being updated.
-	//
-	// - UPDATE_FAILED: Configuration update failed.
-	//
-	// - DISCONNECTING: The binding is being disconnected.
-	//
-	// - DISCONNECT_FAILED: Disconnection failed.
+	// The status. Valid values: CONFIGURED (the configuration is accepted and waiting for the user pool to be activated), SYNCING (synchronizing organization members), SYNCED (organization member synchronization is complete), READY (the binding is effective), SYNC_FAILED (organization member synchronization failed), UPDATING (updating the configuration), UPDATE_FAILED (configuration update failed), DISCONNECTING (disconnecting), and DISCONNECT_FAILED (disconnection failed).
 	//
 	// example:
 	//
@@ -267,25 +249,31 @@ func (s *DeleteIdentityProviderResponseBodyData) Validate() error {
 }
 
 type DeleteIdentityProviderResponseBodyDataConfiguration struct {
-	// The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. Required for manual entry. Queries return the short name.
+	// The SAML binding type, which can be HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.
 	//
 	// example:
 	//
 	// HTTP-Redirect
 	BindingType *string `json:"bindingType,omitempty" xml:"bindingType,omitempty"`
-	// Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. Existing configurations cannot be replaced. This is different from the local entity ID queried by the service provider (SP).
+	// Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. It cannot be changed after configuration. It is different from the local entity ID queried by the service provider (SP).
 	//
 	// example:
 	//
 	// https://idp.example.com/entity
 	EntityId *string `json:"entityId,omitempty" xml:"entityId,omitempty"`
+	// The actual upstream status. Valid values: Enabled and Disabled.
+	//
+	// example:
+	//
+	// Enabled
+	JitProvisionStatus *string `json:"jitProvisionStatus,omitempty" xml:"jitProvisionStatus,omitempty"`
 	// Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
 	//
 	// example:
 	//
 	// https://idp.example.com/sso
 	LoginUrl *string `json:"loginUrl,omitempty" xml:"loginUrl,omitempty"`
-	// The actual switch value. Valid values: Enabled and Disabled. This is not equivalent to the expected loginEnabled value saved in the access configuration (AC).
+	// The actual switch value, which can be Enabled or Disabled. It is not equivalent to the expected loginEnabled value saved by the access control (AC).
 	//
 	// example:
 	//
@@ -309,6 +297,10 @@ func (s *DeleteIdentityProviderResponseBodyDataConfiguration) GetEntityId() *str
 	return s.EntityId
 }
 
+func (s *DeleteIdentityProviderResponseBodyDataConfiguration) GetJitProvisionStatus() *string {
+	return s.JitProvisionStatus
+}
+
 func (s *DeleteIdentityProviderResponseBodyDataConfiguration) GetLoginUrl() *string {
 	return s.LoginUrl
 }
@@ -327,6 +319,11 @@ func (s *DeleteIdentityProviderResponseBodyDataConfiguration) SetEntityId(v stri
 	return s
 }
 
+func (s *DeleteIdentityProviderResponseBodyDataConfiguration) SetJitProvisionStatus(v string) *DeleteIdentityProviderResponseBodyDataConfiguration {
+	s.JitProvisionStatus = &v
+	return s
+}
+
 func (s *DeleteIdentityProviderResponseBodyDataConfiguration) SetLoginUrl(v string) *DeleteIdentityProviderResponseBodyDataConfiguration {
 	s.LoginUrl = &v
 	return s
@@ -342,19 +339,19 @@ func (s *DeleteIdentityProviderResponseBodyDataConfiguration) Validate() error {
 }
 
 type DeleteIdentityProviderResponseBodyDataOidc struct {
-	// The absolute HTTPS URL required in manual entry mode. Do not specify this parameter in discovery mode.
+	// The absolute HTTPS URL required in manual entry mode. Do not specify this field in discovery mode.
 	//
 	// example:
 	//
 	// https://idp.example.com/authorize
 	AuthorizationEndpoint *string `json:"authorizationEndpoint,omitempty" xml:"authorizationEndpoint,omitempty"`
-	// The client authentication method. Default value: client_secret_post. If the value is none, PKCE must be enabled.
+	// The default value is client_secret_post. If none is selected, PKCE must be enabled.
 	//
 	// example:
 	//
 	// client_secret_post
 	ClientAuthMethod *string `json:"clientAuthMethod,omitempty" xml:"clientAuthMethod,omitempty"`
-	// The client ID registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.
+	// The client ID registered in the external IdP, which is different from the Matrix client. It cannot be replaced in place after configuration.
 	//
 	// example:
 	//
@@ -366,43 +363,45 @@ type DeleteIdentityProviderResponseBodyDataOidc struct {
 	//
 	// https://idp.example.com/.well-known/openid-configuration
 	DiscoveryEndpoint *string `json:"discoveryEndpoint,omitempty" xml:"discoveryEndpoint,omitempty"`
-	// The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.
+	// The absolute HTTPS issuer of the external IdP. It cannot be replaced in place after configuration.
 	//
 	// example:
 	//
 	// https://idp.example.com
 	Issuer *string `json:"issuer,omitempty" xml:"issuer,omitempty"`
-	// The absolute HTTPS URL required in manual entry mode. Do not specify this parameter in discovery mode.
+	// Disabled by default during initial configuration. The saved value is retained when omitted during an update.
+	JitProvisionEnabled *bool `json:"jitProvisionEnabled,omitempty" xml:"jitProvisionEnabled,omitempty"`
+	// The absolute HTTPS URL required in manual entry mode. Do not specify this field in discovery mode.
 	//
 	// example:
 	//
 	// https://idp.example.com/jwks
 	JwksUri *string `json:"jwksUri,omitempty" xml:"jwksUri,omitempty"`
-	// Specifies whether PKCE is enabled. Default value: true. It must be set to true when no client authentication is used.
+	// Default value: true. This parameter must be set to true when no client authentication is used.
 	//
 	// example:
 	//
 	// true
 	PkceRequired *bool `json:"pkceRequired,omitempty" xml:"pkceRequired,omitempty"`
-	// The string array. It must contain openid. Default values: openid, profile, and email.
+	// The string array, which must contain openid. Default values: openid, profile, and email.
 	//
 	// example:
 	//
 	// ["openid","profile","email"]
 	Scopes []*string `json:"scopes,omitempty" xml:"scopes,omitempty" type:"Repeated"`
-	// The claim name in the ID token used to match the SCIM externalId. If omitted during initial creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. It must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, and oidcConfiguration returns the actual upstream value, which may be empty.
+	// The name of the claim in the ID token used to match the SCIM externalId. If omitted during creation, the default value is sub. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must not be empty or contain whitespace characters. In query responses, the oidc field returns the saved value, while the oidcConfiguration field returns the actual upstream value, which may be empty.
 	//
 	// example:
 	//
 	// oid
 	SsoMappingClaim *string `json:"ssoMappingClaim,omitempty" xml:"ssoMappingClaim,omitempty"`
-	// The absolute HTTPS URL required in manual entry mode. Do not specify this parameter in discovery mode.
+	// The absolute HTTPS URL required in manual entry mode. Do not specify this field in discovery mode.
 	//
 	// example:
 	//
 	// https://idp.example.com/token
 	TokenEndpoint *string `json:"tokenEndpoint,omitempty" xml:"tokenEndpoint,omitempty"`
-	// The optional absolute HTTPS URL in manual entry mode. Do not specify this parameter in discovery mode.
+	// The optional absolute HTTPS URL in manual entry mode. Do not specify this field in discovery mode.
 	//
 	// example:
 	//
@@ -436,6 +435,10 @@ func (s *DeleteIdentityProviderResponseBodyDataOidc) GetDiscoveryEndpoint() *str
 
 func (s *DeleteIdentityProviderResponseBodyDataOidc) GetIssuer() *string {
 	return s.Issuer
+}
+
+func (s *DeleteIdentityProviderResponseBodyDataOidc) GetJitProvisionEnabled() *bool {
+	return s.JitProvisionEnabled
 }
 
 func (s *DeleteIdentityProviderResponseBodyDataOidc) GetJwksUri() *string {
@@ -487,6 +490,11 @@ func (s *DeleteIdentityProviderResponseBodyDataOidc) SetIssuer(v string) *Delete
 	return s
 }
 
+func (s *DeleteIdentityProviderResponseBodyDataOidc) SetJitProvisionEnabled(v bool) *DeleteIdentityProviderResponseBodyDataOidc {
+	s.JitProvisionEnabled = &v
+	return s
+}
+
 func (s *DeleteIdentityProviderResponseBodyDataOidc) SetJwksUri(v string) *DeleteIdentityProviderResponseBodyDataOidc {
 	s.JwksUri = &v
 	return s
@@ -522,25 +530,27 @@ func (s *DeleteIdentityProviderResponseBodyDataOidc) Validate() error {
 }
 
 type DeleteIdentityProviderResponseBodyDataSaml struct {
-	// The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. Required for manual entry. Queries return the short name.
+	// The SAML binding type, which can be HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.
 	//
 	// example:
 	//
 	// HTTP-Redirect
 	BindingType *string `json:"bindingType,omitempty" xml:"bindingType,omitempty"`
-	// Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. Existing configurations cannot be replaced. This is different from the local entity ID queried by the service provider (SP).
+	// Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. It cannot be changed after configuration. It is different from the local entity ID queried by the service provider (SP).
 	//
 	// example:
 	//
 	// https://idp.example.com/entity
 	EntityId *string `json:"entityId,omitempty" xml:"entityId,omitempty"`
+	// Disabled by default during initial configuration. The saved value is retained when omitted during an update.
+	JitProvisionEnabled *bool `json:"jitProvisionEnabled,omitempty" xml:"jitProvisionEnabled,omitempty"`
 	// Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
 	//
 	// example:
 	//
 	// https://idp.example.com/sso
 	LoginUrl *string `json:"loginUrl,omitempty" xml:"loginUrl,omitempty"`
-	// Required for manual entry. It must be a non-empty array that uses PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
+	// Required for manual entry as a non-empty array. Use PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
 	//
 	// example:
 	//
@@ -564,6 +574,10 @@ func (s *DeleteIdentityProviderResponseBodyDataSaml) GetEntityId() *string {
 	return s.EntityId
 }
 
+func (s *DeleteIdentityProviderResponseBodyDataSaml) GetJitProvisionEnabled() *bool {
+	return s.JitProvisionEnabled
+}
+
 func (s *DeleteIdentityProviderResponseBodyDataSaml) GetLoginUrl() *string {
 	return s.LoginUrl
 }
@@ -579,6 +593,11 @@ func (s *DeleteIdentityProviderResponseBodyDataSaml) SetBindingType(v string) *D
 
 func (s *DeleteIdentityProviderResponseBodyDataSaml) SetEntityId(v string) *DeleteIdentityProviderResponseBodyDataSaml {
 	s.EntityId = &v
+	return s
+}
+
+func (s *DeleteIdentityProviderResponseBodyDataSaml) SetJitProvisionEnabled(v bool) *DeleteIdentityProviderResponseBodyDataSaml {
+	s.JitProvisionEnabled = &v
 	return s
 }
 

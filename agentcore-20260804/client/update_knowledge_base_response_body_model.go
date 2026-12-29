@@ -44,7 +44,7 @@ type UpdateKnowledgeBaseResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request tracking ID.
+	// The request trace ID.
 	//
 	// example:
 	//
@@ -126,15 +126,9 @@ func (s *UpdateKnowledgeBaseResponseBody) Validate() error {
 }
 
 type UpdateKnowledgeBaseResponseBodyData struct {
-	// Indicates whether asset tags can be configured and used for filtering through the tags parameter of SearchKnowledgeBase.
-	//
-	// example:
-	//
-	// true
-	AssetTagsEnabled *bool `json:"assetTagsEnabled,omitempty" xml:"assetTagsEnabled,omitempty"`
 	// Deprecated
 	//
-	// The valid configuration with parsed default values. Affects only subsequently newly uploaded or explicitly reprocessed assets.
+	// The valid configuration with parsed default values. This configuration affects only subsequently newly uploaded or explicitly reprocessed assets.
 	ChunkConfiguration *UpdateKnowledgeBaseResponseBodyDataChunkConfiguration `json:"chunkConfiguration,omitempty" xml:"chunkConfiguration,omitempty" type:"Struct"`
 	// The configuration mode selected during creation. AUTO indicates intelligent configuration, and CUSTOM indicates custom configuration. The mode cannot be switched after creation.
 	//
@@ -142,7 +136,7 @@ type UpdateKnowledgeBaseResponseBodyData struct {
 	//
 	// AUTO
 	ConfigurationMode *string `json:"configurationMode,omitempty" xml:"configurationMode,omitempty"`
-	// The creation time in ISO 8601 format in UTC.
+	// The time in ISO 8601 UTC format.
 	//
 	// example:
 	//
@@ -159,7 +153,7 @@ type UpdateKnowledgeBaseResponseBodyData struct {
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// Deprecated
 	//
-	// The vector dimensions that actually take effect. Default value: 1024. It cannot be modified after creation.
+	// The actual effective vector dimensions. Default value: 1024. It cannot be modified after creation.
 	//
 	// example:
 	//
@@ -167,7 +161,7 @@ type UpdateKnowledgeBaseResponseBodyData struct {
 	EmbeddingDimension *int32 `json:"embeddingDimension,omitempty" xml:"embeddingDimension,omitempty"`
 	// Deprecated
 	//
-	// The name of the model that actually takes effect. It cannot be modified after creation. Default value: text-embedding-v4.
+	// The actual effective model name. It cannot be modified after creation. Default value: text-embedding-v4.
 	//
 	// example:
 	//
@@ -181,14 +175,14 @@ type UpdateKnowledgeBaseResponseBodyData struct {
 	//
 	// kb-001
 	KnowledgeBaseId *string `json:"knowledgeBaseId,omitempty" xml:"knowledgeBaseId,omitempty"`
-	// The masked error summary returned when a lifecycle operation fails.
+	// The masked error summary when a lifecycle operation fails.
 	//
 	// if can be null:
 	// true
 	LastError *UpdateKnowledgeBaseResponseBodyDataLastError `json:"lastError,omitempty" xml:"lastError,omitempty" type:"Struct"`
-	// The metadata field definition. It is determined upon creation and cannot be modified afterwards. It includes constant or system variable configurations.
+	// The metadata field definition. It is determined during creation and cannot be modified afterward. It includes configurations for constants or system variables.
 	MetadataSchema []*UpdateKnowledgeBaseResponseBodyDataMetadataSchema `json:"metadataSchema,omitempty" xml:"metadataSchema,omitempty" type:"Repeated"`
-	// In intelligent mode, only the multimodal switch enabled and the actually allowed file types assetTypes are returned. In custom mode, text configurations are returned through multimodal.text, and enabled image, audio, and video configurations are returned. When creating a knowledge base, if any of embeddingModel, embeddingDimension, or chunkConfiguration is passed at the top level, the response also returns these three items at the top level. Updates do not change the return location.
+	// In intelligent mode, only the multimodal switch enabled and the actual allowed file types assetTypes are returned. In custom mode, text configurations are returned through multimodal.text, and enabled image, audio, and video configurations are returned. When creating a knowledge base, if any of embeddingModel, embeddingDimension, or chunkConfiguration is passed at the top level, the response also returns these three items at the top level. Updates do not change the return location.
 	Multimodal *UpdateKnowledgeBaseResponseBodyDataMultimodal `json:"multimodal,omitempty" xml:"multimodal,omitempty" type:"Struct"`
 	// The display name of the knowledge base.
 	//
@@ -196,7 +190,7 @@ type UpdateKnowledgeBaseResponseBodyData struct {
 	//
 	// product-docs
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The region where the knowledge base resides. This is consistent with the workspace to which it belongs and is maintained by the server.
+	// The region where the knowledge base is located. This is consistent with the workspace to which it belongs and is maintained by the server.
 	//
 	// example:
 	//
@@ -204,19 +198,19 @@ type UpdateKnowledgeBaseResponseBodyData struct {
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
 	// The effective search configuration with resolved platform default values. This configuration can be overridden by a single search request.
 	SearchConfiguration *UpdateKnowledgeBaseResponseBodyDataSearchConfiguration `json:"searchConfiguration,omitempty" xml:"searchConfiguration,omitempty" type:"Struct"`
-	// You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the knowledge base is being created. Active indicates that the knowledge base is created. CreateFailed indicates that the creation failed. The deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion request is accepted, GetKnowledgeBase returns that the resource does not exist, ListKnowledgeBases no longer displays the resource, and the system continues to clean up the resource in the background. For the cause of a creation failure, see lastError.
+	// You can call GetKnowledgeBase and ListKnowledgeBases to query the creation progress. Creating indicates that the creation is in progress, Active indicates that the creation is successful, and CreateFailed indicates that the creation failed. The deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion is accepted, GetKnowledgeBase returns that the resource does not exist, ListKnowledgeBases no longer displays the resource, and the backend continues to clean up the resource. For the cause of a creation failure, see lastError.
 	//
 	// example:
 	//
 	// Active
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The read-only tenant ownership. It is parsed by Magic based on the trusted gateway call identity and bound during creation. It is consistent with the tenant of the workspace to which the resource belongs. Client-specified or modified values are not accepted.
+	// The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It matches the tenant of the associated workspace. Client-specified or modified values are not accepted.
 	//
 	// example:
 	//
 	// 1234567890123456
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The creation time in ISO 8601 format in UTC.
+	// The time in ISO 8601 UTC format.
 	//
 	// example:
 	//
@@ -236,10 +230,6 @@ func (s UpdateKnowledgeBaseResponseBodyData) String() string {
 
 func (s UpdateKnowledgeBaseResponseBodyData) GoString() string {
 	return s.String()
-}
-
-func (s *UpdateKnowledgeBaseResponseBodyData) GetAssetTagsEnabled() *bool {
-	return s.AssetTagsEnabled
 }
 
 func (s *UpdateKnowledgeBaseResponseBodyData) GetChunkConfiguration() *UpdateKnowledgeBaseResponseBodyDataChunkConfiguration {
@@ -312,11 +302,6 @@ func (s *UpdateKnowledgeBaseResponseBodyData) GetUpdatedAt() *string {
 
 func (s *UpdateKnowledgeBaseResponseBodyData) GetWorkspaceId() *string {
 	return s.WorkspaceId
-}
-
-func (s *UpdateKnowledgeBaseResponseBodyData) SetAssetTagsEnabled(v bool) *UpdateKnowledgeBaseResponseBodyData {
-	s.AssetTagsEnabled = &v
-	return s
 }
 
 func (s *UpdateKnowledgeBaseResponseBodyData) SetChunkConfiguration(v *UpdateKnowledgeBaseResponseBodyDataChunkConfiguration) *UpdateKnowledgeBaseResponseBodyData {
@@ -448,19 +433,19 @@ func (s *UpdateKnowledgeBaseResponseBodyData) Validate() error {
 }
 
 type UpdateKnowledgeBaseResponseBodyDataChunkConfiguration struct {
-	// Required under BY_HEADING, with a range of 1 to 6. Headings at or above this level serve as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. Ignored for other strategies and validated by the backend according to the strategy.
+	// Required when the strategy is BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. Ignored for other strategies and validated by the backend based on the strategy.
 	//
 	// example:
 	//
 	// 2
 	HeadingLevel *int32 `json:"headingLevel,omitempty" xml:"headingLevel,omitempty"`
-	// Ranges from 1 to 6000 characters, following the character length metric of EB, not the token count. If omitted, the server-side default value is used.
+	// The maximum number of characters per chunk, ranging from 1 to 6000. This value follows the character length metric of EB and is not the token count. If omitted, the server-side default value is used.
 	//
 	// example:
 	//
 	// 512
 	MaxChunkSize *int32 `json:"maxChunkSize,omitempty" xml:"maxChunkSize,omitempty"`
-	// Applicable only to BY_LENGTH, in characters, with a default of 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize, ensuring the total length after overlapping does not exceed the maximum chunk size. Ignored for other strategies and validated by the backend according to the strategy.
+	// Takes effect only when the strategy is BY_LENGTH. The unit is characters. Default value: 0. Valid values must be greater than or equal to 0 and less than the valid maxChunkSize, ensuring that the chunk length does not exceed the maximum limit after overlapping. Ignored for other strategies and validated by the backend based on the strategy.
 	//
 	// example:
 	//
@@ -468,13 +453,13 @@ type UpdateKnowledgeBaseResponseBodyDataChunkConfiguration struct {
 	OverlapSize *int32 `json:"overlapSize,omitempty" xml:"overlapSize,omitempty"`
 	// The text preprocessing rules applied before chunking.
 	PreprocessRules *UpdateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules `json:"preprocessRules,omitempty" xml:"preprocessRules,omitempty" type:"Struct"`
-	// Required and non-empty under BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.
+	// Required and cannot be empty when the strategy is BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.
 	//
 	// example:
 	//
 	// \n\n
 	Separator *string `json:"separator,omitempty" xml:"separator,omitempty"`
-	// Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted in phase 1 when creating or updating configurations.
+	// Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the first phase.
 	//
 	// This parameter is required.
 	//
@@ -607,19 +592,19 @@ type UpdateKnowledgeBaseResponseBodyDataEncryption struct {
 	//
 	// kb-customer-envelope-index-v1
 	CoverageVersion *string `json:"coverageVersion,omitempty" xml:"coverageVersion,omitempty"`
-	// The key status returned by the current key probe. Valid values: AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, and DEPENDENCY_UNAVAILABLE. If real-time probing is not performed, the value is PENDING_VERIFICATION.
+	// Based on the current key probe, the detailed status is returned as AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, or DEPENDENCY_UNAVAILABLE. If real-time probing is not performed, the status is PENDING_VERIFICATION.
 	//
 	// example:
 	//
 	// AVAILABLE
 	KeyStatus *string `json:"keyStatus,omitempty" xml:"keyStatus,omitempty"`
-	// The masked key ID returned for identification purposes only.
+	// Only the masked key ID used for identification is returned.
 	//
 	// example:
 	//
 	// ****b1c2d3
 	MaskedKeyId *string `json:"maskedKeyId,omitempty" xml:"maskedKeyId,omitempty"`
-	// Valid values: NONE indicates that resource-level KMS encryption is disabled, PLATFORM_MANAGED indicates platform-managed encryption, and CUSTOMER_MANAGED indicates customer-managed keys.
+	// NONE indicates that resource-level KMS encryption is not enabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates a customer-managed key.
 	//
 	// example:
 	//
@@ -627,9 +612,9 @@ type UpdateKnowledgeBaseResponseBodyDataEncryption struct {
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
 	// Indicates whether protected processing is enabled for the resource. The key is still verified before processing.
 	ProtectedProcessingEnabled *bool `json:"protectedProcessingEnabled,omitempty" xml:"protectedProcessingEnabled,omitempty"`
-	// Indicates whether you can query the published version of the knowledge base through the existing search endpoint. This is independent of the verification status of the physical encryption of the index replica.
+	// Indicates whether published versions of the knowledge base can be queried through existing search endpoints. This is independent of the verification status of physical encryption for index replicas.
 	ProtectedSearchEnabled *bool `json:"protectedSearchEnabled,omitempty" xml:"protectedSearchEnabled,omitempty"`
-	// This field is omitted in NONE mode. Valid values: UNVERIFIED indicates that the coverage is pending verification, ORIGINALS_ONLY indicates original files, ORIGINALS_AND_PROCESSING indicates original files and processed artifacts, and OTS_BASE_TABLES_AND_OSS_BUCKET indicates the default encryption configuration for OTS base tables and OSS buckets.
+	// This field is omitted in NONE mode. UNVERIFIED indicates that the coverage is pending verification. ORIGINALS_ONLY indicates original files. ORIGINALS_AND_PROCESSING indicates original files and processed artifacts. OTS_BASE_TABLES_AND_OSS_BUCKET indicates the default encryption configuration for OTS base tables and OSS buckets.
 	//
 	// example:
 	//
@@ -758,7 +743,7 @@ func (s *UpdateKnowledgeBaseResponseBodyDataLastError) Validate() error {
 }
 
 type UpdateKnowledgeBaseResponseBodyDataMetadataSchema struct {
-	// The name of the metadata field for the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system control fields.
+	// The name of the metadata field for the knowledge base in the workspace. It must be unique within the same schema and cannot occupy system control fields.
 	//
 	// This parameter is required.
 	//
@@ -766,7 +751,7 @@ type UpdateKnowledgeBaseResponseBodyDataMetadataSchema struct {
 	//
 	// department
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The type of the field. Valid values: STRING, LONG, DOUBLE, BOOLEAN, and DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not accepted.
+	// The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not accepted.
 	//
 	// This parameter is required.
 	//
@@ -774,13 +759,13 @@ type UpdateKnowledgeBaseResponseBodyDataMetadataSchema struct {
 	//
 	// STRING
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The fixed value or system variable name. The following system variables are supported: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. In this operation, DOCUMENT_	- refers to the original asset, and the variable names are retained for EB compatibility.
+	// The fixed value or system variable name. The following variables are used: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_	- refers to the original asset in this operation, and the variable names are retained for EB compatibility.
 	//
 	// example:
 	//
 	// engineering
 	Value *string `json:"value,omitempty" xml:"value,omitempty"`
-	// The value mode. Valid values: CONSTANT and SYSTEM_VARIABLE. CONSTANT indicates a constant. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten. The value mode cannot be modified after the schema is created.
+	// The value mode. CONSTANT indicates a constant: a fixed value is used when the value is not empty, and the value is assigned during upload if not configured. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by customers. The schema cannot be modified after creation.
 	//
 	// This parameter is required.
 	//
@@ -839,7 +824,7 @@ func (s *UpdateKnowledgeBaseResponseBodyDataMetadataSchema) Validate() error {
 }
 
 type UpdateKnowledgeBaseResponseBodyDataMultimodal struct {
-	// When multimodal is disabled, only DOCUMENT is allowed. When multimodal is enabled and this parameter is omitted or an empty array is passed, all four types (DOCUMENT, IMAGE, AUDIO, and VIDEO) are supported by default. If a non-empty array is passed, only the listed types can be uploaded, and duplicates are not allowed. Pass ["DOCUMENT"] to allow only documents, or ["IMAGE"] to allow only independent images. When multimodal is enabled and document upload is allowed, not selecting IMAGE does not affect the extraction and retrieval of embedded images in documents. This setting does not restrict query inputs. The response returns the actually allowed upload types.
+	// When multimodal is disabled, only DOCUMENT is allowed. When enabled, if this parameter is omitted or an empty array is passed, all four types (DOCUMENT, IMAGE, AUDIO, and VIDEO) are supported by default. If a non-empty array is passed, only the listed types can be uploaded, and duplicates are not allowed. Pass ["DOCUMENT"] to allow only documents, or ["IMAGE"] to allow only independent images. When multimodal is enabled and document upload is allowed, not selecting IMAGE does not affect the extraction and retrieval of embedded images in documents. This setting does not restrict query inputs. The response returns the actual allowed upload types.
 	//
 	// example:
 	//
@@ -847,7 +832,7 @@ type UpdateKnowledgeBaseResponseBodyDataMultimodal struct {
 	AssetTypes []*string `json:"assetTypes,omitempty" xml:"assetTypes,omitempty" type:"Repeated"`
 	// Settings can be configured only when AUDIO upload is allowed. The text embedding model is used after audio transcription. Omit audio when using the default configurations.
 	Audio *UpdateKnowledgeBaseResponseBodyDataMultimodalAudio `json:"audio,omitempty" xml:"audio,omitempty" type:"Struct"`
-	// Default value: false. Only the document body is parsed, and images in the document are not extracted separately. If set to true, the processing and retrieval of document illustrations and independent media are supported. It cannot be modified after creation.
+	// Default value: false. Only the document body is parsed, and images in the document are not extracted separately. When set to true, the processing and retrieval of document illustrations and independent media are supported. It cannot be modified after creation.
 	//
 	// example:
 	//
@@ -857,7 +842,7 @@ type UpdateKnowledgeBaseResponseBodyDataMultimodal struct {
 	Image *UpdateKnowledgeBaseResponseBodyDataMultimodalImage `json:"image,omitempty" xml:"image,omitempty" type:"Struct"`
 	// The text embedding model, dimension, and chunking configuration in custom mode. It can be omitted during creation. This field is not returned in intelligent mode.
 	Text *UpdateKnowledgeBaseResponseBodyDataMultimodalText `json:"text,omitempty" xml:"text,omitempty" type:"Struct"`
-	// Settings are available only when VIDEO uploads are allowed. Omit video when using the default configurations.
+	// Settings can be applied only when VIDEO uploads are allowed. Omit video when using the default configurations.
 	Video *UpdateKnowledgeBaseResponseBodyDataMultimodalVideo `json:"video,omitempty" xml:"video,omitempty" type:"Struct"`
 }
 
@@ -948,13 +933,13 @@ func (s *UpdateKnowledgeBaseResponseBodyDataMultimodal) Validate() error {
 }
 
 type UpdateKnowledgeBaseResponseBodyDataMultimodalAudio struct {
-	// AUTO indicates automatic slicing based on voice content. FIXED_DURATION indicates slicing by fixed duration. Default value: AUTO.
+	// AUTO indicates automatic slicing based on voice content, and FIXED_DURATION indicates slicing by fixed duration. Default value: AUTO.
 	//
 	// example:
 	//
 	// FIXED_DURATION
 	ChunkStrategy *string `json:"chunkStrategy,omitempty" xml:"chunkStrategy,omitempty"`
-	// Valid values: an integer from 1 to 600. Unit: seconds. This parameter is required only when chunkStrategy is set to FIXED_DURATION. Do not specify this parameter for automatic chunking.
+	// The value must be an integer from 1 to 600, in seconds. This parameter is required only when chunkStrategy is set to FIXED_DURATION. Do not specify this parameter when automatic chunking is enabled.
 	//
 	// example:
 	//
@@ -993,19 +978,19 @@ func (s *UpdateKnowledgeBaseResponseBodyDataMultimodalAudio) Validate() error {
 }
 
 type UpdateKnowledgeBaseResponseBodyDataMultimodalImage struct {
-	// AUTO indicates automatic slicing by the system. SINGLE_IMAGE indicates one slice per image. The default value is AUTO in intelligent mode and SINGLE_IMAGE in custom mode.
+	// AUTO indicates automatic slicing by the system, and SINGLE_IMAGE indicates one slice per image. Default value in intelligent mode: AUTO. Default value in custom mode: SINGLE_IMAGE.
 	//
 	// example:
 	//
 	// SINGLE_IMAGE
 	ChunkStrategy *string `json:"chunkStrategy,omitempty" xml:"chunkStrategy,omitempty"`
-	// If omitted, the value is selected by the system. The current default value is 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.
+	// If omitted, it is selected by the system. Current default value: 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.
 	//
 	// example:
 	//
 	// 1024
 	EmbeddingDimension *int32 `json:"embeddingDimension,omitempty" xml:"embeddingDimension,omitempty"`
-	// The vector model shared by embedded images in documents and independent images. If omitted, the model is selected based on the region where the knowledge base is located. Select a model available in the current region.
+	// The vector model shared by embedded images in documents and independent images. If omitted, it is selected based on the region of the knowledge base. Select a model available in the current region.
 	//
 	// example:
 	//
@@ -1061,7 +1046,7 @@ type UpdateKnowledgeBaseResponseBodyDataMultimodalText struct {
 	//
 	// 1024
 	EmbeddingDimension *int32 `json:"embeddingDimension,omitempty" xml:"embeddingDimension,omitempty"`
-	// Optional in custom mode. If omitted, the default value is text-embedding-v4. Omit this parameter in intelligent mode. It cannot be modified after creation.
+	// Optional in custom mode. Default value: text-embedding-v4 if omitted. Omit this parameter in intelligent mode. It cannot be modified after creation.
 	//
 	// example:
 	//
@@ -1114,19 +1099,19 @@ func (s *UpdateKnowledgeBaseResponseBodyDataMultimodalText) Validate() error {
 }
 
 type UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration struct {
-	// Applicable only to BY_HEADING. The heading level ranges from 1 to 6. Headings with a level number less than or equal to this value serve as chunk boundaries.
+	// Takes effect only when the strategy is BY_HEADING. The heading level ranges from 1 to 6. Headings with a level number less than or equal to this value are used as chunk boundaries.
 	//
 	// example:
 	//
 	// 2
 	HeadingLevel *int32 `json:"headingLevel,omitempty" xml:"headingLevel,omitempty"`
-	// The maximum number of characters per chunk ranges from 1 to 6000, with a default of 512.
+	// The maximum number of characters per chunk. Valid values: 1 to 6000. Default value: 512.
 	//
 	// example:
 	//
 	// 1024
 	MaxChunkSize *int32 `json:"maxChunkSize,omitempty" xml:"maxChunkSize,omitempty"`
-	// Applicable only to BY_LENGTH. The number of overlapping characters between adjacent chunks. The value must be greater than or equal to 0 and less than maxChunkSize. Defaults to 0.
+	// Takes effect only when the strategy is BY_LENGTH. The number of overlapping characters between adjacent chunks. Valid values: greater than or equal to 0 and less than maxChunkSize. Default value: 0.
 	//
 	// example:
 	//
@@ -1134,7 +1119,7 @@ type UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration struct 
 	OverlapSize *int32 `json:"overlapSize,omitempty" xml:"overlapSize,omitempty"`
 	// The text preprocessing rules applied before chunking.
 	PreprocessRules *UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules `json:"preprocessRules,omitempty" xml:"preprocessRules,omitempty" type:"Struct"`
-	// Required and non-empty under BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.
+	// Required and cannot be empty when the strategy is BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.
 	//
 	// example:
 	//
@@ -1265,13 +1250,13 @@ func (s *UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPrep
 }
 
 type UpdateKnowledgeBaseResponseBodyDataMultimodalVideo struct {
-	// Default value: AUTO, which automatically chunks the video based on its content. If you explicitly specify FIXED_DURATION, the video is chunked by a fixed duration, and the last chunk retains the remaining duration.
+	// The default value is AUTO, which automatically chunks the video based on its content. If FIXED_DURATION is explicitly specified, the video is chunked by a fixed duration, and the last chunk retains the remaining duration.
 	//
 	// example:
 	//
 	// AUTO
 	ChunkStrategy *string `json:"chunkStrategy,omitempty" xml:"chunkStrategy,omitempty"`
-	// If omitted, the value is selected by the system. The current default value is 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.
+	// If omitted, it is selected by the system. Current default value: 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.
 	//
 	// example:
 	//
@@ -1283,7 +1268,7 @@ type UpdateKnowledgeBaseResponseBodyDataMultimodalVideo struct {
 	//
 	// qwen3-vl-embedding
 	EmbeddingModel *string `json:"embeddingModel,omitempty" xml:"embeddingModel,omitempty"`
-	// This parameter is required only when chunkStrategy is set to FIXED_DURATION. Valid values: an integer from 1 to 600. Unit: seconds. Do not specify this parameter for automatic chunking.
+	// This parameter is required only when chunkStrategy is set to FIXED_DURATION. The value must be an integer from 1 to 600, in seconds. Do not specify this parameter when automatic chunking is enabled.
 	//
 	// example:
 	//
@@ -1340,19 +1325,19 @@ func (s *UpdateKnowledgeBaseResponseBodyDataMultimodalVideo) Validate() error {
 }
 
 type UpdateKnowledgeBaseResponseBodyDataSearchConfiguration struct {
-	// Valid values: KEYWORD for keyword retrieve, VECTOR for AISearch, and HYBRID for hybrid retrieve. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
+	// KEYWORD indicates keyword retrieve, VECTOR indicates AISearch, and HYBRID indicates hybrid retrieve. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
 	//
 	// example:
 	//
 	// HYBRID
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The rank fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only in HYBRID mode. The default value is RRF.
+	// The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only in HYBRID mode. The default value is RRF.
 	//
 	// example:
 	//
 	// RRF
 	RankAlgorithm *string `json:"rankAlgorithm,omitempty" xml:"rankAlgorithm,omitempty"`
-	// Specifies whether to enable reranking by default. This parameter applies to all three search modes. If explicitly specified in the request, it overrides this configuration. If neither is configured, the default value is false.
+	// Specifies whether reranking is enabled by default. This applies to all three search modes. An explicit value in the request overrides this configuration. If neither is configured, the default value is false.
 	//
 	// example:
 	//
@@ -1370,7 +1355,7 @@ type UpdateKnowledgeBaseResponseBodyDataSearchConfiguration struct {
 	//
 	// 60
 	RrfK *int32 `json:"rrfK,omitempty" xml:"rrfK,omitempty"`
-	// The default number of results to return. A maximum of 100 results can be returned. The request parameter takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after filtering by permissions and published versions.
+	// The maximum number of results to return is 100. The request parameter takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after filtering by permissions and published versions.
 	//
 	// example:
 	//

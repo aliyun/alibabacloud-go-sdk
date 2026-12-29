@@ -44,7 +44,7 @@ type GetKnowledgeBaseResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request tracking ID.
+	// The request trace ID.
 	//
 	// example:
 	//
@@ -126,15 +126,9 @@ func (s *GetKnowledgeBaseResponseBody) Validate() error {
 }
 
 type GetKnowledgeBaseResponseBodyData struct {
-	// Specifies whether asset tags can be set and filtered by using the tags parameter of SearchKnowledgeBase.
-	//
-	// example:
-	//
-	// true
-	AssetTagsEnabled *bool `json:"assetTagsEnabled,omitempty" xml:"assetTagsEnabled,omitempty"`
 	// Deprecated
 	//
-	// The valid configuration with default values resolved. This configuration affects only subsequently uploaded or explicitly reprocessed assets.
+	// The valid configuration with parsed default values. This configuration affects only subsequently uploaded or explicitly reprocessed assets.
 	ChunkConfiguration *GetKnowledgeBaseResponseBodyDataChunkConfiguration `json:"chunkConfiguration,omitempty" xml:"chunkConfiguration,omitempty" type:"Struct"`
 	// The configuration mode selected during creation. AUTO indicates intelligent configuration, and CUSTOM indicates custom configuration. The mode cannot be switched after creation.
 	//
@@ -181,14 +175,14 @@ type GetKnowledgeBaseResponseBodyData struct {
 	//
 	// kb-001
 	KnowledgeBaseId *string `json:"knowledgeBaseId,omitempty" xml:"knowledgeBaseId,omitempty"`
-	// The desensitized error summary when a lifecycle operation fails.
+	// The sanitized error summary when a lifecycle operation fails.
 	//
 	// if can be null:
 	// true
 	LastError *GetKnowledgeBaseResponseBodyDataLastError `json:"lastError,omitempty" xml:"lastError,omitempty" type:"Struct"`
-	// The metadata field definition. It is determined during creation and cannot be modified afterward. It includes configurations for constants or system variables.
+	// The metadata schema. It is determined during creation and cannot be modified afterward. It includes configurations for constants or system variables.
 	MetadataSchema []*GetKnowledgeBaseResponseBodyDataMetadataSchema `json:"metadataSchema,omitempty" xml:"metadataSchema,omitempty" type:"Repeated"`
-	// In intelligent mode, only the multimodal switch enabled and the actually allowed file types assetTypes are returned. In custom mode, text configuration is returned through multimodal.text, and the enabled image, audio, and video configurations are returned. When you create a knowledge base, if you pass any of embeddingModel, embeddingDimension, or chunkConfiguration at the top level, the response also returns these three items at the top level. Updates do not change the return location.
+	// In intelligent mode, only the multimodal switch enabled and the actually allowed file types assetTypes are returned. In custom mode, text configurations are returned through multimodal.text, and enabled image, audio, and video configurations are also returned. When creating a knowledge base, if any of embeddingModel, embeddingDimension, or chunkConfiguration is passed at the top level, the response also returns these three items at the top level. Updates do not change the return location.
 	Multimodal *GetKnowledgeBaseResponseBodyDataMultimodal `json:"multimodal,omitempty" xml:"multimodal,omitempty" type:"Struct"`
 	// The display name of the knowledge base.
 	//
@@ -196,21 +190,21 @@ type GetKnowledgeBaseResponseBodyData struct {
 	//
 	// product-docs
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The region where the knowledge base is located. This is consistent with the workspace to which it belongs and is maintained by the server.
+	// The region where the knowledge base is located. This is consistent with the region of the associated workspace and is maintained by the server.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The valid search configuration with platform default values resolved. This configuration can be overridden by a single search request.
+	// The valid search configuration with parsed platform default values. This configuration can be overridden by a single search request.
 	SearchConfiguration *GetKnowledgeBaseResponseBodyDataSearchConfiguration `json:"searchConfiguration,omitempty" xml:"searchConfiguration,omitempty" type:"Struct"`
-	// You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the knowledge base is being created. Active indicates that the knowledge base is created. CreateFailed indicates that the creation failed. The deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion request is accepted, GetKnowledgeBase returns a resource not found error, ListKnowledgeBases no longer displays the resource, and the backend continues to clean up the resource. For the cause of a creation failure, see lastError.
+	// You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the knowledge base is being created. Active indicates that the creation is successful. CreateFailed indicates that the creation failed. The deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion request is accepted, GetKnowledgeBase returns that the resource does not exist, ListKnowledgeBases no longer displays the resource, and the system continues to clean up the resource in the background. For the cause of a creation failure, see lastError.
 	//
 	// example:
 	//
 	// Active
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It is consistent with the tenant of the workspace to which the resource belongs. Client-specified or modified values are not accepted.
+	// The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It is consistent with the tenant of the workspace to which it belongs. Client-specified or modified values are not accepted.
 	//
 	// example:
 	//
@@ -236,10 +230,6 @@ func (s GetKnowledgeBaseResponseBodyData) String() string {
 
 func (s GetKnowledgeBaseResponseBodyData) GoString() string {
 	return s.String()
-}
-
-func (s *GetKnowledgeBaseResponseBodyData) GetAssetTagsEnabled() *bool {
-	return s.AssetTagsEnabled
 }
 
 func (s *GetKnowledgeBaseResponseBodyData) GetChunkConfiguration() *GetKnowledgeBaseResponseBodyDataChunkConfiguration {
@@ -312,11 +302,6 @@ func (s *GetKnowledgeBaseResponseBodyData) GetUpdatedAt() *string {
 
 func (s *GetKnowledgeBaseResponseBodyData) GetWorkspaceId() *string {
 	return s.WorkspaceId
-}
-
-func (s *GetKnowledgeBaseResponseBodyData) SetAssetTagsEnabled(v bool) *GetKnowledgeBaseResponseBodyData {
-	s.AssetTagsEnabled = &v
-	return s
 }
 
 func (s *GetKnowledgeBaseResponseBodyData) SetChunkConfiguration(v *GetKnowledgeBaseResponseBodyDataChunkConfiguration) *GetKnowledgeBaseResponseBodyData {
@@ -454,7 +439,7 @@ type GetKnowledgeBaseResponseBodyDataChunkConfiguration struct {
 	//
 	// 2
 	HeadingLevel *int32 `json:"headingLevel,omitempty" xml:"headingLevel,omitempty"`
-	// The value ranges from 1 to 6000 characters. This follows the character length metric of EB, not the token count. If omitted, the server default value is used.
+	// The value ranges from 1 to 6000 characters. This parameter uses the character length metric of EB, not the token count. If omitted, the server default value is used.
 	//
 	// example:
 	//
@@ -468,7 +453,7 @@ type GetKnowledgeBaseResponseBodyDataChunkConfiguration struct {
 	OverlapSize *int32 `json:"overlapSize,omitempty" xml:"overlapSize,omitempty"`
 	// The text preprocessing rules before chunking.
 	PreprocessRules *GetKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules `json:"preprocessRules,omitempty" xml:"preprocessRules,omitempty" type:"Struct"`
-	// Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. It is ignored for other strategies.
+	// Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.
 	//
 	// example:
 	//
@@ -607,7 +592,7 @@ type GetKnowledgeBaseResponseBodyDataEncryption struct {
 	//
 	// kb-customer-envelope-index-v1
 	CoverageVersion *string `json:"coverageVersion,omitempty" xml:"coverageVersion,omitempty"`
-	// The key status returned by the current key probe. Valid values: AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, and DEPENDENCY_UNAVAILABLE. If real-time probing is not performed, the value is PENDING_VERIFICATION.
+	// Based on the current key usage probe, the detailed status is returned as AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, or DEPENDENCY_UNAVAILABLE. If real-time probing is not performed, the status is PENDING_VERIFICATION.
 	//
 	// example:
 	//
@@ -625,9 +610,9 @@ type GetKnowledgeBaseResponseBodyDataEncryption struct {
 	//
 	// CUSTOMER_MANAGED
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// Specifies whether protected processing is enabled for the resource. The key is still verified before processing.
+	// Indicates whether protected processing is enabled for the resource. The key is still verified before processing.
 	ProtectedProcessingEnabled *bool `json:"protectedProcessingEnabled,omitempty" xml:"protectedProcessingEnabled,omitempty"`
-	// Specifies whether you can query published versions of the knowledge base through existing search endpoints. This is independent of the verification status of physical encryption for index replicas.
+	// Indicates whether the published version of the knowledge base can be queried through existing search endpoints. This is independent of the verification status of physical encryption for index replicas.
 	ProtectedSearchEnabled *bool `json:"protectedSearchEnabled,omitempty" xml:"protectedSearchEnabled,omitempty"`
 	// This field is omitted in NONE mode. UNVERIFIED indicates that the coverage is pending verification. ORIGINALS_ONLY indicates original files. ORIGINALS_AND_PROCESSING indicates original files and processed artifacts. OTS_BASE_TABLES_AND_OSS_BUCKET indicates the default encryption configuration for OTS base tables and OSS buckets.
 	//
@@ -719,7 +704,7 @@ type GetKnowledgeBaseResponseBodyDataLastError struct {
 	//
 	// ProcessingFailed
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The desensitized error summary that can be displayed to users.
+	// The sanitized error summary that can be displayed to users.
 	//
 	// example:
 	//
@@ -758,7 +743,7 @@ func (s *GetKnowledgeBaseResponseBodyDataLastError) Validate() error {
 }
 
 type GetKnowledgeBaseResponseBodyDataMetadataSchema struct {
-	// The name of the metadata field for the knowledge base in the workspace. It must be unique within the same schema and cannot occupy system control fields.
+	// The metadata field name for the knowledge base within the workspace. It must be unique within the same schema and cannot use reserved system control fields.
 	//
 	// This parameter is required.
 	//
@@ -766,7 +751,7 @@ type GetKnowledgeBaseResponseBodyDataMetadataSchema struct {
 	//
 	// department
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, and DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not accepted.
+	// The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not supported.
 	//
 	// This parameter is required.
 	//
@@ -774,13 +759,13 @@ type GetKnowledgeBaseResponseBodyDataMetadataSchema struct {
 	//
 	// STRING
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The fixed value or system variable name. The following system variables are supported: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. In this operation, DOCUMENT_	- refers to the original asset, and the variable names are retained for EB compatibility.
+	// The fixed value or system variable name. Supported variables include DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_	- refers to the original asset in this API operation. Variable names are retained for EB compatibility.
 	//
 	// example:
 	//
 	// engineering
 	Value *string `json:"value,omitempty" xml:"value,omitempty"`
-	// The value mode. Valid values: CONSTANT indicates a constant. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by the customer. The value mode cannot be modified after the schema is created.
+	// The value mode. CONSTANT indicates a constant: a fixed value is used when the value is not empty, and the value is assigned during upload if not configured. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by users. The schema cannot be modified after creation.
 	//
 	// This parameter is required.
 	//
@@ -839,15 +824,15 @@ func (s *GetKnowledgeBaseResponseBodyDataMetadataSchema) Validate() error {
 }
 
 type GetKnowledgeBaseResponseBodyDataMultimodal struct {
-	// When multimodal is disabled, only DOCUMENT is allowed. When multimodal is enabled and this parameter is omitted or an empty array is passed, all four types (DOCUMENT, IMAGE, AUDIO, and VIDEO) are supported by default. If a non-empty array is passed, only the listed types can be uploaded, and duplicates are not allowed. Pass ["DOCUMENT"] to allow only documents, and ["IMAGE"] to allow only independent images. When multimodal is enabled and document upload is allowed, not selecting IMAGE does not affect the extraction and retrieval of embedded images in documents. This setting does not restrict query inputs. The response returns the actually allowed upload types.
+	// When multimodal features are disabled, only DOCUMENT is allowed. When enabled, if this parameter is omitted or an empty array is passed, all four types (DOCUMENT, IMAGE, AUDIO, and VIDEO) are supported by default. If a non-empty array is passed, only the listed types are allowed for upload, and duplicates are not allowed. To allow only documents, pass ["DOCUMENT"]. To allow only independent images, pass ["IMAGE"]. When multimodal features are enabled and document upload is allowed, not selecting IMAGE does not affect the extraction and retrieval of embedded images in documents. This setting does not restrict query inputs. The response returns the actual allowed upload types.
 	//
 	// example:
 	//
 	// ["IMAGE","VIDEO"]
 	AssetTypes []*string `json:"assetTypes,omitempty" xml:"assetTypes,omitempty" type:"Repeated"`
-	// Settings can be configured only when AUDIO upload is allowed. The text embedding model is used after audio transcription. Omit the audio parameter when using the default configurations.
+	// Settings are available only when AUDIO upload is allowed. The text embedding model is used after audio transcription. Omit the audio parameter when using the default configurations.
 	Audio *GetKnowledgeBaseResponseBodyDataMultimodalAudio `json:"audio,omitempty" xml:"audio,omitempty" type:"Struct"`
-	// Default value: false. Only the document body is parsed, and images in the document are not extracted separately. If set to true, the processing and retrieval of document illustrations and independent media are supported. It cannot be modified after creation.
+	// Specifies whether to enable multimodal features. Default value: false. When set to false, only the document body is parsed, and images in the document are not extracted separately. When set to true, the processing and retrieval of document illustrations and independent media are supported. This parameter cannot be modified after creation.
 	//
 	// example:
 	//
@@ -855,9 +840,9 @@ type GetKnowledgeBaseResponseBodyDataMultimodal struct {
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// Applies to embedded images in documents and independent images. Omit the image parameter when using the default configurations.
 	Image *GetKnowledgeBaseResponseBodyDataMultimodalImage `json:"image,omitempty" xml:"image,omitempty" type:"Struct"`
-	// The text embedding model, dimension, and chunking configuration in custom mode. It can be omitted during creation. This field is not returned in intelligent mode.
+	// The text embedding model, dimension, and chunking configuration in custom mode. This parameter can be omitted during creation. This field is not returned in intelligent mode.
 	Text *GetKnowledgeBaseResponseBodyDataMultimodalText `json:"text,omitempty" xml:"text,omitempty" type:"Struct"`
-	// Settings apply only when VIDEO uploads are allowed. Omit video to use the default configurations.
+	// You can specify these Settings only when VIDEO uploads are allowed. Omit video to use the default configurations.
 	Video *GetKnowledgeBaseResponseBodyDataMultimodalVideo `json:"video,omitempty" xml:"video,omitempty" type:"Struct"`
 }
 
@@ -948,13 +933,13 @@ func (s *GetKnowledgeBaseResponseBodyDataMultimodal) Validate() error {
 }
 
 type GetKnowledgeBaseResponseBodyDataMultimodalAudio struct {
-	// AUTO indicates automatic slicing based on voice content. FIXED_DURATION indicates slicing by fixed duration. Default value: AUTO.
+	// AUTO indicates automatic slicing based on speech content. FIXED_DURATION indicates slicing based on a fixed duration. Default value: AUTO.
 	//
 	// example:
 	//
 	// FIXED_DURATION
 	ChunkStrategy *string `json:"chunkStrategy,omitempty" xml:"chunkStrategy,omitempty"`
-	// The value is an integer from 1 to 600, in seconds. This parameter is required only when chunkStrategy is set to FIXED_DURATION. Do not specify this parameter for automatic segmentation.
+	// The value is an integer from 1 to 600, in seconds. This parameter is required only when chunkStrategy is set to FIXED_DURATION. You cannot specify this parameter when automatic segmentation is used.
 	//
 	// example:
 	//
@@ -1005,7 +990,7 @@ type GetKnowledgeBaseResponseBodyDataMultimodalImage struct {
 	//
 	// 1024
 	EmbeddingDimension *int32 `json:"embeddingDimension,omitempty" xml:"embeddingDimension,omitempty"`
-	// The embedding model shared by embedded images in documents and independent images. If omitted, the model is selected based on the region where the knowledge base is located. Select a model available in the current region.
+	// The vector model shared by embedded images in documents and independent images. If omitted, the model is selected based on the region where the knowledge base is located. Select a model available in the current region.
 	//
 	// example:
 	//
@@ -1053,7 +1038,7 @@ func (s *GetKnowledgeBaseResponseBodyDataMultimodalImage) Validate() error {
 }
 
 type GetKnowledgeBaseResponseBodyDataMultimodalText struct {
-	// Automatic chunking is used by default. Modifications apply to newly uploaded or reprocessed documents.
+	// By default, automatic chunking is used. Modifications apply to newly uploaded or reprocessed documents.
 	ChunkConfiguration *GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration `json:"chunkConfiguration,omitempty" xml:"chunkConfiguration,omitempty" type:"Struct"`
 	// Default value: 1024. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. It cannot be modified after creation.
 	//
@@ -1120,7 +1105,7 @@ type GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration struct {
 	//
 	// 2
 	HeadingLevel *int32 `json:"headingLevel,omitempty" xml:"headingLevel,omitempty"`
-	// The maximum number of characters in a chunk ranges from 1 to 6000. Default value: 512.
+	// The maximum number of characters in a chunk. Valid values: 1 to 6000. Default value: 512.
 	//
 	// example:
 	//
@@ -1134,13 +1119,13 @@ type GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration struct {
 	OverlapSize *int32 `json:"overlapSize,omitempty" xml:"overlapSize,omitempty"`
 	// The text preprocessing rules before chunking.
 	PreprocessRules *GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules `json:"preprocessRules,omitempty" xml:"preprocessRules,omitempty" type:"Struct"`
-	// Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. It is ignored for other strategies.
+	// Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.
 	//
 	// example:
 	//
 	// \n\n
 	Separator *string `json:"separator,omitempty" xml:"separator,omitempty"`
-	// If omitted, the default value is AUTO, which indicates automatic chunking based on content. BY_SEPARATOR indicates chunking by separator.
+	// If omitted, the default value is AUTO, which indicates automatic chunking based on content. BY_SEPARATOR indicates chunking based on separators.
 	//
 	// example:
 	//
@@ -1265,7 +1250,7 @@ func (s *GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreproc
 }
 
 type GetKnowledgeBaseResponseBodyDataMultimodalVideo struct {
-	// Default value: AUTO. Segments the video automatically based on its content. If explicitly set to FIXED_DURATION, the video is segmented by a fixed duration, and the last segment retains the remaining duration.
+	// The default value is AUTO, which automatically segments the video based on its content. If you explicitly specify FIXED_DURATION, the video is segmented by a fixed duration, and the last segment retains the remaining duration.
 	//
 	// example:
 	//
@@ -1283,7 +1268,7 @@ type GetKnowledgeBaseResponseBodyDataMultimodalVideo struct {
 	//
 	// qwen3-vl-embedding
 	EmbeddingModel *string `json:"embeddingModel,omitempty" xml:"embeddingModel,omitempty"`
-	// This parameter is required only when chunkStrategy is set to FIXED_DURATION. The value is an integer from 1 to 600, in seconds. Do not specify this parameter for automatic segmentation.
+	// This parameter is required only when chunkStrategy is set to FIXED_DURATION. The value is an integer from 1 to 600, in seconds. You cannot specify this parameter when automatic segmentation is used.
 	//
 	// example:
 	//
@@ -1340,7 +1325,7 @@ func (s *GetKnowledgeBaseResponseBodyDataMultimodalVideo) Validate() error {
 }
 
 type GetKnowledgeBaseResponseBodyDataSearchConfiguration struct {
-	// KEYWORD indicates keyword retrieve, VECTOR indicates AISearch retrieve, and HYBRID indicates hybrid retrieve. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
+	// KEYWORD indicates keyword retrieve, VECTOR indicates AISearch, and HYBRID indicates hybrid retrieve. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
 	//
 	// example:
 	//
@@ -1352,13 +1337,13 @@ type GetKnowledgeBaseResponseBodyDataSearchConfiguration struct {
 	//
 	// RRF
 	RankAlgorithm *string `json:"rankAlgorithm,omitempty" xml:"rankAlgorithm,omitempty"`
-	// Applies to all three search modes. If explicitly specified in the request, this configuration is overridden. If neither is configured, the value is false.
+	// This parameter applies to all three search modes. If explicitly specified in the request, it overrides this configuration. If neither is configured, the value is false.
 	//
 	// example:
 	//
 	// false
 	RerankEnabled *bool `json:"rerankEnabled,omitempty" xml:"rerankEnabled,omitempty"`
-	// Supports qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request configuration takes precedence over this configuration. If neither is configured, qwen3-rerank is used.
+	// Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request configuration takes precedence over this configuration. If neither is configured, qwen3-rerank is used.
 	//
 	// example:
 	//
@@ -1370,13 +1355,13 @@ type GetKnowledgeBaseResponseBodyDataSearchConfiguration struct {
 	//
 	// 60
 	RrfK *int32 `json:"rrfK,omitempty" xml:"rrfK,omitempty"`
-	// A maximum of 100 results are returned. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after permission and published version filtering.
+	// A maximum of 100 results are returned. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after permission and release version filtering.
 	//
 	// example:
 	//
 	// 20
 	TopK *int32 `json:"topK,omitempty" xml:"topK,omitempty"`
-	// The vector branch weight for WEIGHTED. The system default is 0.7. The keyword branch weight is 1 minus this value.
+	// The vector path weight for WEIGHTED. The system default is 0.7. The keyword path weight is 1 minus this value.
 	//
 	// example:
 	//

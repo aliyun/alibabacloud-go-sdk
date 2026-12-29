@@ -317,6 +317,12 @@ type CreateIdentityProviderResponseBodyDataConfiguration struct {
 	//
 	// https://idp.example.com/entity
 	EntityId *string `json:"entityId,omitempty" xml:"entityId,omitempty"`
+	// 上游实际状态，取值为 Enabled 或 Disabled。
+	//
+	// example:
+	//
+	// Enabled
+	JitProvisionStatus *string `json:"jitProvisionStatus,omitempty" xml:"jitProvisionStatus,omitempty"`
 	// Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
 	//
 	// example:
@@ -347,6 +353,10 @@ func (s *CreateIdentityProviderResponseBodyDataConfiguration) GetEntityId() *str
 	return s.EntityId
 }
 
+func (s *CreateIdentityProviderResponseBodyDataConfiguration) GetJitProvisionStatus() *string {
+	return s.JitProvisionStatus
+}
+
 func (s *CreateIdentityProviderResponseBodyDataConfiguration) GetLoginUrl() *string {
 	return s.LoginUrl
 }
@@ -362,6 +372,11 @@ func (s *CreateIdentityProviderResponseBodyDataConfiguration) SetBindingType(v s
 
 func (s *CreateIdentityProviderResponseBodyDataConfiguration) SetEntityId(v string) *CreateIdentityProviderResponseBodyDataConfiguration {
 	s.EntityId = &v
+	return s
+}
+
+func (s *CreateIdentityProviderResponseBodyDataConfiguration) SetJitProvisionStatus(v string) *CreateIdentityProviderResponseBodyDataConfiguration {
+	s.JitProvisionStatus = &v
 	return s
 }
 
@@ -410,6 +425,8 @@ type CreateIdentityProviderResponseBodyDataOidc struct {
 	//
 	// https://idp.example.com
 	Issuer *string `json:"issuer,omitempty" xml:"issuer,omitempty"`
+	// 首次配置默认关闭，更新省略时保留已保存的值。
+	JitProvisionEnabled *bool `json:"jitProvisionEnabled,omitempty" xml:"jitProvisionEnabled,omitempty"`
 	// The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
 	//
 	// example:
@@ -476,6 +493,10 @@ func (s *CreateIdentityProviderResponseBodyDataOidc) GetIssuer() *string {
 	return s.Issuer
 }
 
+func (s *CreateIdentityProviderResponseBodyDataOidc) GetJitProvisionEnabled() *bool {
+	return s.JitProvisionEnabled
+}
+
 func (s *CreateIdentityProviderResponseBodyDataOidc) GetJwksUri() *string {
 	return s.JwksUri
 }
@@ -522,6 +543,11 @@ func (s *CreateIdentityProviderResponseBodyDataOidc) SetDiscoveryEndpoint(v stri
 
 func (s *CreateIdentityProviderResponseBodyDataOidc) SetIssuer(v string) *CreateIdentityProviderResponseBodyDataOidc {
 	s.Issuer = &v
+	return s
+}
+
+func (s *CreateIdentityProviderResponseBodyDataOidc) SetJitProvisionEnabled(v bool) *CreateIdentityProviderResponseBodyDataOidc {
+	s.JitProvisionEnabled = &v
 	return s
 }
 
@@ -572,6 +598,8 @@ type CreateIdentityProviderResponseBodyDataSaml struct {
 	//
 	// https://idp.example.com/entity
 	EntityId *string `json:"entityId,omitempty" xml:"entityId,omitempty"`
+	// 首次配置默认关闭，更新省略时保留已保存的值。
+	JitProvisionEnabled *bool `json:"jitProvisionEnabled,omitempty" xml:"jitProvisionEnabled,omitempty"`
 	// Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
 	//
 	// example:
@@ -602,6 +630,10 @@ func (s *CreateIdentityProviderResponseBodyDataSaml) GetEntityId() *string {
 	return s.EntityId
 }
 
+func (s *CreateIdentityProviderResponseBodyDataSaml) GetJitProvisionEnabled() *bool {
+	return s.JitProvisionEnabled
+}
+
 func (s *CreateIdentityProviderResponseBodyDataSaml) GetLoginUrl() *string {
 	return s.LoginUrl
 }
@@ -617,6 +649,11 @@ func (s *CreateIdentityProviderResponseBodyDataSaml) SetBindingType(v string) *C
 
 func (s *CreateIdentityProviderResponseBodyDataSaml) SetEntityId(v string) *CreateIdentityProviderResponseBodyDataSaml {
 	s.EntityId = &v
+	return s
+}
+
+func (s *CreateIdentityProviderResponseBodyDataSaml) SetJitProvisionEnabled(v bool) *CreateIdentityProviderResponseBodyDataSaml {
+	s.JitProvisionEnabled = &v
 	return s
 }
 

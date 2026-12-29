@@ -16,11 +16,11 @@ type iUpdateKnowledgeBaseRequest interface {
 }
 
 type UpdateKnowledgeBaseRequest struct {
-	// Provide at least one field to be updated. Unprovided fields remain unchanged. For the description field, passing an empty string clears the description, while omitting it leaves the description unmodified.
+	// Provide at least one field to be updated. Fields that are not provided remain unchanged. You can pass an empty string to the description field to clear the description, or omit it to keep the description unchanged.
 	//
 	// This parameter is required.
 	Body *UpdateKnowledgeBaseRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
-	// Optional. For the same knowledge base, a retry with the same clientToken and identical update content returns the accepted result without further modification. If the content differs, an IdempotencyConflict error is returned.
+	// Optional. For the same knowledge base, a retry with the same clientToken and identical update content returns the accepted result without performing the modification again. If the content is different, an IdempotencyConflict error is returned.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ func (s *UpdateKnowledgeBaseRequest) Validate() error {
 type UpdateKnowledgeBaseRequestBody struct {
 	// Deprecated
 	//
-	// The valid configuration with parsed default values. Affects only subsequently newly uploaded or explicitly reprocessed assets.
+	// The valid configuration with parsed default values. This configuration affects only subsequently newly uploaded or explicitly reprocessed assets.
 	ChunkConfiguration *UpdateKnowledgeBaseRequestBodyChunkConfiguration `json:"chunkConfiguration,omitempty" xml:"chunkConfiguration,omitempty" type:"Struct"`
 	// The description of the knowledge base.
 	//
@@ -77,7 +77,7 @@ type UpdateKnowledgeBaseRequestBody struct {
 	//
 	// Product documentation knowledge base
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Modifiable only in custom mode (CUSTOM). multimodal.text.chunkConfiguration sets the text chunking rules, multimodal.image.chunkStrategy sets the image chunking method, and chunkStrategy and segmentSeconds under multimodal.audio or multimodal.video set the audio or video chunking method and duration.
+	// Can be modified only in custom mode (CUSTOM). Use multimodal.text.chunkConfiguration to set text chunking rules, multimodal.image.chunkStrategy to set the image chunking strategy, and the chunkStrategy and segmentSeconds parameters under multimodal.audio or multimodal.video to set the audio or video chunking strategy and duration.
 	Multimodal *UpdateKnowledgeBaseRequestBodyMultimodal `json:"multimodal,omitempty" xml:"multimodal,omitempty" type:"Struct"`
 	// The updated name of the knowledge base.
 	//
@@ -85,7 +85,7 @@ type UpdateKnowledgeBaseRequestBody struct {
 	//
 	// product-docs-v2
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The default search configuration at the knowledge base level. Updates take effect immediately for subsequent search requests. If omitted, the configuration is not modified.
+	// Updates the default search configuration at the knowledge base level, which takes effect immediately for subsequent search requests. If omitted, the configuration remains unchanged.
 	SearchConfiguration *UpdateKnowledgeBaseRequestBodySearchConfiguration `json:"searchConfiguration,omitempty" xml:"searchConfiguration,omitempty" type:"Struct"`
 }
 
@@ -162,19 +162,19 @@ func (s *UpdateKnowledgeBaseRequestBody) Validate() error {
 }
 
 type UpdateKnowledgeBaseRequestBodyChunkConfiguration struct {
-	// Required under BY_HEADING, with a range of 1 to 6. Headings at or above this level serve as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. Ignored for other strategies and validated by the backend according to the strategy.
+	// Required when the strategy is BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. Ignored for other strategies and validated by the backend based on the strategy.
 	//
 	// example:
 	//
 	// 2
 	HeadingLevel *int32 `json:"headingLevel,omitempty" xml:"headingLevel,omitempty"`
-	// Ranges from 1 to 6000 characters, following the character length metric of EB, not the token count. If omitted, the server-side default value is used.
+	// The maximum number of characters per chunk, ranging from 1 to 6000. This value follows the character length metric of EB and is not the token count. If omitted, the server-side default value is used.
 	//
 	// example:
 	//
 	// 512
 	MaxChunkSize *int32 `json:"maxChunkSize,omitempty" xml:"maxChunkSize,omitempty"`
-	// Applicable only to BY_LENGTH, in characters, with a default of 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize, ensuring the total length after overlapping does not exceed the maximum chunk size. Ignored for other strategies and validated by the backend according to the strategy.
+	// Takes effect only when the strategy is BY_LENGTH. The unit is characters. Default value: 0. Valid values must be greater than or equal to 0 and less than the valid maxChunkSize, ensuring that the chunk length does not exceed the maximum limit after overlapping. Ignored for other strategies and validated by the backend based on the strategy.
 	//
 	// example:
 	//
@@ -182,13 +182,13 @@ type UpdateKnowledgeBaseRequestBodyChunkConfiguration struct {
 	OverlapSize *int32 `json:"overlapSize,omitempty" xml:"overlapSize,omitempty"`
 	// The text preprocessing rules applied before chunking.
 	PreprocessRules *UpdateKnowledgeBaseRequestBodyChunkConfigurationPreprocessRules `json:"preprocessRules,omitempty" xml:"preprocessRules,omitempty" type:"Struct"`
-	// Required and non-empty under BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.
+	// Required and cannot be empty when the strategy is BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.
 	//
 	// example:
 	//
 	// \n\n
 	Separator *string `json:"separator,omitempty" xml:"separator,omitempty"`
-	// Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted in phase 1 when creating or updating configurations.
+	// Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the first phase.
 	//
 	// This parameter is required.
 	//
@@ -315,13 +315,13 @@ func (s *UpdateKnowledgeBaseRequestBodyChunkConfigurationPreprocessRules) Valida
 }
 
 type UpdateKnowledgeBaseRequestBodyMultimodal struct {
-	// The audio chunking method or duration can be modified only when the assetTypes of the knowledge base includes AUDIO.
+	// The audio chunking strategy or duration can be modified only when the assetTypes of the knowledge base includes AUDIO.
 	Audio *UpdateKnowledgeBaseRequestBodyMultimodalAudio `json:"audio,omitempty" xml:"audio,omitempty" type:"Struct"`
-	// Modifies the chunking method for inline and standalone images in documents.
+	// Modifies the chunking strategy for inline and standalone images in documents.
 	Image *UpdateKnowledgeBaseRequestBodyMultimodalImage `json:"image,omitempty" xml:"image,omitempty" type:"Struct"`
 	// Modifies the default text chunking configuration for documents.
 	Text *UpdateKnowledgeBaseRequestBodyMultimodalText `json:"text,omitempty" xml:"text,omitempty" type:"Struct"`
-	// The video chunking method or duration can be modified only when the assetTypes of the knowledge base includes VIDEO.
+	// The video chunking strategy or duration can be modified only when the assetTypes of the knowledge base includes VIDEO.
 	Video *UpdateKnowledgeBaseRequestBodyMultimodalVideo `json:"video,omitempty" xml:"video,omitempty" type:"Struct"`
 }
 
@@ -394,13 +394,13 @@ func (s *UpdateKnowledgeBaseRequestBodyMultimodal) Validate() error {
 }
 
 type UpdateKnowledgeBaseRequestBodyMultimodalAudio struct {
-	// AUTO chunks automatically based on audio content. FIXED_DURATION chunks by a fixed duration. If omitted, the current chunking method is retained.
+	// AUTO chunks audio automatically based on speech content. FIXED_DURATION chunks audio by a fixed duration. If omitted, the current chunking strategy is retained.
 	//
 	// example:
 	//
 	// FIXED_DURATION
 	ChunkStrategy *string `json:"chunkStrategy,omitempty" xml:"chunkStrategy,omitempty"`
-	// An integer ranging from 1 to 600, in seconds. This parameter must be specified when switching to FIXED_DURATION. If currently chunking by a fixed duration, this parameter can be modified independently. This parameter cannot be passed when using AUTO.
+	// The duration of each audio chunk, in seconds. Valid values: integers from 1 to 600. This parameter must be specified when switching to FIXED_DURATION. If the current strategy is already FIXED_DURATION, this parameter can be modified independently. This parameter cannot be specified when AUTO is used.
 	//
 	// example:
 	//
@@ -439,7 +439,7 @@ func (s *UpdateKnowledgeBaseRequestBodyMultimodalAudio) Validate() error {
 }
 
 type UpdateKnowledgeBaseRequestBodyMultimodalImage struct {
-	// AUTO allows the system to chunk automatically. SINGLE_IMAGE creates one chunk per image.
+	// AUTO allows the system to chunk images automatically. SINGLE_IMAGE creates one chunk per image.
 	//
 	// example:
 	//
@@ -469,7 +469,7 @@ func (s *UpdateKnowledgeBaseRequestBodyMultimodalImage) Validate() error {
 }
 
 type UpdateKnowledgeBaseRequestBodyMultimodalText struct {
-	// The default chunking configuration for documents. Modifiable only in custom mode.
+	// The default chunking configuration for documents. Can be modified only in custom mode.
 	ChunkConfiguration *UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration `json:"chunkConfiguration,omitempty" xml:"chunkConfiguration,omitempty" type:"Struct"`
 }
 
@@ -500,19 +500,19 @@ func (s *UpdateKnowledgeBaseRequestBodyMultimodalText) Validate() error {
 }
 
 type UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration struct {
-	// Applicable only to BY_HEADING. The heading level ranges from 1 to 6. Headings with a level number less than or equal to this value serve as chunk boundaries.
+	// Takes effect only when the strategy is BY_HEADING. The heading level ranges from 1 to 6. Headings with a level number less than or equal to this value are used as chunk boundaries.
 	//
 	// example:
 	//
 	// 2
 	HeadingLevel *int32 `json:"headingLevel,omitempty" xml:"headingLevel,omitempty"`
-	// The maximum number of characters per chunk ranges from 1 to 6000, with a default of 512.
+	// The maximum number of characters per chunk. Valid values: 1 to 6000. Default value: 512.
 	//
 	// example:
 	//
 	// 1024
 	MaxChunkSize *int32 `json:"maxChunkSize,omitempty" xml:"maxChunkSize,omitempty"`
-	// Applicable only to BY_LENGTH. The number of overlapping characters between adjacent chunks. The value must be greater than or equal to 0 and less than maxChunkSize. Defaults to 0.
+	// Takes effect only when the strategy is BY_LENGTH. The number of overlapping characters between adjacent chunks. Valid values: greater than or equal to 0 and less than maxChunkSize. Default value: 0.
 	//
 	// example:
 	//
@@ -520,7 +520,7 @@ type UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration struct {
 	OverlapSize *int32 `json:"overlapSize,omitempty" xml:"overlapSize,omitempty"`
 	// The text preprocessing rules applied before chunking.
 	PreprocessRules *UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules `json:"preprocessRules,omitempty" xml:"preprocessRules,omitempty" type:"Struct"`
-	// Required and non-empty under BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.
+	// Required and cannot be empty when the strategy is BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.
 	//
 	// example:
 	//
@@ -651,13 +651,13 @@ func (s *UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreproces
 }
 
 type UpdateKnowledgeBaseRequestBodyMultimodalVideo struct {
-	// AUTO chunks automatically based on video content. FIXED_DURATION chunks by a fixed duration. If omitted, the current chunking method is retained.
+	// AUTO chunks video automatically based on video content. FIXED_DURATION chunks video by a fixed duration. If omitted, the current chunking strategy is retained.
 	//
 	// example:
 	//
 	// FIXED_DURATION
 	ChunkStrategy *string `json:"chunkStrategy,omitempty" xml:"chunkStrategy,omitempty"`
-	// An integer ranging from 1 to 600, in seconds. This parameter must be specified when switching to FIXED_DURATION. If currently chunking by a fixed duration, this parameter can be modified independently. This parameter cannot be passed when using AUTO.
+	// The duration of each audio chunk, in seconds. Valid values: integers from 1 to 600. This parameter must be specified when switching to FIXED_DURATION. If the current strategy is already FIXED_DURATION, this parameter can be modified independently. This parameter cannot be specified when AUTO is used.
 	//
 	// example:
 	//
@@ -696,19 +696,19 @@ func (s *UpdateKnowledgeBaseRequestBodyMultimodalVideo) Validate() error {
 }
 
 type UpdateKnowledgeBaseRequestBodySearchConfiguration struct {
-	// The search mode. KEYWORD indicates keyword retrieve, VECTOR indicates vector retrieve, and HYBRID indicates hybrid retrieve. The request parameter takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
+	// KEYWORD indicates keyword retrieval, VECTOR indicates vector retrieval, and HYBRID indicates hybrid retrieval. The request parameter takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
 	//
 	// example:
 	//
 	// HYBRID
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The rank fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only in HYBRID mode. The default value is RRF.
+	// The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only in HYBRID mode. The default value is RRF.
 	//
 	// example:
 	//
 	// RRF
 	RankAlgorithm *string `json:"rankAlgorithm,omitempty" xml:"rankAlgorithm,omitempty"`
-	// Specifies whether to enable reranking by default. This parameter applies to all three search modes. If explicitly specified in the request, it overrides this configuration. If neither is configured, the default value is false.
+	// Specifies whether reranking is enabled by default. This applies to all three search modes. An explicit value in the request overrides this configuration. If neither is configured, the default value is false.
 	//
 	// example:
 	//
@@ -726,7 +726,7 @@ type UpdateKnowledgeBaseRequestBodySearchConfiguration struct {
 	//
 	// 60
 	RrfK *int32 `json:"rrfK,omitempty" xml:"rrfK,omitempty"`
-	// The default number of results to return. A maximum of 100 results can be returned. The request parameter takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after filtering by permissions and published versions.
+	// The maximum number of results to return is 100. The request parameter takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after filtering by permissions and published versions.
 	//
 	// example:
 	//

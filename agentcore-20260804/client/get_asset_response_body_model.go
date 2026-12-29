@@ -38,7 +38,7 @@ type GetAssetResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The description of the data masking result.
+	// The description of the masked result.
 	//
 	// example:
 	//
@@ -138,15 +138,15 @@ type GetAssetResponseBodyData struct {
 	//
 	// 0
 	AudioChunkCount *int32 `json:"audioChunkCount,omitempty" xml:"audioChunkCount,omitempty"`
-	// The effective chunking configuration used for this asset processing. Explicitly uploaded configurations take precedence over knowledge base defaults. Subsequent modifications to the knowledge base configuration do not change this snapshot.
+	// The effective chunking configuration used for the current asset processing. The explicitly uploaded configuration takes precedence over the knowledge base default values. Subsequent modifications to the knowledge base configuration do not change this snapshot.
 	ChunkConfiguration *GetAssetResponseBodyDataChunkConfiguration `json:"chunkConfiguration,omitempty" xml:"chunkConfiguration,omitempty" type:"Struct"`
-	// The total number of chunks in the currently published result. This value is 0 before the first publication. During re-chunking or editing, it still counts the published result.
+	// The total number of chunks in the currently published result. The value is 0 before the first publication. The published result is still counted during re-chunking or editing.
 	//
 	// example:
 	//
 	// 20
 	ChunkCount *int32 `json:"chunkCount,omitempty" xml:"chunkCount,omitempty"`
-	// The MIME type of the original file uploaded for the asset.
+	// The MIME type of the uploaded original file for the asset.
 	//
 	// example:
 	//
@@ -164,7 +164,7 @@ type GetAssetResponseBodyData struct {
 	//
 	// 3600000
 	DurationMs *int64 `json:"durationMs,omitempty" xml:"durationMs,omitempty"`
-	// Specifies whether the asset is enabled. If disabled, the asset is excluded from regular viewing, retrieval, and downloading. Management APIs remain subject to management permissions.
+	// If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ type GetAssetResponseBodyData struct {
 	//
 	// guide.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// The number of chunks for standalone images and embedded images in documents within the currently published result. This value is 0 when no images are published.
+	// The number of chunks for standalone images and embedded images in documents within the currently published result. The value is 0 if no images are published.
 	//
 	// example:
 	//
@@ -188,62 +188,56 @@ type GetAssetResponseBodyData struct {
 	//
 	// kb-001
 	KnowledgeBaseId *string `json:"knowledgeBaseId,omitempty" xml:"knowledgeBaseId,omitempty"`
-	// The data masking error for the current upload or processing. This does not include internal credentials, paths, and run IDs.
+	// The masked error of the current upload or processing. This does not contain internal credentials, paths, or run identifiers.
 	LastError *GetAssetResponseBodyDataLastError `json:"lastError,omitempty" xml:"lastError,omitempty" type:"Struct"`
-	// The complete list of effective metadata key-value pairs, including constants and system variable results. Patches related to retrieval projections do not overwrite previous effective values until new results are published.
+	// The complete list of effective metadata key-value pairs, including constants and system variables. Patches that involve retrieval projections do not overwrite existing effective values until new results are published.
 	//
 	// example:
 	//
 	// [{"key":"department","value":"engineering"}]
 	Metadata []*GetAssetResponseBodyDataMetadata `json:"metadata,omitempty" xml:"metadata,omitempty" type:"Repeated"`
-	// The default name is the uploaded file name. You can modify the display name by calling UpdateAsset.
+	// The default value is the uploaded file name. You can call the UpdateAsset operation to modify the display name.
 	//
 	// example:
 	//
 	// guide.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Indicates whether the published result is available. This value is true if a published version exists and the asset is neither disabled nor deleted. This value may still be true if re-chunking or editing fails, and is false if the initial processing fails.
+	// The value is true if a published version exists and the asset is not disabled or deleted. The value may still be true if re-chunking or editing fails, and is false if the initial processing fails.
 	//
 	// example:
 	//
 	// true
 	PublishedResultAvailable *bool `json:"publishedResultAvailable,omitempty" xml:"publishedResultAvailable,omitempty"`
-	// The size of the current original file in bytes. This value is not returned before the upload is confirmed. After confirmation, the actual size verified by the OSS HEAD request is returned.
+	// The size of the current original file in bytes. This parameter is not returned before the upload is confirmed. After confirmation, the actual size verified by the OSS HEAD request is returned.
 	//
 	// example:
 	//
 	// 102400
 	SizeBytes *int64 `json:"sizeBytes,omitempty" xml:"sizeBytes,omitempty"`
-	// The last modification time of the source file in UTC epoch milliseconds. This value is not returned if it is not provided.
+	// The last modification time of the source file in UTC epoch milliseconds. This parameter is not returned if the time is not provided.
 	//
 	// example:
 	//
 	// 1793066400000
 	SourceModifiedTime *int64 `json:"sourceModifiedTime,omitempty" xml:"sourceModifiedTime,omitempty"`
-	// The asset import channel, such as UPLOAD or OSS. This is recorded by the platform based on the trusted access path and is not used to grant access permissions.
+	// The import channel of the asset, such as UPLOAD or OSS. This is recorded by the platform based on the trusted access path and is not used to grant access permissions.
 	//
 	// example:
 	//
 	// UPLOAD
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The URI of the original source. This is used only for tracing, does not authorize downloads, and does not trigger server-side fetching.
+	// The URI of the original file source. This is used only for tracing, does not authorize downloads, and does not trigger server-side fetching.
 	//
 	// example:
 	//
 	// oss://source-bucket/path/guide.pdf
 	SourceUri *string `json:"sourceUri,omitempty" xml:"sourceUri,omitempty"`
-	// The current upload or processing status of the document. Upload, rebuild, and chunk body editing are all polled through GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing in progress, COMPLETED indicates that publication is finished, and FAILED indicates final failure with lastError returned. This does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after failure, the published result remains readable if the enabled and deletion statuses allow it.
+	// The current upload or processing status of the document. Upload, rebuild, and chunk body editing are all polled through GetAsset. PENDING indicates waiting for processing. PROCESSING indicates that the document is being processed. COMPLETED indicates that the publication is complete. FAILED indicates that the final processing failed and lastError is returned. This does not indicate the result of a specific historical request. No readable result is available if the initial processing fails. During overwrite upload, rebuild, or editing, and after a failure, the published result remains readable if the enabled and deleted statuses allow it.
 	//
 	// example:
 	//
 	// PROCESSING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The currently published asset tags. This is an empty array if no tags are applied.
-	//
-	// example:
-	//
-	// ["设备维护"]
-	Tags []*string `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
 	// The time in ISO 8601 UTC format.
 	//
 	// example:
@@ -350,10 +344,6 @@ func (s *GetAssetResponseBodyData) GetSourceUri() *string {
 
 func (s *GetAssetResponseBodyData) GetStatus() *string {
 	return s.Status
-}
-
-func (s *GetAssetResponseBodyData) GetTags() []*string {
-	return s.Tags
 }
 
 func (s *GetAssetResponseBodyData) GetUpdatedAt() *string {
@@ -468,11 +458,6 @@ func (s *GetAssetResponseBodyData) SetStatus(v string) *GetAssetResponseBodyData
 	return s
 }
 
-func (s *GetAssetResponseBodyData) SetTags(v []*string) *GetAssetResponseBodyData {
-	s.Tags = v
-	return s
-}
-
 func (s *GetAssetResponseBodyData) SetUpdatedAt(v string) *GetAssetResponseBodyData {
 	s.UpdatedAt = &v
 	return s
@@ -512,33 +497,33 @@ func (s *GetAssetResponseBodyData) Validate() error {
 }
 
 type GetAssetResponseBodyDataChunkConfiguration struct {
-	// Required when the strategy is BY_HEADING. The value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
+	// This parameter is required when the strategy is BY_HEADING, and the value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
 	//
 	// example:
 	//
 	// 2
 	HeadingLevel *int32 `json:"headingLevel,omitempty" xml:"headingLevel,omitempty"`
-	// The value ranges from 1 to 6000 characters. This follows the character length metric of EB and is not the number of tokens. If omitted, the server default value is used.
+	// The value ranges from 1 to 6000 characters. This follows the character length metric of EB and is not the number of tokens. If this parameter is omitted, the server default value is used.
 	//
 	// example:
 	//
 	// 512
 	MaxChunkSize *int32 `json:"maxChunkSize,omitempty" xml:"maxChunkSize,omitempty"`
-	// Effective only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the effective maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
+	// This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
 	//
 	// example:
 	//
 	// 40
 	OverlapSize *int32 `json:"overlapSize,omitempty" xml:"overlapSize,omitempty"`
-	// The text preprocessing rules applied before splitting.
+	// The text preprocessing rules before splitting.
 	PreprocessRules *GetAssetResponseBodyDataChunkConfigurationPreprocessRules `json:"preprocessRules,omitempty" xml:"preprocessRules,omitempty" type:"Struct"`
-	// Required and non-empty when the strategy is BY_SEPARATOR. The separator is matched as a whole literal string without using regular expressions. This parameter is ignored for other strategies.
+	// This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the entire literal string without using regular expressions. This parameter is ignored for other strategies.
 	//
 	// example:
 	//
 	// \n\n
 	Separator *string `json:"separator,omitempty" xml:"separator,omitempty"`
-	// Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the first phase.
+	// The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the first phase.
 	//
 	// This parameter is required.
 	//
@@ -665,13 +650,13 @@ func (s *GetAssetResponseBodyDataChunkConfigurationPreprocessRules) Validate() e
 }
 
 type GetAssetResponseBodyDataLastError struct {
-	// The stable product error code. Internal task identifiers, stack traces, or storage addresses are not returned.
+	// The stable product error code. This does not return internal task identifiers, stacks, or storage addresses.
 	//
 	// example:
 	//
 	// ProcessingFailed
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The sanitized error summary that can be displayed to users.
+	// The masked error summary that can be displayed to users.
 	//
 	// example:
 	//
@@ -710,7 +695,7 @@ func (s *GetAssetResponseBodyDataLastError) Validate() error {
 }
 
 type GetAssetResponseBodyDataMetadata struct {
-	// The field name declared in metadataSchema. It must be unique within the same request. Fixed-value and system variable fields are generated by the server and cannot be overwritten by clients.
+	// The field name declared in metadataSchema. This field must be unique within the same request. Fields for fixed values and system variables are generated by the server and cannot be overwritten by clients.
 	//
 	// This parameter is required.
 	//
@@ -718,7 +703,7 @@ type GetAssetResponseBodyDataMetadata struct {
 	//
 	// department
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// The string parsed according to the schema type. Omitting the field or providing an empty value during upload indicates that it is unassigned and populated by the schema. In UpdateAsset, omitting the field, setting it to null, or providing an empty string deletes the key, while unsubmitted keys remain unchanged. DATETIME accepts ISO 8601 with a time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd.
+	// A string parsed based on the schema type. If omitted or left empty during upload, no value is assigned and the field is populated by the schema. In UpdateAsset, omitting the field, setting it to null, or providing an empty string deletes the key, while unsubmitted keys remain unchanged. For the DATETIME type, ISO 8601 format with a time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.
 	//
 	// example:
 	//

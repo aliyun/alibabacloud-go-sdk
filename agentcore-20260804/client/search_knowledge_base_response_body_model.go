@@ -128,7 +128,7 @@ func (s *SearchKnowledgeBaseResponseBody) Validate() error {
 type SearchKnowledgeBaseResponseBodyData struct {
 	// The final authorized and published candidates. The number of candidates may be less than topK. If a backend failure occurs, an error is returned instead of a fake success with empty results.
 	Chunks []*SearchKnowledgeBaseResponseBodyDataChunks `json:"chunks,omitempty" xml:"chunks,omitempty" type:"Repeated"`
-	// The actual final ranking stage, which can be keyword, vector, rrf, weighted, or rerank. This does not replace the score details.
+	// The actual final ranking stage, such as keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.
 	//
 	// example:
 	//
@@ -209,7 +209,7 @@ type SearchKnowledgeBaseResponseBodyDataChunks struct {
 	//
 	// 1
 	ChunkSeq *int32 `json:"chunkSeq,omitempty" xml:"chunkSeq,omitempty"`
-	// The opaque token passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start-stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.
+	// The opaque token passed back as-is during updates. It is verified against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start/stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.
 	//
 	// example:
 	//
@@ -221,13 +221,13 @@ type SearchKnowledgeBaseResponseBodyDataChunks struct {
 	//
 	// IMAGE
 	ChunkType *string `json:"chunkType,omitempty" xml:"chunkType,omitempty"`
-	// The chunk content that has passed the permission, enablement status, and published version validations.
+	// The chunk content that has passed the permission, enablement status, and published version verification.
 	//
 	// example:
 	//
 	// Welcome to the product
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The source of the text. Valid values: OCR for recognized text, CAPTION for image captions, OCR_AND_CAPTION for a combination of both, ASR for transcribed text, SUBTITLE for subtitles, MIXED for multiple sources, and NONE for no text.
+	// The source of the text. OCR indicates recognized text, CAPTION indicates image captions, OCR_AND_CAPTION indicates a combination of both, ASR indicates transcription, SUBTITLE indicates subtitles, MIXED indicates multiple sources, and NONE indicates no text.
 	//
 	// example:
 	//
@@ -245,7 +245,7 @@ type SearchKnowledgeBaseResponseBodyDataChunks struct {
 	//
 	// 2026-12-17T10:00:45Z
 	ExpiresAt *string `json:"expiresAt,omitempty" xml:"expiresAt,omitempty"`
-	// The file name that matches the published original file, which is not affected by changes to the asset display name.
+	// The file name consistent with the published original file, which is not affected by changes to the asset display name.
 	//
 	// example:
 	//
@@ -253,13 +253,13 @@ type SearchKnowledgeBaseResponseBodyDataChunks struct {
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
 	// The location of the chunk, such as the document page number, paragraph, full image, or the start and end time of an audio or video segment.
 	Location *SearchKnowledgeBaseResponseBodyDataChunksLocation `json:"location,omitempty" xml:"location,omitempty" type:"Struct"`
-	// The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission on the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.
+	// The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission for the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.
 	//
 	// example:
 	//
 	// mt-example
 	MediaToken *string `json:"mediaToken,omitempty" xml:"mediaToken,omitempty"`
-	// The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to the expiresAt field. Do not persist or log this URL.
+	// The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to expiresAt. Do not persist or log this URL.
 	//
 	// example:
 	//
@@ -481,7 +481,7 @@ type SearchKnowledgeBaseResponseBodyDataChunksLocation struct {
 	//
 	// 1
 	Figure *int32 `json:"figure,omitempty" xml:"figure,omitempty"`
-	// The location type, where page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
+	// The type of location. page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
 	//
 	// example:
 	//
@@ -628,25 +628,25 @@ func (s *SearchKnowledgeBaseResponseBodyDataChunksLocation) Validate() error {
 }
 
 type SearchKnowledgeBaseResponseBodyDataChunksScores struct {
-	// The normalized score of the fusion stage. This score is not returned if the stage is not involved.
+	// The normalized score of the fusion stage. This score is not returned if the stage is not used.
 	//
 	// example:
 	//
 	// 0.85
 	Fusion *float64 `json:"fusion,omitempty" xml:"fusion,omitempty"`
-	// The normalized score of the keyword channel. This score is not returned if the channel is not involved.
+	// The normalized score of the keyword channel. This score is not returned if the channel is not used.
 	//
 	// example:
 	//
 	// 0.8
 	Keyword *float64 `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The normalized score of the reranking stage. This score is not returned if the stage is not involved.
+	// The normalized score of the reranking stage. This score is not returned if the stage is not used.
 	//
 	// example:
 	//
 	// 0.92
 	Rerank *float64 `json:"rerank,omitempty" xml:"rerank,omitempty"`
-	// The normalized score of the vector channel. This field is not returned if the vector stage is not involved.
+	// The normalized score for the vector channel. This field is not returned if the vector channel is not involved.
 	//
 	// example:
 	//

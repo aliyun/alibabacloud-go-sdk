@@ -120,12 +120,6 @@ type BeginAssetUploadRequestBody struct {
 	//
 	// oss://my-bucket/docs/guide.pdf
 	SourceUri *string `json:"sourceUri,omitempty" xml:"sourceUri,omitempty"`
-	// 当前资产的标签，最多 64 个，每个为 1 至 128 个字符。重复标签会去重。覆盖上传时省略则保留已发布的标签。
-	//
-	// example:
-	//
-	// ["设备维护"]
-	Tags []*string `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
 }
 
 func (s BeginAssetUploadRequestBody) String() string {
@@ -172,10 +166,6 @@ func (s *BeginAssetUploadRequestBody) GetSourceUri() *string {
 	return s.SourceUri
 }
 
-func (s *BeginAssetUploadRequestBody) GetTags() []*string {
-	return s.Tags
-}
-
 func (s *BeginAssetUploadRequestBody) SetAssetId(v string) *BeginAssetUploadRequestBody {
 	s.AssetId = &v
 	return s
@@ -218,11 +208,6 @@ func (s *BeginAssetUploadRequestBody) SetSourceModifiedTime(v int64) *BeginAsset
 
 func (s *BeginAssetUploadRequestBody) SetSourceUri(v string) *BeginAssetUploadRequestBody {
 	s.SourceUri = &v
-	return s
-}
-
-func (s *BeginAssetUploadRequestBody) SetTags(v []*string) *BeginAssetUploadRequestBody {
-	s.Tags = v
 	return s
 }
 
