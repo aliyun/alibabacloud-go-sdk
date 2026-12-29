@@ -18,15 +18,15 @@ type iGetStackTriggerResultResponseBody interface {
 }
 
 type GetStackTriggerResultResponseBody struct {
-	// The unique identifier of the request. It is used for troubleshooting.
+	// The unique identifier of the request, which is used for troubleshooting.
 	//
 	// example:
 	//
 	// B39B62C5-3A20-5AA3-8A1C-DBCFD50C9142
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The execution results of the specified stack in this trigger operation.
+	// The execution results of the specified stack in the current trigger operation.
 	StackResult *GetStackTriggerResultResponseBodyStackResult `json:"stackResult,omitempty" xml:"stackResult,omitempty" type:"Struct"`
-	// The ID of the trigger operation. It is used together with the stack ID to query the execution results of this operation.
+	// The ID of the trigger operation. This ID is used together with the stack ID to query the execution results.
 	//
 	// example:
 	//
@@ -79,15 +79,15 @@ func (s *GetStackTriggerResultResponseBody) Validate() error {
 }
 
 type GetStackTriggerResultResponseBodyStackResult struct {
-	// The list of deployment details for the current stack. This list may be empty if deployment records have not been generated.
+	// The list of deployment details for the current stack. This list may be empty if the deployment records have not been generated.
 	Deployments []*GetStackTriggerResultResponseBodyStackResultDeployments `json:"deployments,omitempty" xml:"deployments,omitempty" type:"Repeated"`
-	// The error code returned when the execution of the current stack fails. For example, `StackDeployment.NotFound` may be returned if no deployment record is found.
+	// The error code returned when the execution of the current stack fails. For example, `StackDeployment.NotFound` may be returned if no deployment records are found.
 	//
 	// example:
 	//
 	// StackDeployment.NotFound
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The description of the execution result of the current stack. If the execution fails, you can troubleshoot the issue based on the error code and deployment details.
+	// The description of the execution results for the current stack. If the execution fails, you can troubleshoot the cause by checking the error code and deployment details.
 	//
 	// example:
 	//
@@ -105,13 +105,13 @@ type GetStackTriggerResultResponseBodyStackResult struct {
 	//
 	// demo-stack
 	StackName *string `json:"stackName,omitempty" xml:"stackName,omitempty"`
-	// The execution status of the current stack. For example, `Waiting` indicates that the execution is pending, `Deploying` indicates that the execution is in progress, `Deployed` indicates that the current operation is completed, and `Errored` indicates that the execution failed. `Deployed` may also be returned when a plan is completed. Refer to the deployment details to determine whether the resource changes have been applied.
+	// The execution status of the current stack. For example, `Waiting` indicates that the execution is pending, `Deploying` indicates that the execution is in progress, `Deployed` indicates that the current operation is complete, and `Errored` indicates that the execution failed. `Deployed` may also be returned when a plan is complete. Check the deployment details to determine whether the resource changes have been executed.
 	//
 	// example:
 	//
 	// Deployed
 	StackStatus *string `json:"stackStatus,omitempty" xml:"stackStatus,omitempty"`
-	// The overall status of the trigger event. For example, `Running` indicates that the execution is in progress, `Success` indicates success, `Errored` indicates that the event failed, and `Canceled` indicates that the event is canceled. This field may not be returned in history records.
+	// The overall status of the trigger event. For example, `Running` indicates that the event continues to execute, `Success` indicates success, `Errored` indicates that the event failed, and `Canceled` indicates that the event was canceled. This field may not be returned for a historical record.
 	//
 	// example:
 	//
@@ -222,7 +222,7 @@ type GetStackTriggerResultResponseBodyStackResultDeployments struct {
 	//
 	// Planned
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The URL to view the execution details of the deployment.
+	// The URL used to view the execution details of the deployment.
 	Url *string `json:"url,omitempty" xml:"url,omitempty"`
 }
 

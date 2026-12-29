@@ -17,6 +17,8 @@ type iUpdateTaskAttributeRequest interface {
 	GetClientToken() *string
 	SetDescription(v string) *UpdateTaskAttributeRequest
 	GetDescription() *string
+	SetEngineType(v string) *UpdateTaskAttributeRequest
+	GetEngineType() *string
 	SetGroupInfo(v *UpdateTaskAttributeRequestGroupInfo) *UpdateTaskAttributeRequest
 	GetGroupInfo() *UpdateTaskAttributeRequestGroupInfo
 	SetInitModuleState(v bool) *UpdateTaskAttributeRequest
@@ -44,11 +46,11 @@ type iUpdateTaskAttributeRequest interface {
 }
 
 type UpdateTaskAttributeRequest struct {
-	// Specifies whether to automatically execute the node. Default value: false.
+	// Specifies whether to automatically execute the task. Default value: false.
 	//
-	// - true: After the preview is complete (terraform plan), the execution (terraform apply) is automatically performed without manual confirmation.
+	// - true: Automatically executes the task (terraform apply) after the preview (terraform plan) is completed, without requiring manual confirmation.
 	//
-	// - false: After the preview is complete (terraform plan), manual confirmation is required before the execution (terraform apply) starts.
+	// - false: Requires manual confirmation to start the execution (terraform apply) after the preview (terraform plan) is completed.
 	//
 	// example:
 	//
@@ -56,15 +58,15 @@ type UpdateTaskAttributeRequest struct {
 	AutoApply *bool `json:"autoApply,omitempty" xml:"autoApply,omitempty"`
 	// Specifies whether to automatically destroy resources after creation. Default value: false.
 	//
-	// - true: After the execution is complete (terraform apply), the destroy operation (terraform destroy) is automatically performed without manual confirmation.
+	// - true: Automatically executes the destroy operation (terraform destroy) after the execution (terraform apply) is completed, without requiring manual confirmation.
 	//
-	// - false: After the execution is complete (terraform apply), no further action is taken.
+	// - false: Performs no operation after the execution (terraform apply) is completed.
 	//
 	// example:
 	//
 	// true
 	AutoDestroy *bool `json:"autoDestroy,omitempty" xml:"autoDestroy,omitempty"`
-	// The idempotency token. Format: [0-9a-zA-Z-]{1,64}. Use a UUID.
+	// The idempotency token. Format: [0-9a-zA-Z-]{1,64}. A UUID is recommended.
 	//
 	// This parameter is required.
 	//
@@ -78,9 +80,15 @@ type UpdateTaskAttributeRequest struct {
 	//
 	// this is description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The task execution engine. If this parameter is omitted, the original value is retained. The engine cannot be switched after the task is created.
+	//
+	// example:
+	//
+	// Terraform
+	EngineType *string `json:"engineType,omitempty" xml:"engineType,omitempty"`
 	// The project group information.
 	GroupInfo *UpdateTaskAttributeRequestGroupInfo `json:"groupInfo,omitempty" xml:"groupInfo,omitempty" type:"Struct"`
-	// Specifies whether to use a state file. Default value: false. This parameter applies to templates that originate from resource export. Only one node can use this parameter.
+	// Specifies whether to use a state file. Default value: false. This parameter applies when the template is sourced from resource export. Only one task can use the state file.
 	//
 	// example:
 	//
@@ -92,21 +100,21 @@ type UpdateTaskAttributeRequest struct {
 	//
 	// v1
 	ModuleVersion *string `json:"moduleVersion,omitempty" xml:"moduleVersion,omitempty"`
-	// The node name. The name must meet the following requirements:
+	// The task name. The name must meet the following requirements:
 	//
 	// - The name must be 2 to 128 characters in length.
 	//
-	// - The name can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). The name cannot start or end with a hyphen, underscore, or period.
+	// - The name can contain uppercase and lowercase letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). It cannot start or end with a hyphen, underscore, or period.
 	//
-	// - The name must be unique among all node resources within the current account.
+	// - The name must be unique among the tasks within the current account.
 	//
 	// example:
 	//
 	// TaskName
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The list of resource protection strategies.
+	// The list of resource protection policies.
 	ProtectionStrategy []*string `json:"protectionStrategy,omitempty" xml:"protectionStrategy,omitempty" type:"Repeated"`
-	// The RAM role. The system assumes this role to execute the template when a new job is triggered. This parameter is required when the job trigger method is not manual.
+	// The Resource Access Management (RAM) role. The system assumes this role to execute the template when a new job is triggered. This parameter is required when the job trigger method is not manual.
 	//
 	// example:
 	//
@@ -118,33 +126,33 @@ type UpdateTaskAttributeRequest struct {
 	//
 	// false
 	SkipPropertyValidation *bool `json:"skipPropertyValidation,omitempty" xml:"skipPropertyValidation,omitempty"`
-	// Specifies whether to skip region validation. Valid values: true indicates skipping, false indicates not skipping.
+	// Specifies whether to skip region validation. A value of true indicates that region validation is skipped. A value of false indicates that region validation is not skipped.
 	SkipRegionValidation *bool `json:"skipRegionValidation,omitempty" xml:"skipRegionValidation,omitempty"`
-	// The list of tags for the node.
+	// The list of tags for the task.
 	Tags []*UpdateTaskAttributeRequestTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
-	// The Terraform Provider version. Use the **ListTerraformProviderVersions*	- API to query the list of supported versions.
+	// The Terraform provider version. You can call the **ListTerraformProviderVersions*	- operation to query the list of supported versions.
 	//
 	// example:
 	//
 	// 1.248.0
 	TerraformProviderVersion *string `json:"terraformProviderVersion,omitempty" xml:"terraformProviderVersion,omitempty"`
-	// The Terraform version. Use the **ListAvailableTerraformVersions*	- API to obtain the list of supported versions. Default value: 1.5.7.
+	// The Terraform version. You can call the **ListAvailableTerraformVersions*	- operation to query the list of supported versions. Default value: 1.5.7.
 	//
 	// example:
 	//
 	// 1.5.7
 	TerraformVersion *string `json:"terraformVersion,omitempty" xml:"terraformVersion,omitempty"`
-	// The job trigger method.
+	// The job trigger method. Valid values:
 	//
-	// - Manual: manual trigger (default).
+	// - Manual: Manual trigger. This is the default value.
 	//
-	// - NewVersion: triggered when a new template version is published.
+	// - NewVersion: Triggered when a new version of the template is published.
 	//
-	// - ParameterSetUpdated: triggered when the parameter set content changes or the parameter set attach relationship changes.
+	// - ParameterSetUpdated: Triggered when the parameter content of the parameter set or the association of the parameter set changes.
 	//
-	// - Auto: automatically triggered when the node properties change, such as creating a node, changing the execution version, or changing the job trigger policy (when changed from another method to Auto).
+	// - Auto: Automatically triggered when a property of the node itself changes, such as creating a node, executing a version, or changing the job trigger policy to Auto.
 	//
-	// The **ramRole*	- parameter is required for non-manual triggers.
+	// The **ramRole*	- parameter is required when the trigger method is not manual.
 	//
 	// example:
 	//
@@ -174,6 +182,10 @@ func (s *UpdateTaskAttributeRequest) GetClientToken() *string {
 
 func (s *UpdateTaskAttributeRequest) GetDescription() *string {
 	return s.Description
+}
+
+func (s *UpdateTaskAttributeRequest) GetEngineType() *string {
+	return s.EngineType
 }
 
 func (s *UpdateTaskAttributeRequest) GetGroupInfo() *UpdateTaskAttributeRequestGroupInfo {
@@ -241,6 +253,11 @@ func (s *UpdateTaskAttributeRequest) SetClientToken(v string) *UpdateTaskAttribu
 
 func (s *UpdateTaskAttributeRequest) SetDescription(v string) *UpdateTaskAttributeRequest {
 	s.Description = &v
+	return s
+}
+
+func (s *UpdateTaskAttributeRequest) SetEngineType(v string) *UpdateTaskAttributeRequest {
+	s.EngineType = &v
 	return s
 }
 
@@ -368,13 +385,13 @@ func (s *UpdateTaskAttributeRequestGroupInfo) Validate() error {
 }
 
 type UpdateTaskAttributeRequestTags struct {
-	// The tag key of the node.
+	// The tag key of the task.
 	//
 	// example:
 	//
 	// TestKey
 	TagKey *string `json:"tagKey,omitempty" xml:"tagKey,omitempty"`
-	// The tag value of the node.
+	// The tag value of the task.
 	//
 	// example:
 	//

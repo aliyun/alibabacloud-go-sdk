@@ -44,13 +44,13 @@ type ListTasksShrinkRequest struct {
 	//
 	// key
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The key ID.
+	// The KMS key ID.
 	//
 	// example:
 	//
 	// 21a90f5d-a469-4ac4-a8ea-f6e1e7470e6f
 	KmsKeyId *string `json:"kmsKeyId,omitempty" xml:"kmsKeyId,omitempty"`
-	// The template ID.
+	// The module ID.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type ListTasksShrinkRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 100.
+	// The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 100.
 	//
 	// example:
 	//
@@ -76,17 +76,17 @@ type ListTasksShrinkRequest struct {
 	ProjectId *string `json:"projectId,omitempty" xml:"projectId,omitempty"`
 	// The job status. Valid values:
 	//
-	// - Planning: The job is in the Plan execution phase.
+	// - Planning: The job is in the plan execution phase.
 	//
-	// - Planned: The job has completed the Plan execution.
+	// - Planned: The job has completed the plan execution.
 	//
-	// - PlannedAndFinished: After the Plan execution is complete, no diff is found. The job is in a final state.
+	// - PlannedAndFinished: The job is in the final state because no differences are found after the plan execution.
 	//
-	// - Applying: The job is in the Apply execution phase.
+	// - Applying: The job is in the apply execution phase.
 	//
-	// - Applied: The job has completed the Apply execution.
+	// - Applied: The job has completed the apply execution.
 	//
-	// - Errored: The job execution encountered an error and entered a final state.
+	// - Errored: The job has encountered an error during execution and entered the final state.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iTriggerStackResponseBody interface {
 }
 
 type TriggerStackResponseBody struct {
-	// The unique identifier of the request. You can use this ID to troubleshoot issues.
+	// The unique identifier of the request. This parameter is used for troubleshooting.
 	//
 	// example:
 	//

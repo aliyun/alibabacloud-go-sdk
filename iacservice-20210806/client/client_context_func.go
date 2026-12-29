@@ -1134,7 +1134,7 @@ func (client *Client) CreateStackWithContext(ctx context.Context, request *Creat
 //
 // Description:
 //
-// Single-user call frequency: 100 calls per second.
+// The rate limit per user is 100 calls per second.
 //
 // @param request - CreateTaskRequest
 //
@@ -1165,6 +1165,10 @@ func (client *Client) CreateTaskWithContext(ctx context.Context, request *Create
 
 	if !dara.IsNil(request.Description) {
 		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.EngineType) {
+		body["engineType"] = request.EngineType
 	}
 
 	if !dara.IsNil(request.GroupInfo) {
@@ -3288,7 +3292,7 @@ func (client *Client) GetStackExecutionResultWithContext(ctx context.Context, tr
 //
 // Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
 //
-// When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.
+// When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not represent the execution result of each stack.
 //
 // @param request - GetStackTriggerResultRequest
 //
@@ -3333,7 +3337,7 @@ func (client *Client) GetStackTriggerResultWithContext(ctx context.Context, stac
 //
 // Description:
 //
-// Per-user call frequency: 100 calls per second.
+// Rate limit per user: 100 calls per second.
 //
 // @param request - GetTaskRequest
 //
@@ -4971,7 +4975,7 @@ func (client *Client) ListStacksWithContext(ctx context.Context, request *ListSt
 //
 // Description:
 //
-// Per-user call frequency: 100 calls per second.
+// Rate limit per user: 100 calls per second.
 //
 // @param tmpReq - ListTasksRequest
 //
@@ -5434,9 +5438,9 @@ func (client *Client) SetEncryptionConfigWithContext(ctx context.Context, reques
 //
 // Description:
 //
-// Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+// Executes operations on a specified stack. Grant the caller the TriggerStack permission for the stack first. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
 //
-// OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
+// Code sources for OSS and IaCService modules support generating single-stack plans that can be confirmed. Other code sources follow the original refresh process when executing a plan. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
 //
 // @param request - TriggerStackRequest
 //
@@ -6290,11 +6294,11 @@ func (client *Client) UpdateStackWithContext(ctx context.Context, stackId *strin
 
 // Summary:
 //
-// Updates the attributes of a node.
+// Updates the attributes of a task.
 //
 // Description:
 //
-// Single-user call frequency: 100 calls per second.
+// The rate limit per user is 100 calls per second.
 //
 // @param request - UpdateTaskAttributeRequest
 //
@@ -6325,6 +6329,10 @@ func (client *Client) UpdateTaskAttributeWithContext(ctx context.Context, taskId
 
 	if !dara.IsNil(request.Description) {
 		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.EngineType) {
+		body["engineType"] = request.EngineType
 	}
 
 	if !dara.IsNil(request.GroupInfo) {

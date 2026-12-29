@@ -62,19 +62,19 @@ func (s *GetTaskResponseBody) Validate() error {
 }
 
 type GetTaskResponseBodyTask struct {
-	// Indicates whether the task is automatically executed.
+	// Specifies whether the task is automatically executed.
 	//
 	// example:
 	//
 	// true
 	AutoApply *bool `json:"autoApply,omitempty" xml:"autoApply,omitempty"`
-	// Indicates whether automatic deletion is enabled. When enabled, resources are automatically destroyed after the task is completed.
+	// Specifies whether resources are automatically destroyed when the task execution is complete.
 	//
 	// example:
 	//
 	// false
 	AutoDestroy *bool `json:"autoDestroy,omitempty" xml:"autoDestroy,omitempty"`
-	// The time when the task was created, in UTC in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+	// The time when the task was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type GetTaskResponseBodyTask struct {
 	//
 	// Planned
 	CurrentJobStatus *string `json:"currentJobStatus,omitempty" xml:"currentJobStatus,omitempty"`
-	// Indicates whether deletion protection is enabled.
+	// Specifies whether deletion protection is enabled.
 	//
 	// example:
 	//
@@ -104,9 +104,15 @@ type GetTaskResponseBodyTask struct {
 	//
 	// this is description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The execution engine used by the current task. Valid values: Terraform and OpenTofu.
+	//
+	// example:
+	//
+	// OpenTofu
+	EngineType *string `json:"engineType,omitempty" xml:"engineType,omitempty"`
 	// The group information.
 	GroupInfo *GetTaskResponseBodyTaskGroupInfo `json:"groupInfo,omitempty" xml:"groupInfo,omitempty" type:"Struct"`
-	// Specifies whether to use a state file. Default value: false. This parameter applies to templates that originate from resource export. Only one task can use this parameter at a time.
+	// Specifies whether to use the state file. Default value: false. This parameter applies to templates that are sourced from resource exports. Only one task can use the state file.
 	//
 	// example:
 	//
@@ -142,7 +148,7 @@ type GetTaskResponseBodyTask struct {
 	//
 	// TaskName
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The list of resource protection strategies.
+	// The list of resource protection policies.
 	ProtectionStrategy []*string `json:"protectionStrategy,omitempty" xml:"protectionStrategy,omitempty" type:"Repeated"`
 	// The RAM role.
 	//
@@ -150,19 +156,23 @@ type GetTaskResponseBodyTask struct {
 	//
 	// role
 	RamRole *string `json:"ramRole,omitempty" xml:"ramRole,omitempty"`
-	// Specifies whether to skip enumeration value validation. Default value: false.
+	// Specifies whether to skip enum value validation. Default value: false.
 	//
 	// example:
 	//
 	// false
 	SkipPropertyValidation *bool `json:"skipPropertyValidation,omitempty" xml:"skipPropertyValidation,omitempty"`
-	// Specifies whether to skip region validation. Valid values: true and false.
+	// Specifies whether to skip region validation. Valid values:
+	//
+	// - true: Region validation is skipped.
+	//
+	// - false: Region validation is not skipped.
 	SkipRegionValidation *bool `json:"skipRegionValidation,omitempty" xml:"skipRegionValidation,omitempty"`
 	// The task status. Valid values:
 	//
-	// - Available: the task is available and no job is running.
+	// - Available: The task is available and no jobs are running.
 	//
-	// - Running: the task is running and a job is in progress.
+	// - Running: The task is running and a job is currently running.
 	//
 	// example:
 	//
@@ -170,7 +180,7 @@ type GetTaskResponseBodyTask struct {
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The list of task tags.
 	Tags []*GetTaskResponseBodyTaskTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
-	// The task backend configuration. After this parameter is configured, runtime log information is saved to the specified OSS bucket.
+	// The task backend configuration. After this parameter is configured, runtime logs are saved to the specified OSS bucket.
 	TaskBackend *GetTaskResponseBodyTaskTaskBackend `json:"taskBackend,omitempty" xml:"taskBackend,omitempty" type:"Struct"`
 	// The task ID.
 	//
@@ -192,13 +202,13 @@ type GetTaskResponseBodyTask struct {
 	TerraformVersion *string `json:"terraformVersion,omitempty" xml:"terraformVersion,omitempty"`
 	// The job trigger method. Valid values:
 	//
-	// - Manual: manually triggered (default).
+	// - Manual: The job is manually triggered. This is the default value.
 	//
-	// - NewVersion: triggered when a new template version is published.
+	// - NewVersion: The job is triggered when a new version of the template is published.
 	//
-	// - ParameterSetUpdated: triggered when the parameter set content changes or the parameter set attach relationship changes.
+	// - ParameterSetUpdated: The job is triggered when the parameter content of the parameter set or the association of the parameter set changes.
 	//
-	// - Auto: automatically triggered when the task properties change, such as task creation, execution version change, or job trigger policy change (when changed from another value to Auto).
+	// - Auto: The job is automatically triggered when a property of the task itself changes, such as task creation, version execution, or the job trigger policy (when changed to Auto from another value).
 	//
 	// example:
 	//
@@ -240,6 +250,10 @@ func (s *GetTaskResponseBodyTask) GetDeletionProtection() *bool {
 
 func (s *GetTaskResponseBodyTask) GetDescription() *string {
 	return s.Description
+}
+
+func (s *GetTaskResponseBodyTask) GetEngineType() *string {
+	return s.EngineType
 }
 
 func (s *GetTaskResponseBodyTask) GetGroupInfo() *GetTaskResponseBodyTaskGroupInfo {
@@ -346,6 +360,11 @@ func (s *GetTaskResponseBodyTask) SetDeletionProtection(v bool) *GetTaskResponse
 
 func (s *GetTaskResponseBodyTask) SetDescription(v string) *GetTaskResponseBodyTask {
 	s.Description = &v
+	return s
+}
+
+func (s *GetTaskResponseBodyTask) SetEngineType(v string) *GetTaskResponseBodyTask {
+	s.EngineType = &v
 	return s
 }
 
@@ -583,7 +602,7 @@ func (s *GetTaskResponseBodyTaskTags) Validate() error {
 }
 
 type GetTaskResponseBodyTaskTaskBackend struct {
-	// The endpoint information.
+	// The endpoint.
 	//
 	// example:
 	//

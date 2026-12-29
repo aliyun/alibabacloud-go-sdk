@@ -28,7 +28,7 @@ type ListTasksResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 100.
+	// The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 100.
 	//
 	// example:
 	//
@@ -117,13 +117,13 @@ func (s *ListTasksResponseBody) Validate() error {
 }
 
 type ListTasksResponseBodyTasks struct {
-	// Indicates whether the task is automatically executed.
+	// Specifies whether to automatically execute the task.
 	//
 	// example:
 	//
 	// false
 	AutoApply *bool `json:"autoApply,omitempty" xml:"autoApply,omitempty"`
-	// The time when the task was created, in UTC in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+	// The time when the task was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -135,39 +135,45 @@ type ListTasksResponseBodyTasks struct {
 	//
 	// job-123asd
 	CurrentJobId *string `json:"currentJobId,omitempty" xml:"currentJobId,omitempty"`
-	// The status of the current job.
+	// The current job status.
 	//
 	// example:
 	//
 	// Pending
 	CurrentJobStatus *string `json:"currentJobStatus,omitempty" xml:"currentJobStatus,omitempty"`
-	// Indicates whether deletion protection is enabled. Deletion protection is automatically enabled when managed resources exist.
+	// Specifies whether deletion protection is enabled. Deletion protection is automatically enabled when managed resources are involved.
 	//
 	// example:
 	//
 	// false
 	DeletionProtection *bool `json:"deletionProtection,omitempty" xml:"deletionProtection,omitempty"`
-	// The task group information.
+	// The execution engine used by the task. Valid values: Terraform and OpenTofu.
+	//
+	// example:
+	//
+	// Terraform
+	EngineType *string `json:"engineType,omitempty" xml:"engineType,omitempty"`
+	// The group information of the task.
 	GroupInfo *ListTasksResponseBodyTasksGroupInfo `json:"groupInfo,omitempty" xml:"groupInfo,omitempty" type:"Struct"`
-	// The latest version number of the template.
+	// The latest version number of the module.
 	//
 	// example:
 	//
 	// v3
 	LatestModuleVersion *string `json:"latestModuleVersion,omitempty" xml:"latestModuleVersion,omitempty"`
-	// The template ID.
+	// The module ID.
 	//
 	// example:
 	//
 	// mod-518855d9a058c331e9c60bc0ce
 	ModuleId *string `json:"moduleId,omitempty" xml:"moduleId,omitempty"`
-	// The template name.
+	// The module name.
 	//
 	// example:
 	//
 	// mod-name
 	ModuleName *string `json:"moduleName,omitempty" xml:"moduleName,omitempty"`
-	// The template version.
+	// The module version.
 	//
 	// example:
 	//
@@ -181,9 +187,9 @@ type ListTasksResponseBodyTasks struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The task status. Valid values:
 	//
-	// - Available: The task is in an available state with no job running.
+	// - Available: The task is available and no jobs are running.
 	//
-	// - Running: The task is in a running state with a current job in progress.
+	// - Running: The task is running and a job is currently running.
 	//
 	// example:
 	//
@@ -197,6 +203,12 @@ type ListTasksResponseBodyTasks struct {
 	//
 	// task-1525e992f1b621b0ca51647876e
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
+	// The execution engine version used by the task. You can use this parameter in combination with engineType to determine whether the version belongs to Terraform or OpenTofu.
+	//
+	// example:
+	//
+	// 1.5.7
+	TerraformVersion *string `json:"terraformVersion,omitempty" xml:"terraformVersion,omitempty"`
 }
 
 func (s ListTasksResponseBodyTasks) String() string {
@@ -225,6 +237,10 @@ func (s *ListTasksResponseBodyTasks) GetCurrentJobStatus() *string {
 
 func (s *ListTasksResponseBodyTasks) GetDeletionProtection() *bool {
 	return s.DeletionProtection
+}
+
+func (s *ListTasksResponseBodyTasks) GetEngineType() *string {
+	return s.EngineType
 }
 
 func (s *ListTasksResponseBodyTasks) GetGroupInfo() *ListTasksResponseBodyTasksGroupInfo {
@@ -263,6 +279,10 @@ func (s *ListTasksResponseBodyTasks) GetTaskId() *string {
 	return s.TaskId
 }
 
+func (s *ListTasksResponseBodyTasks) GetTerraformVersion() *string {
+	return s.TerraformVersion
+}
+
 func (s *ListTasksResponseBodyTasks) SetAutoApply(v bool) *ListTasksResponseBodyTasks {
 	s.AutoApply = &v
 	return s
@@ -285,6 +305,11 @@ func (s *ListTasksResponseBodyTasks) SetCurrentJobStatus(v string) *ListTasksRes
 
 func (s *ListTasksResponseBodyTasks) SetDeletionProtection(v bool) *ListTasksResponseBodyTasks {
 	s.DeletionProtection = &v
+	return s
+}
+
+func (s *ListTasksResponseBodyTasks) SetEngineType(v string) *ListTasksResponseBodyTasks {
+	s.EngineType = &v
 	return s
 }
 
@@ -330,6 +355,11 @@ func (s *ListTasksResponseBodyTasks) SetTags(v []*ListTasksResponseBodyTasksTags
 
 func (s *ListTasksResponseBodyTasks) SetTaskId(v string) *ListTasksResponseBodyTasks {
 	s.TaskId = &v
+	return s
+}
+
+func (s *ListTasksResponseBodyTasks) SetTerraformVersion(v string) *ListTasksResponseBodyTasks {
+	s.TerraformVersion = &v
 	return s
 }
 
@@ -427,13 +457,13 @@ func (s *ListTasksResponseBodyTasksGroupInfo) Validate() error {
 }
 
 type ListTasksResponseBodyTasksTags struct {
-	// The task tag key.
+	// The tag key of the task.
 	//
 	// example:
 	//
 	// name
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// The tag key of the template.
+	// The tag key of the module.
 	//
 	// example:
 	//
@@ -445,7 +475,7 @@ type ListTasksResponseBodyTasksTags struct {
 	//
 	// iac-demo
 	TagValue *string `json:"tagValue,omitempty" xml:"tagValue,omitempty"`
-	// The task tag value.
+	// The tag value of the task.
 	//
 	// example:
 	//

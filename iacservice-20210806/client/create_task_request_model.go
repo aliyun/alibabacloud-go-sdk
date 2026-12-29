@@ -17,6 +17,8 @@ type iCreateTaskRequest interface {
 	GetClientToken() *string
 	SetDescription(v string) *CreateTaskRequest
 	GetDescription() *string
+	SetEngineType(v string) *CreateTaskRequest
+	GetEngineType() *string
 	SetGroupInfo(v *CreateTaskRequestGroupInfo) *CreateTaskRequest
 	GetGroupInfo() *CreateTaskRequestGroupInfo
 	SetInitModuleState(v bool) *CreateTaskRequest
@@ -52,25 +54,25 @@ type iCreateTaskRequest interface {
 type CreateTaskRequest struct {
 	// Specifies whether to automatically execute the task. Default value: false.
 	//
-	// - true: After the preview is complete (terraform plan), the execution (terraform apply) is automatically performed without manual confirmation.
+	// - true: Automatically executes the task (terraform apply) after the preview (terraform plan) is completed, without requiring manual confirmation.
 	//
-	// - false: After the preview is complete (terraform plan), manual confirmation is required before the execution (terraform apply) starts.
+	// - false: Requires manual confirmation to start the execution (terraform apply) after the preview (terraform plan) is completed.
 	//
 	// example:
 	//
 	// false
 	AutoApply *bool `json:"autoApply,omitempty" xml:"autoApply,omitempty"`
-	// Specifies whether to automatically destroy resources after creation. Default value: false.
+	// Specifies whether to delete the resources after creation. Default value: false.
 	//
-	// - true: After the execution is complete (terraform apply), the destroy operation (terraform destroy) is automatically performed without manual confirmation.
+	// - true: Automatically executes the destroy operation (terraform destroy) after the execution (terraform apply) is completed, without requiring manual confirmation.
 	//
-	// - false: After the execution is complete (terraform apply), no further action is taken.
+	// - false: Performs no operation after the execution (terraform apply) is completed.
 	//
 	// example:
 	//
 	// true
 	AutoDestroy *bool `json:"autoDestroy,omitempty" xml:"autoDestroy,omitempty"`
-	// The idempotency token. Format: [0-9a-zA-Z-]{1,64}. We recommend that you use a UUID.
+	// The idempotency token. Format: [0-9a-zA-Z-]{1,64}. Use a UUID.
 	//
 	// This parameter is required.
 	//
@@ -78,15 +80,21 @@ type CreateTaskRequest struct {
 	//
 	// a65451293e64979ba7a4b573950217fe
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-	// The task description.
+	// The description of the task.
 	//
 	// example:
 	//
 	// this is description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The task execution engine. Valid values: Terraform and OpenTofu. Default value: Terraform.
+	//
+	// example:
+	//
+	// Terraform
+	EngineType *string `json:"engineType,omitempty" xml:"engineType,omitempty"`
 	// The project group information.
 	GroupInfo *CreateTaskRequestGroupInfo `json:"groupInfo,omitempty" xml:"groupInfo,omitempty" type:"Struct"`
-	// Specifies whether to use a state file. Default value: false. This parameter applies to templates that originate from resource export. Only one task can use this parameter at a time.
+	// Specifies whether to use a state file. Default value: false. This parameter applies to templates sourced from resource exports. Only one task can use the state file.
 	//
 	// example:
 	//
@@ -112,9 +120,9 @@ type CreateTaskRequest struct {
 	//
 	// - The name must be 2 to 128 characters in length.
 	//
-	// - The name can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). The name cannot start or end with a hyphen, underscore, or period.
+	// - The name can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). It cannot start or end with a hyphen, underscore, or period.
 	//
-	// - The name must be unique among all tasks under the current account.
+	// - The name must be unique among the task resources within the current account.
 	//
 	// This parameter is required.
 	//
@@ -122,9 +130,9 @@ type CreateTaskRequest struct {
 	//
 	// TaskName
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The collection of associated parameter set IDs.
+	// The associated parameter sets.
 	ParameterSetIds []*string `json:"parameterSetIds,omitempty" xml:"parameterSetIds,omitempty" type:"Repeated"`
-	// The list of resource protection strategies.
+	// The list of resource protection policies.
 	ProtectionStrategy []*string `json:"protectionStrategy,omitempty" xml:"protectionStrategy,omitempty" type:"Repeated"`
 	// The RAM role. The system assumes this role to execute the template when a new job is triggered. This parameter is required when the job trigger method is not manual.
 	//
@@ -132,25 +140,29 @@ type CreateTaskRequest struct {
 	//
 	// RoleName
 	RamRole *string `json:"ramRole,omitempty" xml:"ramRole,omitempty"`
-	// Specifies whether to skip enumeration value validation. Default value: false.
+	// Specifies whether to skip enum value validation. Default value: false.
 	//
 	// example:
 	//
 	// true
 	SkipPropertyValidation *bool `json:"skipPropertyValidation,omitempty" xml:"skipPropertyValidation,omitempty"`
-	// Specifies whether to skip region validation. Valid values: true (skip) and false (do not skip).
+	// Specifies whether to skip region validation. Valid values:
+	//
+	// - true: Skips the validation.
+	//
+	// - false: Does not skip the validation.
 	SkipRegionValidation *bool `json:"skipRegionValidation,omitempty" xml:"skipRegionValidation,omitempty"`
 	// The list of tags for the task.
 	Tags []*CreateTaskRequestTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
-	// The task configuration. After this parameter is configured, runtime log information is saved to the specified OSS bucket.
+	// The task backend configuration. After this parameter is configured, the runtime log information is saved to the specified Object Storage Service (OSS) bucket.
 	TaskBackend *CreateTaskRequestTaskBackend `json:"taskBackend,omitempty" xml:"taskBackend,omitempty" type:"Struct"`
-	// The Terraform Provider version. You can call the **ListTerraformProviderVersions*	- operation to obtain the list of supported versions.
+	// The Terraform provider version. You can call the **ListTerraformProviderVersions*	- operation to query the supported versions.
 	//
 	// example:
 	//
 	// 1.248.0
 	TerraformProviderVersion *string `json:"terraformProviderVersion,omitempty" xml:"terraformProviderVersion,omitempty"`
-	// The Terraform version. You can call the **ListAvailableTerraformVersions*	- operation to obtain the list of supported versions. Default value: 1.5.7.
+	// The Terraform version. You can call the **ListAvailableTerraformVersions*	- operation to query the supported versions. Default value: 1.5.7.
 	//
 	// example:
 	//
@@ -158,15 +170,15 @@ type CreateTaskRequest struct {
 	TerraformVersion *string `json:"terraformVersion,omitempty" xml:"terraformVersion,omitempty"`
 	// The job trigger method. Valid values:
 	//
-	// - Manual: Manual trigger (default).
+	// - Manual: Manual trigger. This is the default value.
 	//
-	// - NewVersion: Triggered when a new template version is published.
+	// - NewVersion: Triggered when a new version of the template is published.
 	//
-	// - ParameterSetUpdated: Triggered when the parameter set content changes or the parameter set binding relationship changes.
+	// - ParameterSetUpdated: Triggered when the parameter content of the parameter set or the association relationship of the parameter set changes.
 	//
-	// - Auto: Automatically triggered when the task\"s own properties change, such as task creation, execution version change, or job trigger strategy change (when changed from another value to Auto).
+	// - Auto: Automatically triggered when a property of the task itself changes, such as task creation, execution version, or job trigger policy (when changed from other values to Auto).
 	//
-	// The **ramRole*	- parameter is required when the trigger method is not manual.
+	// The **ramRole*	- parameter is required when the trigger method is not Manual.
 	//
 	// example:
 	//
@@ -196,6 +208,10 @@ func (s *CreateTaskRequest) GetClientToken() *string {
 
 func (s *CreateTaskRequest) GetDescription() *string {
 	return s.Description
+}
+
+func (s *CreateTaskRequest) GetEngineType() *string {
+	return s.EngineType
 }
 
 func (s *CreateTaskRequest) GetGroupInfo() *CreateTaskRequestGroupInfo {
@@ -275,6 +291,11 @@ func (s *CreateTaskRequest) SetClientToken(v string) *CreateTaskRequest {
 
 func (s *CreateTaskRequest) SetDescription(v string) *CreateTaskRequest {
 	s.Description = &v
+	return s
+}
+
+func (s *CreateTaskRequest) SetEngineType(v string) *CreateTaskRequest {
+	s.EngineType = &v
 	return s
 }
 
