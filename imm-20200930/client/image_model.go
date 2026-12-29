@@ -24,15 +24,15 @@ type iImage interface {
 }
 
 type Image struct {
-	// The image cropping suggestions. This parameter is reserved and not available.
+	// The list of cropping suggestions for the image. This parameter is reserved and not currently provided.
 	CroppingSuggestions []*CroppingSuggestion `json:"CroppingSuggestions,omitempty" xml:"CroppingSuggestions,omitempty" type:"Repeated"`
-	// The original EXIF information about the image. The EXIF information is stored in the serialized JSON format. For more information, see [Query image information](https://help.aliyun.com/document_detail/44975.html).
+	// The original EXIF information of the image, stored in the serialized format of a JSON object. Refer to [Obtain image information](https://help.aliyun.com/document_detail/44975.html).
 	//
 	// example:
 	//
 	// {"FileSize":{"value":"29304"},"Format":{"value":"jpg"}}
 	EXIF *string `json:"EXIF,omitempty" xml:"EXIF,omitempty"`
-	// The height of the image. Unit: pixels.
+	// The height of the image, in pixels (px).
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type Image struct {
 	ImageHeight *int64 `json:"ImageHeight,omitempty" xml:"ImageHeight,omitempty"`
 	// The image scoring information.
 	ImageScore *ImageScore `json:"ImageScore,omitempty" xml:"ImageScore,omitempty"`
-	// The width of the image. Unit: pixels.
+	// The width of the image, in pixels (px).
 	//
 	// example:
 	//
 	// 500
 	ImageWidth *int64 `json:"ImageWidth,omitempty" xml:"ImageWidth,omitempty"`
-	// The results of optical character recognition (OCR). This parameter is reserved and not available.
+	// The list of OCR recognition results. This parameter is reserved and not currently provided.
 	OCRContents []*OCRContents `json:"OCRContents,omitempty" xml:"OCRContents,omitempty" type:"Repeated"`
 }
 

@@ -18,7 +18,7 @@ type iCreateDecodeBlindWatermarkTaskResponseBody interface {
 }
 
 type CreateDecodeBlindWatermarkTaskResponseBody struct {
-	// The event ID.
+	// The ID of the event.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type CreateDecodeBlindWatermarkTaskResponseBody struct {
 	//
 	// 4A7A2D0E-D8B8-4DA0-8127-EB32C6600ADE
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//

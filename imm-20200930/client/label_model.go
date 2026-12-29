@@ -28,27 +28,33 @@ type iLabel interface {
 }
 
 type Label struct {
-	// The centric score of the label, which indicates whether the label represents the main subject in the image. Valid values: 0 to 1. A higher value indicates a higher confidence level that the label is the main subject of the image.
+	// The centrality score of the label, which indicates whether the label represents the main subject in the image. Valid values: 0 to 1. A higher value indicates a higher confidence that the label represents the main subject of the image.
 	//
 	// example:
 	//
 	// 0.877
 	CentricScore *float32 `json:"CentricScore,omitempty" xml:"CentricScore,omitempty"`
-	Clips        []*Clip  `json:"Clips,omitempty" xml:"Clips,omitempty" type:"Repeated"`
-	LabelAlias   *string  `json:"LabelAlias,omitempty" xml:"LabelAlias,omitempty"`
-	// The confidence level of the label. Valid values: 0 (lowest confidence level) to 1 (highest confidence level).
+	// The event clips.
+	Clips []*Clip `json:"Clips,omitempty" xml:"Clips,omitempty" type:"Repeated"`
+	// The label alias.
+	//
+	// example:
+	//
+	// Seat
+	LabelAlias *string `json:"LabelAlias,omitempty" xml:"LabelAlias,omitempty"`
+	// The confidence level of the label. Valid values: 0 (lowest confidence) to 1 (highest confidence).
 	//
 	// example:
 	//
 	// 0.95
 	LabelConfidence *float32 `json:"LabelConfidence,omitempty" xml:"LabelConfidence,omitempty"`
-	// The level of the label. Valid values: 1, 2, and 3, which indicate a first-level, second-level, and third-level label, respectively.
+	// The label level. Valid values: 1, 2, and 3, which indicate the first-level, second-level, and third-level labels, respectively.
 	//
 	// example:
 	//
 	// 2
 	LabelLevel *int64 `json:"LabelLevel,omitempty" xml:"LabelLevel,omitempty"`
-	// The name of the label.
+	// The label name.
 	//
 	// example:
 	//
@@ -60,7 +66,7 @@ type Label struct {
 	//
 	// zh-Hans
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The name of the parent label.
+	// The parent label name.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type SimilarImage struct {
 	//
 	// 0.709
 	ImageScore *float64 `json:"ImageScore,omitempty" xml:"ImageScore,omitempty"`
-	// The URI of the image.
+	// The image URI.
 	//
 	// example:
 	//

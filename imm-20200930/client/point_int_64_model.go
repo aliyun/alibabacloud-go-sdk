@@ -16,13 +16,13 @@ type iPointInt64 interface {
 }
 
 type PointInt64 struct {
-	// The distance from the X-coordinate of the vertex to the left edge. Unit: pixel.
+	// The distance of the vertex X-coordinate from the left edge, in pixels (px).
 	//
 	// example:
 	//
 	// 10
 	X *int64 `json:"X,omitempty" xml:"X,omitempty"`
-	// The distance from the Y-coordinate of the vertex to the top. Unit: pixel.
+	// The distance of the vertex Y-coordinate from the top edge, in pixels (px).
 	//
 	// example:
 	//

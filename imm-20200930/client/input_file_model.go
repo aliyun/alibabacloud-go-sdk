@@ -48,45 +48,49 @@ type iInputFile interface {
 }
 
 type InputFile struct {
-	// Addresses
+	// The list of address information.
+	//
+	// 	Notice: This field takes effect only for the UpdateFileMeta and BatchUpdateFileMeta operations.</notice>
 	Addresses []*Address `json:"Addresses,omitempty" xml:"Addresses,omitempty" type:"Repeated"`
-	// Album
+	// The album.
 	//
 	// example:
 	//
 	// FirstAlbum
 	Album *string `json:"Album,omitempty" xml:"Album,omitempty"`
-	// AlbumArtist
+	// The album artist.
 	//
 	// example:
 	//
 	// Jane
 	AlbumArtist *string `json:"AlbumArtist,omitempty" xml:"AlbumArtist,omitempty"`
-	// Artist
+	// The artist.
 	//
 	// example:
 	//
 	// Jane
 	Artist *string `json:"Artist,omitempty" xml:"Artist,omitempty"`
-	// Composer
+	// The composer.
 	//
 	// example:
 	//
 	// Jane
 	Composer *string `json:"Composer,omitempty" xml:"Composer,omitempty"`
-	// ContentType
+	// Optional. Leave this field empty in most cases. The content type (MIME type) of the file.
 	//
 	// example:
 	//
 	// image/jpeg
 	ContentType *string `json:"ContentType,omitempty" xml:"ContentType,omitempty"`
-	// CustomId
+	// Optional. The custom ID of the file. After the file is indexed into the dataset, this ID is stored as an attribute of the row metadata to associate and map the file with your business system. You can specify this value based on your business requirements, such as associating a URI with an ID in your system. Specify a globally unique value.
+	//
+	// During queries, this field supports prefix queries and sorting. For more information, see [Supported fields and operators](https://help.aliyun.com/document_detail/2743991.html).
 	//
 	// example:
 	//
 	// member-image-id-0001
 	CustomId *string `json:"CustomId,omitempty" xml:"CustomId,omitempty"`
-	// CustomLabels
+	// Optional. The list of custom labels for the file. This field stores custom key names and key-value pairs for your business. You can use these labels as filters during queries. For more information, see [Supported fields and operators](https://help.aliyun.com/document_detail/2743991.html).
 	//
 	// example:
 	//
@@ -100,53 +104,63 @@ type InputFile struct {
 	//
 	// }
 	CustomLabels map[string]interface{} `json:"CustomLabels,omitempty" xml:"CustomLabels,omitempty"`
-	// Figures
+	// Optional. The list of figures to be updated. This field is used to remove a figure from a figure group or modify a figure group. For more information, see [Face clustering](https://help.aliyun.com/document_detail/477175.html).
+	//
+	// 	Notice: This field takes effect only for the UpdateFileMeta and BatchUpdateFileMeta operations.</notice>
 	Figures []*InputFileFigures `json:"Figures,omitempty" xml:"Figures,omitempty" type:"Repeated"`
-	// FileHash
+	// Optional. Leave this field empty in most cases. The hash value of the file. This field is required only when the URI is a PDS URI.
 	//
 	// example:
 	//
 	// 1d9c280a7c4f67f7ef873e28449dbe17
 	FileHash *string `json:"FileHash,omitempty" xml:"FileHash,omitempty"`
-	// Labels
+	// The list of intelligent labels.
+	//
+	// 	Notice: This field takes effect only for the UpdateFileMeta and BatchUpdateFileMeta operations.</notice>
 	Labels []*Label `json:"Labels,omitempty" xml:"Labels,omitempty" type:"Repeated"`
-	// LatLong
+	// The GPS latitude and longitude information.
 	//
 	// example:
 	//
 	// 30.134390,120.074997
 	LatLong *string `json:"LatLong,omitempty" xml:"LatLong,omitempty"`
-	// MediaType
+	// Optional. Leave this field empty in most cases. The media type of the file.
 	//
 	// example:
 	//
 	// image
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// OSSURI
+	// Optional. Leave this field empty in most cases. The path of the OSS file. This field is optional only when the URI is a PDS URI.
 	//
 	// example:
 	//
 	// oss://test-bucket/test-object.jpg
 	OSSURI *string `json:"OSSURI,omitempty" xml:"OSSURI,omitempty"`
-	// Performer
+	// The performer.
 	//
 	// example:
 	//
 	// Jane
 	Performer *string `json:"Performer,omitempty" xml:"Performer,omitempty"`
-	// ProduceTime
+	// The time when the photo was taken.
 	//
 	// example:
 	//
 	// 2021-06-29T14:50:13.011643661+08:00
 	ProduceTime *string `json:"ProduceTime,omitempty" xml:"ProduceTime,omitempty"`
-	// Title
+	// The title of the file.
 	//
 	// example:
 	//
 	// test
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// URI
+	// Required. The URI of the file object to be indexed or whose metadata is to be updated in the current request. OSS and PDS URIs are supported.
+	//
+	// The format of an OSS URI is `oss://${Bucket}/${Object}`, where `${Bucket}` is the name of the OSS bucket that resides in the same region as the current project, and `${Object}` is the full path of the file including the file name extension.
+	//
+	// The format of a PDS URI is `pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}`.
+	//
+	// 	Notice: URIs that start with `HTTP` are not supported.</notice>
 	//
 	// example:
 	//
@@ -356,19 +370,23 @@ func (s *InputFile) Validate() error {
 }
 
 type InputFileFigures struct {
-	// FigureClusterId
+	// The ID of the figure cluster. This includes the following reserved special cluster ID names:
+	//
+	// - figure-cluster-id-independent: The face does not have a suitable group at the moment. When new images are added to the dataset and face clustering is performed, this face may be assigned to a group.
+	//
+	// - figure-cluster-id-unavailable: The face has not been clustered yet. That is, face clustering has not been performed after new images are added to the dataset.
 	//
 	// example:
 	//
 	// Cluster-dbe72fec-b84c-4ab6-885b-3678e64****
 	FigureClusterId *string `json:"FigureClusterId,omitempty" xml:"FigureClusterId,omitempty"`
-	// FigureId
+	// The ID of the figure object.
 	//
 	// example:
 	//
 	// 2cb3c51e-b406-4b0c-af1b-897d88e1****
 	FigureId *string `json:"FigureId,omitempty" xml:"FigureId,omitempty"`
-	// FigureType
+	// The figure type. Set this field to the fixed value `face`.
 	//
 	// example:
 	//

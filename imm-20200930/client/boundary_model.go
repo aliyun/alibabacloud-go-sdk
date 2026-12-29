@@ -22,27 +22,27 @@ type iBoundary interface {
 }
 
 type Boundary struct {
-	// Height
+	// The height in pixels (px).
 	//
 	// example:
 	//
 	// 300
 	Height *int64 `json:"Height,omitempty" xml:"Height,omitempty"`
-	// Left
+	// The distance of the vertex X-coordinate from the left edge, in pixels (px).
 	//
 	// example:
 	//
 	// 10
 	Left *int64 `json:"Left,omitempty" xml:"Left,omitempty"`
-	// The polygon coordinate list.
+	// The closed polygon area enclosed by multiple points. This is valid when the boundary describes a polygon box instead of a rectangular box. 	Notice: This field and the rectangular area parameters composed of Width, Height, Left, and Top are mutually exclusive. The boundary description can only be a rectangular box or a polygon box, and the specific type matches the shape of the box content.
 	Polygon []*PointInt64 `json:"Polygon,omitempty" xml:"Polygon,omitempty" type:"Repeated"`
-	// Top
+	// The distance of the vertex Y-coordinate from the top edge, in pixels (px).
 	//
 	// example:
 	//
 	// 30
 	Top *int64 `json:"Top,omitempty" xml:"Top,omitempty"`
-	// Width
+	// The width in pixels (px).
 	//
 	// example:
 	//

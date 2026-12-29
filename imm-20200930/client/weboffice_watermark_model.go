@@ -26,25 +26,25 @@ type iWebofficeWatermark interface {
 }
 
 type WebofficeWatermark struct {
-	// The color and transparency of the text watermark.
+	// The color and opacity of the text watermark.
 	//
 	// example:
 	//
 	// rgba(192, 192, 192, 0.6)
 	FillStyle *string `json:"FillStyle,omitempty" xml:"FillStyle,omitempty"`
-	// The font of the text watermark.
+	// The font information of the text watermark.
 	//
 	// example:
 	//
 	// bold 20px Serif
 	Font *string `json:"Font,omitempty" xml:"Font,omitempty"`
-	// The horizontal spacing of the text watermark. Unit: pixel.
+	// The horizontal spacing of the text watermark, in pixels (px).
 	//
 	// example:
 	//
 	// 50
 	Horizontal *int64 `json:"Horizontal,omitempty" xml:"Horizontal,omitempty"`
-	// The rotation of the text watermark. Unit: radian.
+	// The rotation angle of the text watermark, in radians.
 	//
 	// example:
 	//
@@ -52,23 +52,23 @@ type WebofficeWatermark struct {
 	Rotate *float32 `json:"Rotate,omitempty" xml:"Rotate,omitempty"`
 	// The watermark type. Valid values:
 	//
-	// 	- 0: no watermark.
+	// - 0: no watermark
 	//
-	// 	- 1: text watermark.
+	// - 1: text watermark
 	//
 	// example:
 	//
 	// 1
 	Type *int64 `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The watermark text.
+	// The text of the text watermark.
 	//
-	// >  This parameter takes effect only if you set the Type parameter to 1.
+	// > You can specify this parameter only when Type is set to 1.
 	//
 	// example:
 	//
 	// example
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
-	// The vertical spacing of the text watermark. Unit: pixel.
+	// The vertical spacing of the text watermark, in pixels (px).
 	//
 	// example:
 	//

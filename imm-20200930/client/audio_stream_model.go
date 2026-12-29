@@ -46,103 +46,103 @@ type iAudioStream interface {
 }
 
 type AudioStream struct {
-	// Bitrate
+	// The bitrate, in bits per second (bit/s).
 	//
 	// example:
 	//
 	// 320087
 	Bitrate *int64 `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// ChannelLayout
+	// The channel layout.
 	//
 	// example:
 	//
 	// stereo
 	ChannelLayout *string `json:"ChannelLayout,omitempty" xml:"ChannelLayout,omitempty"`
-	// Channels
+	// The number of channels.
 	//
 	// example:
 	//
 	// 2
 	Channels *int64 `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// CodecLongName
+	// The full name of the codec.
 	//
 	// example:
 	//
 	// AAC (Advanced Audio Coding)
 	CodecLongName *string `json:"CodecLongName,omitempty" xml:"CodecLongName,omitempty"`
-	// CodecName
+	// The codec name.
 	//
 	// example:
 	//
 	// aac
 	CodecName *string `json:"CodecName,omitempty" xml:"CodecName,omitempty"`
-	// CodecTag
+	// The codec tag.
 	//
 	// example:
 	//
 	// 0x6134706d
 	CodecTag *string `json:"CodecTag,omitempty" xml:"CodecTag,omitempty"`
-	// CodecTagString
+	// The description of the codec tag.
 	//
 	// example:
 	//
 	// mp4a
 	CodecTagString *string `json:"CodecTagString,omitempty" xml:"CodecTagString,omitempty"`
-	// CodecTimeBase
+	// The codec time base.
 	//
 	// example:
 	//
 	// 1/44100
 	CodecTimeBase *string `json:"CodecTimeBase,omitempty" xml:"CodecTimeBase,omitempty"`
-	// Duration
+	// The duration of the audio stream, in seconds (s).
 	//
 	// example:
 	//
 	// 3.690667
 	Duration *float64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// FrameCount
+	// The number of frames.
 	//
 	// example:
 	//
 	// 173
 	FrameCount *int64 `json:"FrameCount,omitempty" xml:"FrameCount,omitempty"`
-	// Index
+	// The index of the audio stream.
 	//
 	// example:
 	//
 	// 1
 	Index *int64 `json:"Index,omitempty" xml:"Index,omitempty"`
-	// Language
+	// The language used in the audio stream, in BCP 47 format.
 	//
 	// example:
 	//
 	// en
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// Lyric
+	// The lyrics.
 	//
 	// example:
 	//
 	// test
 	Lyric *string `json:"Lyric,omitempty" xml:"Lyric,omitempty"`
-	// SampleFormat
+	// The sample format.
 	//
 	// example:
 	//
 	// fltp
 	SampleFormat *string `json:"SampleFormat,omitempty" xml:"SampleFormat,omitempty"`
-	// SampleRate
+	// The sample rate, in hertz (Hz).
 	//
 	// example:
 	//
 	// 48000
 	SampleRate *int64 `json:"SampleRate,omitempty" xml:"SampleRate,omitempty"`
-	// StartTime
+	// The start time of the audio stream, in seconds (s).
 	//
 	// example:
 	//
 	// 0.0235
 	StartTime *float64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// TimeBase
+	// The time base.
 	//
 	// example:
 	//

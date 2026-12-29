@@ -48,11 +48,11 @@ type iStory interface {
 }
 
 type Story struct {
-	// The addresses.
+	// The list of address information.
 	Addresses []*Address `json:"Addresses,omitempty" xml:"Addresses,omitempty" type:"Repeated"`
 	// The story cover.
 	Cover *File `json:"Cover,omitempty" xml:"Cover,omitempty"`
-	// The time when the story was created.
+	// The creation time of the story.
 	//
 	// example:
 	//
@@ -70,59 +70,59 @@ type Story struct {
 	//
 	// {"key": "val"}
 	CustomLabels map[string]interface{} `json:"CustomLabels,omitempty" xml:"CustomLabels,omitempty"`
-	// The name of the dataset.
+	// The dataset name.
 	//
 	// example:
 	//
 	// dataset001
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
-	// The fluster IDs.
+	// The list of figure cluster IDs.
 	FigureClusterIds []*string `json:"FigureClusterIds,omitempty" xml:"FigureClusterIds,omitempty" type:"Repeated"`
-	// The story files.
+	// The list of files included in the story.
 	Files []*File `json:"Files,omitempty" xml:"Files,omitempty" type:"Repeated"`
-	// The ID of the story object.
+	// The story object ID.
 	//
 	// example:
 	//
 	// id1
 	ObjectId *string `json:"ObjectId,omitempty" xml:"ObjectId,omitempty"`
-	// The type of the object.
+	// The story object type.
 	//
 	// example:
 	//
 	// story
 	ObjectType *string `json:"ObjectType,omitempty" xml:"ObjectType,omitempty"`
-	// The ID of the owner to which the story belongs.
+	// The ID of the story owner.
 	//
 	// example:
 	//
 	// 102321002****
 	OwnerId *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The name of the project.
+	// The project name.
 	//
 	// example:
 	//
 	// immtest
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The time when the story ends.
+	// The end time of the story.
 	//
 	// example:
 	//
 	// 2022-01-14T10:17:18.102700407+08:00
 	StoryEndTime *string `json:"StoryEndTime,omitempty" xml:"StoryEndTime,omitempty"`
-	// The name of the story.
+	// The story name.
 	//
 	// example:
 	//
 	// name1
 	StoryName *string `json:"StoryName,omitempty" xml:"StoryName,omitempty"`
-	// The time when the story starts.
+	// The start time of the story.
 	//
 	// example:
 	//
 	// 2022-01-14T10:17:18.102700407+08:00
 	StoryStartTime *string `json:"StoryStartTime,omitempty" xml:"StoryStartTime,omitempty"`
-	// The subtype of the story.
+	// The story subtype.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ type Story struct {
 	//
 	// PeopleMemory
 	StoryType *string `json:"StoryType,omitempty" xml:"StoryType,omitempty"`
-	// The time when the story was updated.
+	// The update time of the story.
 	//
 	// example:
 	//

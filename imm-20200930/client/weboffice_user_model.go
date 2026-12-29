@@ -18,23 +18,23 @@ type iWebofficeUser interface {
 }
 
 type WebofficeUser struct {
-	// The custom URL of the avatar picture. The avatar picture is displayed on the WebOffice page.
+	// The URL of the profile picture. This field is customizable. You can specify a business-related profile picture URL. The user information is displayed on the WebOffice page.
 	//
 	// example:
 	//
 	// http://example.com/?id=user1
 	Avatar *string `json:"Avatar,omitempty" xml:"Avatar,omitempty"`
-	// The custom user ID. The user ID is displayed on the WebOffice page. A user ID can contain letters and digits and cannot exceed 15 characters in length.
+	// The user ID. This field is customizable. You can specify a business-related user ID. The user information is displayed on the WebOffice page. The value consists of letters and digits and cannot exceed 15 characters in length.
 	//
 	// example:
 	//
 	// user1
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The custom username. The username is displayed on the WebOffice page. The username must meet the following requirements:
+	// The username. This field is customizable. You can specify a business-related username. The user information is displayed on the WebOffice page. The naming rules are as follows:
 	//
-	// 	- A username can contain digits, letters, hyphens (-), underscores (_), plus signs (+), forward slashes (/), equal signs (=), and at signs (@).
+	// - The value can contain only digits, uppercase and lowercase letters, hyphens (-), underscores (_), plus signs (+), forward slashes (/), equal signs (=), and at signs (@).
 	//
-	// 	- A username can contain up to 32 characters.
+	// - The value cannot exceed 32 characters in length.
 	//
 	// example:
 	//

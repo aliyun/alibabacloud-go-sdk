@@ -18,7 +18,7 @@ type iLicensePlate interface {
 }
 
 type LicensePlate struct {
-	// The boundary information of the license plate.
+	// The license plate bounding box.
 	Boundary *Boundary `json:"Boundary,omitempty" xml:"Boundary,omitempty"`
 	// The confidence level.
 	//
@@ -30,7 +30,7 @@ type LicensePlate struct {
 	//
 	// example:
 	//
-	// 川A0123
+	// 鲁A8***8
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 }
 

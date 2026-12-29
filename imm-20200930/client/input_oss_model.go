@@ -26,9 +26,9 @@ type InputOSS struct {
 	//
 	// test-bucket
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// The match expressions.
+	// The filter expression.
 	MatchExpressions []*string `json:"MatchExpressions,omitempty" xml:"MatchExpressions,omitempty" type:"Repeated"`
-	// The object key prefix.
+	// The prefix of the object key.
 	//
 	// example:
 	//

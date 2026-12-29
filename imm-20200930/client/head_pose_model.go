@@ -18,19 +18,19 @@ type iHeadPose interface {
 }
 
 type HeadPose struct {
-	// The angel of elevation or depression of the head. Unit: degree. Valid values: -180 to 180. A recommended range for reliable results is from -30 to 30.
+	// The pitch angle of the face. Valid values range from -180 to 180 degrees. The recommended reliable range is -30 to 30 degrees.
 	//
 	// example:
 	//
 	// 18.385589599609375
 	Pitch *float32 `json:"Pitch,omitempty" xml:"Pitch,omitempty"`
-	// The angle of the tilt to the side. Unit: degree. Valid values: -180 to 180. A recommended range for reliable results is from -45 to 45.
+	// The roll angle. Valid values range from -180 to 180 degrees. The recommended reliable range is -45 to 45 degrees.
 	//
 	// example:
 	//
 	// 4.204030513763428
 	Roll *float32 `json:"Roll,omitempty" xml:"Roll,omitempty"`
-	// The angle of leftward or rightward rotation of the head. Unit: degree. Valid values: -180 to 180. A recommended range for reliable results is from -80 to 80.
+	// The yaw angle of the face. Valid values range from -180 to 180 degrees. The recommended reliable range is -80 to 80 degrees.
 	//
 	// example:
 	//
