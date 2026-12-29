@@ -210,11 +210,11 @@ func (s *ListContextDatabaseSyncJobsResponseBodyData) Validate() error {
 }
 
 type ListContextDatabaseSyncJobsResponseBodyDataJobs struct {
-	// The auto-pause reason.
+	// The reason for the automatic pause.
 	//
 	// example:
 	//
-	// Three consecutive run failures
+	// 3 consecutive run failures
 	AutoPauseReason *string `json:"AutoPauseReason,omitempty" xml:"AutoPauseReason,omitempty"`
 	// Indicates whether the job is automatically paused.
 	//
@@ -228,6 +228,12 @@ type ListContextDatabaseSyncJobsResponseBodyDataJobs struct {
 	//
 	// 3
 	ConfigVersion *int32 `json:"ConfigVersion,omitempty" xml:"ConfigVersion,omitempty"`
+	// The custom metadata mapping part of the job. It is a JSON string where keys are metadata field names. This field is not returned if it is not configured.
+	//
+	// example:
+	//
+	// {"Document title":{"from":"source.title"}}
+	CustomMetadataMapping *string `json:"CustomMetadataMapping,omitempty" xml:"CustomMetadataMapping,omitempty"`
 	// Indicates whether the job is enabled.
 	//
 	// example:
@@ -246,12 +252,20 @@ type ListContextDatabaseSyncJobsResponseBodyDataJobs struct {
 	//
 	// 550e8400-e29b-41d4-a716-446655440000
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The destination knowledge base ID.
+	// The currently effective configuration of the job. Currently, only nodeSync is included.
+	JobConfig *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig `json:"JobConfig,omitempty" xml:"JobConfig,omitempty" type:"Struct"`
+	// The target knowledge base ID.
 	//
 	// example:
 	//
 	// kb-as1llqmkol****
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
+	// The complete metadata mapping that finally takes effect for the job, which is the result of merging the source default mapping and the custom mapping. It is a JSON string where keys are metadata field names.
+	//
+	// example:
+	//
+	// {"Source platform":"Feishu","create_timestamp":{"from":"source.sourceCreatedAt"}}
+	MetadataMapping *string `json:"MetadataMapping,omitempty" xml:"MetadataMapping,omitempty"`
 	// The name.
 	//
 	// example:
@@ -276,7 +290,7 @@ type ListContextDatabaseSyncJobsResponseBodyDataJobs struct {
 	//
 	// 550e8400-e29b-41d4-a716-446655440000
 	SourceId *string `json:"SourceId,omitempty" xml:"SourceId,omitempty"`
-	// The destination ID, which is a system-generated UUID.
+	// The target ID, which is a system-generated UUID.
 	//
 	// example:
 	//
@@ -304,6 +318,10 @@ func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) GetConfigVersion() *in
 	return s.ConfigVersion
 }
 
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) GetCustomMetadataMapping() *string {
+	return s.CustomMetadataMapping
+}
+
 func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) GetEnabled() *bool {
 	return s.Enabled
 }
@@ -316,8 +334,16 @@ func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) GetId() *string {
 	return s.Id
 }
 
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) GetJobConfig() *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig {
+	return s.JobConfig
+}
+
 func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) GetKnowledgeBaseId() *string {
 	return s.KnowledgeBaseId
+}
+
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) GetMetadataMapping() *string {
+	return s.MetadataMapping
 }
 
 func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) GetName() *string {
@@ -355,6 +381,11 @@ func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) SetConfigVersion(v int
 	return s
 }
 
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) SetCustomMetadataMapping(v string) *ListContextDatabaseSyncJobsResponseBodyDataJobs {
+	s.CustomMetadataMapping = &v
+	return s
+}
+
 func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) SetEnabled(v bool) *ListContextDatabaseSyncJobsResponseBodyDataJobs {
 	s.Enabled = &v
 	return s
@@ -370,8 +401,18 @@ func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) SetId(v string) *ListC
 	return s
 }
 
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) SetJobConfig(v *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig) *ListContextDatabaseSyncJobsResponseBodyDataJobs {
+	s.JobConfig = v
+	return s
+}
+
 func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) SetKnowledgeBaseId(v string) *ListContextDatabaseSyncJobsResponseBodyDataJobs {
 	s.KnowledgeBaseId = &v
+	return s
+}
+
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) SetMetadataMapping(v string) *ListContextDatabaseSyncJobsResponseBodyDataJobs {
+	s.MetadataMapping = &v
 	return s
 }
 
@@ -406,6 +447,11 @@ func (s *ListContextDatabaseSyncJobsResponseBodyDataJobs) Validate() error {
 			return err
 		}
 	}
+	if s.JobConfig != nil {
+		if err := s.JobConfig.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -428,7 +474,7 @@ type ListContextDatabaseSyncJobsResponseBodyDataJobsFilters struct {
 	//
 	// ["/R&D documents"]
 	Include []*string `json:"Include,omitempty" xml:"Include,omitempty" type:"Repeated"`
-	// The size limit in bytes.
+	// The size limit, in bytes.
 	//
 	// example:
 	//
@@ -496,5 +542,108 @@ func (s *ListContextDatabaseSyncJobsResponseBodyDataJobsFilters) SetTypeAllowlis
 }
 
 func (s *ListContextDatabaseSyncJobsResponseBodyDataJobsFilters) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig struct {
+	// The source directory node synchronization configuration.
+	NodeSync *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync `json:"NodeSync,omitempty" xml:"NodeSync,omitempty" type:"Struct"`
+}
+
+func (s ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig) GoString() string {
+	return s.String()
+}
+
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig) GetNodeSync() *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync {
+	return s.NodeSync
+}
+
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig) SetNodeSync(v *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync) *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig {
+	s.NodeSync = v
+	return s
+}
+
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig) Validate() error {
+	if s.NodeSync != nil {
+		if err := s.NodeSync.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync struct {
+	// The source deletion policy. Valid values:
+	//
+	// - keep: Retains the content on the target side after the source node is deleted.
+	//
+	// - delete-confirmed: Synchronously deletes the corresponding content on the target side after confirming that the source is deleted.
+	//
+	// example:
+	//
+	// keep
+	SourceDeletion *string `json:"SourceDeletion,omitempty" xml:"SourceDeletion,omitempty"`
+	// The structure conflict policy on the target side. Valid values:
+	//
+	// - preserve-user: Retains the node names or locations modified by users on the target side and does not overwrite them with source values.
+	//
+	// - source-wins: Overwrites target values with source values.
+	//
+	// example:
+	//
+	// preserve-user
+	StructureConflict *string `json:"StructureConflict,omitempty" xml:"StructureConflict,omitempty"`
+	// The directory structure mode. Valid values:
+	//
+	// - flat: Does not retain the source directory hierarchy. Documents are directly written to the target knowledge base.
+	//
+	// - source-tree: Creates a folder hierarchy in the target knowledge base based on the source directory structure.
+	//
+	// example:
+	//
+	// source-tree
+	StructureMode *string `json:"StructureMode,omitempty" xml:"StructureMode,omitempty"`
+}
+
+func (s ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync) GoString() string {
+	return s.String()
+}
+
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync) GetSourceDeletion() *string {
+	return s.SourceDeletion
+}
+
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync) GetStructureConflict() *string {
+	return s.StructureConflict
+}
+
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync) GetStructureMode() *string {
+	return s.StructureMode
+}
+
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync) SetSourceDeletion(v string) *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync {
+	s.SourceDeletion = &v
+	return s
+}
+
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync) SetStructureConflict(v string) *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync {
+	s.StructureConflict = &v
+	return s
+}
+
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync) SetStructureMode(v string) *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync {
+	s.StructureMode = &v
+	return s
+}
+
+func (s *ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync) Validate() error {
 	return dara.Validate(s)
 }

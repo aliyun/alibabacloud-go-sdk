@@ -161,27 +161,29 @@ type ListScheduledTasksResponseBodySchedules struct {
 	//
 	// example:
 	//
-	// Automatically inspects ApsaraDB RDS instances in the production environment at 02:00 every day
+	// Automatically inspect production ApsaraDB RDS instances at 2:00 AM every day
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The new inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:
+	// Indicates whether the scheduled inspection is enabled. A value of false indicates that the inspection is paused.
+	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
+	// The inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:
 	//
-	// 	- DAILY: every day
+	// 	- DAILY: Every day.
 	//
-	// 	- Monday: Monday
+	// 	- Monday: Monday.
 	//
-	// 	- Tuesday: Tuesday
+	// 	- Tuesday: Tuesday.
 	//
-	// 	- Wednesday: Wednesday
+	// 	- Wednesday: Wednesday.
 	//
-	// 	- Thursday: Thursday
+	// 	- Thursday: Thursday.
 	//
-	// 	- Friday: Friday
+	// 	- Friday: Friday.
 	//
-	// 	- Saturday: Saturday
+	// 	- Saturday: Saturday.
 	//
-	// 	- Sunday: Sunday
+	// 	- Sunday: Sunday.
 	//
-	// ### Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.
+	// ### Note: DAILY overrides specific days of the week. For example, if you specify DAILY,Monday, the system uses DAILY as the inspection frequency.
 	//
 	// example:
 	//
@@ -211,7 +213,7 @@ type ListScheduledTasksResponseBodySchedules struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The language used for the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.
+	// The language of the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.
 	//
 	// example:
 	//
@@ -271,6 +273,10 @@ func (s *ListScheduledTasksResponseBodySchedules) GetDescription() *string {
 	return s.Description
 }
 
+func (s *ListScheduledTasksResponseBodySchedules) GetEnabled() *bool {
+	return s.Enabled
+}
+
 func (s *ListScheduledTasksResponseBodySchedules) GetFrequency() *string {
 	return s.Frequency
 }
@@ -326,6 +332,11 @@ func (s *ListScheduledTasksResponseBodySchedules) SetCreateTime(v string) *ListS
 
 func (s *ListScheduledTasksResponseBodySchedules) SetDescription(v string) *ListScheduledTasksResponseBodySchedules {
 	s.Description = &v
+	return s
+}
+
+func (s *ListScheduledTasksResponseBodySchedules) SetEnabled(v bool) *ListScheduledTasksResponseBodySchedules {
+	s.Enabled = &v
 	return s
 }
 

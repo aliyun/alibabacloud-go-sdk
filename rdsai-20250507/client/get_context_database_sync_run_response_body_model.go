@@ -138,7 +138,7 @@ type GetContextDatabaseSyncRunResponseBodyData struct {
 	//
 	// 2026-09-23T10:00:00+08:00
 	CancelRequestedAt *string `json:"CancelRequestedAt,omitempty" xml:"CancelRequestedAt,omitempty"`
-	// Specifies whether the run is a dry run.
+	// Indicates whether the run is a dry run.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type GetContextDatabaseSyncRunResponseBodyData struct {
 	//
 	// 2026-09-23T10:00:00+08:00
 	FinishedAt *string `json:"FinishedAt,omitempty" xml:"FinishedAt,omitempty"`
-	// Specifies whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.
+	// Indicates whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.
 	Force *bool `json:"Force,omitempty" xml:"Force,omitempty"`
 	// The configuration version number of the import job.
 	//
@@ -436,6 +436,8 @@ type GetContextDatabaseSyncRunResponseBodyDataSummary struct {
 	//
 	// 2
 	MetadataUpdated *int32 `json:"MetadataUpdated,omitempty" xml:"MetadataUpdated,omitempty"`
+	// The summary statistics of source directory node synchronization. This field is returned only when the job is configured with structureMode=source-tree or sourceDeletion=delete-confirmed.
+	Nodes *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes `json:"Nodes,omitempty" xml:"Nodes,omitempty" type:"Struct"`
 	// The number of items being processed.
 	//
 	// example:
@@ -492,6 +494,10 @@ func (s *GetContextDatabaseSyncRunResponseBodyDataSummary) GetMetadataUpdated() 
 	return s.MetadataUpdated
 }
 
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummary) GetNodes() *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes {
+	return s.Nodes
+}
+
 func (s *GetContextDatabaseSyncRunResponseBodyDataSummary) GetProcessing() *int32 {
 	return s.Processing
 }
@@ -532,6 +538,11 @@ func (s *GetContextDatabaseSyncRunResponseBodyDataSummary) SetMetadataUpdated(v 
 	return s
 }
 
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummary) SetNodes(v *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) *GetContextDatabaseSyncRunResponseBodyDataSummary {
+	s.Nodes = v
+	return s
+}
+
 func (s *GetContextDatabaseSyncRunResponseBodyDataSummary) SetProcessing(v int32) *GetContextDatabaseSyncRunResponseBodyDataSummary {
 	s.Processing = &v
 	return s
@@ -558,5 +569,160 @@ func (s *GetContextDatabaseSyncRunResponseBodyDataSummary) SetUploaded(v int32) 
 }
 
 func (s *GetContextDatabaseSyncRunResponseBodyDataSummary) Validate() error {
+	if s.Nodes != nil {
+		if err := s.Nodes.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type GetContextDatabaseSyncRunResponseBodyDataSummaryNodes struct {
+	// The number of node operations that were written and confirmed by read-back during this run, including creating folders, creating or binding documents, and updating node names or locations.
+	//
+	// example:
+	//
+	// 5
+	Applied *int32 `json:"Applied,omitempty" xml:"Applied,omitempty"`
+	// The number of nodes that failed to synchronize because target-side validation failed or writes were rejected. Each node is counted only once. For specific reasons, see the run details.
+	//
+	// example:
+	//
+	// 1
+	Blocked *int32 `json:"Blocked,omitempty" xml:"Blocked,omitempty"`
+	// The number of nodes whose names or locations on the target side are inconsistent with the source side, and for which user modifications are retained according to the conflict policy.
+	//
+	// example:
+	//
+	// 0
+	Conflicts *int32 `json:"Conflicts,omitempty" xml:"Conflicts,omitempty"`
+	// The number of documents that are confirmed deleted on the source side, for which deletion has been initiated on the target side and is pending completion.
+	//
+	// example:
+	//
+	// 1
+	DeletePending *int32 `json:"DeletePending,omitempty" xml:"DeletePending,omitempty"`
+	// The number of folders that are confirmed deleted on the source side and have been deleted and confirmed non-existent on the target side.
+	//
+	// example:
+	//
+	// 2
+	Deleted *int32 `json:"Deleted,omitempty" xml:"Deleted,omitempty"`
+	// The number of source directory nodes observed during this run, deduplicated by source node keys.
+	//
+	// example:
+	//
+	// 12
+	Observed *int32 `json:"Observed,omitempty" xml:"Observed,omitempty"`
+	// The number of nodes that are confirmed deleted on the source side but retained on the target side according to the keep policy.
+	//
+	// example:
+	//
+	// 0
+	Retained *int32 `json:"Retained,omitempty" xml:"Retained,omitempty"`
+	// Indicates whether the source directory was fully scanned during this run. If this value is false, deletions on the source side are not processed. The related judgments are deferred to the next full scan run, and the run status is partial.
+	//
+	// example:
+	//
+	// true
+	ScanComplete *bool `json:"ScanComplete,omitempty" xml:"ScanComplete,omitempty"`
+	// The number of source nodes whose corresponding nodes no longer exist on the target side, usually because they were manually deleted by users. These nodes are not automatically rebuilt.
+	//
+	// example:
+	//
+	// 1
+	TargetAbsent *int32 `json:"TargetAbsent,omitempty" xml:"TargetAbsent,omitempty"`
+}
+
+func (s GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) GoString() string {
+	return s.String()
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) GetApplied() *int32 {
+	return s.Applied
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) GetBlocked() *int32 {
+	return s.Blocked
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) GetConflicts() *int32 {
+	return s.Conflicts
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) GetDeletePending() *int32 {
+	return s.DeletePending
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) GetDeleted() *int32 {
+	return s.Deleted
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) GetObserved() *int32 {
+	return s.Observed
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) GetRetained() *int32 {
+	return s.Retained
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) GetScanComplete() *bool {
+	return s.ScanComplete
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) GetTargetAbsent() *int32 {
+	return s.TargetAbsent
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) SetApplied(v int32) *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes {
+	s.Applied = &v
+	return s
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) SetBlocked(v int32) *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes {
+	s.Blocked = &v
+	return s
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) SetConflicts(v int32) *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes {
+	s.Conflicts = &v
+	return s
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) SetDeletePending(v int32) *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes {
+	s.DeletePending = &v
+	return s
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) SetDeleted(v int32) *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes {
+	s.Deleted = &v
+	return s
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) SetObserved(v int32) *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes {
+	s.Observed = &v
+	return s
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) SetRetained(v int32) *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes {
+	s.Retained = &v
+	return s
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) SetScanComplete(v bool) *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes {
+	s.ScanComplete = &v
+	return s
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) SetTargetAbsent(v int32) *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes {
+	s.TargetAbsent = &v
+	return s
+}
+
+func (s *GetContextDatabaseSyncRunResponseBodyDataSummaryNodes) Validate() error {
 	return dara.Validate(s)
 }

@@ -20,7 +20,7 @@ type iListContextDatabaseSyncJobsRequest interface {
 }
 
 type ListContextDatabaseSyncJobsRequest struct {
-	// The destination knowledge base ID.
+	// The target knowledge base ID.
 	//
 	// example:
 	//

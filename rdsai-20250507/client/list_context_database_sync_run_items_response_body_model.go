@@ -28,7 +28,7 @@ type ListContextDatabaseSyncRunItemsResponseBody struct {
 	//
 	// example:
 	//
-	// Sample value
+	// Example value
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *ListContextDatabaseSyncRunItemsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
@@ -42,7 +42,7 @@ type ListContextDatabaseSyncRunItemsResponseBody struct {
 	//
 	// example:
 	//
-	// Sample value
+	// Example value
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -234,18 +234,32 @@ type ListContextDatabaseSyncRunItemsResponseBodyDataItems struct {
 	//
 	// success
 	DecisionCategory *string `json:"DecisionCategory,omitempty" xml:"DecisionCategory,omitempty"`
-	// The number of link hops, which indicates how many levels of intra-document links the document has traversed from the user\"s selected scope to be brought into this synchronization. The value starts from 1, and the upper limit is determined by the link follow-up depth (linkDepth) in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user\"s selected scope (including subdocuments expanded along the folder) are not brought in by links, and null is returned.
+	// The item type. This field is returned only for source directory node items and is fixed to node. This field is not returned for document items.
+	//
+	// example:
+	//
+	// node
+	ItemKind *string `json:"ItemKind,omitempty" xml:"ItemKind,omitempty"`
+	// The number of link hops, which indicates how many levels of intra-document links the document has passed through from the user-selected scope to be brought into the current synchronization. The value starts from 1, and the upper limit is determined by the linkDepth parameter in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user-selected scope, including child documents expanded along the folder, are not brought in by links, and null is returned.
 	//
 	// example:
 	//
 	// 1
 	LinkHop *int32 `json:"LinkHop,omitempty" xml:"LinkHop,omitempty"`
-	// The document ID of the source parent document on the source side. This is the previous-hop document whose body contains the link that brought the current document into this synchronization. This field is returned together with LinkHop. For documents within the user\"s selected scope, null is returned.
+	// The document ID of the source parent document on the source side, which is the previous-hop document that contains the link in its body and brings this document into the current synchronization. This field is returned together with LinkHop. For documents within the user-selected scope, null is returned.
 	//
 	// example:
 	//
 	// doc-1234567890
 	LinkParentProviderDocumentId *string `json:"LinkParentProviderDocumentId,omitempty" xml:"LinkParentProviderDocumentId,omitempty"`
+	// The stable identifier of the source node, which is the SHA-256 digest of the source node key. The identifier remains the same for the same source directory node across multiple runs.
+	//
+	// example:
+	//
+	// bd2d3443092793b588b5f9bb5919e787939de4306cc0839cdd04d0cad579e08d
+	NodeItemKey *string `json:"NodeItemKey,omitempty" xml:"NodeItemKey,omitempty"`
+	// The synchronization result of the source node. This field is returned only when result fields are available. It is not returned in the pending state.
+	NodeResult *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult `json:"NodeResult,omitempty" xml:"NodeResult,omitempty" type:"Struct"`
 	// The source document ID.
 	//
 	// example:
@@ -268,7 +282,7 @@ type ListContextDatabaseSyncRunItemsResponseBodyDataItems struct {
 	//
 	// example:
 	//
-	// /R&D Documents/Project plan
+	// /R&D documents/Project plan
 	SourcePath *string `json:"SourcePath,omitempty" xml:"SourcePath,omitempty"`
 	// The source record ID.
 	//
@@ -288,6 +302,12 @@ type ListContextDatabaseSyncRunItemsResponseBodyDataItems struct {
 	//
 	// 2026-09-23T10:00:00+08:00
 	UpdatedAt *string `json:"UpdatedAt,omitempty" xml:"UpdatedAt,omitempty"`
+	// The node write status. A value of pending indicates that the write operation on the destination side is not yet confirmed. A value of settled indicates that a conclusion has been reached in this run.
+	//
+	// example:
+	//
+	// settled
+	WriteState *string `json:"WriteState,omitempty" xml:"WriteState,omitempty"`
 }
 
 func (s ListContextDatabaseSyncRunItemsResponseBodyDataItems) String() string {
@@ -314,12 +334,24 @@ func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) GetDecisionCatego
 	return s.DecisionCategory
 }
 
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) GetItemKind() *string {
+	return s.ItemKind
+}
+
 func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) GetLinkHop() *int32 {
 	return s.LinkHop
 }
 
 func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) GetLinkParentProviderDocumentId() *string {
 	return s.LinkParentProviderDocumentId
+}
+
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) GetNodeItemKey() *string {
+	return s.NodeItemKey
+}
+
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) GetNodeResult() *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult {
+	return s.NodeResult
 }
 
 func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) GetProviderDocumentId() *string {
@@ -350,6 +382,10 @@ func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) GetUpdatedAt() *s
 	return s.UpdatedAt
 }
 
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) GetWriteState() *string {
+	return s.WriteState
+}
+
 func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) SetArtifactIndex(v int32) *ListContextDatabaseSyncRunItemsResponseBodyDataItems {
 	s.ArtifactIndex = &v
 	return s
@@ -370,6 +406,11 @@ func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) SetDecisionCatego
 	return s
 }
 
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) SetItemKind(v string) *ListContextDatabaseSyncRunItemsResponseBodyDataItems {
+	s.ItemKind = &v
+	return s
+}
+
 func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) SetLinkHop(v int32) *ListContextDatabaseSyncRunItemsResponseBodyDataItems {
 	s.LinkHop = &v
 	return s
@@ -377,6 +418,16 @@ func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) SetLinkHop(v int3
 
 func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) SetLinkParentProviderDocumentId(v string) *ListContextDatabaseSyncRunItemsResponseBodyDataItems {
 	s.LinkParentProviderDocumentId = &v
+	return s
+}
+
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) SetNodeItemKey(v string) *ListContextDatabaseSyncRunItemsResponseBodyDataItems {
+	s.NodeItemKey = &v
+	return s
+}
+
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) SetNodeResult(v *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult) *ListContextDatabaseSyncRunItemsResponseBodyDataItems {
+	s.NodeResult = v
 	return s
 }
 
@@ -415,6 +466,91 @@ func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) SetUpdatedAt(v st
 	return s
 }
 
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) SetWriteState(v string) *ListContextDatabaseSyncRunItemsResponseBodyDataItems {
+	s.WriteState = &v
+	return s
+}
+
 func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItems) Validate() error {
+	if s.NodeResult != nil {
+		if err := s.NodeResult.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult struct {
+	// Indicates whether the destination node name is inconsistent with the source and is retained. A value of true indicates that the user has modified the name and this run does not overwrite it.
+	//
+	// example:
+	//
+	// true
+	DisplayNameConflict *bool `json:"DisplayNameConflict,omitempty" xml:"DisplayNameConflict,omitempty"`
+	// Indicates whether the destination node location is inconsistent with the source and is retained. A value of true indicates that the user has moved the parent directory of the node and this run does not overwrite it.
+	//
+	// example:
+	//
+	// false
+	ParentConflict *bool `json:"ParentConflict,omitempty" xml:"ParentConflict,omitempty"`
+	// The ID of the corresponding node, such as a folder or document, in the destination knowledge base.
+	//
+	// example:
+	//
+	// ad8c944a-d286-48f1-a6c1-f1693371c0bb
+	TargetNodeId *string `json:"TargetNodeId,omitempty" xml:"TargetNodeId,omitempty"`
+	// The destination node type. A value of FOLDER indicates a folder, and FILE indicates a document. This field is returned only when the write operation on the destination side is confirmed.
+	//
+	// example:
+	//
+	// FOLDER
+	TargetNodeType *string `json:"TargetNodeType,omitempty" xml:"TargetNodeType,omitempty"`
+}
+
+func (s ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult) GoString() string {
+	return s.String()
+}
+
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult) GetDisplayNameConflict() *bool {
+	return s.DisplayNameConflict
+}
+
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult) GetParentConflict() *bool {
+	return s.ParentConflict
+}
+
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult) GetTargetNodeId() *string {
+	return s.TargetNodeId
+}
+
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult) GetTargetNodeType() *string {
+	return s.TargetNodeType
+}
+
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult) SetDisplayNameConflict(v bool) *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult {
+	s.DisplayNameConflict = &v
+	return s
+}
+
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult) SetParentConflict(v bool) *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult {
+	s.ParentConflict = &v
+	return s
+}
+
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult) SetTargetNodeId(v string) *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult {
+	s.TargetNodeId = &v
+	return s
+}
+
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult) SetTargetNodeType(v string) *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult {
+	s.TargetNodeType = &v
+	return s
+}
+
+func (s *ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult) Validate() error {
 	return dara.Validate(s)
 }

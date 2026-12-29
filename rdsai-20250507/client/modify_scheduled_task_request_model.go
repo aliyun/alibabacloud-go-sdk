@@ -11,6 +11,8 @@ type iModifyScheduledTaskRequest interface {
 	GoString() string
 	SetDescription(v string) *ModifyScheduledTaskRequest
 	GetDescription() *string
+	SetEnabled(v bool) *ModifyScheduledTaskRequest
+	GetEnabled() *bool
 	SetFrequency(v string) *ModifyScheduledTaskRequest
 	GetFrequency() *string
 	SetInspectionItems(v string) *ModifyScheduledTaskRequest
@@ -38,37 +40,39 @@ type ModifyScheduledTaskRequest struct {
 	//
 	// Scheduled RDS instance inspection task
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// Specifies whether to enable the scheduled inspection. This parameter is valid only when passed together with ScheduledId. Set this parameter to false to pause subsequent schedules and retain the task, or set it to true to resume the task at the next scheduled time. If this parameter is not specified, the original state is retained.
+	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
 	// The new inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:
 	//
-	// - DAILY: Every day.
+	// 	- DAILY: every day
 	//
-	// - Monday: Monday.
+	// 	- Monday: Monday
 	//
-	// - Tuesday: Tuesday.
+	// 	- Tuesday: Tuesday
 	//
-	// - Wednesday: Wednesday.
+	// 	- Wednesday: Wednesday
 	//
-	// - Thursday: Thursday.
+	// 	- Thursday: Thursday
 	//
-	// - Friday: Friday.
+	// 	- Friday: Friday
 	//
-	// - Saturday: Saturday.
+	// 	- Saturday: Saturday
 	//
-	// - Sunday: Sunday.
+	// 	- Sunday: Sunday
 	//
-	// ### Note: DAILY overrides specific days of the week. For example, if you specify DAILY,Monday, the system uses DAILY as the inspection frequency.
+	// ### Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the system uses DAILY as the inspection frequency.
 	//
 	// example:
 	//
 	// Monday
 	Frequency *string `json:"Frequency,omitempty" xml:"Frequency,omitempty"`
-	// The filter parameter for legacy inspection items. Separate multiple values with commas (,). This parameter takes effect only in the default MySQL template scenario. For custom templates, the inspection is performed based on the template content. If you do not specify this parameter or no valid items are provided, the original settings are retained.
+	// The filter parameter for legacy inspection items. Separate multiple values with commas (,). This parameter takes effect only in the default MySQL template scenario. For custom templates, the inspection is executed based on the template content. If this parameter is not specified or no valid items are provided, the original settings are retained.
 	//
 	// example:
 	//
 	// instance_info, resource_usage
 	InspectionItems *string `json:"InspectionItems,omitempty" xml:"InspectionItems,omitempty"`
-	// The new list of associated instance IDs. Separate multiple IDs with commas (,).
+	// The new list of associated instances. Separate multiple values with commas (,).
 	//
 	// example:
 	//
@@ -80,7 +84,7 @@ type ModifyScheduledTaskRequest struct {
 	//
 	// RDS inspection task
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The new language of the report. If you do not specify this parameter, the original configuration is retained. Valid values: zh-CN (Simplified Chinese), zh-TW (Traditional Chinese), en-US (English), and ja-JP (Japanese).
+	// The new language of the report. If this parameter is not specified, the original configuration is retained. Valid values: zh-CN (Simplified Chinese), zh-TW (Traditional Chinese), en-US (English), and ja-JP (Japanese).
 	//
 	// example:
 	//
@@ -100,7 +104,7 @@ type ModifyScheduledTaskRequest struct {
 	//
 	// 02:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The new ID of the inspection template. You can call the ListInspectionConfigs operation with ConfigType set to template to query the templates accessible to the current user. If you specify a non-empty and accessible template ID, the original template is replaced. If you do not specify this parameter or leave it empty, the original template is retained.
+	// The new ID of the inspection template. You can call the ListInspectionConfigs operation with ConfigType set to template to query the templates accessible to the current user. If a non-empty and accessible template ID is specified, the original template is replaced. If this parameter is not specified or is left empty, the original template is retained.
 	//
 	// example:
 	//
@@ -124,6 +128,10 @@ func (s ModifyScheduledTaskRequest) GoString() string {
 
 func (s *ModifyScheduledTaskRequest) GetDescription() *string {
 	return s.Description
+}
+
+func (s *ModifyScheduledTaskRequest) GetEnabled() *bool {
+	return s.Enabled
 }
 
 func (s *ModifyScheduledTaskRequest) GetFrequency() *string {
@@ -164,6 +172,11 @@ func (s *ModifyScheduledTaskRequest) GetTimeRange() *string {
 
 func (s *ModifyScheduledTaskRequest) SetDescription(v string) *ModifyScheduledTaskRequest {
 	s.Description = &v
+	return s
+}
+
+func (s *ModifyScheduledTaskRequest) SetEnabled(v bool) *ModifyScheduledTaskRequest {
+	s.Enabled = &v
 	return s
 }
 

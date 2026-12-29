@@ -743,9 +743,9 @@ func (client *Client) CreateContextDatabaseSyncConnectionWithContext(ctx context
 //
 // Description:
 //
-// Write operations support idempotence via ClientToken. If ClientToken is not provided, the backend generates one automatically. Target is an implicit concept — you only need to provide KnowledgeBaseId, and the backend automatically creates or matches the Target.
+// You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one. Target is an implicit concept. To invoke the operation, you only need to pass the KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
 //
-// On success, the response returns the complete information of the created object. The Id field is active and can be used for subsequent queries or updates.
+// Upon successful creation, the complete information of the created object is returned, where the Id is active for subsequent queries or updates.
 //
 // @param tmpReq - CreateContextDatabaseSyncJobRequest
 //
@@ -761,8 +761,16 @@ func (client *Client) CreateContextDatabaseSyncJobWithContext(ctx context.Contex
 	}
 	request := &CreateContextDatabaseSyncJobShrinkRequest{}
 	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.CustomMetadataMapping) {
+		request.CustomMetadataMappingShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.CustomMetadataMapping, dara.String("CustomMetadataMapping"), dara.String("json"))
+	}
+
 	if !dara.IsNil(tmpReq.Filters) {
 		request.FiltersShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, dara.String("Filters"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.JobConfig) {
+		request.JobConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.JobConfig, dara.String("JobConfig"), dara.String("json"))
 	}
 
 	query := map[string]interface{}{}
@@ -770,8 +778,16 @@ func (client *Client) CreateContextDatabaseSyncJobWithContext(ctx context.Contex
 		query["ClientToken"] = request.ClientToken
 	}
 
+	if !dara.IsNil(request.CustomMetadataMappingShrink) {
+		query["CustomMetadataMapping"] = request.CustomMetadataMappingShrink
+	}
+
 	if !dara.IsNil(request.FiltersShrink) {
 		query["Filters"] = request.FiltersShrink
+	}
+
+	if !dara.IsNil(request.JobConfigShrink) {
+		query["JobConfig"] = request.JobConfigShrink
 	}
 
 	if !dara.IsNil(request.KnowledgeBaseId) {
@@ -3769,7 +3785,7 @@ func (client *Client) GetContextDatabaseSyncDiscoveryTaskWithContext(ctx context
 
 // Summary:
 //
-// Retrieves the details of an import job.
+// Retrieves the details of an import task.
 //
 // Description:
 //
@@ -5225,7 +5241,7 @@ func (client *Client) ListContextDatabaseSyncJobExclusionsWithContext(ctx contex
 //
 // Description:
 //
-// The list API returns paginated results by default. Page and PageSize are optional parameters.
+// By default, the list operation returns paginated results. Page and PageSize are optional parameters.
 //
 // The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
 //
@@ -5331,11 +5347,11 @@ func (client *Client) ListContextDatabaseSyncPluginsWithContext(ctx context.Cont
 
 // Summary:
 //
-// Lists the run records.
+// Lists run records.
 //
 // Description:
 //
-// By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
+// The list operation returns paginated results by default. Page and PageSize are optional parameters. A run record is a list of RunItems that shows the processing results of each document in an import run.
 //
 // The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
 //
@@ -5459,9 +5475,9 @@ func (client *Client) ListContextDatabaseSyncRunLogsWithContext(ctx context.Cont
 //
 // Description:
 //
-// The list API returns paginated results by default. Page and PageSize are optional parameters.
+// By default, the list API returns paginated results. Page and PageSize are optional parameters.
 //
-// The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
+// The Data list field in the response is returned as an array. Total indicates the total number of entries that meet the conditions.
 //
 // @param request - ListContextDatabaseSyncRunsRequest
 //
@@ -5885,7 +5901,7 @@ func (client *Client) ListLLMTokenUsageWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries a list of basic information about all inspection configurations for a specified user ID.
+// Queries a list of basic information for all inspection configurations under a specified user ID.
 //
 // @param request - ListScheduledTasksRequest
 //
@@ -6786,6 +6802,10 @@ func (client *Client) ModifyScheduledTaskWithContext(ctx context.Context, reques
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Description) {
 		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.Enabled) {
+		query["Enabled"] = request.Enabled
 	}
 
 	if !dara.IsNil(request.Frequency) {
@@ -7975,7 +7995,7 @@ func (client *Client) UpdateContextDatabaseSyncConnectionCredentialWithContext(c
 //
 // Description:
 //
-// For write operations, you can pass in a ClientToken to ensure idempotency. If it is not provided, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass in the KnowledgeBaseId, and the backend performs automatic creation or matching of the target.
+// For write operations, you can pass ClientToken to ensure idempotence. If it is not passed, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
 //
 // @param tmpReq - UpdateContextDatabaseSyncJobRequest
 //
@@ -7991,13 +8011,25 @@ func (client *Client) UpdateContextDatabaseSyncJobWithContext(ctx context.Contex
 	}
 	request := &UpdateContextDatabaseSyncJobShrinkRequest{}
 	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.CustomMetadataMapping) {
+		request.CustomMetadataMappingShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.CustomMetadataMapping, dara.String("CustomMetadataMapping"), dara.String("json"))
+	}
+
 	if !dara.IsNil(tmpReq.Filters) {
 		request.FiltersShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, dara.String("Filters"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.JobConfig) {
+		request.JobConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.JobConfig, dara.String("JobConfig"), dara.String("json"))
 	}
 
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.CustomMetadataMappingShrink) {
+		query["CustomMetadataMapping"] = request.CustomMetadataMappingShrink
 	}
 
 	if !dara.IsNil(request.Enabled) {
@@ -8006,6 +8038,10 @@ func (client *Client) UpdateContextDatabaseSyncJobWithContext(ctx context.Contex
 
 	if !dara.IsNil(request.FiltersShrink) {
 		query["Filters"] = request.FiltersShrink
+	}
+
+	if !dara.IsNil(request.JobConfigShrink) {
+		query["JobConfig"] = request.JobConfigShrink
 	}
 
 	if !dara.IsNil(request.JobId) {
