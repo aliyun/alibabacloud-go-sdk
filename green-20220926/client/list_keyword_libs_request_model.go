@@ -32,7 +32,7 @@ type ListKeywordLibsRequest struct {
 	ServiceCode *string `json:"ServiceCode,omitempty" xml:"ServiceCode,omitempty"`
 	// The library code.
 	//
-	// - desensitize: Desensitization library
+	// - desensitize: desensitization keyword library.
 	//
 	// example:
 	//

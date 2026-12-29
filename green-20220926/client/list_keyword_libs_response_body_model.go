@@ -117,7 +117,15 @@ func (s *ListKeywordLibsResponseBody) Validate() error {
 }
 
 type ListKeywordLibsResponseBodyData struct {
-	// The modification time.
+	// Specifies whether to enable the distance limit for combined words.
+	DistanceEnabled *bool `json:"DistanceEnabled,omitempty" xml:"DistanceEnabled,omitempty"`
+	// The distance between combined words, which is the maximum number of characters allowed between keywords in a combined word (&). Valid values: 1 to 20000. If the distance limit is enabled but not explicitly set, the default value is 20. If the distance limit is disabled, the value is null.
+	//
+	// example:
+	//
+	// 20
+	DistanceValue *int32 `json:"DistanceValue,omitempty" xml:"DistanceValue,omitempty"`
+	// The update time.
 	//
 	// example:
 	//
@@ -129,19 +137,25 @@ type ListKeywordLibsResponseBodyData struct {
 	//
 	// 10
 	KeywordCount *string `json:"KeywordCount,omitempty" xml:"KeywordCount,omitempty"`
-	// The ID of the library.
+	// The library ID.
 	//
 	// example:
 	//
 	// custom_xxxxx
 	LibId *string `json:"LibId,omitempty" xml:"LibId,omitempty"`
-	// The name of the library.
+	// The library name.
 	//
 	// example:
 	//
 	// Test
 	LibName *string `json:"LibName,omitempty" xml:"LibName,omitempty"`
-	// The preprocessing list of the library. If ServiceCode is not specified or not configured, an empty array is returned.
+	// The match mode. A value of sentence indicates an exact match, where a hit occurs only when the text exactly matches the keyword. A value of contain indicates a partial match, where a hit occurs when the text contains the keyword. Default value: contain.
+	//
+	// example:
+	//
+	// contain
+	MatchMode *string `json:"MatchMode,omitempty" xml:"MatchMode,omitempty"`
+	// The library preprocessing list. If ServiceCode is not specified or not configured, an empty array is returned.
 	PreprocessList []*string `json:"PreprocessList,omitempty" xml:"PreprocessList,omitempty" type:"Repeated"`
 	// The associated services.
 	//
@@ -149,7 +163,7 @@ type ListKeywordLibsResponseBodyData struct {
 	//
 	// service1,service2
 	ServiceCodes *string `json:"ServiceCodes,omitempty" xml:"ServiceCodes,omitempty"`
-	// The UID.
+	// The Alibaba Cloud account UID.
 	//
 	// example:
 	//
@@ -163,6 +177,14 @@ func (s ListKeywordLibsResponseBodyData) String() string {
 
 func (s ListKeywordLibsResponseBodyData) GoString() string {
 	return s.String()
+}
+
+func (s *ListKeywordLibsResponseBodyData) GetDistanceEnabled() *bool {
+	return s.DistanceEnabled
+}
+
+func (s *ListKeywordLibsResponseBodyData) GetDistanceValue() *int32 {
+	return s.DistanceValue
 }
 
 func (s *ListKeywordLibsResponseBodyData) GetGmtModified() *string {
@@ -181,6 +203,10 @@ func (s *ListKeywordLibsResponseBodyData) GetLibName() *string {
 	return s.LibName
 }
 
+func (s *ListKeywordLibsResponseBodyData) GetMatchMode() *string {
+	return s.MatchMode
+}
+
 func (s *ListKeywordLibsResponseBodyData) GetPreprocessList() []*string {
 	return s.PreprocessList
 }
@@ -191,6 +217,16 @@ func (s *ListKeywordLibsResponseBodyData) GetServiceCodes() *string {
 
 func (s *ListKeywordLibsResponseBodyData) GetUid() *string {
 	return s.Uid
+}
+
+func (s *ListKeywordLibsResponseBodyData) SetDistanceEnabled(v bool) *ListKeywordLibsResponseBodyData {
+	s.DistanceEnabled = &v
+	return s
+}
+
+func (s *ListKeywordLibsResponseBodyData) SetDistanceValue(v int32) *ListKeywordLibsResponseBodyData {
+	s.DistanceValue = &v
+	return s
 }
 
 func (s *ListKeywordLibsResponseBodyData) SetGmtModified(v string) *ListKeywordLibsResponseBodyData {
@@ -210,6 +246,11 @@ func (s *ListKeywordLibsResponseBodyData) SetLibId(v string) *ListKeywordLibsRes
 
 func (s *ListKeywordLibsResponseBodyData) SetLibName(v string) *ListKeywordLibsResponseBodyData {
 	s.LibName = &v
+	return s
+}
+
+func (s *ListKeywordLibsResponseBodyData) SetMatchMode(v string) *ListKeywordLibsResponseBodyData {
+	s.MatchMode = &v
 	return s
 }
 

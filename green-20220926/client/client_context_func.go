@@ -5486,7 +5486,7 @@ func (client *Client) ListImagesFromLibWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
-// Queries a list of keyword libraries.
+// Lists keyword libraries.
 //
 // @param request - ListKeywordLibsRequest
 //
@@ -7079,7 +7079,7 @@ func (client *Client) UpdateImageLibFreeInspectionWithContext(ctx context.Contex
 
 // Summary:
 //
-// Edits a keyword library.
+// Updates a keyword library.
 //
 // @param request - UpdateKeywordLibRequest
 //
@@ -7094,6 +7094,18 @@ func (client *Client) UpdateKeywordLibWithContext(ctx context.Context, request *
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.DistanceEnabled) {
+		query["DistanceEnabled"] = request.DistanceEnabled
+	}
+
+	if !dara.IsNil(request.DistanceValue) {
+		query["DistanceValue"] = request.DistanceValue
+	}
+
+	if !dara.IsNil(request.MatchMode) {
+		query["MatchMode"] = request.MatchMode
+	}
+
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
 	}

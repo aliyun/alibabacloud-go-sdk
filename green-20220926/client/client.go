@@ -7255,7 +7255,7 @@ func (client *Client) ListImagesFromLib(request *ListImagesFromLibRequest) (_res
 
 // Summary:
 //
-// Queries a list of keyword libraries.
+// Lists keyword libraries.
 //
 // @param request - ListKeywordLibsRequest
 //
@@ -7307,7 +7307,7 @@ func (client *Client) ListKeywordLibsWithOptions(request *ListKeywordLibsRequest
 
 // Summary:
 //
-// Queries a list of keyword libraries.
+// Lists keyword libraries.
 //
 // @param request - ListKeywordLibsRequest
 //
@@ -9306,7 +9306,7 @@ func (client *Client) UpdateImageLibFreeInspection(request *UpdateImageLibFreeIn
 
 // Summary:
 //
-// Edits a keyword library.
+// Updates a keyword library.
 //
 // @param request - UpdateKeywordLibRequest
 //
@@ -9321,6 +9321,18 @@ func (client *Client) UpdateKeywordLibWithOptions(request *UpdateKeywordLibReque
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.DistanceEnabled) {
+		query["DistanceEnabled"] = request.DistanceEnabled
+	}
+
+	if !dara.IsNil(request.DistanceValue) {
+		query["DistanceValue"] = request.DistanceValue
+	}
+
+	if !dara.IsNil(request.MatchMode) {
+		query["MatchMode"] = request.MatchMode
+	}
+
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
 	}
@@ -9364,7 +9376,7 @@ func (client *Client) UpdateKeywordLibWithOptions(request *UpdateKeywordLibReque
 
 // Summary:
 //
-// Edits a keyword library.
+// Updates a keyword library.
 //
 // @param request - UpdateKeywordLibRequest
 //

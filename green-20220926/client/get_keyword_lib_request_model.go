@@ -32,15 +32,15 @@ type GetKeywordLibRequest struct {
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The service code. This parameter is required when you query the preprocessing configurations (PreprocessList) of the library.
+	// The service code. This parameter is required when querying the preprocessing configurations (PreprocessList) of the library.
 	//
 	// example:
 	//
 	// ugc_moderation_byllm_pro
 	ServiceCode *string `json:"ServiceCode,omitempty" xml:"ServiceCode,omitempty"`
-	// The code of the keyword library.
+	// The library code.
 	//
-	// - desensitize: Desensitization keyword library.
+	// - desensitize: desensitization library
 	//
 	// example:
 	//

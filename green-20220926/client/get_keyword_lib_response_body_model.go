@@ -42,7 +42,7 @@ type GetKeywordLibResponseBody struct {
 	//
 	// AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// The success indicator.
 	//
 	// example:
 	//
@@ -113,6 +113,14 @@ func (s *GetKeywordLibResponseBody) Validate() error {
 }
 
 type GetKeywordLibResponseBodyData struct {
+	// Indicates whether the word distance limit for combined words is enabled.
+	DistanceEnabled *bool `json:"DistanceEnabled,omitempty" xml:"DistanceEnabled,omitempty"`
+	// The word distance for combined words, which is the maximum number of characters allowed between keywords in a combined word (&). Valid values: 1 to 20000. The default value is 20 when the word distance feature is enabled but not explicitly configured. The value is null when the feature is disabled.
+	//
+	// example:
+	//
+	// 20
+	DistanceValue *int32 `json:"DistanceValue,omitempty" xml:"DistanceValue,omitempty"`
 	// The last modification time.
 	//
 	// example:
@@ -131,15 +139,21 @@ type GetKeywordLibResponseBodyData struct {
 	//
 	// customxx_xxx
 	LibId *string `json:"LibId,omitempty" xml:"LibId,omitempty"`
-	// The name of the keyword library.
+	// The name of the library.
 	//
 	// example:
 	//
 	// Test keyword library
 	LibName *string `json:"LibName,omitempty" xml:"LibName,omitempty"`
-	// The preprocessing list of the keyword library. If ServiceCode is not specified or no preprocessing is configured, an empty array is returned.
+	// The match mode. sentence indicates exact match, where a hit occurs when the text is exactly identical to the keyword. contain indicates partial match, where a hit occurs when the text contains the keyword. The default value is contain.
+	//
+	// example:
+	//
+	// contain
+	MatchMode *string `json:"MatchMode,omitempty" xml:"MatchMode,omitempty"`
+	// The preprocessing list of the library. An empty array is returned if ServiceCode is not provided or no preprocessing is configured.
 	PreprocessList []*string `json:"PreprocessList,omitempty" xml:"PreprocessList,omitempty" type:"Repeated"`
-	// The ID of the Alibaba Cloud account.
+	// The ID of the primary account.
 	//
 	// example:
 	//
@@ -153,6 +167,14 @@ func (s GetKeywordLibResponseBodyData) String() string {
 
 func (s GetKeywordLibResponseBodyData) GoString() string {
 	return s.String()
+}
+
+func (s *GetKeywordLibResponseBodyData) GetDistanceEnabled() *bool {
+	return s.DistanceEnabled
+}
+
+func (s *GetKeywordLibResponseBodyData) GetDistanceValue() *int32 {
+	return s.DistanceValue
 }
 
 func (s *GetKeywordLibResponseBodyData) GetGmtModified() *string {
@@ -171,12 +193,26 @@ func (s *GetKeywordLibResponseBodyData) GetLibName() *string {
 	return s.LibName
 }
 
+func (s *GetKeywordLibResponseBodyData) GetMatchMode() *string {
+	return s.MatchMode
+}
+
 func (s *GetKeywordLibResponseBodyData) GetPreprocessList() []*string {
 	return s.PreprocessList
 }
 
 func (s *GetKeywordLibResponseBodyData) GetUid() *string {
 	return s.Uid
+}
+
+func (s *GetKeywordLibResponseBodyData) SetDistanceEnabled(v bool) *GetKeywordLibResponseBodyData {
+	s.DistanceEnabled = &v
+	return s
+}
+
+func (s *GetKeywordLibResponseBodyData) SetDistanceValue(v int32) *GetKeywordLibResponseBodyData {
+	s.DistanceValue = &v
+	return s
 }
 
 func (s *GetKeywordLibResponseBodyData) SetGmtModified(v string) *GetKeywordLibResponseBodyData {
@@ -196,6 +232,11 @@ func (s *GetKeywordLibResponseBodyData) SetLibId(v string) *GetKeywordLibRespons
 
 func (s *GetKeywordLibResponseBodyData) SetLibName(v string) *GetKeywordLibResponseBodyData {
 	s.LibName = &v
+	return s
+}
+
+func (s *GetKeywordLibResponseBodyData) SetMatchMode(v string) *GetKeywordLibResponseBodyData {
+	s.MatchMode = &v
 	return s
 }
 
