@@ -6165,7 +6165,7 @@ func (client *Client) ListAgenticDatabase(request *ListAgenticDatabaseRequest) (
 
 // Summary:
 //
-// Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.
+// Queries the SQL execution history within the current tenant and returns the results in descending order of execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
 //
 // @param request - ListAgenticGlobalSqlExecutionHistoriesRequest
 //
@@ -6206,6 +6206,10 @@ func (client *Client) ListAgenticGlobalSqlExecutionHistoriesWithOptions(request 
 
 	if !dara.IsNil(request.Page) {
 		query["Page"] = request.Page
+	}
+
+	if !dara.IsNil(request.ProtectedObjectInvolved) {
+		query["ProtectedObjectInvolved"] = request.ProtectedObjectInvolved
 	}
 
 	if !dara.IsNil(request.Scenario) {
@@ -6253,7 +6257,7 @@ func (client *Client) ListAgenticGlobalSqlExecutionHistoriesWithOptions(request 
 
 // Summary:
 //
-// Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.
+// Queries the SQL execution history within the current tenant and returns the results in descending order of execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
 //
 // @param request - ListAgenticGlobalSqlExecutionHistoriesRequest
 //
@@ -6410,6 +6414,10 @@ func (client *Client) ListAgenticSqlExecutionHistoriesWithOptions(request *ListA
 
 	if !dara.IsNil(request.Page) {
 		query["Page"] = request.Page
+	}
+
+	if !dara.IsNil(request.ProtectedObjectInvolved) {
+		query["ProtectedObjectInvolved"] = request.ProtectedObjectInvolved
 	}
 
 	if !dara.IsNil(request.Scenario) {

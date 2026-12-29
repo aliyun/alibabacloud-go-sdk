@@ -26,7 +26,7 @@ type iListAgenticGlobalSqlExecutionHistoriesResponseBody interface {
 type ListAgenticGlobalSqlExecutionHistoriesResponseBody struct {
 	// The list of SQL execution history.
 	Data []*ListAgenticGlobalSqlExecutionHistoriesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The error code. This field is empty when the request is successful.
+	// The error code. This parameter is empty when the request is successful.
 	//
 	// example:
 	//
@@ -44,7 +44,11 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBody struct {
 	//
 	// 34E01EDD-6A16-4CF0-9541-C644D1BE01AA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. true indicates success, and false indicates failure.
+	// Indicates whether the request is successful. Valid values:
+	//
+	// - true: The request is successful.
+	//
+	// - false: The request fails.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 	// The total number of entries that meet the conditions.
 	//
@@ -130,7 +134,7 @@ func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBody) Validate() error {
 }
 
 type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
-	// The ID of the actor. User IDs start with usr_, and agent IDs start with agt_.
+	// The ID of the actor. A user ID starts with usr_, and an agent ID starts with agt_.
 	//
 	// example:
 	//
@@ -142,7 +146,11 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// demo-user
 	ActorName *string `json:"ActorName,omitempty" xml:"ActorName,omitempty"`
-	// The type of the actor. HUMAN indicates a user, and AGENT indicates an agent.
+	// The type of the actor. Valid values:
+	//
+	// - HUMAN: User.
+	//
+	// - AGENT: Agent.
 	//
 	// example:
 	//
@@ -154,7 +162,7 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// 0
 	AffectedRows *int64 `json:"AffectedRows,omitempty" xml:"AffectedRows,omitempty"`
-	// The ID of the user to which the agent belongs, starting with usr_.
+	// The ID of the user to which the agent belongs. The ID starts with usr_.
 	//
 	// example:
 	//
@@ -178,7 +186,7 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// mc-HZ-OfjcNc2z***
 	CatalogUuid *string `json:"CatalogUuid,omitempty" xml:"CatalogUuid,omitempty"`
-	// The IP address of the client that initiates the execution, excluding the port. This field is empty in workflow scenarios or when not recorded.
+	// The IP address of the client that initiates the execution, excluding the port. This parameter is empty in workflow scenarios or when it is not recorded.
 	//
 	// example:
 	//
@@ -202,7 +210,7 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// md-HZ-fp9K7r***
 	DatabaseUuid *string `json:"DatabaseUuid,omitempty" xml:"DatabaseUuid,omitempty"`
-	// The error message when the execution fails.
+	// The error message returned when the execution fails.
 	//
 	// example:
 	//
@@ -214,13 +222,19 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// SELECT 1
 	ExecutedSql *string `json:"ExecutedSql,omitempty" xml:"ExecutedSql,omitempty"`
-	// The execution status. SUCCESS indicates success, FAILED indicates failure, and BLOCKED indicates that the execution was blocked or not actually executed.
+	// The execution status. Valid values:
+	//
+	// - SUCCESS: The execution succeeded.
+	//
+	// - FAILED: The execution failed.
+	//
+	// - BLOCKED: The execution was blocked or not actually executed.
 	//
 	// example:
 	//
 	// SUCCESS
 	ExecutionStatus *string `json:"ExecutionStatus,omitempty" xml:"ExecutionStatus,omitempty"`
-	// The client network type of the current execution. Valid values: public, private, and internal. This field is empty when not recorded or unidentifiable, and is not inferred from the client IP address.
+	// The network type of the client for the current execution. Valid values: public, private, and internal. This parameter is empty when it is not recorded or cannot be identified. It is not inferred based on the client IP address.
 	//
 	// example:
 	//
@@ -232,6 +246,16 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// SELECT 1
 	OriginalSql *string `json:"OriginalSql,omitempty" xml:"OriginalSql,omitempty"`
+	// Indicates whether the current SQL statement involves protected objects. Valid values:
+	//
+	// - true: The statement involves sensitive data.
+	//
+	// - false: The statement explicitly does not involve sensitive data.
+	//
+	// If this parameter is empty, it indicates that no authentication snapshot was available at the time or this field was not recorded in the history. An empty value cannot be considered as not involving sensitive data. Regular row-level authorization is not considered as involving sensitive data.
+	ProtectedObjectInvolved *bool `json:"ProtectedObjectInvolved,omitempty" xml:"ProtectedObjectInvolved,omitempty"`
+	// The snapshot of protected objects at the time of the current execution, including sensitive columns and protected rows. This parameter is empty when no disposal list is available for auditing. If a list is available but no protected objects exist, Columns and Rows are empty arrays.
+	ProtectedObjects *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjects `json:"ProtectedObjects,omitempty" xml:"ProtectedObjects,omitempty" type:"Struct"`
 	// The query ID of the current execution.
 	//
 	// example:
@@ -244,7 +268,11 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// 1
 	ReturnedRows *int64 `json:"ReturnedRows,omitempty" xml:"ReturnedRows,omitempty"`
-	// The execution scenario. AGENT_QUERY indicates that the agent directly executes the SQL statement, and WORKFLOW_QUERY indicates that the SQL statement is asynchronously executed through a workflow.
+	// The execution scenario. Valid values:
+	//
+	// - AGENT_QUERY: The agent directly executes the SQL statement.
+	//
+	// - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
 	//
 	// example:
 	//
@@ -256,13 +284,13 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// SELECT
 	SqlType *string `json:"SqlType,omitempty" xml:"SqlType,omitempty"`
-	// The execution start time, in the yyyy-MM-dd HH:mm:ss format.
+	// The start time of the execution. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
 	// 2026-01-01 00:00:00
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The workflow ID. This field may be empty in non-workflow scenarios.
+	// The workflow ID. This parameter may be empty in non-workflow scenarios.
 	//
 	// example:
 	//
@@ -344,6 +372,14 @@ func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) GetNetworkType(
 
 func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) GetOriginalSql() *string {
 	return s.OriginalSql
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) GetProtectedObjectInvolved() *bool {
+	return s.ProtectedObjectInvolved
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) GetProtectedObjects() *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjects {
+	return s.ProtectedObjects
 }
 
 func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) GetQueryId() *string {
@@ -455,6 +491,16 @@ func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) SetOriginalSql(
 	return s
 }
 
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) SetProtectedObjectInvolved(v bool) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData {
+	s.ProtectedObjectInvolved = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) SetProtectedObjects(v *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjects) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData {
+	s.ProtectedObjects = v
+	return s
+}
+
 func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) SetQueryId(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData {
 	s.QueryId = &v
 	return s
@@ -486,5 +532,438 @@ func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) SetWorkflowId(v
 }
 
 func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) Validate() error {
+	if s.ProtectedObjects != nil {
+		if err := s.ProtectedObjects.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjects struct {
+	// The snapshot of sensitive columns referenced by the current SQL statement. If AppliedMaskAlgoId is sys_none, it indicates that the statement involves sensitive data but was returned in plaintext based on the authorization at the time.
+	Columns []*ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns `json:"Columns,omitempty" xml:"Columns,omitempty" type:"Repeated"`
+	// The snapshot of protected rows hit by the current SQL statement. This list includes only protected rows with rule IDs. Regular row-level authorization is not included in this list.
+	Rows []*ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows `json:"Rows,omitempty" xml:"Rows,omitempty" type:"Repeated"`
+}
+
+func (s ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjects) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjects) GoString() string {
+	return s.String()
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjects) GetColumns() []*ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns {
+	return s.Columns
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjects) GetRows() []*ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows {
+	return s.Rows
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjects) SetColumns(v []*ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjects {
+	s.Columns = v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjects) SetRows(v []*ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjects {
+	s.Rows = v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjects) Validate() error {
+	if s.Columns != nil {
+		for _, item := range s.Columns {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.Rows != nil {
+		for _, item := range s.Rows {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns struct {
+	// The ID of the masking algorithm that took effect at the time. A value of sys_none indicates that plaintext was returned.
+	//
+	// example:
+	//
+	// sys_none
+	AppliedMaskAlgoId *string `json:"AppliedMaskAlgoId,omitempty" xml:"AppliedMaskAlgoId,omitempty"`
+	// The name of the masking algorithm that took effect at the time.
+	//
+	// example:
+	//
+	// Plaintext
+	AppliedMaskAlgoName *string `json:"AppliedMaskAlgoName,omitempty" xml:"AppliedMaskAlgoName,omitempty"`
+	// The parameters of the masking algorithm that took effect at the time. The algorithm name and parameters use the values at the time of execution. Subsequent changes to the dictionary do not affect the historical display.
+	//
+	// example:
+	//
+	// {"maskStr":"******"}
+	AppliedMaskFuncParams map[string]interface{} `json:"AppliedMaskFuncParams,omitempty" xml:"AppliedMaskFuncParams,omitempty"`
+	// The masking timing that took effect at the time. Valid values:
+	//
+	// - PRE_QUERY: The source did not return plaintext.
+	//
+	// - POST_QUERY: Masking was performed after the data was loaded into memory.
+	//
+	// - PLAINTEXT: Plaintext was returned.
+	//
+	// example:
+	//
+	// PLAINTEXT
+	AppliedMode *string `json:"AppliedMode,omitempty" xml:"AppliedMode,omitempty"`
+	// The reason why the current masking algorithm took effect, such as UNAUTHORIZED_BASELINE or READ_GRANT_OVERRIDE. An empty value indicates that read permissions were not evaluated for the current execution, which does not mean that no permissions were granted.
+	//
+	// example:
+	//
+	// READ_GRANT_OVERRIDE
+	AppliedReason *string `json:"AppliedReason,omitempty" xml:"AppliedReason,omitempty"`
+	// The catalog UUID to which the sensitive column belongs.
+	//
+	// example:
+	//
+	// mc-HZ-OfjcNc2z***
+	CatalogUuid *string `json:"CatalogUuid,omitempty" xml:"CatalogUuid,omitempty"`
+	// The name of the sensitive column.
+	//
+	// example:
+	//
+	// phone
+	ColumnName *string `json:"ColumnName,omitempty" xml:"ColumnName,omitempty"`
+	// The database UUID to which the sensitive column belongs.
+	//
+	// example:
+	//
+	// md-HZ-fp9K7r***
+	DatabaseUuid *string `json:"DatabaseUuid,omitempty" xml:"DatabaseUuid,omitempty"`
+	// Indicates whether the current principal has write permissions on the protected column. A value of true or false indicates that the permission was evaluated for the current execution. An empty value indicates that the permission was not evaluated, such as SELECT statements that do not check write permissions.
+	HasWritePermission *bool `json:"HasWritePermission,omitempty" xml:"HasWritePermission,omitempty"`
+	// The name of the table to which the sensitive column belongs.
+	//
+	// example:
+	//
+	// users
+	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
+	// The ID of the default masking algorithm when column read authorization is not granted. The configuration at the time is retained even if the authorization is overridden to plaintext.
+	//
+	// example:
+	//
+	// sys_full_mask
+	UnauthorizedMaskAlgoId *string `json:"UnauthorizedMaskAlgoId,omitempty" xml:"UnauthorizedMaskAlgoId,omitempty"`
+	// The name of the default masking algorithm when column read authorization is not granted.
+	//
+	// example:
+	//
+	// Full masking
+	UnauthorizedMaskAlgoName *string `json:"UnauthorizedMaskAlgoName,omitempty" xml:"UnauthorizedMaskAlgoName,omitempty"`
+}
+
+func (s ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) GoString() string {
+	return s.String()
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) GetAppliedMaskAlgoId() *string {
+	return s.AppliedMaskAlgoId
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) GetAppliedMaskAlgoName() *string {
+	return s.AppliedMaskAlgoName
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) GetAppliedMaskFuncParams() map[string]interface{} {
+	return s.AppliedMaskFuncParams
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) GetAppliedMode() *string {
+	return s.AppliedMode
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) GetAppliedReason() *string {
+	return s.AppliedReason
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) GetCatalogUuid() *string {
+	return s.CatalogUuid
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) GetColumnName() *string {
+	return s.ColumnName
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) GetDatabaseUuid() *string {
+	return s.DatabaseUuid
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) GetHasWritePermission() *bool {
+	return s.HasWritePermission
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) GetTableName() *string {
+	return s.TableName
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) GetUnauthorizedMaskAlgoId() *string {
+	return s.UnauthorizedMaskAlgoId
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) GetUnauthorizedMaskAlgoName() *string {
+	return s.UnauthorizedMaskAlgoName
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) SetAppliedMaskAlgoId(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns {
+	s.AppliedMaskAlgoId = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) SetAppliedMaskAlgoName(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns {
+	s.AppliedMaskAlgoName = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) SetAppliedMaskFuncParams(v map[string]interface{}) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns {
+	s.AppliedMaskFuncParams = v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) SetAppliedMode(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns {
+	s.AppliedMode = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) SetAppliedReason(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns {
+	s.AppliedReason = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) SetCatalogUuid(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns {
+	s.CatalogUuid = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) SetColumnName(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns {
+	s.ColumnName = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) SetDatabaseUuid(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns {
+	s.DatabaseUuid = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) SetHasWritePermission(v bool) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns {
+	s.HasWritePermission = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) SetTableName(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns {
+	s.TableName = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) SetUnauthorizedMaskAlgoId(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns {
+	s.UnauthorizedMaskAlgoId = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) SetUnauthorizedMaskAlgoName(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns {
+	s.UnauthorizedMaskAlgoName = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows struct {
+	// The catalog UUID to which the protected row belongs.
+	//
+	// example:
+	//
+	// mc-HZ-OfjcNc2z***
+	CatalogUuid *string `json:"CatalogUuid,omitempty" xml:"CatalogUuid,omitempty"`
+	// The name of the database to which the protected row belongs.
+	//
+	// example:
+	//
+	// user_db
+	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
+	// The database UUID to which the protected row belongs.
+	//
+	// example:
+	//
+	// md-HZ-fp9K7r***
+	DatabaseUuid *string `json:"DatabaseUuid,omitempty" xml:"DatabaseUuid,omitempty"`
+	// Indicates whether the filter condition of the rule was injected for the current execution. A value of false indicates that the row was under control but the visitor was fully granted access.
+	FilterApplied *bool `json:"FilterApplied,omitempty" xml:"FilterApplied,omitempty"`
+	// The filter predicate injected by the rule at the time. This parameter is empty when access is fully granted, denied, or obligations are not executed. It does not include regular row-level authorization predicates and does not use the final predicate after table-level merging.
+	//
+	// example:
+	//
+	// name <> \"demo\"
+	InjectedPredicate *string `json:"InjectedPredicate,omitempty" xml:"InjectedPredicate,omitempty"`
+	// The rule match type, such as CONDITION or DIMENSION.
+	//
+	// example:
+	//
+	// CONDITION
+	MatchType *string `json:"MatchType,omitempty" xml:"MatchType,omitempty"`
+	// The row permission evaluation result for the current execution. For CONDITION, the value is FULL or NONE. For DIMENSION, the value is FULL, PARTIAL, or NONE. An empty value indicates that the permission was not evaluated.
+	//
+	// example:
+	//
+	// NONE
+	PermissionStatus *string `json:"PermissionStatus,omitempty" xml:"PermissionStatus,omitempty"`
+	// The ID of the protected row rule.
+	//
+	// example:
+	//
+	// rule-1
+	RowRuleId *string `json:"RowRuleId,omitempty" xml:"RowRuleId,omitempty"`
+	// The name of the protected row rule.
+	//
+	// example:
+	//
+	// name-scope
+	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
+	// The name of the table to which the protected row belongs.
+	//
+	// example:
+	//
+	// users
+	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
+	// The original rule configuration at the time of authentication. For CONDITION, it is the protection condition. For DIMENSION, it is an array of dimension columns. This is independent of whether the filter was injected. Regular row-level authorization does not have this configuration.
+	//
+	// example:
+	//
+	// name <> \"demo\"
+	UnAuthorizedPredicate *string `json:"UnAuthorizedPredicate,omitempty" xml:"UnAuthorizedPredicate,omitempty"`
+}
+
+func (s ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) GoString() string {
+	return s.String()
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) GetCatalogUuid() *string {
+	return s.CatalogUuid
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) GetDatabase() *string {
+	return s.Database
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) GetDatabaseUuid() *string {
+	return s.DatabaseUuid
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) GetFilterApplied() *bool {
+	return s.FilterApplied
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) GetInjectedPredicate() *string {
+	return s.InjectedPredicate
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) GetMatchType() *string {
+	return s.MatchType
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) GetPermissionStatus() *string {
+	return s.PermissionStatus
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) GetRowRuleId() *string {
+	return s.RowRuleId
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) GetRuleName() *string {
+	return s.RuleName
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) GetTableName() *string {
+	return s.TableName
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) GetUnAuthorizedPredicate() *string {
+	return s.UnAuthorizedPredicate
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) SetCatalogUuid(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows {
+	s.CatalogUuid = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) SetDatabase(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows {
+	s.Database = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) SetDatabaseUuid(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows {
+	s.DatabaseUuid = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) SetFilterApplied(v bool) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows {
+	s.FilterApplied = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) SetInjectedPredicate(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows {
+	s.InjectedPredicate = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) SetMatchType(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows {
+	s.MatchType = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) SetPermissionStatus(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows {
+	s.PermissionStatus = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) SetRowRuleId(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows {
+	s.RowRuleId = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) SetRuleName(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows {
+	s.RuleName = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) SetTableName(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows {
+	s.TableName = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) SetUnAuthorizedPredicate(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows {
+	s.UnAuthorizedPredicate = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows) Validate() error {
 	return dara.Validate(s)
 }

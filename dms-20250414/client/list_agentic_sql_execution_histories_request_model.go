@@ -23,6 +23,8 @@ type iListAgenticSqlExecutionHistoriesRequest interface {
 	GetEndTime() *string
 	SetPage(v int32) *ListAgenticSqlExecutionHistoriesRequest
 	GetPage() *int32
+	SetProtectedObjectInvolved(v bool) *ListAgenticSqlExecutionHistoriesRequest
+	GetProtectedObjectInvolved() *bool
 	SetScenario(v string) *ListAgenticSqlExecutionHistoriesRequest
 	GetScenario() *string
 	SetSize(v int32) *ListAgenticSqlExecutionHistoriesRequest
@@ -36,7 +38,7 @@ type iListAgenticSqlExecutionHistoriesRequest interface {
 }
 
 type ListAgenticSqlExecutionHistoriesRequest struct {
-	// The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own executions and those of their agents, while an agent queries only its own executions. If you specify this parameter, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.
+	// The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own history and the history of their agents, while an agent queries only its own history. If you specify this parameter, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.
 	//
 	// example:
 	//
@@ -66,7 +68,7 @@ type ListAgenticSqlExecutionHistoriesRequest struct {
 	//
 	// md-HZ-fp9K7r***
 	DatabaseUuid *string `json:"DatabaseUuid,omitempty" xml:"DatabaseUuid,omitempty"`
-	// The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default value is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.
+	// The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default end time is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.
 	//
 	// example:
 	//
@@ -78,7 +80,21 @@ type ListAgenticSqlExecutionHistoriesRequest struct {
 	//
 	// 1
 	Page *int32 `json:"Page,omitempty" xml:"Page,omitempty"`
-	// The execution scenario for exact matching. Valid values: AGENT_QUERY, which indicates that an agent directly executes the SQL statement, and WORKFLOW_QUERY, which indicates that the SQL statement is asynchronously executed through a workflow. If you do not specify this parameter, both scenarios are queried.
+	// Specifies whether to return only the execution history that involves protected objects. Valid values:
+	//
+	// - true: Returns only records that involve sensitive data.
+	//
+	// - false: Returns only records that explicitly do not involve sensitive data.
+	//
+	// If you do not specify this parameter, no filtering is applied. Standard row-level authorization is not considered as involving sensitive data.
+	ProtectedObjectInvolved *bool `json:"ProtectedObjectInvolved,omitempty" xml:"ProtectedObjectInvolved,omitempty"`
+	// The execution scenario for exact matching. Valid values:
+	//
+	// - AGENT_QUERY: The agent directly executes the SQL statement.
+	//
+	// - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
+	//
+	// If you do not specify this parameter, both scenarios are queried.
 	//
 	// example:
 	//
@@ -90,7 +106,7 @@ type ListAgenticSqlExecutionHistoriesRequest struct {
 	//
 	// 20
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The keyword for fuzzy matching based on the original SQL statement.
+	// The keyword for fuzzy matching against the original SQL statement.
 	//
 	// example:
 	//
@@ -146,6 +162,10 @@ func (s *ListAgenticSqlExecutionHistoriesRequest) GetPage() *int32 {
 	return s.Page
 }
 
+func (s *ListAgenticSqlExecutionHistoriesRequest) GetProtectedObjectInvolved() *bool {
+	return s.ProtectedObjectInvolved
+}
+
 func (s *ListAgenticSqlExecutionHistoriesRequest) GetScenario() *string {
 	return s.Scenario
 }
@@ -198,6 +218,11 @@ func (s *ListAgenticSqlExecutionHistoriesRequest) SetEndTime(v string) *ListAgen
 
 func (s *ListAgenticSqlExecutionHistoriesRequest) SetPage(v int32) *ListAgenticSqlExecutionHistoriesRequest {
 	s.Page = &v
+	return s
+}
+
+func (s *ListAgenticSqlExecutionHistoriesRequest) SetProtectedObjectInvolved(v bool) *ListAgenticSqlExecutionHistoriesRequest {
+	s.ProtectedObjectInvolved = &v
 	return s
 }
 
