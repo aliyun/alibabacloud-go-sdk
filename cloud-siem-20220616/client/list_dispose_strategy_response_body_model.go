@@ -28,13 +28,125 @@ type ListDisposeStrategyResponseBody struct {
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response data.
+	// The data returned in the response.
 	//
 	// example:
 	//
-	// 123456
+	// {
+	//
+	//   "PageInfo": {
+	//
+	//     "CurrentPage": 1,
+	//
+	//     "PageSize": 10,
+	//
+	//     "TotalCount": 100
+	//
+	//   },
+	//
+	//   "ResponseData": [
+	//
+	//     {
+	//
+	//       "Id": 123,
+	//
+	//       "GmtCreate": "2021-01-06 16:37:29",
+	//
+	//       "GmtModified": "2021-01-06 16:37:29",
+	//
+	//       "Aliuid": 0,
+	//
+	//       "SubAliuid": 0,
+	//
+	//       "IncidentName": "Multiple type of alerts, including Miner Network, Command line download and run malicious files, Backdoor Process, etc",
+	//
+	//       "Scope": [
+	//
+	//         "[{ aliUid: 176618589410***	- }]"
+	//
+	//       ],
+	//
+	//       "IncidentUuid": "85ea4241-798f-4684-a876-65d4f0c3****",
+	//
+	//       "AlertUuid": "sas_71e24437d2797ce8fc59692905a4****",
+	//
+	//       "SophonTaskId": "577bbf90-a770-44a7-8154-586aa2d3****",
+	//
+	//       "PlaybookName": "WafBlockIP",
+	//
+	//       "PlaybookUuid": "system_aliyun_clb_process_book",
+	//
+	//       "PlaybookType": "system",
+	//
+	//       "TaskUrl": "{\"playbookUuid\":\"system_aliyun_aegis_stop_container_book\",\"requestUuid\":\"e8924356-448b-4301-aee9-*******\"}",
+	//
+	//       "EntityId": 123456789,
+	//
+	//       "Entity": [
+	//
+	//         "[{\"ip\":\"1.1.XX.XX\"}]"
+	//
+	//       ],
+	//
+	//       "EntityType": "ip",
+	//
+	//       "TaskParam": "{\n      \"file\": {\n            \"op_code\": \"2\",\n            \"file_path\": \"/root/alert0913/a886.jsp\",\n            \"entity_type\": \"file\",\n            \"entity_name\": \"a886.jsp\",\n            \"file_name\": \"a886.jsp\",\n            \"file_owner\": \"USER:,GROUP:\",\n            \"hash_value\": \"5def10c9a4287d0920d86b42420b20b0\",\n            \"op_level\": \"2\",\n            \"entity_id\": \"/root/alert0913/a886.jsp\",\n            \"host_uuid\": {\n                  \"entity_type\": \"host\",\n                  \"entity_name\": \"N/A\",\n                  \"is_comprised\": \"1\",\n                  \"os_type\": \"linux\",\n                  \"entity_id\": \"5f58ef67-8803-4314-8d67-c87dc92b****\",\n                  \"host_uuid\": \"5f58ef67-8803-4314-8d67-c87dc92b****\",\n                  \"host_name\": \"N/A\"\n            },\n            \"malware_type\": \"${aliyun.siem.sas.alert_tag.webshell}\"\n      },\n      \"_sys_siem\": {\n            \"cloudCode\": \"aliyun\",\n            \"alertId\": \"89416745494****\"\n      },\n      \"scope\": [\n            {\n                  \"aliUid\": 1766185894104****\n            }\n      ]\n}",
+	//
+	//       "ErrorMessage": "DisposalEntity failed which description is Aegis Quarantine File , return_info failed which description is Check Aegis Process Result , [ERROR DETAIL] *******.php:file not found",
+	//
+	//       "FinishTime": "2021-08-10 21:34:07",
+	//
+	//       "EffectiveStatus": 0,
+	//
+	//       "Status": 10,
+	//
+	//       "AlertName": "Try SNMP weak password",
+	//
+	//       "ErrorCode": "python.Internal.Params"
+	//
+	//     }
+	//
+	//   ],
+	//
+	//   "Groups": [
+	//
+	//     {
+	//
+	//       "GroupBy": "Strategy",
+	//
+	//       "GroupKey": "fedcba9876543210fedcba9876543210",
+	//
+	//       "GroupName": "Automatic response rule",
+	//
+	//       "TotalCount": 10,
+	//
+	//       "SuccessCount": 6,
+	//
+	//       "RunningCount": 2,
+	//
+	//       "FailedCount": 2,
+	//
+	//       "FirstOccurrenceTime": 0,
+	//
+	//       "LastOccurrenceTime": 0,
+	//
+	//       "LatestModifiedTime": 0,
+	//
+	//       "GroupTitle": "Automatic response rule",
+	//
+	//       "GroupMeta": {
+	//
+	//         "GroupInfo": "{\"entityType\":\"process\"}"
+	//
+	//       }
+	//
+	//     }
+	//
+	//   ]
+	//
+	// }
 	Data *ListDisposeStrategyResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The response message.
+	// The message returned for the request.
 	//
 	// example:
 	//
@@ -48,9 +160,9 @@ type ListDisposeStrategyResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: successful
+	// - true: Successful.
 	//
-	// - false: failed
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -192,13 +304,13 @@ func (s *ListDisposeStrategyResponseBodyData) Validate() error {
 }
 
 type ListDisposeStrategyResponseBodyDataGroups struct {
-	// The number of failed response records in the group.
+	// The number of failed handling records in the group.
 	//
 	// example:
 	//
 	// 2
 	FailedCount *int64 `json:"FailedCount,omitempty" xml:"FailedCount,omitempty"`
-	// The first occurrence time of the response records in the group.
+	// The first occurrence time of the handling records in the group. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -210,13 +322,13 @@ type ListDisposeStrategyResponseBodyDataGroups struct {
 	//
 	// Strategy
 	GroupBy *string `json:"GroupBy,omitempty" xml:"GroupBy,omitempty"`
-	// The grouping key value.
+	// The grouping key.
 	//
 	// example:
 	//
 	// fedcba9876543210fedcba9876543210
 	GroupKey *string `json:"GroupKey,omitempty" xml:"GroupKey,omitempty"`
-	// The group metadata.
+	// The metadata of the group.
 	GroupMeta *ListDisposeStrategyResponseBodyDataGroupsGroupMeta `json:"GroupMeta,omitempty" xml:"GroupMeta,omitempty" type:"Struct"`
 	// The name of the response record group.
 	//
@@ -224,21 +336,25 @@ type ListDisposeStrategyResponseBodyDataGroups struct {
 	//
 	// Automatic response rule
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The group title.
+	// The title of the group.
+	//
+	// example:
+	//
+	// Automatic response rule
 	GroupTitle *string `json:"GroupTitle,omitempty" xml:"GroupTitle,omitempty"`
-	// The last occurrence time of handling records in the group.
+	// The last occurrence time of the handling records in the group. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 0
 	LastOccurrenceTime *int64 `json:"LastOccurrenceTime,omitempty" xml:"LastOccurrenceTime,omitempty"`
-	// The latest modification time of handling records in the group.
+	// The latest modification time of the handling records in the group. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 0
 	LatestModifiedTime *int64 `json:"LatestModifiedTime,omitempty" xml:"LatestModifiedTime,omitempty"`
-	// The number of in-progress response records in the group.
+	// The number of running response records in the group.
 	//
 	// example:
 	//
@@ -384,7 +500,11 @@ func (s *ListDisposeStrategyResponseBodyDataGroups) Validate() error {
 }
 
 type ListDisposeStrategyResponseBodyDataGroupsGroupMeta struct {
-	// The group information.
+	// The information about the group.
+	//
+	// example:
+	//
+	// {"entityType":"process"}
 	GroupInfo interface{} `json:"GroupInfo,omitempty" xml:"GroupInfo,omitempty"`
 }
 
@@ -416,13 +536,13 @@ type ListDisposeStrategyResponseBodyDataPageInfo struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of records per page.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -476,23 +596,23 @@ type ListDisposeStrategyResponseBodyDataResponseData struct {
 	//
 	// Try SNMP weak password
 	AlertName *string `json:"AlertName,omitempty" xml:"AlertName,omitempty"`
-	// The alert UUID.
+	// The UUID of the alert.
 	//
 	// example:
 	//
 	// sas_71e24437d2797ce8fc59692905a4****
 	AlertUuid *string `json:"AlertUuid,omitempty" xml:"AlertUuid,omitempty"`
-	// The ID of the SIEM primary account associated with the policy.
+	// The ID of the primary account associated with the policy in Security Information and Event Management (SIEM).
 	//
 	// example:
 	//
 	// 127608589417****
 	Aliuid *int64 `json:"Aliuid,omitempty" xml:"Aliuid,omitempty"`
-	// The status of the policy. Valid values:
+	// The policy status. Valid values:
 	//
-	// - 0: invalid
+	// - 0: Invalid.
 	//
-	// - 1: valid
+	// - 1: Valid.
 	//
 	// example:
 	//
@@ -510,13 +630,13 @@ type ListDisposeStrategyResponseBodyDataResponseData struct {
 	//
 	// 123456789
 	EntityId *int64 `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The type of the entity. Valid values:
+	// The entity type. Valid values:
 	//
-	// - ip: IP address
+	// - ip: IP address.
 	//
-	// - process: process
+	// - process: Process.
 	//
-	// - file: file
+	// - file: File.
 	//
 	// example:
 	//
@@ -534,7 +654,7 @@ type ListDisposeStrategyResponseBodyDataResponseData struct {
 	//
 	// DisposalEntity failed which description is Aegis Quarantine File , return_info failed which description is Check Aegis Process Result , [ERROR DETAIL] *******.php:file not found
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The end time of the task. Format: YYYY-MM-DD HH:mm:ss.
+	// The end time of the task. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -546,7 +666,7 @@ type ListDisposeStrategyResponseBodyDataResponseData struct {
 	//
 	// 2021-01-06 16:37:29
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The update time.
+	// The modification time.
 	//
 	// example:
 	//
@@ -564,7 +684,7 @@ type ListDisposeStrategyResponseBodyDataResponseData struct {
 	//
 	// Multiple type of alerts, including Miner Network, Command line download and run malicious files, Backdoor Process, etc
 	IncidentName *string `json:"IncidentName,omitempty" xml:"IncidentName,omitempty"`
-	// The globally unique UUID of the incident.
+	// The globally unique identifier (UUID) of the incident.
 	//
 	// example:
 	//
@@ -576,17 +696,17 @@ type ListDisposeStrategyResponseBodyDataResponseData struct {
 	//
 	// WafBlockIP
 	PlaybookName *string `json:"PlaybookName,omitempty" xml:"PlaybookName,omitempty"`
-	// The type of the playbook. Valid values:
+	// The playbook type. Valid values:
 	//
-	// - system: manual response
+	// - system: Manual response.
 	//
-	// - custom: event-triggered playbook
+	// - custom: Event-triggered playbook.
 	//
-	// - custom_alert: alert-triggered playbook
+	// - custom_alert: Alert-triggered playbook.
 	//
-	// - soar-manual: manually run playbook
+	// - soar-manual: Manually run playbook.
 	//
-	// - soar-mdr: MDR-run playbook
+	// - soar-mdr: MDR-run playbook.
 	//
 	// example:
 	//
@@ -602,7 +722,7 @@ type ListDisposeStrategyResponseBodyDataResponseData struct {
 	//
 	// example:
 	//
-	// [{ aliUid: 1766185894104675 }]
+	// ["[{ aliUid: 176618589410***	- }]"]
 	Scope []interface{} `json:"Scope,omitempty" xml:"Scope,omitempty" type:"Repeated"`
 	// The ID of the Security Orchestration, Automation, and Response (SOAR) response policy.
 	//
@@ -612,13 +732,13 @@ type ListDisposeStrategyResponseBodyDataResponseData struct {
 	SophonTaskId *string `json:"SophonTaskId,omitempty" xml:"SophonTaskId,omitempty"`
 	// The playbook invocation status. Valid values:
 	//
-	// - 200: successful
+	// - 200: Successful.
 	//
-	// - 10: deleted
+	// - 10: Deleted.
 	//
-	// - 5: failed
+	// - 5: Failed.
 	//
-	// - 0: initial status
+	// - 0: Initial status.
 	//
 	// example:
 	//
@@ -630,7 +750,7 @@ type ListDisposeStrategyResponseBodyDataResponseData struct {
 	//
 	// 176555323***
 	SubAliuid *int64 `json:"SubAliuid,omitempty" xml:"SubAliuid,omitempty"`
-	// The playbook trigger parameters in JSON format.
+	// The parameters used to trigger the playbook in JSON format.
 	//
 	// example:
 	//

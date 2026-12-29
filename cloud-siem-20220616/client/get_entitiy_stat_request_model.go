@@ -74,7 +74,7 @@ type GetEntitiyStatRequest struct {
 	//
 	// 6c740667-80b2-476d-8924-2e706feb****,6c740667-80b2-476d-8924-2e706feb****
 	EntityUuids *string `json:"EntityUuids,omitempty" xml:"EntityUuids,omitempty"`
-	// The incident ID.
+	// The ID of the incident.
 	//
 	// This parameter is required.
 	//
@@ -88,7 +88,7 @@ type GetEntitiyStatRequest struct {
 	//
 	// 6c740667-80b2-476d-8924-2e706feb****
 	IsAsset *string `json:"IsAsset,omitempty" xml:"IsAsset,omitempty"`
-	// The sort order of the incident list. Valid values:
+	// The sort order of the event list. Valid values:
 	//
 	// - desc: descending order
 	//
@@ -98,17 +98,17 @@ type GetEntitiyStatRequest struct {
 	//
 	// desc
 	IsMalwareEntity *string `json:"IsMalwareEntity,omitempty" xml:"IsMalwareEntity,omitempty"`
-	// The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:
+	// The region where the data management center of Threat Analysis is deployed. Select the region of the management center based on the region where your assets reside. Valid values:
 	//
 	// - cn-hangzhou: Assets reside in the Chinese mainland and Hong Kong (China).
 	//
-	// - ap-southeast-1: Assets reside in regions outside China.
+	// - ap-southeast-1: Assets reside outside China.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the user whose view the administrator switches to.
+	// The ID of the user whose perspective the administrator switches to.
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ type GetEntitiyStatRequest struct {
 	//
 	// 1
 	RoleType *int32 `json:"RoleType,omitempty" xml:"RoleType,omitempty"`
-	// The entity tags. The value is a JSON array string in the following format: "[{"tagKey1":"tagValue1"},{"tagKey2":"tagValue2"}]".
+	// The tags of the entity. The value must be a JSON array string in the following format: "[{\"tagKey1\":\"tagValue1\"},{\"tagKey2\":\"tagValue2\"}]".
 	//
 	// example:
 	//

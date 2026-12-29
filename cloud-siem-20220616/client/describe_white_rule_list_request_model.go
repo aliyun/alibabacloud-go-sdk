@@ -34,7 +34,7 @@ type DescribeWhiteRuleListRequest struct {
 	//
 	// Try SNMP weak password
 	AlertName *string `json:"AlertName,omitempty" xml:"AlertName,omitempty"`
-	// The alerting type.
+	// The alerting Alarm Metric.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type DescribeWhiteRuleListRequest struct {
 	//
 	// 85ea4241-798f-4684-a876-65d4f0c3****
 	IncidentUuid *string `json:"IncidentUuid,omitempty" xml:"IncidentUuid,omitempty"`
-	// The number of entries per page. Maximum value: 100.
+	// The number of entries per page. The maximum value is 100.
 	//
 	// This parameter is required.
 	//
@@ -66,13 +66,13 @@ type DescribeWhiteRuleListRequest struct {
 	//
 	// - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
 	//
-	// - ap-southeast-1: Assets are located outside China.
+	// - ap-southeast-1: Assets are located in regions outside China.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the user whose perspective the administrator switches to.
+	// The ID of the user whose view the administrator switches to.
 	//
 	// example:
 	//
@@ -80,9 +80,9 @@ type DescribeWhiteRuleListRequest struct {
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
 	// The view type. Valid values:
 	//
-	// - 0: the view of the current Alibaba Cloud account
+	// - 0: The view of the current Alibaba Cloud account.
 	//
-	// - 1: the view of all accounts in the enterprise
+	// - 1: The view of all accounts in the enterprise.
 	//
 	// example:
 	//

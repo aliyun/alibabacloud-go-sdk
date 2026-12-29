@@ -22,35 +22,35 @@ type iPostCustomizeRuleResponseBody interface {
 }
 
 type PostCustomizeRuleResponseBody struct {
-	// The HTTP status code.
+	// The status code of the request.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data returned.
+	// The response data.
 	//
 	// example:
 	//
 	// 123456
 	Data *PostCustomizeRuleResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message.
+	// The response message.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 9AAA9ED9-78F4-5021-86DC-D51C7511****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: Successful.
 	//
-	// - false: The request failed.
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -121,59 +121,59 @@ func (s *PostCustomizeRuleResponseBody) Validate() error {
 }
 
 type PostCustomizeRuleResponseBodyData struct {
-	// The threat type.
+	// The type of the threat.
 	//
 	// example:
 	//
 	// WEBSHELL
 	AlertType *string `json:"AlertType,omitempty" xml:"AlertType,omitempty"`
-	// The Medusa code of the threat type.
+	// The Medusa code for the threat type.
 	//
 	// example:
 	//
 	// ${siem_rule_type_process_abnormal_command}
 	AlertTypeMds *string `json:"AlertTypeMds,omitempty" xml:"AlertTypeMds,omitempty"`
-	// The ID of the Alibaba Cloud account that is used to purchase Threat Analysis.
+	// The Alibaba Cloud account ID that purchased the threat analysis product.
 	//
 	// example:
 	//
 	// 127608589417****
 	Aliuid *int64 `json:"Aliuid,omitempty" xml:"Aliuid,omitempty"`
-	// The ATT\\&CK attack technique.
+	// The ATT&CK additional field for the alert.
 	//
 	// example:
 	//
 	// T1595.002 Vulnerability Scanning
 	AttCk *string `json:"AttCk,omitempty" xml:"AttCk,omitempty"`
-	// The data type of the condition field in the automated response rule.
+	// The data type of the condition field for the automated response rule.
 	//
 	// example:
 	//
-	// varchar
+	// 0
 	DataType *int32 `json:"DataType,omitempty" xml:"DataType,omitempty"`
-	// The extended information for event generation. This parameter is returned only when EventTransferType is set to allToSingle. The value indicates the length and unit of the alert aggregation window. You must unescape the HTML escape characters.
+	// The extended information for event generation. This field has a value only when EventTransferType is set to allToSingle. It specifies the period length and unit of the alert aggregation window. HTML escape characters must be unescaped.
 	//
 	// example:
 	//
 	// {&quot;time&quot;:&quot;1&quot;,&quot;unit&quot;:&quot;MINUTE&quot;}
 	EventTransferExt *string `json:"EventTransferExt,omitempty" xml:"EventTransferExt,omitempty"`
-	// Indicates whether alerts are converted into events. Valid values:
+	// Specifies whether to convert alerts into events. Valid values:
 	//
-	// - 0: no
+	// - 0: Do not convert.
 	//
-	// - 1: yes
+	// - 1: Convert.
 	//
 	// example:
 	//
 	// 1
 	EventTransferSwitch *int32 `json:"EventTransferSwitch,omitempty" xml:"EventTransferSwitch,omitempty"`
-	// The event generation method. Valid values:
+	// The method used to generate events. Valid values:
 	//
-	// - default: the default method
+	// - default: Default built-in method.
 	//
-	// - singleToSingle: An event is generated for each alert.
+	// - singleToSingle: Generate one event for each alert.
 	//
-	// - allToSingle: An event is generated for all alerts in a period.
+	// - allToSingle: Generate one event for all alerts within a cycle.
 	//
 	// example:
 	//
@@ -197,37 +197,37 @@ type PostCustomizeRuleResponseBodyData struct {
 	//
 	// 123456789
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The log source of the rule.
+	// The log source corresponding to the rule.
 	//
 	// example:
 	//
 	// cloud_siem_aegis_sas_alert
 	LogSource *string `json:"LogSource,omitempty" xml:"LogSource,omitempty"`
-	// The Medusa code of the log source.
+	// The Medusa code of the log source associated with the rule.
 	//
 	// example:
 	//
 	// ${sas.cloudsiem.prod.cloud_siem_aegis_sas_alert}
 	LogSourceMds *string `json:"LogSourceMds,omitempty" xml:"LogSourceMds,omitempty"`
-	// The log type of the rule.
+	// The log type corresponding to the rule.
 	//
 	// example:
 	//
 	// ALERT_ACTIVITY
 	LogType *string `json:"LogType,omitempty" xml:"LogType,omitempty"`
-	// The Medusa code of the log type.
+	// The Medusa code for the log type corresponding to the rule.
 	//
 	// example:
 	//
 	// ${security_event_config.event_name.webshellName_clientav}
 	LogTypeMds *string `json:"LogTypeMds,omitempty" xml:"LogTypeMds,omitempty"`
-	// The length of the rule window. You must unescape the HTML escape characters.
+	// The length of the rule window. HTML escape characters must be unescaped.
 	//
 	// example:
 	//
 	// {&quot;time&quot;:&quot;1&quot;,&quot;unit&quot;:&quot;HOUR&quot;}
 	QueryCycle *string `json:"QueryCycle,omitempty" xml:"QueryCycle,omitempty"`
-	// The query condition of the rule in the JSON format. You must unescape the HTML escape characters.
+	// The JSON-formatted rule query conditions. HTML escape characters must be unescaped.
 	//
 	// example:
 	//
@@ -239,7 +239,7 @@ type PostCustomizeRuleResponseBodyData struct {
 	//
 	// this rule is for waf scan
 	RuleDesc *string `json:"RuleDesc,omitempty" xml:"RuleDesc,omitempty"`
-	// The fields that are used to group logs. The value is a JSON array. You must unescape the HTML escape characters.
+	// The JSON array of log aggregation fields. HTML escape characters must be unescaped.
 	//
 	// example:
 	//
@@ -251,7 +251,7 @@ type PostCustomizeRuleResponseBodyData struct {
 	//
 	// waf_scan
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The threshold configuration of the rule in the JSON format. You must unescape the HTML escape characters.
+	// The JSON-formatted rule threshold configuration. HTML escape characters must be unescaped.
 	//
 	// example:
 	//
@@ -259,25 +259,25 @@ type PostCustomizeRuleResponseBodyData struct {
 	RuleThreshold *string `json:"RuleThreshold,omitempty" xml:"RuleThreshold,omitempty"`
 	// The rule type. Valid values:
 	//
-	// - predefine: predefined
+	// - predefine: Predefined.
 	//
-	// - customize: custom
+	// - customize: Custom.
 	//
 	// example:
 	//
 	// customize
 	RuleType *string `json:"RuleType,omitempty" xml:"RuleType,omitempty"`
-	// The status of the rule. Valid values:
+	// The rule status. Valid values:
 	//
-	// - 0: initial
+	// - 0: Initial status.
 	//
-	// - 10: testing with simulated data
+	// - 10: Simulated data testing.
 	//
-	// - 15: testing with business data
+	// - 15: Analog data testing in progress.
 	//
-	// - 20: test with business data ends
+	// - 20: Analog data testing completed.
 	//
-	// - 100: published
+	// - 100: Rule online.
 	//
 	// example:
 	//
@@ -285,11 +285,11 @@ type PostCustomizeRuleResponseBodyData struct {
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The threat level. Valid values:
 	//
-	// - serious: high
+	// - serious: High-risk.
 	//
-	// - suspicious: medium
+	// - suspicious: Medium-risk.
 	//
-	// - remind: low
+	// - remind: Low-risk.
 	//
 	// example:
 	//

@@ -32,9 +32,9 @@ type ListAutomateResponseConfigsResponseBody struct {
 	//
 	// example:
 	//
-	// 123456
+	// {"PageInfo":{"CurrentPage":1,"PageSize":10,"TotalCount":0},"ResponseData":[]}
 	Data *ListAutomateResponseConfigsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The message returned for the request.
+	// The message returned in the response.
 	//
 	// example:
 	//
@@ -172,7 +172,7 @@ func (s *ListAutomateResponseConfigsResponseBodyData) Validate() error {
 }
 
 type ListAutomateResponseConfigsResponseBodyDataPageInfo struct {
-	// The current page number.
+	// The number of the current page.
 	//
 	// example:
 	//
@@ -232,7 +232,7 @@ func (s *ListAutomateResponseConfigsResponseBodyDataPageInfo) Validate() error {
 }
 
 type ListAutomateResponseConfigsResponseBodyDataResponseData struct {
-	// The action configuration of the automated response rule, in JSON array format.
+	// The action configuration of the automated response rule in JSON array format.
 	//
 	// example:
 	//
@@ -250,19 +250,19 @@ type ListAutomateResponseConfigsResponseBodyDataResponseData struct {
 	//
 	// ]
 	ActionConfig *string `json:"ActionConfig,omitempty" xml:"ActionConfig,omitempty"`
-	// The types of the actions. Multiple values are separated by commas. Valid values:
+	// The type of the action. Multiple values are separated by commas. Valid values:
 	//
 	// - **doPlaybook**: Execute a playbook.
 	//
 	// - **changeEventStatus**: Change the event status.
 	//
-	// - **changeThreatLevel**: Change the event threat level.
+	// - **changeThreatLevel**: Change the threat level of the event.
 	//
 	// example:
 	//
 	// doPlaybook,changeEventStatus
 	ActionType *string `json:"ActionType,omitempty" xml:"ActionType,omitempty"`
-	// The ID of the primary Alibaba Cloud account associated with the SIEM rule.
+	// The ID of the primary account associated with the SIEM rule.
 	//
 	// example:
 	//
@@ -284,7 +284,7 @@ type ListAutomateResponseConfigsResponseBodyDataResponseData struct {
 	//
 	// 1
 	DataType *int32 `json:"DataType,omitempty" xml:"DataType,omitempty"`
-	// The cause of the automated response rule, in JSON format.
+	// The trigger condition of the automated response rule, in JSON format.
 	//
 	// example:
 	//
@@ -296,7 +296,7 @@ type ListAutomateResponseConfigsResponseBodyDataResponseData struct {
 	//
 	// 2021-01-06 16:37:29
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The time when the rule was last modified.
+	// The time when the rule was modified.
 	//
 	// example:
 	//

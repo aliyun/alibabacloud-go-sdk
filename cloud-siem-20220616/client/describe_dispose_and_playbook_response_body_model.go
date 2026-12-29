@@ -32,7 +32,109 @@ type DescribeDisposeAndPlaybookResponseBody struct {
 	//
 	// example:
 	//
-	// 123456
+	// {
+	//
+	//   "PageInfo": {
+	//
+	//     "CurrentPage": 1,
+	//
+	//     "PageSize": 10,
+	//
+	//     "TotalCount": 100
+	//
+	//   },
+	//
+	//   "ResponseData": [
+	//
+	//     {
+	//
+	//       "EntityId": 0,
+	//
+	//       "EntityType": "ip",
+	//
+	//       "OpcodeMap": {
+	//
+	//         "key": "{\"7\",\"2\"}"
+	//
+	//       },
+	//
+	//       "OpcodeSet": [
+	//
+	//         "7"
+	//
+	//       ],
+	//
+	//       "EntityInfo": {
+	//
+	//         "file_path": "c:/www/leixi.jsp",
+	//
+	//         "file_hash": "aa0ca926ad948cd820e0a3d9a18c****",
+	//
+	//         "host_uuid": "efed2cf7-0b77-45d9-a97b-d2cf246b****",
+	//
+	//         "malware_type": "${aliyun.siem.sas.alert_tag.webshell}",
+	//
+	//         "host_name": "launch-advisor-2023****"
+	//
+	//       },
+	//
+	//       "Dispose": "192.168.*.*",
+	//
+	//       "Scope": [
+	//
+	//         "[127608589417****]"
+	//
+	//       ],
+	//
+	//       "PlaybookList": [
+	//
+	//         {
+	//
+	//           "OpCode": "7",
+	//
+	//           "OpLevel": "2",
+	//
+	//           "Description": "WafBlockIP",
+	//
+	//           "DisplayName": "WafBlockIP",
+	//
+	//           "TaskConfig": "{\"opCode\":\"3\"}",
+	//
+	//           "Name": "kill_process_isolate_file",
+	//
+	//           "Uuid": "kill_process_isolate_file",
+	//
+	//           "ParamConfig": [
+	//
+	//             "{\n\t\"ParamConfig\": [\n\t\t{\n\t\t\t\"Field\": \"dispose\",\n\t\t\t\"Necessary\": true,\n\t\t\t\"CheckField\": \"[{&quot;fieldPath&quot;:&quot;$.ip&quot;,&quot;fieldName&quot;:&quot;ip&quot;}]\"\n\t\t},\n\t\t{\n\t\t\t\"Field\": \"alert\",\n\t\t\t\"Necessary\": true,\n\t\t\t\"CheckField\": \"[{&quot;fieldPath&quot;:&quot;$.host_uuid&quot;,&quot;fieldName&quot;:&quot;host_uuid&quot;}]\"\n\t\t},\n\t\t{\n\t\t\t\"Field\": \"scope\",\n\t\t\t\"Necessary\": true,\n\t\t\t\"Value\": \"$.main_user_id\"\n\t\t},\n\t\t{\n\t\t\t\"Field\": \"startTime\",\n\t\t\t\"Necessary\": true\n\t\t},\n\t\t{\n\t\t\t\"Field\": \"endTime\",\n\t\t\t\"Necessary\": true\n\t\t}\n\t]\n}"
+	//
+	//           ],
+	//
+	//           "WafPlaybook": false,
+	//
+	//           "Available": "1",
+	//
+	//           "UnAvailableCode": "PARAM_INVALID",
+	//
+	//           "DisposeStatus": "200",
+	//
+	//           "ErrorMessage": "DisposalEntity failed which description is Aegis Quarantine File , return_info failed which description is Check Aegis Process Result , [ERROR DETAIL] *******.php:file not found"
+	//
+	//         }
+	//
+	//       ],
+	//
+	//       "AlertNum": 1,
+	//
+	//       "EntityUuid": "85ea4241-798f-4684-a876-65d4f0c3****"
+	//
+	//     }
+	//
+	//   ],
+	//
+	//   "Available": true
+	//
+	// }
 	Data *DescribeDisposeAndPlaybookResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The response message.
 	//
@@ -121,7 +223,7 @@ func (s *DescribeDisposeAndPlaybookResponseBody) Validate() error {
 }
 
 type DescribeDisposeAndPlaybookResponseBodyData struct {
-	// Indicates whether an available playbook for processing exists.
+	// Indicates whether an available handling playbook exists.
 	Available *bool `json:"Available,omitempty" xml:"Available,omitempty"`
 	// The pagination information.
 	PageInfo *DescribeDisposeAndPlaybookResponseBodyDataPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
@@ -189,7 +291,7 @@ type DescribeDisposeAndPlaybookResponseBodyDataPageInfo struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries returned per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -249,7 +351,7 @@ type DescribeDisposeAndPlaybookResponseBodyDataResponseData struct {
 	//
 	// 1
 	AlertNum *int32 `json:"AlertNum,omitempty" xml:"AlertNum,omitempty"`
-	// The object to be processed.
+	// The target object.
 	//
 	// example:
 	//
@@ -271,15 +373,15 @@ type DescribeDisposeAndPlaybookResponseBodyDataResponseData struct {
 	//
 	// - ip: IP address.
 	//
-	// - domain: Domain name.
+	// - domain: domain name.
 	//
 	// - url: URL.
 	//
-	// - process: Process.
+	// - process: process.
 	//
-	// - file: File.
+	// - file: file.
 	//
-	// - host: Host.
+	// - host: host.
 	//
 	// example:
 	//
@@ -295,25 +397,25 @@ type DescribeDisposeAndPlaybookResponseBodyDataResponseData struct {
 	//
 	// example:
 	//
-	// {"key":"{\\"7\\",\\"2\\"}"}
+	// {"key":"{\"7\",\"2\"}"}
 	OpcodeMap map[string]*string `json:"OpcodeMap,omitempty" xml:"OpcodeMap,omitempty"`
-	// The recommended playbook code for processing the entity.
+	// The recommended playbook code for entity handling.
 	//
 	// example:
 	//
 	// [1,3]
 	OpcodeSet []*string `json:"OpcodeSet,omitempty" xml:"OpcodeSet,omitempty" type:"Repeated"`
-	// The list of playbooks that can process the entity.
+	// The list of playbooks that can handle the entity.
 	//
 	// example:
 	//
-	// [{"name":"Security Center-ECS security","code":"1"}]
+	// [{"name":"Security Center-ECS Security","code":"1"}]
 	PlaybookList []*DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList `json:"PlaybookList,omitempty" xml:"PlaybookList,omitempty" type:"Repeated"`
-	// The processing scope and the list of user IDs that can be processed.
+	// The handling scope, which is a list of user IDs available for handling.
 	//
 	// example:
 	//
-	// 176618589410****
+	// ["[127608589417****]"]
 	Scope []interface{} `json:"Scope,omitempty" xml:"Scope,omitempty" type:"Repeated"`
 }
 
@@ -429,7 +531,7 @@ func (s *DescribeDisposeAndPlaybookResponseBodyDataResponseData) Validate() erro
 }
 
 type DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList struct {
-	// Specifies whether the playbook is available. Valid values:
+	// Indicates whether the playbook is available. Valid values:
 	//
 	// - 1: Available.
 	//
@@ -451,9 +553,13 @@ type DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList struct {
 	//
 	// WafBlockIP
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The processing status.
+	// The handling status.
+	//
+	// example:
+	//
+	// 200
 	DisposeStatus *string `json:"DisposeStatus,omitempty" xml:"DisposeStatus,omitempty"`
-	// The processing error message.
+	// The error message for the handling operation.
 	//
 	// example:
 	//
@@ -465,23 +571,23 @@ type DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList struct {
 	//
 	// kill_process_isolate_file
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The playbook opcode, which corresponds to the recommended playbook opcode for processing the entity.
+	// The playbook opcode, which corresponds to the recommended playbook opcode for handling the entity.
 	//
 	// example:
 	//
 	// 7
 	OpCode *string `json:"OpCode,omitempty" xml:"OpCode,omitempty"`
-	// Specifies whether the one-click processing for the event is selected by default. Valid values:
+	// Indicates whether one-click event handling is selected by default. Valid values:
 	//
 	// - 2: Selected.
 	//
-	// - 1: Displayed but not selected.
+	// - 1: Displayed only.
 	//
 	// example:
 	//
 	// 2
 	OpLevel *string `json:"OpLevel,omitempty" xml:"OpLevel,omitempty"`
-	// The list of parameters and the corresponding parameter attributes of the playbook.
+	// The parameter list of the playbook and the corresponding parameter properties.
 	ParamConfig []interface{} `json:"ParamConfig,omitempty" xml:"ParamConfig,omitempty" type:"Repeated"`
 	// The opcode configuration.
 	//
@@ -491,9 +597,9 @@ type DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList struct {
 	TaskConfig *string `json:"TaskConfig,omitempty" xml:"TaskConfig,omitempty"`
 	// The code indicating why the playbook is unavailable. Valid values:
 	//
-	// - PARAM_INVALID: The input parameters are invalid.
+	// - PARAM_INVALID: Invalid input parameters.
 	//
-	// - NO_INGESTION: The corresponding service is not connected.
+	// - NO_INGESTION: The corresponding product is not integrated.
 	//
 	// example:
 	//
@@ -505,7 +611,7 @@ type DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList struct {
 	//
 	// kill_process_isolate_file
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
-	// Specifies whether the playbook is a WAF playbook. Valid values:
+	// Indicates whether the playbook is a WAF playbook. Valid values:
 	//
 	// - true: Yes.
 	//

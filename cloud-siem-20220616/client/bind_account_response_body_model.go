@@ -16,7 +16,7 @@ type iBindAccountResponseBody interface {
 }
 
 type BindAccountResponseBody struct {
-	// The specific content returned by the Threat Analysis service.
+	// The specific content returned by the threat analysis service.
 	Data *BindAccountResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The ID of the request.
 	//
@@ -62,7 +62,7 @@ func (s *BindAccountResponseBody) Validate() error {
 }
 
 type BindAccountResponseBodyData struct {
-	// The number of added account bindings.
+	// The number of account bindings added.
 	//
 	// example:
 	//

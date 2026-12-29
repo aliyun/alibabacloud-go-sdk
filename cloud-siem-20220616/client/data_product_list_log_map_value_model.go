@@ -46,7 +46,7 @@ type DataProductListLogMapValue struct {
 	//
 	// audit log
 	LogNameEn *string `json:"LogNameEn,omitempty" xml:"LogNameEn,omitempty"`
-	// The language code of the log, which is used to display multilingual names.
+	// The log language code used to display multilingual names.
 	//
 	// example:
 	//
@@ -54,9 +54,9 @@ type DataProductListLogMapValue struct {
 	LogNameKey *string `json:"LogNameKey,omitempty" xml:"LogNameKey,omitempty"`
 	// The log delivery status. Valid values:
 	//
-	// - true: Delivery is in progress.
+	// - true: Delivering.
 	//
-	// - false: Delivery is disabled.
+	// - false: Delivery disabled.
 	//
 	// example:
 	//

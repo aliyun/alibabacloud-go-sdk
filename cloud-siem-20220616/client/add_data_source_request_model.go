@@ -46,13 +46,13 @@ type AddDataSourceRequest struct {
 	//
 	// XX Beijing Kafka
 	DataSourceInstanceName *string `json:"DataSourceInstanceName,omitempty" xml:"DataSourceInstanceName,omitempty"`
-	// The parameters of the data source. The value is a JSON array.
+	// The parameters of the data source, in JSON array format.
 	//
 	// example:
 	//
 	// [{"paraCode":"region_code","paraValue":"ap-guangzhou"}]
 	DataSourceInstanceParams *string `json:"DataSourceInstanceParams,omitempty" xml:"DataSourceInstanceParams,omitempty"`
-	// The remark of the data source.
+	// The remark for the data source.
 	//
 	// example:
 	//
@@ -60,21 +60,21 @@ type AddDataSourceRequest struct {
 	DataSourceInstanceRemark *string `json:"DataSourceInstanceRemark,omitempty" xml:"DataSourceInstanceRemark,omitempty"`
 	// The type of the data source. Valid values:
 	//
-	// - obs: Huawei Cloud OBS.
+	//  - obs: Huawei Cloud OBS
 	//
-	// - wafApi: Tencent Cloud WAF download API.
+	//  - wafApi: Tencent Cloud WAF download API
 	//
-	// - ckafka: Tencent Cloud CKafka.
+	//  - ckafka: Tencent Cloud CKafka
 	//
 	// example:
 	//
 	// obs
 	DataSourceType *string `json:"DataSourceType,omitempty" xml:"DataSourceType,omitempty"`
-	// The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+	// The location of the data management center for Cloud Threat Detection and Response (CTDR). You must select the location of the management center based on the region where your assets are located. Valid values:
 	//
 	// - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
 	//
-	// - ap-southeast-1: Assets are located outside China.
+	// - ap-southeast-1: Assets are located outside the Chinese mainland.
 	//
 	// example:
 	//

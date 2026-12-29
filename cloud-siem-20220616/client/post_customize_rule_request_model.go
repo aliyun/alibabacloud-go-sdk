@@ -54,25 +54,25 @@ type iPostCustomizeRuleRequest interface {
 }
 
 type PostCustomizeRuleRequest struct {
-	// The threat type.
+	// The type of the threat.
 	//
 	// example:
 	//
 	// WEBSHELL
 	AlertType *string `json:"AlertType,omitempty" xml:"AlertType,omitempty"`
-	// The Medusa code of the threat type.
+	// The Medusa code for the threat type.
 	//
 	// example:
 	//
 	// ${siem_rule_type_process_abnormal_command}
 	AlertTypeMds *string `json:"AlertTypeMds,omitempty" xml:"AlertTypeMds,omitempty"`
-	// The ATT\\&CK technique.
+	// The MITRE ATT&CK attack techniques associated with the custom rule.
 	//
 	// example:
 	//
 	// T1595.002 Vulnerability Scanning
 	AttCk *string `json:"AttCk,omitempty" xml:"AttCk,omitempty"`
-	// The extended information for event generation. This parameter is returned only when EventTransferType is set to allToSingle. The value indicates the length and unit of the alert aggregation window.
+	// The extended information for event generation. This field has a value only when EventTransferType is set to allToSingle. It specifies the cycle length and cycle unit of the alert aggregation window.
 	//
 	// example:
 	//
@@ -80,21 +80,21 @@ type PostCustomizeRuleRequest struct {
 	EventTransferExt *string `json:"EventTransferExt,omitempty" xml:"EventTransferExt,omitempty"`
 	// Specifies whether to convert alerts into events. Valid values:
 	//
-	// - 0: no
+	// - 0: Do not convert.
 	//
-	// - 1: yes
+	// - 1: Convert.
 	//
 	// example:
 	//
 	// 1
 	EventTransferSwitch *int32 `json:"EventTransferSwitch,omitempty" xml:"EventTransferSwitch,omitempty"`
-	// The event generation method. Valid values:
+	// The method used to generate events. Valid values:
 	//
-	// - default: the default method
+	// - default: Default built-in method.
 	//
-	// - singleToSingle: An event is generated for each alert.
+	// - singleToSingle: Generate one event for each alert.
 	//
-	// - allToSingle: An event is generated for all alerts in a period.
+	// - allToSingle: Generate one event for all alerts within a cycle.
 	//
 	// example:
 	//
@@ -106,25 +106,25 @@ type PostCustomizeRuleRequest struct {
 	//
 	// 123456789
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The log source of the rule.
+	// The log source corresponding to the rule.
 	//
 	// example:
 	//
 	// cloud_siem_aegis_sas_alert
 	LogSource *string `json:"LogSource,omitempty" xml:"LogSource,omitempty"`
-	// The Medusa code of the log source.
+	// The Medusa code for the log source corresponding to the rule.
 	//
 	// example:
 	//
 	// ${sas.cloudsiem.prod.cloud_siem_aegis_sas_alert}
 	LogSourceMds *string `json:"LogSourceMds,omitempty" xml:"LogSourceMds,omitempty"`
-	// The log type of the rule.
+	// The log type corresponding to the rule.
 	//
 	// example:
 	//
 	// ALERT_ACTIVITY
 	LogType *string `json:"LogType,omitempty" xml:"LogType,omitempty"`
-	// The Medusa code of the log type.
+	// The Medusa code for the log type corresponding to the rule.
 	//
 	// example:
 	//
@@ -136,33 +136,33 @@ type PostCustomizeRuleRequest struct {
 	//
 	// {"time":"1","unit":"HOUR"}
 	QueryCycle *string `json:"QueryCycle,omitempty" xml:"QueryCycle,omitempty"`
-	// The region where the data management center of Threat Analysis is located. Select the region where your assets are located. Valid values:
+	// The region of the data management center for Threat Analysis. You must select the region of the management center based on the region where your assets are located. Valid values:
 	//
-	// - cn-hangzhou: assets in the Chinese mainland and China (Hong Kong)
+	// - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
 	//
-	// - ap-southeast-1: assets outside China
+	// - ap-southeast-1: Assets are located outside China.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The user ID that is used to switch the administrator\\"s perspective to a member\\"s perspective.
+	// The ID of the user whose perspective the administrator switches to.
 	//
 	// example:
 	//
 	// 113091674488****
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
-	// The view type.
+	// The view type. Valid values:
 	//
-	// - 0: the view of the current Alibaba Cloud account.
+	// - 0: Current Alibaba Cloud account view.
 	//
-	// - 1: the view of all accounts that are managed by the administrator.
+	// - 1: View of all accounts under the enterprise.
 	//
 	// example:
 	//
 	// 1
 	RoleType *int32 `json:"RoleType,omitempty" xml:"RoleType,omitempty"`
-	// The query condition of the rule. The value is a JSON string.
+	// The JSON string of the query conditions for the rule.
 	//
 	// example:
 	//
@@ -174,7 +174,7 @@ type PostCustomizeRuleRequest struct {
 	//
 	// this rule is for waf scan
 	RuleDesc *string `json:"RuleDesc,omitempty" xml:"RuleDesc,omitempty"`
-	// The fields that are used to group logs. The value is a JSON array.
+	// The log aggregation fields in JSON array format.
 	//
 	// example:
 	//
@@ -186,7 +186,7 @@ type PostCustomizeRuleRequest struct {
 	//
 	// waf_scan
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The threshold configuration of the rule. The value is a JSON string.
+	// The JSON string of the threshold configuration for the rule.
 	//
 	// example:
 	//
@@ -194,11 +194,11 @@ type PostCustomizeRuleRequest struct {
 	RuleThreshold *string `json:"RuleThreshold,omitempty" xml:"RuleThreshold,omitempty"`
 	// The threat level. Valid values:
 	//
-	// - serious: high
+	// - serious: High-risk.
 	//
-	// - suspicious: medium
+	// - suspicious: Medium-risk.
 	//
-	// - remind: low
+	// - remind: Low-risk.
 	//
 	// example:
 	//

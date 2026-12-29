@@ -32,25 +32,25 @@ type DescribeEntityInfoResponseBody struct {
 	//
 	// example:
 	//
-	// 123456
+	// {"EntityType":"ip"}
 	Data *DescribeEntityInfoResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The response message.
+	// The message returned for the request.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 9AAA9ED9-78F4-5021-86DC-D51C7511****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// - true: successful
+	// - true: Successful.
 	//
-	// - false: failed
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -127,25 +127,25 @@ type DescribeEntityInfoResponseBodyData struct {
 	//
 	// 12345
 	EntityId *int64 `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The entity information.
+	// The information about the entity.
 	//
 	// example:
 	//
 	// {"location": "xian", "net_connect_dir": "in", "malware_type": "${aliyun.siem.sas.alert_tag.login_unusual_account}"}
 	EntityInfo map[string]interface{} `json:"EntityInfo,omitempty" xml:"EntityInfo,omitempty"`
-	// The entity type. Valid values:
+	// The type of the entity. Valid values:
 	//
 	// - ip: IP address
 	//
-	// - domain: Domain name
+	// - domain: domain name
 	//
 	// - url: URL
 	//
-	// - process: Process
+	// - process: process
 	//
-	// - file: File
+	// - file: file
 	//
-	// - host: Host
+	// - host: host
 	//
 	// example:
 	//

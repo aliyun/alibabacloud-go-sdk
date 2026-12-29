@@ -16,9 +16,9 @@ type iGetDataStorageResponseBody interface {
 }
 
 type GetDataStorageResponseBody struct {
-	// The returned details.
+	// The detailed response data.
 	Data *GetDataStorageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type GetDataStorageResponseBodyData struct {
 	//
 	// cn-shanghai
 	DataStorageRegionId *string `json:"DataStorageRegionId,omitempty" xml:"DataStorageRegionId,omitempty"`
-	// Indicates whether the storage region can be modified. By default, the storage region cannot be modified. Contact the product manager to reset the region. The region can be reset only once. Valid values:
+	// Specifies whether the storage region can be modified. By default, the storage region cannot be modified. To reset the region, contact the product manager. The region can be reset only once. Valid values:
 	//
 	// - allow: The storage region can be modified.
 	//
@@ -84,7 +84,7 @@ type GetDataStorageResponseBodyData struct {
 	//
 	// deny
 	DataStorageRegionPermission *string `json:"DataStorageRegionPermission,omitempty" xml:"DataStorageRegionPermission,omitempty"`
-	// The storage capacity purchased in the prepaid scenario.
+	// The purchased storage capacity for subscription instances.
 	//
 	// example:
 	//
@@ -96,23 +96,23 @@ type GetDataStorageResponseBodyData struct {
 	//
 	// 100.0
 	DataStorageUsedCapacity *float64 `json:"DataStorageUsedCapacity,omitempty" xml:"DataStorageUsedCapacity,omitempty"`
-	// The storage usage details for log management users.
+	// The details of storage used by the user for log management.
 	//
 	// example:
 	//
-	// {\\"purchasedHotStorageCapacity\\":1000,\\"usedHotStorageCapacity\\":4.2,\\"usedHotStorageCapacityDetail\\":{\\"ap-southeast-1\\":4.2,\\"cn-shenzhen\\":0.0,\\"cn-shanghai\\":0.0}}
+	// {\"purchasedHotStorageCapacity\":1000,\"usedHotStorageCapacity\":4.2,\"usedHotStorageCapacityDetail\":{\"ap-southeast-1\":4.2,\"cn-shenzhen\":0.0,\"cn-shanghai\":0.0}}
 	DataStorageUsedCapacityDetail *string `json:"DataStorageUsedCapacityDetail,omitempty" xml:"DataStorageUsedCapacityDetail,omitempty"`
-	// The name of the Simple Log Service (SLS) project that stores user logs.
+	// The name of the Simple Log Service project that stores user logs.
 	//
 	// example:
 	//
 	// aliyun-cloudsiem-data-171835723111****-cn-shanghai
 	LogProject *string `json:"LogProject,omitempty" xml:"LogProject,omitempty"`
-	// The details of Logstores for normalized data.
+	// The Logstore details of normalized data.
 	NormalizationLogStores []*GetDataStorageResponseBodyDataNormalizationLogStores `json:"NormalizationLogStores,omitempty" xml:"NormalizationLogStores,omitempty" type:"Repeated"`
 	// The details of normalized datasets.
 	NormalizationLogViews []*GetDataStorageResponseBodyDataNormalizationLogViews `json:"NormalizationLogViews,omitempty" xml:"NormalizationLogViews,omitempty" type:"Repeated"`
-	// The details of raw log storage for Security Center.
+	// The storage details of raw logs in Security Center.
 	SasLogStores []*GetDataStorageResponseBodyDataSasLogStores `json:"SasLogStores,omitempty" xml:"SasLogStores,omitempty" type:"Repeated"`
 }
 
@@ -291,33 +291,33 @@ func (s *GetDataStorageResponseBodyDataNormalizationLogStores) Validate() error 
 }
 
 type GetDataStorageResponseBodyDataNormalizationLogViews struct {
-	// The log type of the normalized log.
+	// The log type of normalized logs.
 	//
 	// example:
 	//
 	// API security risk log
 	ActivityName *string `json:"ActivityName,omitempty" xml:"ActivityName,omitempty"`
-	// The category of the normalized log.
+	// The category of normalized logs.
 	//
 	// example:
 	//
 	// Security Category
 	CategoryName *string `json:"CategoryName,omitempty" xml:"CategoryName,omitempty"`
-	// The number of times the normalized dataset is referenced in the threat analysis access center.
+	// The number of times the normalized dataset is referenced in the Threat Analysis integration center.
 	//
 	// example:
 	//
 	// 3
 	DetectionRuleReferenceCount *int32 `json:"DetectionRuleReferenceCount,omitempty" xml:"DetectionRuleReferenceCount,omitempty"`
-	// The product IDs in the threat analysis access center.
+	// The product IDs in the Threat Analysis integration center.
 	DetectionRuleReferenceProductIds []*string `json:"DetectionRuleReferenceProductIds,omitempty" xml:"DetectionRuleReferenceProductIds,omitempty" type:"Repeated"`
 	// JSON Array ["key":"product_code", "value":"ctdr"]
 	//
 	// example:
 	//
-	// [{\\"SCHEMA\\":\\"AZURE_ACTIVE_DIRECTORY_AUDIT_ACTIVITY\\"}]
+	// [{\"SCHEMA\":\"AZURE_ACTIVE_DIRECTORY_AUDIT_ACTIVITY\"}]
 	LogSearchConditions *string `json:"LogSearchConditions,omitempty" xml:"LogSearchConditions,omitempty"`
-	// The Logstore where threat analysis stores normalized logs.
+	// The Logstore where Threat Analysis stores normalized logs.
 	//
 	// example:
 	//
@@ -442,7 +442,7 @@ type GetDataStorageResponseBodyDataSasLogStores struct {
 	//
 	// host
 	LogDeliveryGroup *string `json:"LogDeliveryGroup,omitempty" xml:"LogDeliveryGroup,omitempty"`
-	// Indicates whether log delivery can be toggled. Log delivery cannot be enabled if the service is not purchased. Valid values:
+	// Indicates whether log delivery can be enabled or disabled. Log delivery is unavailable if the service has not been purchased. Valid values:
 	//
 	// - allow: Allowed.
 	//
@@ -462,7 +462,7 @@ type GetDataStorageResponseBodyDataSasLogStores struct {
 	//
 	// enable
 	LogDeliveryStatus *string `json:"LogDeliveryStatus,omitempty" xml:"LogDeliveryStatus,omitempty"`
-	// The time when the log delivery was last modified. The time is in the YYYY-MM-DDTHH:mm:ss format.
+	// The time of the last log delivery operation. The time is in the YYYY-MM-DDTHH:mm:ss format.
 	//
 	// example:
 	//
@@ -478,9 +478,9 @@ type GetDataStorageResponseBodyDataSasLogStores struct {
 	//
 	// example:
 	//
-	// [{\\"__topic__\\":\\"sas-net-block\\"}]
+	// [{\"__topic__\":\"sas-net-block\"}]
 	LogSearchConditions *string `json:"LogSearchConditions,omitempty" xml:"LogSearchConditions,omitempty"`
-	// Indicates whether the Logstore where the log resides exists. Valid values:
+	// Indicates whether the Logstore where the log is stored exists. Valid values:
 	//
 	// - true: The Logstore exists.
 	//
@@ -490,13 +490,13 @@ type GetDataStorageResponseBodyDataSasLogStores struct {
 	//
 	// true
 	LogStoreExisted *bool `json:"LogStoreExisted,omitempty" xml:"LogStoreExisted,omitempty"`
-	// The name of the Logstore where the log resides.
+	// The name of the Logstore where the log is stored.
 	//
 	// example:
 	//
 	// sas-security-log
 	LogStoreName *string `json:"LogStoreName,omitempty" xml:"LogStoreName,omitempty"`
-	// The storage duration of the Logstore where the log resides. Logs are stored for at least 30 days.
+	// The storage duration of the Logstore where the log is stored. The minimum storage duration is 30 days.
 	//
 	// example:
 	//

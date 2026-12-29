@@ -22,19 +22,19 @@ type iDescribeCustomizeRuleTestResponseBody interface {
 }
 
 type DescribeCustomizeRuleTestResponseBody struct {
-	// The HTTP status code returned.
+	// The request status code.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data returned.
+	// The response data.
 	//
 	// example:
 	//
 	// 123456
 	Data *DescribeCustomizeRuleTestResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message.
+	// The response message.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type DescribeCustomizeRuleTestResponseBody struct {
 	//
 	// 9AAA9ED9-78F4-5021-86DC-D51C7511****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: The request is successful.
 	//
-	// - false: The request failed.
+	// - false: The request fails.
 	//
 	// example:
 	//
@@ -121,29 +121,29 @@ func (s *DescribeCustomizeRuleTestResponseBody) Validate() error {
 }
 
 type DescribeCustomizeRuleTestResponseBodyData struct {
-	// The ID of the custom rule.
+	// The custom rule ID.
 	//
 	// example:
 	//
 	// 123456789
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The historical data of the simulated test case.
+	// The historical test case data for simulation.
 	//
 	// example:
 	//
 	// [{"key1":"value1","key2":"value2","key3":"value3","key4":"value4","key5":"value5"}]
 	SimulateData *string `json:"SimulateData,omitempty" xml:"SimulateData,omitempty"`
-	// The status of the rule. Valid values:
+	// The rule status. Valid values:
 	//
-	// - 0: initial
+	// - 0: Initial state.
 	//
-	// - 10: simulated data test
+	// - 10: Simulated data testing.
 	//
-	// - 15: real-time data test in progress
+	// - 15: Analog data testing in progress.
 	//
-	// - 20: real-time data test complete
+	// - 20: Analog data testing completed.
 	//
-	// - 100: published
+	// - 100: Rule online.
 	//
 	// example:
 	//

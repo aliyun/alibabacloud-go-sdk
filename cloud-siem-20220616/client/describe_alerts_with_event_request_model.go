@@ -27,6 +27,10 @@ type iDescribeAlertsWithEventRequest interface {
 	GetEntityId() *string
 	SetEntityName(v string) *DescribeAlertsWithEventRequest
 	GetEntityName() *string
+	SetGroupBy(v string) *DescribeAlertsWithEventRequest
+	GetGroupBy() *string
+	SetGroupByValue(v string) *DescribeAlertsWithEventRequest
+	GetGroupByValue() *string
 	SetIncidentUuid(v string) *DescribeAlertsWithEventRequest
 	GetIncidentUuid() *string
 	SetIsDefend(v string) *DescribeAlertsWithEventRequest
@@ -106,6 +110,18 @@ type DescribeAlertsWithEventRequest struct {
 	//
 	// launch-advisor-*****
 	EntityName *string `json:"EntityName,omitempty" xml:"EntityName,omitempty"`
+	// The aggregation drill-down dimension. Valid values: ALERT_NAME and ALERT_TYPE. This parameter is used together with GroupByValue.
+	//
+	// example:
+	//
+	// ALERT_NAME
+	GroupBy *string `json:"GroupBy,omitempty" xml:"GroupBy,omitempty"`
+	// The original grouping key returned by DescribeAlertsGroup. The name can contain up to 300 characters, and the type can contain up to 100 characters. Exact match is performed based on the original field.
+	//
+	// example:
+	//
+	// network_web_security_rule_10005239
+	GroupByValue *string `json:"GroupByValue,omitempty" xml:"GroupByValue,omitempty"`
 	// The incident ID.
 	//
 	// example:
@@ -122,13 +138,13 @@ type DescribeAlertsWithEventRequest struct {
 	//
 	// 1
 	IsDefend *string `json:"IsDefend,omitempty" xml:"IsDefend,omitempty"`
-	// The threat level. The value is a JSON array. Valid values:
+	// The threat level. The value is formatted as a JSON array. Valid values:
 	//
-	// - serious: High.
+	// - serious: High risk.
 	//
-	// - suspicious: Medium.
+	// - suspicious: Medium risk.
 	//
-	// - remind: Low.
+	// - remind: Low risk.
 	//
 	// example:
 	//
@@ -142,17 +158,17 @@ type DescribeAlertsWithEventRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center of Threat Analysis is deployed. You must select the region of the management center based on the region where your assets are deployed. Valid values:
 	//
 	// - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
 	//
-	// - ap-southeast-1: Assets are located outside China.
+	// - ap-southeast-1: Assets are located outside the Chinese mainland.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the member account in the resource directory.
+	// The ID of the member accounts in the resource folder.
 	//
 	// example:
 	//
@@ -180,7 +196,7 @@ type DescribeAlertsWithEventRequest struct {
 	//
 	// 1577808000000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The ID of the account associated with the alert.
+	// The ID of the linked account associated with the alert.
 	//
 	// example:
 	//
@@ -230,6 +246,14 @@ func (s *DescribeAlertsWithEventRequest) GetEntityId() *string {
 
 func (s *DescribeAlertsWithEventRequest) GetEntityName() *string {
 	return s.EntityName
+}
+
+func (s *DescribeAlertsWithEventRequest) GetGroupBy() *string {
+	return s.GroupBy
+}
+
+func (s *DescribeAlertsWithEventRequest) GetGroupByValue() *string {
+	return s.GroupByValue
 }
 
 func (s *DescribeAlertsWithEventRequest) GetIncidentUuid() *string {
@@ -314,6 +338,16 @@ func (s *DescribeAlertsWithEventRequest) SetEntityId(v string) *DescribeAlertsWi
 
 func (s *DescribeAlertsWithEventRequest) SetEntityName(v string) *DescribeAlertsWithEventRequest {
 	s.EntityName = &v
+	return s
+}
+
+func (s *DescribeAlertsWithEventRequest) SetGroupBy(v string) *DescribeAlertsWithEventRequest {
+	s.GroupBy = &v
+	return s
+}
+
+func (s *DescribeAlertsWithEventRequest) SetGroupByValue(v string) *DescribeAlertsWithEventRequest {
+	s.GroupByValue = &v
 	return s
 }
 

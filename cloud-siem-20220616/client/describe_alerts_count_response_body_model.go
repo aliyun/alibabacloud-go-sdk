@@ -28,13 +28,13 @@ type DescribeAlertsCountResponseBody struct {
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The return value of the request.
+	// The response data.
 	//
 	// example:
 	//
-	// 123456
+	// {"High":25,"Medium":25,"Low":25,"All":75,"ProductNum":3}
 	Data *DescribeAlertsCountResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The response message.
+	// The message returned by the request.
 	//
 	// example:
 	//
@@ -48,9 +48,9 @@ type DescribeAlertsCountResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request is successful.
+	// - true: Successful.
 	//
-	// - false: The request fails.
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -127,31 +127,31 @@ type DescribeAlertsCountResponseBodyData struct {
 	//
 	// 75
 	All *int64 `json:"All,omitempty" xml:"All,omitempty"`
-	// The counts by severity level.
+	// The count for each severity level.
 	//
 	// example:
 	//
 	// {"key":12}
 	CountMap map[string]*int64 `json:"CountMap,omitempty" xml:"CountMap,omitempty"`
-	// The number of high-risk alerts.
+	// The number of high-severity alerts.
 	//
 	// example:
 	//
 	// 25
 	High *int64 `json:"High,omitempty" xml:"High,omitempty"`
-	// The number of low-risk alerts.
+	// The number of low-severity alerts.
 	//
 	// example:
 	//
 	// 25
 	Low *int64 `json:"Low,omitempty" xml:"Low,omitempty"`
-	// The number of medium-risk alerts.
+	// The number of medium-severity alerts.
 	//
 	// example:
 	//
 	// 25
 	Medium *int64 `json:"Medium,omitempty" xml:"Medium,omitempty"`
-	// The number of connected products.
+	// The number of onboarded products.
 	//
 	// example:
 	//

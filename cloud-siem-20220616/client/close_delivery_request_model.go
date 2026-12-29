@@ -82,17 +82,17 @@ type CloseDeliveryRequest struct {
 	//
 	// sas
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
-	// The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center of Threat Analysis is located. Select the region based on the region where your assets are located. Valid values:
 	//
 	// - cn-hangzhou: Select this value if your assets are located in the Chinese mainland and Hong Kong (China).
 	//
-	// - ap-southeast-1: Select this value if your assets are located outside the Chinese mainland.
+	// - ap-southeast-1: Select this value if your assets are located outside China.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the user whose view the administrator switches to.
+	// The ID of the user whose perspective the administrator switches to.
 	//
 	// example:
 	//

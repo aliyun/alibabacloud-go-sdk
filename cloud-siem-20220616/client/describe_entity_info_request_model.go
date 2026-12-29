@@ -32,7 +32,7 @@ type DescribeEntityInfoRequest struct {
 	//
 	// 12345
 	EntityId *int64 `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The feature value of the entity. You can use this parameter to perform a fuzzy search for handled entities.
+	// The feature value of the entity. You can use this parameter to perform a fuzzy search for the entity to be handled.
 	//
 	// example:
 	//
@@ -62,9 +62,9 @@ type DescribeEntityInfoRequest struct {
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
 	// The view type. Valid values:
 	//
-	// - 0: the view of the current Alibaba Cloud account
+	// - 0: the view of the current Alibaba Cloud account.
 	//
-	// - 1: the view of all accounts in the enterprise
+	// - 1: the view of all accounts in the enterprise.
 	//
 	// example:
 	//

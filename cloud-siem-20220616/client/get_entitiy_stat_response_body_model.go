@@ -32,25 +32,41 @@ type GetEntitiyStatResponseBody struct {
 	//
 	// example:
 	//
-	// 123456
+	// [
+	//
+	//   {
+	//
+	//     "EntityType": "ip",
+	//
+	//     "EntityNum": 3,
+	//
+	//     "EntityUuid": "5cde2118666ffda40783ebd7cec9a60a",
+	//
+	//     "IncidentNum": 1,
+	//
+	//     "AlertNum": 1
+	//
+	//   }
+	//
+	// ]
 	Data []*GetEntitiyStatResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The response message.
+	// The message returned in the response.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 9AAA9ED9-78F4-5021-86DC-D51C7511****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// - true: The request is successful.
+	// - true: The request was successful.
 	//
-	// - false: The request fails.
+	// - false: The request failed.
 	//
 	// example:
 	//
@@ -137,13 +153,13 @@ type GetEntitiyStatResponseBodyData struct {
 	//
 	// 3
 	EntityNum *int32 `json:"EntityNum,omitempty" xml:"EntityNum,omitempty"`
-	// The entity type.
+	// The type of the entity.
 	//
 	// example:
 	//
 	// ip
 	EntityType *string `json:"EntityType,omitempty" xml:"EntityType,omitempty"`
-	// The entity UUID.
+	// The UUID of the entity.
 	//
 	// example:
 	//

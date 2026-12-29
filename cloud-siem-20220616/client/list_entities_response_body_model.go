@@ -232,6 +232,9 @@ func (s *ListEntitiesResponseBodyDataPageInfo) Validate() error {
 }
 
 type ListEntitiesResponseBodyDataResponseData struct {
+	// example:
+	//
+	// The file contains a classic PHP Webshell payload (eval($_POST[cmd])) confirmed by threat intelligence and AI investigation as part of a persistent attack chain
 	AgentAnalysisReason *string `json:"AgentAnalysisReason,omitempty" xml:"AgentAnalysisReason,omitempty"`
 	// The confidence level of the entity evaluation by the agent.
 	//
@@ -251,7 +254,10 @@ type ListEntitiesResponseBodyDataResponseData struct {
 	//
 	// 12XAD-SFQ-WAF-2ca2
 	AgentDisposalPlaybookUuid *string `json:"AgentDisposalPlaybookUuid,omitempty" xml:"AgentDisposalPlaybookUuid,omitempty"`
-	AgentDisposalReason       *string `json:"AgentDisposalReason,omitempty" xml:"AgentDisposalReason,omitempty"`
+	// example:
+	//
+	// The file is a malicious backdoor located in the root directory with no business legitimacy; immediate quarantine via the Security Center playbook is safe and necessary
+	AgentDisposalReason *string `json:"AgentDisposalReason,omitempty" xml:"AgentDisposalReason,omitempty"`
 	// The remediation suggestions provided by the agent.
 	//
 	// example:
@@ -678,7 +684,10 @@ type ListEntitiesResponseBodyDataResponseDataAgentDisposes struct {
 	//
 	// 12XAD-SFQ-WAF-2ca2
 	AgentDisposalPlaybookUuid *string `json:"AgentDisposalPlaybookUuid,omitempty" xml:"AgentDisposalPlaybookUuid,omitempty"`
-	AgentDisposalReason       *string `json:"AgentDisposalReason,omitempty" xml:"AgentDisposalReason,omitempty"`
+	// example:
+	//
+	// The file is a malicious backdoor located in the root directory with no business legitimacy; immediate quarantine via the Security Center playbook is safe and necessary
+	AgentDisposalReason *string `json:"AgentDisposalReason,omitempty" xml:"AgentDisposalReason,omitempty"`
 }
 
 func (s ListEntitiesResponseBodyDataResponseDataAgentDisposes) String() string {

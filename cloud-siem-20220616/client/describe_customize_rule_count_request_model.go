@@ -28,7 +28,7 @@ type DescribeCustomizeRuleCountRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The user ID of a member. An administrator can use this ID to switch to the member\\"s perspective.
+	// The user ID of a member. An administrator can use this ID to switch to the member\"s perspective.
 	//
 	// example:
 	//

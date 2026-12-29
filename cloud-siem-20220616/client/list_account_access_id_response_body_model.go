@@ -30,7 +30,7 @@ type ListAccountAccessIdResponseBody struct {
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The response data.
 	Data []*ListAccountAccessIdResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The returned message description.
+	// The returned message.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type ListAccountAccessIdResponseBody struct {
 	//
 	// 6276D891-*****-55B2-87B9-74D413F7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: The request is successful.
 	//
-	// - false: Failed.
+	// - false: The request fails.
 	//
 	// example:
 	//
@@ -121,13 +121,13 @@ func (s *ListAccountAccessIdResponseBody) Validate() error {
 }
 
 type ListAccountAccessIdResponseBodyData struct {
-	// The bound AccessKeyId.
+	// The bound AccessKey ID.
 	//
 	// example:
 	//
 	// ABCXXXXXXXX
 	AccessId *string `json:"AccessId,omitempty" xml:"AccessId,omitempty"`
-	// The MD5 value of the multi-cloud AccessKeyId.
+	// The MD5 hash value of the multi-cloud AccessKey ID.
 	//
 	// example:
 	//
@@ -139,33 +139,33 @@ type ListAccountAccessIdResponseBodyData struct {
 	//
 	// 123xxxxxxx
 	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
-	// The account information of the multi-cloud AccessKeyId. The format is Alibaba Cloud account ID|Alibaba Cloud account name|multi-cloud AccessKeyId.
+	// The account information to which the multi-cloud AccessKey ID belongs. The format is Alibaba Cloud account ID|Alibaba Cloud account name|multi-cloud AccessKey ID.
 	//
 	// example:
 	//
 	// 123xxxxxx|xxxx|ABCXXXXX
 	AccountStr *string `json:"AccountStr,omitempty" xml:"AccountStr,omitempty"`
-	// Indicates whether the AccessKeyId is bound to threat detection and response. Valid values:
+	// Indicates whether the AccessKey ID is bound to CTDR. Valid values:
 	//
-	//  - 0: Not bound.
+	// - 0: Not bound.
 	//
-	//  - 1: Bound.
+	// - 1: Bound.
 	//
 	// example:
 	//
 	// 1
 	Bound *int32 `json:"Bound,omitempty" xml:"Bound,omitempty"`
-	// The code of the multi-cloud provider.
+	// The multi-cloud code.
 	//
 	// example:
 	//
 	// hcloud
 	CloudCode *string `json:"CloudCode,omitempty" xml:"CloudCode,omitempty"`
-	// The Alibaba Cloud account ID that corresponds to the multi-cloud AccessKeyId.
+	// The Alibaba Cloud account ID corresponding to the multi-cloud AccessKey ID.
 	//
 	// example:
 	//
-	// ABCXXXXXXXX
+	// 123456
 	SubUserId *int64 `json:"SubUserId,omitempty" xml:"SubUserId,omitempty"`
 }
 

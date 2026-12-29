@@ -238,7 +238,7 @@ type ListCloudSiemPredefinedRulesResponseBodyDataResponseData struct {
 	//
 	// WEBSHELL
 	AlertType *string `json:"AlertType,omitempty" xml:"AlertType,omitempty"`
-	// The ATT\\&CK technique.
+	// The ATT\&CK technique.
 	//
 	// example:
 	//

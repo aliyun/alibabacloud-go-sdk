@@ -18,9 +18,9 @@ type iCloseDeliveryResponseBody interface {
 type CloseDeliveryResponseBody struct {
 	// The result of disabling the service in Threat Analysis. Valid values:
 	//
-	// - true: The service is disabled.
+	// - true: The delivery is disabled.
 	//
-	// - false: The service fails to be disabled.
+	// - false: The delivery fails to be disabled.
 	//
 	// example:
 	//

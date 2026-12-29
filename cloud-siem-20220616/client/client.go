@@ -70,9 +70,9 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 //
 // Description:
 //
-// Before calling this operation to add a data source, complete the following prerequisites in sequence:
+// Before you call this operation to add a data source, complete the following prerequisites in sequence:
 //
-// 1. Call the AddCloudVendorAccountAK operation of Security Center (Sas) to add the AccessKey pair configuration for the multi-cloud account.
+// 1. Call the AddCloudVendorAccountAK operation of Security Center to add the AccessKey pair configuration of the multi-cloud account.
 //
 // 2. Call the BindAccount operation to bind the multi-cloud account.
 //
@@ -148,9 +148,9 @@ func (client *Client) AddDataSourceWithOptions(request *AddDataSourceRequest, ru
 //
 // Description:
 //
-// Before calling this operation to add a data source, complete the following prerequisites in sequence:
+// Before you call this operation to add a data source, complete the following prerequisites in sequence:
 //
-// 1. Call the AddCloudVendorAccountAK operation of Security Center (Sas) to add the AccessKey pair configuration for the multi-cloud account.
+// 1. Call the AddCloudVendorAccountAK operation of Security Center to add the AccessKey pair configuration of the multi-cloud account.
 //
 // 2. Call the BindAccount operation to bind the multi-cloud account.
 //
@@ -360,7 +360,7 @@ func (client *Client) AddUserSourceLogConfig(request *AddUserSourceLogConfigRequ
 
 // Summary:
 //
-// Binds a multi-cloud account configured in the multi-cloud assets of Security Center to Threat Analysis.
+// Associates the multi-cloud accounts configured in the multi-cloud assets of Security Center with threat analysis.
 //
 // @param request - BindAccountRequest
 //
@@ -428,7 +428,7 @@ func (client *Client) BindAccountWithOptions(request *BindAccountRequest, runtim
 
 // Summary:
 //
-// Binds a multi-cloud account configured in the multi-cloud assets of Security Center to Threat Analysis.
+// Associates the multi-cloud accounts configured in the multi-cloud assets of Security Center with threat analysis.
 //
 // @param request - BindAccountRequest
 //
@@ -446,7 +446,7 @@ func (client *Client) BindAccount(request *BindAccountRequest) (_result *BindAcc
 
 // Summary:
 //
-// Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs of the corresponding type are written to the user\\"s Logstore.
+// Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs are written to the corresponding Logstore.
 //
 // @param request - CloseDeliveryRequest
 //
@@ -506,7 +506,7 @@ func (client *Client) CloseDeliveryWithOptions(request *CloseDeliveryRequest, ru
 
 // Summary:
 //
-// Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs of the corresponding type are written to the user\\"s Logstore.
+// Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs are written to the corresponding Logstore.
 //
 // @param request - CloseDeliveryRequest
 //
@@ -1570,7 +1570,7 @@ func (client *Client) DescribeAlerts(request *DescribeAlertsRequest) (_result *D
 
 // Summary:
 //
-// Retrieves the counts of alerts by severity level.
+// Retrieves the counts of alerts at different severity levels.
 //
 // @param request - DescribeAlertsCountRequest
 //
@@ -1634,7 +1634,7 @@ func (client *Client) DescribeAlertsCountWithOptions(request *DescribeAlertsCoun
 
 // Summary:
 //
-// Retrieves the counts of alerts by severity level.
+// Retrieves the counts of alerts at different severity levels.
 //
 // @param request - DescribeAlertsCountRequest
 //
@@ -1754,7 +1754,7 @@ func (client *Client) DescribeAlertsWithEntity(request *DescribeAlertsWithEntity
 
 // Summary:
 //
-// Queries the list of alerts associated with an incident.
+// Retrieves the list of alerts associated with an incident.
 //
 // @param request - DescribeAlertsWithEventRequest
 //
@@ -1803,6 +1803,14 @@ func (client *Client) DescribeAlertsWithEventWithOptions(request *DescribeAlerts
 
 	if !dara.IsNil(request.EntityName) {
 		body["EntityName"] = request.EntityName
+	}
+
+	if !dara.IsNil(request.GroupBy) {
+		body["GroupBy"] = request.GroupBy
+	}
+
+	if !dara.IsNil(request.GroupByValue) {
+		body["GroupByValue"] = request.GroupByValue
 	}
 
 	if !dara.IsNil(request.IncidentUuid) {
@@ -1870,7 +1878,7 @@ func (client *Client) DescribeAlertsWithEventWithOptions(request *DescribeAlerts
 
 // Summary:
 //
-// Queries the list of alerts associated with an incident.
+// Retrieves the list of alerts associated with an incident.
 //
 // @param request - DescribeAlertsWithEventRequest
 //
@@ -2524,7 +2532,7 @@ func (client *Client) DescribeCustomizeRuleCount(request *DescribeCustomizeRuleC
 
 // Summary:
 //
-// Retrieves historical simulated data from a test scenario.
+// Retrieves historical simulated data for impersonation test scenarios.
 //
 // @param request - DescribeCustomizeRuleTestRequest
 //
@@ -2580,7 +2588,7 @@ func (client *Client) DescribeCustomizeRuleTestWithOptions(request *DescribeCust
 
 // Summary:
 //
-// Retrieves historical simulated data from a test scenario.
+// Retrieves historical simulated data for impersonation test scenarios.
 //
 // @param request - DescribeCustomizeRuleTestRequest
 //
@@ -2816,7 +2824,7 @@ func (client *Client) DescribeDataSourceParameters(request *DescribeDataSourcePa
 
 // Summary:
 //
-// Retrieves the list of entities and playbooks to be handled.
+// Retrieves the list of entities and playbooks that require remediation.
 //
 // @param request - DescribeDisposeAndPlaybookRequest
 //
@@ -2840,6 +2848,10 @@ func (client *Client) DescribeDisposeAndPlaybookWithOptions(request *DescribeDis
 	}
 
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.AlertUuid) {
+		body["AlertUuid"] = request.AlertUuid
+	}
+
 	if !dara.IsNil(request.CurrentPage) {
 		body["CurrentPage"] = request.CurrentPage
 	}
@@ -2898,7 +2910,7 @@ func (client *Client) DescribeDisposeAndPlaybookWithOptions(request *DescribeDis
 
 // Summary:
 //
-// Retrieves the list of entities and playbooks to be handled.
+// Retrieves the list of entities and playbooks that require remediation.
 //
 // @param request - DescribeDisposeAndPlaybookRequest
 //
@@ -4088,7 +4100,7 @@ func (client *Client) DescribeWafScope(request *DescribeWafScopeRequest) (_resul
 
 // Summary:
 //
-// Retrieves a list of alert allowlist rules.
+// Retrieves alert whitelist rules.
 //
 // @param request - DescribeWhiteRuleListRequest
 //
@@ -4160,7 +4172,7 @@ func (client *Client) DescribeWhiteRuleListWithOptions(request *DescribeWhiteRul
 
 // Summary:
 //
-// Retrieves a list of alert allowlist rules.
+// Retrieves alert whitelist rules.
 //
 // @param request - DescribeWhiteRuleListRequest
 //
@@ -4256,7 +4268,19 @@ func (client *Client) EnableAccessForCloudSiem(request *EnableAccessForCloudSiem
 
 // Summary:
 //
-// Enables resource directory authorization for threat analysis. This operation can be called only by a resource directory administrator.
+// Grants Resource Directory authorization to Threat Detection and Response. This operation must be called by the Resource Directory management account.
+//
+// Description:
+//
+// Call this operation to grant Resource Directory authorization to Threat Detection and Response. The management account of the Resource Directory must complete the following preparations:
+//
+// 1. Log on to the Resource Management console with the management account, activate Resource Directory, and create members or invite Alibaba Cloud accounts to join the Resource Directory.
+//
+// 2. Confirm that the account used to manage Threat Detection and Response has purchased the Cloud Threat Detection and Response (CTDR) service.
+//
+// 3. On the **Trusted Services*	- page of the Resource Directory, add the account as a delegated administrator for **Security Center - Threat Analysis**.
+//
+// After the preparations are complete, the Resource Directory management account can call this operation to grant the authorization. You can call DescribeServiceStatus to query whether the Resource Directory has granted authorization to Threat Detection and Response. If the current account is a member of the Resource Directory but has not been added as a delegated administrator, the call returns the error code Forbidden.UserDenied.RdAccount.
 //
 // @param request - EnableServiceForCloudSiemRequest
 //
@@ -4300,7 +4324,19 @@ func (client *Client) EnableServiceForCloudSiemWithOptions(request *EnableServic
 
 // Summary:
 //
-// Enables resource directory authorization for threat analysis. This operation can be called only by a resource directory administrator.
+// Grants Resource Directory authorization to Threat Detection and Response. This operation must be called by the Resource Directory management account.
+//
+// Description:
+//
+// Call this operation to grant Resource Directory authorization to Threat Detection and Response. The management account of the Resource Directory must complete the following preparations:
+//
+// 1. Log on to the Resource Management console with the management account, activate Resource Directory, and create members or invite Alibaba Cloud accounts to join the Resource Directory.
+//
+// 2. Confirm that the account used to manage Threat Detection and Response has purchased the Cloud Threat Detection and Response (CTDR) service.
+//
+// 3. On the **Trusted Services*	- page of the Resource Directory, add the account as a delegated administrator for **Security Center - Threat Analysis**.
+//
+// After the preparations are complete, the Resource Directory management account can call this operation to grant the authorization. You can call DescribeServiceStatus to query whether the Resource Directory has granted authorization to Threat Detection and Response. If the current account is a member of the Resource Directory but has not been added as a delegated administrator, the call returns the error code Forbidden.UserDenied.RdAccount.
 //
 // @param request - EnableServiceForCloudSiemRequest
 //
@@ -4392,7 +4428,7 @@ func (client *Client) GetCapacity(request *GetCapacityRequest) (_result *GetCapa
 //
 // Description:
 //
-// The input parameter JsonConfig is a complex JSON configuration. A utility class is provided to help with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+// The JsonConfig request parameter represents highly complex JSON configurations. To simplify this, we provide a supporting utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
 //
 // @param request - GetDataStorageRequest
 //
@@ -4448,7 +4484,7 @@ func (client *Client) GetDataStorageWithOptions(request *GetDataStorageRequest, 
 //
 // Description:
 //
-// The input parameter JsonConfig is a complex JSON configuration. A utility class is provided to help with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+// The JsonConfig request parameter represents highly complex JSON configurations. To simplify this, we provide a supporting utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
 //
 // @param request - GetDataStorageRequest
 //
@@ -4470,7 +4506,7 @@ func (client *Client) GetDataStorage(request *GetDataStorageRequest) (_result *G
 //
 // Description:
 //
-// The JsonConfig request parameter is a complex JSON configuration. A supporting utility class is provided with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+// The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
 //
 // @param request - GetEntitiyStatRequest
 //
@@ -4566,7 +4602,7 @@ func (client *Client) GetEntitiyStatWithOptions(request *GetEntitiyStatRequest, 
 //
 // Description:
 //
-// The JsonConfig request parameter is a complex JSON configuration. A supporting utility class is provided with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+// The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
 //
 // @param request - GetEntitiyStatRequest
 //
@@ -4585,6 +4621,10 @@ func (client *Client) GetEntitiyStat(request *GetEntitiyStatRequest) (_result *G
 // Summary:
 //
 // Retrieves the storage settings created by the Threat Analysis and Response product in your Simple Log Service (SLS). These settings include the storage duration and storage region.
+//
+// Description:
+//
+// 调用本接口前，需要已购买威胁分析与响应日志存储容量并开通服务。购买后威胁分析与响应会在您的日志服务中自动创建专属 Project（aliyun-cloudsiem-data-<阿里云账号ID>-<RegionID>）和专属 Logstore（cloud_siem），本接口用于获取该存储的存储天数（Ttl）和存储地域（Region）等设置。可调用 DescribeUserBuyStatus 查询当前账号的购买情况。
 //
 // @param request - GetStorageRequest
 //
@@ -4638,6 +4678,10 @@ func (client *Client) GetStorageWithOptions(request *GetStorageRequest, runtime 
 //
 // Retrieves the storage settings created by the Threat Analysis and Response product in your Simple Log Service (SLS). These settings include the storage duration and storage region.
 //
+// Description:
+//
+// 调用本接口前，需要已购买威胁分析与响应日志存储容量并开通服务。购买后威胁分析与响应会在您的日志服务中自动创建专属 Project（aliyun-cloudsiem-data-<阿里云账号ID>-<RegionID>）和专属 Logstore（cloud_siem），本接口用于获取该存储的存储天数（Ttl）和存储地域（Region）等设置。可调用 DescribeUserBuyStatus 查询当前账号的购买情况。
+//
 // @param request - GetStorageRequest
 //
 // @return GetStorageResponse
@@ -4654,15 +4698,19 @@ func (client *Client) GetStorage(request *GetStorageRequest) (_result *GetStorag
 
 // Summary:
 //
-// Queries the list of multi-cloud AccessKeyIds that are already bound.
+// Queries the list of bound multi-cloud AccessKey IDs.
 //
 // Description:
 //
-// Before calling this operation to view the list of bound multi-cloud AccessKeys, complete the following preparations:
+// Before you call this operation to query the list of bound multi-cloud AccessKeys, complete the following prerequisites:
 //
-// 1. Activate the Cloud Threat Detection and Response (CTDR) service in Security Center.
+// 1. Cloud Threat Detection and Response (CTDR) is activated.
 //
-// 2. Configure the SIEM AccessKey for threat detection and response.
+// 2. Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.
+//
+// 3. Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of third-party cloud providers such as Huawei Cloud and Tencent Cloud.
+//
+// 4. Call the BindAccount operation to bind the multi-cloud accounts corresponding to the preceding AccessKeys to CTDR. You can call the ListBindAccount operation to query the BindId of the binding record.
 //
 // @param request - ListAccountAccessIdRequest
 //
@@ -4718,15 +4766,19 @@ func (client *Client) ListAccountAccessIdWithOptions(request *ListAccountAccessI
 
 // Summary:
 //
-// Queries the list of multi-cloud AccessKeyIds that are already bound.
+// Queries the list of bound multi-cloud AccessKey IDs.
 //
 // Description:
 //
-// Before calling this operation to view the list of bound multi-cloud AccessKeys, complete the following preparations:
+// Before you call this operation to query the list of bound multi-cloud AccessKeys, complete the following prerequisites:
 //
-// 1. Activate the Cloud Threat Detection and Response (CTDR) service in Security Center.
+// 1. Cloud Threat Detection and Response (CTDR) is activated.
 //
-// 2. Configure the SIEM AccessKey for threat detection and response.
+// 2. Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.
+//
+// 3. Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of third-party cloud providers such as Huawei Cloud and Tencent Cloud.
+//
+// 4. Call the BindAccount operation to bind the multi-cloud accounts corresponding to the preceding AccessKeys to CTDR. You can call the ListBindAccount operation to query the BindId of the binding record.
 //
 // @param request - ListAccountAccessIdRequest
 //
@@ -4904,7 +4956,7 @@ func (client *Client) ListAllProds(request *ListAllProdsRequest) (_result *ListA
 
 // Summary:
 //
-// Retrieves a list of automated response rules.
+// Queries the list of automated response rules.
 //
 // @param request - ListAutomateResponseConfigsRequest
 //
@@ -4996,7 +5048,7 @@ func (client *Client) ListAutomateResponseConfigsWithOptions(request *ListAutoma
 
 // Summary:
 //
-// Retrieves a list of automated response rules.
+// Queries the list of automated response rules.
 //
 // @param request - ListAutomateResponseConfigsRequest
 //
@@ -5644,7 +5696,7 @@ func (client *Client) ListDataSourceTypes(request *ListDataSourceTypesRequest) (
 
 // Summary:
 //
-// Queries the products and logs integrated with Threat Analysis for the entire enterprise or regular members, along with the data delivery status of these logs.
+// Queries the products and logs connected to Threat Analysis for the entire enterprise or regular members, as well as the data delivery status of these logs.
 //
 // @param request - ListDeliveryRequest
 //
@@ -5696,7 +5748,7 @@ func (client *Client) ListDeliveryWithOptions(request *ListDeliveryRequest, runt
 
 // Summary:
 //
-// Queries the products and logs integrated with Threat Analysis for the entire enterprise or regular members, along with the data delivery status of these logs.
+// Queries the products and logs connected to Threat Analysis for the entire enterprise or regular members, as well as the data delivery status of these logs.
 //
 // @param request - ListDeliveryRequest
 //
@@ -5714,7 +5766,7 @@ func (client *Client) ListDelivery(request *ListDeliveryRequest) (_result *ListD
 
 // Summary:
 //
-// Queries the list of system-recommended response policies.
+// Retrieves the list of system-recommended response policies.
 //
 // @param tmpReq - ListDisposeStrategyRequest
 //
@@ -5870,7 +5922,7 @@ func (client *Client) ListDisposeStrategyWithOptions(tmpReq *ListDisposeStrategy
 
 // Summary:
 //
-// Queries the list of system-recommended response policies.
+// Retrieves the list of system-recommended response policies.
 //
 // @param request - ListDisposeStrategyRequest
 //
@@ -6326,13 +6378,17 @@ func (client *Client) ModifyBindAccount(request *ModifyBindAccountRequest) (_res
 //
 // Description:
 //
-// Before you call this operation to modify a data source, you must complete the following prerequisites in sequence:
+// Before calling this operation to update a data source, complete the following prerequisites in sequence:
 //
-// 1. Purchase the Cloud SIEM service.
+// 1. Purchase and activate Cloud Threat Detection and Response (CTDR).
 //
-// 2. Call the BindAccount operation to bind a third-party cloud account.
+// 2. Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.
 //
-// 3. Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId).
+// 3. Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of the third-party cloud provider.
+//
+// 4. Call the BindAccount operation to bind the third-party cloud account.
+//
+// 5. Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId), and then call this operation to update the data source.
 //
 // @param request - ModifyDataSourceRequest
 //
@@ -6408,13 +6464,17 @@ func (client *Client) ModifyDataSourceWithOptions(request *ModifyDataSourceReque
 //
 // Description:
 //
-// Before you call this operation to modify a data source, you must complete the following prerequisites in sequence:
+// Before calling this operation to update a data source, complete the following prerequisites in sequence:
 //
-// 1. Purchase the Cloud SIEM service.
+// 1. Purchase and activate Cloud Threat Detection and Response (CTDR).
 //
-// 2. Call the BindAccount operation to bind a third-party cloud account.
+// 2. Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.
 //
-// 3. Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId).
+// 3. Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of the third-party cloud provider.
+//
+// 4. Call the BindAccount operation to bind the third-party cloud account.
+//
+// 5. Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId), and then call this operation to update the data source.
 //
 // @param request - ModifyDataSourceRequest
 //
@@ -6840,7 +6900,7 @@ func (client *Client) PostCustomizeRule(request *PostCustomizeRuleRequest) (_res
 
 // Summary:
 //
-// Submits a custom rule for testing.
+// Submits a custom rule test.
 //
 // @param request - PostCustomizeRuleTestRequest
 //
@@ -6904,7 +6964,7 @@ func (client *Client) PostCustomizeRuleTestWithOptions(request *PostCustomizeRul
 
 // Summary:
 //
-// Submits a custom rule for testing.
+// Submits a custom rule test.
 //
 // @param request - PostCustomizeRuleTestRequest
 //
@@ -7586,7 +7646,7 @@ func (client *Client) UpdateAutomateResponseConfigStatus(request *UpdateAutomate
 
 // Summary:
 //
-// Adds or updates alert whitelist rules.
+// Adds or updates an alert whitelist rule.
 //
 // @param request - UpdateWhiteRuleListRequest
 //
@@ -7650,7 +7710,7 @@ func (client *Client) UpdateWhiteRuleListWithOptions(request *UpdateWhiteRuleLis
 
 // Summary:
 //
-// Adds or updates alert whitelist rules.
+// Adds or updates an alert whitelist rule.
 //
 // @param request - UpdateWhiteRuleListRequest
 //

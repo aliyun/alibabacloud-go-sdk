@@ -18,15 +18,15 @@ type iEnableServiceForCloudSiemResponseBody interface {
 type EnableServiceForCloudSiemResponseBody struct {
   // The return value. Valid values:
   // 
-  // - true: The service is enabled.
+  // - true: The authorization is granted.
   // 
-  // - false: The service failed to be enabled.
+  // - false: The authorization fails to be granted.
   // 
   // example:
   // 
   // true
   Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
-  // The request ID.
+  // The ID of the request.
   // 
   // example:
   // 

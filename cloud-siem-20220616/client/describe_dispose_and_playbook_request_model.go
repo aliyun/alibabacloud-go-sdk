@@ -9,6 +9,8 @@ type iDescribeDisposeAndPlaybookRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAlertUuid(v string) *DescribeDisposeAndPlaybookRequest
+	GetAlertUuid() *string
 	SetAvailableOnly(v bool) *DescribeDisposeAndPlaybookRequest
 	GetAvailableOnly() *bool
 	SetCurrentPage(v int32) *DescribeDisposeAndPlaybookRequest
@@ -32,7 +34,13 @@ type iDescribeDisposeAndPlaybookRequest interface {
 }
 
 type DescribeDisposeAndPlaybookRequest struct {
-	// Specifies whether to return only available playbooks.
+	// The alert ID.
+	//
+	// example:
+	//
+	// sas_71e24437d2797ce8fc59692905a4****
+	AlertUuid *string `json:"AlertUuid,omitempty" xml:"AlertUuid,omitempty"`
+	// Specifies whether to return only available remediation playbooks.
 	AvailableOnly *bool `json:"AvailableOnly,omitempty" xml:"AvailableOnly,omitempty"`
 	// The current page number. The value must be greater than or equal to 1.
 	//
@@ -52,19 +60,19 @@ type DescribeDisposeAndPlaybookRequest struct {
 	//
 	// ip
 	EntityType *string `json:"EntityType,omitempty" xml:"EntityType,omitempty"`
-	// The UUID of the entity.
+	// The entity UUID.
 	//
 	// example:
 	//
 	// 85ea4241-798f-4684-a876-65d4f0c3****
 	EntityUuid *string `json:"EntityUuid,omitempty" xml:"EntityUuid,omitempty"`
-	// The list of entity UUIDs. Separate multiple UUIDs with commas (,).
+	// The list of entity UUIDs. Separate multiple UUIDs with commas.
 	//
 	// example:
 	//
 	// 6c740667-80b2-476d-8924-2e706feb****,6c740667-80b2-476d-8924-2e706feb****
 	EntityUuidList *string `json:"EntityUuidList,omitempty" xml:"EntityUuidList,omitempty"`
-	// The UUID of the incident.
+	// The incident UUID.
 	//
 	// example:
 	//
@@ -76,7 +84,7 @@ type DescribeDisposeAndPlaybookRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center of Threat Analysis is located. You must select the region based on the location of your assets. Valid values:
 	//
 	// - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
 	//
@@ -86,7 +94,7 @@ type DescribeDisposeAndPlaybookRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the user whose view the administrator switches to.
+	// The ID of the user whose perspective the administrator switches to.
 	//
 	// example:
 	//
@@ -94,9 +102,9 @@ type DescribeDisposeAndPlaybookRequest struct {
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
 	// The view type. Valid values:
 	//
-	// - 0: Current Alibaba Cloud account view.
+	// - 0: The view of the current Alibaba Cloud account.
 	//
-	// - 1: View of all accounts in the enterprise.
+	// - 1: The view of all accounts in the enterprise.
 	//
 	// example:
 	//
@@ -110,6 +118,10 @@ func (s DescribeDisposeAndPlaybookRequest) String() string {
 
 func (s DescribeDisposeAndPlaybookRequest) GoString() string {
 	return s.String()
+}
+
+func (s *DescribeDisposeAndPlaybookRequest) GetAlertUuid() *string {
+	return s.AlertUuid
 }
 
 func (s *DescribeDisposeAndPlaybookRequest) GetAvailableOnly() *bool {
@@ -150,6 +162,11 @@ func (s *DescribeDisposeAndPlaybookRequest) GetRoleFor() *int64 {
 
 func (s *DescribeDisposeAndPlaybookRequest) GetRoleType() *int32 {
 	return s.RoleType
+}
+
+func (s *DescribeDisposeAndPlaybookRequest) SetAlertUuid(v string) *DescribeDisposeAndPlaybookRequest {
+	s.AlertUuid = &v
+	return s
 }
 
 func (s *DescribeDisposeAndPlaybookRequest) SetAvailableOnly(v bool) *DescribeDisposeAndPlaybookRequest {

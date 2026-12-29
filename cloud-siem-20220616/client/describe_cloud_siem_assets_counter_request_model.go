@@ -38,7 +38,7 @@ type DescribeCloudSiemAssetsCounterRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The UID of the member. An administrator can use this parameter to switch to the member\\"s view.
+	// The UID of the member. An administrator can use this parameter to switch to the member\"s view.
 	//
 	// example:
 	//

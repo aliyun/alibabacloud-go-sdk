@@ -30,33 +30,33 @@ type PostCustomizeRuleTestRequest struct {
 	//
 	// 123456789
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The region where the Data Management center of threat analysis is located. Select the region based on the region where your assets are located. Valid values:
+	// The region of the data management center for Threat Analysis. Select the region based on the region of your assets. Valid values:
 	//
-	// - cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).
+	// - cn-hangzhou: Assets are in the Chinese mainland and Hong Kong (China).
 	//
-	// - ap-southeast-1: Your assets are in regions outside China.
+	// - ap-southeast-1: Assets are outside the Chinese mainland.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The user ID of the member that the administrator wants to impersonate to view data.
+	// The ID of the user whose perspective the administrator switches to.
 	//
 	// example:
 	//
 	// 113091674488****
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
-	// The view type.
+	// The view type. Valid values:
 	//
-	// - 0: the view of the current Alibaba Cloud account.
+	// - 0: Current Alibaba Cloud account view.
 	//
-	// - 1: the view of all accounts in the enterprise.
+	// - 1: All accounts in the enterprise view.
 	//
 	// example:
 	//
 	// 1
 	RoleType *int32 `json:"RoleType,omitempty" xml:"RoleType,omitempty"`
-	// The simulated data for the test. This parameter is required only when TestType is set to simulate.
+	// The simulated test data. Specify this parameter only when the test type is simulate.
 	//
 	// example:
 	//
@@ -64,9 +64,9 @@ type PostCustomizeRuleTestRequest struct {
 	SimulatedData *string `json:"SimulatedData,omitempty" xml:"SimulatedData,omitempty"`
 	// The test type. Valid values:
 	//
-	// - simulate: tests the rule with simulated data
+	// - simulate: Impersonation data test.
 	//
-	// - business: tests the rule with business data
+	// - business: Business data test.
 	//
 	// example:
 	//

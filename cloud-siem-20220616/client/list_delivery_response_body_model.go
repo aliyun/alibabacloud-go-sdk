@@ -62,7 +62,7 @@ func (s *ListDeliveryResponseBody) Validate() error {
 }
 
 type ListDeliveryResponseBodyData struct {
-	// The URL for dashboard display on the log analysis page.
+	// The URL for dashboard display on the Log Analysis page.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type ListDeliveryResponseBodyData struct {
 	//
 	// true
 	DisplaySwitchOrNot *bool `json:"DisplaySwitchOrNot,omitempty" xml:"DisplaySwitchOrNot,omitempty"`
-	// The name of the Logstore on the user side of Threat Analysis. Format: cloud_siem.
+	// The name of the user-side Logstore for Threat Analysis. Format: cloud_siem.
 	//
 	// example:
 	//
@@ -88,13 +88,13 @@ type ListDeliveryResponseBodyData struct {
 	LogStoreName *string `json:"LogStoreName,omitempty" xml:"LogStoreName,omitempty"`
 	// The list of products.
 	ProductList []*ListDeliveryResponseBodyDataProductList `json:"ProductList,omitempty" xml:"ProductList,omitempty" type:"Repeated"`
-	// The name of the Log Service project on the user side of Threat Analysis. Format: aliyun-cloudsiem-data-${aliUid}-${region}.
+	// The name of the user-side Simple Log Service project for Threat Analysis. Format: aliyun-cloudsiem-data-${aliUid}-${region}.
 	//
 	// example:
 	//
 	// aliyun-cloudsiem-data-127608589417****-cn-shanghai
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The URL for query and analysis on the log analysis page.
+	// The URL for query and analysis on the Log Analysis page.
 	//
 	// example:
 	//
@@ -182,7 +182,7 @@ func (s *ListDeliveryResponseBodyData) Validate() error {
 type ListDeliveryResponseBodyDataProductList struct {
 	// The cloud services that do not have finer categories.
 	LogList []*ListDeliveryResponseBodyDataProductListLogList `json:"LogList,omitempty" xml:"LogList,omitempty" type:"Repeated"`
-	// The list of logs that have categories. For example, Security Center has groups such as host and network. The group information is the key, and the logs included in the group are the value.
+	// The list of logs that have categories. For example, Security Center has groups such as host and network. The group information is the key, and the logs contained in the group are the value.
 	//
 	// example:
 	//
@@ -336,7 +336,7 @@ type ListDeliveryResponseBodyDataProductListLogList struct {
 	//
 	// audit log
 	LogNameEn *string `json:"LogNameEn,omitempty" xml:"LogNameEn,omitempty"`
-	// The language code of the log, which is used to display multilingual names.
+	// The log language code used to display multilingual names.
 	//
 	// example:
 	//
@@ -344,9 +344,9 @@ type ListDeliveryResponseBodyDataProductListLogList struct {
 	LogNameKey *string `json:"LogNameKey,omitempty" xml:"LogNameKey,omitempty"`
 	// The log delivery status. Valid values:
 	//
-	// - true: Delivery is in progress.
+	// - true: Delivering.
 	//
-	// - false: Delivery is disabled.
+	// - false: Delivery disabled.
 	//
 	// example:
 	//

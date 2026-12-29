@@ -22,19 +22,19 @@ type iDescribeWhiteRuleListResponseBody interface {
 }
 
 type DescribeWhiteRuleListResponseBody struct {
-	// The status code of the request.
+	// The request status code.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data returned in the response.
+	// The response data.
 	//
 	// example:
 	//
-	// 123456
+	// {"PageInfo":{"CurrentPage":1,"PageSize":10,"TotalCount":0},"ResponseData":[]}
 	Data *DescribeWhiteRuleListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The message returned for the request.
+	// The response message.
 	//
 	// example:
 	//
@@ -48,9 +48,9 @@ type DescribeWhiteRuleListResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: successful
 	//
-	// - false: Failed.
+	// - false: failed
 	//
 	// example:
 	//
@@ -178,13 +178,13 @@ type DescribeWhiteRuleListResponseBodyDataPageInfo struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries returned per page.
+	// The number of records per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -238,7 +238,7 @@ type DescribeWhiteRuleListResponseBodyDataResponseData struct {
 	//
 	// Try SNMP weak password
 	AlertName *string `json:"AlertName,omitempty" xml:"AlertName,omitempty"`
-	// The identifier of the alert name.
+	// The alert name identifier.
 	//
 	// example:
 	//
@@ -256,7 +256,7 @@ type DescribeWhiteRuleListResponseBodyDataResponseData struct {
 	//
 	// scan
 	AlertTypeId *string `json:"AlertTypeId,omitempty" xml:"AlertTypeId,omitempty"`
-	// The UUID of the alert.
+	// The alert UUID.
 	//
 	// example:
 	//
@@ -272,15 +272,15 @@ type DescribeWhiteRuleListResponseBodyDataResponseData struct {
 	//
 	// example:
 	//
-	// [{"conditions":[{"isNot":false,"itemId":0,"left":{"value":"host_uuid.host_name"},"operator":"containsString","right":{"value":"Cloud-MCH"}}]}]
+	// {"Logic":"1","Conditions":[{"ItemId":1,"Operator":"=","IsNot":false,"Left":{"Value":"ip","IsVar":true},"Right":{"Value":"192.0.2.1","IsVar":false,"Type":"String"}}]}
 	Expression *DescribeWhiteRuleListResponseBodyDataResponseDataExpression `json:"Expression,omitempty" xml:"Expression,omitempty" type:"Struct"`
-	// The time when the rule was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2021-01-06 16:37:29
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The time when the rule was updated.
+	// The update time.
 	//
 	// example:
 	//
@@ -300,9 +300,9 @@ type DescribeWhiteRuleListResponseBodyDataResponseData struct {
 	IncidentUuid *string `json:"IncidentUuid,omitempty" xml:"IncidentUuid,omitempty"`
 	// The enabled status of the rule. Valid values:
 	//
-	// - 1: Enabled.
+	// - 1: enabled
 	//
-	// - 0: Disabled.
+	// - 0: disabled
 	//
 	// example:
 	//
@@ -503,9 +503,9 @@ func (s *DescribeWhiteRuleListResponseBodyDataResponseDataExpression) Validate()
 type DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditions struct {
 	// Specifies whether to negate the result. Valid values:
 	//
-	// - true: Negated.
+	// - true: negated
 	//
-	// - false: Not negated.
+	// - false: not negated
 	//
 	// example:
 	//
@@ -519,19 +519,19 @@ type DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditions struc
 	ItemId *int32 `json:"ItemId,omitempty" xml:"ItemId,omitempty"`
 	// The left value of the condition.
 	Left *DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditionsLeft `json:"Left,omitempty" xml:"Left,omitempty" type:"Struct"`
-	// The aggregation method for dispatch rule conditions. Valid values:
+	// The operator for the dispatch rule conditions. Valid values:
 	//
-	// - `=`: Equal to.
+	// - `=`: equal to
 	//
-	// - `<>`: Not equal to.
+	// - `<>`: not equal to
 	//
-	// - `in`: Included in.
+	// - `in`: contains
 	//
-	// - `not in`: Not included in.
+	// - `not in`: does not contain
 	//
-	// - `REGEXP`: Matches the regular expression.
+	// - `REGEXP`: matches the regular expression
 	//
-	// - `NOT REGEXP`: Does not match the regular expression.
+	// - `NOT REGEXP`: does not match the regular expression
 	//
 	// example:
 	//
@@ -611,31 +611,31 @@ func (s *DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditions) 
 type DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditionsLeft struct {
 	// Specifies whether the left value is a variable. Valid values:
 	//
-	// - true: Variable.
+	// - true: variable
 	//
-	// - false: Constant.
+	// - false: constant
 	//
 	// example:
 	//
 	// true
 	IsVar *bool `json:"IsVar,omitempty" xml:"IsVar,omitempty"`
-	// The remark.
+	// The remarks.
 	//
 	// example:
 	//
 	// length
 	Modifier *string `json:"Modifier,omitempty" xml:"Modifier,omitempty"`
-	// The key-value pair for the remark.
+	// The key-value pairs of the remarks.
 	//
 	// example:
 	//
-	// {"key":"{\\"tage\\":\\"description\\"}"}
+	// {"key":"{\"tage\":\"description\"}"}
 	ModifierParam map[string]interface{} `json:"ModifierParam,omitempty" xml:"ModifierParam,omitempty"`
 	// Specifies whether the left value is a constant. Valid values:
 	//
-	// - true: Yes.
+	// - true: yes
 	//
-	// - false: No.
+	// - false: no
 	//
 	// example:
 	//
@@ -709,25 +709,25 @@ func (s *DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditionsLe
 type DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditionsRight struct {
 	// Specifies whether the right value is a constant or a runtime variable that obtains its value from the runtime context. Valid values:
 	//
-	// - true: Runtime variable.
+	// - true: runtime variable
 	//
-	// - false: Constant.
+	// - false: constant
 	//
 	// example:
 	//
 	// false
 	IsVar *bool `json:"IsVar,omitempty" xml:"IsVar,omitempty"`
-	// The remark.
+	// The remarks.
 	//
 	// example:
 	//
 	// length
 	Modifier *string `json:"Modifier,omitempty" xml:"Modifier,omitempty"`
-	// The key-value pair for the remark.
+	// The key-value pairs of the remarks.
 	//
 	// example:
 	//
-	// {"key":"{\\"tage\\":\\"description\\"}"}
+	// {"key":"{\"tage\":\"description\"}"}
 	ModifierParam map[string]interface{} `json:"ModifierParam,omitempty" xml:"ModifierParam,omitempty"`
 	// The data type.
 	//

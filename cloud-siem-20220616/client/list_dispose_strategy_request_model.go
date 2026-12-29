@@ -67,8 +67,12 @@ type iListDisposeStrategyRequest interface {
 
 type ListDisposeStrategyRequest struct {
 	// The UUID of the alert.
+	//
+	// example:
+	//
+	// sas_71e24437d2797ce8fc59692905a4****
 	AlertUuid *string `json:"AlertUuid,omitempty" xml:"AlertUuid,omitempty"`
-	// The number of the current page. The value must be greater than or equal to 1.
+	// The page number of the current page. The value must be greater than or equal to 1.
 	//
 	// This parameter is required.
 	//
@@ -76,11 +80,11 @@ type ListDisposeStrategyRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The status of the policy. Valid values:
+	// The policy status. Valid values:
 	//
-	// - 0: invalid
+	// - 0: Invalid.
 	//
-	// - 1: valid
+	// - 1: Valid.
 	//
 	// example:
 	//
@@ -94,19 +98,19 @@ type ListDisposeStrategyRequest struct {
 	//
 	// 1577808000000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The identity value of the entity. You can use this parameter to perform a fuzzy search for response entities.
+	// The identity value of the entity. You can perform a fuzzy search for the entity to be handled.
 	//
 	// example:
 	//
 	// test22.php
 	EntityIdentity *string `json:"EntityIdentity,omitempty" xml:"EntityIdentity,omitempty"`
-	// The type of the entity. Valid values:
+	// The entity type. Valid values:
 	//
-	// - ip: IP address
+	// - ip: IP address.
 	//
-	// - process: process
+	// - process: Process.
 	//
-	// - file: file
+	// - file: File.
 	//
 	// example:
 	//
@@ -120,7 +124,7 @@ type ListDisposeStrategyRequest struct {
 	//
 	// Incident
 	GroupBy *string `json:"GroupBy,omitempty" xml:"GroupBy,omitempty"`
-	// The grouping key value.
+	// The grouping key.
 	//
 	// example:
 	//
@@ -133,26 +137,34 @@ type ListDisposeStrategyRequest struct {
 	// 49670d3bbf7aa9556a2fff3dbaa9****
 	IncidentUuid *string `json:"IncidentUuid,omitempty" xml:"IncidentUuid,omitempty"`
 	// The maximum number of records to return in a single query.
+	//
+	// example:
+	//
+	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token used to query the next page.
+	// The pagination token for the next page.
+	//
+	// example:
+	//
+	// AAAAAGrq****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The sort order. Valid values:
 	//
-	// - desc: descending order
+	// - desc: Descending order.
 	//
-	// - asc: ascending order
+	// - asc: Ascending order.
 	//
 	// example:
 	//
 	// desc
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The field used for sorting. Valid values:
+	// The sort field. Valid values:
 	//
-	// - GmtModified: sort by update time
+	// - GmtModified: Sort by update time.
 	//
-	// - GmtCreate: sort by creation time
+	// - GmtCreate: Sort by creation time.
 	//
-	// - FinishTime: sort by policy end time
+	// - FinishTime: Sort by policy end time.
 	//
 	// example:
 	//
@@ -172,17 +184,17 @@ type ListDisposeStrategyRequest struct {
 	//
 	// WafBlockIP
 	PlaybookName *string `json:"PlaybookName,omitempty" xml:"PlaybookName,omitempty"`
-	// The type of the playbook. Valid values:
+	// The playbook type. Valid values:
 	//
-	// - system: manual response
+	// - system: Manual response.
 	//
-	// - custom: event-triggered playbook
+	// - custom: Event-triggered playbook.
 	//
-	// - custom_alert: alert-triggered playbook
+	// - custom_alert: Alert-triggered playbook.
 	//
-	// - soar-manual: manually run playbook
+	// - soar-manual: Manually run playbook.
 	//
-	// - soar-mdr: MDR-run playbook
+	// - soar-mdr: MDR-run playbook.
 	//
 	// example:
 	//
@@ -200,29 +212,33 @@ type ListDisposeStrategyRequest struct {
 	//
 	// Group
 	QueryMode *string `json:"QueryMode,omitempty" xml:"QueryMode,omitempty"`
-	// The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. You must select the region of the management center based on the region where your assets reside. Valid values:
+	// The region where the data management center of Threat Analysis and Response is located. You must select the region of the management center based on the region where your assets are located. Valid values:
 	//
-	// - cn-hangzhou: assets reside in the Chinese mainland and Hong Kong (China)
+	// - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
 	//
-	// - ap-southeast-1: assets reside in regions outside China
+	// - ap-southeast-1: Assets are located outside the Chinese mainland.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The ID of the response rule.
+	//
+	// example:
+	//
+	// 709276
 	ResponseRuleId *string `json:"ResponseRuleId,omitempty" xml:"ResponseRuleId,omitempty"`
-	// The Alibaba Cloud account ID of the member whose perspective the administrator switches to.
+	// The Alibaba Cloud account ID of the member whose view the administrator switches to.
 	//
 	// example:
 	//
 	// 113091674488****
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
-	// The type of the view. Valid values:
+	// The view type. Valid values:
 	//
-	// - 0: view of the current Alibaba Cloud account
+	// - 0: Current Alibaba Cloud account view.
 	//
-	// - 1: view of all accounts in the enterprise
+	// - 1: View of all accounts in the enterprise.
 	//
 	// example:
 	//
@@ -249,6 +265,10 @@ type ListDisposeStrategyRequest struct {
 	// 200
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The ID of the response policy.
+	//
+	// example:
+	//
+	// 577bbf90-a770-44a7-8154-586aa2d3****
 	StrategyId *string `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
 }
 

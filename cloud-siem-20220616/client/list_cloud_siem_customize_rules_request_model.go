@@ -106,7 +106,7 @@ type ListCloudSiemCustomizeRulesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The user ID that is used to switch the administrator\\"s view to the view of a member.
+	// The user ID that is used to switch the administrator\"s view to the view of a member.
 	//
 	// example:
 	//

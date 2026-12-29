@@ -250,7 +250,7 @@ type ListCloudSiemCustomizeRulesResponseBodyDataResponseData struct {
 	//
 	// 127608589417****
 	Aliuid *int64 `json:"Aliuid,omitempty" xml:"Aliuid,omitempty"`
-	// The ATT\\&CK attack technique.
+	// The ATT\&CK attack technique.
 	//
 	// example:
 	//

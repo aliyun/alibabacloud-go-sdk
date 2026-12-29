@@ -264,11 +264,11 @@ type DescribeAlertsWithEventResponseBodyDataResponseData struct {
 	AlertInfoList []*DescribeAlertsWithEventResponseBodyDataResponseDataAlertInfoList `json:"AlertInfoList,omitempty" xml:"AlertInfoList,omitempty" type:"Repeated"`
 	// The threat level. Valid values:
 	//
-	// - serious: High.
+	// - serious: High risk.
 	//
-	// - suspicious: Medium.
+	// - suspicious: Medium risk.
 	//
-	// - remind: Low.
+	// - remind: Low risk.
 	//
 	// example:
 	//
@@ -304,7 +304,7 @@ type DescribeAlertsWithEventResponseBodyDataResponseData struct {
 	//
 	// waf
 	AlertSrcProdModule *string `json:"AlertSrcProdModule,omitempty" xml:"AlertSrcProdModule,omitempty"`
-	// The alert status. Valid values: 0: Pending; 1: Processed; 2: Processing; 3: Whitelisted, false positive, or rejected; 999: Unknown.
+	// The alert status. Valid values: 0: pending; 1: handled; 2: processing; 3: whitelisted, false positive, or rejected; 999: unknown.
 	//
 	// example:
 	//
@@ -410,19 +410,19 @@ type DescribeAlertsWithEventResponseBodyDataResponseData struct {
 	//
 	// [{&quot;entity_user_id&quot;:&quot;198921674491****&quot;,&quot;entity_account_id&quot;:&quot;N/A&quot;,&quot;entity_uuid&quot;:&quot;6245f979d5dd9ef8dd19bdc72228****&quot;,&quot;entity_type&quot;:&quot;host&quot;,&quot;entity_name&quot;:&quot;zhh-test-20240409&quot;,&quot;is_comprised&quot;:&quot;1&quot;,&quot;os_type&quot;:&quot;linux&quot;,&quot;entity_id&quot;:&quot;a88f44dd-b8d4-4ded-831c-77a4835****&quot;,&quot;host_uuid&quot;:&quot;a88f44dd-b8d4-4ded-831c-77a4835****&quot;,&quot;host_name&quot;:&quot;zhh-test-2024****&quot;}]
 	EntityList *string `json:"EntityList,omitempty" xml:"EntityList,omitempty"`
-	// The extended alert information.
+	// The extended information of the alert.
 	//
 	// example:
 	//
 	// {"main_user_id": "165295629792****";"log_uuid_count": "99****"}
 	ExtendContent *string `json:"ExtendContent,omitempty" xml:"ExtendContent,omitempty"`
-	// The time when the alert was created.
+	// The time when the alert was recorded.
 	//
 	// example:
 	//
 	// 2021-01-06 16:37:29
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The time when the alert was last updated.
+	// The last update time of the alert.
 	//
 	// example:
 	//
@@ -444,7 +444,7 @@ type DescribeAlertsWithEventResponseBodyDataResponseData struct {
 	//
 	// example:
 	//
-	// {"agent_attack_confidence": 90, "agent_judgement_category": "false_positive", "reason": "The command line contains \\"mediacenter\\" which is a normal startup behavior of Lark (Feishu) client, and the process path is in the standard user installation directory.", "start_time": 1774929064, "end_time": 1774929071}
+	// {"agent_attack_confidence": 90, "agent_judgement_category": "false_positive", "reason": "The command line contains \"mediacenter\" which is a normal startup behavior of Lark (Feishu) client, and the process path is in the standard user installation directory.", "start_time": 1774929064, "end_time": 1774929071}
 	InvestigationReport *string `json:"InvestigationReport,omitempty" xml:"InvestigationReport,omitempty"`
 	// Indicates whether the threat is blocked. Valid values:
 	//
@@ -456,7 +456,7 @@ type DescribeAlertsWithEventResponseBodyDataResponseData struct {
 	//
 	// 1
 	IsDefend *string `json:"IsDefend,omitempty" xml:"IsDefend,omitempty"`
-	// The time when the alert was recorded. The format is YYYY-MM-DD HH:mm:ss.
+	// The time when the alert was logged. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -468,7 +468,7 @@ type DescribeAlertsWithEventResponseBodyDataResponseData struct {
 	//
 	// cfw_d12e285a-a042-4d7e-be89-f8a795ef****
 	LogUuid *string `json:"LogUuid,omitempty" xml:"LogUuid,omitempty"`
-	// The ID of the SIEM primary account associated with the alert.
+	// The ID of the main account associated with the alert in SIEM.
 	//
 	// example:
 	//
@@ -900,7 +900,7 @@ func (s *DescribeAlertsWithEventResponseBodyDataResponseData) Validate() error {
 }
 
 type DescribeAlertsWithEventResponseBodyDataResponseDataAlertInfoList struct {
-	// The key of the alert detail property.
+	// The key of the alert detail attribute.
 	//
 	// example:
 	//
