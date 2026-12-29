@@ -163,7 +163,7 @@ type GetMediaResponseBodyMediaInfoFileInfoList struct {
 	AudioStreamInfoList []*GetMediaResponseBodyMediaInfoFileInfoListAudioStreamInfoList `json:"AudioStreamInfoList,omitempty" xml:"AudioStreamInfoList,omitempty" type:"Repeated"`
 	// The basic information of the file, including the duration and size.
 	FileBasicInfo *GetMediaResponseBodyMediaInfoFileInfoListFileBasicInfo `json:"FileBasicInfo,omitempty" xml:"FileBasicInfo,omitempty" type:"Struct"`
-	// The subtitle stream information. A media asset may have multiple subtitle streams.
+	// The subtitle stream information. A media asset may contain multiple subtitle streams.
 	SubtitleStreamInfoList []*GetMediaResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList `json:"SubtitleStreamInfoList,omitempty" xml:"SubtitleStreamInfoList,omitempty" type:"Repeated"`
 	// The video stream information. A media asset may contain multiple video streams.
 	VideoStreamInfoList []*GetMediaResponseBodyMediaInfoFileInfoListVideoStreamInfoList `json:"VideoStreamInfoList,omitempty" xml:"VideoStreamInfoList,omitempty" type:"Repeated"`
@@ -268,13 +268,13 @@ type GetMediaResponseBodyMediaInfoFileInfoListAudioStreamInfoList struct {
 	//
 	// 2
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// The long name of the codec.
+	// The long name of the codec format.
 	//
 	// example:
 	//
 	// AAC (Advanced Audio Coding)
 	CodecLongName *string `json:"CodecLongName,omitempty" xml:"CodecLongName,omitempty"`
-	// The short name of the codec.
+	// The short name of the codec format.
 	//
 	// example:
 	//
@@ -595,7 +595,7 @@ type GetMediaResponseBodyMediaInfoFileInfoListFileBasicInfo struct {
 	//
 	// 540
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The time when the file was modified.
+	// The time when the file was last modified.
 	//
 	// example:
 	//
@@ -745,13 +745,13 @@ func (s *GetMediaResponseBodyMediaInfoFileInfoListFileBasicInfo) Validate() erro
 }
 
 type GetMediaResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList struct {
-	// The long name of the codec.
+	// The long name of the codec format.
 	//
 	// example:
 	//
 	// SubRip Text
 	CodecLongName *string `json:"CodecLongName,omitempty" xml:"CodecLongName,omitempty"`
-	// The short name of the codec.
+	// The short name of the codec format.
 	//
 	// example:
 	//
@@ -922,13 +922,13 @@ type GetMediaResponseBodyMediaInfoFileInfoListVideoStreamInfoList struct {
 	//
 	// 20
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The long name of the codec.
+	// The long name of the codec format.
 	//
 	// example:
 	//
 	// H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
 	CodecLongName *string `json:"CodecLongName,omitempty" xml:"CodecLongName,omitempty"`
-	// The short name of the codec.
+	// The short name of the codec format.
 	//
 	// example:
 	//
@@ -982,7 +982,7 @@ type GetMediaResponseBodyMediaInfoFileInfoListVideoStreamInfoList struct {
 	//
 	// 540
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The video stream index.
+	// The index of the video stream.
 	//
 	// example:
 	//
@@ -1303,7 +1303,7 @@ type GetMediaResponseBodyMediaInfoMediaBasicInfo struct {
 	//
 	// Sample category
 	CategoryName *string `json:"CategoryName,omitempty" xml:"CategoryName,omitempty"`
-	// The cover URL. This is a URL with an authenticated access address.
+	// The cover URL, which includes the authentication access address.
 	//
 	// example:
 	//
@@ -1315,7 +1315,7 @@ type GetMediaResponseBodyMediaInfoMediaBasicInfo struct {
 	//
 	// 2020-12-26T04:11:08Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The description. This corresponds to the request parameter value of the media asset registration API.
+	// The description, which is the request parameter value for registering a media asset.
 	//
 	// example:
 	//
@@ -1327,7 +1327,7 @@ type GetMediaResponseBodyMediaInfoMediaBasicInfo struct {
 	//
 	// 1586676
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The publicly accessible HTTP URL, which is the request parameter value for the media asset registration API.
+	// The publicly accessible HTTP URL, which is the request parameter value for registering a media asset.
 	//
 	// example:
 	//
@@ -1339,24 +1339,30 @@ type GetMediaResponseBodyMediaInfoMediaBasicInfo struct {
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The tags. Separate multiple tags with commas. This corresponds to the request parameter value of the media asset registration API.
+	// The tags, separated by commas. This is the request parameter value for registering a media asset.
 	//
 	// example:
 	//
 	// pitaya,prd-wuxi,248
 	MediaTags *string `json:"MediaTags,omitempty" xml:"MediaTags,omitempty"`
-	// The media type of the media asset. Valid values: image, audio, and video.
+	// The media type of the media asset, such as image, audio, or video.
 	//
 	// example:
 	//
 	// image
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// The time when the media asset was modified.
+	// The time when the media asset was last modified.
 	//
 	// example:
 	//
 	// 2020-12-26T04:11:08Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
+	// The custom unique identifier.
+	//
+	// example:
+	//
+	// md435****36754
+	ReferenceId *string `json:"ReferenceId,omitempty" xml:"ReferenceId,omitempty"`
 	// The snapshots.
 	//
 	// example:
@@ -1381,7 +1387,7 @@ type GetMediaResponseBodyMediaInfoMediaBasicInfo struct {
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The title. This corresponds to the request parameter value of the media asset registration API.
+	// The title, which is the request parameter value for registering a media asset.
 	//
 	// example:
 	//
@@ -1393,7 +1399,7 @@ type GetMediaResponseBodyMediaInfoMediaBasicInfo struct {
 	//
 	// general
 	UploadSource *string `json:"UploadSource,omitempty" xml:"UploadSource,omitempty"`
-	// The custom user data. This corresponds to the request parameter value of the media asset registration API.
+	// The custom user data, which is the request parameter value for registering a media asset.
 	//
 	// example:
 	//
@@ -1455,6 +1461,10 @@ func (s *GetMediaResponseBodyMediaInfoMediaBasicInfo) GetMediaType() *string {
 
 func (s *GetMediaResponseBodyMediaInfoMediaBasicInfo) GetModifiedTime() *string {
 	return s.ModifiedTime
+}
+
+func (s *GetMediaResponseBodyMediaInfoMediaBasicInfo) GetReferenceId() *string {
+	return s.ReferenceId
 }
 
 func (s *GetMediaResponseBodyMediaInfoMediaBasicInfo) GetSnapshots() *string {
@@ -1545,6 +1555,11 @@ func (s *GetMediaResponseBodyMediaInfoMediaBasicInfo) SetModifiedTime(v string) 
 	return s
 }
 
+func (s *GetMediaResponseBodyMediaInfoMediaBasicInfo) SetReferenceId(v string) *GetMediaResponseBodyMediaInfoMediaBasicInfo {
+	s.ReferenceId = &v
+	return s
+}
+
 func (s *GetMediaResponseBodyMediaInfoMediaBasicInfo) SetSnapshots(v string) *GetMediaResponseBodyMediaInfoMediaBasicInfo {
 	s.Snapshots = &v
 	return s
@@ -1628,7 +1643,7 @@ type GetMediaResponseBodyMediaInfoMediaDynamicInfoDynamicMetaData struct {
 	//
 	// 4614131
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The type. This parameter is currently unavailable.
+	// The type. This field is currently unused.
 	//
 	// example:
 	//

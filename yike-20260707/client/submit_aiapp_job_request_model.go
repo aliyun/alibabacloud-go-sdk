@@ -34,7 +34,7 @@ type SubmitAIAppJobRequest struct {
 	//
 	// 6414082205852633601002
 	AppVersion *string `json:"AppVersion,omitempty" xml:"AppVersion,omitempty"`
-	// Ensures the idempotence of the request. You can generate the value on the client side and ensure that it is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
+	// Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
 	//
 	// example:
 	//

@@ -33,6 +33,8 @@ type iImportMediaRequest interface {
 	GetOverwrite() *bool
 	SetProjectId(v string) *ImportMediaRequest
 	GetProjectId() *string
+	SetReferenceId(v string) *ImportMediaRequest
+	GetReferenceId() *string
 	SetRegisterConfig(v string) *ImportMediaRequest
 	GetRegisterConfig() *string
 	SetTitle(v string) *ImportMediaRequest
@@ -80,7 +82,7 @@ type ImportMediaRequest struct {
 	//
 	// urn:cruise:mock-saml-idp
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The source of the media asset. Set this parameter to url.
+	// The source of the media asset. Set the value to url.
 	//
 	// example:
 	//
@@ -116,6 +118,12 @@ type ImportMediaRequest struct {
 	//
 	// pd_123456
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+	// The user-defined unique identifier.
+	//
+	// example:
+	//
+	// md435****36754
+	ReferenceId *string `json:"ReferenceId,omitempty" xml:"ReferenceId,omitempty"`
 	// The configuration for registering the media asset.
 	//
 	// example:
@@ -198,6 +206,10 @@ func (s *ImportMediaRequest) GetProjectId() *string {
 	return s.ProjectId
 }
 
+func (s *ImportMediaRequest) GetReferenceId() *string {
+	return s.ReferenceId
+}
+
 func (s *ImportMediaRequest) GetRegisterConfig() *string {
 	return s.RegisterConfig
 }
@@ -271,6 +283,11 @@ func (s *ImportMediaRequest) SetOverwrite(v bool) *ImportMediaRequest {
 
 func (s *ImportMediaRequest) SetProjectId(v string) *ImportMediaRequest {
 	s.ProjectId = &v
+	return s
+}
+
+func (s *ImportMediaRequest) SetReferenceId(v string) *ImportMediaRequest {
+	s.ReferenceId = &v
 	return s
 }
 

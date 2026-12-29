@@ -68,17 +68,23 @@ type GetImageGenerationJobResponseBodyImageGenerationJob struct {
 	//
 	// 16:9
 	AspectRatio *string `json:"AspectRatio,omitempty" xml:"AspectRatio,omitempty"`
-	// The error message. The value is a string. This field is returned when the job status is Failed.
+	// The error message. The value is a string and is returned when the job status is Failed.
 	//
 	// example:
 	//
 	// Input file not found.
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
+	// The extended response fields.
+	//
+	// example:
+	//
+	// {\"ErrorCode\":\"InvalidParameter\",\"ErrorMessage\":\"media[1]: model error \"
+	ExtendData *string `json:"ExtendData,omitempty" xml:"ExtendData,omitempty"`
 	// The job input.
 	//
 	// example:
 	//
-	// {"Prompt":"Image 1 is on the basketball court, performing a slam dunk using Image 2"}
+	// {"Prompt":"Image 1 is on the basketball court, performing a slam dunk with Image 2"}
 	Input *string `json:"Input,omitempty" xml:"Input,omitempty"`
 	// The job ID.
 	//
@@ -86,7 +92,7 @@ type GetImageGenerationJobResponseBodyImageGenerationJob struct {
 	//
 	// ag_68ca759b4903b255*******
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The job feature configurations. No configuration is required at this time.
+	// The job feature configurations. No configuration is required.
 	//
 	// example:
 	//
@@ -138,9 +144,9 @@ type GetImageGenerationJobResponseBodyImageGenerationJob struct {
 	//
 	// - Created: The job is created.
 	//
-	// - Queuing: The job is queuing.
+	// - Queuing: The job is queued.
 	//
-	// - Executing: The job is executing.
+	// - Executing: The job is being executed.
 	//
 	// - Finished: The job succeeded.
 	//
@@ -172,6 +178,10 @@ func (s *GetImageGenerationJobResponseBodyImageGenerationJob) GetAspectRatio() *
 
 func (s *GetImageGenerationJobResponseBodyImageGenerationJob) GetErrorMessage() *string {
 	return s.ErrorMessage
+}
+
+func (s *GetImageGenerationJobResponseBodyImageGenerationJob) GetExtendData() *string {
+	return s.ExtendData
 }
 
 func (s *GetImageGenerationJobResponseBodyImageGenerationJob) GetInput() *string {
@@ -225,6 +235,11 @@ func (s *GetImageGenerationJobResponseBodyImageGenerationJob) SetAspectRatio(v s
 
 func (s *GetImageGenerationJobResponseBodyImageGenerationJob) SetErrorMessage(v string) *GetImageGenerationJobResponseBodyImageGenerationJob {
 	s.ErrorMessage = &v
+	return s
+}
+
+func (s *GetImageGenerationJobResponseBodyImageGenerationJob) SetExtendData(v string) *GetImageGenerationJobResponseBodyImageGenerationJob {
+	s.ExtendData = &v
 	return s
 }
 

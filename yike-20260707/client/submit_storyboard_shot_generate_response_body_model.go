@@ -87,13 +87,13 @@ func (s *SubmitStoryboardShotGenerateResponseBody) Validate() error {
 }
 
 type SubmitStoryboardShotGenerateResponseBodyArtifacts struct {
-	// The asset ID. This is the media asset ID obtained after registration.
+	// The asset ID, which is the media asset ID obtained after registration.
 	//
 	// example:
 	//
 	// xxxx77i16crgqtn96ip914bmixxxx
 	AssetId *string `json:"AssetId,omitempty" xml:"AssetId,omitempty"`
-	// The asset name. The name must remain consistent for the same asset across calls.
+	// The asset name. The name of the same asset must remain consistent across consecutive calls.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iSubmitStoryboardMaterialGenerateResponseBody interface {
 }
 
 type SubmitStoryboardMaterialGenerateResponseBody struct {
-	// The list of assets.
+	// The list of artifacts.
 	//
 	// example:
 	//
@@ -91,25 +91,25 @@ func (s *SubmitStoryboardMaterialGenerateResponseBody) Validate() error {
 }
 
 type SubmitStoryboardMaterialGenerateResponseBodyArtifacts struct {
-	// The asset ID, which is the media asset ID obtained after registration.
+	// The artifact ID, which is the media asset ID obtained after registration.
 	//
 	// example:
 	//
 	// xxxx77i16crgqtn96ip914bmixxxx
 	AssetId *string `json:"AssetId,omitempty" xml:"AssetId,omitempty"`
-	// The asset name. The name of the same asset must remain consistent across calls.
+	// The artifact name. The name of the same artifact must remain consistent across consecutive calls.
 	//
 	// example:
 	//
 	// test_00x
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The asset status. Valid values: generating, completed, and failed.
+	// The artifact status. Valid values: generating, completed, failed.
 	//
 	// example:
 	//
 	// generating
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The asset type. Valid values: image, audio, video, document, mainBody, and editing.
+	// The asset type. Valid values: image, audio, video, document, mainBody, editing.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type GetVideoGenerationJobResponseBody struct {
 	//
 	// ****63E8B7C7-4812-46AD-0FA56029AC86****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The video generation task.
+	// The video generation job.
 	VideoGenerationJob *GetVideoGenerationJobResponseBodyVideoGenerationJob `json:"VideoGenerationJob,omitempty" xml:"VideoGenerationJob,omitempty" type:"Struct"`
 }
 
@@ -68,23 +68,29 @@ type GetVideoGenerationJobResponseBodyVideoGenerationJob struct {
 	//
 	// 16:9
 	AspectRatio *string `json:"AspectRatio,omitempty" xml:"AspectRatio,omitempty"`
-	// The video duration. Unit: seconds.
+	// The video duration, in seconds.
 	//
 	// example:
 	//
 	// 5
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The error message. The value is a string and is returned when the task status is Failed.
+	// The error message. This field is of the String type and is returned when the job status is Failed.
 	//
 	// example:
 	//
 	// Input file not found.
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The task input.
+	// The extended response fields.
 	//
 	// example:
 	//
-	// {"Prompt":"Image 1 is on the basketball court, performing a slam dunk using Image 2","Medias":[{"Type":"image","Url":"https://xxx/xxx.jpg"},{"Type":"image","Url":"https://xxx/xxx.jpg"}]}
+	// {\"ErrorCode\":\"InvalidParameter\",\"ErrorMessage\":\"media[1]: Audio duration must be 2 to 45 seconds\"
+	ExtendData *string `json:"ExtendData,omitempty" xml:"ExtendData,omitempty"`
+	// The job input.
+	//
+	// example:
+	//
+	// {"Prompt":"Image 1 is on the basketball court, performing a slam dunk with Image 2","Medias":[{"Type":"image","Url":"https://xxx/xxx.jpg"},{"Type":"image","Url":"https://xxx/xxx.jpg"}]}
 	Input *string `json:"Input,omitempty" xml:"Input,omitempty"`
 	// The job ID.
 	//
@@ -92,7 +98,7 @@ type GetVideoGenerationJobResponseBodyVideoGenerationJob struct {
 	//
 	// ag_68ca759b4903b255*******
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The task feature configuration. Currently, no configuration is required.
+	// The job feature configuration. No configuration is required at this time.
 	//
 	// example:
 	//
@@ -116,9 +122,9 @@ type GetVideoGenerationJobResponseBodyVideoGenerationJob struct {
 	//
 	// 1
 	N *int32 `json:"N,omitempty" xml:"N,omitempty"`
-	// The generation result. The value is a JSON string that contains the following fields:
+	// The generation result in JSON string format. It contains the following fields:
 	//
-	// Medias: the list of media information (Media objects). The Media object includes the following fields:
+	// Medias: the list of media information (Media objects). The fields of a Media object include:
 	//
 	// MediaId: String. The media asset ID.
 	//
@@ -140,23 +146,23 @@ type GetVideoGenerationJobResponseBodyVideoGenerationJob struct {
 	//
 	// general
 	Scene *string `json:"Scene,omitempty" xml:"Scene,omitempty"`
-	// The task status. Valid values:
+	// The job status. Valid values:
 	//
-	// - Created: The task is created.
+	// - Created: The job is created.
 	//
-	// - Queuing: The task is queuing.
+	// - Queuing: The job is in the queue.
 	//
-	// - Executing: The task is executing.
+	// - Executing: The job is being executed.
 	//
-	// - Finished: The task ran successfully.
+	// - Finished: The job succeeded.
 	//
-	// - Failed: The task failed.
+	// - Failed: The job failed.
 	//
 	// example:
 	//
 	// Executing
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The user business information.
+	// The user business data.
 	//
 	// example:
 	//
@@ -182,6 +188,10 @@ func (s *GetVideoGenerationJobResponseBodyVideoGenerationJob) GetDuration() *str
 
 func (s *GetVideoGenerationJobResponseBodyVideoGenerationJob) GetErrorMessage() *string {
 	return s.ErrorMessage
+}
+
+func (s *GetVideoGenerationJobResponseBodyVideoGenerationJob) GetExtendData() *string {
+	return s.ExtendData
 }
 
 func (s *GetVideoGenerationJobResponseBodyVideoGenerationJob) GetInput() *string {
@@ -240,6 +250,11 @@ func (s *GetVideoGenerationJobResponseBodyVideoGenerationJob) SetDuration(v stri
 
 func (s *GetVideoGenerationJobResponseBodyVideoGenerationJob) SetErrorMessage(v string) *GetVideoGenerationJobResponseBodyVideoGenerationJob {
 	s.ErrorMessage = &v
+	return s
+}
+
+func (s *GetVideoGenerationJobResponseBodyVideoGenerationJob) SetExtendData(v string) *GetVideoGenerationJobResponseBodyVideoGenerationJob {
+	s.ExtendData = &v
 	return s
 }
 

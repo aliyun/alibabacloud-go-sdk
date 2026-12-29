@@ -13,6 +13,8 @@ type iSearchMediaRequest interface {
 	GetBizConfig() *string
 	SetCategoryId(v int64) *SearchMediaRequest
 	GetCategoryId() *int64
+	SetIsPublicAsset(v bool) *SearchMediaRequest
+	GetIsPublicAsset() *bool
 	SetMatch(v string) *SearchMediaRequest
 	GetMatch() *string
 	SetPageNo(v int32) *SearchMediaRequest
@@ -44,6 +46,12 @@ type SearchMediaRequest struct {
 	//
 	// 10
 	CategoryId *int64 `json:"CategoryId,omitempty" xml:"CategoryId,omitempty"`
+	// Specifies whether to query public media assets.
+	//
+	// example:
+	//
+	// false
+	IsPublicAsset *bool `json:"IsPublicAsset,omitempty" xml:"IsPublicAsset,omitempty"`
 	// The filter conditions. For syntax rules, see [Media asset search protocol](https://www.alibabacloud.com/help/en/ims/developer-reference/media-asset-search-filter-description).
 	//
 	// example:
@@ -98,6 +106,10 @@ func (s *SearchMediaRequest) GetCategoryId() *int64 {
 	return s.CategoryId
 }
 
+func (s *SearchMediaRequest) GetIsPublicAsset() *bool {
+	return s.IsPublicAsset
+}
+
 func (s *SearchMediaRequest) GetMatch() *string {
 	return s.Match
 }
@@ -129,6 +141,11 @@ func (s *SearchMediaRequest) SetBizConfig(v string) *SearchMediaRequest {
 
 func (s *SearchMediaRequest) SetCategoryId(v int64) *SearchMediaRequest {
 	s.CategoryId = &v
+	return s
+}
+
+func (s *SearchMediaRequest) SetIsPublicAsset(v bool) *SearchMediaRequest {
+	s.IsPublicAsset = &v
 	return s
 }
 

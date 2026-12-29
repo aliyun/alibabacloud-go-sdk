@@ -20,19 +20,19 @@ type iUpdateStoryboardShotRequest interface {
 }
 
 type UpdateStoryboardShotRequest struct {
-	// The new planned duration of the shot in seconds. The value must be an integer ranging from 3 to 30. This parameter is optional. If you do not specify this parameter, the original duration is retained. Modifying the script usually does not require changing the duration. **You must specify this parameter if the duration changes.*	- Non-numeric or out-of-range values are rejected.
+	// The new planned duration of the shot in integer seconds. Valid values: 3 to 30. This parameter is optional. If you do not specify this parameter, the original duration is retained, because updating the description usually does not require changing the duration. **If the duration changes, you must specify this parameter.*	- Non-numeric or out-of-range values are rejected.
 	//
 	// example:
 	//
 	// 5
 	DurationSeconds *string `json:"DurationSeconds,omitempty" xml:"DurationSeconds,omitempty"`
-	// The new natural language description of the shot. This parameter is required and must be 1 to 2,048 characters in length.
+	// The new natural language description of the shot. The description must be 2,048 characters or fewer and cannot be empty. This parameter is required.
 	//
 	// example:
 	//
 	// Close-up: The product is squeezed onto the back of the hand, showcasing its refreshing texture
 	ShotDesc *string `json:"ShotDesc,omitempty" xml:"ShotDesc,omitempty"`
-	// The ID of the shot to be updated. The shot must already exist in the shots[] array of the storyboard. Otherwise, the request is rejected. You can obtain this ID from the shots[].shotId field returned by the GetStoryboard operation.
+	// The ID of the shot to update. The shot must already exist in the shots[] array of the storyboard. Otherwise, the request is rejected. You can obtain this ID from the shotId field in the shots[] array returned by GetStoryboard.
 	//
 	// example:
 	//

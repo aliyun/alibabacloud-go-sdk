@@ -16,7 +16,7 @@ type iImportMediaResponseBody interface {
 }
 
 type ImportMediaResponseBody struct {
-	// The ICE media asset ID.
+	// The ID of the ICE media asset.
 	//
 	// example:
 	//

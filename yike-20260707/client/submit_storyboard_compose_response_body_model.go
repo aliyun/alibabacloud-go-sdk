@@ -87,25 +87,25 @@ func (s *SubmitStoryboardComposeResponseBody) Validate() error {
 }
 
 type SubmitStoryboardComposeResponseBodyArtifacts struct {
-	// The asset ID, which is the media asset ID obtained after registration.
+	// The ID of the asset, which is the media asset ID obtained after registration.
 	//
 	// example:
 	//
 	// xxxx77i16crgqtn96ip914bmixxxx
 	AssetId *string `json:"AssetId,omitempty" xml:"AssetId,omitempty"`
-	// The asset name. The name of the same asset must remain consistent across consecutive calls.
+	// The name of the asset. The name of the same asset must remain consistent across calls.
 	//
 	// example:
 	//
 	// test_pre
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The asset status. Valid values: generating, completed, and failed.
+	// The status of the asset. Valid values: generating, completed, and failed.
 	//
 	// example:
 	//
 	// generating
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The asset type. Valid values: image, audio, video, document, mainBody, and editing.
+	// The Asset Type. Valid values: image, audio, video, document, mainBody, and editing.
 	//
 	// example:
 	//
