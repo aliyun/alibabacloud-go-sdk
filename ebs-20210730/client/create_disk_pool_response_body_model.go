@@ -18,7 +18,7 @@ type iCreateDiskPoolResponseBody interface {
 }
 
 type CreateDiskPoolResponseBody struct {
-	// The ID of the disk pool.
+	// The ID of the disk pool instance.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type CreateDiskPoolResponseBody struct {
 	//
 	// 50155660025****
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The request ID. This ID is returned regardless of whether the API call is successful.
+	// The request ID. This parameter is returned regardless of whether the call is successful.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type UpdateDiskPoolResponseBody struct {
 	//
 	// 50155660025****
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The request ID. This ID is returned regardless of whether the API call is successful.
+	// The request ID. A request ID is returned regardless of whether the API call is successful.
 	//
 	// example:
 	//

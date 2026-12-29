@@ -3821,7 +3821,7 @@ func (client *Client) FailoverDiskReplicaPair(request *FailoverDiskReplicaPairRe
 
 // Summary:
 //
-// Queries the details of a disk pool.
+// Retrieves the information of a disk pool.
 //
 // @param request - GetDiskPoolRequest
 //
@@ -3875,7 +3875,7 @@ func (client *Client) GetDiskPoolWithOptions(request *GetDiskPoolRequest, runtim
 
 // Summary:
 //
-// Queries the details of a disk pool.
+// Retrieves the information of a disk pool.
 //
 // @param request - GetDiskPoolRequest
 //
@@ -3969,7 +3969,7 @@ func (client *Client) GetReport(request *GetReportRequest) (_result *GetReportRe
 
 // Summary:
 //
-// Queries the list of DiskPool instances.
+// Queries a list of DiskPool instances.
 //
 // @param request - ListDiskPoolsRequest
 //
@@ -4051,7 +4051,7 @@ func (client *Client) ListDiskPoolsWithOptions(request *ListDiskPoolsRequest, ru
 
 // Summary:
 //
-// Queries the list of DiskPool instances.
+// Queries a list of DiskPool instances.
 //
 // @param request - ListDiskPoolsRequest
 //
@@ -4508,6 +4508,94 @@ func (client *Client) ModifyDedicatedBlockStorageClusterAttribute(request *Modif
 	runtime := &dara.RuntimeOptions{}
 	_result = &ModifyDedicatedBlockStorageClusterAttributeResponse{}
 	_body, _err := client.ModifyDedicatedBlockStorageClusterAttributeWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the configuration of a disk pool.
+//
+// @param request - ModifyDiskPoolAttributeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyDiskPoolAttributeResponse
+func (client *Client) ModifyDiskPoolAttributeWithOptions(request *ModifyDiskPoolAttributeRequest, runtime *dara.RuntimeOptions) (_result *ModifyDiskPoolAttributeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DiskPoolId) {
+		body["DiskPoolId"] = request.DiskPoolId
+	}
+
+	if !dara.IsNil(request.DiskPoolName) {
+		body["DiskPoolName"] = request.DiskPoolName
+	}
+
+	if !dara.IsNil(request.EnableAutoExpand) {
+		body["EnableAutoExpand"] = request.EnableAutoExpand
+	}
+
+	if !dara.IsNil(request.ExpandTargetThreshold) {
+		body["ExpandTargetThreshold"] = request.ExpandTargetThreshold
+	}
+
+	if !dara.IsNil(request.ExpandTriggerFreeThreshold) {
+		body["ExpandTriggerFreeThreshold"] = request.ExpandTriggerFreeThreshold
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyDiskPoolAttribute"),
+		Version:     dara.String("2021-07-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyDiskPoolAttributeResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the configuration of a disk pool.
+//
+// @param request - ModifyDiskPoolAttributeRequest
+//
+// @return ModifyDiskPoolAttributeResponse
+func (client *Client) ModifyDiskPoolAttribute(request *ModifyDiskPoolAttributeRequest) (_result *ModifyDiskPoolAttributeResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyDiskPoolAttributeResponse{}
+	_body, _err := client.ModifyDiskPoolAttributeWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}

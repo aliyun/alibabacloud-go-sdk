@@ -32,13 +32,13 @@ type ListDiskPoolsResponseBody struct {
 	//
 	// []
 	DiskPools []*ListDiskPoolsResponseBodyDiskPools `json:"DiskPools,omitempty" xml:"DiskPools,omitempty" type:"Repeated"`
-	// The maximum number of results returned for the current request.
+	// The maximum number of results returned for this request.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The query token. The value is the NextToken value returned by the previous API call.
+	// The query token. The value is the NextToken value returned from the previous API call.
 	//
 	// example:
 	//
@@ -155,7 +155,7 @@ func (s *ListDiskPoolsResponseBody) Validate() error {
 }
 
 type ListDiskPoolsResponseBodyDiskPools struct {
-	// The Alibaba Cloud account ID.
+	// The user ID.
 	//
 	// example:
 	//
@@ -167,7 +167,7 @@ type ListDiskPoolsResponseBodyDiskPools struct {
 	//
 	// {}
 	AutoResizePolicy *string `json:"AutoResizePolicy,omitempty" xml:"AutoResizePolicy,omitempty"`
-	// The performance density, which is the throughput provisioned per GiB.
+	// The performance density, which indicates the throughput provisioned per GiB.
 	//
 	// example:
 	//
@@ -203,7 +203,7 @@ type ListDiskPoolsResponseBodyDiskPools struct {
 	//
 	// 1024
 	DeviceCreatedSizeGb *int64 `json:"DeviceCreatedSizeGb,omitempty" xml:"DeviceCreatedSizeGb,omitempty"`
-	// Currently unused.
+	// The currently unused capacity.
 	//
 	// example:
 	//
