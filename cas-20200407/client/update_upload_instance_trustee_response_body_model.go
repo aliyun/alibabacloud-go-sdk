@@ -30,7 +30,7 @@ type UpdateUploadInstanceTrusteeResponseBody struct {
 	//
 	// 121345
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The instance ID of the external subordinate CA to be enabled.
+	// The ID of the external subordinate CA instance to be enabled.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type UpdateUploadInstanceTrusteeResponseBody struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The custom certificate name. The name can be up to 128 characters in length and can contain all types of characters, including letters, digits, and underscores.
 	//
-	// > Certificate names must be unique for the same user.
+	// > Certificate names must be unique within the same account.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type UpdateUploadInstanceTrusteeResponseBody struct {
 	//
 	// 5890029B-938A-589E-98B9-3DEC7BA7C400
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The operation performed on the CA certificate. The value is fixed as **REVOKE**, which indicates that the CA certificate is revoked and the status of the CA certificate is changed to **REVOKE**.
+	// The operation performed on the CA certificate. The value is fixed as **REVOKE**, which indicates that the CA certificate is revoked and its status is changed to **REVOKE**.
 	//
 	// > This operation is supported only when the current status of the CA certificate is **ISSUE**. You can call the [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) operation to query the current status of the CA certificate.
 	//

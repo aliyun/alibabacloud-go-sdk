@@ -30,7 +30,7 @@ type ListUploadInstanceCertificatesResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query. If NextToken is empty, no more results are available.
+	// The token used to start the next query. If NextToken is empty, no more results are available.
 	//
 	// example:
 	//
@@ -129,13 +129,13 @@ type ListUploadInstanceCertificatesResponseBodyCertificateList struct {
 	//
 	// RSA
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The global certificate ID. The format is Certificate ID + "-" + Site region ID. This ID is commonly used across various Alibaba Cloud services.
+	// The global certificate ID. The format is Certificate ID + "-" + site region ID. This ID is commonly used across various Alibaba Cloud services.
 	//
 	// - For the China site, the format is Certificate ID + "-cn-hangzhou".
 	//
-	// - For the International site, the format is Certificate ID + "-ap-southeast-1".
+	// - For the international site, the format is Certificate ID + "-ap-southeast-1".
 	//
-	// For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and the CertIdentifier for the International site is "123-ap-southeast-1".
+	// For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and the CertIdentifier for the international site is "123-ap-southeast-1".
 	//
 	// example:
 	//
@@ -201,13 +201,13 @@ type ListUploadInstanceCertificatesResponseBodyCertificateList struct {
 	//
 	// 123
 	FingerPrint *string `json:"FingerPrint,omitempty" xml:"FingerPrint,omitempty"`
-	// The certificate instance ID.
+	// The instance ID of the certificate.
 	//
 	// example:
 	//
 	// cas-cn-v***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The certificate issuer.
+	// The certification authority.
 	//
 	// example:
 	//
@@ -215,9 +215,9 @@ type ListUploadInstanceCertificatesResponseBodyCertificateList struct {
 	Issuer *string `json:"Issuer,omitempty" xml:"Issuer,omitempty"`
 	// The key length of the algorithm.
 	//
-	// - The length of the RSA algorithm is typically 2048, 3072, or 4096 bits.
+	// - The length of the RSA algorithm is generally 2048, 3072, or 4096.
 	//
-	// - The length of the ECC and SM2 algorithms is typically 256 bits.
+	// - The length of the ECC and SM2 algorithms is generally 256.
 	//
 	// example:
 	//
@@ -235,7 +235,7 @@ type ListUploadInstanceCertificatesResponseBodyCertificateList struct {
 	//
 	// 1760745600000
 	NotBefore *int64 `json:"NotBefore,omitempty" xml:"NotBefore,omitempty"`
-	// The certificate sequence number. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+	// The certificate serial number. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iUpdateUploadInstanceTrusteeRequest interface {
 }
 
 type UpdateUploadInstanceTrusteeRequest struct {
-	// The ID of the certificate. You must specify either CertificateId or OrderId.
+	// The ID of the certificate. You must specify either CertificateId or OrderId. They cannot both be empty.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type UpdateUploadInstanceTrusteeRequest struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The custom certificate name. The name can be up to 128 characters in length and can contain all types of characters, including letters, digits, and underscores.
 	//
-	// > Certificate names must be unique for the same user.
+	// > Certificate names must be unique within the same account.
 	//
 	// example:
 	//

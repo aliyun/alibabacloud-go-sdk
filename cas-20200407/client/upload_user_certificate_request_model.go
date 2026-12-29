@@ -13,6 +13,8 @@ type iUploadUserCertificateRequest interface {
 	GetCert() *string
 	SetClientToken(v string) *UploadUserCertificateRequest
 	GetClientToken() *string
+	SetDryRun(v bool) *UploadUserCertificateRequest
+	GetDryRun() *bool
 	SetEncryptCert(v string) *UploadUserCertificateRequest
 	GetEncryptCert() *string
 	SetEncryptPrivateKey(v string) *UploadUserCertificateRequest
@@ -34,7 +36,7 @@ type iUploadUserCertificateRequest interface {
 }
 
 type UploadUserCertificateRequest struct {
-	// The content of a non-ShangMi certificate in PEM format.
+	// The content of the non-ShangMi (SM) certificate in PEM format.
 	//
 	// example:
 	//
@@ -46,7 +48,17 @@ type UploadUserCertificateRequest struct {
 	//
 	// upload-cert-20261110-9b7c4d2e
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+	// Specifies whether to perform a dry run on this request. Valid values:
+	//
+	// - **true**: sends a check request and does not create an application load balancing instance. The check items include whether required parameters are specified, the request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
+	//
+	// - **false*	- (default): sends a normal request. If the check succeeds, the HTTP 2xx status code is returned and the operation is directly performed.
+	//
+	// example:
+	//
+	// true
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	// The content of the ShangMi (SM) encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
 	//
 	// example:
 	//
@@ -56,7 +68,7 @@ type UploadUserCertificateRequest struct {
 	//
 	// -----END CERTIFICATE-----
 	EncryptCert *string `json:"EncryptCert,omitempty" xml:"EncryptCert,omitempty"`
-	// The private key content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+	// The private key content of the ShangMi (SM) encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
 	//
 	// example:
 	//
@@ -72,7 +84,7 @@ type UploadUserCertificateRequest struct {
 	//
 	// cas-upload-566ecc695fe349829e29
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The private key content of a non-ShangMi certificate in PEM format.
+	// The private key content of the non-ShangMi (SM) certificate in PEM format.
 	//
 	// example:
 	//
@@ -82,9 +94,9 @@ type UploadUserCertificateRequest struct {
 	//
 	// -----END CERTIFICATE-----
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The custom certificate name. The maximum length is 63 characters. All character types are supported, including letters, digits, and underscores.
+	// The custom certificate name. Maximum length: 63 characters. All character types are supported, including letters, digits, and underscores.
 	//
-	// > Certificate names must be unique within the same account.
+	// > The certificate name must be unique within the same account.
 	//
 	// This parameter is required.
 	//
@@ -98,7 +110,7 @@ type UploadUserCertificateRequest struct {
 	//
 	// rg-ae****vty
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+	// The content of the ShangMi (SM) signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
 	//
 	// example:
 	//
@@ -108,7 +120,7 @@ type UploadUserCertificateRequest struct {
 	//
 	// -----END CERTIFICATE-----
 	SignCert *string `json:"SignCert,omitempty" xml:"SignCert,omitempty"`
-	// The private key content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+	// The private key content of the ShangMi (SM) signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
 	//
 	// example:
 	//
@@ -136,6 +148,10 @@ func (s *UploadUserCertificateRequest) GetCert() *string {
 
 func (s *UploadUserCertificateRequest) GetClientToken() *string {
 	return s.ClientToken
+}
+
+func (s *UploadUserCertificateRequest) GetDryRun() *bool {
+	return s.DryRun
 }
 
 func (s *UploadUserCertificateRequest) GetEncryptCert() *string {
@@ -181,6 +197,11 @@ func (s *UploadUserCertificateRequest) SetCert(v string) *UploadUserCertificateR
 
 func (s *UploadUserCertificateRequest) SetClientToken(v string) *UploadUserCertificateRequest {
 	s.ClientToken = &v
+	return s
+}
+
+func (s *UploadUserCertificateRequest) SetDryRun(v bool) *UploadUserCertificateRequest {
+	s.DryRun = &v
 	return s
 }
 

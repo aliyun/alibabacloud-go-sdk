@@ -27,6 +27,8 @@ type iUpdateInstanceRequest interface {
 	GetCsr() *string
 	SetDomain(v string) *UpdateInstanceRequest
 	GetDomain() *string
+	SetDryRun(v bool) *UpdateInstanceRequest
+	GetDryRun() *bool
 	SetGenerateCsrMethod(v string) *UpdateInstanceRequest
 	GetGenerateCsrMethod() *string
 	SetInstanceId(v string) *UpdateInstanceRequest
@@ -56,7 +58,7 @@ type UpdateInstanceRequest struct {
 	AutoReissue *string `json:"AutoReissue,omitempty" xml:"AutoReissue,omitempty"`
 	// The auto-renewal status. Valid values:
 	//
-	// - **enable**: Automatic renewal.
+	// - **enable**: Auto-renewal.
 	//
 	// - **disable**: Manual renewal. You are notified by internal messages before the instance expires.
 	//
@@ -70,7 +72,7 @@ type UpdateInstanceRequest struct {
 	//
 	// 123
 	CertificateName *string `json:"CertificateName,omitempty" xml:"CertificateName,omitempty"`
-	// The city where the company or organization of the user who purchases the certificate is located. This field is required when generating a CSR for a DV certificate. Default value: Beijing.
+	// The city where the company or organization to which the user who purchases the certificate belongs is located. This field is required when generating a CSR for a DV certificate. Default value: Beijing.
 	//
 	// example:
 	//
@@ -84,43 +86,53 @@ type UpdateInstanceRequest struct {
 	CompanyId *int64 `json:"CompanyId,omitempty" xml:"CompanyId,omitempty"`
 	// The list of contact IDs. If contacts already exist, you do not need to specify this parameter. If no contacts are configured, you must specify at least one contact ID. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate later.
 	ContactIdList []*int64 `json:"ContactIdList,omitempty" xml:"ContactIdList,omitempty" type:"Repeated"`
-	// The code of the country or region where the organization of the certificate is located. For example, CN indicates China, and US indicates the United States. This field is required when generating a CSR for a DV certificate. Default value: CN.
+	// The code of the country or region where the organization specified in the certificate is located. For example, CN indicates China, and US indicates the United States. This field is required when generating a CSR for a DV certificate. Default value: CN.
 	//
 	// example:
 	//
 	// CN
 	CountryCode *string `json:"CountryCode,omitempty" xml:"CountryCode,omitempty"`
-	// The content of the CSR. You can use OpenSSL or Keytool to generate a CSR. For more information, see [How to generate a CSR file](https://help.aliyun.com/document_detail/42218.html).
+	// The content of the CSR. You can use the OpenSSL or Keytool tool to generate a CSR. For more information, see [How to create a CSR file](https://help.aliyun.com/document_detail/42218.html).
 	//
 	// example:
 	//
 	// -----BEGIN CERTIFICATE REQUEST----- ...... -----END CERTIFICATE REQUEST-----
 	Csr *string `json:"Csr,omitempty" xml:"Csr,omitempty"`
-	// The domain name to be bound to the certificate. Requirements:
+	// The domain name to be bound to the certificate. The requirements are as follows:
 	//
-	// - You can specify a single domain name or a wildcard domain name (such as `*.aliyundoc.com`).
+	// - You can specify a single domain name or a wildcard domain name, such as `*.aliyundoc.com`.
 	//
-	// - You can specify multiple domain names. Separate multiple domain names with commas (,). The first domain name determines whether a free domain name is provided.
+	// - You can specify multiple domain names. Separate multiple domain names with commas (,). Whether a free domain name is provided is determined based on the first domain name.
 	//
 	// 	Notice:
 	//
-	// When you bind multiple domain names to a certificate, this parameter is required. This parameter and the **Csr*	- parameter cannot be empty at the same time. If you specify both this parameter and the **Csr*	- parameter, the value of the **CN*	- field in the **Csr*	- parameter is used as the domain name bound to the certificate.
+	// If multiple domain names are bound to the certificate, this parameter is required. This parameter and the **Csr*	- parameter cannot be empty at the same time. If you specify both this parameter and the **Csr*	- parameter, the value of the **CN*	- field in the **Csr*	- parameter is used as the domain name bound to the certificate.
 	//
 	// example:
 	//
 	// test.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The method used to generate the certificate signing request (CSR). Default value: online. Valid values:
+	// Specifies whether to only precheck this request. Valid values:
 	//
-	// - online: The system generates the CSR. In this case, the Csr parameter is ignored.
+	// true: The system checks the request but does not create the instance. Check items include whether required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the error code DryRunOperation is returned.
 	//
-	// - upload: You upload the CSR. In this case, the Csr parameter is required.
+	// false (default): The system sends a normal request and creates the instance if the check succeeds.
+	//
+	// example:
+	//
+	// False
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	// The method to generate the certificate signing request (CSR). Default value: online. Valid values:
+	//
+	// - online: The system generates the CSR, and the Csr parameter is ignored.
+	//
+	// - upload: You upload the CSR, and the Csr parameter is required.
 	//
 	// example:
 	//
 	// online
 	GenerateCsrMethod *string `json:"GenerateCsrMethod,omitempty" xml:"GenerateCsrMethod,omitempty"`
-	// The ID of the instance. The instance must be purchased as a subscription instance in the Alibaba Cloud Management Console. The format is cas_dv-cn-XXX.
+	// The ID of the instance. You can obtain the instance ID by purchasing a subscription instance in the Alibaba Cloud Management Console. The format is cas_dv-cn-XXX.
 	//
 	// This parameter is required.
 	//
@@ -160,7 +172,7 @@ type UpdateInstanceRequest struct {
 	Tags []*UpdateInstanceRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The verification method for the certificate application. Valid values:
 	//
-	// - DNS: DNS verification, which uses TXT or CNAME records.
+	// - DNS: DNS verification, which uses a TXT or CNAME record.
 	//
 	// - HTTP: File verification.
 	//
@@ -212,6 +224,10 @@ func (s *UpdateInstanceRequest) GetCsr() *string {
 
 func (s *UpdateInstanceRequest) GetDomain() *string {
 	return s.Domain
+}
+
+func (s *UpdateInstanceRequest) GetDryRun() *bool {
+	return s.DryRun
 }
 
 func (s *UpdateInstanceRequest) GetGenerateCsrMethod() *string {
@@ -287,6 +303,11 @@ func (s *UpdateInstanceRequest) SetDomain(v string) *UpdateInstanceRequest {
 	return s
 }
 
+func (s *UpdateInstanceRequest) SetDryRun(v bool) *UpdateInstanceRequest {
+	s.DryRun = &v
+	return s
+}
+
 func (s *UpdateInstanceRequest) SetGenerateCsrMethod(v string) *UpdateInstanceRequest {
 	s.GenerateCsrMethod = &v
 	return s
@@ -338,7 +359,7 @@ func (s *UpdateInstanceRequest) Validate() error {
 type UpdateInstanceRequestTags struct {
 	// The tag key of the instance. Valid values of N: **1*	- to **20**. If you specify this parameter, it cannot be an empty string.
 	//
-	// The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
@@ -346,7 +367,7 @@ type UpdateInstanceRequestTags struct {
 	TagKey *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
 	// The tag value of the instance. Valid values of N: **1*	- to **20**. If you specify this parameter, it can be an empty string.
 	//
-	// The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

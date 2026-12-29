@@ -67,6 +67,12 @@ func (client *Client) AddCloudAccessWithContext(ctx context.Context, request *Ad
 //
 // Applies for a certificate.
 //
+// Description:
+//
+// This operation queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates, such as the creation logs and status modification logs of CA certificates.
+//
+// The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+//
 // @param request - ApplyCertificateRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -80,6 +86,10 @@ func (client *Client) ApplyCertificateWithContext(ctx context.Context, request *
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
 	if !dara.IsNil(request.InstanceId) {
 		query["InstanceId"] = request.InstanceId
 	}
@@ -277,17 +287,17 @@ func (client *Client) CancelOrderRequestWithContext(ctx context.Context, request
 //
 // Withdraws a certificate application.
 //
-// (1) Purchase a subscription instance (in the cas_dv-cn-	- format) in the Certificate Management Service console.
+// (1) Purchase a subscription instance in the Certificate Management Service console (in the format of cas_dv-cn-*).
 //
-// (2) Call the UpdateInstance operation to specify the certificate application information.
+// (2) Call UpdateInstance to specify the certificate application information.
 //
-// (3) Call the ApplyCertificate operation to submit the application for review and change the instance status to pending.
+// (3) Call ApplyCertificate to submit the application for review and change the instance status to pending.
 //
-// (4) Call the ListInstances operation with Status set to \\"pending\\" to query the instances whose applications can be withdrawn.
+// (4) Call ListInstances(Status=\\"pending\\") to query the instances whose applications can be withdrawn.
 //
 // Description:
 //
-// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
+// The rate limit for this API operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
 //
 // @param request - CancelPendingCertificateRequest
 //
@@ -302,6 +312,10 @@ func (client *Client) CancelPendingCertificateWithContext(ctx context.Context, r
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
 	if !dara.IsNil(request.InstanceId) {
 		query["InstanceId"] = request.InstanceId
 	}
@@ -1435,13 +1449,13 @@ func (client *Client) DeleteDeploymentJobWithContext(ctx context.Context, reques
 //
 // Description:
 //
-// This operation queries the status information of a private CA instance that you purchased through the SSL Certificates Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+// Queries the status information of a private certificate authority (CA) instance that you purchased from the Certificate Management Service console by using the instance ID. The information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
 //
-// Before you call this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+// Before you call this operation, you must purchase a private CA from the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
 //
-// ## QPS limits
+// ## QPS limit
 //
-// The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API at a reasonable rate.
+// The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // @param request - DeleteInstanceRequest
 //
@@ -1458,6 +1472,10 @@ func (client *Client) DeleteInstanceWithContext(ctx context.Context, request *De
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
 	}
 
 	if !dara.IsNil(request.InstanceId) {
@@ -1545,7 +1563,7 @@ func (client *Client) DeletePCACertWithContext(ctx context.Context, request *Del
 //
 // Description:
 //
-// The rate limit for this API operation is 100 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+// The rate limit for this API operation is 100 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
 //
 // @param request - DeleteUserCertificateRequest
 //
@@ -1566,6 +1584,10 @@ func (client *Client) DeleteUserCertificateWithContext(ctx context.Context, requ
 
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -3588,17 +3610,17 @@ func (client *Client) ListTrusteeOrderWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the list of certificates for an upload instance.
+// Queries the certificate list of an upload instance.
 //
 // Description:
 //
-// This operation queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+// This operation queries the status information of a private certificate authority (CA) instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
 //
 // Before you invoke this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
 //
-// ## QPS limits
+// ## QPS limit
 //
-// The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API at a reasonable rate.
+// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // @param request - ListUploadInstanceCertificatesRequest
 //
@@ -3662,13 +3684,13 @@ func (client *Client) ListUploadInstanceCertificatesWithContext(ctx context.Cont
 //
 // Description:
 //
-// This operation queries the status information of a private CA instance that you purchased in the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+// Queries the status information of a Private Certificate Authority (PCA) instance that you purchased in the SSL Certificate Service console by using the ID of the PCA instance. The information includes the instance status of the PCA instance, the total number of certificates, and the number of issued certificates.
 //
-// Before invoking this operation, you must purchase a private CA in the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+// Before you invoke this operation, you must purchase a private CA in the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
 //
 // ## QPS limit
 //
-// The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke API operations at a reasonable frequency.
+// The QPS limit per user is 10 queries per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation as needed.
 //
 // @param request - ListUploadInstancesRequest
 //
@@ -4000,9 +4022,9 @@ func (client *Client) MoveResourceGroupWithContext(ctx context.Context, request 
 //
 // This operation refunds an instance within 7 days. You must first purchase a subscription instance in the console and then call ListInstances to obtain the instance ID.
 //
-// ## QPS limit
+// ## Rate limit
 //
-// The QPS limit per user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+// The rate limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable rate.
 //
 // @param request - RefundInstanceRequest
 //
@@ -4017,6 +4039,10 @@ func (client *Client) RefundInstanceWithContext(ctx context.Context, request *Re
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
 	if !dara.IsNil(request.InstanceId) {
 		query["InstanceId"] = request.InstanceId
 	}
@@ -4108,11 +4134,11 @@ func (client *Client) RenewCertificateOrderForPackageRequestWithContext(ctx cont
 //
 // Description:
 //
-// Invokes this operation to query the details of all revoked client certificates and server certificates by paging. The details include the unique identifier, serial number, and revocation date of each certificate.
+// This operation performs a paged query to retrieve the details of all revoked client certificates and server certificates. Paging allows you to retrieve information such as the unique identifier, serial number, and revocation date of a certificate.
 //
 // ## QPS limit
 //
-// The queries per second (QPS) limit for a single user for this operation is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at an appropriate frequency.
+// The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API at a reasonable rate.
 //
 // @param request - RevokeCertificateRequest
 //
@@ -4129,6 +4155,10 @@ func (client *Client) RevokeCertificateWithContext(ctx context.Context, request 
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.CertificateId) {
 		query["CertificateId"] = request.CertificateId
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
 	}
 
 	if !dara.IsNil(request.InstanceId) {
@@ -4782,6 +4812,16 @@ func (client *Client) UpdateDeploymentJobStatusWithContext(ctx context.Context, 
 //
 // Updates an instance.
 //
+// Description:
+//
+// This operation queries the status information of a private certificate authority (CA) instance that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+//
+// Before you invoke this operation, you must purchase a private CA from the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+//
+// ## QPS limit
+//
+// The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Invoke this operation as needed.
+//
 // @param request - UpdateInstanceRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -4829,6 +4869,10 @@ func (client *Client) UpdateInstanceWithContext(ctx context.Context, request *Up
 
 	if !dara.IsNil(request.Domain) {
 		query["Domain"] = request.Domain
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
 	}
 
 	if !dara.IsNil(request.GenerateCsrMethod) {
@@ -4888,13 +4932,13 @@ func (client *Client) UpdateInstanceWithContext(ctx context.Context, request *Up
 //
 // Description:
 //
-// Queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the instance ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+// Queries the status information of a private CA instance by using the instance ID. The status information includes the status of the CA instance, the number of certificates it contains, and the number of issued certificates.
 //
-// Before you call this operation, you must purchase a private CA in the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+// Before you call this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
 //
 // ## QPS limit
 //
-// The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate.
+// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable rate.
 //
 // @param request - UpdateUploadInstanceTrusteeRequest
 //
@@ -5118,11 +5162,11 @@ func (client *Client) UploadPCACertWithContext(ctx context.Context, request *Upl
 
 // Summary:
 //
-// Uploads a certificate, including standard ShangMi (SM) or non-ShangMi certificates.
+// Uploads a certificate, including standard ShangMi (SM) or non-ShangMi (SM) certificates.
 //
 // Description:
 //
-// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+// The queries per second (QPS) limit per user is 100. If this limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.
 //
 // @param request - UploadUserCertificateRequest
 //
@@ -5143,6 +5187,10 @@ func (client *Client) UploadUserCertificateWithContext(ctx context.Context, requ
 
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
 	}
 
 	if !dara.IsNil(request.EncryptCert) {

@@ -26,31 +26,31 @@ type iListUploadInstancesRequest interface {
 type ListUploadInstancesRequest struct {
 	// The status of the certificate. Valid values:
 	//
-	// - **issued**: issued
+	// - **issued**: Issued.
 	//
-	// - **revoked**: revoked
+	// - **revoked**: Revoked.
 	//
-	// - **willExpire**: about to expire
+	// - **willExpire**: Expiring soon.
 	//
-	// - **expired**: expired
+	// - **expired**: Expired.
 	//
 	// example:
 	//
 	// issued
 	CertificateStatus *string `json:"CertificateStatus,omitempty" xml:"CertificateStatus,omitempty"`
-	// The keyword for fuzzy match, which matches domain names, instance names, or corresponding resource IDs.
+	// The keyword for fuzzy match. The keyword matches domain names, instance names, or corresponding resource IDs.
 	//
 	// example:
 	//
 	// cert-instanceId
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The maximum number of entries to return for a single request. Default value: 20.
+	// The maximum number of entries to return per page. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query. If this parameter is empty, no more results are available.
+	// The token used to start the next query. An empty value indicates that no more results are available.
 	//
 	// example:
 	//
@@ -62,7 +62,11 @@ type ListUploadInstancesRequest struct {
 	//
 	// rg-aek****wia
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// Specifies whether hosting is enabled. Valid values: 1: yes. 0: no.
+	// Specifies whether hosting is enabled. Valid values:
+	//
+	// - 1: Yes.
+	//
+	// - 0: No.
 	//
 	// example:
 	//

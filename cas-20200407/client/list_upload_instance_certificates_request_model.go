@@ -36,19 +36,19 @@ type ListUploadInstanceCertificatesRequest struct {
 	//
 	// issued
 	CertificateStatus *string `json:"CertificateStatus,omitempty" xml:"CertificateStatus,omitempty"`
-	// The identifier of the upload instance after upload certificate hosting is enabled.
+	// The identifier of the upload instance after uploaded certificate hosting is enabled.
 	//
 	// example:
 	//
 	// cas_dv-cn-123
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The maximum number of entries to return in this request.
+	// The maximum number of entries to return for the current request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query. If NextToken is empty, no more results are available.
+	// The token used to start the next query. If NextToken is empty, no more results are available.
 	//
 	// example:
 	//

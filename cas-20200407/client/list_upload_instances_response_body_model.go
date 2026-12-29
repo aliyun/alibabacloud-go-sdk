@@ -24,13 +24,13 @@ type iListUploadInstancesResponseBody interface {
 type ListUploadInstancesResponseBody struct {
 	// The instances.
 	InstanceList []*ListUploadInstancesResponseBodyInstanceList `json:"InstanceList,omitempty" xml:"InstanceList,omitempty" type:"Repeated"`
-	// The maximum number of entries to return for a single request. Default value: 20.
+	// The maximum number of entries to return per page. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query. If this parameter is empty, no more results are available.
+	// The token used to start the next query. An empty value indicates that no more results are available.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListUploadInstancesResponseBody struct {
 	//
 	// 5D97F21E-2B95-4EA9-8A9B-2759E04A5B4C
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of results.
+	// The total number of entries returned.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *ListUploadInstancesResponseBody) Validate() error {
 }
 
 type ListUploadInstancesResponseBodyInstanceList struct {
-	// The key algorithm used by the CSR. Valid values: RSA, ECC, and SM2.
+	// The key algorithm used for the CSR. Valid values: RSA, ECC, and SM2.
 	//
 	// example:
 	//
@@ -149,19 +149,19 @@ type ListUploadInstancesResponseBodyInstanceList struct {
 	CertificateName *string `json:"CertificateName,omitempty" xml:"CertificateName,omitempty"`
 	// The status of the certificate. Valid values:
 	//
-	// - **issued**: issued
+	// - **issued**: Issued.
 	//
-	// - **revoked**: revoked
+	// - **revoked**: Revoked.
 	//
-	// - **willExpire**: about to expire
+	// - **willExpire**: Expiring soon.
 	//
-	// - **expired**: expired
+	// - **expired**: Expired.
 	//
 	// example:
 	//
 	// issued
 	CertificateStatus *string `json:"CertificateStatus,omitempty" xml:"CertificateStatus,omitempty"`
-	// The domain name associated with the certificate.
+	// The domain name bound to the certificate.
 	//
 	// example:
 	//
@@ -179,11 +179,11 @@ type ListUploadInstancesResponseBodyInstanceList struct {
 	//
 	// Sectigo Limited
 	Issuer *string `json:"Issuer,omitempty" xml:"Issuer,omitempty"`
-	// The length of the key algorithm.
+	// The key length.
 	//
-	// - The length of the RSA algorithm is generally 2048, 3072, or 4096.
+	// - For the RSA algorithm, the key length is typically 2048, 3072, or 4096.
 	//
-	// - The length of the ECC and SM2 algorithms is generally 256.
+	// - For the ECC and SM2 algorithms, the key length is typically 256.
 	//
 	// example:
 	//
@@ -213,7 +213,7 @@ type ListUploadInstancesResponseBodyInstanceList struct {
 	//
 	// 123
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The subject alternative names (SANs) of the certificate.
+	// The Subject Alternative Names (SANs) of the certificate.
 	//
 	// example:
 	//
@@ -221,31 +221,29 @@ type ListUploadInstancesResponseBodyInstanceList struct {
 	Sans *string `json:"Sans,omitempty" xml:"Sans,omitempty"`
 	// The instance status. Valid values:
 	//
-	// - **inactive**: not in use
+	// - **inactive**: Pending use.
 	//
-	// - **pending**: under review, and the latest certificate is committed for review
+	// - **pending**: Under review. The latest certificate is committed for review.
 	//
-	// - **willExpire**: the instance is about to expire
+	// - **willExpire**: Expiring soon.
 	//
-	// - **expired**: the instance has expired
+	// - **expired**: Expired.
 	//
-	// - **refund**: refunded
+	// - **refund**: Refunded.
 	//
-	// - **normal**: normal
+	// - **normal**: Normal.
 	//
-	// - **closed**: shutdown and unavailable
+	// - **closed**: Shutdown and unavailable.
 	//
 	// example:
 	//
 	// inactive
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Specifies whether hosting is enabled.
+	// Specifies whether hosting is enabled. Valid values:
 	//
-	// Valid values:
+	// - 1: Yes.
 	//
-	// - 1: yes.
-	//
-	// - 0: no.
+	// - 0: No.
 	//
 	// example:
 	//
