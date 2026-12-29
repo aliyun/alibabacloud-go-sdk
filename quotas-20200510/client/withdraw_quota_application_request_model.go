@@ -16,7 +16,7 @@ type iWithdrawQuotaApplicationRequest interface {
 }
 
 type WithdrawQuotaApplicationRequest struct {
-	// The ID of the quota application.
+	// The ID of the quota increase application.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type WithdrawQuotaApplicationRequest struct {
 	//
 	// d314d6ae-867d-484c-9009-3d42****
 	ApplicationId *string `json:"ApplicationId,omitempty" xml:"ApplicationId,omitempty"`
-	// The reason for withdrawing the quota increase request.
+	// The reason for withdrawing the quota increase application.
 	//
 	// example:
 	//

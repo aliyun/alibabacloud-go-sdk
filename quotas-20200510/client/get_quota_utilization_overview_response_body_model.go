@@ -40,7 +40,7 @@ type GetQuotaUtilizationOverviewResponseBody struct {
 	//
 	// You are not authorized to do this action or the API input parameter is invalid.
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
-	// The data generation time or statistical date. For general quotas, the time is in UTC and formatted as yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\". For API rate limits, the format is yyyy-MM-dd.
+	// The data generation time or statistical date. For general quotas, the time is in UTC and formatted as yyyy-MM-dd\"T\"HH:mm:ss\"Z\". For API rate limits, the format is yyyy-MM-dd.
 	//
 	// example:
 	//

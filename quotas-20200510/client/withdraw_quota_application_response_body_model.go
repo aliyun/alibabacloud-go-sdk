@@ -18,7 +18,7 @@ type iWithdrawQuotaApplicationResponseBody interface {
 }
 
 type WithdrawQuotaApplicationResponseBody struct {
-	// The ID of the quota application.
+	// The ID of the quota increase application.
 	//
 	// example:
 	//
@@ -30,11 +30,11 @@ type WithdrawQuotaApplicationResponseBody struct {
 	//
 	// 8FF8CAF0-29D9-4F11-B6A4-FD2CBCA016D3
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Specifies whether the call is successful. Valid values:
+	// Indicates whether the call is successful. Valid values:
 	//
 	// - true: The call is successful.
 	//
-	// - false: The call fails.
+	// - false: The call failed.
 	//
 	// example:
 	//

@@ -996,6 +996,68 @@ func (client *Client) GetQuotaApplicationApproval(request *GetQuotaApplicationAp
 
 // Summary:
 //
+// 获取配额申请流程信息
+//
+// @param request - GetQuotaApplicationProgressInfoRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetQuotaApplicationProgressInfoResponse
+func (client *Client) GetQuotaApplicationProgressInfoWithOptions(request *GetQuotaApplicationProgressInfoRequest, runtime *dara.RuntimeOptions) (_result *GetQuotaApplicationProgressInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ApplicationId) {
+		body["ApplicationId"] = request.ApplicationId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetQuotaApplicationProgressInfo"),
+		Version:     dara.String("2020-05-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetQuotaApplicationProgressInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 获取配额申请流程信息
+//
+// @param request - GetQuotaApplicationProgressInfoRequest
+//
+// @return GetQuotaApplicationProgressInfoResponse
+func (client *Client) GetQuotaApplicationProgressInfo(request *GetQuotaApplicationProgressInfoRequest) (_result *GetQuotaApplicationProgressInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetQuotaApplicationProgressInfoResponse{}
+	_body, _err := client.GetQuotaApplicationProgressInfoWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the status of the quota template.
 //
 // Description:
@@ -2539,7 +2601,7 @@ func (client *Client) UpdateQuotaAlarm(request *UpdateQuotaAlarmRequest) (_resul
 
 // Summary:
 //
-// Withdraws a quota application.
+// Withdraws a quota increase application.
 //
 // @param request - WithdrawQuotaApplicationRequest
 //
@@ -2587,7 +2649,7 @@ func (client *Client) WithdrawQuotaApplicationWithOptions(request *WithdrawQuota
 
 // Summary:
 //
-// Withdraws a quota application.
+// Withdraws a quota increase application.
 //
 // @param request - WithdrawQuotaApplicationRequest
 //
