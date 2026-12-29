@@ -20,7 +20,7 @@ type iModifyAutoScalingConfigResponseBody interface {
 }
 
 type ModifyAutoScalingConfigResponseBody struct {
-	// The returned status code.
+	// The returned HTTP status code.
 	//
 	// example:
 	//

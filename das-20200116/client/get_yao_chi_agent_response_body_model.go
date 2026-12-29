@@ -112,7 +112,7 @@ type GetYaoChiAgentResponseBody struct {
 	//
 	// example:
 	//
-	// {"questions":["How do I view slow SQL queries?"]}
+	// {"questions":["How do I view slow SQL statements?"]}
 	ActivityContent interface{} `json:"ActivityContent,omitempty" xml:"ActivityContent,omitempty"`
 	// The type identifier of the activity card.
 	//
@@ -230,7 +230,7 @@ type GetYaoChiAgentResponseBody struct {
 	//
 	// call-1
 	ParentToolCallId *string `json:"ParentToolCallId,omitempty" xml:"ParentToolCallId,omitempty"`
-	// The array of JSON Patch operations used to update the activity card content in sequence.
+	// The array of JSON Patch operations that sequentially update the content of the activity card.
 	//
 	// example:
 	//
@@ -242,7 +242,7 @@ type GetYaoChiAgentResponseBody struct {
 	//
 	// polardb
 	Product *string `json:"Product,omitempty" xml:"Product,omitempty"`
-	// The query ID. This is the same as the QueryId request parameter.
+	// The query ID. This value is the same as the QueryId request parameter.
 	//
 	// example:
 	//
@@ -278,7 +278,7 @@ type GetYaoChiAgentResponseBody struct {
 	//
 	// {"status":"completed"}
 	Result interface{} `json:"Result,omitempty" xml:"Result,omitempty"`
-	// The role of the sender of the current message.
+	// The sender role of the current message.
 	//
 	// example:
 	//
@@ -290,13 +290,13 @@ type GetYaoChiAgentResponseBody struct {
 	//
 	// 550e8400-e29b-41d4-a716-446655440002
 	RunId *string `json:"RunId,omitempty" xml:"RunId,omitempty"`
-	// The sequence number of the event within the current turn, which is used for sorting and resuming interrupted streams.
+	// The sequence number of the event within the current turn. This number is used for sorting and resuming interrupted connections.
 	//
 	// example:
 	//
 	// 12
 	Sequence *int64 `json:"Sequence,omitempty" xml:"Sequence,omitempty"`
-	// The session ID. This is the same as the SessionId request parameter.
+	// The session ID. This value is the same as the SessionId request parameter.
 	//
 	// example:
 	//
@@ -318,9 +318,9 @@ type GetYaoChiAgentResponseBody struct {
 	//
 	// example:
 	//
-	// Query instances
+	// Query instance
 	StepName *string `json:"StepName,omitempty" xml:"StepName,omitempty"`
-	// The list of sub-agent calls.
+	// The list of sub-agent call information.
 	SubAgentCall []*GetYaoChiAgentResponseBodySubAgentCall `json:"SubAgentCall,omitempty" xml:"SubAgentCall,omitempty" type:"Repeated"`
 	// The run ID of the current sub-agent.
 	//
@@ -364,7 +364,7 @@ type GetYaoChiAgentResponseBody struct {
 	//
 	// search_skills
 	ToolCallName *string `json:"ToolCallName,omitempty" xml:"ToolCallName,omitempty"`
-	// The AG-UI event type, which is used to determine which fields are included in the current event.
+	// The AG-UI event type. This type is used to determine which fields are included in the current event.
 	//
 	// example:
 	//
@@ -858,7 +858,7 @@ func (s *GetYaoChiAgentResponseBody) Validate() error {
 }
 
 type GetYaoChiAgentResponseBodyFunctionCall struct {
-	// The arguments for the tool call.
+	// The arguments of the called tool.
 	//
 	// example:
 	//
@@ -876,7 +876,7 @@ type GetYaoChiAgentResponseBodyFunctionCall struct {
 	//
 	// sqlReview
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The status of the tool invoke.
+	// The tool invoke status.
 	//
 	// example:
 	//

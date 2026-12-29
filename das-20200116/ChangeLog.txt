@@ -1,3 +1,6 @@
+2026-12-29 Version: v4.2.10
+- Generated golang 2020-01-16 for DAS.
+
 2026-12-24 Version: v4.2.9
 - Update API GetInstanceGroupInspectReportList: add response parameters Body.Data.$.Region.
 - Update API GetInstanceGroupInspectReportList: add response parameters Body.Data.$.ReportLanguage.

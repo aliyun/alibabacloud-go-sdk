@@ -20,7 +20,7 @@ type iDescribeAutoScalingHistoryRequest interface {
 }
 
 type DescribeAutoScalingHistoryRequest struct {
-	// The elastic scaling business type to query. Only **SPEC*	- is supported, which indicates that only the history of automatic scaling for performance optimization is queried.
+	// The elastic scaling task type to query. Currently, only **SPEC*	- is supported, which indicates that only the automatic performance extension history can be queried.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type DescribeAutoScalingHistoryRequest struct {
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// The instance ID.
 	//
-	// > Only ApsaraDB RDS for MySQL instances are supported.
+	// > Currently, only ApsaraDB RDS for MySQL instances are supported.
 	//
 	// This parameter is required.
 	//

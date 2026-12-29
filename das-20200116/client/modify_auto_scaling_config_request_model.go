@@ -40,7 +40,7 @@ type ModifyAutoScalingConfigRequest struct {
 	Shard *ModifyAutoScalingConfigRequestShard `json:"Shard,omitempty" xml:"Shard,omitempty" type:"Struct"`
 	// The configuration items for the specification elastic scaling feature.
 	Spec *ModifyAutoScalingConfigRequestSpec `json:"Spec,omitempty" xml:"Spec,omitempty" type:"Struct"`
-	// The configuration items for the automatic storage expansion feature.
+	// The configuration items for the automatic storage scaling feature.
 	Storage *ModifyAutoScalingConfigRequestStorage `json:"Storage,omitempty" xml:"Storage,omitempty" type:"Struct"`
 }
 
@@ -136,7 +136,7 @@ func (s *ModifyAutoScalingConfigRequest) Validate() error {
 }
 
 type ModifyAutoScalingConfigRequestBandwidth struct {
-	// Specifies whether to apply the configurations under the **Bandwidth*	- configuration item for the bandwidth elastic scaling feature:
+	// Specifies whether the configuration under the **Bandwidth*	- configuration item for the bandwidth elastic scaling feature is applied:
 	//
 	// - **true**: Yes.
 	//
@@ -146,7 +146,7 @@ type ModifyAutoScalingConfigRequestBandwidth struct {
 	//
 	// true
 	Apply *bool `json:"Apply,omitempty" xml:"Apply,omitempty"`
-	// The threshold of average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %. Valid values:
+	// The threshold of the average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %. Valid values:
 	//
 	// - **10**
 	//
@@ -161,7 +161,7 @@ type ModifyAutoScalingConfigRequestBandwidth struct {
 	//
 	// 30
 	BandwidthUsageLowerThreshold *int32 `json:"BandwidthUsageLowerThreshold,omitempty" xml:"BandwidthUsageLowerThreshold,omitempty"`
-	// The threshold of average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %. Valid values:
+	// The threshold of the average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %. Valid values:
 	//
 	// - **50**
 	//
@@ -290,7 +290,7 @@ func (s *ModifyAutoScalingConfigRequestBandwidth) Validate() error {
 }
 
 type ModifyAutoScalingConfigRequestResource struct {
-	// Specifies whether to apply the configurations under the **Resource*	- configuration item for the resource elastic scaling feature:
+	// Specifies whether the configuration under the **Resource*	- configuration item for the resource elastic scaling feature is applied:
 	//
 	// - **true**: Yes.
 	//
@@ -303,7 +303,7 @@ type ModifyAutoScalingConfigRequestResource struct {
 	//
 	// true
 	Apply *bool `json:"Apply,omitempty" xml:"Apply,omitempty"`
-	// The threshold of average CPU utilization that triggers automatic resource scale-up. Unit: %. Valid values:
+	// The threshold of the average CPU utilization that triggers automatic resource scale-up. Unit: %. Valid values:
 	//
 	// - **70**
 	//
@@ -339,7 +339,7 @@ type ModifyAutoScalingConfigRequestResource struct {
 	//
 	// 5m
 	DowngradeObservationWindowSize *string `json:"DowngradeObservationWindowSize,omitempty" xml:"DowngradeObservationWindowSize,omitempty"`
-	// Specifies whether to enable resource elastic scaling:
+	// Specifies whether resource elastic scaling is enabled:
 	//
 	// - **true**: Yes.
 	//
@@ -433,13 +433,13 @@ func (s *ModifyAutoScalingConfigRequestResource) Validate() error {
 }
 
 type ModifyAutoScalingConfigRequestShard struct {
-	// Specifies whether to apply the configurations under the **Shard*	- configuration item for the shard elastic scaling feature:
+	// Specifies whether the configuration under the **Shard*	- configuration item for the shard elastic scaling feature is applied:
 	//
 	// - **true**: Yes.
 	//
 	// - **false**: No.
 	//
-	// 	Notice: The shard elastic scaling feature is supported only when the target database instance is Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) edition in cluster architecture on the China site.
+	// 	Notice: The shard elastic scaling feature is supported only when the target database instance is Tair (Redis OSS-compatible) Cloud-native Edition (formerly cloud disk edition) in the cluster architecture on the China site.
 	//
 	// example:
 	//
@@ -485,7 +485,7 @@ type ModifyAutoScalingConfigRequestShard struct {
 	//
 	// 16
 	MaxShards *int32 `json:"MaxShards,omitempty" xml:"MaxShards,omitempty"`
-	// The threshold of average memory utilization that triggers automatic shard reduction. Unit: %. Valid values:
+	// The threshold of the average memory utilization that triggers automatic shard reduction. Unit: %. Valid values:
 	//
 	// - **10**
 	//
@@ -500,7 +500,7 @@ type ModifyAutoScalingConfigRequestShard struct {
 	//
 	// 30
 	MemUsageLowerThreshold *int32 `json:"MemUsageLowerThreshold,omitempty" xml:"MemUsageLowerThreshold,omitempty"`
-	// The threshold of average memory utilization that triggers automatic shard addition. Unit: %. Valid values:
+	// The threshold of the average memory utilization that triggers automatic shard addition. Unit: %. Valid values:
 	//
 	// - **50**
 	//
@@ -651,7 +651,7 @@ func (s *ModifyAutoScalingConfigRequestShard) Validate() error {
 }
 
 type ModifyAutoScalingConfigRequestSpec struct {
-	// Specifies whether to apply the configurations under the **Spec*	- configuration item for the specification elastic scaling feature:
+	// Specifies whether the configuration under the **Spec*	- configuration item for the specification elastic scaling feature is applied:
 	//
 	// - **true**: Yes.
 	//
@@ -674,7 +674,7 @@ type ModifyAutoScalingConfigRequestSpec struct {
 	//
 	// 5m
 	CoolDownTime *string `json:"CoolDownTime,omitempty" xml:"CoolDownTime,omitempty"`
-	// The threshold of average CPU utilization that triggers automatic specification scale-up. Unit: %. Valid values:
+	// The threshold of the average CPU utilization that triggers automatic specification scale-up. Unit: %. Valid values:
 	//
 	// - **50**
 	//
@@ -686,7 +686,7 @@ type ModifyAutoScalingConfigRequestSpec struct {
 	//
 	// - **90**
 	//
-	// 	Notice: You must set this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.
+	// 	Notice: You must configure this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.
 	//
 	// if can be null:
 	// true
@@ -701,7 +701,7 @@ type ModifyAutoScalingConfigRequestSpec struct {
 	//
 	// - **false**: No.
 	//
-	// 	Notice: You must set this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.
+	// 	Notice: You must configure this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.
 	//
 	// if can be null:
 	// false
@@ -721,7 +721,7 @@ type ModifyAutoScalingConfigRequestSpec struct {
 	//
 	// 10
 	MaxReadOnlyNodes *int32 `json:"MaxReadOnlyNodes,omitempty" xml:"MaxReadOnlyNodes,omitempty"`
-	// The upper limit of the specification for automatic scale-up. You can only scale up to a higher specification within the same series of the database instance. For more details, see the specification documentation for each database instance:
+	// The upper limit of the specification for automatic scale-up. You can only scale up to a higher specification within the same instance family. For more details, see the specification documentation for each database instance:
 	//
 	// <props="china">
 	//
@@ -729,7 +729,7 @@ type ModifyAutoScalingConfigRequestSpec struct {
 	//
 	// - For ApsaraDB RDS for MySQL high availability series cloud disk edition, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
 	//
-	// - For Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition, see [Instance specifications](https://help.aliyun.com/document_detail/144986.html).
+	// - For Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition), see [Instance specifications](https://help.aliyun.com/document_detail/144986.html).
 	//
 	//
 	//
@@ -746,7 +746,7 @@ type ModifyAutoScalingConfigRequestSpec struct {
 	//
 	// polar.mysql.x8.12xlarge
 	MaxSpec *string `json:"MaxSpec,omitempty" xml:"MaxSpec,omitempty"`
-	// The threshold of average memory utilization that triggers automatic specification scale-up. Unit: %. Valid values:
+	// The threshold of the average memory utilization that triggers automatic specification scale-up. Unit: %. Valid values:
 	//
 	// - **50**
 	//
@@ -758,7 +758,7 @@ type ModifyAutoScalingConfigRequestSpec struct {
 	//
 	// - **90**
 	//
-	// 	Notice: You must set this parameter when the target database instance is Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition on the China site.
+	// 	Notice: You must set this parameter when the target database instance is Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition) on the China site.
 	//
 	// if can be null:
 	// true
@@ -773,7 +773,7 @@ type ModifyAutoScalingConfigRequestSpec struct {
 	//
 	// - ApsaraDB RDS for MySQL high availability series cloud disk edition: **5m**, **20m**, **30m**, **40m**, and **1h**.
 	//
-	// - Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition: **5m**, **10m**, **15m**, and **30m**.
+	// - Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition): **5m**, **10m**, **15m**, and **30m**.
 	//
 	// if can be null:
 	// true
@@ -891,7 +891,7 @@ func (s *ModifyAutoScalingConfigRequestSpec) Validate() error {
 }
 
 type ModifyAutoScalingConfigRequestStorage struct {
-	// Specifies whether to apply the configurations under the **Storage*	- configuration item for the automatic storage expansion feature:
+	// Specifies whether the configuration under the **Storage*	- configuration item for the automatic storage scaling feature is applied:
 	//
 	// - **true**: Yes.
 	//
@@ -901,7 +901,7 @@ type ModifyAutoScalingConfigRequestStorage struct {
 	//
 	// true
 	Apply *bool `json:"Apply,omitempty" xml:"Apply,omitempty"`
-	// The threshold of average storage space utilization that triggers automatic storage expansion. Unit: %. Valid values:
+	// The threshold of the average storage space utilization that triggers automatic storage scaling. Unit: %. Valid values:
 	//
 	// - **50**
 	//
@@ -922,11 +922,11 @@ type ModifyAutoScalingConfigRequestStorage struct {
 	DiskUsageUpperThreshold *int32 `json:"DiskUsageUpperThreshold,omitempty" xml:"DiskUsageUpperThreshold,omitempty"`
 	// The upper limit of the storage space. The value must be greater than or equal to the current total storage space of the instance. Valid values:
 	//
-	// - ESSD cloud disk upper limit: 32,000 GB.
+	// - Upper limit for ESSDs: 32,000 GB.
 	//
-	// - Standard SSD upper limit: 6,000 GB.
+	// - Upper limit for standard SSDs: 6,000 GB.
 	//
-	// > Standard SSDs are retired. [Upgrade to ESSD cloud disks](https://help.aliyun.com/document_detail/314678.html).
+	// > Standard SSDs have been retired. [Upgrade to ESSDs](https://help.aliyun.com/document_detail/314678.html).
 	//
 	// if can be null:
 	// true
@@ -935,7 +935,7 @@ type ModifyAutoScalingConfigRequestStorage struct {
 	//
 	// 32000
 	MaxStorage *int32 `json:"MaxStorage,omitempty" xml:"MaxStorage,omitempty"`
-	// Specifies whether to enable automatic storage expansion:
+	// Specifies whether automatic storage scaling is enabled:
 	//
 	// - **true**: Yes.
 	//

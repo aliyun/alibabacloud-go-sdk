@@ -44,11 +44,11 @@ type DescribeAutoScalingConfigResponseBody struct {
 	//
 	// B6D17591-B48B-4D31-9CD6-9B9796B2****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// - **true**: The request is successful.
+	// - **true**: The request was successful.
 	//
-	// - **false**: The request fails.
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -119,15 +119,15 @@ func (s *DescribeAutoScalingConfigResponseBody) Validate() error {
 }
 
 type DescribeAutoScalingConfigResponseBodyData struct {
-	// The bandwidth elastic scaling feature configuration of the instance.
+	// The elastic scaling feature configuration for instance bandwidth.
 	Bandwidth *DescribeAutoScalingConfigResponseBodyDataBandwidth `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty" type:"Struct"`
-	// The local resource elastic scaling feature configuration of the instance.
+	// The elastic scaling feature configuration for local resources of the instance.
 	Resource *DescribeAutoScalingConfigResponseBodyDataResource `json:"Resource,omitempty" xml:"Resource,omitempty" type:"Struct"`
-	// The shard elastic scaling feature configuration of the instance.
+	// The elastic scaling feature configuration for instance shards.
 	Shard *DescribeAutoScalingConfigResponseBodyDataShard `json:"Shard,omitempty" xml:"Shard,omitempty" type:"Struct"`
-	// The specification elastic scaling feature configuration.
+	// The elastic scaling feature configuration for instance specifications.
 	Spec *DescribeAutoScalingConfigResponseBodyDataSpec `json:"Spec,omitempty" xml:"Spec,omitempty" type:"Struct"`
-	// The Automatic storage scaling feature configuration of the instance.
+	// The automatic storage scaling feature configuration for instance storage.
 	Storage *DescribeAutoScalingConfigResponseBodyDataStorage `json:"Storage,omitempty" xml:"Storage,omitempty" type:"Struct"`
 }
 
@@ -214,13 +214,13 @@ func (s *DescribeAutoScalingConfigResponseBodyData) Validate() error {
 }
 
 type DescribeAutoScalingConfigResponseBodyDataBandwidth struct {
-	// The average bandwidth usage threshold that triggers automatic bandwidth downgrade. Unit: %.
+	// The threshold of the average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %.
 	//
 	// example:
 	//
 	// 30
 	BandwidthUsageLowerThreshold *int32 `json:"BandwidthUsageLowerThreshold,omitempty" xml:"BandwidthUsageLowerThreshold,omitempty"`
-	// The average bandwidth usage threshold that triggers automatic bandwidth upgrade. Unit: %.
+	// The threshold of the average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %.
 	//
 	// example:
 	//
@@ -228,15 +228,15 @@ type DescribeAutoScalingConfigResponseBodyDataBandwidth struct {
 	BandwidthUsageUpperThreshold *int32 `json:"BandwidthUsageUpperThreshold,omitempty" xml:"BandwidthUsageUpperThreshold,omitempty"`
 	// Indicates whether automatic bandwidth downgrade is enabled. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: Yes.
 	//
-	// - **false**: Disabled.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	Downgrade *bool `json:"Downgrade,omitempty" xml:"Downgrade,omitempty"`
-	// The observation window for automatic bandwidth upgrade. The value consists of a number and a time unit suffix. The time unit suffixes are:
+	// The observation window for automatic bandwidth upgrade. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
 	//
 	// - **s**: seconds.
 	//
@@ -254,9 +254,9 @@ type DescribeAutoScalingConfigResponseBodyDataBandwidth struct {
 	ObservationWindowSize *string `json:"ObservationWindowSize,omitempty" xml:"ObservationWindowSize,omitempty"`
 	// Indicates whether automatic bandwidth upgrade is enabled. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: Yes.
 	//
-	// - **false**: Disabled.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -322,19 +322,19 @@ func (s *DescribeAutoScalingConfigResponseBodyDataBandwidth) Validate() error {
 }
 
 type DescribeAutoScalingConfigResponseBodyDataResource struct {
-	// The CPU scale-up increment.
+	// The CPU scaling increment.
 	//
 	// example:
 	//
 	// 2
 	CpuStep *int32 `json:"CpuStep,omitempty" xml:"CpuStep,omitempty"`
-	// The average CPU utilization threshold that triggers automatic local resource scale-up. Unit: %.
+	// The threshold of the average CPU utilization that triggers automatic scale-up for local resources. Unit: %.
 	//
 	// example:
 	//
 	// 70
 	CpuUsageUpperThreshold *int32 `json:"CpuUsageUpperThreshold,omitempty" xml:"CpuUsageUpperThreshold,omitempty"`
-	// The scale-down observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:
+	// The observation window for scale-down. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
 	//
 	// - **s**: seconds.
 	//
@@ -350,17 +350,17 @@ type DescribeAutoScalingConfigResponseBodyDataResource struct {
 	//
 	// 5m
 	DowngradeObservationWindowSize *string `json:"DowngradeObservationWindowSize,omitempty" xml:"DowngradeObservationWindowSize,omitempty"`
-	// Indicates whether local resource elastic scaling is enabled. Valid values:
+	// Indicates whether elastic scaling for local resources is enabled. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: Yes.
 	//
-	// - **false**: Disabled.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The scale-up observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:
+	// The observation window for scale-up. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
 	//
 	// - **s**: seconds.
 	//
@@ -438,15 +438,15 @@ func (s *DescribeAutoScalingConfigResponseBodyDataResource) Validate() error {
 type DescribeAutoScalingConfigResponseBodyDataShard struct {
 	// Indicates whether automatic shard removal is enabled. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: Yes.
 	//
-	// - **false**: Disabled.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	Downgrade *bool `json:"Downgrade,omitempty" xml:"Downgrade,omitempty"`
-	// The observation window for automatic shard removal. The value consists of a number and a time unit suffix. The time unit suffixes are:
+	// The observation window for automatic shard removal. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
 	//
 	// - **s**: seconds.
 	//
@@ -468,13 +468,13 @@ type DescribeAutoScalingConfigResponseBodyDataShard struct {
 	//
 	// 16
 	MaxShards *int32 `json:"MaxShards,omitempty" xml:"MaxShards,omitempty"`
-	// The average memory utilization threshold that triggers automatic shard removal. Unit: %.
+	// The threshold of the average memory utilization that triggers automatic shard removal. Unit: %.
 	//
 	// example:
 	//
 	// 30
 	MemUsageLowerThreshold *int32 `json:"MemUsageLowerThreshold,omitempty" xml:"MemUsageLowerThreshold,omitempty"`
-	// The average memory utilization threshold that triggers automatic shard addition. Unit: %.
+	// The threshold of the average memory utilization that triggers automatic shard addition. Unit: %.
 	//
 	// example:
 	//
@@ -488,15 +488,15 @@ type DescribeAutoScalingConfigResponseBodyDataShard struct {
 	MinShards *int32 `json:"MinShards,omitempty" xml:"MinShards,omitempty"`
 	// Indicates whether automatic shard addition is enabled. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: Yes.
 	//
-	// - **false**: Disabled.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	Upgrade *bool `json:"Upgrade,omitempty" xml:"Upgrade,omitempty"`
-	// The observation window for automatic shard addition. The value consists of a number and a time unit suffix. The time unit suffixes are:
+	// The observation window for automatic shard addition. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
 	//
 	// - **s**: seconds.
 	//
@@ -599,7 +599,7 @@ func (s *DescribeAutoScalingConfigResponseBodyDataShard) Validate() error {
 }
 
 type DescribeAutoScalingConfigResponseBodyDataSpec struct {
-	// The cool-down period. The value consists of a number and a time unit suffix. The time unit suffixes are:
+	// The cool-down period. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
 	//
 	// - **s**: seconds.
 	//
@@ -615,17 +615,17 @@ type DescribeAutoScalingConfigResponseBodyDataSpec struct {
 	//
 	// 5m
 	CoolDownTime *string `json:"CoolDownTime,omitempty" xml:"CoolDownTime,omitempty"`
-	// The average CPU utilization threshold that triggers automatic specification scale-up. Unit: %.
+	// The threshold of the average CPU utilization that triggers automatic scale-up for instance specifications. Unit: %.
 	//
 	// example:
 	//
 	// 70
 	CpuUsageUpperThreshold *int32 `json:"CpuUsageUpperThreshold,omitempty" xml:"CpuUsageUpperThreshold,omitempty"`
-	// Indicates whether automatic specification scale-down is enabled. Valid values:
+	// Indicates whether automatic scale-down for instance specifications is enabled. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: Yes.
 	//
-	// - **false**: Disabled.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -637,15 +637,15 @@ type DescribeAutoScalingConfigResponseBodyDataSpec struct {
 	//
 	// 10
 	MaxReadOnlyNodes *int32 `json:"MaxReadOnlyNodes,omitempty" xml:"MaxReadOnlyNodes,omitempty"`
-	// The maximum specification for automatic scale-up. For details, refer to the product specification documentation for each database instance:
+	// The upper limit of the specification for automatic scale-up. For details, see the product specification documents for each database instance:
 	//
 	// <props="china">
 	//
 	// - For PolarDB for MySQL Cluster Edition, see [Compute node specifications](https://help.aliyun.com/document_detail/102542.html).
 	//
-	// - For ApsaraDB RDS for MySQL high-availability series with cloud disks, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
+	// - For ApsaraDB RDS for MySQL high availability series cloud disk edition, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
 	//
-	// - For Redis community cloud disk edition, see [Instance specifications](https://help.aliyun.com/document_detail/144986.html).
+	// - For ApsaraDB for Redis community cloud disk edition, see [Instance specifications](https://help.aliyun.com/document_detail/144986.html).
 	//
 	//
 	//
@@ -653,19 +653,19 @@ type DescribeAutoScalingConfigResponseBodyDataSpec struct {
 	//
 	// - For PolarDB for MySQL Cluster Edition, see [Compute node specifications](https://help.aliyun.com/document_detail/102542.html).
 	//
-	// - For ApsaraDB RDS for MySQL high-availability series with cloud disks, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
+	// - For ApsaraDB RDS for MySQL high availability series cloud disk edition, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
 	//
 	// example:
 	//
 	// polar.mysql.x8.12xlarge
 	MaxSpec *string `json:"MaxSpec,omitempty" xml:"MaxSpec,omitempty"`
-	// The average memory utilization threshold that triggers automatic specification scale-up. Unit: %.
+	// The threshold of the average memory utilization that triggers automatic scale-up for instance specifications. Unit: %.
 	//
 	// example:
 	//
 	// 70
 	MemUsageUpperThreshold *int32 `json:"MemUsageUpperThreshold,omitempty" xml:"MemUsageUpperThreshold,omitempty"`
-	// The observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:
+	// The observation window. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
 	//
 	// - **s**: seconds.
 	//
@@ -681,11 +681,11 @@ type DescribeAutoScalingConfigResponseBodyDataSpec struct {
 	//
 	// 5m
 	ObservationWindowSize *string `json:"ObservationWindowSize,omitempty" xml:"ObservationWindowSize,omitempty"`
-	// Indicates whether automatic specification scale-up is enabled. Valid values:
+	// Indicates whether automatic scale-up for instance specifications is enabled. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: Yes.
 	//
-	// - **false**: Disabled.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -778,13 +778,13 @@ func (s *DescribeAutoScalingConfigResponseBodyDataSpec) Validate() error {
 }
 
 type DescribeAutoScalingConfigResponseBodyDataStorage struct {
-	// The average storage utilization threshold that triggers automatic storage scaling. Unit: %.
+	// The threshold of the average storage utilization that triggers automatic storage scaling. Unit: %.
 	//
 	// example:
 	//
 	// 70
 	DiskUsageUpperThreshold *int32 `json:"DiskUsageUpperThreshold,omitempty" xml:"DiskUsageUpperThreshold,omitempty"`
-	// The maximum storage capacity. Unit: GB.
+	// The upper limit of the storage capacity. Unit: GB.
 	//
 	// example:
 	//
@@ -792,9 +792,9 @@ type DescribeAutoScalingConfigResponseBodyDataStorage struct {
 	MaxStorage *int32 `json:"MaxStorage,omitempty" xml:"MaxStorage,omitempty"`
 	// Indicates whether automatic storage scaling is enabled. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: Yes.
 	//
-	// - **false**: Disabled.
+	// - **false**: No.
 	//
 	// example:
 	//

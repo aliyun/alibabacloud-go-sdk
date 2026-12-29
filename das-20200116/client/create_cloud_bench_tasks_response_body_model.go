@@ -22,7 +22,7 @@ type iCreateCloudBenchTasksResponseBody interface {
 }
 
 type CreateCloudBenchTasksResponseBody struct {
-	// The returned status code.
+	// The returned HTTP status code.
 	//
 	// example:
 	//
@@ -31,19 +31,19 @@ type CreateCloudBenchTasksResponseBody struct {
 	Data *CreateCloudBenchTasksResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The returned message.
 	//
-	// > When the request is successful, **Successful*	- is returned. When the request fails, exception information such as an error code is returned.
+	// > If the request is successful, **Successful*	- is returned. If the request fails, an error message such as an error code is returned.
 	//
 	// example:
 	//
 	// Successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// B6D17591-B48B-4D31-9CD6-9B9796B2****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful:
+	// Indicates whether the request was successful. Valid values:
 	//
 	// - **true**: The request was successful.
 	//

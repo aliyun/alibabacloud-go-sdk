@@ -36,7 +36,7 @@ type GetYaoChiAgentRequest struct {
 	//
 	// {}
 	ExtraInfo *string `json:"ExtraInfo,omitempty" xml:"ExtraInfo,omitempty"`
-	// Optional. Required for multimodal interaction. The OSS paths of multimodal resources. Separate multiple paths with commas.
+	// Optional. Required for multimodal interaction. The resource paths for multimodal resources, such as OSS paths. Separate multiple paths with commas (,).
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type GetYaoChiAgentRequest struct {
 	//
 	// [{"id":"u1","role":"user","content":"Hello"}]
 	Messages *string `json:"Messages,omitempty" xml:"Messages,omitempty"`
-	// The conversation protocol. If omitted, the original protocol is used. To use AG-UI, set this parameter to agui in every request.
+	// The conversation protocol. If omitted, the original protocol is used. To use AG-UI, set this parameter to agui for every request.
 	//
 	// example:
 	//
@@ -72,13 +72,13 @@ type GetYaoChiAgentRequest struct {
 	//
 	// [{"interruptId":"confirmation","status":"resolved","payload":{"approved":true}}]
 	Resume *string `json:"Resume,omitempty" xml:"Resume,omitempty"`
-	// Optional. The session ID in UUID format. If not specified, a new session is created. To maintain context in a conversation, use the same session ID.
+	// Optional. The session ID in UUID format. If this parameter is not specified, a new session is created. To maintain context in a conversation, use the same session ID.
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-xxxxxxxxxxxx
 	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
-	// Optional. The source cloud service. Specifies the cloud service to which the Q&A belongs. Default value: yaochi.
+	// Optional. The source cloud service. Specifies the cloud service to which the query belongs. Default value: yaochi.
 	//
 	// example:
 	//

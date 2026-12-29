@@ -72,23 +72,23 @@ type CreateCloudBenchTasksRequest struct {
 	//
 	// 1
 	Amount *string `json:"Amount,omitempty" xml:"Amount,omitempty"`
-	// The ID of the backup set. You can call the [DescribeBackups](https://help.aliyun.com/document_detail/26273.html) operation to query the backup list and obtain the ID.
+	// The ID of the backup set. You can obtain the ID by calling the [DescribeBackups](https://help.aliyun.com/document_detail/26273.html) operation.
 	//
 	// example:
 	//
 	// 229132
 	BackupId *string `json:"BackupId,omitempty" xml:"BackupId,omitempty"`
-	// The time of the backup. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
+	// The time of the backup. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2021-04-23T13:22:14Z
 	BackupTime *string `json:"BackupTime,omitempty" xml:"BackupTime,omitempty"`
-	// The type of stress testing machine. Valid values:
+	// The type of the stress testing machine. Valid values:
 	//
-	// - **ECS**: You need to prepare a [Database Gateway](https://help.aliyun.com/document_detail/64905.html) yourself.
+	// - **ECS**: You must prepare a [database gateway](https://help.aliyun.com/document_detail/64905.html) by yourself.
 	//
-	// - **DAS_ECS**: An ECS instance that is automatically purchased and deployed by DAS.
+	// - **DAS_ECS**: An ECS instance automatically purchased and deployed by DAS.
 	//
 	// This parameter is required.
 	//
@@ -107,15 +107,15 @@ type CreateCloudBenchTasksRequest struct {
 	//
 	// test-das-bench-0501
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The connection address of the target instance. Only RDS MySQL and PolarDB MySQL instances are supported.
+	// The endpoint of the target instance. Only ApsaraDB RDS for MySQL and PolarDB for MySQL instances are supported.
 	//
-	// > This parameter takes effect when **DstType*	- is set to **ConnectionString**.
+	// > This parameter is valid only when **DstType*	- is set to **ConnectionString**.
 	//
 	// example:
 	//
 	// rm-de21209****.mysql.rds.aliyuncs.com
 	DstConnectionString *string `json:"DstConnectionString,omitempty" xml:"DstConnectionString,omitempty"`
-	// The ID of the target instance. Only RDS MySQL and PolarDB MySQL instances are supported. You can call the [GetInstanceInspections](https://help.aliyun.com/document_detail/202857.html) operation to obtain the ID.
+	// The ID of the target instance. Only ApsaraDB RDS for MySQL and PolarDB for MySQL instances are supported. You can invoke the [GetInstanceInspections](https://help.aliyun.com/document_detail/202857.html) operation to obtain the instance ID.
 	//
 	// > This parameter is required when **DstType*	- is set to **Instance**.
 	//
@@ -125,7 +125,7 @@ type CreateCloudBenchTasksRequest struct {
 	DstInstanceId *string `json:"DstInstanceId,omitempty" xml:"DstInstanceId,omitempty"`
 	// The port of the target instance.
 	//
-	// > This parameter takes effect when **DstType*	- is set to **ConnectionString**.
+	// > This parameter is valid only when **DstType*	- is set to **ConnectionString**.
 	//
 	// example:
 	//
@@ -145,23 +145,23 @@ type CreateCloudBenchTasksRequest struct {
 	DstSuperPassword *string `json:"DstSuperPassword,omitempty" xml:"DstSuperPassword,omitempty"`
 	// The type of the target instance. Valid values:
 	//
-	// - **Instance*	- (default): instance ID.
+	// - **Instance*	- (default): The instance ID.
 	//
-	// - **ConnectionString**: connection address of the instance.
+	// - **ConnectionString**: The endpoint of the instance.
 	//
 	// example:
 	//
 	// Instance
 	DstType *string `json:"DstType,omitempty" xml:"DstType,omitempty"`
-	// The specification of the DTS migration task. You can call the [DescribeCloudbenchTask](https://help.aliyun.com/document_detail/230669.html) operation to obtain the specification.
+	// The specifications of the DTS migration task. You can invoke the [DescribeCloudbenchTask](https://help.aliyun.com/document_detail/230669.html) operation to obtain the specifications.
 	//
-	// > The stress testing task needs to migrate the baseline data from the source instance to the target instance. This parameter is required when you create a new DTS task.
+	// > The stress testing task requires migrating the benchmark data from the source instance to the target instance first. This parameter is required when you create a DTS task.
 	//
 	// example:
 	//
 	// medium
 	DtsJobClass *string `json:"DtsJobClass,omitempty" xml:"DtsJobClass,omitempty"`
-	// The ID of the DTS migration task. You can call the [ConfigureDtsJob](https://help.aliyun.com/document_detail/208399.html) operation to obtain the ID.
+	// The ID of the DTS migration task. You can obtain the ID by calling the [ConfigureDtsJob](https://help.aliyun.com/document_detail/208399.html) operation.
 	//
 	// > This parameter is required when a DTS task has been created in the DTS console.
 	//
@@ -169,23 +169,23 @@ type CreateCloudBenchTasksRequest struct {
 	//
 	// 23127
 	DtsJobId *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
-	// The status after the stress testing task ends. Valid values:
+	// The state of the stress testing task after it ends. Valid values:
 	//
 	// - **WAIT_TARGET**: Prepare the target instance for stress testing.
 	//
 	// - **WAIT_DBGATEWAY**: Prepare the stress testing deployment.
 	//
-	// - **WAIT_SQL**: Prepare the full SQL statements.
+	// - **WAIT_SQL**: Prepare full SQL statements.
 	//
-	// - **WAIT_LOGIC**: Prepare to start replaying the traffic.
+	// - **WAIT_LOGIC**: Prepare to start traffic replay.
 	//
-	// > When the stress testing task completes the status set by EndState, the task directly reaches the completed status.
+	// > After the stress testing task reaches the state specified by EndState, the task directly enters the completed state.
 	//
 	// example:
 	//
 	// WAIT_TARGET
 	EndState *string `json:"EndState,omitempty" xml:"EndState,omitempty"`
-	// The virtual private cloud (VPC) ID of the Database Gateway.
+	// The VPC ID of the database gateway.
 	//
 	// > This parameter is required when **ClientType*	- is set to **ECS**.
 	//
@@ -193,7 +193,7 @@ type CreateCloudBenchTasksRequest struct {
 	//
 	// vpc-t4nsnwvpbc1h76ja4****
 	GatewayVpcId *string `json:"GatewayVpcId,omitempty" xml:"GatewayVpcId,omitempty"`
-	// The IP address or domain name of the Database Gateway.
+	// The IP address or domain name of the database gateway.
 	//
 	// > This parameter is required when **ClientType*	- is set to **ECS**.
 	//
@@ -201,31 +201,31 @@ type CreateCloudBenchTasksRequest struct {
 	//
 	// 172.30.XX.XX
 	GatewayVpcIp *string `json:"GatewayVpcIp,omitempty" xml:"GatewayVpcIp,omitempty"`
-	// The replay speed of the source instance traffic on the target instance. The replay speed must be a positive integer. Valid values: **1*	- to **30**. Default value: **1**.
+	// The replay speed of the traffic from the source instance on the target instance. The replay speed must be a positive integer. Valid values: **1*	- to **30**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	Rate *string `json:"Rate,omitempty" xml:"Rate,omitempty"`
-	// The duration of the stress testing task. Unit: milliseconds.
+	// The duration of the stress testing task, in milliseconds.
 	//
 	// example:
 	//
 	// 86400000
 	RequestDuration *string `json:"RequestDuration,omitempty" xml:"RequestDuration,omitempty"`
-	// The end time of the stress testing task. The time is in the UNIX timestamp format. Unit: milliseconds.
+	// The end time of the stress testing task. The time is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1608888296001
 	RequestEndTime *string `json:"RequestEndTime,omitempty" xml:"RequestEndTime,omitempty"`
-	// The start time of the stress testing task. The time is in the UNIX timestamp format. Unit: milliseconds.
+	// The start time of the stress testing task. The time is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1608888296000
 	RequestStartTime *string `json:"RequestStartTime,omitempty" xml:"RequestStartTime,omitempty"`
-	// The duration of the generated stress testing. Unit: milliseconds.
+	// The duration of the generated stress testing, in milliseconds.
 	//
 	// > This parameter is required when **TaskType*	- is set to **smart pressure test**.
 	//
@@ -233,7 +233,7 @@ type CreateCloudBenchTasksRequest struct {
 	//
 	// 86400000
 	SmartPressureTime *string `json:"SmartPressureTime,omitempty" xml:"SmartPressureTime,omitempty"`
-	// The ID of the source instance. Only RDS MySQL and PolarDB MySQL instances are supported. You can call the [GetInstanceInspections](https://help.aliyun.com/document_detail/202857.html) operation to obtain the ID.
+	// Instance ID of the source instance. Only ApsaraDB RDS for MySQL and PolarDB for MySQL instances are supported. You can obtain instance ID by calling the [GetInstanceInspections](https://help.aliyun.com/document_detail/202857.html) operation.
 	//
 	// > This parameter is required when **DstType*	- is set to **Instance**.
 	//
@@ -243,13 +243,13 @@ type CreateCloudBenchTasksRequest struct {
 	//
 	// rm-2ze1jdv45i7l6****
 	SrcInstanceId *string `json:"SrcInstanceId,omitempty" xml:"SrcInstanceId,omitempty"`
-	// Reserved parameter.
+	// A reserved parameter.
 	//
 	// example:
 	//
 	// None
 	SrcPublicIp *string `json:"SrcPublicIp,omitempty" xml:"SrcPublicIp,omitempty"`
-	// The privileged account of the source instance. Value: **admin**.
+	// The privileged account of the source instance. Valid value: **admin**.
 	//
 	// > This parameter is required when **DstType*	- is set to **Instance**.
 	//
@@ -265,11 +265,11 @@ type CreateCloudBenchTasksRequest struct {
 	//
 	// test123
 	SrcSuperPassword *string `json:"SrcSuperPassword,omitempty" xml:"SrcSuperPassword,omitempty"`
-	// The type of stress testing task. Valid values:
+	// The type of the stress testing task. Valid values:
 	//
-	// - **pressure test*	- (default): Intelligent stress testing, which replays the traffic captured from the source instance on the target instance at the maximum speed supported by the target instance type.
+	// - **pressure test*	- (default): Intelligent stress testing. Traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.
 	//
-	// - **smart pressure test**: Generated stress testing, which analyzes and learns from the traffic captured from the source instance in a short period of time, generates traffic that is consistent with the business model and traffic distribution of the original traffic for continuous stress testing, reduces the time for collecting data from the source instance, and reduces storage costs and performance overhead.
+	// - **smart pressure test**: Generated stress testing. Traffic captured from the target instance over a short period is analyzed and learned to generate traffic that maintains the same business model and traffic distribution as the original traffic for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.
 	//
 	// This parameter is required.
 	//
@@ -277,7 +277,7 @@ type CreateCloudBenchTasksRequest struct {
 	//
 	// pressure test
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// The temporary directory generated by the stress testing.
+	// The temporary directory generated for stress testing.
 	//
 	// example:
 	//
