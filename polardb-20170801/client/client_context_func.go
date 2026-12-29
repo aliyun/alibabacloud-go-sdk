@@ -16074,6 +16074,10 @@ func (client *Client) DescribeCostRulesWithContext(ctx context.Context, request 
 		query["ModelName"] = request.ModelName
 	}
 
+	if !dara.IsNil(request.ModelPrefix) {
+		query["ModelPrefix"] = request.ModelPrefix
+	}
+
 	if !dara.IsNil(request.ModelServiceId) {
 		query["ModelServiceId"] = request.ModelServiceId
 	}
@@ -23410,9 +23414,9 @@ func (client *Client) DescribePolarClawMCPServersWithContext(ctx context.Context
 //
 // ## Request description
 //
-// - Retrieves information about all plugins in a specified application, including built-in and user-installed plugins.
+// - This API retrieves information about all plugins under a specified application, including built-in and user-installed plugins.
 //
-// - You can use the PluginList parameter to request information about specific plugins. If this parameter is not provided, details of all plugins are returned.
+// - You can use the `PluginList` parameter to selectively request information about specific plugins. If this parameter is not provided, details of all plugins are returned.
 //
 // @param request - DescribePolarClawPluginsRequest
 //
@@ -23834,7 +23838,7 @@ func (client *Client) DescribePolarClawSkillsMarketWithContext(ctx context.Conte
 //
 // ## Before you begin
 //
-// This section explains that the TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel and provides a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.
+// The TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel. The following is a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.
 //
 // @param request - DescribePolarClawTaskRequest
 //

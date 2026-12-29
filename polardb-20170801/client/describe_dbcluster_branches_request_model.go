@@ -40,7 +40,7 @@ type DescribeDBClusterBranchesRequest struct {
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Specifies whether to query only the persistent control status. Default value: true. If this parameter is set to true, the kernel branch list is not queried. If you explicitly set this parameter to false, the branch list and pagination information are returned.
+	// Specifies whether to query only the persistent control status. Default value: true. If you set this parameter to true, the kernel branch list is not queried. If you explicitly set this parameter to false, the branch list and pagination information are returned.
 	//
 	// example:
 	//

@@ -32,7 +32,7 @@ type GetPolarClawConfigResponseBody struct {
 	//
 	// pa-**************
 	ApplicationId *string `json:"ApplicationId,omitempty" xml:"ApplicationId,omitempty"`
-	// The response status code.
+	// The returned status code.
 	//
 	// example:
 	//
@@ -48,13 +48,13 @@ type GetPolarClawConfigResponseBody struct {
 	//
 	// }
 	Config map[string]interface{} `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The configuration hash, which is used as an optimistic lock for subsequent patch operations.
+	// The configuration hash.
 	//
 	// example:
 	//
 	// 005b55a8e870aaf866598e48a6af0bdbfa3fef704770c5e1cbad99648beaa661
 	Hash *string `json:"Hash,omitempty" xml:"Hash,omitempty"`
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//

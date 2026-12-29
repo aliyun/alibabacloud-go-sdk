@@ -21,6 +21,8 @@ type iDescribeCostRulesRequest interface {
 	GetInputTokenTier() *string
 	SetModelName(v string) *DescribeCostRulesRequest
 	GetModelName() *string
+	SetModelPrefix(v string) *DescribeCostRulesRequest
+	GetModelPrefix() *string
 	SetModelServiceId(v string) *DescribeCostRulesRequest
 	GetModelServiceId() *string
 	SetPageNumber(v int32) *DescribeCostRulesRequest
@@ -32,19 +34,25 @@ type iDescribeCostRulesRequest interface {
 }
 
 type DescribeCostRulesRequest struct {
-	// The cost rule ID.
+	// The ID of the cost rule.
 	//
 	// example:
 	//
 	// cr-xxx
 	CostRuleId *string `json:"CostRuleId,omitempty" xml:"CostRuleId,omitempty"`
-	// The effective target type. Valid values: global, consumerGroup, and consumer.
+	// The type of the effective target. Valid values:
+	//
+	// - global
+	//
+	// - consumerGroup
+	//
+	// - consumer
 	//
 	// example:
 	//
 	// global
 	EffectiveTargetType *string `json:"EffectiveTargetType,omitempty" xml:"EffectiveTargetType,omitempty"`
-	// The effective target value.
+	// The value of the effective target.
 	//
 	// example:
 	//
@@ -58,7 +66,21 @@ type DescribeCostRulesRequest struct {
 	//
 	// pg-xxxxxxxx
 	GwClusterId *string `json:"GwClusterId,omitempty" xml:"GwClusterId,omitempty"`
-	// The input token tier used for filtering. Returns rules that include this tier. An empty string filters the default tier. Valid values: 0-32K, 32K-64K, 64K-128K, 128K-256K, 256K-512K, 512K-1M, and 1M+.
+	// The input token tier used for filtering. Rules that include this tier are returned. An empty string specifies the default tier. Valid values:
+	//
+	// - 0-32K
+	//
+	// - 32K-64K
+	//
+	// - 64K-128K
+	//
+	// - 128K-256K
+	//
+	// - 256K-512K
+	//
+	// - 512K-1M
+	//
+	// - 1M+
 	//
 	// example:
 	//
@@ -70,6 +92,12 @@ type DescribeCostRulesRequest struct {
 	//
 	// qwen3-max
 	ModelName *string `json:"ModelName,omitempty" xml:"ModelName,omitempty"`
+	// The prefix of the model name. You do not need to add wildcards. The percent sign (%) and underscore (_) are matched as regular characters. If both ModelPrefix and ModelName are specified, the intersection of the two conditions is used.
+	//
+	// example:
+	//
+	// qwen3.5-
+	ModelPrefix *string `json:"ModelPrefix,omitempty" xml:"ModelPrefix,omitempty"`
 	// The ID of the model service.
 	//
 	// example:
@@ -136,6 +164,10 @@ func (s *DescribeCostRulesRequest) GetModelName() *string {
 	return s.ModelName
 }
 
+func (s *DescribeCostRulesRequest) GetModelPrefix() *string {
+	return s.ModelPrefix
+}
+
 func (s *DescribeCostRulesRequest) GetModelServiceId() *string {
 	return s.ModelServiceId
 }
@@ -179,6 +211,11 @@ func (s *DescribeCostRulesRequest) SetInputTokenTier(v string) *DescribeCostRule
 
 func (s *DescribeCostRulesRequest) SetModelName(v string) *DescribeCostRulesRequest {
 	s.ModelName = &v
+	return s
+}
+
+func (s *DescribeCostRulesRequest) SetModelPrefix(v string) *DescribeCostRulesRequest {
+	s.ModelPrefix = &v
 	return s
 }
 

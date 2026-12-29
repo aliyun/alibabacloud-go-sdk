@@ -68,7 +68,15 @@ type DescribeDBClusterBranchesResponseBody struct {
 	//
 	// F45FFACC-8A34-4D8C-8D98-4313C73D3529
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status of the branch feature. Valid values: ON, OFF, and UNKNOWN. ON indicates that the feature is enabled. OFF indicates that the feature is disabled. UNKNOWN indicates that the control status cannot be determined. The backend status is retained, and UNKNOWN is not converted to OFF.
+	// The status of the branch feature. Valid values:
+	//
+	// - ON: Enabled.
+	//
+	// - OFF: Disabled.
+	//
+	// - UNKNOWN: The control status cannot be determined.
+	//
+	// The backend status is retained, and UNKNOWN is not converted to OFF.
 	//
 	// example:
 	//
@@ -185,7 +193,7 @@ func (s *DescribeDBClusterBranchesResponseBody) Validate() error {
 }
 
 type DescribeDBClusterBranchesResponseBodyItems struct {
-	// The branch name. The name and letter case returned by the backend are retained.
+	// The name and letter case returned by the backend are retained.
 	//
 	// example:
 	//

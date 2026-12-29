@@ -139,13 +139,13 @@ func (s *DescribePolarClawPluginsResponseBody) Validate() error {
 }
 
 type DescribePolarClawPluginsResponseBodyDiagnostics struct {
-	// The diagnostic level. Valid values: `error` and `warn`.
+	// The level of the diagnostic information. Valid values: `error` and `warn`.
 	//
 	// example:
 	//
 	// warn
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
-	// The details of the diagnostic message.
+	// The details of the diagnostic information.
 	//
 	// example:
 	//
@@ -214,7 +214,7 @@ func (s *DescribePolarClawPluginsResponseBodyDiagnostics) Validate() error {
 }
 
 type DescribePolarClawPluginsResponseBodyPlugins struct {
-	// The list of provided channel IDs. An empty array indicates that no channel IDs are available.
+	// The list of provided channel IDs. An empty array indicates no channel IDs.
 	ChannelIds []*string `json:"ChannelIds,omitempty" xml:"ChannelIds,omitempty" type:"Repeated"`
 	// The description of the plugin.
 	//
@@ -222,13 +222,13 @@ type DescribePolarClawPluginsResponseBodyPlugins struct {
 	//
 	// Lark/Feishu channel plugin with im/doc/wiki/drive/task/calendar tools
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The error message. If this field is missing, no error occurred.
+	// The error message. A missing value indicates no error.
 	//
 	// example:
 	//
 	// null
 	Error *string `json:"Error,omitempty" xml:"Error,omitempty"`
-	// The format of the plugin. This field can be an empty string.
+	// The format of the plugin. This can be an empty string.
 	//
 	// example:
 	//
@@ -246,13 +246,13 @@ type DescribePolarClawPluginsResponseBodyPlugins struct {
 	//
 	// Feishu
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The origin of the plugin. Valid values: `bundled` (built-in), `global` (global), and `user-install` (user-installed).
+	// The origin. Valid values: `bundled` (built-in), `global` (global), and `user-install` (user-installed).
 	//
 	// example:
 	//
 	// global
 	Origin *string `json:"Origin,omitempty" xml:"Origin,omitempty"`
-	// The list of provided provider IDs. An empty array indicates that no provider IDs are available.
+	// The list of provided provider IDs. An empty array indicates no provider IDs.
 	ProviderIds []*string `json:"ProviderIds,omitempty" xml:"ProviderIds,omitempty" type:"Repeated"`
 	// The path to the plugin entry file.
 	//
@@ -260,7 +260,7 @@ type DescribePolarClawPluginsResponseBodyPlugins struct {
 	//
 	// /home/node/.openclaw/extensions/openclaw-lark/index.js
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The status of the plugin. Valid values: `loaded` (loaded), `disabled` (disabled), and `error` (failed to load).
+	// The status of the plugin. Valid values: `loaded`, `disabled`, and `error`.
 	//
 	// example:
 	//

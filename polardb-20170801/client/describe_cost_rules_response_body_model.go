@@ -27,6 +27,10 @@ type iDescribeCostRulesResponseBody interface {
 
 type DescribeCostRulesResponseBody struct {
 	// The list of cost rules.
+	//
+	// example:
+	//
+	// [{"InputCostPointsPerMillion":"1000","OutputCostPointsPerMillion":"2000","CacheCostPointsPerMillion":"40","ExplicitCacheCostPointsPerMillion":"100","CacheCreationCostPointsPerMillion":"400","ImageCostPointsPerCount":"5","VideoCostPointsPerSecond":"20","InputTokenTier":"0-32K","InputTokenTiers":[{"Tier":"0-32K","InputCostPointsPerMillion":"1000"}],"EffectiveStartTime":"2026-09-01T00:00:00Z","EffectiveEndTime":"2026-10-01T00:00:00Z","EffectiveTargetType":"consumer","EffectiveTargetValue":"c-xxx","Model":"qwen3-max","ModelServiceId":"ms-xxx","ModelServiceName":"qwen-service","CostRuleId":"cr-xxx","GwClusterId":"gw-xxx","GmtCreated":"2026-09-01T12:00:00Z","GmtModified":"2026-09-21T11:23:57Z"}]
 	Items []*DescribeCostRulesResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -52,7 +56,7 @@ type DescribeCostRulesResponseBody struct {
 	//
 	// 24A1990B-4F6E-482B-B8CB-75C612******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of pages.
+	// The total number of pages calculated based on the total number of filtered logical cost rules and the number of entries per page.
 	//
 	// example:
 	//
@@ -151,7 +155,7 @@ func (s *DescribeCostRulesResponseBody) Validate() error {
 }
 
 type DescribeCostRulesResponseBodyItems struct {
-	// The cache read cost points per million tokens. Default value: 0.
+	// The cache cost points per million tokens. Default value: 0.
 	//
 	// example:
 	//
@@ -163,19 +167,19 @@ type DescribeCostRulesResponseBodyItems struct {
 	//
 	// 400
 	CacheCreationCostPointsPerMillion *string `json:"CacheCreationCostPointsPerMillion,omitempty" xml:"CacheCreationCostPointsPerMillion,omitempty"`
-	// The ID of the cost rule.
+	// The cost rule ID.
 	//
 	// example:
 	//
 	// 924d450014e64e88ac6e8486f8e990**
 	CostRuleId *string `json:"CostRuleId,omitempty" xml:"CostRuleId,omitempty"`
-	// The effective end time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC time).
+	// The effective end time. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2026-10-01T00:00:00Z
 	EffectiveEndTime *string `json:"EffectiveEndTime,omitempty" xml:"EffectiveEndTime,omitempty"`
-	// The effective start time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC time).
+	// The effective start time. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -205,7 +209,7 @@ type DescribeCostRulesResponseBodyItems struct {
 	//
 	// 2026-01-04T16:09:29+08:00
 	GmtCreated *string `json:"GmtCreated,omitempty" xml:"GmtCreated,omitempty"`
-	// The last update time.
+	// The update time.
 	//
 	// example:
 	//
@@ -235,15 +239,19 @@ type DescribeCostRulesResponseBodyItems struct {
 	//
 	// 0-32K
 	InputTokenTier *string `json:"InputTokenTier,omitempty" xml:"InputTokenTier,omitempty"`
-	// The non-cumulative tiered pricing for input tokens. Each element contains Tier and InputCostPointsPerMillion.
+	// The non-cumulative tiered pricing for input tokens. Each element includes Tier and InputCostPointsPerMillion.
+	//
+	// example:
+	//
+	// [{"Tier":"0-32K","InputCostPointsPerMillion":"1000"}]
 	InputTokenTiers []*DescribeCostRulesResponseBodyItemsInputTokenTiers `json:"InputTokenTiers,omitempty" xml:"InputTokenTiers,omitempty" type:"Repeated"`
-	// The name of the model.
+	// The model name.
 	//
 	// example:
 	//
 	// gpt-4
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
-	// The ID of the model service.
+	// The model service ID.
 	//
 	// example:
 	//
@@ -471,7 +479,7 @@ func (s *DescribeCostRulesResponseBodyItems) Validate() error {
 }
 
 type DescribeCostRulesResponseBodyItemsInputTokenTiers struct {
-	// The input cost points per million tokens for this tier.
+	// The input cost points per million tokens for the tier.
 	//
 	// example:
 	//
