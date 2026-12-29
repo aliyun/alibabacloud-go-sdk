@@ -25,7 +25,7 @@ type iDescribeInstancesResponseBody interface {
 
 type DescribeInstancesResponseBody struct {
 	Instances *DescribeInstancesResponseBodyInstances `json:"Instances,omitempty" xml:"Instances,omitempty" type:"Struct"`
-	// The query token returned by the current call.
+	// The pagination token returned by this call.
 	//
 	// example:
 	//
@@ -51,7 +51,7 @@ type DescribeInstancesResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The total number of instances queried.
 	//
-	// > When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is meaningless.
+	// > When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is invalid.
 	//
 	// example:
 	//
@@ -1045,9 +1045,14 @@ func (s *DescribeInstancesResponseBodyInstancesInstanceClockOptions) Validate() 
 }
 
 type DescribeInstancesResponseBodyInstancesInstanceCpuOptions struct {
-	CoreCount   *int32 `json:"CoreCount,omitempty" xml:"CoreCount,omitempty"`
-	EnableVISST *bool  `json:"EnableVISST,omitempty" xml:"EnableVISST,omitempty"`
-	EnableVRDT  *bool  `json:"EnableVRDT,omitempty" xml:"EnableVRDT,omitempty"`
+	AllowedCpuPlatforms *DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms `json:"AllowedCpuPlatforms,omitempty" xml:"AllowedCpuPlatforms,omitempty" type:"Struct"`
+	CoreCount           *int32                                                                       `json:"CoreCount,omitempty" xml:"CoreCount,omitempty"`
+	// example:
+	//
+	// intel
+	CpuPlatform *string `json:"CpuPlatform,omitempty" xml:"CpuPlatform,omitempty"`
+	EnableVISST *bool   `json:"EnableVISST,omitempty" xml:"EnableVISST,omitempty"`
+	EnableVRDT  *bool   `json:"EnableVRDT,omitempty" xml:"EnableVRDT,omitempty"`
 	// example:
 	//
 	// enabled
@@ -1066,8 +1071,16 @@ func (s DescribeInstancesResponseBodyInstancesInstanceCpuOptions) GoString() str
 	return s.String()
 }
 
+func (s *DescribeInstancesResponseBodyInstancesInstanceCpuOptions) GetAllowedCpuPlatforms() *DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms {
+	return s.AllowedCpuPlatforms
+}
+
 func (s *DescribeInstancesResponseBodyInstancesInstanceCpuOptions) GetCoreCount() *int32 {
 	return s.CoreCount
+}
+
+func (s *DescribeInstancesResponseBodyInstancesInstanceCpuOptions) GetCpuPlatform() *string {
+	return s.CpuPlatform
 }
 
 func (s *DescribeInstancesResponseBodyInstancesInstanceCpuOptions) GetEnableVISST() *bool {
@@ -1098,8 +1111,18 @@ func (s *DescribeInstancesResponseBodyInstancesInstanceCpuOptions) GetTurboMode(
 	return s.TurboMode
 }
 
+func (s *DescribeInstancesResponseBodyInstancesInstanceCpuOptions) SetAllowedCpuPlatforms(v *DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms) *DescribeInstancesResponseBodyInstancesInstanceCpuOptions {
+	s.AllowedCpuPlatforms = v
+	return s
+}
+
 func (s *DescribeInstancesResponseBodyInstancesInstanceCpuOptions) SetCoreCount(v int32) *DescribeInstancesResponseBodyInstancesInstanceCpuOptions {
 	s.CoreCount = &v
+	return s
+}
+
+func (s *DescribeInstancesResponseBodyInstancesInstanceCpuOptions) SetCpuPlatform(v string) *DescribeInstancesResponseBodyInstancesInstanceCpuOptions {
+	s.CpuPlatform = &v
 	return s
 }
 
@@ -1139,6 +1162,36 @@ func (s *DescribeInstancesResponseBodyInstancesInstanceCpuOptions) SetTurboMode(
 }
 
 func (s *DescribeInstancesResponseBodyInstancesInstanceCpuOptions) Validate() error {
+	if s.AllowedCpuPlatforms != nil {
+		if err := s.AllowedCpuPlatforms.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms struct {
+	AllowedCpuPlatform []*string `json:"AllowedCpuPlatform,omitempty" xml:"AllowedCpuPlatform,omitempty" type:"Repeated"`
+}
+
+func (s DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms) GetAllowedCpuPlatform() []*string {
+	return s.AllowedCpuPlatform
+}
+
+func (s *DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms) SetAllowedCpuPlatform(v []*string) *DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms {
+	s.AllowedCpuPlatform = v
+	return s
+}
+
+func (s *DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms) Validate() error {
 	return dara.Validate(s)
 }
 

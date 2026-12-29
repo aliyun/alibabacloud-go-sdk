@@ -13,6 +13,8 @@ type iDescribeInstanceAttributeResponseBody interface {
 	GetClusterId() *string
 	SetCpu(v int32) *DescribeInstanceAttributeResponseBody
 	GetCpu() *int32
+	SetCpuOptions(v *DescribeInstanceAttributeResponseBodyCpuOptions) *DescribeInstanceAttributeResponseBody
+	GetCpuOptions() *DescribeInstanceAttributeResponseBodyCpuOptions
 	SetCreationTime(v string) *DescribeInstanceAttributeResponseBody
 	GetCreationTime() *string
 	SetCreditSpecification(v string) *DescribeInstanceAttributeResponseBody
@@ -86,7 +88,7 @@ type iDescribeInstanceAttributeResponseBody interface {
 type DescribeInstanceAttributeResponseBody struct {
 	// The ID of the cluster to which the instance belongs.
 	//
-	// > This parameter will be deprecated. To improve compatibility, use other parameters instead.
+	// > This parameter is about to be deprecated. To improve compatibility, use other parameters.
 	//
 	// example:
 	//
@@ -98,17 +100,19 @@ type DescribeInstanceAttributeResponseBody struct {
 	//
 	// 8
 	Cpu *int32 `json:"Cpu,omitempty" xml:"Cpu,omitempty"`
+	// The CPU options.
+	CpuOptions *DescribeInstanceAttributeResponseBodyCpuOptions `json:"CpuOptions,omitempty" xml:"CpuOptions,omitempty" type:"Struct"`
 	// The time when the instance was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. For more information, see [ISO 8601](https://help.aliyun.com/document_detail/25696.html).
 	//
 	// example:
 	//
 	// 2017-12-10T04:04Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The operating pattern of the burstable instance. Valid values:
+	// The running mode of the burstable instance. Valid values:
 	//
-	// - Standard: Standard pattern. For more information about instance performance, see [performance schema](~~59977#section-svb-w9d-dju~~).
+	// - Standard: Standard mode. For more information about instance performance, see [Performance schema](~~59977#section-svb-w9d-dju~~).
 	//
-	// - Unlimited: Unlimited pattern. For more information about instance performance, see [performance schema](~~59977#section-svb-w9d-dju~~).
+	// - Unlimited: Unlimited mode. For more information about instance performance, see [Performance schema](~~59977#section-svb-w9d-dju~~).
 	//
 	// example:
 	//
@@ -122,9 +126,9 @@ type DescribeInstanceAttributeResponseBody struct {
 	//
 	// testDescription
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The Elastic IP Address (EIP) binding information.
+	// The EIP information.
 	EipAddress *DescribeInstanceAttributeResponseBodyEipAddress `json:"EipAddress,omitempty" xml:"EipAddress,omitempty" type:"Struct"`
-	// Specifies whether the jumbo frame feature is enabled for the ECS instance. Valid values:
+	// Indicates whether the jumbo frame feature is enabled for the ECS instance. Valid values:
 	//
 	// - true: Enabled.
 	//
@@ -136,7 +140,7 @@ type DescribeInstanceAttributeResponseBody struct {
 	//
 	// false
 	EnableJumboFrame *bool `json:"EnableJumboFrame,omitempty" xml:"EnableJumboFrame,omitempty"`
-	// Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:
+	// Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:
 	//
 	// - true: Enabled.
 	//
@@ -213,7 +217,7 @@ type DescribeInstanceAttributeResponseBody struct {
 	//
 	// - PayByTraffic: Pay-by-traffic.
 	//
-	// > In the **pay-by-traffic*	- pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth*	- pattern.
+	// > In the **pay-by-traffic*	- mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth*	- mode.
 	//
 	// example:
 	//
@@ -294,7 +298,7 @@ type DescribeInstanceAttributeResponseBody struct {
 	//
 	// - StopCharging: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. Whether the instance can be successfully restarted depends on the availability of resources in the current region.
 	//
-	// - Not-applicable: The instance does not support the economical mode.
+	// - Not-applicable: The instance does not support economical mode.
 	//
 	// example:
 	//
@@ -302,7 +306,7 @@ type DescribeInstanceAttributeResponseBody struct {
 	StoppedMode *string `json:"StoppedMode,omitempty" xml:"StoppedMode,omitempty"`
 	// The VLAN ID of the instance.
 	//
-	// > This parameter will be deprecated. To improve compatibility, use other parameters instead.
+	// > This parameter is about to be deprecated. To improve compatibility, use other parameters.
 	//
 	// example:
 	//
@@ -332,6 +336,10 @@ func (s *DescribeInstanceAttributeResponseBody) GetClusterId() *string {
 
 func (s *DescribeInstanceAttributeResponseBody) GetCpu() *int32 {
 	return s.Cpu
+}
+
+func (s *DescribeInstanceAttributeResponseBody) GetCpuOptions() *DescribeInstanceAttributeResponseBodyCpuOptions {
+	return s.CpuOptions
 }
 
 func (s *DescribeInstanceAttributeResponseBody) GetCreationTime() *string {
@@ -477,6 +485,11 @@ func (s *DescribeInstanceAttributeResponseBody) SetClusterId(v string) *Describe
 
 func (s *DescribeInstanceAttributeResponseBody) SetCpu(v int32) *DescribeInstanceAttributeResponseBody {
 	s.Cpu = &v
+	return s
+}
+
+func (s *DescribeInstanceAttributeResponseBody) SetCpuOptions(v *DescribeInstanceAttributeResponseBodyCpuOptions) *DescribeInstanceAttributeResponseBody {
+	s.CpuOptions = v
 	return s
 }
 
@@ -651,6 +664,11 @@ func (s *DescribeInstanceAttributeResponseBody) SetZoneId(v string) *DescribeIns
 }
 
 func (s *DescribeInstanceAttributeResponseBody) Validate() error {
+	if s.CpuOptions != nil {
+		if err := s.CpuOptions.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.DedicatedHostAttribute != nil {
 		if err := s.DedicatedHostAttribute.Validate(); err != nil {
 			return err
@@ -697,6 +715,76 @@ func (s *DescribeInstanceAttributeResponseBody) Validate() error {
 		}
 	}
 	return nil
+}
+
+type DescribeInstanceAttributeResponseBodyCpuOptions struct {
+	AllowedCpuPlatforms *DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms `json:"AllowedCpuPlatforms,omitempty" xml:"AllowedCpuPlatforms,omitempty" type:"Struct"`
+	// The actual CPU platform on which the instance is running, such as intel. This parameter is valid only for instances of cross-platform instance types, which currently include only e instances.
+	//
+	// example:
+	//
+	// intel
+	CpuPlatform *string `json:"CpuPlatform,omitempty" xml:"CpuPlatform,omitempty"`
+}
+
+func (s DescribeInstanceAttributeResponseBodyCpuOptions) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeInstanceAttributeResponseBodyCpuOptions) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeInstanceAttributeResponseBodyCpuOptions) GetAllowedCpuPlatforms() *DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms {
+	return s.AllowedCpuPlatforms
+}
+
+func (s *DescribeInstanceAttributeResponseBodyCpuOptions) GetCpuPlatform() *string {
+	return s.CpuPlatform
+}
+
+func (s *DescribeInstanceAttributeResponseBodyCpuOptions) SetAllowedCpuPlatforms(v *DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms) *DescribeInstanceAttributeResponseBodyCpuOptions {
+	s.AllowedCpuPlatforms = v
+	return s
+}
+
+func (s *DescribeInstanceAttributeResponseBodyCpuOptions) SetCpuPlatform(v string) *DescribeInstanceAttributeResponseBodyCpuOptions {
+	s.CpuPlatform = &v
+	return s
+}
+
+func (s *DescribeInstanceAttributeResponseBodyCpuOptions) Validate() error {
+	if s.AllowedCpuPlatforms != nil {
+		if err := s.AllowedCpuPlatforms.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms struct {
+	AllowedCpuPlatform []*string `json:"AllowedCpuPlatform,omitempty" xml:"AllowedCpuPlatform,omitempty" type:"Repeated"`
+}
+
+func (s DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms) GetAllowedCpuPlatform() []*string {
+	return s.AllowedCpuPlatform
+}
+
+func (s *DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms) SetAllowedCpuPlatform(v []*string) *DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms {
+	s.AllowedCpuPlatform = v
+	return s
+}
+
+func (s *DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms) Validate() error {
+	return dara.Validate(s)
 }
 
 type DescribeInstanceAttributeResponseBodyDedicatedHostAttribute struct {
@@ -751,7 +839,7 @@ type DescribeInstanceAttributeResponseBodyEipAddress struct {
 	//
 	// eip-wz9uilio26dfscamm****
 	AllocationId *string `json:"AllocationId,omitempty" xml:"AllocationId,omitempty"`
-	// The public bandwidth limit of the EIP. Unit: Mbit/s.
+	// The Internet bandwidth limit of the EIP. Unit: Mbit/s.
 	//
 	// example:
 	//
@@ -763,7 +851,7 @@ type DescribeInstanceAttributeResponseBodyEipAddress struct {
 	//
 	// - PayByTraffic: Pay-by-traffic.
 	//
-	// > In the **pay-by-traffic*	- pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth*	- pattern.
+	// > In the **pay-by-traffic*	- mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth*	- mode.
 	//
 	// example:
 	//
@@ -853,13 +941,13 @@ func (s *DescribeInstanceAttributeResponseBodyInnerIpAddress) Validate() error {
 type DescribeInstanceAttributeResponseBodyNetworkOptions struct {
 	// The bandwidth weight.
 	//
-	// The supported values vary by instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the supported bandwidth weights for the current instance type.
+	// The supported values vary by instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the supported bandwidth weight values for the current instance type.
 	//
 	// example:
 	//
 	// Vpc-L1
 	BandwidthWeighting *string `json:"BandwidthWeighting,omitempty" xml:"BandwidthWeighting,omitempty"`
-	// Specifies whether the jumbo frame feature is enabled for the instance. Valid values:
+	// Indicates whether the jumbo frame feature is enabled for the instance. Valid values:
 	//
 	// - true: Enabled.
 	//
@@ -871,7 +959,7 @@ type DescribeInstanceAttributeResponseBodyNetworkOptions struct {
 	//
 	// false
 	EnableJumboFrame *bool `json:"EnableJumboFrame,omitempty" xml:"EnableJumboFrame,omitempty"`
-	// Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:
+	// Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:
 	//
 	// - true: Enabled.
 	//
@@ -1032,7 +1120,7 @@ func (s *DescribeInstanceAttributeResponseBodySecurityGroupIds) Validate() error
 }
 
 type DescribeInstanceAttributeResponseBodySecurityOptions struct {
-	// Specifies whether UEFI Secure Boot is enabled.
+	// Indicates whether UEFI Secure Boot is enabled.
 	//
 	// example:
 	//

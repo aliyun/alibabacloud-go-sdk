@@ -32,13 +32,13 @@ type DescribeSnapshotWarmupsRequest struct {
 	//
 	// - If you do not specify a value in the Settings or the specified value is less than 10, the default value is 10.
 	//
-	// - If the specified value is greater than 100, the default value is 100.
+	// - If the specified value in the Settings is greater than 100, the default value is 100.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Set the value to the NextToken value returned from the previous API call.
+	// The query token. Set the value to the `NextToken` value returned from the previous API call.
 	//
 	// example:
 	//
@@ -53,29 +53,29 @@ type DescribeSnapshotWarmupsRequest struct {
 	// cn-hangzhou
 	RegionId        *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The snapshot IDs. Array length: 1 to 10.
+	// The IDs of the snapshots. The array length ranges from 1 to 10.
 	//
 	// example:
 	//
 	// ["s-bp67acfmxazb4p****"]
 	SnapshotId []*string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty" type:"Repeated"`
-	// The warm-up status. Valid values:
+	// The prefetch status. Valid values:
 	//
-	// - Enabling: The warm-up is being enabled.
+	// - Enabling: The prefetch is being enabled.
 	//
-	// - Progressing: The warm-up is in progress.
+	// - Progressing: The prefetch is in progress.
 	//
-	// - Enabled: The warm-up is completed.
+	// - Enabled: The prefetch is completed.
 	//
-	// - Disabling: The warm-up is being disabled.
+	// - Disabling: The prefetch is being disabled.
 	//
-	// - Disabled: The warm-up is disabled.
+	// - Disabled: The prefetch is disabled.
 	//
 	// example:
 	//
 	// Enabled
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The zone IDs. Array length: 1 to 10.
+	// The IDs of the zones. The array length ranges from 1 to 10.
 	//
 	// example:
 	//

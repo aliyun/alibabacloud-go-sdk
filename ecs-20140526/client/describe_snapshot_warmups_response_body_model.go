@@ -26,19 +26,19 @@ type DescribeSnapshotWarmupsResponseBody struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Set the value to the NextToken value returned from the previous API call.
+	// The query token. Set the value to the `NextToken` value returned from the previous API call.
 	//
 	// example:
 	//
 	// caeba0bbb2be03f84eb48b699f0a****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The snapshot warm-up information.
+	// The snapshot prefetch information.
 	SnapshotWarmups []*DescribeSnapshotWarmupsResponseBodySnapshotWarmups `json:"SnapshotWarmups,omitempty" xml:"SnapshotWarmups,omitempty" type:"Repeated"`
 }
 
@@ -100,61 +100,61 @@ func (s *DescribeSnapshotWarmupsResponseBody) Validate() error {
 }
 
 type DescribeSnapshotWarmupsResponseBodySnapshotWarmups struct {
-	// The available number of concurrent creations of performance-preserved cloud disks from the warmed-up snapshot.
+	// The number of performance-preserved disks that can be concurrently created from the prefetched snapshot in a single operation.
 	//
 	// example:
 	//
 	// 200
 	AvailablePerformancePreservedCount *int32 `json:"AvailablePerformancePreservedCount,omitempty" xml:"AvailablePerformancePreservedCount,omitempty"`
-	// The time when the warm-up disabling was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
+	// The time when the prefetch disabling was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. The time is in UTC.
 	//
 	// example:
 	//
 	// 2026-06-20T10:01:00Z
 	DisabledTime *string `json:"DisabledTime,omitempty" xml:"DisabledTime,omitempty"`
-	// The time when the warm-up disabling started. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
+	// The time when the prefetch disabling started. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. The time is in UTC.
 	//
 	// example:
 	//
 	// 2026-06-20T10:00:00Z
 	DisablingTime *string `json:"DisablingTime,omitempty" xml:"DisablingTime,omitempty"`
-	// The time when the warm-up was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
+	// The time when the prefetch was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. The time is in UTC.
 	//
 	// example:
 	//
 	// 2026-06-20T08:01:00Z
 	EnabledTime *string `json:"EnabledTime,omitempty" xml:"EnabledTime,omitempty"`
-	// The time when the warm-up was enabled. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
+	// The time when the prefetch was enabled. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. The time is in UTC.
 	//
 	// example:
 	//
 	// 2026-06-20T08:00:00Z
 	EnablingTime *string `json:"EnablingTime,omitempty" xml:"EnablingTime,omitempty"`
-	// The maximum number of concurrent creations of performance-preserved cloud disks from the warmed-up snapshot.
+	// The maximum number of performance-preserved disks that can be concurrently created from the prefetched snapshot in a single operation.
 	//
 	// example:
 	//
 	// 200
 	MaxConcurrencyCreateDiskCount *int32 `json:"MaxConcurrencyCreateDiskCount,omitempty" xml:"MaxConcurrencyCreateDiskCount,omitempty"`
-	// The warm-up retention period.
+	// The retention period of the snapshot prefetch.
 	//
 	// example:
 	//
 	// 2
 	RetentionHours *int32 `json:"RetentionHours,omitempty" xml:"RetentionHours,omitempty"`
-	// The snapshot ID.
+	// The ID of the snapshot.
 	//
 	// example:
 	//
 	// s-bp15ed6xe1yxeycg7****
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
-	// The warm-up status.
+	// The prefetch status.
 	//
 	// example:
 	//
 	// Enabled
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The zone ID.
+	// The ID of the zone.
 	//
 	// example:
 	//

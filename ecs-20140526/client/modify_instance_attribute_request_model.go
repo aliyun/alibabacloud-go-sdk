@@ -65,41 +65,41 @@ type ModifyInstanceAttributeRequest struct {
 	//
 	// Standard
 	CreditSpecification *string `json:"CreditSpecification,omitempty" xml:"CreditSpecification,omitempty"`
-	// The release protection property of the instance. Specifies whether the instance can be released from the ECS console or by calling the [DeleteInstance](https://help.aliyun.com/document_detail/25507.html) operation.
+	// The release protection attribute of the instance. Specifies whether the instance can be released from the ECS console or by calling the [DeleteInstance](https://help.aliyun.com/document_detail/25507.html) operation.
 	//
-	// > This property applies only to pay-as-you-go instances. It only restricts manual release operations and does not take effect on system release operations.
+	// > This attribute applies only to pay-as-you-go instances and restricts only manual release operations. It does not take effect on system release operations.
 	//
 	// example:
 	//
 	// false
 	DeletionProtection *bool `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
-	// The description of the instance. The description must be 2 to 256 characters in length and can contain letters and Chinese characters. It cannot start with http:// or https://.
+	// The instance description. The description must be 2 to 256 characters in length and can contain letters and Chinese characters. It cannot start with http:// or https://.
 	//
 	// example:
 	//
 	// testInstanceDescription
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to enable the Jumbo Frame communication mode for the MTU of the instance. Valid values:
+	// Specifies whether to enable the Jumbo Frame communication mode for the instance MTU. Valid values:
 	//
 	// - true: enables the Jumbo Frame communication mode.
 	//
 	// - false: disables the Jumbo Frame communication mode.
 	//
-	// When you use this parameter, take note of the following items:
+	// Take note of the following items when you use this parameter:
 	//
 	// - The instance must be in the Running or Stopped state.
 	//
 	// - The instance must be an ECS instance in a virtual private cloud (VPC).
 	//
-	// - After the Jumbo Frame feature is enabled, the MTU value of the instance is changed to 8500. After the feature is disabled, the MTU value is rolled back to 1500.
+	// - After you enable the Jumbo Frame feature, the MTU value of the instance is changed to 8500. After you disable the feature, the MTU value is rolled back to 1500.
 	//
-	// Only specific instance types support the Jumbo Frame feature. For more information, see [MTU of ECS instances](https://help.aliyun.com/document_detail/200512.html).
+	// Only specific instance types support the Jumbo Frame feature. For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
 	//
 	// example:
 	//
 	// false
 	EnableJumboFrame *bool `json:"EnableJumboFrame,omitempty" xml:"EnableJumboFrame,omitempty"`
-	// Specifies whether to enable or disable VPC network traffic encryption. Valid values:
+	// Specifies whether to enable VPC network traffic encryption. Valid values:
 	//
 	// - true: enables VPC network traffic encryption.
 	//
@@ -111,14 +111,13 @@ type ModifyInstanceAttributeRequest struct {
 	//
 	// true
 	EnableNetworkEncryption *bool `json:"EnableNetworkEncryption,omitempty" xml:"EnableNetworkEncryption,omitempty"`
-	// The hostname of the operating system. When you use this parameter, take note of the following items:
+	// The hostname of the operating system. Take note of the following items when you use this parameter:
 	//
 	// - The instance cannot be in the Pending or Starting state. Otherwise, the hostname and the /etc/hosts configuration may become invalid. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query the current state of the instance.
 	//
 	// - The new hostname takes effect after you restart the instance. You can restart the instance in the ECS console (for more information, see [Restart an instance](https://help.aliyun.com/document_detail/25440.html)) or by calling the [RebootInstance](https://help.aliyun.com/document_detail/25502.html) operation. Restarting the instance from within the operating system does not take effect.
 	//
-	//
-	// The hostname has the following limits based on the operating system:
+	// The hostname is subject to the following limits based on the operating system:
 	//
 	// - Windows Server: The hostname must be 2 to 15 characters in length and can contain uppercase letters, lowercase letters, digits, and hyphens (-). It cannot start or end with a hyphen (-), contain consecutive hyphens (-), or contain only digits.
 	//
@@ -136,19 +135,19 @@ type ModifyInstanceAttributeRequest struct {
 	//
 	// i-bp67acfmxazb4ph****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the instance. The name must be 2 to 128 characters in length and can contain letters and Chinese characters. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).
+	// The instance name. The name must be 2 to 128 characters in length and can contain letters and Chinese characters. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).
 	//
 	// example:
 	//
 	// testInstanceName
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The number of queues for the primary ENI. When you use this parameter, take note of the following items:
+	// The number of queues for the primary network interface controller (NIC). Take note of the following items when you use this parameter:
 	//
 	// - The instance must be in the Stopped state.
 	//
-	// - The number cannot exceed the maximum number of queues per ENI allowed for the instance type. The total number of queues for all ENIs of the instance cannot exceed the total queue quota allowed for the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the maximum number of queues per ENI and the total queue quota for the instance type.
+	// - The value cannot exceed the maximum number of queues per NIC allowed for the instance type. The total number of queues for all NICs of the instance cannot exceed the total queue quota allowed for the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the maximum number of queues per NIC and the total queue quota for the instance type.
 	//
-	// - If you set this parameter to -1, the number of queues for the primary ENI is reset to the default value for the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the default number of queues for the Elastic Network Interface (ENI) of the instance type.
+	// - If you set this parameter to -1, the number of queues for the primary NIC is reset to the default value for the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the default number of queues for the Elastic Network Interface (ENI) of the instance type.
 	//
 	// example:
 	//
@@ -156,7 +155,7 @@ type ModifyInstanceAttributeRequest struct {
 	NetworkInterfaceQueueNumber *int32  `json:"NetworkInterfaceQueueNumber,omitempty" xml:"NetworkInterfaceQueueNumber,omitempty"`
 	OwnerAccount                *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId                     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The password of the instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include: **()`~!@#$%^&*-_+=|{}[]:;\"<>,.?/**. For Windows instances, the password cannot start with a forward slash (/). When you use this parameter, take note of the following items:
+	// The password of the instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include: **()`~!@#$%^&*-_+=|{}[]:;\"<>,.?/**. For Windows instances, the password cannot start with a forward slash (/). Take note of the following items when you use this parameter:
 	//
 	// - The instance cannot be in the Starting state.
 	//
@@ -170,7 +169,6 @@ type ModifyInstanceAttributeRequest struct {
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
 	// The private domain name configuration set of the instance.
 	//
-	//
 	// For more information about private private domain resolution, see [Private private domain resolution for ECS](https://help.aliyun.com/document_detail/2844797.html).
 	PrivateDnsNameOptions *ModifyInstanceAttributeRequestPrivateDnsNameOptions `json:"PrivateDnsNameOptions,omitempty" xml:"PrivateDnsNameOptions,omitempty" type:"Struct"`
 	// > This parameter is in invitational preview and is not available.
@@ -183,29 +181,29 @@ type ModifyInstanceAttributeRequest struct {
 	RemoteConnectionOptions *ModifyInstanceAttributeRequestRemoteConnectionOptions `json:"RemoteConnectionOptions,omitempty" xml:"RemoteConnectionOptions,omitempty" type:"Struct"`
 	ResourceOwnerAccount    *string                                                `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId         *int64                                                 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The IDs of the security groups to which the instance is to be added. When you use this parameter, take note of the following items:
+	// The IDs of the security groups to which the instance is to be added. Take note of the following items when you use this parameter:
 	//
-	// - The security group IDs in the array cannot be duplicate. The length of the array is subject to the quota of security groups to which the instance can be added. For more information, see [Limits](~~25412#SecurityGroupQuota1~~).
+	// - The security group IDs in the array must be unique. The length of the array is subject to the quota of security groups to which an instance can be added. For more information, see [Limits](~~25412#SecurityGroupQuota1~~).
 	//
-	// - The instance is removed from its current security groups. To retain the current settings, you must add the current security group IDs to the array.
+	// - The instance is removed from its current security groups. To retain the current settings, add the IDs of the current security groups to the array.
 	//
 	// - You can change the security group type, but the specified security group list cannot contain both basic security groups and advanced security groups.
 	//
 	// - The security groups and the instance must belong to the same VPC.
 	//
-	// > Changes to security groups take effect on the instance shortly after, but a slight delay may occur.
+	// > Changes to security groups take effect on the instance shortly, but a slight delay may occur.
 	//
 	// example:
 	//
 	// ["sg-bp15ed6xe1yxeycg7o****"]
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Repeated"`
-	// The user data of the instance. Encode the user data in Base64 before you pass it in. When you use this parameter, take note of the following items:
+	// The user data of the instance. Encode the user data in Base64 before passing it in. Take note of the following items when you use this parameter:
 	//
 	// - The instance must meet the limits on user data. For more information, see [Generate instance user data](https://help.aliyun.com/document_detail/49121.html).
 	//
-	// - After you restart the instance, the new user data is displayed on the instance, but the data is not executed.
+	// - After you restart the instance, the new user data is displayed on the instance but is not executed.
 	//
-	// > Before encoding, the size of the raw data cannot exceed 32 KB. Do not pass sensitive information such as passwords and private keys in plaintext. If you must pass sensitive information, encrypt the data, encode it in Base64, and then pass it in. Decrypt the data in the same way within the instance.
+	// > The size of the raw data cannot exceed 32 KB before encoding. Do not pass sensitive information such as passwords and private keys in plaintext. If you must pass sensitive information, encrypt the information, encode it in Base64, and then pass it in. Decrypt the information in the same way within the instance.
 	//
 	// example:
 	//
@@ -429,11 +427,11 @@ type ModifyInstanceAttributeRequestCpuOptions struct {
 	//
 	// 2
 	Core *int32 `json:"Core,omitempty" xml:"Core,omitempty"`
-	// The number of CPU threads. The number of vCPUs of the ECS instance = the value of CpuOptions.Core × the value of CpuOptions.ThreadsPerCore.
+	// The number of threads per core. The number of vCPUs of the ECS instance is calculated by using the following formula: Number of vCPUs = Value of CpuOptions.Core × Value of CpuOptions.ThreadsPerCore.
 	//
-	// - If CpuOptions.ThreadsPerCore is set to 1, CPU hyper-threading is disabled.
+	// - A value of 1 for CpuOptions.ThreadsPerCore indicates that CPU hyper-threading is disabled.
 	//
-	// - Only specific instance types support the configuration of the number of CPU threads.
+	// - Only specific instance types support the configuration of the number of threads per core.
 	//
 	// <props="china">Valid values and default value: See [Customize CPU options](https://help.aliyun.com/document_detail/145895.html).
 	//
@@ -443,22 +441,28 @@ type ModifyInstanceAttributeRequestCpuOptions struct {
 	ThreadsPerCore *int32 `json:"ThreadsPerCore,omitempty" xml:"ThreadsPerCore,omitempty"`
 	// The CPU topology type of the instance. Valid values:
 	//
-	// - ContinuousCoreToHTMapping: The hyper-threads (HTs) of the same core in the CPU topology of the instance are contiguous.
+	// - ContinuousCoreToHTMapping: In the CPU topology of the instance, the hyper-threads (HTs) of the same core are continuous.
 	//
-	// - DiscreteCoreToHTMapping: The HTs of the same core in the CPU topology of the instance are discrete.
+	// - DiscreteCoreToHTMapping: The HTs of the same core are discrete.
 	//
 	// Default value: none.
 	//
-	// When you use this parameter, take note of the following items:
+	// Take note of the following item when you use this parameter:
 	//
 	// - The instance must be in the Stopped state.
 	//
-	// > Only a specific instance family supports this parameter. For more information about the supported instance family, see [View and modify the CPU topology structure](https://help.aliyun.com/document_detail/2636059.html).
+	// > Only specific instance types support this parameter. For more information about the supported instance types, see [View and modify the CPU topology structure](https://help.aliyun.com/document_detail/2636059.html).
 	//
 	// example:
 	//
 	// DiscreteCoreToHTMapping
 	TopologyType *string `json:"TopologyType,omitempty" xml:"TopologyType,omitempty"`
+	// The list of allowed CPU platforms. This field is valid only for cross-platform instance types, which currently include only e instances.
+	//
+	// example:
+	//
+	// ["intel"]
+	AllowedCpuPlatforms []*string `json:"AllowedCpuPlatforms,omitempty" xml:"AllowedCpuPlatforms,omitempty" type:"Repeated"`
 	// > This parameter is in invitational preview and is not available.
 	//
 	// example:
@@ -487,6 +491,10 @@ func (s *ModifyInstanceAttributeRequestCpuOptions) GetTopologyType() *string {
 	return s.TopologyType
 }
 
+func (s *ModifyInstanceAttributeRequestCpuOptions) GetAllowedCpuPlatforms() []*string {
+	return s.AllowedCpuPlatforms
+}
+
 func (s *ModifyInstanceAttributeRequestCpuOptions) GetNestedVirtualization() *string {
 	return s.NestedVirtualization
 }
@@ -506,6 +514,11 @@ func (s *ModifyInstanceAttributeRequestCpuOptions) SetTopologyType(v string) *Mo
 	return s
 }
 
+func (s *ModifyInstanceAttributeRequestCpuOptions) SetAllowedCpuPlatforms(v []*string) *ModifyInstanceAttributeRequestCpuOptions {
+	s.AllowedCpuPlatforms = v
+	return s
+}
+
 func (s *ModifyInstanceAttributeRequestCpuOptions) SetNestedVirtualization(v string) *ModifyInstanceAttributeRequestCpuOptions {
 	s.NestedVirtualization = &v
 	return s
@@ -516,7 +529,7 @@ func (s *ModifyInstanceAttributeRequestCpuOptions) Validate() error {
 }
 
 type ModifyInstanceAttributeRequestPrivateDnsNameOptions struct {
-	// Specifies whether to enable or disable the resolution of instance ID-based domain names to IPv6 addresses. Valid values:
+	// Specifies whether to enable the resolution of instance ID-based domain names to IPv6 addresses. Valid values:
 	//
 	//
 	//
@@ -530,7 +543,7 @@ type ModifyInstanceAttributeRequestPrivateDnsNameOptions struct {
 	//
 	// false
 	EnableInstanceIdDnsAAAARecord *bool `json:"EnableInstanceIdDnsAAAARecord,omitempty" xml:"EnableInstanceIdDnsAAAARecord,omitempty"`
-	// Specifies whether to enable or disable the resolution of instance ID-based domain names to IPv4 addresses. Valid values:
+	// Specifies whether to enable the resolution of instance ID-based domain names to IPv4 addresses. Valid values:
 	//
 	//
 	//
@@ -544,7 +557,7 @@ type ModifyInstanceAttributeRequestPrivateDnsNameOptions struct {
 	//
 	// false
 	EnableInstanceIdDnsARecord *bool `json:"EnableInstanceIdDnsARecord,omitempty" xml:"EnableInstanceIdDnsARecord,omitempty"`
-	// Specifies whether to enable or disable the resolution of IP-based domain names to IPv4 addresses. Valid values:
+	// Specifies whether to enable the resolution of IP-based domain names to IPv4 addresses. Valid values:
 	//
 	// - true: enables the resolution.
 	//
@@ -556,7 +569,7 @@ type ModifyInstanceAttributeRequestPrivateDnsNameOptions struct {
 	//
 	// false
 	EnableIpDnsARecord *bool `json:"EnableIpDnsARecord,omitempty" xml:"EnableIpDnsARecord,omitempty"`
-	// Specifies whether to enable or disable the reverse resolution of IPv4 addresses to IP-based domain names. Valid values:
+	// Specifies whether to enable the reverse resolution of IPv4 addresses to IP-based domain names. Valid values:
 	//
 	// - true: enables the resolution.
 	//
@@ -570,7 +583,7 @@ type ModifyInstanceAttributeRequestPrivateDnsNameOptions struct {
 	EnableIpDnsPtrRecord *bool `json:"EnableIpDnsPtrRecord,omitempty" xml:"EnableIpDnsPtrRecord,omitempty"`
 	// The hostname type. Valid values:
 	//
-	// - Custom: custom.
+	// - Custom: custom hostname.
 	//
 	// - IpBased: IP-based hostname.
 	//
