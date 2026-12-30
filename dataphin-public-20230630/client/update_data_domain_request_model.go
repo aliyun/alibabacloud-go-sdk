@@ -99,6 +99,12 @@ type UpdateDataDomainRequestUpdateCommand struct {
 	//
 	// 545844456
 	BizUnitId *int64 `json:"BizUnitId,omitempty" xml:"BizUnitId,omitempty"`
+	// Specifies whether to clear the parent relationship. If you omit this parameter or set it to false, the parent relationship is not cleared. If you set it to true, the data domain is moved to the root level. In this case, you must omit ParentId. Otherwise, the request fails.
+	//
+	// example:
+	//
+	// true
+	ClearParent *bool `json:"ClearParent,omitempty" xml:"ClearParent,omitempty"`
 	// The data domain ID.
 	//
 	// This parameter is required.
@@ -153,6 +159,10 @@ func (s *UpdateDataDomainRequestUpdateCommand) GetBizUnitId() *int64 {
 	return s.BizUnitId
 }
 
+func (s *UpdateDataDomainRequestUpdateCommand) GetClearParent() *bool {
+	return s.ClearParent
+}
+
 func (s *UpdateDataDomainRequestUpdateCommand) GetDataDomainId() *int64 {
 	return s.DataDomainId
 }
@@ -180,6 +190,11 @@ func (s *UpdateDataDomainRequestUpdateCommand) SetAbbreviation(v string) *Update
 
 func (s *UpdateDataDomainRequestUpdateCommand) SetBizUnitId(v int64) *UpdateDataDomainRequestUpdateCommand {
 	s.BizUnitId = &v
+	return s
+}
+
+func (s *UpdateDataDomainRequestUpdateCommand) SetClearParent(v bool) *UpdateDataDomainRequestUpdateCommand {
+	s.ClearParent = &v
 	return s
 }
 

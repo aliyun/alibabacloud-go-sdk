@@ -87,9 +87,7 @@ type ApplyResourcePermissionRequestApplyCommand struct {
 	//
 	// This parameter is required.
 	GrantToUsers []*ApplyResourcePermissionRequestApplyCommandGrantToUsers `json:"GrantToUsers,omitempty" xml:"GrantToUsers,omitempty" type:"Repeated"`
-	// The permission granularity. Valid values: TABLE (table-level permissions) and COLUMN (column-level permissions).
-	//
-	// This parameter is required.
+	// The permission granularity. Required for table resources. Valid values: TABLE for table-level permissions, and COLUMN for column-level permissions.
 	//
 	// example:
 	//
@@ -99,7 +97,7 @@ type ApplyResourcePermissionRequestApplyCommand struct {
 	//
 	// This parameter is required.
 	OperateList []*string `json:"OperateList,omitempty" xml:"OperateList,omitempty" type:"Repeated"`
-	// The reason for the application. This parameter is required and cannot be empty or contain only whitespace characters.
+	// The reason for the application. Required. It cannot be empty or contain only whitespace characters.
 	//
 	// This parameter is required.
 	//
@@ -107,6 +105,12 @@ type ApplyResourcePermissionRequestApplyCommand struct {
 	//
 	// test
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
+	// The resource environment. Required for function resources. Valid values: DEV and PROD.
+	//
+	// example:
+	//
+	// PROD
+	ResourceEnv *string `json:"ResourceEnv,omitempty" xml:"ResourceEnv,omitempty"`
 	// The list of resources for which permissions are applied.
 	//
 	// This parameter is required.
@@ -145,6 +149,10 @@ func (s *ApplyResourcePermissionRequestApplyCommand) GetReason() *string {
 	return s.Reason
 }
 
+func (s *ApplyResourcePermissionRequestApplyCommand) GetResourceEnv() *string {
+	return s.ResourceEnv
+}
+
 func (s *ApplyResourcePermissionRequestApplyCommand) GetResourceList() []*ApplyResourcePermissionRequestApplyCommandResourceList {
 	return s.ResourceList
 }
@@ -170,6 +178,11 @@ func (s *ApplyResourcePermissionRequestApplyCommand) SetOperateList(v []*string)
 
 func (s *ApplyResourcePermissionRequestApplyCommand) SetReason(v string) *ApplyResourcePermissionRequestApplyCommand {
 	s.Reason = &v
+	return s
+}
+
+func (s *ApplyResourcePermissionRequestApplyCommand) SetResourceEnv(v string) *ApplyResourcePermissionRequestApplyCommand {
+	s.ResourceEnv = &v
 	return s
 }
 
@@ -220,13 +233,13 @@ type ApplyResourcePermissionRequestApplyCommandGrantToUsers struct {
 	//
 	// 2026-12-31
 	PeriodEnd *string `json:"PeriodEnd,omitempty" xml:"PeriodEnd,omitempty"`
-	// The type of the permission validity period.
+	// The permission validity period type.
 	//
 	// example:
 	//
 	// DAYS_30
 	PeriodType *string `json:"PeriodType,omitempty" xml:"PeriodType,omitempty"`
-	// The project ID of the production account. This parameter is required when the account type is PRODUCE.
+	// The project ID of the production account. Required when the account type is set to PRODUCE.
 	//
 	// example:
 	//
@@ -300,9 +313,11 @@ func (s *ApplyResourcePermissionRequestApplyCommandGrantToUsers) Validate() erro
 }
 
 type ApplyResourcePermissionRequestApplyCommandResourceList struct {
-	// The list of column names specified for column-level permissions. This parameter is required when the granularity is COLUMN.
+	// The selected child resources of the rule. Required only for row-level permission applications.
+	Children []*ApplyResourcePermissionRequestApplyCommandResourceListChildren `json:"Children,omitempty" xml:"Children,omitempty" type:"Repeated"`
+	// The list of column names specified for column-level permissions. Required when the granularity is set to COLUMN.
 	ColumnList []*string `json:"ColumnList,omitempty" xml:"ColumnList,omitempty" type:"Repeated"`
-	// The resource ID, which is the GUID of the table metadata.
+	// The resource ID. If you apply for row-level permissions, specify the row permission object ID. For tables, this is the table metadata GUID.
 	//
 	// This parameter is required.
 	//
@@ -320,12 +335,21 @@ func (s ApplyResourcePermissionRequestApplyCommandResourceList) GoString() strin
 	return s.String()
 }
 
+func (s *ApplyResourcePermissionRequestApplyCommandResourceList) GetChildren() []*ApplyResourcePermissionRequestApplyCommandResourceListChildren {
+	return s.Children
+}
+
 func (s *ApplyResourcePermissionRequestApplyCommandResourceList) GetColumnList() []*string {
 	return s.ColumnList
 }
 
 func (s *ApplyResourcePermissionRequestApplyCommandResourceList) GetResourceId() *string {
 	return s.ResourceId
+}
+
+func (s *ApplyResourcePermissionRequestApplyCommandResourceList) SetChildren(v []*ApplyResourcePermissionRequestApplyCommandResourceListChildren) *ApplyResourcePermissionRequestApplyCommandResourceList {
+	s.Children = v
+	return s
 }
 
 func (s *ApplyResourcePermissionRequestApplyCommandResourceList) SetColumnList(v []*string) *ApplyResourcePermissionRequestApplyCommandResourceList {
@@ -339,5 +363,44 @@ func (s *ApplyResourcePermissionRequestApplyCommandResourceList) SetResourceId(v
 }
 
 func (s *ApplyResourcePermissionRequestApplyCommandResourceList) Validate() error {
+	if s.Children != nil {
+		for _, item := range s.Children {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ApplyResourcePermissionRequestApplyCommandResourceListChildren struct {
+	// Required when submitting child resources of a rule.
+	//
+	// example:
+	//
+	// 101
+	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
+}
+
+func (s ApplyResourcePermissionRequestApplyCommandResourceListChildren) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ApplyResourcePermissionRequestApplyCommandResourceListChildren) GoString() string {
+	return s.String()
+}
+
+func (s *ApplyResourcePermissionRequestApplyCommandResourceListChildren) GetResourceId() *string {
+	return s.ResourceId
+}
+
+func (s *ApplyResourcePermissionRequestApplyCommandResourceListChildren) SetResourceId(v string) *ApplyResourcePermissionRequestApplyCommandResourceListChildren {
+	s.ResourceId = &v
+	return s
+}
+
+func (s *ApplyResourcePermissionRequestApplyCommandResourceListChildren) Validate() error {
 	return dara.Validate(s)
 }

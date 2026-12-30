@@ -18,7 +18,7 @@ type iListComputeSourcesShrinkRequest interface {
 }
 
 type ListComputeSourcesShrinkRequest struct {
-	// The query conditions.
+	// The search criteria.
 	//
 	// This parameter is required.
 	ListQueryShrink *string `json:"ListQuery,omitempty" xml:"ListQuery,omitempty"`

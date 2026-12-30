@@ -18,7 +18,7 @@ type iCheckResourcePermissionRequest interface {
 }
 
 type CheckResourcePermissionRequest struct {
-	// The user resource permission check command.
+	// Checks the resource permissions of a user.
 	//
 	// This parameter is required.
 	CheckCommand *CheckResourcePermissionRequestCheckCommand `json:"CheckCommand,omitempty" xml:"CheckCommand,omitempty" type:"Struct"`
@@ -30,7 +30,7 @@ type CheckResourcePermissionRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The ID of the operator.
+	// The operator ID.
 	//
 	// example:
 	//
@@ -91,55 +91,55 @@ type CheckResourcePermissionRequestCheckCommand struct {
 	//
 	// UPDATE
 	Operate *string `json:"Operate,omitempty" xml:"Operate,omitempty"`
-	// The resources.
+	// The permission resources.
 	//
 	// This parameter is required.
 	ResourceList []*CheckResourcePermissionRequestCheckCommandResourceList `json:"ResourceList,omitempty" xml:"ResourceList,omitempty" type:"Repeated"`
 	// The resource type. Valid values:
 	//
-	// - PHYSICAL_TABLE: Physical table.
+	// - PHYSICAL_TABLE: physical table
 	//
-	// - PHYSICAL_FIELD: Physical table field.
+	// - PHYSICAL_FIELD: physical table field
 	//
-	// - LOGICAL_TABLE: Logical fact table.
+	// - LOGICAL_TABLE: logical fact table
 	//
-	// - LOGICAL_FIELD: Logical fact table field.
+	// - LOGICAL_FIELD: logical fact table field
 	//
-	// - LABEL_TABLE: Logical label table.
+	// - LABEL_TABLE: logical label table
 	//
-	// - LABEL_FIELD: Logical label table field.
+	// - LABEL_FIELD: logical label table field
 	//
-	// - DATASOURCE: Data source.
+	// - DATASOURCE: data source
 	//
-	// - GLOBAL_PARAM: Global parameter.
+	// - GLOBAL_PARAM: global parameter
 	//
-	// - REALTIME_LOGICAL_TABLE: Real-time metadata table.
+	// - REALTIME_LOGICAL_TABLE: real-time logical table
 	//
-	// - REALTIME_LOGICAL_FIELD: Real-time metadata table field.
+	// - REALTIME_LOGICAL_FIELD: real-time logical table field
 	//
-	// - REALTIME_MIRROR_TABLE: Mirror table.
+	// - REALTIME_MIRROR_TABLE: mirror table
 	//
-	// - REALTIME_MIRROR_FIELD: Real-time mirror table field.
+	// - REALTIME_MIRROR_FIELD: real-time mirror table field
 	//
-	// - FUNCTION: Function.
+	// - FUNCTION: function
 	//
-	// - FEATURE: Feature permission.
+	// - FEATURE: feature permission
 	//
-	// - PHYSICAL_VIEW: Physical view.
+	// - PHYSICAL_VIEW: physical view
 	//
-	// - LOGICAL_VIEW: Logical view.
+	// - LOGICAL_VIEW: logical view
 	//
-	// - QD_SERVICE_FEATURE: Service label.
+	// - QD_SERVICE_FEATURE: service label
 	//
-	// - QD_ADVANCED_FEATURE: Advanced label.
+	// - QD_ADVANCED_FEATURE: advanced label
 	//
-	// - QD_CLUSTER: Group.
+	// - QD_CLUSTER: group
 	//
-	// - QD_EVENT: Event.
+	// - QD_EVENT: event
 	//
-	// - QD_OFFLINE_SERVICE: Offline label service task.
+	// - QD_OFFLINE_SERVICE: offline label service task
 	//
-	// - PHYSICAL_MATERIALIZED_VIEW: Materialized view.
+	// - PHYSICAL_MATERIALIZED_VIEW: materialized view
 	//
 	// This parameter is required.
 	//

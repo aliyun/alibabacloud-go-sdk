@@ -24,7 +24,7 @@ type iGetComputeSourceResponseBody interface {
 }
 
 type GetComputeSourceResponseBody struct {
-	// The error code. OK indicates that the request is successful.
+	// The error code of the request. OK indicates that the request is successful.
 	//
 	// example:
 	//
@@ -148,6 +148,8 @@ type GetComputeSourceResponseBodyComputeSourceInfo struct {
 	//
 	// dp_mctest
 	BindProjectName *string `json:"BindProjectName,omitempty" xml:"BindProjectName,omitempty"`
+	// The effective configurations of the compute source. Viewing these configurations requires tenant-level permissions. Credentials such as passwords and keys are masked. Provide the target credentials when copying.
+	ConfigList []*GetComputeSourceResponseBodyComputeSourceInfoConfigList `json:"ConfigList,omitempty" xml:"ConfigList,omitempty" type:"Repeated"`
 	// The ID of the compute source creator.
 	//
 	// example:
@@ -236,6 +238,10 @@ func (s *GetComputeSourceResponseBodyComputeSourceInfo) GetBindProjectName() *st
 	return s.BindProjectName
 }
 
+func (s *GetComputeSourceResponseBodyComputeSourceInfo) GetConfigList() []*GetComputeSourceResponseBodyComputeSourceInfoConfigList {
+	return s.ConfigList
+}
+
 func (s *GetComputeSourceResponseBodyComputeSourceInfo) GetCreator() *string {
 	return s.Creator
 }
@@ -295,6 +301,11 @@ func (s *GetComputeSourceResponseBodyComputeSourceInfo) SetBindProjectName(v str
 	return s
 }
 
+func (s *GetComputeSourceResponseBodyComputeSourceInfo) SetConfigList(v []*GetComputeSourceResponseBodyComputeSourceInfoConfigList) *GetComputeSourceResponseBodyComputeSourceInfo {
+	s.ConfigList = v
+	return s
+}
+
 func (s *GetComputeSourceResponseBodyComputeSourceInfo) SetCreator(v string) *GetComputeSourceResponseBodyComputeSourceInfo {
 	s.Creator = &v
 	return s
@@ -351,5 +362,59 @@ func (s *GetComputeSourceResponseBodyComputeSourceInfo) SetType(v string) *GetCo
 }
 
 func (s *GetComputeSourceResponseBodyComputeSourceInfo) Validate() error {
+	if s.ConfigList != nil {
+		for _, item := range s.ConfigList {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type GetComputeSourceResponseBodyComputeSourceInfoConfigList struct {
+	// The name of the configuration item.
+	//
+	// example:
+	//
+	// database
+	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The value of the configuration item.
+	//
+	// example:
+	//
+	// analytics
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+}
+
+func (s GetComputeSourceResponseBodyComputeSourceInfoConfigList) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetComputeSourceResponseBodyComputeSourceInfoConfigList) GoString() string {
+	return s.String()
+}
+
+func (s *GetComputeSourceResponseBodyComputeSourceInfoConfigList) GetKey() *string {
+	return s.Key
+}
+
+func (s *GetComputeSourceResponseBodyComputeSourceInfoConfigList) GetValue() *string {
+	return s.Value
+}
+
+func (s *GetComputeSourceResponseBodyComputeSourceInfoConfigList) SetKey(v string) *GetComputeSourceResponseBodyComputeSourceInfoConfigList {
+	s.Key = &v
+	return s
+}
+
+func (s *GetComputeSourceResponseBodyComputeSourceInfoConfigList) SetValue(v string) *GetComputeSourceResponseBodyComputeSourceInfoConfigList {
+	s.Value = &v
+	return s
+}
+
+func (s *GetComputeSourceResponseBodyComputeSourceInfoConfigList) Validate() error {
 	return dara.Validate(s)
 }

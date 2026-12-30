@@ -42,7 +42,7 @@ type UpdateBatchTaskResponseBody struct {
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ func (s *UpdateBatchTaskResponseBody) Validate() error {
 }
 
 type UpdateBatchTaskResponseBodyUpdateResult struct {
-	// The ID of the node in the task directory tree.
+	// The ID of the task directory tree node.
 	//
 	// example:
 	//

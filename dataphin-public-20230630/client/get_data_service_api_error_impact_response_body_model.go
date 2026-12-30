@@ -24,13 +24,13 @@ type iGetDataServiceApiErrorImpactResponseBody interface {
 }
 
 type GetDataServiceApiErrorImpactResponseBody struct {
-	// The backend status code.
+	// The backend response code.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The summary of invocation error impacts.
+	// The exception impact summary.
 	Data *GetDataServiceApiErrorImpactResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -38,7 +38,7 @@ type GetDataServiceApiErrorImpactResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The backend error details.
+	// The backend exception details.
 	//
 	// example:
 	//
@@ -126,9 +126,9 @@ func (s *GetDataServiceApiErrorImpactResponseBody) Validate() error {
 }
 
 type GetDataServiceApiErrorImpactResponseBodyData struct {
-	// The APIs impacted by errors.
+	// The APIs affected by exceptions.
 	ErrorApiList []*GetDataServiceApiErrorImpactResponseBodyDataErrorApiList `json:"ErrorApiList,omitempty" xml:"ErrorApiList,omitempty" type:"Repeated"`
-	// The applications impacted by errors.
+	// The applications affected by exceptions.
 	ErrorAppList []*GetDataServiceApiErrorImpactResponseBodyDataErrorAppList `json:"ErrorAppList,omitempty" xml:"ErrorAppList,omitempty" type:"Repeated"`
 }
 
@@ -181,19 +181,27 @@ func (s *GetDataServiceApiErrorImpactResponseBodyData) Validate() error {
 }
 
 type GetDataServiceApiErrorImpactResponseBodyDataErrorApiList struct {
+	// The API code.
+	//
+	// example:
+	//
+	// 2012
+	ApiId *int64 `json:"ApiId,omitempty" xml:"ApiId,omitempty"`
 	// The name of the API.
 	//
 	// example:
 	//
 	// test
 	ApiName *string `json:"ApiName,omitempty" xml:"ApiName,omitempty"`
-	// The code of the API.
+	// Deprecated
+	//
+	// The API code.
 	//
 	// example:
 	//
 	// 2012
 	AppId *int64 `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The number of errors for the API.
+	// The number of exceptions for the API.
 	//
 	// example:
 	//
@@ -209,6 +217,10 @@ func (s GetDataServiceApiErrorImpactResponseBodyDataErrorApiList) GoString() str
 	return s.String()
 }
 
+func (s *GetDataServiceApiErrorImpactResponseBodyDataErrorApiList) GetApiId() *int64 {
+	return s.ApiId
+}
+
 func (s *GetDataServiceApiErrorImpactResponseBodyDataErrorApiList) GetApiName() *string {
 	return s.ApiName
 }
@@ -219,6 +231,11 @@ func (s *GetDataServiceApiErrorImpactResponseBodyDataErrorApiList) GetAppId() *i
 
 func (s *GetDataServiceApiErrorImpactResponseBodyDataErrorApiList) GetErrorCount() *int64 {
 	return s.ErrorCount
+}
+
+func (s *GetDataServiceApiErrorImpactResponseBodyDataErrorApiList) SetApiId(v int64) *GetDataServiceApiErrorImpactResponseBodyDataErrorApiList {
+	s.ApiId = &v
+	return s
 }
 
 func (s *GetDataServiceApiErrorImpactResponseBodyDataErrorApiList) SetApiName(v string) *GetDataServiceApiErrorImpactResponseBodyDataErrorApiList {
@@ -259,7 +276,7 @@ type GetDataServiceApiErrorImpactResponseBodyDataErrorAppList struct {
 	//
 	// app1
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The number of errors for the application.
+	// The number of exceptions for the application.
 	//
 	// example:
 	//

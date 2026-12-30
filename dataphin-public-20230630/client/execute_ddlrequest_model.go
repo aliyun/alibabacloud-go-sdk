@@ -86,11 +86,7 @@ func (s *ExecuteDDLRequest) Validate() error {
 }
 
 type ExecuteDDLRequestContext struct {
-  // The current operating environment. Valid values:
-  // 
-  // - DEV: development environment.
-  // 
-  // - PROD: production environment.
+  // The current operation environment. Valid values: DEV: the development environment. PROD: the production environment.
   // 
   // This parameter is required.
   // 
@@ -157,6 +153,18 @@ type ExecuteDDLRequestDDLCommand struct {
   // 
   // true
   DropTable *bool `json:"DropTable,omitempty" xml:"DropTable,omitempty"`
+  // The execution engine. Valid values: spark and hive.
+  // 
+  // example:
+  // 
+  // spark
+  Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
+  // The lakehouse table format. Valid values: hudi, iceberg, and paimon.
+  // 
+  // example:
+  // 
+  // iceberg
+  TableFormat *string `json:"TableFormat,omitempty" xml:"TableFormat,omitempty"`
 }
 
 func (s ExecuteDDLRequestDDLCommand) String() string {
@@ -179,6 +187,14 @@ func (s *ExecuteDDLRequestDDLCommand) GetDropTable() *bool  {
   return s.DropTable
 }
 
+func (s *ExecuteDDLRequestDDLCommand) GetEngine() *string  {
+  return s.Engine
+}
+
+func (s *ExecuteDDLRequestDDLCommand) GetTableFormat() *string  {
+  return s.TableFormat
+}
+
 func (s *ExecuteDDLRequestDDLCommand) SetDatasourceId(v *ExecuteDDLRequestDDLCommandDatasourceId) *ExecuteDDLRequestDDLCommand {
   s.DatasourceId = v
   return s
@@ -191,6 +207,16 @@ func (s *ExecuteDDLRequestDDLCommand) SetDdl(v string) *ExecuteDDLRequestDDLComm
 
 func (s *ExecuteDDLRequestDDLCommand) SetDropTable(v bool) *ExecuteDDLRequestDDLCommand {
   s.DropTable = &v
+  return s
+}
+
+func (s *ExecuteDDLRequestDDLCommand) SetEngine(v string) *ExecuteDDLRequestDDLCommand {
+  s.Engine = &v
+  return s
+}
+
+func (s *ExecuteDDLRequestDDLCommand) SetTableFormat(v string) *ExecuteDDLRequestDDLCommand {
+  s.TableFormat = &v
   return s
 }
 
@@ -210,43 +236,25 @@ type ExecuteDDLRequestDDLCommandDatasourceId struct {
   // 
   // dummy_cdm_dev
   Catalog *string `json:"Catalog,omitempty" xml:"Catalog,omitempty"`
-  // The data source category. Valid values:
-  // 
-  // - DATA_SOURCE: physical data source.
-  // 
-  // - PROJECT_COMPUTE_SOURCE: compute source bound to a project.
-  // 
-  // - ONE_CATALOG: compute source or data source in multi-engine mode (OneCatalog).
-  // 
-  // - DATA_SET: dataset.
-  // 
-  // This parameter is optional. The system automatically infers the category based on other fields if this parameter is not specified.
+  // The data source category. Valid values: DATA_SOURCE: physical data source. PROJECT_COMPUTE_SOURCE: compute source bound to a project. ONE_CATALOG: compute source or data source in multi-engine mode (OneCatalog). DATA_SET: dataset. If this parameter is left empty, the system automatically infers the value based on other fields.
   // 
   // example:
   // 
   // DATA_SOURCE
   DsCategory *string `json:"DsCategory,omitempty" xml:"DsCategory,omitempty"`
-  // The ID of the data source, compute source, or dataset. This parameter is optional when DsCategory is set to PROJECT_COMPUTE_SOURCE.
+  // The ID of the data source, compute source, or dataset. You do not need to specify the compute source ID for a project compute source.
   // 
   // example:
   // 
   // 123
   DsId *string `json:"DsId,omitempty" xml:"DsId,omitempty"`
-  // The environment. Valid values:
-  // 
-  // - DEV: development environment.
-  // 
-  // - PROD: production environment.
+  // The environment. Valid values: DEV: development environment. PROD: production environment.
   // 
   // example:
   // 
   // DEV
   Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
-  // The catalog type when DsCategory is set to ONE_CATALOG. Valid values:
-  // 
-  // - COMPUTE_CLUSTER: compute cluster.
-  // 
-  // - DATA_SOURCE: physical data source.
+  // The catalog type when DsCategory is set to ONE_CATALOG. Valid values: COMPUTE_CLUSTER: compute cluster. DATA_SOURCE: physical data source.
   // 
   // example:
   // 

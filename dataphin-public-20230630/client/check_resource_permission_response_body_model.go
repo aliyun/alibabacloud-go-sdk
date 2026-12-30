@@ -134,7 +134,7 @@ func (s *CheckResourcePermissionResponseBody) Validate() error {
 }
 
 type CheckResourcePermissionResponseBodyResourcePermissionList struct {
-	// Indicates whether the user has the specified resource permissions.
+	// Indicates whether the user has the specified resource permission.
 	//
 	// example:
 	//

@@ -126,7 +126,7 @@ func (s *PublishObjectListResponseBody) Validate() error {
 }
 
 type PublishObjectListResponseBodyPublishResult struct {
-	// The list of pending publish record IDs.
+	// The list of submit record IDs.
 	SubmitIdList []*int64 `json:"SubmitIdList,omitempty" xml:"SubmitIdList,omitempty" type:"Repeated"`
 }
 

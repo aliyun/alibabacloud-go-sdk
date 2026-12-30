@@ -83,7 +83,7 @@ func (s *ListAssetTopicsRequest) Validate() error {
 }
 
 type ListAssetTopicsRequestListQuery struct {
-	// The asset type. Valid values: TABLE, INDEX, API, DASHBOARD.
+	// The asset type. Valid values: TABLE, INDEX, API, and DASHBOARD.
 	//
 	// This parameter is required.
 	//
@@ -95,7 +95,7 @@ type ListAssetTopicsRequestListQuery struct {
 	//
 	// example:
 	//
-	// Core Metrics
+	// Core metrics
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
 	// The page number. Default value: 1.
 	//
@@ -109,6 +109,12 @@ type ListAssetTopicsRequestListQuery struct {
 	//
 	// 7428337
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The topic status. If this parameter is not specified, topics in all statuses are returned. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.
+	//
+	// example:
+	//
+	// DRAFT
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 
 func (s ListAssetTopicsRequestListQuery) String() string {
@@ -135,6 +141,10 @@ func (s *ListAssetTopicsRequestListQuery) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListAssetTopicsRequestListQuery) GetStatus() *string {
+	return s.Status
+}
+
 func (s *ListAssetTopicsRequestListQuery) SetAssetType(v string) *ListAssetTopicsRequestListQuery {
 	s.AssetType = &v
 	return s
@@ -152,6 +162,11 @@ func (s *ListAssetTopicsRequestListQuery) SetPage(v int32) *ListAssetTopicsReque
 
 func (s *ListAssetTopicsRequestListQuery) SetPageSize(v int32) *ListAssetTopicsRequestListQuery {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListAssetTopicsRequestListQuery) SetStatus(v string) *ListAssetTopicsRequestListQuery {
+	s.Status = &v
 	return s
 }
 

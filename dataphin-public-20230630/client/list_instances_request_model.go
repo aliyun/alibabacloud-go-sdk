@@ -24,7 +24,7 @@ type ListInstancesRequest struct {
 	//
 	// - DEV: Development environment.
 	//
-	// - PROD (default): Production environment.
+	// - PROD: Production environment. This is the default value.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListInstancesRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The operator user ID.
+	// The operator ID.
 	//
 	// example:
 	//
@@ -112,37 +112,37 @@ type ListInstancesRequestListQuery struct {
 	//
 	// SCRIPT
 	BizType *string `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The business unit ID. Required when querying aggregate logical tables.
+	// The business unit ID. This parameter is required when you query aggregate logical tables.
 	//
 	// example:
 	//
 	// 6232322111
 	BizUnitId *int64 `json:"BizUnitId,omitempty" xml:"BizUnitId,omitempty"`
-	// The workflow ID.
+	// The task flow ID.
 	//
 	// example:
 	//
 	// 1021
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// The end business date and time. The time format must match the partition format specified by the business unit.
+	// The end business date and time. The time format must comply with the partition format specified by the business unit.
 	//
 	// example:
 	//
 	// 2024-05-31
 	MaxBizDate *string `json:"MaxBizDate,omitempty" xml:"MaxBizDate,omitempty"`
-	// The maximum instance run time.
+	// The maximum instance run time, in the YYYY-MM-DD format.
 	//
 	// example:
 	//
 	// 2024-05-31
 	MaxRunDate *string `json:"MaxRunDate,omitempty" xml:"MaxRunDate,omitempty"`
-	// The start business date and time. The time format must match the partition format specified by the business unit.
+	// The start business date and time. The time format must comply with the partition format specified by the business unit.
 	//
 	// example:
 	//
 	// 2024-05-30
 	MinBizDate *string `json:"MinBizDate,omitempty" xml:"MinBizDate,omitempty"`
-	// The minimum instance run time.
+	// The minimum instance run time, in the YYYY-MM-DD format.
 	//
 	// example:
 	//
@@ -164,7 +164,7 @@ type ListInstancesRequestListQuery struct {
 	//
 	// 1
 	Page *int32 `json:"Page,omitempty" xml:"Page,omitempty"`
-	// The number of entries per page.
+	// The number of records per page.
 	//
 	// This parameter is required.
 	//
@@ -172,7 +172,7 @@ type ListInstancesRequestListQuery struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The priority. Valid values:
+	// The priorities. Valid values:
 	//
 	// - HIGHEST
 	//
@@ -194,15 +194,15 @@ type ListInstancesRequestListQuery struct {
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
 	// The run status. Valid values:
 	//
-	// - INIT: Init.
+	// - INIT: Initialization.
 	//
-	// - WAIT_SUBMISSION: Waiting for submission.
+	// - WAIT_SUBMISSION: Waiting for commit.
 	//
-	// - WAIT_SCHEDULE: Waiting for schedule time.
+	// - WAIT_SCHEDULE: Waiting for the scheduling time.
 	//
 	// - DISPATCH_BLOCKED: Throttled.
 	//
-	// - WAIT_RESOURCE: Waiting for schedule resource.
+	// - WAIT_RESOURCE: Waiting for scheduling resources.
 	//
 	// - RUNNING: Running.
 	//
@@ -212,7 +212,7 @@ type ListInstancesRequestListQuery struct {
 	RunStatusList []*string `json:"RunStatusList,omitempty" xml:"RunStatusList,omitempty" type:"Repeated"`
 	// Specifies whether scheduling is paused.
 	SchedulePaused *bool `json:"SchedulePaused,omitempty" xml:"SchedulePaused,omitempty"`
-	// The scheduling period. Valid values:
+	// The scheduling periods. Valid values:
 	//
 	// - YEARLY
 	//
@@ -238,13 +238,13 @@ type ListInstancesRequestListQuery struct {
 	//
 	// NORMAL
 	ScheduleType *string `json:"ScheduleType,omitempty" xml:"ScheduleType,omitempty"`
-	// Fuzzy match by node name or exact match by node ID.
+	// The search text for fuzzy matching by node name or exact matching by node ID.
 	//
 	// example:
 	//
-	// xx
+	// example-node
 	SearchText *string `json:"SearchText,omitempty" xml:"SearchText,omitempty"`
-	// The sub-business type. Valid values:
+	// The sub-business types. Valid values:
 	//
 	// - MAX_COMPUTE_SQL
 	//
@@ -258,7 +258,7 @@ type ListInstancesRequestListQuery struct {
 	//
 	// - DATABASE_SQL
 	SubBizTypeList []*string `json:"SubBizTypeList,omitempty" xml:"SubBizTypeList,omitempty" type:"Repeated"`
-	// The node tag filter list. Each element is a numeric string of a node tag ID (such as "123"). Filters the instance list by node tags. If not specified or empty, no filtering is applied and all instances are returned. Multiple tags use OR logic. Invalid elements (non-numeric or overflow) are ignored.
+	// The task tag filter list. Elements are numeric strings of task tag IDs, such as "123". Filters the instance list by task tags. If this parameter is not specified or is empty, no filtering is applied and all instances are returned. If multiple tags are specified, instances matching any of the tags are returned (OR logic). Invalid elements, such as non-numeric values or values that exceed the maximum length, are ignored.
 	TagList []*string `json:"TagList,omitempty" xml:"TagList,omitempty" type:"Repeated"`
 }
 

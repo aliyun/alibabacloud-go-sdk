@@ -26,13 +26,13 @@ type GetAssetAttributesRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The ID of the operator user.
+	// The user ID of the operator.
 	//
 	// example:
 	//
 	// 30001011
 	OpUserId *string `json:"OpUserId,omitempty" xml:"OpUserId,omitempty"`
-	// The query instruction.
+	// The query command.
 	//
 	// This parameter is required.
 	QueryCommand *GetAssetAttributesRequestQueryCommand `json:"QueryCommand,omitempty" xml:"QueryCommand,omitempty" type:"Struct"`
@@ -83,7 +83,7 @@ func (s *GetAssetAttributesRequest) Validate() error {
 }
 
 type GetAssetAttributesRequestQueryCommand struct {
-	// The list of property codes to return. If this parameter is not specified, all custom properties of the asset are returned.
+	// Specifies the list of attribute codes to return. If not specified, all custom attributes of the asset are returned.
 	AttributeCodeList []*string `json:"AttributeCodeList,omitempty" xml:"AttributeCodeList,omitempty" type:"Repeated"`
 	// The list of asset GUIDs. A maximum of 50 GUIDs are supported.
 	//

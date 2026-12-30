@@ -30,7 +30,7 @@ type ListAssetDirectoriesResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The paginated result of asset topic folders.
+	// The paged results of asset topic directories.
 	Data *ListAssetDirectoriesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -50,7 +50,7 @@ type ListAssetDirectoriesResponseBody struct {
 	//
 	// 82E78D6B-AA8F-1FEF-8AA3-5C9DA2A79140
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -126,7 +126,7 @@ func (s *ListAssetDirectoriesResponseBody) Validate() error {
 }
 
 type ListAssetDirectoriesResponseBodyData struct {
-	// The folder list.
+	// The directory list.
 	DirectoryList []*ListAssetDirectoriesResponseBodyDataDirectoryList `json:"DirectoryList,omitempty" xml:"DirectoryList,omitempty" type:"Repeated"`
 	// The topic ID.
 	//
@@ -140,7 +140,13 @@ type ListAssetDirectoriesResponseBodyData struct {
 	//
 	// Data Governance
 	TopicName *string `json:"TopicName,omitempty" xml:"TopicName,omitempty"`
-	// The total number of records that match the conditions.
+	// The status of the associated topic. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.
+	//
+	// example:
+	//
+	// DRAFT
+	TopicStatus *string `json:"TopicStatus,omitempty" xml:"TopicStatus,omitempty"`
+	// The total number of records that meet the specified conditions.
 	//
 	// example:
 	//
@@ -168,6 +174,10 @@ func (s *ListAssetDirectoriesResponseBodyData) GetTopicName() *string {
 	return s.TopicName
 }
 
+func (s *ListAssetDirectoriesResponseBodyData) GetTopicStatus() *string {
+	return s.TopicStatus
+}
+
 func (s *ListAssetDirectoriesResponseBodyData) GetTotalCount() *int64 {
 	return s.TotalCount
 }
@@ -184,6 +194,11 @@ func (s *ListAssetDirectoriesResponseBodyData) SetTopicId(v int64) *ListAssetDir
 
 func (s *ListAssetDirectoriesResponseBodyData) SetTopicName(v string) *ListAssetDirectoriesResponseBodyData {
 	s.TopicName = &v
+	return s
+}
+
+func (s *ListAssetDirectoriesResponseBodyData) SetTopicStatus(v string) *ListAssetDirectoriesResponseBodyData {
+	s.TopicStatus = &v
 	return s
 }
 
@@ -206,23 +221,23 @@ func (s *ListAssetDirectoriesResponseBodyData) Validate() error {
 }
 
 type ListAssetDirectoriesResponseBodyDataDirectoryList struct {
-	// The folder description.
+	// The directory description.
 	//
 	// example:
 	//
-	// Core metrics asset folder
+	// Core metric asset directory
 	DirectoryDescription *string `json:"DirectoryDescription,omitempty" xml:"DirectoryDescription,omitempty"`
-	// The folder ID.
+	// The directory ID.
 	//
 	// example:
 	//
 	// 8223183275
 	DirectoryId *int64 `json:"DirectoryId,omitempty" xml:"DirectoryId,omitempty"`
-	// The folder name.
+	// The directory name.
 	//
 	// example:
 	//
-	// Core Metrics
+	// Core metrics
 	DirectoryName *string `json:"DirectoryName,omitempty" xml:"DirectoryName,omitempty"`
 	// The display path.
 	//
@@ -230,13 +245,13 @@ type ListAssetDirectoriesResponseBodyDataDirectoryList struct {
 	//
 	// /Data Governance/Core Metrics
 	FullPath *string `json:"FullPath,omitempty" xml:"FullPath,omitempty"`
-	// The ID path from the top level to the current folder.
+	// The ID path from the top level to the current directory.
 	FullPathIds []*int64 `json:"FullPathIds,omitempty" xml:"FullPathIds,omitempty" type:"Repeated"`
-	// The name path from the top level to the current folder.
+	// The name path from the top level to the current directory.
 	FullPathNames []*string `json:"FullPathNames,omitempty" xml:"FullPathNames,omitempty" type:"Repeated"`
-	// Indicates whether published direct child folders exist.
+	// Indicates whether published direct child directories exist.
 	HasChildren *bool `json:"HasChildren,omitempty" xml:"HasChildren,omitempty"`
-	// The absolute level of the folder.
+	// The absolute level of the directory.
 	//
 	// example:
 	//
@@ -244,13 +259,13 @@ type ListAssetDirectoriesResponseBodyDataDirectoryList struct {
 	Level *int32 `json:"Level,omitempty" xml:"Level,omitempty"`
 	// The last modifier.
 	Modifier *ListAssetDirectoriesResponseBodyDataDirectoryListModifier `json:"Modifier,omitempty" xml:"Modifier,omitempty" type:"Struct"`
-	// The last modified time.
+	// The last modification time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2025-06-30 00:00:00
 	ModifyTime *string `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The parent folder ID.
+	// The parent directory ID.
 	//
 	// example:
 	//
@@ -385,7 +400,7 @@ type ListAssetDirectoriesResponseBodyDataDirectoryListModifier struct {
 	//
 	// example:
 	//
-	// John
+	// Zhang San
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
 }
 

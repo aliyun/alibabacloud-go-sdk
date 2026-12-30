@@ -22,19 +22,19 @@ type iUpdateBizEntityResponseBody interface {
 }
 
 type UpdateBizEntityResponseBody struct {
-	// The error code. A value of OK indicates that the request is normal.
+	// The error code of the request. A value of OK indicates that the request is normal.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The HTTP status code returned by the backend.
+	// The HTTP status code of the backend response.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The error message.
+	// The error message of the request.
 	//
 	// example:
 	//

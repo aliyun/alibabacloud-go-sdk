@@ -30,7 +30,7 @@ type ListAssetDirectoriesRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The ID of the operator user.
+	// The operator user ID.
 	//
 	// example:
 	//
@@ -83,11 +83,11 @@ func (s *ListAssetDirectoriesRequest) Validate() error {
 }
 
 type ListAssetDirectoriesRequestListQuery struct {
-	// The folder name keyword. Maximum length: 128 characters.
+	// The keyword for the directory name. Maximum length: 128 characters.
 	//
 	// example:
 	//
-	// Core Metrics
+	// Core metrics
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
 	// The maximum number of expansion levels. This parameter takes effect only in browse mode. Valid values: 1 to 10.
 	//
@@ -107,12 +107,18 @@ type ListAssetDirectoriesRequestListQuery struct {
 	//
 	// 7576639
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The parent folder ID. This parameter takes effect only in browse mode.
+	// The ID of the parent directory. This parameter takes effect only in browse mode.
 	//
 	// example:
 	//
 	// 466096149777
 	ParentDirectoryId *int64 `json:"ParentDirectoryId,omitempty" xml:"ParentDirectoryId,omitempty"`
+	// The keyword scope. Default value: NAME. Valid values: NAME, NAME_AND_DESCRIPTION.
+	//
+	// example:
+	//
+	// NAME
+	SearchScope *string `json:"SearchScope,omitempty" xml:"SearchScope,omitempty"`
 	// The topic ID.
 	//
 	// This parameter is required.
@@ -151,6 +157,10 @@ func (s *ListAssetDirectoriesRequestListQuery) GetParentDirectoryId() *int64 {
 	return s.ParentDirectoryId
 }
 
+func (s *ListAssetDirectoriesRequestListQuery) GetSearchScope() *string {
+	return s.SearchScope
+}
+
 func (s *ListAssetDirectoriesRequestListQuery) GetTopicId() *int64 {
 	return s.TopicId
 }
@@ -177,6 +187,11 @@ func (s *ListAssetDirectoriesRequestListQuery) SetPageSize(v int32) *ListAssetDi
 
 func (s *ListAssetDirectoriesRequestListQuery) SetParentDirectoryId(v int64) *ListAssetDirectoriesRequestListQuery {
 	s.ParentDirectoryId = &v
+	return s
+}
+
+func (s *ListAssetDirectoriesRequestListQuery) SetSearchScope(v string) *ListAssetDirectoriesRequestListQuery {
+	s.SearchScope = &v
 	return s
 }
 

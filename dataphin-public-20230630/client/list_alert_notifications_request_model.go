@@ -81,7 +81,7 @@ func (s *ListAlertNotificationsRequest) Validate() error {
 }
 
 type ListAlertNotificationsRequestListQuery struct {
-	// The list of alert reasons.
+	// The list of alert causes.
 	AlertReasonList []*string `json:"AlertReasonList,omitempty" xml:"AlertReasonList,omitempty" type:"Repeated"`
 	// The list of push channel types.
 	ChannelTypeList []*string `json:"ChannelTypeList,omitempty" xml:"ChannelTypeList,omitempty" type:"Repeated"`

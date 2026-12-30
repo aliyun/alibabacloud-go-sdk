@@ -154,11 +154,9 @@ func (s *PublishKgSchemaRequestPublishCommand) Validate() error {
 }
 
 type PublishKgSchemaRequestPublishCommandDataAdjustmentPolicies struct {
-	// The default value backfill policy for properties. This policy takes effect only when the policy type is BackFillDefault.
-	//
-	// This parameter is required.
+	// The backfill property default value policy. This parameter is valid only when PolicyType is set to BackFillDefault.
 	BackFillDefaultValuePolicy *PublishKgSchemaRequestPublishCommandDataAdjustmentPoliciesBackFillDefaultValuePolicy `json:"BackFillDefaultValuePolicy,omitempty" xml:"BackFillDefaultValuePolicy,omitempty" type:"Struct"`
-	// The policy type. Valid value: BackFillDefault (backfills default values when a property changes from optional to required).
+	// The policy type. Valid values: BackFillDefault: backfills default values when a property changes from optional to required.
 	//
 	// This parameter is required.
 	//
@@ -166,17 +164,13 @@ type PublishKgSchemaRequestPublishCommandDataAdjustmentPolicies struct {
 	//
 	// BackFillDefault
 	PolicyType *string `json:"PolicyType,omitempty" xml:"PolicyType,omitempty"`
-	// The policy scope. Valid values: ENTITY (applies to entity types) and RELATION (applies to relationship types).
-	//
-	// This parameter is required.
+	// The policy effective type. Valid values: ENTITY: applies to entity types. RELATION: applies to relation types.
 	//
 	// example:
 	//
 	// ENTITY
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The code of the entity type or relationship type.
-	//
-	// This parameter is required.
+	// The code of the entity type or relation type.
 	//
 	// example:
 	//
@@ -238,17 +232,13 @@ func (s *PublishKgSchemaRequestPublishCommandDataAdjustmentPolicies) Validate() 
 }
 
 type PublishKgSchemaRequestPublishCommandDataAdjustmentPoliciesBackFillDefaultValuePolicy struct {
-	// The default value to be backfilled for the property.
-	//
-	// This parameter is required.
+	// The default value of the property to be backfilled.
 	//
 	// example:
 	//
 	// 123
 	DefaultValue *string `json:"DefaultValue,omitempty" xml:"DefaultValue,omitempty"`
 	// The property code.
-	//
-	// This parameter is required.
 	//
 	// example:
 	//

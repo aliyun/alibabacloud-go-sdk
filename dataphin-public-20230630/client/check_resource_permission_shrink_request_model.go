@@ -18,7 +18,7 @@ type iCheckResourcePermissionShrinkRequest interface {
 }
 
 type CheckResourcePermissionShrinkRequest struct {
-	// The user resource permission check command.
+	// Checks the resource permissions of a user.
 	//
 	// This parameter is required.
 	CheckCommandShrink *string `json:"CheckCommand,omitempty" xml:"CheckCommand,omitempty"`
@@ -30,7 +30,7 @@ type CheckResourcePermissionShrinkRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The ID of the operator.
+	// The operator ID.
 	//
 	// example:
 	//

@@ -126,9 +126,9 @@ func (s *ListComputeSourcesResponseBody) Validate() error {
 }
 
 type ListComputeSourcesResponseBodyPageResult struct {
-	// The paginated list of compute sources.
+	// The list of compute sources.
 	ComputeSourceList []*ListComputeSourcesResponseBodyPageResultComputeSourceList `json:"ComputeSourceList,omitempty" xml:"ComputeSourceList,omitempty" type:"Repeated"`
-	// The total number of entries.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -190,6 +190,8 @@ type ListComputeSourcesResponseBodyPageResultComputeSourceList struct {
 	//
 	// testPrj
 	BindProjectName *string `json:"BindProjectName,omitempty" xml:"BindProjectName,omitempty"`
+	// The effective configurations of the compute source. Requires tenant-level configuration viewing permissions. Credentials such as passwords and keys are masked. Provide the target credentials when copying.
+	ConfigList []*ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList `json:"ConfigList,omitempty" xml:"ConfigList,omitempty" type:"Repeated"`
 	// The creator.
 	//
 	// example:
@@ -278,6 +280,10 @@ func (s *ListComputeSourcesResponseBodyPageResultComputeSourceList) GetBindProje
 	return s.BindProjectName
 }
 
+func (s *ListComputeSourcesResponseBodyPageResultComputeSourceList) GetConfigList() []*ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList {
+	return s.ConfigList
+}
+
 func (s *ListComputeSourcesResponseBodyPageResultComputeSourceList) GetCreator() *string {
 	return s.Creator
 }
@@ -337,6 +343,11 @@ func (s *ListComputeSourcesResponseBodyPageResultComputeSourceList) SetBindProje
 	return s
 }
 
+func (s *ListComputeSourcesResponseBodyPageResultComputeSourceList) SetConfigList(v []*ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList) *ListComputeSourcesResponseBodyPageResultComputeSourceList {
+	s.ConfigList = v
+	return s
+}
+
 func (s *ListComputeSourcesResponseBodyPageResultComputeSourceList) SetCreator(v string) *ListComputeSourcesResponseBodyPageResultComputeSourceList {
 	s.Creator = &v
 	return s
@@ -393,5 +404,59 @@ func (s *ListComputeSourcesResponseBodyPageResultComputeSourceList) SetType(v st
 }
 
 func (s *ListComputeSourcesResponseBodyPageResultComputeSourceList) Validate() error {
+	if s.ConfigList != nil {
+		for _, item := range s.ConfigList {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList struct {
+	// The name of the configuration item.
+	//
+	// example:
+	//
+	// database
+	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The value of the configuration item.
+	//
+	// example:
+	//
+	// analytics
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+}
+
+func (s ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList) GoString() string {
+	return s.String()
+}
+
+func (s *ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList) GetKey() *string {
+	return s.Key
+}
+
+func (s *ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList) GetValue() *string {
+	return s.Value
+}
+
+func (s *ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList) SetKey(v string) *ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList {
+	s.Key = &v
+	return s
+}
+
+func (s *ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList) SetValue(v string) *ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList {
+	s.Value = &v
+	return s
+}
+
+func (s *ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList) Validate() error {
 	return dara.Validate(s)
 }

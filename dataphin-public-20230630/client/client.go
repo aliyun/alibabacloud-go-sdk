@@ -6,6 +6,9 @@ import (
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
+	_uaReflect "reflect"
+	_uaDebug "runtime/debug"
+	_uaStrings "strings"
 )
 
 type Client struct {
@@ -25,6 +28,7 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	_endpointSource := dara.StringValue(client.Endpoint)
 	client.ProductId = dara.String("dataphin-public")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
@@ -42,6 +46,16 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		return _err
 	}
 
+	if client.AttributeMap != nil && client.AttributeMap.Key != nil {
+		client.AttributeMap.Key["productVersion"] = dara.String(_darabonbaProductVersion)
+		if dara.StringValue(client.Endpoint) == "" {
+			client.AttributeMap.Key["endpointSource"] = dara.String("u")
+		} else if dara.StringValue(client.Endpoint) != _endpointSource {
+			client.AttributeMap.Key["endpointSource"] = dara.String("l")
+		} else {
+			client.AttributeMap.Key["endpointSource"] = dara.String("p")
+		}
+	}
 	return nil
 }
 
@@ -9340,7 +9354,7 @@ func (client *Client) ExecuteAdHocTask(request *ExecuteAdHocTaskRequest) (_resul
 
 // Summary:
 //
-// Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lake table format.
+// Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lakehouse table format.
 //
 // @param tmpReq - ExecuteDDLRequest
 //
@@ -9404,7 +9418,7 @@ func (client *Client) ExecuteDDLWithOptions(tmpReq *ExecuteDDLRequest, runtime *
 
 // Summary:
 //
-// Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lake table format.
+// Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lakehouse table format.
 //
 // @param request - ExecuteDDLRequest
 //
@@ -10202,7 +10216,7 @@ func (client *Client) GetApprovalTaskDetail(request *GetApprovalTaskDetailReques
 
 // Summary:
 //
-// Queries asset property values. Online version: v6.3.0.
+// Queries the attribute values of assets. Available since v6.3.0.
 //
 // @param tmpReq - GetAssetAttributesRequest
 //
@@ -10262,7 +10276,7 @@ func (client *Client) GetAssetAttributesWithOptions(tmpReq *GetAssetAttributesRe
 
 // Summary:
 //
-// Queries asset property values. Online version: v6.3.0.
+// Queries the attribute values of assets. Available since v6.3.0.
 //
 // @param request - GetAssetAttributesRequest
 //
@@ -12398,7 +12412,7 @@ func (client *Client) GetDataServiceApiDocument(request *GetDataServiceApiDocume
 
 // Summary:
 //
-// Retrieves the summary of API error impacts.
+// Retrieves a summary of API exception impacts.
 //
 // @param request - GetDataServiceApiErrorImpactRequest
 //
@@ -12458,7 +12472,7 @@ func (client *Client) GetDataServiceApiErrorImpactWithOptions(request *GetDataSe
 
 // Summary:
 //
-// Retrieves the summary of API error impacts.
+// Retrieves a summary of API exception impacts.
 //
 // @param request - GetDataServiceApiErrorImpactRequest
 //
@@ -20636,7 +20650,7 @@ func (client *Client) GrantDataServiceApi(request *GrantDataServiceApiRequest) (
 
 // Summary:
 //
-// Grants resource permissions to users.
+// Grants permissions to users for resources.
 //
 // @param tmpReq - GrantResourcePermissionRequest
 //
@@ -20696,7 +20710,7 @@ func (client *Client) GrantResourcePermissionWithOptions(tmpReq *GrantResourcePe
 
 // Summary:
 //
-// Grants resource permissions to users.
+// Grants permissions to users for resources.
 //
 // @param request - GrantResourcePermissionRequest
 //
@@ -21018,7 +21032,7 @@ func (client *Client) ListAlertEvents(request *ListAlertEventsRequest) (_result 
 
 // Summary:
 //
-// Queries multiple push records based on conditions.
+// Queries multiple push records based on a conditional query.
 //
 // @param tmpReq - ListAlertNotificationsRequest
 //
@@ -21078,7 +21092,7 @@ func (client *Client) ListAlertNotificationsWithOptions(tmpReq *ListAlertNotific
 
 // Summary:
 //
-// Queries multiple push records based on conditions.
+// Queries multiple push records based on a conditional query.
 //
 // @param request - ListAlertNotificationsRequest
 //
@@ -21260,7 +21274,7 @@ func (client *Client) ListApprovalTasksByUser(request *ListApprovalTasksByUserRe
 
 // Summary:
 //
-// Queries the published folder list under a specified asset topic. Online version: v6.3.0.
+// Queries the list of published directories under a specified asset topic. Release version: v6.3.0.
 //
 // @param tmpReq - ListAssetDirectoriesRequest
 //
@@ -21320,7 +21334,7 @@ func (client *Client) ListAssetDirectoriesWithOptions(tmpReq *ListAssetDirectori
 
 // Summary:
 //
-// Queries the published folder list under a specified asset topic. Online version: v6.3.0.
+// Queries the list of published directories under a specified asset topic. Release version: v6.3.0.
 //
 // @param request - ListAssetDirectoriesRequest
 //
@@ -21338,7 +21352,7 @@ func (client *Client) ListAssetDirectories(request *ListAssetDirectoriesRequest)
 
 // Summary:
 //
-// Queries the list of published asset listing topics. Online version: v6.3.0.
+// Queries the list of published asset listing topics. Release version: v6.3.0.
 //
 // @param tmpReq - ListAssetTopicsRequest
 //
@@ -21398,7 +21412,7 @@ func (client *Client) ListAssetTopicsWithOptions(tmpReq *ListAssetTopicsRequest,
 
 // Summary:
 //
-// Queries the list of published asset listing topics. Online version: v6.3.0.
+// Queries the list of published asset listing topics. Release version: v6.3.0.
 //
 // @param request - ListAssetTopicsRequest
 //
@@ -22214,7 +22228,7 @@ func (client *Client) ListComputeClusters(request *ListComputeClustersRequest) (
 
 // Summary:
 //
-// Queries a list of compute sources.
+// Queries the list of compute sources.
 //
 // @param tmpReq - ListComputeSourcesRequest
 //
@@ -22274,7 +22288,7 @@ func (client *Client) ListComputeSourcesWithOptions(tmpReq *ListComputeSourcesRe
 
 // Summary:
 //
-// Queries a list of compute sources.
+// Queries the list of compute sources.
 //
 // @param request - ListComputeSourcesRequest
 //
@@ -28570,7 +28584,7 @@ func (client *Client) PublishDataServiceApi(request *PublishDataServiceApiReques
 
 // Summary:
 //
-// Publishes a graph model. The online version is v6.2.0.
+// Publishes a graph model. The online version number is v6.2.0.
 //
 // @param tmpReq - PublishKgSchemaRequest
 //
@@ -28634,7 +28648,7 @@ func (client *Client) PublishKgSchemaWithOptions(tmpReq *PublishKgSchemaRequest,
 
 // Summary:
 //
-// Publishes a graph model. The online version is v6.2.0.
+// Publishes a graph model. The online version number is v6.2.0.
 //
 // @param request - PublishKgSchemaRequest
 //
@@ -31740,7 +31754,7 @@ func (client *Client) UpdateAdHocFile(request *UpdateAdHocFileRequest) (_result 
 
 // Summary:
 //
-// Updates asset property values. Online version: v6.3.0.
+// Updates the attribute values of assets. Available since version 6.3.0.
 //
 // @param tmpReq - UpdateAssetAttributesRequest
 //
@@ -31800,7 +31814,7 @@ func (client *Client) UpdateAssetAttributesWithOptions(tmpReq *UpdateAssetAttrib
 
 // Summary:
 //
-// Updates asset property values. Online version: v6.3.0.
+// Updates the attribute values of assets. Available since version 6.3.0.
 //
 // @param request - UpdateAssetAttributesRequest
 //
@@ -32324,6 +32338,10 @@ func (client *Client) UpdateBizCondition(request *UpdateBizConditionRequest) (_r
 //
 // Updates a business entity.
 //
+// Description:
+//
+// Synchronously updates a business object or business activity by business entity ID. Pass BizObject when Type is BIZ_OBJECT, and pass BizProcess when Type is BIZ_PROCESS. If you only change the display name, pass the original values for other required fields and omit optional fields. Avoid explicitly passing null when calling the CLI. To remove the inheritance relationship of a common business object, set ClearParent to true in BizObject and omit ParentId. Use Success to determine whether the update is successful.
+//
 // @param tmpReq - UpdateBizEntityRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -32383,6 +32401,10 @@ func (client *Client) UpdateBizEntityWithOptions(tmpReq *UpdateBizEntityRequest,
 // Summary:
 //
 // Updates a business entity.
+//
+// Description:
+//
+// Synchronously updates a business object or business activity by business entity ID. Pass BizObject when Type is BIZ_OBJECT, and pass BizProcess when Type is BIZ_PROCESS. If you only change the display name, pass the original values for other required fields and omit optional fields. Avoid explicitly passing null when calling the CLI. To remove the inheritance relationship of a common business object, set ClearParent to true in BizObject and omit ParentId. Use Success to determine whether the update is successful.
 //
 // @param request - UpdateBizEntityRequest
 //
@@ -32902,6 +32924,10 @@ func (client *Client) UpdateDataAssetsGovernObjectStatus(request *UpdateDataAsse
 //
 // Updates a data domain.
 //
+// Description:
+//
+// Synchronously updates a data domain based on the business unit and data domain ID. When you only change the display name, pass the original values for other required fields. You can omit ParentId and ClearParent to retain the original parent. To change the parent, pass ParentId. To move the data domain to the root level, set only ClearParent to true. When you call this operation by using the CLI, omit optional fields that do not need to be modified instead of explicitly passing null. Check the Success field to determine whether the update is successful.
+//
 // @param tmpReq - UpdateDataDomainRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -32961,6 +32987,10 @@ func (client *Client) UpdateDataDomainWithOptions(tmpReq *UpdateDataDomainReques
 // Summary:
 //
 // Updates a data domain.
+//
+// Description:
+//
+// Synchronously updates a data domain based on the business unit and data domain ID. When you only change the display name, pass the original values for other required fields. You can omit ParentId and ClearParent to retain the original parent. To change the parent, pass ParentId. To move the data domain to the root level, set only ClearParent to true. When you call this operation by using the CLI, omit optional fields that do not need to be modified instead of explicitly passing null. Check the Success field to determine whether the update is successful.
 //
 // @param request - UpdateDataDomainRequest
 //
@@ -34591,6 +34621,388 @@ func (client *Client) UpdatePipelineByAsync(request *UpdatePipelineByAsyncReques
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdatePipelineByAsyncResponse{}
 	_body, _err := client.UpdatePipelineByAsyncWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the configuration of a specified task asynchronously and returns an asynchronous operation ID. Use GetPipelineAsyncResult to query the final processing result.
+//
+// Description:
+//
+// A successful request indicates only that the update is being processed asynchronously. Use the returned Data value as the AsyncId parameter for GetPipelineAsyncResult to query the result. Execute dependent operations only after you confirm the final status.
+//
+// This operation applies to existing integration pipelines and workflows. Workflows support only BASIC projects. The system verifies permissions and configurable items based on the actual task type. You cannot change the task type or configuration mode by using this operation.
+//
+// - Specify only one identifier among PipelineId, FileId, and NodeId in NodeInfo. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.
+//
+// - Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null values do not clear configurations.
+//
+// - You can modify only cronExpression within the same scheduling cycle. When you switch cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed by using basic templates, modify the settings in the templates.
+//
+// - In graph mode, a non-empty PipelineConfig replaces all steps and hops as a whole. For example, when you delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.
+//
+// - When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, the system performs submission verification and attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+//
+// For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following business parameter snippet. Pass the tenant and Context parameters separately, and replace the task identifier.
+//
+// ```json
+//
+// {"UpdateCommand":{"NodeInfo":{"PipelineId":12345},"ScheduleConfig":"{\\"cronExpression\\":\\"0 0 4 	- 	- ?\\"}","Submit":false}}
+//
+// ```
+//
+// For example, if the first request returns 56789 for Data, use the following parameter query for GetPipelineAsyncResult.
+//
+// ```json
+//
+// {
+//
+//	"AsyncId": 56789
+//
+// }
+//
+// ```
+//
+// **Move a task and change the scheduling time at the same time**
+//
+// The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.
+//
+// ```json
+//
+// {
+//
+//	"UpdateCommand": {
+//
+//	  "NodeInfo": {
+//
+//	    "PipelineId": 12345,
+//
+//	    "Directory": "/orders"
+//
+//	  },
+//
+//	  "ScheduleConfig": "{\\"cronExpression\\":\\"0 0 4 	- 	- ?\\"}",
+//
+//	  "Submit": false
+//
+//	}
+//
+// }
+//
+// ```
+//
+// For combined updates, the system saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the system does not automatically roll back the completed save or submission. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+//
+// **Construct a scheduling increment**
+//
+// Java callers can use the following method to generate a string that contains only one scheduling field.
+//
+// ```java
+//
+// String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+//
+//	.cronExpression("0 0 4 	- 	- ?")
+//
+//	.build()
+//
+//	.toJsonString();
+//
+// ```
+//
+// **Construct steps in graph mode**
+//
+// The following snippet shows a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.
+//
+// ```json
+//
+// {
+//
+//	"StepName": "read_orders",
+//
+//	"StepType": "input",
+//
+//	"Key": "mysqlinput",
+//
+//	"PluginConfig": "{\\"column\\":[{\\"name\\":\\"id\\",\\"type\\":\\"BIGINT\\"}],\\"dataSourceCategory\\":\\"DATA_SOURCE\\",\\"dsId\\":\\"123\\",\\"multiTable\\":false,\\"prefix\\":\\"orders\\",\\"tables\\":[\\"orders\\"],\\"timeZoneFrom\\":\\"datasource\\"}"
+//
+// }
+//
+// ```
+//
+// Java callers can use OAStepConfig.builder().stepName("read_orders").pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns populated. This method automatically populates StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+//
+// **Combination rules for scheduling fields**
+//
+// The following fields are located in ScheduleConfig. The field names are case-sensitive. When you only modify the scheduling configuration, omit PipelineConfig and PipelineJson.
+//
+// - To pause scheduling, pass {"paused":true}. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.
+//
+// - opsOwnerList and developOwnerList are string arrays of user IDs for O&M and development owners. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.
+//
+// - rerunable is the switch for allowing reruns. followSystem in executeRerunConfig specifies whether to follow the system settings. customRerunTimes and customRerunInterval specify the custom number of reruns and the rerun interval. Both are represented as strings. Refer to VdmExecuteRerunConfig.
+//
+// - validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.
+//
+// - When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. Populate startTime, endTime, customInterval, and customIntervalUnit for each time period according to VdmCustomIntervalConfig.
+//
+// - After you modify the main cronExpression, conditions where followScheduleParam is true in conditionScheduleParamDTOList are updated synchronously. Independent conditions retain their own expressions. Refer to VdmConditionScheduleParam for the condition structure.
+//
+// - Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, populate nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. Omit this list when you only change the scheduling time. The system reparses dependencies when the graph or script is replaced at the same time. Refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig for dependency items.
+//
+// The preceding types that start with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+//
+// The following business parameter snippet sets the custom number of reruns to 4 and the concurrency to 5, while retaining the original rerun interval.
+//
+// ```json
+//
+// {
+//
+//	"UpdateCommand": {
+//
+//	  "NodeInfo": {
+//
+//	    "PipelineId": 12345
+//
+//	  },
+//
+//	  "ScheduleConfig": "{\\"executeRerunConfig\\":{\\"followSystem\\":false,\\"customRerunTimes\\":\\"4\\"}}",
+//
+//	  "Settings": "{\\"speed\\":{\\"concurrent\\":5}}"
+//
+//	}
+//
+// }
+//
+// ```
+//
+// @param tmpReq - UpdatePipelineIncrementallyByAsyncRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdatePipelineIncrementallyByAsyncResponse
+func (client *Client) UpdatePipelineIncrementallyByAsyncWithOptions(tmpReq *UpdatePipelineIncrementallyByAsyncRequest, runtime *dara.RuntimeOptions) (_result *UpdatePipelineIncrementallyByAsyncResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdatePipelineIncrementallyByAsyncShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Context) {
+		request.ContextShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Context, dara.String("Context"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.UpdateCommand) {
+		request.UpdateCommandShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.UpdateCommand, dara.String("UpdateCommand"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.OpTenantId) {
+		query["OpTenantId"] = request.OpTenantId
+	}
+
+	if !dara.IsNil(request.OpUserId) {
+		query["OpUserId"] = request.OpUserId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ContextShrink) {
+		body["Context"] = request.ContextShrink
+	}
+
+	if !dara.IsNil(request.UpdateCommandShrink) {
+		body["UpdateCommand"] = request.UpdateCommandShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdatePipelineIncrementallyByAsync"),
+		Version:     dara.String("2023-06-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdatePipelineIncrementallyByAsyncResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the configuration of a specified task asynchronously and returns an asynchronous operation ID. Use GetPipelineAsyncResult to query the final processing result.
+//
+// Description:
+//
+// A successful request indicates only that the update is being processed asynchronously. Use the returned Data value as the AsyncId parameter for GetPipelineAsyncResult to query the result. Execute dependent operations only after you confirm the final status.
+//
+// This operation applies to existing integration pipelines and workflows. Workflows support only BASIC projects. The system verifies permissions and configurable items based on the actual task type. You cannot change the task type or configuration mode by using this operation.
+//
+// - Specify only one identifier among PipelineId, FileId, and NodeId in NodeInfo. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.
+//
+// - Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null values do not clear configurations.
+//
+// - You can modify only cronExpression within the same scheduling cycle. When you switch cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed by using basic templates, modify the settings in the templates.
+//
+// - In graph mode, a non-empty PipelineConfig replaces all steps and hops as a whole. For example, when you delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.
+//
+// - When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, the system performs submission verification and attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+//
+// For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following business parameter snippet. Pass the tenant and Context parameters separately, and replace the task identifier.
+//
+// ```json
+//
+// {"UpdateCommand":{"NodeInfo":{"PipelineId":12345},"ScheduleConfig":"{\\"cronExpression\\":\\"0 0 4 	- 	- ?\\"}","Submit":false}}
+//
+// ```
+//
+// For example, if the first request returns 56789 for Data, use the following parameter query for GetPipelineAsyncResult.
+//
+// ```json
+//
+// {
+//
+//	"AsyncId": 56789
+//
+// }
+//
+// ```
+//
+// **Move a task and change the scheduling time at the same time**
+//
+// The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.
+//
+// ```json
+//
+// {
+//
+//	"UpdateCommand": {
+//
+//	  "NodeInfo": {
+//
+//	    "PipelineId": 12345,
+//
+//	    "Directory": "/orders"
+//
+//	  },
+//
+//	  "ScheduleConfig": "{\\"cronExpression\\":\\"0 0 4 	- 	- ?\\"}",
+//
+//	  "Submit": false
+//
+//	}
+//
+// }
+//
+// ```
+//
+// For combined updates, the system saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the system does not automatically roll back the completed save or submission. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+//
+// **Construct a scheduling increment**
+//
+// Java callers can use the following method to generate a string that contains only one scheduling field.
+//
+// ```java
+//
+// String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+//
+//	.cronExpression("0 0 4 	- 	- ?")
+//
+//	.build()
+//
+//	.toJsonString();
+//
+// ```
+//
+// **Construct steps in graph mode**
+//
+// The following snippet shows a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.
+//
+// ```json
+//
+// {
+//
+//	"StepName": "read_orders",
+//
+//	"StepType": "input",
+//
+//	"Key": "mysqlinput",
+//
+//	"PluginConfig": "{\\"column\\":[{\\"name\\":\\"id\\",\\"type\\":\\"BIGINT\\"}],\\"dataSourceCategory\\":\\"DATA_SOURCE\\",\\"dsId\\":\\"123\\",\\"multiTable\\":false,\\"prefix\\":\\"orders\\",\\"tables\\":[\\"orders\\"],\\"timeZoneFrom\\":\\"datasource\\"}"
+//
+// }
+//
+// ```
+//
+// Java callers can use OAStepConfig.builder().stepName("read_orders").pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns populated. This method automatically populates StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+//
+// **Combination rules for scheduling fields**
+//
+// The following fields are located in ScheduleConfig. The field names are case-sensitive. When you only modify the scheduling configuration, omit PipelineConfig and PipelineJson.
+//
+// - To pause scheduling, pass {"paused":true}. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.
+//
+// - opsOwnerList and developOwnerList are string arrays of user IDs for O&M and development owners. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.
+//
+// - rerunable is the switch for allowing reruns. followSystem in executeRerunConfig specifies whether to follow the system settings. customRerunTimes and customRerunInterval specify the custom number of reruns and the rerun interval. Both are represented as strings. Refer to VdmExecuteRerunConfig.
+//
+// - validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.
+//
+// - When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. Populate startTime, endTime, customInterval, and customIntervalUnit for each time period according to VdmCustomIntervalConfig.
+//
+// - After you modify the main cronExpression, conditions where followScheduleParam is true in conditionScheduleParamDTOList are updated synchronously. Independent conditions retain their own expressions. Refer to VdmConditionScheduleParam for the condition structure.
+//
+// - Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, populate nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. Omit this list when you only change the scheduling time. The system reparses dependencies when the graph or script is replaced at the same time. Refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig for dependency items.
+//
+// The preceding types that start with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+//
+// The following business parameter snippet sets the custom number of reruns to 4 and the concurrency to 5, while retaining the original rerun interval.
+//
+// ```json
+//
+// {
+//
+//	"UpdateCommand": {
+//
+//	  "NodeInfo": {
+//
+//	    "PipelineId": 12345
+//
+//	  },
+//
+//	  "ScheduleConfig": "{\\"executeRerunConfig\\":{\\"followSystem\\":false,\\"customRerunTimes\\":\\"4\\"}}",
+//
+//	  "Settings": "{\\"speed\\":{\\"concurrent\\":5}}"
+//
+//	}
+//
+// }
+//
+// ```
+//
+// @param request - UpdatePipelineIncrementallyByAsyncRequest
+//
+// @return UpdatePipelineIncrementallyByAsyncResponse
+func (client *Client) UpdatePipelineIncrementallyByAsync(request *UpdatePipelineIncrementallyByAsyncRequest) (_result *UpdatePipelineIncrementallyByAsyncResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &UpdatePipelineIncrementallyByAsyncResponse{}
+	_body, _err := client.UpdatePipelineIncrementallyByAsyncWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -36785,3 +37197,23 @@ func (client *Client) UpsertQualityWatchAlert(request *UpsertQualityWatchAlertRe
 	_result = _body
 	return _result, _err
 }
+
+var _darabonbaProductVersion = func() string {
+	info, ok := _uaDebug.ReadBuildInfo()
+	if !ok {
+		return "u"
+	}
+	pkg := _uaReflect.TypeOf((*Client)(nil)).Elem().PkgPath()
+	for _, dep := range info.Deps {
+		if dep.Path != pkg && dep.Path+"/client" != pkg {
+			continue
+		}
+		if dep.Replace != nil {
+			dep = dep.Replace
+		}
+		if _uaStrings.HasPrefix(dep.Version, "v") {
+			return dep.Version
+		}
+	}
+	return "u"
+}()

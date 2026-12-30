@@ -38,7 +38,7 @@ type ListAssetTopicsResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The details of the backend exception.
+	// The backend exception details.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ListAssetTopicsResponseBody struct {
 	//
 	// 82E78D6B-AA8F-1FEF-8AA3-5C9DA2A79140
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -126,9 +126,9 @@ func (s *ListAssetTopicsResponseBody) Validate() error {
 }
 
 type ListAssetTopicsResponseBodyData struct {
-	// The list of topics.
+	// The topic list.
 	TopicList []*ListAssetTopicsResponseBodyDataTopicList `json:"TopicList,omitempty" xml:"TopicList,omitempty" type:"Repeated"`
-	// The total number of records that match the query conditions.
+	// The total number of records that meet the conditions.
 	//
 	// example:
 	//
@@ -182,7 +182,7 @@ type ListAssetTopicsResponseBodyDataTopicList struct {
 	//
 	// TABLE
 	AssetType *string `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
-	// The last modified time.
+	// The last modification time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -190,6 +190,12 @@ type ListAssetTopicsResponseBodyDataTopicList struct {
 	ModifyTime *string `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
 	// The topic administrators.
 	Owners []*ListAssetTopicsResponseBodyDataTopicListOwners `json:"Owners,omitempty" xml:"Owners,omitempty" type:"Repeated"`
+	// The topic status. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.
+	//
+	// example:
+	//
+	// DRAFT
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The topic description.
 	//
 	// example:
@@ -208,7 +214,7 @@ type ListAssetTopicsResponseBodyDataTopicList struct {
 	//
 	// Core Metrics Topic
 	TopicName *string `json:"TopicName,omitempty" xml:"TopicName,omitempty"`
-	// The visibility scope. Valid values: PUBLIC, SPECIFIED.
+	// The visibility scope. Valid values: PUBLIC and SPECIFIED.
 	//
 	// example:
 	//
@@ -238,6 +244,10 @@ func (s *ListAssetTopicsResponseBodyDataTopicList) GetModifyTime() *string {
 
 func (s *ListAssetTopicsResponseBodyDataTopicList) GetOwners() []*ListAssetTopicsResponseBodyDataTopicListOwners {
 	return s.Owners
+}
+
+func (s *ListAssetTopicsResponseBodyDataTopicList) GetStatus() *string {
+	return s.Status
 }
 
 func (s *ListAssetTopicsResponseBodyDataTopicList) GetTopicDescription() *string {
@@ -276,6 +286,11 @@ func (s *ListAssetTopicsResponseBodyDataTopicList) SetModifyTime(v string) *List
 
 func (s *ListAssetTopicsResponseBodyDataTopicList) SetOwners(v []*ListAssetTopicsResponseBodyDataTopicListOwners) *ListAssetTopicsResponseBodyDataTopicList {
 	s.Owners = v
+	return s
+}
+
+func (s *ListAssetTopicsResponseBodyDataTopicList) SetStatus(v string) *ListAssetTopicsResponseBodyDataTopicList {
+	s.Status = &v
 	return s
 }
 
@@ -351,7 +366,7 @@ type ListAssetTopicsResponseBodyDataTopicListOwners struct {
 	//
 	// example:
 	//
-	// John
+	// Zhang San
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
 }
 
@@ -441,7 +456,7 @@ type ListAssetTopicsResponseBodyDataTopicListVisibleUsers struct {
 	//
 	// example:
 	//
-	// Jane
+	// Li Si
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
 }
 

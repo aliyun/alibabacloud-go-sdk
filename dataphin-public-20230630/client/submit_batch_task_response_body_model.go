@@ -24,7 +24,7 @@ type iSubmitBatchTaskResponseBody interface {
 }
 
 type SubmitBatchTaskResponseBody struct {
-	// The error code. OK indicates that the request is successful.
+	// The error code returned. A value of OK indicates that the request is normal.
 	//
 	// example:
 	//
@@ -36,13 +36,13 @@ type SubmitBatchTaskResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The error message.
+	// The error message returned.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ func (s *SubmitBatchTaskResponseBody) Validate() error {
 }
 
 type SubmitBatchTaskResponseBodySubmitResult struct {
-	// The ID of the task scheduling node.
+	// The ID of the scheduling node.
 	//
 	// example:
 	//

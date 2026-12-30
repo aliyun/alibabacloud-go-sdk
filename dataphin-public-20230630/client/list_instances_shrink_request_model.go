@@ -24,7 +24,7 @@ type ListInstancesShrinkRequest struct {
 	//
 	// - DEV: Development environment.
 	//
-	// - PROD (default): Production environment.
+	// - PROD: Production environment. This is the default value.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListInstancesShrinkRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The operator user ID.
+	// The operator ID.
 	//
 	// example:
 	//

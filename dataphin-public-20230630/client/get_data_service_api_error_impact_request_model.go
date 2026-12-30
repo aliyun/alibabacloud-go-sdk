@@ -38,13 +38,13 @@ type GetDataServiceApiErrorImpactRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The ID of the operator.
+	// The operator user ID.
 	//
 	// example:
 	//
 	// 30001011
 	OpUserId *string `json:"OpUserId,omitempty" xml:"OpUserId,omitempty"`
-	// The data service project ID.
+	// The Data Service project ID.
 	//
 	// This parameter is required.
 	//

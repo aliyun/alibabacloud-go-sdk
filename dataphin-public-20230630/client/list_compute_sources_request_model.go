@@ -18,7 +18,7 @@ type iListComputeSourcesRequest interface {
 }
 
 type ListComputeSourcesRequest struct {
-	// The query conditions.
+	// The search criteria.
 	//
 	// This parameter is required.
 	ListQuery *ListComputeSourcesRequestListQuery `json:"ListQuery,omitempty" xml:"ListQuery,omitempty" type:"Struct"`

@@ -22,7 +22,7 @@ type iUpdateDataDomainResponseBody interface {
 }
 
 type UpdateDataDomainResponseBody struct {
-	// The error code. A value of OK indicates that the request is successful.
+	// The error code. A value of OK indicates that the request is normal.
 	//
 	// example:
 	//

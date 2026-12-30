@@ -24,7 +24,7 @@ type iListAlertNotificationsResponseBody interface {
 }
 
 type ListAlertNotificationsResponseBody struct {
-	// The error code. OK indicates that the request is successful.
+	// The error code. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ func (s *ListAlertNotificationsResponseBodyListResult) Validate() error {
 }
 
 type ListAlertNotificationsResponseBodyListResultData struct {
-	// The alert event ID.
+	// The ID of the alert event.
 	//
 	// example:
 	//
@@ -274,7 +274,7 @@ func (s *ListAlertNotificationsResponseBodyListResultData) Validate() error {
 }
 
 type ListAlertNotificationsResponseBodyListResultDataAlertObject struct {
-	// The object name.
+	// The name of the object.
 	//
 	// example:
 	//
@@ -306,57 +306,59 @@ type ListAlertNotificationsResponseBodyListResultDataAlertObject struct {
 	SourceSystemType *string `json:"SourceSystemType,omitempty" xml:"SourceSystemType,omitempty"`
 	// The alert object type. Valid values:
 	//
-	// - OS_API: API operation.
+	// - OS_API: API operation
 	//
-	// - OS_APPLICATION_SERVICE: Service application.
+	// - OS_APPLICATION_SERVICE: Service application
 	//
-	// - STREAM_TASK: Real-time computing.
+	// - STREAM_TASK: Real-time computing
 	//
-	// - REAL_TIME_PIPELINE_TASK: Real-time integration.
+	// - REAL_TIME_PIPELINE_TASK: Real-time integration
 	//
-	// - VDM_BATCH_SHELL: SHELL.
+	// - VDM_BATCH_SHELL: SHELL
 	//
-	// - VDM_BATCH_PYTHON: PYTHON.
+	// - VDM_BATCH_PYTHON: PYTHON
 	//
-	// - VDM_BATCH_DATAX: DATAX.
+	// - VDM_BATCH_DATAX: DATAX
 	//
-	// - VDM_BATCH_DLINK: DLINK.
+	// - VDM_BATCH_DLINK: DLINK
 	//
-	// - VDM_BATCH_VIRTUAL: VIRTUAL.
+	// - VDM_BATCH_VIRTUAL: VIRTUAL
 	//
-	// - VDM_BATCH_PYTHON37: PYTHON37.
+	// - VDM_BATCH_PYTHON37: PYTHON37
 	//
-	// - VDM_BATCH_PYTHON311: PYTHON311.
+	// - VDM_BATCH_PYTHON311: PYTHON311
 	//
-	// - VDM_BATCH_MAX_COMPUTE_SQL: MAXCOMPUTE_SQL.
+	// - VDM_BATCH_MAX_COMPUTE_SQL: MAXCOMPUTE_SQL
 	//
-	// - VDM_BATCH_MAX_COMPUTE_MR: MAXCOMPUTE_MR.
+	// - VDM_BATCH_MAX_COMPUTE_MR: MAXCOMPUTE_MR
 	//
-	// - VDM_BATCH_SPARK_JAR_ON_MAX_COMPUTE: SPARK_JAR_ON_MAX_COMPUTE.
+	// - VDM_BATCH_SPARK_JAR_ON_MAX_COMPUTE: SPARK_JAR_ON_MAX_COMPUTE
 	//
-	// - VDM_BATCH_HIVE_SQL: HIVE_SQL.
+	// - VDM_BATCH_HIVE_SQL: HIVE_SQL
 	//
-	// - VDM_BATCH_HADOOP_MR: HADOOP_MR.
+	// - VDM_BATCH_HADOOP_MR: HADOOP_MR
 	//
-	// - VDM_BATCH_SPARK_JAR_ON_HIVE: SPARK_JAR_ON_HIVE.
+	// - VDM_BATCH_SPARK_JAR_ON_HIVE: SPARK_JAR_ON_HIVE
 	//
-	// - VDM_BATCH_SPARK_SQL_ON_HIVE: SPARK_SQL_ON_HIVE.
+	// - VDM_BATCH_SPARK_SQL_ON_HIVE: SPARK_SQL_ON_HIVE
 	//
-	// - VDM_BATCH_SPARK_SQL: VDM_BATCH_SPARK_SQL.
+	// - VDM_BATCH_SPARK_SQL: VDM_BATCH_SPARK_SQL
 	//
-	// - DQE_LOGICAL_TABLE: Logical table.
+	// - DQE_LOGICAL_TABLE: Logical table
 	//
-	// - DQE_PHYSICAL_TABLE: Physical table.
+	// - DQE_PHYSICAL_TABLE: Physical table
 	//
-	// - DQE_REALTIME_TABLE: Real-time metadata table.
+	// - DQE_REALTIME_TABLE: Real-time metadata table
 	//
-	// - DQE_DATA_SOURCE: Data source.
+	// - DQE_DATA_SOURCE: Data source
 	//
-	// - DQE_INDEX: Metric.
+	// - DQE_INDEX: Metric
 	//
-	// - QD_DECISION_INVOKE: QD decision invocation.
+	// - QD_DECISION_INVOKE: QD decision invocation
 	//
-	// - BASELINE: Baseline.
+	// - BASELINE: Baseline
+	//
+	// etc.
 	//
 	// example:
 	//
@@ -412,7 +414,7 @@ type ListAlertNotificationsResponseBodyListResultDataAlertReason struct {
 	//
 	// 20241125
 	BizDate *string `json:"BizDate,omitempty" xml:"BizDate,omitempty"`
-	// The alert reason type. Valid values:
+	// The alert cause type. Valid values:
 	//
 	// - DQE_COLUMN: Field rule exception.
 	//
@@ -446,7 +448,7 @@ type ListAlertNotificationsResponseBodyListResultDataAlertReason struct {
 	//
 	// - STREAM_BACKPRESSURE: Backpressure duration exceeds configuration.
 	//
-	// - STREAM_JOB_FAILURE: Execution failed.
+	// - STREAM_JOB_FAILURE: Job execution failed.
 	//
 	// - VDM_BATCH_ERROR: Error occurred.
 	//
@@ -454,7 +456,7 @@ type ListAlertNotificationsResponseBodyListResultDataAlertReason struct {
 	//
 	// - VDM_BATCH_TIME_OUT: Execution timed out.
 	//
-	// - VDM_BATCH_UNDONE: Incomplete.
+	// - VDM_BATCH_UNDONE: Not completed.
 	//
 	// - VDM_BATCH_LOGIC_DATA_DELAY: Data delay.
 	//
@@ -464,9 +466,9 @@ type ListAlertNotificationsResponseBodyListResultDataAlertReason struct {
 	//
 	// - QD_DECISION_ERROR_RATE: Error rate exception.
 	//
-	// - QD_DECISION_PARAM_COUNT: Decision parameter statistics count exception.
+	// - QD_DECISION_PARAM_COUNT: Decision parameter count exception.
 	//
-	// - QD_DECISION_PARAM_PERCENTAGE: Decision parameter statistics percentage exception.
+	// - QD_DECISION_PARAM_PERCENTAGE: Decision parameter percentage exception.
 	//
 	// - QD_DECISION_PARAM_SUM: Decision parameter sum exception.
 	//
@@ -554,13 +556,13 @@ func (s *ListAlertNotificationsResponseBodyListResultDataAlertReason) Validate()
 }
 
 type ListAlertNotificationsResponseBodyListResultDataAlertReasonAlertReasonParamList struct {
-	// The alert parameter name.
+	// The name of the alert parameter.
 	//
 	// example:
 	//
 	// biz_date
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The alert parameter value.
+	// The value of the alert parameter.
 	//
 	// example:
 	//
@@ -601,13 +603,13 @@ func (s *ListAlertNotificationsResponseBodyListResultDataAlertReasonAlertReasonP
 type ListAlertNotificationsResponseBodyListResultDataAlertReceiver struct {
 	// The push channel type. Valid values:
 	//
-	// - VOICE: Voice calls.
+	// - VOICE: Voice call.
 	//
-	// - SMS: Text messages.
+	// - SMS: SMS message.
 	//
 	// - MAIL: Email.
 	//
-	// - DINGTALK_ROBOT: DingTalk robot.
+	// - DINGTALK_ROBOT: DingTalk chatbot.
 	//
 	// - DINGDING: DingTalk work notification.
 	//
@@ -623,31 +625,31 @@ type ListAlertNotificationsResponseBodyListResultDataAlertReceiver struct {
 	//
 	// SMS
 	AlertChannelType *string `json:"AlertChannelType,omitempty" xml:"AlertChannelType,omitempty"`
-	// The custom message channel ID.
+	// The ID of the custom message channel.
 	//
 	// example:
 	//
 	// 123456
 	CustomAlertChannelId *string `json:"CustomAlertChannelId,omitempty" xml:"CustomAlertChannelId,omitempty"`
-	// The on-call schedule ID.
+	// The ID of the on-call schedule.
 	//
 	// example:
 	//
 	// 12345
 	OnCallTableId *string `json:"OnCallTableId,omitempty" xml:"OnCallTableId,omitempty"`
-	// The on-call schedule name.
+	// The name of the on-call schedule.
 	//
 	// example:
 	//
 	// test
 	OnCallTableName *string `json:"OnCallTableName,omitempty" xml:"OnCallTableName,omitempty"`
-	// The alert recipient type. Valid values:
+	// The type of the alert recipient. Valid values:
 	//
-	// - ON_CALL_TABLE: On-call schedule.
+	// - ON_CALL_TABLE: On-call schedule
 	//
-	// - USER_DEFINED: Custom user.
+	// - USER_DEFINED: Custom user
 	//
-	// - OWNER: Owner.
+	// - OWNER: Owner
 	//
 	// example:
 	//
@@ -729,7 +731,7 @@ func (s *ListAlertNotificationsResponseBodyListResultDataAlertReceiver) Validate
 }
 
 type ListAlertNotificationsResponseBodyListResultDataAlertReceiverUser struct {
-	// The alert recipient name.
+	// The name of the alert recipient.
 	//
 	// example:
 	//
@@ -765,7 +767,7 @@ type ListAlertNotificationsResponseBodyListResultDataAlertSend struct {
 	//
 	// Invalid
 	FailReason *string `json:"FailReason,omitempty" xml:"FailReason,omitempty"`
-	// The delivery content.
+	// The delivered content.
 	//
 	// example:
 	//
@@ -777,13 +779,13 @@ type ListAlertNotificationsResponseBodyListResultDataAlertSend struct {
 	//
 	// 2024-11-25 10:02:47
 	SendTime *string `json:"SendTime,omitempty" xml:"SendTime,omitempty"`
-	// The delivery status. Valid values:
+	// The push status. Valid values:
 	//
-	// - SUCCESS: Delivered successfully.
+	// - SUCCESS: Sent successfully
 	//
-	// - FAILE: Delivery failed.
+	// - FAILE: Failed to send
 	//
-	// - SENDING: Delivering.
+	// - SENDING: Sending
 	//
 	// example:
 	//

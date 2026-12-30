@@ -91,13 +91,13 @@ type SubmitBatchTaskRequestSubmitCommand struct {
 	//
 	// show tables;
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The code template version number.
+	// The version number of the code template.
 	//
 	// example:
 	//
 	// 1
 	CodeTemplateVersion *int32 `json:"CodeTemplateVersion,omitempty" xml:"CodeTemplateVersion,omitempty"`
-	// The comment for the submit operation.
+	// The comment for the submission operation.
 	//
 	// This parameter is required.
 	//
@@ -105,7 +105,7 @@ type SubmitBatchTaskRequestSubmitCommand struct {
 	//
 	// test
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The conditional scheduling configuration. If this parameter is not specified, the current configuration is retained. If Enable is set to false, conditional scheduling is disabled and the original conditions are cleared. This parameter is supported only for periodic tasks.
+	// The conditional scheduling configuration. If this parameter is not specified, the existing configuration is retained. If Enable is set to false, conditional scheduling is disabled and the existing conditions are cleared. This parameter is supported only for periodic nodes.
 	ConditionScheduleConfig *SubmitBatchTaskRequestSubmitCommandConditionScheduleConfig `json:"ConditionScheduleConfig,omitempty" xml:"ConditionScheduleConfig,omitempty" type:"Struct"`
 	// The amount of CPU resources. If this parameter is not specified, the current configuration of the task is retained.
 	//
@@ -119,9 +119,15 @@ type SubmitBatchTaskRequestSubmitCommand struct {
 	//
 	// 0 0 1 	- 	- ?
 	CronExpression *string `json:"CronExpression,omitempty" xml:"CronExpression,omitempty"`
-	// The custom scheduling interval configuration.
+	// Specifies whether to use custom time points for hourly scheduling. This feature is enabled only when this parameter is explicitly set to true. Each segment represents a fixed daily time, and multiple times are separated by a vertical bar (|), such as 0 2 3 	- 	- ?|0 6 5 	- 	- ?. Set this parameter to false to disable the feature. Passing a multi-segment expression alone does not automatically enable this feature.
+	//
+	// example:
+	//
+	// true
+	CustomCronExpression *bool `json:"CustomCronExpression,omitempty" xml:"CustomCronExpression,omitempty"`
+	// The custom schedule interval configuration.
 	CustomScheduleConfig *SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig `json:"CustomScheduleConfig,omitempty" xml:"CustomScheduleConfig,omitempty" type:"Struct"`
-	// The task execution engine. For Python tasks, valid values:
+	// The execution engine of the task. For example, for Python tasks:
 	//
 	// - PYTHON2_7
 	//
@@ -137,7 +143,7 @@ type SubmitBatchTaskRequestSubmitCommand struct {
 	ExecuteRerunConfig *SubmitBatchTaskRequestSubmitCommandExecuteRerunConfig `json:"ExecuteRerunConfig,omitempty" xml:"ExecuteRerunConfig,omitempty" type:"Struct"`
 	// The execution timeout configuration. If this parameter is not specified, the current configuration of the task is retained. If this parameter is specified, the entire configuration object is replaced.
 	ExecuteTimeOutConfig *SubmitBatchTaskRequestSubmitCommandExecuteTimeOutConfig `json:"ExecuteTimeOutConfig,omitempty" xml:"ExecuteTimeOutConfig,omitempty" type:"Struct"`
-	// The ID of the node in the task directory tree.
+	// The node ID in the task directory tree.
 	//
 	// This parameter is required.
 	//
@@ -185,17 +191,17 @@ type SubmitBatchTaskRequestSubmitCommand struct {
 	//
 	// template_123456
 	OfflineCodeTemplateId *string `json:"OfflineCodeTemplateId,omitempty" xml:"OfflineCodeTemplateId,omitempty"`
-	// The list of offline code template parameters.
+	// The list of parameters for the offline code template.
 	OfflineCodeTemplateParams []*SubmitBatchTaskRequestSubmitCommandOfflineCodeTemplateParams `json:"OfflineCodeTemplateParams,omitempty" xml:"OfflineCodeTemplateParams,omitempty" type:"Repeated"`
 	// The list of custom parameters.
 	ParamList []*SubmitBatchTaskRequestSubmitCommandParamList `json:"ParamList,omitempty" xml:"ParamList,omitempty" type:"Repeated"`
-	// The task scheduling priority. Valid values: 1 to 9. A larger value indicates a lower priority.
+	// The scheduling priority of the task. Valid values: 1 to 9. A larger value indicates a lower priority.
 	//
 	// example:
 	//
 	// 1
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The ID of the project to which the node belongs.
+	// The ID of the project to which the task belongs.
 	//
 	// This parameter is required.
 	//
@@ -203,51 +209,51 @@ type SubmitBatchTaskRequestSubmitCommand struct {
 	//
 	// 10121101
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The list of Python third-party packages on which the node depends.
+	// The Python third-party packages that the task depends on.
 	PythonModuleList []*string `json:"PythonModuleList,omitempty" xml:"PythonModuleList,omitempty" type:"Repeated"`
-	// The list of referenced resources. Each element is a resource name. If this parameter is not specified, the resource references of the original node are used. If a list is specified, the existing references are completely replaced. An empty list clears all references.
+	// The list of referenced resources. Each element is a resource name. If this parameter is not specified, the existing resource references of the node are used. If a list is passed, the existing references are completely replaced. An empty list clears all references.
 	ResourceReferenceList []*string `json:"ResourceReferenceList,omitempty" xml:"ResourceReferenceList,omitempty" type:"Repeated"`
-	// Specifies whether to enable retry on timeout. If this parameter is not specified, the current configuration of the node is retained. If this parameter is explicitly set to false, the feature is disabled.
+	// Specifies whether to enable retry on timeout. If this parameter is not specified, the current configuration of the task is retained. If this parameter is explicitly set to false, the feature is disabled.
 	//
 	// example:
 	//
 	// false
 	RetryOnTimeoutEnable *bool `json:"RetryOnTimeoutEnable,omitempty" xml:"RetryOnTimeoutEnable,omitempty"`
-	// The scheduling period. Valid values:
+	// The schedule period. Valid values:
 	//
-	// - YEARLY: yearly
+	// - YEARLY: Year.
 	//
-	// - MONTHLY: monthly
+	// - MONTHLY: Month.
 	//
-	// - WEEKLY: weekly
+	// - WEEKLY: Week.
 	//
-	// - DAILY: daily
+	// - DAILY: Day.
 	//
-	// - HOURLY: hourly
+	// - HOURLY: Hour.
 	//
-	// - MINUTELY: minutely
+	// - MINUTELY: Minute.
 	//
 	// example:
 	//
 	// DAILY
 	SchedulePeriod *string `json:"SchedulePeriod,omitempty" xml:"SchedulePeriod,omitempty"`
-	// The basic scheduling template. If this parameter is not specified, the current template is retained. An empty object unbinds the template. This parameter is supported only for periodic nodes.
+	// The basic scheduling template. If this parameter is not specified, the current configuration is retained. If an empty object is passed, the binding is removed. This parameter is supported only for periodic tasks.
 	ScheduleTemplate *SubmitBatchTaskRequestSubmitCommandScheduleTemplate `json:"ScheduleTemplate,omitempty" xml:"ScheduleTemplate,omitempty" type:"Struct"`
 	// The Spark client.
 	SparkClientInfo *SubmitBatchTaskRequestSubmitCommandSparkClientInfo `json:"SparkClientInfo,omitempty" xml:"SparkClientInfo,omitempty" type:"Struct"`
-	// Specifies whether to enable dynamic resources for Spark. If this parameter is not specified, the current configuration of the node is retained. If this parameter is explicitly set to false, the feature is disabled.
+	// The switch for Spark dynamic resources. If this parameter is not specified, the current configuration of the task is retained. If this parameter is explicitly set to false, the feature is disabled.
 	//
 	// example:
 	//
 	// false
 	SparkDynamicResourceSwitch *bool `json:"SparkDynamicResourceSwitch,omitempty" xml:"SparkDynamicResourceSwitch,omitempty"`
-	// The effective scope of the Spark resource configuration. ONLY_PROD indicates the production environment only. PROD_AND_DEV indicates both the production and development environments. If this parameter is not specified, the current configuration of the node is retained.
+	// The effective scope of the Spark resource configuration. ONLY_PROD indicates only the production environment. PROD_AND_DEV indicates both the production and development environments. If this parameter is not specified, the current configuration of the task is retained.
 	//
 	// example:
 	//
 	// ONLY_PROD
 	SparkResourceEffectScope *string `json:"SparkResourceEffectScope,omitempty" xml:"SparkResourceEffectScope,omitempty"`
-	// The Spark SQL resource configurations. The key is the configuration item name, and the value is a string. If this parameter is not specified, the current configurations of the node are retained. An empty map clears all configurations.
+	// The Spark SQL resource configuration. The key is the configuration item name and the value is a string. If this parameter is not specified, the existing configuration of the node is retained. If an empty map is passed, the configuration is cleared.
 	SparkSqlResourceConfigMap map[string]*string `json:"SparkSqlResourceConfigMap,omitempty" xml:"SparkSqlResourceConfigMap,omitempty"`
 	// The upstream dependencies.
 	UpStreamList []*SubmitBatchTaskRequestSubmitCommandUpStreamList `json:"UpStreamList,omitempty" xml:"UpStreamList,omitempty" type:"Repeated"`
@@ -283,6 +289,10 @@ func (s *SubmitBatchTaskRequestSubmitCommand) GetCpuResource() *string {
 
 func (s *SubmitBatchTaskRequestSubmitCommand) GetCronExpression() *string {
 	return s.CronExpression
+}
+
+func (s *SubmitBatchTaskRequestSubmitCommand) GetCustomCronExpression() *bool {
+	return s.CustomCronExpression
 }
 
 func (s *SubmitBatchTaskRequestSubmitCommand) GetCustomScheduleConfig() *SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig {
@@ -412,6 +422,11 @@ func (s *SubmitBatchTaskRequestSubmitCommand) SetCpuResource(v string) *SubmitBa
 
 func (s *SubmitBatchTaskRequestSubmitCommand) SetCronExpression(v string) *SubmitBatchTaskRequestSubmitCommand {
 	s.CronExpression = &v
+	return s
+}
+
+func (s *SubmitBatchTaskRequestSubmitCommand) SetCustomCronExpression(v bool) *SubmitBatchTaskRequestSubmitCommand {
+	s.CustomCronExpression = &v
 	return s
 }
 
@@ -602,13 +617,13 @@ func (s *SubmitBatchTaskRequestSubmitCommand) Validate() error {
 }
 
 type SubmitBatchTaskRequestSubmitCommandConditionScheduleConfig struct {
-	// Specifies whether to enable conditional scheduling. This parameter is required when the ConditionScheduleConfig object is passed and is verified by the backend. If this parameter is set to false, conditional scheduling is disabled and the previous configuration is cleared.
+	// Specifies whether to enable conditional scheduling. This parameter is required when the ConditionScheduleConfig object is passed and is verified by the backend. If you set this parameter to false, conditional scheduling is disabled and the existing configuration is cleared.
 	//
 	// example:
 	//
 	// true
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The list of custom conditions. This parameter is mutually exclusive with TemplateId. An empty list clears the previous conditions.
+	// The list of custom conditions. This parameter is mutually exclusive with TemplateId. An empty list clears the existing conditions.
 	ParamList []*SubmitBatchTaskRequestSubmitCommandConditionScheduleConfigParamList `json:"ParamList,omitempty" xml:"ParamList,omitempty" type:"Repeated"`
 	// The ID of the conditional scheduling template. This parameter is mutually exclusive with ParamList.
 	//
@@ -667,13 +682,13 @@ func (s *SubmitBatchTaskRequestSubmitCommandConditionScheduleConfig) Validate() 
 }
 
 type SubmitBatchTaskRequestSubmitCommandConditionScheduleConfigParamList struct {
-	// The condition name.
+	// The name of the condition.
 	//
 	// example:
 	//
 	// workday
 	ConditionName *string `json:"ConditionName,omitempty" xml:"ConditionName,omitempty"`
-	// The cron expression used after a condition is matched.
+	// The CRON expression used after a condition is matched.
 	//
 	// example:
 	//
@@ -691,7 +706,7 @@ type SubmitBatchTaskRequestSubmitCommandConditionScheduleConfigParamList struct 
 	//
 	// true
 	FollowScheduleParam *bool `json:"FollowScheduleParam,omitempty" xml:"FollowScheduleParam,omitempty"`
-	// The scheduling status used after a condition is matched. Valid values:
+	// The scheduling status after a condition is matched. Valid values:
 	//
 	// - 1: Normal.
 	//
@@ -793,7 +808,7 @@ func (s *SubmitBatchTaskRequestSubmitCommandConditionScheduleConfigParamList) Va
 }
 
 type SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig struct {
-	// The end time in the HH:mm format.
+	// The end time. Format: HH:mm.
 	//
 	// This parameter is required.
 	//
@@ -811,9 +826,9 @@ type SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig struct {
 	Interval *int32 `json:"Interval,omitempty" xml:"Interval,omitempty"`
 	// The interval unit. Valid values:
 	//
-	// - MINUTE: Minutes.
+	// - MINUTE: Minute.
 	//
-	// - HOUR: Hours.
+	// - HOUR: Hour.
 	//
 	// This parameter is required.
 	//
@@ -821,19 +836,19 @@ type SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig struct {
 	//
 	// HOUR
 	IntervalUnit *string `json:"IntervalUnit,omitempty" xml:"IntervalUnit,omitempty"`
-	// The scheduling period. Valid values:
+	// The schedule period. Valid values:
 	//
-	// - YEARLY: Yearly.
+	// - YEARLY: Year.
 	//
-	// - MONTHLY: Monthly.
+	// - MONTHLY: Month.
 	//
-	// - WEEKLY: Weekly.
+	// - WEEKLY: Week.
 	//
-	// - DAILY: Daily.
+	// - DAILY: Day.
 	//
-	// - HOURLY: Hourly.
+	// - HOURLY: Hour.
 	//
-	// - MINUTELY: Minutely.
+	// - MINUTELY: Minute.
 	//
 	// This parameter is required.
 	//
@@ -841,7 +856,7 @@ type SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig struct {
 	//
 	// DAILY
 	SchedulePeriod *string `json:"SchedulePeriod,omitempty" xml:"SchedulePeriod,omitempty"`
-	// The start time in the HH:mm format.
+	// The start time. Format: HH:mm.
 	//
 	// This parameter is required.
 	//
@@ -909,13 +924,13 @@ func (s *SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig) Validate() err
 }
 
 type SubmitBatchTaskRequestSubmitCommandExecuteRerunConfig struct {
-	// The custom retry interval for failures.
+	// The custom retry interval upon failure.
 	//
 	// example:
 	//
 	// 60
 	CustomRerunInterval *string `json:"CustomRerunInterval,omitempty" xml:"CustomRerunInterval,omitempty"`
-	// The custom number of retries for failures.
+	// The custom number of retries upon failure.
 	//
 	// example:
 	//
@@ -1014,15 +1029,15 @@ func (s *SubmitBatchTaskRequestSubmitCommandExecuteTimeOutConfig) Validate() err
 }
 
 type SubmitBatchTaskRequestSubmitCommandOfflineCodeTemplateParams struct {
-	// The parameter description.
+	// The description of the parameter.
 	//
 	// example:
 	//
 	// Parameter description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether encryption is enabled.
+	// Specifies whether to encrypt the parameter.
 	EncryptEnabled *bool `json:"EncryptEnabled,omitempty" xml:"EncryptEnabled,omitempty"`
-	// The parameter key.
+	// The key of the parameter.
 	//
 	// example:
 	//
@@ -1164,7 +1179,7 @@ func (s *SubmitBatchTaskRequestSubmitCommandScheduleTemplate) Validate() error {
 }
 
 type SubmitBatchTaskRequestSubmitCommandSparkClientInfo struct {
-	// The version name of the Spark client.
+	// The name of the Spark client version.
 	//
 	// This parameter is required.
 	//
@@ -1200,13 +1215,13 @@ type SubmitBatchTaskRequestSubmitCommandUpStreamList struct {
 	DependPeriod *SubmitBatchTaskRequestSubmitCommandUpStreamListDependPeriod `json:"DependPeriod,omitempty" xml:"DependPeriod,omitempty" type:"Struct"`
 	// The dependency strategy. Valid values:
 	//
-	// - ALL: all
+	// - ALL: All.
 	//
-	// - FIRST: first
+	// - FIRST: First.
 	//
-	// - LAST: last
+	// - LAST: Last.
 	//
-	// - NEAR: nearest
+	// - NEAR: Nearest.
 	//
 	// example:
 	//
@@ -1216,15 +1231,15 @@ type SubmitBatchTaskRequestSubmitCommandUpStreamList struct {
 	FieldList []*string `json:"FieldList,omitempty" xml:"FieldList,omitempty" type:"Repeated"`
 	// The upstream dependency node type. Valid values:
 	//
-	// - PHYSICAL: physical node
+	// - PHYSICAL: Physical node.
 	//
-	// - LOGICAL: logical table dependency
+	// - LOGICAL: Logical table dependency.
 	//
 	// example:
 	//
 	// PHYSICAL
 	NodeType *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
-	// The period difference. A value of 0 indicates a dependency on the same period. A positive value indicates a dependency on the previous N periods.
+	// The period difference. A value of 0 indicates a dependency on the same period. A positive number indicates a dependency on the previous N periods.
 	//
 	// This parameter is required.
 	//
@@ -1361,13 +1376,13 @@ type SubmitBatchTaskRequestSubmitCommandUpStreamListDependPeriod struct {
 	PeriodOffset *int32 `json:"PeriodOffset,omitempty" xml:"PeriodOffset,omitempty"`
 	// The dependency period type. Valid values:
 	//
-	// - CURRENT_PERIOD: current period
+	// - CURRENT_PERIOD: Current period.
 	//
-	// - LAST_PERIOD: last period
+	// - LAST_PERIOD: Last period.
 	//
-	// - LAST_N_PERIOD: last N days
+	// - LAST_N_PERIOD: Last N days.
 	//
-	// - LAST_24_HOUR: last 24 hours
+	// - LAST_24_HOUR: Last 24 hours.
 	//
 	// This parameter is required.
 	//

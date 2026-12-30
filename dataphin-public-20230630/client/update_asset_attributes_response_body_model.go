@@ -30,7 +30,7 @@ type UpdateAssetAttributesResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The result of updating asset property values.
+	// The result of updating the asset attribute values.
 	Data *UpdateAssetAttributesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -38,7 +38,7 @@ type UpdateAssetAttributesResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The backend exception details.
+	// The details of the backend exception.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type UpdateAssetAttributesResponseBody struct {
 	//
 	// 82E78D6B-AA8F-1FEF-8AA3-5C9DA2A79140
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -126,15 +126,15 @@ func (s *UpdateAssetAttributesResponseBody) Validate() error {
 }
 
 type UpdateAssetAttributesResponseBodyData struct {
-	// The number of assets that failed to be updated.
+	// The number of assets that fail to be updated.
 	//
 	// example:
 	//
 	// 0
 	FailCount *int32 `json:"FailCount,omitempty" xml:"FailCount,omitempty"`
-	// The update results for each asset.
+	// The itemized update results. A successful request does not mean that every item is successfully updated. Check the Success and ErrorCode fields by GUID.
 	ResultList []*UpdateAssetAttributesResponseBodyDataResultList `json:"ResultList,omitempty" xml:"ResultList,omitempty" type:"Repeated"`
-	// The number of assets that were updated successfully.
+	// The number of assets that are successfully updated.
 	//
 	// example:
 	//
@@ -206,25 +206,25 @@ func (s *UpdateAssetAttributesResponseBodyData) Validate() error {
 }
 
 type UpdateAssetAttributesResponseBodyDataResultList struct {
-	// The error code returned when the update fails. This value is empty when the update succeeds.
+	// The error code returned when the update fails. This parameter is empty when the update is successful.
 	//
 	// example:
 	//
 	// AssetNotFound
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned when the update fails. This value is empty when the update succeeds.
+	// The error message returned when the update fails. This parameter is empty when the update is successful.
 	//
 	// example:
 	//
 	// Asset does not exist: odps.project_a.table_not_exist
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The globally unique identifier (GUID) of the asset.
+	// The GUID of the asset.
 	//
 	// example:
 	//
 	// odps.project_a.table_orders
 	Guid *string `json:"Guid,omitempty" xml:"Guid,omitempty"`
-	// Indicates whether the asset was updated successfully.
+	// Indicates whether the asset is successfully updated.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

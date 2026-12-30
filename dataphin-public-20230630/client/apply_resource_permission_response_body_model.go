@@ -24,7 +24,7 @@ type iApplyResourcePermissionResponseBody interface {
 }
 
 type ApplyResourcePermissionResponseBody struct {
-	// The error code of the request. A value of OK indicates that the request is successful.
+	// The error code. A value of OK indicates that the request is normal.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ApplyResourcePermissionResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The error message of the request.
+	// The error message.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type UpdateBatchTaskRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The operator ID.
+	// The ID of the operator.
 	//
 	// example:
 	//
@@ -83,7 +83,7 @@ func (s *UpdateBatchTaskRequest) Validate() error {
 }
 
 type UpdateBatchTaskRequestUpdateCommand struct {
-	// The base schedule template ID. This parameter applies when the configuration method is set to schedule template. If this parameter is not specified and no other scheduling fields are specified, the original binding is retained.
+	// The ID of the base schedule template. This parameter applies when the configuration method is set to schedule template. If this parameter and all other schedule fields are not specified, the original binding is retained.
 	//
 	// example:
 	//
@@ -103,15 +103,15 @@ type UpdateBatchTaskRequestUpdateCommand struct {
 	//
 	// true
 	ConditionScheduleEnable *bool `json:"ConditionScheduleEnable,omitempty" xml:"ConditionScheduleEnable,omitempty"`
-	// The conditional scheduling configuration details. This parameter fully overwrites the existing configuration. If this parameter is not specified, the original configuration remains unchanged. This parameter is supported only for periodic tasks.
+	// The details of the conditional scheduling configurations. This parameter fully overwrites the existing configurations. If you do not specify this parameter, the original configurations remain unchanged. This parameter is supported only for periodic nodes.
 	ConditionScheduleParamList []*UpdateBatchTaskRequestUpdateCommandConditionScheduleParamList `json:"ConditionScheduleParamList,omitempty" xml:"ConditionScheduleParamList,omitempty" type:"Repeated"`
-	// The conditional scheduling template ID.
+	// The ID of the conditional schedule template.
 	//
 	// example:
 	//
 	// 7305621095333697
 	ConditionScheduleTemplateId *int64 `json:"ConditionScheduleTemplateId,omitempty" xml:"ConditionScheduleTemplateId,omitempty"`
-	// The cross-node parameters, which are the output parameters declared by the current node for downstream nodes to reference. This parameter fully overwrites the existing parameters. If this parameter is not specified, the original parameters remain unchanged.
+	// The list of cross-node parameters. These are output parameters declared by the current node for downstream nodes to reference. This parameter fully overwrites the existing parameters. If you do not specify this parameter, the original parameters remain unchanged.
 	ContextParamList []*UpdateBatchTaskRequestUpdateCommandContextParamList `json:"ContextParamList,omitempty" xml:"ContextParamList,omitempty" type:"Repeated"`
 	// The amount of CPU resources.
 	//
@@ -125,57 +125,63 @@ type UpdateBatchTaskRequestUpdateCommand struct {
 	//
 	// 0 0 1 	- 	- ?
 	CronExpression *string `json:"CronExpression,omitempty" xml:"CronExpression,omitempty"`
+	// Specifies whether to use custom time points for hourly scheduling. This feature is enabled only when you explicitly set this parameter to true. Each segment represents a fixed daily time, and multiple times are separated by a vertical bar (|), such as 0 2 3 	- 	- ?|0 6 5 	- 	- ?. Set this parameter to false to disable the feature. Passing a multi-segment expression alone does not automatically enable this feature.
+	//
+	// example:
+	//
+	// true
+	CustomCronExpression *bool `json:"CustomCronExpression,omitempty" xml:"CustomCronExpression,omitempty"`
 	// The custom scheduling interval configuration.
 	CustomScheduleConfig *UpdateBatchTaskRequestUpdateCommandCustomScheduleConfig `json:"CustomScheduleConfig,omitempty" xml:"CustomScheduleConfig,omitempty" type:"Struct"`
-	// The data source catalog for database SQL tasks. This parameter takes effect only for data source types that require a catalog, such as Presto.
+	// The data source catalog for database SQL nodes. This parameter takes effect only for data source types that require a catalog, such as Presto.
 	//
 	// example:
 	//
 	// mysql_catalog
 	DataSourceCatalog *string `json:"DataSourceCatalog,omitempty" xml:"DataSourceCatalog,omitempty"`
-	// The data source ID for database SQL tasks.
+	// The data source ID for database SQL nodes.
 	//
 	// example:
 	//
 	// 12131111
 	DataSourceId *string `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-	// The data source schema for database SQL tasks. This parameter takes effect only for data source types that require a schema, such as Oracle.
+	// The data source schema for database SQL nodes. This parameter takes effect only for data source types that require a schema, such as Oracle.
 	//
 	// example:
 	//
 	// erp
 	DataSourceSchema *string `json:"DataSourceSchema,omitempty" xml:"DataSourceSchema,omitempty"`
-	// The HTTP path in the development environment for Databricks tasks.
+	// The HTTP path in the development environment. This parameter is used for Databricks nodes.
 	//
 	// example:
 	//
 	// /sql/protocolv1/o/xxx
 	DevHttpPath *string `json:"DevHttpPath,omitempty" xml:"DevHttpPath,omitempty"`
-	// The schedule resource group ID for development tasks.
+	// The ID of the schedule resource group for development nodes.
 	//
 	// example:
 	//
 	// rg-def456
 	DevResourceGroupId *string `json:"DevResourceGroupId,omitempty" xml:"DevResourceGroupId,omitempty"`
-	// The list of lead developer IDs.
+	// The list of development owner IDs.
 	DevelopOwnerIdList []*string `json:"DevelopOwnerIdList,omitempty" xml:"DevelopOwnerIdList,omitempty" type:"Repeated"`
-	// The task execution engine, such as Python tasks. Valid values:
+	// The execution engine of the task, such as Python. Valid values:
 	//
-	// - PYTHON2_7: Python 2.7.
+	// - PYTHON2_7
 	//
-	// - PYTHON3_7: Python 3.7.
+	// - PYTHON3_7
 	//
-	// - PYTHON3_11: Python 3.11.
+	// - PYTHON3_11
 	//
 	// example:
 	//
 	// PYTHON3_7
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The failure retry configuration. If not specified, the current configuration of the node is retained. If specified, the entire configuration object is replaced.
+	// The failure retry configuration. If this parameter is not specified, the current configuration of the node is retained. If this parameter is specified, the entire configuration object is replaced.
 	ExecuteRerunConfig *UpdateBatchTaskRequestUpdateCommandExecuteRerunConfig `json:"ExecuteRerunConfig,omitempty" xml:"ExecuteRerunConfig,omitempty" type:"Struct"`
-	// The execution timeout configuration. If not specified, the current configuration of the node is retained. If specified, the entire configuration object is replaced.
+	// The execution timeout configuration. If this parameter is not specified, the current configuration of the node is retained. If this parameter is specified, the entire configuration object is replaced.
 	ExecuteTimeOutConfig *UpdateBatchTaskRequestUpdateCommandExecuteTimeOutConfig `json:"ExecuteTimeOutConfig,omitempty" xml:"ExecuteTimeOutConfig,omitempty" type:"Struct"`
-	// The ID of the node in the task directory tree.
+	// The ID of the task directory tree node.
 	//
 	// This parameter is required.
 	//
@@ -197,7 +203,7 @@ type UpdateBatchTaskRequestUpdateCommand struct {
 	//
 	// test111
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The description of the node.
+	// The task description.
 	//
 	// example:
 	//
@@ -205,7 +211,7 @@ type UpdateBatchTaskRequestUpdateCommand struct {
 	NodeDescription *string `json:"NodeDescription,omitempty" xml:"NodeDescription,omitempty"`
 	// The list of node output names.
 	NodeOutputNameList []*string `json:"NodeOutputNameList,omitempty" xml:"NodeOutputNameList,omitempty" type:"Repeated"`
-	// The status of the node. Valid values:
+	// The node status. Valid values:
 	//
 	// - 1: Normal.
 	//
@@ -217,11 +223,11 @@ type UpdateBatchTaskRequestUpdateCommand struct {
 	//
 	// 1
 	NodeStatus *int32 `json:"NodeStatus,omitempty" xml:"NodeStatus,omitempty"`
-	// The list of O&M owner IDs. If not specified, the O&M owners are not modified.
+	// The list of O&M owner IDs. If you do not specify this parameter, the O&M owners are not modified.
 	OpsOwnerIdList []*string `json:"OpsOwnerIdList,omitempty" xml:"OpsOwnerIdList,omitempty" type:"Repeated"`
 	// The list of custom parameters.
 	ParamList []*UpdateBatchTaskRequestUpdateCommandParamList `json:"ParamList,omitempty" xml:"ParamList,omitempty" type:"Repeated"`
-	// The scheduling priority of the node. Valid values: 1 to 9. A larger value indicates a lower priority.
+	// The task scheduling priority. Valid values: 1 to 9. A larger value indicates a lower priority.
 	//
 	// example:
 	//
@@ -233,7 +239,7 @@ type UpdateBatchTaskRequestUpdateCommand struct {
 	//
 	// /sql/protocolv1/o/yyy
 	ProdHttpPath *string `json:"ProdHttpPath,omitempty" xml:"ProdHttpPath,omitempty"`
-	// The ID of the project to which the node belongs.
+	// The ID of the project to which the task belongs.
 	//
 	// This parameter is required.
 	//
@@ -241,35 +247,35 @@ type UpdateBatchTaskRequestUpdateCommand struct {
 	//
 	// 10121101
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The third-party Python packages that the node depends on.
+	// The Python third-party packages that the node depends on.
 	PythonModuleList []*string `json:"PythonModuleList,omitempty" xml:"PythonModuleList,omitempty" type:"Repeated"`
-	// The ID of the scheduling resource group for production nodes.
+	// The ID of the schedule resource group for production nodes.
 	//
 	// example:
 	//
 	// rg-abc123
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The list of referenced resources, specified by resource name.
+	// The list of referenced resources by resource name.
 	ResourceReferenceList []*string `json:"ResourceReferenceList,omitempty" xml:"ResourceReferenceList,omitempty" type:"Repeated"`
-	// Specifies whether to retry the node upon timeout.
+	// Specifies whether to retry upon timeout.
 	//
 	// example:
 	//
 	// false
 	RetryOnTimeoutEnable *bool `json:"RetryOnTimeoutEnable,omitempty" xml:"RetryOnTimeoutEnable,omitempty"`
-	// The scheduling cycle. Valid values:
+	// The scheduling period. Valid values:
 	//
-	// - YEARLY
+	// - YEARLY: Yearly.
 	//
-	// - MONTHLY
+	// - MONTHLY: Monthly.
 	//
-	// - WEEKLY
+	// - WEEKLY: Weekly.
 	//
-	// - DAILY
+	// - DAILY: Daily.
 	//
-	// - HOURLY
+	// - HOURLY: Hourly.
 	//
-	// - MINUTELY
+	// - MINUTELY: Minutely.
 	//
 	// example:
 	//
@@ -277,7 +283,7 @@ type UpdateBatchTaskRequestUpdateCommand struct {
 	SchedulePeriod *string `json:"SchedulePeriod,omitempty" xml:"SchedulePeriod,omitempty"`
 	// The Spark client.
 	SparkClientInfo *UpdateBatchTaskRequestUpdateCommandSparkClientInfo `json:"SparkClientInfo,omitempty" xml:"SparkClientInfo,omitempty" type:"Struct"`
-	// The switch for Spark dynamic resources.
+	// Specifies whether to enable dynamic resources for Spark.
 	//
 	// example:
 	//
@@ -289,15 +295,15 @@ type UpdateBatchTaskRequestUpdateCommand struct {
 	//
 	// ONLY_PROD
 	SparkResourceEffectScope *string `json:"SparkResourceEffectScope,omitempty" xml:"SparkResourceEffectScope,omitempty"`
-	// The resource configuration for the Spark node. The value is a JSON string, such as {"spark.executor.memory":"2g"}.
+	// The resource configuration for the Spark task. The value is a JSON string, such as {"spark.executor.memory":"2g"}.
 	//
 	// example:
 	//
 	// {"spark.executor.memory":"2g"}
 	SparkSqlResourceConfigMap *string `json:"SparkSqlResourceConfigMap,omitempty" xml:"SparkSqlResourceConfigMap,omitempty"`
-	// The list of node tag names. This parameter overwrites all existing tags. If not specified, the original tags remain unchanged.
+	// The list of task tag names. This parameter fully overwrites the existing tags. If you do not specify this parameter, the original tags remain unchanged.
 	TaskTagList []*string `json:"TaskTagList,omitempty" xml:"TaskTagList,omitempty" type:"Repeated"`
-	// The type of the node. Valid values:
+	// The task type. Valid values:
 	//
 	// - 1: Hive_SQL.
 	//
@@ -315,13 +321,13 @@ type UpdateBatchTaskRequestUpdateCommand struct {
 	TaskType *int32 `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
 	// The upstream dependencies.
 	UpStreamList []*UpdateBatchTaskRequestUpdateCommandUpStreamList `json:"UpStreamList,omitempty" xml:"UpStreamList,omitempty" type:"Repeated"`
-	// The end date of the validity period. Format: yyyy-MM-dd. This parameter must be specified together with ValidStartDate.
+	// The effective end date. Format: yyyy-MM-dd. This parameter must be specified together with ValidStartDate.
 	//
 	// example:
 	//
 	// 9999-12-31
 	ValidEndDate *string `json:"ValidEndDate,omitempty" xml:"ValidEndDate,omitempty"`
-	// The start date of the validity period. Format: yyyy-MM-dd. This parameter must be specified together with ValidEndDate.
+	// The effective start date. Format: yyyy-MM-dd. This parameter must be specified together with ValidEndDate.
 	//
 	// example:
 	//
@@ -367,6 +373,10 @@ func (s *UpdateBatchTaskRequestUpdateCommand) GetCpuResource() *string {
 
 func (s *UpdateBatchTaskRequestUpdateCommand) GetCronExpression() *string {
 	return s.CronExpression
+}
+
+func (s *UpdateBatchTaskRequestUpdateCommand) GetCustomCronExpression() *bool {
+	return s.CustomCronExpression
 }
 
 func (s *UpdateBatchTaskRequestUpdateCommand) GetCustomScheduleConfig() *UpdateBatchTaskRequestUpdateCommandCustomScheduleConfig {
@@ -546,6 +556,11 @@ func (s *UpdateBatchTaskRequestUpdateCommand) SetCpuResource(v string) *UpdateBa
 
 func (s *UpdateBatchTaskRequestUpdateCommand) SetCronExpression(v string) *UpdateBatchTaskRequestUpdateCommand {
 	s.CronExpression = &v
+	return s
+}
+
+func (s *UpdateBatchTaskRequestUpdateCommand) SetCustomCronExpression(v bool) *UpdateBatchTaskRequestUpdateCommand {
+	s.CustomCronExpression = &v
 	return s
 }
 
@@ -785,7 +800,7 @@ func (s *UpdateBatchTaskRequestUpdateCommand) Validate() error {
 }
 
 type UpdateBatchTaskRequestUpdateCommandConditionScheduleParamList struct {
-	// The condition name.
+	// The name of the condition.
 	//
 	// example:
 	//
@@ -803,13 +818,13 @@ type UpdateBatchTaskRequestUpdateCommandConditionScheduleParamList struct {
 	//
 	// true
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// Specifies whether to follow the main scheduling parameters.
+	// Specifies whether to follow the primary scheduling parameters.
 	//
 	// example:
 	//
 	// true
 	FollowScheduleParam *bool `json:"FollowScheduleParam,omitempty" xml:"FollowScheduleParam,omitempty"`
-	// The node scheduling status after the condition is met. Valid values:
+	// The scheduling status of the node after the condition is met. Valid values:
 	//
 	// - 1: Normal.
 	//
@@ -821,13 +836,13 @@ type UpdateBatchTaskRequestUpdateCommandConditionScheduleParamList struct {
 	//
 	// 1
 	NodeStatus *int32 `json:"NodeStatus,omitempty" xml:"NodeStatus,omitempty"`
-	// The JSON string of the conditional expression tree. The keys use lower camel case characters and must be parsed by the invoker.
+	// The JSON string of the conditional expression tree. The key names use lower camel case characters and must be parsed by the invoker.
 	//
 	// example:
 	//
 	// {"type":"EXPRESSION","operator":"or"}
 	ScheduleConditionJson *string `json:"ScheduleConditionJson,omitempty" xml:"ScheduleConditionJson,omitempty"`
-	// The schedule time used after the condition is met.
+	// The scheduling time used after the condition is met.
 	//
 	// example:
 	//
@@ -999,7 +1014,7 @@ type UpdateBatchTaskRequestUpdateCommandCustomScheduleConfig struct {
 	//
 	// HOUR
 	IntervalUnit *string `json:"IntervalUnit,omitempty" xml:"IntervalUnit,omitempty"`
-	// The scheduling cycle. Valid values:
+	// The scheduling period. Valid values:
 	//
 	// - YEARLY: Yearly.
 	//
@@ -1093,7 +1108,7 @@ type UpdateBatchTaskRequestUpdateCommandExecuteRerunConfig struct {
 	//
 	// 60
 	CustomRerunInterval *string `json:"CustomRerunInterval,omitempty" xml:"CustomRerunInterval,omitempty"`
-	// The custom retry count.
+	// The custom number of retries.
 	//
 	// example:
 	//
@@ -1277,13 +1292,13 @@ type UpdateBatchTaskRequestUpdateCommandUpStreamList struct {
 	DependPeriod *UpdateBatchTaskRequestUpdateCommandUpStreamListDependPeriod `json:"DependPeriod,omitempty" xml:"DependPeriod,omitempty" type:"Struct"`
 	// The dependency strategy. Valid values:
 	//
-	// - ALL: All.
+	// - ALL: all
 	//
-	// - FIRST: First.
+	// - FIRST: first
 	//
-	// - LAST: Last.
+	// - LAST: last
 	//
-	// - NEAR: Nearest.
+	// - NEAR: nearest
 	//
 	// example:
 	//
@@ -1291,17 +1306,17 @@ type UpdateBatchTaskRequestUpdateCommandUpStreamList struct {
 	DependStrategy *string `json:"DependStrategy,omitempty" xml:"DependStrategy,omitempty"`
 	// The dependent logical table fields.
 	FieldList []*string `json:"FieldList,omitempty" xml:"FieldList,omitempty" type:"Repeated"`
-	// The upstream dependency node type. Valid values:
+	// The type of the upstream dependency node. Valid values:
 	//
-	// - PHYSICAL: Physical node.
+	// - PHYSICAL: physical node
 	//
-	// - LOGICAL: Logical table dependency.
+	// - LOGICAL: logical table dependency
 	//
 	// example:
 	//
 	// PHYSICAL
 	NodeType *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
-	// The period difference. A value of 0 indicates a same-period dependency. A positive number indicates a dependency on the previous N periods.
+	// The period difference. A value of 0 indicates a dependency on the same period. A positive number indicates a dependency on the previous N periods.
 	//
 	// This parameter is required.
 	//
@@ -1440,13 +1455,13 @@ type UpdateBatchTaskRequestUpdateCommandUpStreamListDependPeriod struct {
 	PeriodOffset *int32 `json:"PeriodOffset,omitempty" xml:"PeriodOffset,omitempty"`
 	// The dependency period type. Valid values:
 	//
-	// - CURRENT_PERIOD: Current period.
+	// - CURRENT_PERIOD: current period
 	//
-	// - LAST_PERIOD: Last period.
+	// - LAST_PERIOD: previous period
 	//
-	// - LAST_N_PERIOD: Last N days.
+	// - LAST_N_PERIOD: last N days
 	//
-	// - LAST_24_HOUR: Last 24 hours.
+	// - LAST_24_HOUR: last 24 hours
 	//
 	// This parameter is required.
 	//

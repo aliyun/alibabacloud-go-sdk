@@ -26,7 +26,7 @@ type UpdateBizEntityRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The ID of the user who performs the operation.
+	// The user ID of the operator.
 	//
 	// example:
 	//
@@ -95,7 +95,7 @@ type UpdateBizEntityRequestUpdateCommand struct {
 	//
 	// 6798087749072704
 	BizUnitId *int64 `json:"BizUnitId,omitempty" xml:"BizUnitId,omitempty"`
-	// The ID of the subject domain to which the business activity belongs.
+	// The ID of the data domain to which the business activity belongs.
 	//
 	// This parameter is required.
 	//
@@ -103,7 +103,7 @@ type UpdateBizEntityRequestUpdateCommand struct {
 	//
 	// 20101011
 	DataDomainId *int64 `json:"DataDomainId,omitempty" xml:"DataDomainId,omitempty"`
-	// The ID of the business entity.
+	// The business entity ID.
 	//
 	// This parameter is required.
 	//
@@ -111,7 +111,7 @@ type UpdateBizEntityRequestUpdateCommand struct {
 	//
 	// 101001201
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The type of the business entity. For more information, see the Create a business entity operation.
+	// The business entity type. Refer to the Create business entity operation.
 	//
 	// This parameter is required.
 	//
@@ -198,13 +198,19 @@ func (s *UpdateBizEntityRequestUpdateCommand) Validate() error {
 }
 
 type UpdateBizEntityRequestUpdateCommandBizObject struct {
+	// Specifies whether to remove the parent-child relationship. Set this parameter to true only when removing the inheritance of a common business object, and omit ParentId. Specifying both is rejected. If this parameter is omitted or set to false, the inheritance is not actively removed. Inheritance cannot be removed if a logical table is associated.
+	//
+	// example:
+	//
+	// true
+	ClearParent *bool `json:"ClearParent,omitempty" xml:"ClearParent,omitempty"`
 	// The description of the business object. The description can be up to 128 characters in length.
 	//
 	// example:
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The display name of the business object. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores (_), and hyphens (-).
+	// The name of the business object. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores, and hyphens.
 	//
 	// This parameter is required.
 	//
@@ -212,7 +218,7 @@ type UpdateBizEntityRequestUpdateCommandBizObject struct {
 	//
 	// create_object_name
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The coded name of the business object. The name can be up to 64 characters in length and can contain only letters, digits, and underscores (_). If the ADB_PG engine is used, the coded name can be up to 40 characters in length.
+	// The code name of the business object. The name can be up to 64 characters in length and can contain only letters, digits, and underscores. For the ADB_PG engine, the code name can be up to 40 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -220,7 +226,7 @@ type UpdateBizEntityRequestUpdateCommandBizObject struct {
 	//
 	// create_object_code_name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the user who is the owner of the business object.
+	// The user ID of the business object owner.
 	//
 	// This parameter is required.
 	//
@@ -228,13 +234,13 @@ type UpdateBizEntityRequestUpdateCommandBizObject struct {
 	//
 	// 30010010
 	OwnerUserId *string `json:"OwnerUserId,omitempty" xml:"OwnerUserId,omitempty"`
-	// The ID of the parent entity inherited by the business object. Only common business objects can be configured to inherit entities, and they can only inherit online business objects.
+	// The inheritance entity information of the business object. Only common business objects can be configured with inheritance entities, and they can only inherit online business objects.
 	//
 	// example:
 	//
 	// 116306
 	ParentId *int64 `json:"ParentId,omitempty" xml:"ParentId,omitempty"`
-	// The list of IDs of associated online business entities. If you do not specify this parameter, the original values are cleared.
+	// The list of IDs of associated online business entities. If this parameter is not specified, the original values are cleared.
 	RefBizEntityIdList []*int64 `json:"RefBizEntityIdList,omitempty" xml:"RefBizEntityIdList,omitempty" type:"Repeated"`
 }
 
@@ -244,6 +250,10 @@ func (s UpdateBizEntityRequestUpdateCommandBizObject) String() string {
 
 func (s UpdateBizEntityRequestUpdateCommandBizObject) GoString() string {
 	return s.String()
+}
+
+func (s *UpdateBizEntityRequestUpdateCommandBizObject) GetClearParent() *bool {
+	return s.ClearParent
 }
 
 func (s *UpdateBizEntityRequestUpdateCommandBizObject) GetDescription() *string {
@@ -268,6 +278,11 @@ func (s *UpdateBizEntityRequestUpdateCommandBizObject) GetParentId() *int64 {
 
 func (s *UpdateBizEntityRequestUpdateCommandBizObject) GetRefBizEntityIdList() []*int64 {
 	return s.RefBizEntityIdList
+}
+
+func (s *UpdateBizEntityRequestUpdateCommandBizObject) SetClearParent(v bool) *UpdateBizEntityRequestUpdateCommandBizObject {
+	s.ClearParent = &v
+	return s
 }
 
 func (s *UpdateBizEntityRequestUpdateCommandBizObject) SetDescription(v string) *UpdateBizEntityRequestUpdateCommandBizObject {
@@ -305,7 +320,7 @@ func (s *UpdateBizEntityRequestUpdateCommandBizObject) Validate() error {
 }
 
 type UpdateBizEntityRequestUpdateCommandBizProcess struct {
-	// The list of IDs of business event activities included in the business process activity. This parameter is valid only when the current activity is a business process activity.
+	// Valid only when the current entity is a business flow activity. The list of IDs of business event activities included in the business flow activity.
 	BizEventEntityIdList []*int64 `json:"BizEventEntityIdList,omitempty" xml:"BizEventEntityIdList,omitempty" type:"Repeated"`
 	// The description of the business activity. The description can be up to 128 characters in length.
 	//
@@ -313,7 +328,7 @@ type UpdateBizEntityRequestUpdateCommandBizProcess struct {
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The display name of the business activity. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores (_), and hyphens (-).
+	// The name of the business activity. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores, and hyphens.
 	//
 	// This parameter is required.
 	//
@@ -321,7 +336,7 @@ type UpdateBizEntityRequestUpdateCommandBizProcess struct {
 	//
 	// create_process_name
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The coded name of the business activity. The name can be up to 64 characters in length and can contain only letters, digits, and underscores (_). If the ADB_PG engine is used, the coded name can be up to 40 characters in length.
+	// The code name of the business activity. The name can be up to 64 characters in length and can contain only letters, digits, and underscores. For the ADB_PG engine, the code name can be up to 40 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -329,7 +344,7 @@ type UpdateBizEntityRequestUpdateCommandBizProcess struct {
 	//
 	// create_process_code_name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the user who is the owner of the business activity.
+	// The user ID of the business activity owner.
 	//
 	// This parameter is required.
 	//
@@ -337,9 +352,9 @@ type UpdateBizEntityRequestUpdateCommandBizProcess struct {
 	//
 	// 30010010
 	OwnerUserId *string `json:"OwnerUserId,omitempty" xml:"OwnerUserId,omitempty"`
-	// The preceding business process activities of the business process activity.
+	// The preceding business flow activities of the business flow activity.
 	PreBizProcessIdList []*int64 `json:"PreBizProcessIdList,omitempty" xml:"PreBizProcessIdList,omitempty" type:"Repeated"`
-	// The list of IDs of associated online business entities. If you do not specify this parameter, the original values are cleared.
+	// The list of IDs of associated online business entities. If this parameter is not specified, the original values are cleared.
 	RefBizEntityIdList []*int64 `json:"RefBizEntityIdList,omitempty" xml:"RefBizEntityIdList,omitempty" type:"Repeated"`
 }
 

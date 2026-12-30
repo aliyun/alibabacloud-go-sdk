@@ -38,7 +38,7 @@ type GetAssetAttributesResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The details of the backend exception.
+	// The backend exception details.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type GetAssetAttributesResponseBody struct {
 	//
 	// 82E78D6B-AA8F-1FEF-8AA3-5C9DA2A79140
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -126,7 +126,7 @@ func (s *GetAssetAttributesResponseBody) Validate() error {
 }
 
 type GetAssetAttributesResponseBodyData struct {
-	// The list of asset properties.
+	// The list of asset attributes.
 	AssetAttributeList []*GetAssetAttributesResponseBodyDataAssetAttributeList `json:"AssetAttributeList,omitempty" xml:"AssetAttributeList,omitempty" type:"Repeated"`
 }
 
@@ -173,7 +173,7 @@ type GetAssetAttributesResponseBodyDataAssetAttributeList struct {
 	//
 	// TABLE
 	AssetType *string `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
-	// The list of property values.
+	// The list of attribute values.
 	AttributeList []*GetAssetAttributesResponseBodyDataAssetAttributeListAttributeList `json:"AttributeList,omitempty" xml:"AttributeList,omitempty" type:"Repeated"`
 	// The unique identifier of the asset.
 	//
@@ -181,7 +181,7 @@ type GetAssetAttributesResponseBodyDataAssetAttributeList struct {
 	//
 	// odps.project_a.table_orders
 	Guid *string `json:"Guid,omitempty" xml:"Guid,omitempty"`
-	// The last modified time, in the format of yyyy-MM-dd HH:mm:ss.
+	// The last modified time, in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -256,21 +256,21 @@ func (s *GetAssetAttributesResponseBodyDataAssetAttributeList) Validate() error 
 }
 
 type GetAssetAttributesResponseBodyDataAssetAttributeListAttributeList struct {
-	// The property code.
+	// The attribute code.
 	//
 	// example:
 	//
 	// data_level
 	AttributeCode *string `json:"AttributeCode,omitempty" xml:"AttributeCode,omitempty"`
-	// The display name of the property.
+	// The display name of the attribute.
 	//
 	// example:
 	//
-	// Data Level
+	// Data level
 	AttributeName *string `json:"AttributeName,omitempty" xml:"AttributeName,omitempty"`
-	// Indicates whether the property is required.
+	// Indicates whether the attribute is required.
 	Required *bool `json:"Required,omitempty" xml:"Required,omitempty"`
-	// The list of property values.
+	// The list of attribute values.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
