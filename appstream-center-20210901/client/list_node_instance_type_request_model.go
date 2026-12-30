@@ -52,19 +52,19 @@ type iListNodeInstanceTypeRequest interface {
 }
 
 type ListNodeInstanceTypeRequest struct {
-	// The region ID of the resource. For more information about supported regions, see [Limits](https://help.aliyun.com/document_detail/426036.html).
+	// The ID of the region to which the resource belongs. For more information about supported regions, see [Limits](https://help.aliyun.com/document_detail/426036.html).
 	//
 	// example:
 	//
 	// cn-hangzhou
 	BizRegionId *string `json:"BizRegionId,omitempty" xml:"BizRegionId,omitempty"`
-	// This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.
+	// The business type. This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	BizType *int32 `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The billing method. When pay-as-you-go purchases are disabled for WUYING Model Server, purchase queries are filtered by PrePaid by default. If you specify PostPaid, an empty list is returned.
+	// The billing method.
 	//
 	// example:
 	//
@@ -82,13 +82,13 @@ type ListNodeInstanceTypeRequest struct {
 	//
 	// 1
 	Gpu *float32 `json:"Gpu,omitempty" xml:"Gpu,omitempty"`
-	// The GPU memory size. This value is applicable to GPU-accelerated cloud computers. Unit: MB.
+	// The GPU memory size. This value is meaningful for GPU-accelerated cloud desktops. Unit: MB.
 	//
 	// example:
 	//
 	// 2048
 	GpuMemory *int32 `json:"GpuMemory,omitempty" xml:"GpuMemory,omitempty"`
-	// The GPU model for exact match. This parameter takes effect only when you configure WUYING Model Server by model.
+	// The GPU model. Exact match is performed based on a single model. This parameter takes effect only when you configure a WUYING Model Server by model.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type ListNodeInstanceTypeRequest struct {
 	//
 	// 10240
 	Memory *int32 `json:"Memory,omitempty" xml:"Memory,omitempty"`
-	// The model ID. Specify this parameter when you configure WUYING Model Server by model.
+	// The model ID. This parameter is required when you configure a WUYING Model Server by model.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type ListNodeInstanceTypeRequest struct {
 	//
 	// Windows
 	OsType *string `json:"OsType,omitempty" xml:"OsType,omitempty"`
-	// The page number of the returned results.
+	// The page number of the query result to return.
 	//
 	// This parameter is required.
 	//
@@ -156,7 +156,7 @@ type ListNodeInstanceTypeRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: 1 to 100.
+	// The number of entries to return on each page. Valid values: 1 to 100.
 	//
 	// This parameter is required.
 	//

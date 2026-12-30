@@ -7074,7 +7074,7 @@ func (client *Client) ListModelTemplatesWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
-// Queries the resource specifications available for purchase when creating a delivery group.
+// Queries the available resource specifications for purchase when creating a delivery group.
 //
 // @param request - ListNodeInstanceTypeRequest
 //

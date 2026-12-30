@@ -1,3 +1,7 @@
+2026-12-30 Version: v5.17.3
+- Update API ListNodeInstanceType: add response parameters Body.NodeInstanceTypeModels.$.FixedSystemDiskSize.
+
+
 2026-12-24 Version: v5.17.2
 - Update API ListLlmTemplates: add response parameters Body.Data.$.Capabilities.
 

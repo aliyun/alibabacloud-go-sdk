@@ -24,7 +24,7 @@ type iListNodeInstanceTypeResponseBody interface {
 type ListNodeInstanceTypeResponseBody struct {
 	// The list of resource specifications.
 	NodeInstanceTypeModels []*ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels `json:"NodeInstanceTypeModels,omitempty" xml:"NodeInstanceTypeModels,omitempty" type:"Repeated"`
-	// The current page number of the query results.
+	// The page number of the current query results.
 	//
 	// example:
 	//
@@ -123,12 +123,18 @@ type ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels struct {
 	//
 	// 4
 	Cpu *string `json:"Cpu,omitempty" xml:"Cpu,omitempty"`
-	// The GPU memory capacity of a single physical card, in MB. This parameter is empty if not configured.
+	// The GPU memory capacity of a single full card, in MB. This parameter is empty when not configured.
 	//
 	// example:
 	//
 	// 49152
 	EcsGpuMemory *int32 `json:"EcsGpuMemory,omitempty" xml:"EcsGpuMemory,omitempty"`
+	// The fixed system cloud disk size of the instance type, in GiB. This parameter is not returned if the size is not limited.
+	//
+	// example:
+	//
+	// 200
+	FixedSystemDiskSize *int32 `json:"FixedSystemDiskSize,omitempty" xml:"FixedSystemDiskSize,omitempty"`
 	// The number of GPUs.
 	//
 	// example:
@@ -141,45 +147,45 @@ type ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels struct {
 	//
 	// 8192
 	GpuMemory *int64 `json:"GpuMemory,omitempty" xml:"GpuMemory,omitempty"`
-	// The GPU model for specifications with optional models.
+	// The GPU model for the optional model specification.
 	//
 	// example:
 	//
 	// RTX 5880
 	GpuSpec *string `json:"GpuSpec,omitempty" xml:"GpuSpec,omitempty"`
-	// The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource simultaneously. If too many sessions are connected simultaneously, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
+	// The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource at the same time. If too many sessions are connected at the same time, the user experience of the application may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
 	//
-	// - appstreaming.general.2c4g: 1.
+	// - appstreaming.general.2c4g: 1
 	//
-	// - appstreaming.general.4c8g: 1 to 2.
+	// - appstreaming.general.4c8g: 1 to 2
 	//
-	// - appstreaming.general.8c16g: 1 to 4.
+	// - appstreaming.general.8c16g: 1 to 4
 	//
-	// - appstreaming.vgpu.8c16g.4g: 1 to 4.
+	// - appstreaming.vgpu.8c16g.4g: 1 to 4
 	//
-	// - appstreaming.vgpu.8c31g.16g: 1 to 4.
+	// - appstreaming.vgpu.8c31g.16g: 1 to 4
 	//
-	// - appstreaming.vgpu.14c93g.12g: 1 to 7.
+	// - appstreaming.vgpu.14c93g.12g: 1 to 7
 	//
-	// - appstreaming.vgpu.4c10g.2gt4: 1 to 2.
+	// - appstreaming.vgpu.4c10g.2gt4: 1 to 2
 	//
-	// - appstreaming.vgpu.4c16g.2ga10: 1 to 2.
+	// - appstreaming.vgpu.4c16g.2ga10: 1 to 2
 	//
-	// - appstreaming.vgpu.8c16g.4g: 1 to 4.
+	// - appstreaming.vgpu.8c16g.4g: 1 to 4
 	//
-	// - appstreaming.vgpu.8c31g.16g: 1 to 4.
+	// - appstreaming.vgpu.8c31g.16g: 1 to 4
 	//
-	// - appstreaming.vgpu.8c16g.4gt4: 1 to 4.
+	// - appstreaming.vgpu.8c16g.4gt4: 1 to 4
 	//
-	// - appstreaming.vgpu.8c32g.4ga10: 1 to 4.
+	// - appstreaming.vgpu.8c32g.4ga10: 1 to 4
 	//
-	// - appstreaming.vgpu.12c46g.11g28: 1 to 6.
+	// - appstreaming.vgpu.12c46g.11g28: 1 to 6
 	//
-	// - appstreaming.vgpu.14c93g.12g: 1 to 7.
+	// - appstreaming.vgpu.14c93g.12g: 1 to 7
 	//
-	// - appstreaming.vgpu.16c32g.8g: 1 to 8.
+	// - appstreaming.vgpu.16c32g.8g: 1 to 8
 	//
-	// - appstreaming.vgpu.16c62g.8ga10: 1 to 8.
+	// - appstreaming.vgpu.16c62g.8ga10: 1 to 8
 	//
 	// example:
 	//
@@ -207,7 +213,7 @@ type ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels struct {
 	//
 	// example:
 	//
-	// WUYING-General-purpose_4vCPU8GB
+	// Wuying-General-purpose_4vCPU8GB
 	NodeTypeName *string `json:"NodeTypeName,omitempty" xml:"NodeTypeName,omitempty"`
 	// The request ID.
 	//
@@ -215,7 +221,7 @@ type ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels struct {
 	//
 	// 1CBAFFAB-B697-4049-A9B1-67E1FC5F****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The deployment parameters of the selected model for the current specification. This parameter is returned when a model is selected.
+	// The deployment parameters of the selected model under the current specification. This parameter is returned when a model is selected.
 	WuyingServerModelMetaInfo *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo `json:"WuyingServerModelMetaInfo,omitempty" xml:"WuyingServerModelMetaInfo,omitempty" type:"Struct"`
 }
 
@@ -233,6 +239,10 @@ func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels) GetCpu() *strin
 
 func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels) GetEcsGpuMemory() *int32 {
 	return s.EcsGpuMemory
+}
+
+func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels) GetFixedSystemDiskSize() *int32 {
+	return s.FixedSystemDiskSize
 }
 
 func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels) GetGpu() *string {
@@ -282,6 +292,11 @@ func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels) SetCpu(v string
 
 func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels) SetEcsGpuMemory(v int32) *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels {
 	s.EcsGpuMemory = &v
+	return s
+}
+
+func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels) SetFixedSystemDiskSize(v int32) *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels {
+	s.FixedSystemDiskSize = &v
 	return s
 }
 
@@ -345,31 +360,31 @@ func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels) Validate() erro
 }
 
 type ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo struct {
-	// The default inference engine for the model under the current specification. This parameter is empty if not configured.
+	// The default inference engine of the model under the current specification. This parameter is empty when not configured.
 	//
 	// example:
 	//
 	// vLLM
 	DefaultInferenceEngine *string `json:"DefaultInferenceEngine,omitempty" xml:"DefaultInferenceEngine,omitempty"`
-	// The model description returned in the requested language. If the corresponding text is missing, it falls back to zh-CN.
+	// The model description returned in the requested language. This parameter falls back to zh-CN when the corresponding text is missing.
 	//
 	// example:
 	//
 	// Supports text generation
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The model display properties for the current specification, such as the output resolution and the reference time consumed for video generation.
+	// The model display properties for the current specification, such as the output resolution and the reference duration for video generation.
 	//
 	// example:
 	//
 	// {"outputResolution":"768P","evaluationTimes":"65–70"}
 	DisplayProperties map[string]interface{} `json:"DisplayProperties,omitempty" xml:"DisplayProperties,omitempty"`
-	// The reference first token latency, in seconds. This parameter is empty if not evaluated.
+	// The reference first token latency, in seconds. This parameter is empty when not evaluated.
 	//
 	// example:
 	//
 	// 0.5
 	FirstTokenLatencySeconds *float64 `json:"FirstTokenLatencySeconds,omitempty" xml:"FirstTokenLatencySeconds,omitempty"`
-	// The ID of the central image used by the model for the current specification.
+	// The ID of the central image used by the model under the current specification.
 	//
 	// example:
 	//
@@ -381,43 +396,43 @@ type ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMeta
 	//
 	// ["text"]
 	InputModalities []*string `json:"InputModalities,omitempty" xml:"InputModalities,omitempty" type:"Repeated"`
-	// The reference input processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
+	// The reference input processing speed of the entire machine, in tokens/s. This parameter is empty when not configured.
 	//
 	// example:
 	//
 	// 500
 	MachineInputTokensPerSecond *int64 `json:"MachineInputTokensPerSecond,omitempty" xml:"MachineInputTokensPerSecond,omitempty"`
-	// The reference output processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
+	// The reference output processing speed of the entire machine, in tokens/s. This parameter is empty when not configured.
 	//
 	// example:
 	//
 	// 70
 	MachineOutputTokensPerSecond *int64 `json:"MachineOutputTokensPerSecond,omitempty" xml:"MachineOutputTokensPerSecond,omitempty"`
-	// The default maximum context, in tokens.
+	// The default maximum context length, in tokens.
 	//
 	// example:
 	//
 	// 32768
 	MaxModelLen *int64 `json:"MaxModelLen,omitempty" xml:"MaxModelLen,omitempty"`
-	// The upper limit of the configurable maximum contextual length, in tokens. The boundary value is included.
+	// The upper limit of the configurable maximum contextual length, in tokens, including the border.
 	//
 	// example:
 	//
 	// 65536
 	MaxModelLenMax *int64 `json:"MaxModelLenMax,omitempty" xml:"MaxModelLenMax,omitempty"`
-	// The lower limit of the configurable maximum contextual length, in tokens. The boundary value is included.
+	// The lower limit of the configurable maximum contextual length, in tokens, including the border.
 	//
 	// example:
 	//
 	// 1024
 	MaxModelLenMin *int64 `json:"MaxModelLenMin,omitempty" xml:"MaxModelLenMin,omitempty"`
-	// The upper limit of the configurable maximum concurrency. The boundary value is included.
+	// The upper limit of the configurable maximum concurrency, inclusive.
 	//
 	// example:
 	//
 	// 16
 	MaxNumSeqsMax *int32 `json:"MaxNumSeqsMax,omitempty" xml:"MaxNumSeqsMax,omitempty"`
-	// The lower limit of the configurable maximum concurrency. The boundary value is included.
+	// The lower limit of the configurable maximum concurrency, inclusive.
 	//
 	// example:
 	//
@@ -441,7 +456,7 @@ type ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMeta
 	//
 	// ["text"]
 	OutputModalities []*string `json:"OutputModalities,omitempty" xml:"OutputModalities,omitempty" type:"Repeated"`
-	// Specifies whether the current specification is recommended for the model. The default value is false if not configured.
+	// Specifies whether the model is recommended to use the current specification. The default value is false when not configured.
 	//
 	// example:
 	//
