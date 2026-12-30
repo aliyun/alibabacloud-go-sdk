@@ -24,19 +24,19 @@ type iListAllEndEntityInstanceRequest interface {
 }
 
 type ListAllEndEntityInstanceRequest struct {
-	// The page number. Default value: 1.
+	// The page number of the instance list.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries to return for this call.
+	// The maximum number of entries to return in this request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used to retrieve the next page of results. You can get this token from the \\`NextToken\\` response parameter of the previous query.
+	// The token used to start the next query. If NextToken is empty, no more results are available.
 	//
 	// example:
 	//
@@ -44,17 +44,25 @@ type ListAllEndEntityInstanceRequest struct {
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The ID of the parent instance.
 	//
+	// This parameter is actually required. If it is not provided, the API returns MissingParameter.ParentId (400).
+	//
+	// The resource type and acquisition method (console list) corresponding to this integer ID.
+	//
 	// example:
 	//
 	// 37633
 	ParentId *int64 `json:"ParentId,omitempty" xml:"ParentId,omitempty"`
-	// Specifies whether to return information about the billing type in the response. Valid values: -**0**: The information is not returned. -**1**: The information is returned.
+	// Specifies whether to include billing type information in the response. Valid values:
+	//
+	// - **0**: Do not include.
+	//
+	// - **1**: Include.
 	//
 	// example:
 	//
 	// 9
 	RecursiveChildren *int32 `json:"RecursiveChildren,omitempty" xml:"RecursiveChildren,omitempty"`
-	// The number of entries to return on each page. Default value: 20.
+	// The maximum number of entries to return on each page during a paged query.
 	//
 	// example:
 	//

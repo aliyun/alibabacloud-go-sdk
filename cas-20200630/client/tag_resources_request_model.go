@@ -20,7 +20,7 @@ type iTagResourcesRequest interface {
 }
 
 type TagResourcesRequest struct {
-	// The ID of the region.
+	// The region of the organization to which the certificate owner belongs.
 	//
 	// This parameter is required.
 	//
@@ -28,11 +28,11 @@ type TagResourcesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The IDs of the resources.
+	// The resource ID.
 	//
 	// This parameter is required.
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
-	// The type of the resource. Set the value to **instance**.
+	// The resource type. Default value: **instance**.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type TagResourcesRequest struct {
 	//
 	// instance
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tags to add to the resources. You can specify up to 20 tags.
+	// The tags of the resource.
 	Tag []*TagResourcesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -102,13 +102,13 @@ func (s *TagResourcesRequest) Validate() error {
 }
 
 type TagResourcesRequestTag struct {
-	// The key of the tag.
+	// The tag key. Valid values of N: 1 to 20. You can specify up to 20 tag keys. Examples: tag.1.key, tag.2.key, ..., tag.20.key.
 	//
 	// example:
 	//
 	// testKey1
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of the tag.
+	// The tag value. Valid values of N: 1 to 20.
 	//
 	// example:
 	//

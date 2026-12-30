@@ -16,7 +16,7 @@ type iDescribeClientCertificateResponseBody interface {
 }
 
 type DescribeClientCertificateResponseBody struct {
-	// The details of the client certificate or server-side certificate.
+	// The details of the client certificate or server certificate.
 	Certificate *DescribeClientCertificateResponseBodyCertificate `json:"Certificate,omitempty" xml:"Certificate,omitempty" type:"Struct"`
 	// The ID of the request.
 	//
@@ -62,31 +62,31 @@ func (s *DescribeClientCertificateResponseBody) Validate() error {
 }
 
 type DescribeClientCertificateResponseBodyCertificate struct {
-	// The expiration date of the certificate. This value is a UNIX timestamp. Unit: milliseconds.
+	// The expiration date of the certificate. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1665819958000
 	AfterDate *int64 `json:"AfterDate,omitempty" xml:"AfterDate,omitempty"`
-	// The type of the encryption algorithm. Valid values:
+	// The encryption algorithm type of the certificate. Valid values:
 	//
-	// - **RSA**: the RSA algorithm.
+	// - **RSA**: RSA algorithm
 	//
-	// - **ECC**: the ECC algorithm.
+	// - **ECC**: ECC algorithm
 	//
-	// - **SM2**: the SM2 algorithm.
+	// - **SM2**: SM2 algorithm
 	//
 	// example:
 	//
 	// RSA
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The alias of the issued certificate.
+	// The name of the issued certificate.
 	//
 	// example:
 	//
 	// rsa_root_2048
 	AliasName *string `json:"AliasName,omitempty" xml:"AliasName,omitempty"`
-	// The issuance date of the certificate. This value is a UNIX timestamp. Unit: milliseconds.
+	// The issuance date of the certificate. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -116,9 +116,9 @@ type DescribeClientCertificateResponseBodyCertificate struct {
 	CertChain *string `json:"CertChain,omitempty" xml:"CertChain,omitempty"`
 	// The type of the certificate. Valid values:
 	//
-	// - **CLIENT**: a client certificate.
+	// - **CLIENT**: client certificate
 	//
-	// - **SERVER**: a server-side certificate.
+	// - **SERVER**: server certificate
 	//
 	// example:
 	//
@@ -130,15 +130,15 @@ type DescribeClientCertificateResponseBodyCertificate struct {
 	//
 	// aliyun.com
 	CommonName *string `json:"CommonName,omitempty" xml:"CommonName,omitempty"`
-	// The country code of the subject organization.
+	// The code of the country where the organization that is associated with the intermediate CA certificate that issued the certificate is located.
 	//
-	// For more information about country codes, see the **International codes*	- section in [Manage company profiles](https://help.aliyun.com/document_detail/198289.html).
+	// For more information about country codes, see the **Country code*	- section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
 	//
 	// example:
 	//
 	// CN
 	CountryCode *string `json:"CountryCode,omitempty" xml:"CountryCode,omitempty"`
-	// The custom identifier, which is a unique key.
+	// The custom identifier, which serves as a unique key.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type DescribeClientCertificateResponseBodyCertificate struct {
 	//
 	// 365
 	Days *int32 `json:"Days,omitempty" xml:"Days,omitempty"`
-	// The algorithm and its length.
+	// The algorithm that includes the key length.
 	//
 	// example:
 	//
@@ -174,7 +174,7 @@ type DescribeClientCertificateResponseBodyCertificate struct {
 	//
 	// 4096
 	KeySize *int32 `json:"KeySize,omitempty" xml:"KeySize,omitempty"`
-	// The city where the subject organization is located.
+	// The name of the city where the organization that is associated with the intermediate CA certificate that issued the certificate is located.
 	//
 	// example:
 	//
@@ -186,19 +186,19 @@ type DescribeClientCertificateResponseBodyCertificate struct {
 	//
 	// d3b95700998e47afc4d95f886579****
 	Md5 *string `json:"Md5,omitempty" xml:"Md5,omitempty"`
-	// The organization associated with the certificate of the issuing subordinate CA.
+	// The name of the organization that is associated with the intermediate CA certificate that issued the certificate.
 	//
 	// example:
 	//
 	// Aliyun
 	Organization *string `json:"Organization,omitempty" xml:"Organization,omitempty"`
-	// The organizational unit of the certificate subject.
+	// The name of the department under the organization that is associated with the intermediate CA certificate that issued the certificate.
 	//
 	// example:
 	//
 	// Security
 	OrganizationUnit *string `json:"OrganizationUnit,omitempty" xml:"OrganizationUnit,omitempty"`
-	// The unique identifier of the subordinate CA certificate that issued the certificate.
+	// The unique identifier of the intermediate CA certificate that issued the certificate.
 	//
 	// example:
 	//
@@ -210,21 +210,23 @@ type DescribeClientCertificateResponseBodyCertificate struct {
 	//
 	// rg-acfmxllajdpw3fi
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The Subject Alternative Name (SAN) extension of the certificate. The SAN extension indicates other domain names or IP addresses that are associated with the certificate.
+	// The Subject Alternative Name (SAN) extension attribute of the certificate, which indicates other domain names and IP addresses that are associated with the certificate.
 	//
-	// This parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension. Each SAN extension struct contains the following parameters:
+	// The value of this parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension.
 	//
-	// - **Type**: The type of the extension. This parameter is of the Integer type. Valid values:
+	// Each SAN extension struct includes the following parameters:
 	//
-	//   - **1**: an email address.
+	// - **Type**: the type of the extension. This parameter is of the INTEGER type. Valid values:
 	//
-	//   - **2**: a domain name.
+	// 	- **1**: email address
 	//
-	//   - **6**: a Uniform Resource Identifier (URI).
+	// 	- **2**: domain name
 	//
-	//   - **7**: an IP address.
+	// 	- **6**: Uniform Resource Identifier (URI)
 	//
-	// - **Value**: The content of the extension. This parameter is of the String type.
+	// 	- **7**: IP address
+	//
+	// - **Value**: the content of the extension. This parameter is of the STRING type.
 	//
 	// example:
 	//
@@ -248,7 +250,9 @@ type DescribeClientCertificateResponseBodyCertificate struct {
 	//
 	// SHA256WITHRSA
 	SignAlgorithm *string `json:"SignAlgorithm,omitempty" xml:"SignAlgorithm,omitempty"`
-	// The state or province where the subject organization is located.
+	// <props="china">The name of the province, municipality, or autonomous region where the organization that is associated with the intermediate CA certificate that issued the certificate is located.
+	//
+	// <props="intl">The name of the province or state where the organization that is associated with the intermediate CA certificate that issued the certificate is located.
 	//
 	// example:
 	//
@@ -264,7 +268,7 @@ type DescribeClientCertificateResponseBodyCertificate struct {
 	//
 	// ISSUE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The subject Distinguished Name (DN) of the certificate. This value is composed of the following fields:
+	// The distinguished name (DN) attribute of the certificate, which indicates the subject of the certificate. The attribute includes the following information:
 	//
 	// - **C**: Country.
 	//
@@ -272,21 +276,11 @@ type DescribeClientCertificateResponseBodyCertificate struct {
 	//
 	// - **OU**: Organizational unit.
 	//
-	// - **CN**: Common name.
+	// - **L**: Locality.
 	//
-	// <props="china">
+	// <props="china">- **ST**: Province, municipality, or autonomous region.
 	//
-	// - **ST**: The province, municipality, or autonomous region.
-	//
-	//
-	//
-	//
-	// <props="intl">
-	//
-	// - **ST**: Province or state.
-	//
-	//
-	//
+	// <props="intl">- **ST**: Province or state.
 	//
 	// - **CN**: Common name.
 	//
@@ -300,7 +294,7 @@ type DescribeClientCertificateResponseBodyCertificate struct {
 	//
 	// mtls
 	Tags []*DescribeClientCertificateResponseBodyCertificateTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// Indicates whether the certificate is synchronized to Digital Certificate Management Service.
+	// Indicates whether the synchronization of the digital certificate to the Certificate Service is complete.
 	//
 	// example:
 	//
@@ -616,7 +610,7 @@ type DescribeClientCertificateResponseBodyCertificateTags struct {
 	//
 	// example:
 	//
-	// [{\\"tag\\":\\"PROPERTY_TYPE\\",\\"values\\":[]}]
+	// [{\"tag\":\"PROPERTY_TYPE\",\"values\":[]}]
 	TagValue *string `json:"TagValue,omitempty" xml:"TagValue,omitempty"`
 }
 

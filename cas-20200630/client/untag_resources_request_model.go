@@ -22,7 +22,13 @@ type iUntagResourcesRequest interface {
 }
 
 type UntagResourcesRequest struct {
-	// Specifies whether to remove all tags. This parameter takes effect only when TagKey.N is empty. Valid values: true and false. Default value: false.
+	// Specifies whether to remove all tags. This parameter takes effect only when TagKey.N is empty. Valid values:
+	//
+	// - true
+	//
+	// - false
+	//
+	// Default value: false.
 	//
 	// example:
 	//
@@ -40,7 +46,7 @@ type UntagResourcesRequest struct {
 	//
 	// This parameter is required.
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
-	// The type of the resource. Set the value to **instance**.
+	// The resource type. Set the value to **instance**.
 	//
 	// This parameter is required.
 	//

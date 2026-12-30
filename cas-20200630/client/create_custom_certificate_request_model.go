@@ -30,9 +30,43 @@ type iCreateCustomCertificateRequest interface {
 }
 
 type CreateCustomCertificateRequest struct {
-	// Pass-through parameters.
+	// The pass-through parameter. Call example:
+	//
+	// `  {
+	//
+	//     "apiPassthrough": {
+	//
+	//       "extensions": {
+	//
+	//         "keyUsage": {
+	//
+	//           "digitalSignature": true,
+	//
+	//           "keyEncipherment": true
+	//
+	//         },
+	//
+	//         "extendedKeyUsages": ["serverAuth", "clientAuth"],
+	//
+	//         "subjectAlternativeNames": [
+	//
+	//           {"type": "dNSName", "value": "www.example.com"},
+	//
+	//           {"type": "dNSName", "value": "example.com"},
+	//
+	//           {"type": "iPAddress", "value": "192.168.1.1"}
+	//
+	//         ],
+	//
+	//         "criticals": ["ExtendedKeyUsages"]
+	//
+	//       }
+	//
+	//     }
+	//
+	//   }`
 	ApiPassthrough *CreateCustomCertificateRequestApiPassthrough `json:"ApiPassthrough,omitempty" xml:"ApiPassthrough,omitempty" type:"Struct"`
-	// The content of the CSR. You can generate a CSR using tools such as OpenSSL or Keytool. For more information, see [Create a CSR file](https://help.aliyun.com/document_detail/42218.html).
+	// The CSR content. You can generate a CSR by using the OpenSSL or Keytool tool. For more information, see [How to create a CSR file](https://help.aliyun.com/document_detail/42218.html).
 	//
 	// This parameter is required.
 	//
@@ -52,29 +86,29 @@ type CreateCustomCertificateRequest struct {
 	//
 	// -----END CERTIFICATE REQUEST-----
 	Csr *string `json:"Csr,omitempty" xml:"Csr,omitempty"`
-	// Specifies whether to include a CRL address.
+	// Specifies whether to include the CRL address. Valid values:
 	//
-	// - 0 - No
+	// - 0: No.
 	//
-	// - 1 - Yes
+	// - 1: Yes.
 	//
 	// example:
 	//
 	// 1
 	EnableCrl *int64 `json:"EnableCrl,omitempty" xml:"EnableCrl,omitempty"`
-	// Obtain the certificate immediately.
+	// Specifies whether to obtain the certificate immediately. Valid values:
 	//
-	// - 0 - Issue the certificate asynchronously.
+	// - 0: Issues the certificate asynchronously.
 	//
-	// - 1 - Issue the certificate immediately.
+	// - 1: Issues the certificate immediately.
 	//
-	// - 2 - Issue the certificate immediately and return the CA certificate chain.
+	// - 2: Issues the certificate immediately and returns the CA certificate chain.
 	//
 	// example:
 	//
 	// 0
 	Immediately *int32 `json:"Immediately,omitempty" xml:"Immediately,omitempty"`
-	// The identifier of the CA certificate.
+	// The CA certificate identifier. This parameter must point to a SUB_ROOT (end-entity) CA. If a ROOT CA is used, the API operation returns OperationDenied.NotSupport.
 	//
 	// This parameter is required.
 	//
@@ -82,7 +116,7 @@ type CreateCustomCertificateRequest struct {
 	//
 	// 1ed4068c-6f1b-6deb-8e32-3f8439a851cb
 	ParentIdentifier *string `json:"ParentIdentifier,omitempty" xml:"ParentIdentifier,omitempty"`
-	// The ID of the resource group. You can obtain this ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
+	// The resource group ID. You can obtain this ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) API operation.
 	//
 	// example:
 	//
@@ -90,27 +124,27 @@ type CreateCustomCertificateRequest struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The list of tags.
 	Tags []*CreateCustomCertificateRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The validity period of the certificate. This period cannot exceed the validity period of the instance. You can use relative time or absolute time.
+	// The certificate validity period. The validity period cannot exceed the instance validity period. Both relative time and absolute time are supported.
 	//
-	// Relative time: Supports years, months, and days.
+	// Relative time: The supported units are year, month, and day.
 	//
-	// - Year - y
+	// - Year: y
 	//
-	// - Month - m
+	// - Month: m
 	//
-	// - Day - d
+	// - Day: d
 	//
-	// Absolute time: Uses GMT. Format: `yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\"`
+	// Absolute time: GMT time is used. Format: `yyyy-MM-dd\"T\"HH:mm:ss\"Z\"`
 	//
-	// - Specify the end time - $NotAfter
+	// - Specify the end time: $NotAfter
 	//
-	// - Specify the start and end times - $NotBefore/$NotAfter
+	// - Specify the start time and end time: $NotBefore/$NotAfter
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 相对时间：
+	// Relative time:
 	//
 	// ● 1y
 	//
@@ -118,13 +152,13 @@ type CreateCustomCertificateRequest struct {
 	//
 	// ● 7d
 	//
-	// 绝对时间：
+	// Absolute time:
 	//
 	// ● 2006-01-02T15:04:05Z
 	//
 	// ● 2006-01-02T15:04:05Z/2023-03-09T17:48:13Z
 	Validity *string `json:"Validity,omitempty" xml:"Validity,omitempty"`
-	// A custom identifier.
+	// The user-defined identifier.
 	//
 	// example:
 	//
@@ -242,13 +276,13 @@ func (s *CreateCustomCertificateRequest) Validate() error {
 type CreateCustomCertificateRequestApiPassthrough struct {
 	// The certificate extensions.
 	Extensions *CreateCustomCertificateRequestApiPassthroughExtensions `json:"Extensions,omitempty" xml:"Extensions,omitempty" type:"Struct"`
-	// The custom serial number of the certificate. Must be a long integer.
+	// The serial number of the custom certificate (must be a long integer).
 	//
 	// example:
 	//
 	// 16889526086333
 	SerialNumber *string `json:"SerialNumber,omitempty" xml:"SerialNumber,omitempty"`
-	// The certificate subject.
+	// The certificate subject name.
 	Subject *CreateCustomCertificateRequestApiPassthroughSubject `json:"Subject,omitempty" xml:"Subject,omitempty" type:"Struct"`
 }
 
@@ -302,13 +336,13 @@ func (s *CreateCustomCertificateRequestApiPassthrough) Validate() error {
 }
 
 type CreateCustomCertificateRequestApiPassthroughExtensions struct {
-	// If an extension is critical, its name is included in the criticals list.
+	// Controls the critical flag of the extension. If a parameter is required, the criticals list includes the parameter name.
 	Criticals []*string `json:"Criticals,omitempty" xml:"Criticals,omitempty" type:"Repeated"`
-	// The extended key usages.
+	// The extended key usages. Type: List<String>. The following predefined names and custom OIDs are supported:
 	ExtendedKeyUsages []*string `json:"ExtendedKeyUsages,omitempty" xml:"ExtendedKeyUsages,omitempty" type:"Repeated"`
 	// The key usage.
 	KeyUsage *CreateCustomCertificateRequestApiPassthroughExtensionsKeyUsage `json:"KeyUsage,omitempty" xml:"KeyUsage,omitempty" type:"Struct"`
-	// The subject alternative names (SANs) of the certificate.
+	// The subject alternative names (SANs). Type: List<Extensions.SubjectAlternativeName>. Each item contains type (GeneralNameType enum) and value (string).
 	SubjectAlternativeNames []*CreateCustomCertificateRequestApiPassthroughExtensionsSubjectAlternativeNames `json:"SubjectAlternativeNames,omitempty" xml:"SubjectAlternativeNames,omitempty" type:"Repeated"`
 }
 
@@ -375,31 +409,31 @@ func (s *CreateCustomCertificateRequestApiPassthroughExtensions) Validate() erro
 }
 
 type CreateCustomCertificateRequestApiPassthroughExtensionsKeyUsage struct {
-	// Content commitment. Formerly known as NonRepudiation. Allows the certificate key to be used for content commitment.
+	// Content commitment (non-repudiation). Originally named NonRepudiation. Allows the certificate key to be used for content commitment.
 	//
 	// example:
 	//
 	// false
 	ContentCommitment *bool `json:"ContentCommitment,omitempty" xml:"ContentCommitment,omitempty"`
-	// Data encipherment.
+	// Data encryption. Used to encrypt data.
 	//
 	// example:
 	//
 	// false
 	DataEncipherment *bool `json:"DataEncipherment,omitempty" xml:"DataEncipherment,omitempty"`
-	// When KeyAgreement is true, this marks that the certificate key can only be used for decryption.
+	// When KeyAgreement is true, used to mark that the certificate key can only be used for decryption.
 	//
 	// example:
 	//
 	// false
 	DecipherOnly *bool `json:"DecipherOnly,omitempty" xml:"DecipherOnly,omitempty"`
-	// Digital signature. Allows the private key of the certificate to be used for digital signatures and the public key to be used to verify digital signatures.
+	// Digital signature. Allows the certificate private key to be used for digital signatures and the certificate public key to be used to verify digital signatures.
 	//
 	// example:
 	//
 	// true
 	DigitalSignature *bool `json:"DigitalSignature,omitempty" xml:"DigitalSignature,omitempty"`
-	// When KeyAgreement is true, this marks that the certificate key can only be used for encryption.
+	// When KeyAgreement is true, used to mark that the certificate key can only be used for encryption.
 	//
 	// example:
 	//
@@ -411,13 +445,13 @@ type CreateCustomCertificateRequestApiPassthroughExtensionsKeyUsage struct {
 	//
 	// false
 	KeyAgreement *bool `json:"KeyAgreement,omitempty" xml:"KeyAgreement,omitempty"`
-	// Key encipherment. Allows the certificate key to be used to encrypt other keys.
+	// Secret key encryption. Allows the certificate key to encrypt and protect other keys.
 	//
 	// example:
 	//
 	// false
 	KeyEncipherment *bool `json:"KeyEncipherment,omitempty" xml:"KeyEncipherment,omitempty"`
-	// Non-repudiation. This has been renamed to ContentCommitment in the X.509 standard.
+	// Non-repudiation (equivalent to contentCommitment). Renamed to ContentCommitment in the X.509 standard.
 	//
 	// example:
 	//
@@ -510,15 +544,21 @@ func (s *CreateCustomCertificateRequestApiPassthroughExtensionsKeyUsage) Validat
 }
 
 type CreateCustomCertificateRequestApiPassthroughExtensionsSubjectAlternativeNames struct {
-	// The following values are allowed:
+	// Valid values:
 	//
-	// - rfc822Name - Email address
+	// - otherName: A value starting with # indicates hex-encoded ASN1; otherwise, it is a UTF8String.
 	//
-	// - dNSName - Domain name
+	// - rfc822Name: Email address.
 	//
-	// - uniformResourceIdentifier - Uniform Resource Identifier (URI)
+	// - dNSName: Domain name.
 	//
-	// - iPAddress - IP address
+	// - directoryName: X.500 DN.
+	//
+	// - uniformResourceIdentifier: Uniform Resource Identifier (URI).
+	//
+	// - iPAddress: IP address.
+	//
+	// - registeredID: OID.
 	//
 	// This parameter is required.
 	//
@@ -526,7 +566,21 @@ type CreateCustomCertificateRequestApiPassthroughExtensionsSubjectAlternativeNam
 	//
 	// dNSName
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// A value that matches the specified Type.
+	// The value that conforms to the Type definition.
+	//
+	// - otherName: A value starting with # indicates hex-encoded ASN1; otherwise, it is a UTF8String. Special processing for otherName: If the value starts with #, remove # and hex-decode it into an ASN1 structure (ASN1Primitive.fromByteArray). Otherwise, wrap it as DERUTF8String.
+	//
+	// - rfc822Name: Email address, such as user@example.com.
+	//
+	// - dNSName: Domain name, such as www.example.com.
+	//
+	// - directoryName: X.500 DN, such as CN=Test,O=Org.
+	//
+	// - uniformResourceIdentifier: URI, such as https://example.com.
+	//
+	// - iPAddress: IP address, such as 192.168.1.1.
+	//
+	// - registeredID: OID, such as 1.2.3.4.
 	//
 	// example:
 	//
@@ -579,43 +633,45 @@ func (s *CreateCustomCertificateRequestApiPassthroughExtensionsSubjectAlternativ
 }
 
 type CreateCustomCertificateRequestApiPassthroughSubject struct {
-	// The common name of the certificate user.
+	// The common name of the certificate subject.
 	//
 	// example:
 	//
-	// 张三
+	// Zhang San
 	CommonName *string `json:"CommonName,omitempty" xml:"CommonName,omitempty"`
-	// The country code. Use the two-letter country code from ISO 3166-1. For more information, see [ISO](https://www.iso.org/obp/ui/#search/code/).
+	// The country code. Use the two-letter country code defined in ISO 3166-1. For more information, see [ISO](https://www.iso.org/obp/ui/#search/code/).
 	//
 	// example:
 	//
 	// CN
 	Country *string `json:"Country,omitempty" xml:"Country,omitempty"`
-	// The custom subject properties of the certificate.
+	// The subject property of the custom certificate.
 	CustomAttributes []*CreateCustomCertificateRequestApiPassthroughSubjectCustomAttributes `json:"CustomAttributes,omitempty" xml:"CustomAttributes,omitempty" type:"Repeated"`
-	// The name of the city where the organization is located. Chinese characters and letters are supported.
+	// The name of the city where the organization is located. Chinese and English characters are supported.
 	//
 	// example:
 	//
-	// 杭州市
+	// Hangzhou
 	Locality *string `json:"Locality,omitempty" xml:"Locality,omitempty"`
-	// The name of the organization.
+	// The organization name.
 	//
 	// example:
 	//
-	// XXX公司
+	// XXX Company
 	Organization *string `json:"Organization,omitempty" xml:"Organization,omitempty"`
-	// The name of the department or branch within the organization.
+	// The name of the department or branch under the organization.
 	//
 	// example:
 	//
-	// XXX部门
+	// XXX Department
 	OrganizationUnit *string `json:"OrganizationUnit,omitempty" xml:"OrganizationUnit,omitempty"`
-	// The province or state where the organization is located.
+	// <props="china">The name of the province, municipality, or autonomous region where the organization associated with the CA certificate is located.
+	//
+	// <props="intl">The name of the province or state where the organization associated with the CA certificate is located.
 	//
 	// example:
 	//
-	// 浙江省
+	// Zhejiang Province
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
 }
 
@@ -704,7 +760,7 @@ func (s *CreateCustomCertificateRequestApiPassthroughSubject) Validate() error {
 }
 
 type CreateCustomCertificateRequestApiPassthroughSubjectCustomAttributes struct {
-	// The key of the custom property. It must comply with industry standards. Examples:
+	// The custom attribute key, which must comply with industry standards. Examples:
 	//
 	// - 2.5.4.6: Country code
 	//
@@ -736,7 +792,7 @@ type CreateCustomCertificateRequestApiPassthroughSubjectCustomAttributes struct 
 	//
 	// 2.5.4.3
 	ObjectIdentifier *string `json:"ObjectIdentifier,omitempty" xml:"ObjectIdentifier,omitempty"`
-	// The value of the custom property.
+	// The custom attribute value.
 	//
 	// example:
 	//

@@ -24,19 +24,19 @@ type iListPcaCaCertificateResponseBody interface {
 type ListPcaCaCertificateResponseBody struct {
 	// The list of CA certificates.
 	List []*ListPcaCaCertificateResponseBodyList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// The maximum number of entries to return on each page.
+	// The maximum number of entries returned in the result set.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next page of results. Leave this parameter empty to start the query from the first page. If this parameter is not returned, all results have been returned.
+	// The pagination token. If this parameter is left empty, the query starts from the beginning. If the returned value is empty, it indicates the last page.
 	//
 	// example:
 	//
 	// 1d2db86sca4384811e0b5e8707e68181f
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -117,25 +117,25 @@ func (s *ListPcaCaCertificateResponseBody) Validate() error {
 }
 
 type ListPcaCaCertificateResponseBodyList struct {
-	// The certificate identifier. Use this identifier to query certificate details.
+	// The certificate identifier, which can be used to query certificate details.
 	//
 	// example:
 	//
 	// 1ef78be5-******-b5ef0f0eba3d
 	CertIdentifier *string `json:"CertIdentifier,omitempty" xml:"CertIdentifier,omitempty"`
-	// The common name of the certificate. This value matches the CommonName field in the certificate Subject.
+	// The common name of the certificate, which is the same as the CommonName in the subject information of the certificate.
 	//
 	// example:
 	//
 	// Example Co., Ltd.
 	CommonName *string `json:"CommonName,omitempty" xml:"CommonName,omitempty"`
-	// The identifier of the issuer certificate. Use this identifier to query the issuer certificate.
+	// The identifier of the issuer certificate, which can be used to query the issuer certificate.
 	//
 	// example:
 	//
 	// 1ef78be5-******-b5ef0f0eba3d
 	IssuerIdentifier *string `json:"IssuerIdentifier,omitempty" xml:"IssuerIdentifier,omitempty"`
-	// The ID of the private CA instance.
+	// The private CA instance ID.
 	//
 	// example:
 	//
@@ -153,7 +153,7 @@ type ListPcaCaCertificateResponseBodyList struct {
 	//
 	// ISSUE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The Alibaba Cloud account ID.
+	// The account ID.
 	//
 	// example:
 	//

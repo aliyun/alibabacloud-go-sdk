@@ -44,7 +44,7 @@ type DescribePcaAndExternalCACertificateListResponseBody struct {
 	//
 	// CBF1E9B7-D6A0-4E9E-AD3E-2B47E6C2837D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The number of records to display per page. Default value: 50.
+	// Specifies the number of records to display on each page. Default value: 50.
 	//
 	// example:
 	//
@@ -134,25 +134,25 @@ func (s *DescribePcaAndExternalCACertificateListResponseBody) Validate() error {
 }
 
 type DescribePcaAndExternalCACertificateListResponseBodyCertificateList struct {
-	// The certificate expiration time. The value is a timestamp in milliseconds.
+	// The expiration time of the certificate. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1787539908871
 	AfterDate *int64 `json:"AfterDate,omitempty" xml:"AfterDate,omitempty"`
-	// The certificate ID.
+	// The ID of the certificate.
 	//
 	// example:
 	//
 	// RSA
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The certificate issuance time. The value is a timestamp in milliseconds.
+	// The issuance time of the certificate. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1787539908871
 	BeforeDate *int64 `json:"BeforeDate,omitempty" xml:"BeforeDate,omitempty"`
-	// The certificate type.
+	// The type of the certificate.
 	//
 	// example:
 	//
@@ -170,13 +170,13 @@ type DescribePcaAndExternalCACertificateListResponseBodyCertificateList struct {
 	//
 	// CN
 	CountryCode *string `json:"CountryCode,omitempty" xml:"CountryCode,omitempty"`
-	// The certificate ID.
+	// The ID of the certificate.
 	//
 	// example:
 	//
 	// 05e148d8d3ecc9976d9ecd2b2f25****
 	Identifier *string `json:"Identifier,omitempty" xml:"Identifier,omitempty"`
-	// The size of the certificate key. Unit: GB.
+	// The size of the certificate key, in GB.
 	//
 	// example:
 	//
@@ -194,19 +194,25 @@ type DescribePcaAndExternalCACertificateListResponseBodyCertificateList struct {
 	//
 	// 05e148d8d3ecc9976d9ecd2b2f25****
 	Md5 *string `json:"Md5,omitempty" xml:"Md5,omitempty"`
-	// The certificate organization.
+	// The organization of the certificate.
 	//
 	// example:
 	//
-	// Alibaba Cloud Computing Co., Ltd
+	// Alibaba Cloud Computing Ltd
 	Organization *string `json:"Organization,omitempty" xml:"Organization,omitempty"`
-	// The certification authority that issued the certificate.
+	// The certificate issuer.
 	//
 	// example:
 	//
 	// Security
 	OrganizationUnit *string `json:"OrganizationUnit,omitempty" xml:"OrganizationUnit,omitempty"`
-	// The parent certificate ID.
+	// The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
+	//
+	// example:
+	//
+	// 1234567890123456
+	OwnerUserId *int64 `json:"OwnerUserId,omitempty" xml:"OwnerUserId,omitempty"`
+	// The ID of the parent certificate.
 	//
 	// example:
 	//
@@ -230,7 +236,7 @@ type DescribePcaAndExternalCACertificateListResponseBodyCertificateList struct {
 	//
 	// 14dcc8afc7578e1fcec36d658f7e20de18f6957bbac42b373a66bc9de4e9****
 	Sha2 *string `json:"Sha2,omitempty" xml:"Sha2,omitempty"`
-	// The certificate signature algorithm. Valid values:
+	// The signature algorithm of the certificate. Valid values:
 	//
 	// - **prefix**: Prefix match.
 	//
@@ -246,9 +252,9 @@ type DescribePcaAndExternalCACertificateListResponseBodyCertificateList struct {
 	//
 	// - **success**: Effective.
 	//
-	// - **checking**: Checking whether the domain name is on Alibaba Cloud Dynamic Route for CDN.
+	// - **checking**: Checking whether the domain name is added to Alibaba Cloud DCDN.
 	//
-	// - **cname_error**: The domain name is not pointed to an Alibaba Cloud Global Accelerator (GA) instance.
+	// - **cname_error**: The domain name is not switched to a Global Accelerator instance.
 	//
 	// - **domain_invalid**: The domain name contains invalid characters.
 	//
@@ -262,7 +268,7 @@ type DescribePcaAndExternalCACertificateListResponseBodyCertificateList struct {
 	//
 	// - **payed**: Paid.
 	//
-	// - **checking**: Being reviewed.
+	// - **checking**: Under review.
 	//
 	// - **issued**: Issued.
 	//
@@ -274,11 +280,11 @@ type DescribePcaAndExternalCACertificateListResponseBodyCertificateList struct {
 	//
 	// ISSUE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The certificate subject (owner), represented in DN format.
+	// The subject (owner) of the certificate, represented by a distinguished name (DN).
 	//
 	// example:
 	//
-	// C=CN,O=Alibaba Cloud Computing Co. Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun
+	// C=CN,O=Alibaba Cloud Computing Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun
 	SubjectDN *string `json:"SubjectDN,omitempty" xml:"SubjectDN,omitempty"`
 	// The x.509 certificate.
 	//
@@ -286,7 +292,7 @@ type DescribePcaAndExternalCACertificateListResponseBodyCertificateList struct {
 	//
 	// -----BEGIN CERTIFICATE----- …… -----END CERTIFICATE-----
 	X509Certificate *string `json:"X509Certificate,omitempty" xml:"X509Certificate,omitempty"`
-	// The number of years for which the certificate was purchased.
+	// The purchase duration of the certificate in years.
 	//
 	// example:
 	//
@@ -348,6 +354,10 @@ func (s *DescribePcaAndExternalCACertificateListResponseBodyCertificateList) Get
 
 func (s *DescribePcaAndExternalCACertificateListResponseBodyCertificateList) GetOrganizationUnit() *string {
 	return s.OrganizationUnit
+}
+
+func (s *DescribePcaAndExternalCACertificateListResponseBodyCertificateList) GetOwnerUserId() *int64 {
+	return s.OwnerUserId
 }
 
 func (s *DescribePcaAndExternalCACertificateListResponseBodyCertificateList) GetParentIdentifier() *string {
@@ -447,6 +457,11 @@ func (s *DescribePcaAndExternalCACertificateListResponseBodyCertificateList) Set
 
 func (s *DescribePcaAndExternalCACertificateListResponseBodyCertificateList) SetOrganizationUnit(v string) *DescribePcaAndExternalCACertificateListResponseBodyCertificateList {
 	s.OrganizationUnit = &v
+	return s
+}
+
+func (s *DescribePcaAndExternalCACertificateListResponseBodyCertificateList) SetOwnerUserId(v int64) *DescribePcaAndExternalCACertificateListResponseBodyCertificateList {
+	s.OwnerUserId = &v
 	return s
 }
 

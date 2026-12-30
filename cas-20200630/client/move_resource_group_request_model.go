@@ -26,7 +26,7 @@ type MoveResourceGroupRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the destination resource group.
+	// The ID of the resource group.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type MoveResourceGroupRequest struct {
 	//
 	// rg-acfmykgxu5d46ey
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The ID of the resource to move.
+	// The ID of the resource whose resource group is to be changed.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type MoveResourceGroupRequest struct {
 	//
 	// cas-cn-4591d3xa****
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The type of the resource. Set the value to **instance**.
+	// The resource type. Valid values: **instance**.
 	//
 	// This parameter is required.
 	//

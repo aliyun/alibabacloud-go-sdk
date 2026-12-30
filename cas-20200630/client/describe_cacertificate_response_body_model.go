@@ -20,7 +20,7 @@ type iDescribeCACertificateResponseBody interface {
 type DescribeCACertificateResponseBody struct {
 	// The details of the CA certificate.
 	Certificate *DescribeCACertificateResponseBodyCertificate `json:"Certificate,omitempty" xml:"Certificate,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -91,7 +91,7 @@ type DescribeCACertificateResponseBodyCertificate struct {
 	//
 	// - **ECC**: ECC algorithm.
 	//
-	// - **SM2**: SM2 (Chinese national cryptographic) algorithm.
+	// - **SM2**: SM2 algorithm.
 	//
 	// example:
 	//
@@ -119,19 +119,19 @@ type DescribeCACertificateResponseBodyCertificate struct {
 	//
 	// -----END CERTIFICATE-----
 	CaCertChain *string `json:"CaCertChain,omitempty" xml:"CaCertChain,omitempty"`
-	// The number of certificates issued by the private CA instance.
+	// The number of certificates that have been issued by the private CA instance.
 	//
 	// example:
 	//
 	// 10
 	CertIssuedCount *int64 `json:"CertIssuedCount,omitempty" xml:"CertIssuedCount,omitempty"`
-	// The maximum validity period for certificates issued by the CA, specified by certMaxTime. Unit: days.
+	// The maximum validity period of an issued certificate, which is specified by the certMaxTime parameter of the CA. Unit: days.
 	//
 	// example:
 	//
 	// 30
 	CertMaxTime *int32 `json:"CertMaxTime,omitempty" xml:"CertMaxTime,omitempty"`
-	// The number of remaining certificate quotas available for allocation.
+	// The number of remaining certificate quotas that can be allocated.
 	//
 	// example:
 	//
@@ -147,13 +147,13 @@ type DescribeCACertificateResponseBodyCertificate struct {
 	//
 	// - **ROOT**: root CA certificate.
 	//
-	// - **SUB_ROOT**: sub-CA certificate.
+	// - **SUB_ROOT**: subordinate CA certificate.
 	//
 	// example:
 	//
 	// SUB_ROOT
 	CertificateType *string `json:"CertificateType,omitempty" xml:"CertificateType,omitempty"`
-	// The identifier of the hardware security module (HSM) cluster. (The CA is enabled by using an HSM.)
+	// The identifier of the hardware security module (HSM) cluster. This parameter is returned when the CA is enabled by using an HSM.
 	//
 	// example:
 	//
@@ -167,31 +167,31 @@ type DescribeCACertificateResponseBodyCertificate struct {
 	CommonName *string `json:"CommonName,omitempty" xml:"CommonName,omitempty"`
 	// The country code of the organization associated with the CA certificate.
 	//
-	// For more information about country codes, see the **International codes*	- section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
+	// For more information about country codes, see the **Country codes*	- section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
 	//
 	// example:
 	//
 	// CN
 	CountryCode *string `json:"CountryCode,omitempty" xml:"CountryCode,omitempty"`
-	// The CRL validity period, ranging from 1 to 365 days.
+	// The validity period of the CRL. Valid values: 1 to 365. Unit: days.
 	//
 	// example:
 	//
 	// 90
 	CrlDay *int32 `json:"CrlDay,omitempty" xml:"CrlDay,omitempty"`
-	// The certificate revocation list (CRL) status (enabling status).
+	// The status of the certificate revocation list (CRL).
 	//
 	// example:
 	//
 	// ACTIVE
 	CrlStatus *string `json:"CrlStatus,omitempty" xml:"CrlStatus,omitempty"`
-	// The CRL URL.
+	// The URL of the CRL.
 	//
 	// example:
 	//
 	// https://crl-cn-publish.oss-cn-hangzhou.aliyuncs.com/pca/crl/1925647866611395/1ed40789-483f-6023-b6b8-29ddd3bb0a9a.crl
 	CrlUrl *string `json:"CrlUrl,omitempty" xml:"CrlUrl,omitempty"`
-	// The algorithm with key length.
+	// The algorithm that includes the key length.
 	//
 	// example:
 	//
@@ -203,7 +203,7 @@ type DescribeCACertificateResponseBodyCertificate struct {
 	//
 	// 160ae6bb538d538c70c01f81dcf2****
 	Identifier *string `json:"Identifier,omitempty" xml:"Identifier,omitempty"`
-	// The issuing CA authority. Valid values:
+	// The authority that issued the CA. Valid values:
 	//
 	// - local: private certificate.
 	//
@@ -215,7 +215,7 @@ type DescribeCACertificateResponseBodyCertificate struct {
 	//
 	// local
 	IssuerType *string `json:"IssuerType,omitempty" xml:"IssuerType,omitempty"`
-	// The key index position in the HSM. (The CA is enabled by using an HSM.)
+	// The index of the HSM key. This parameter is returned when the CA is enabled by using an HSM.
 	//
 	// example:
 	//
@@ -227,7 +227,7 @@ type DescribeCACertificateResponseBodyCertificate struct {
 	//
 	// 2048
 	KeySize *int32 `json:"KeySize,omitempty" xml:"KeySize,omitempty"`
-	// The city where the organization associated with the CA certificate is located.
+	// The name of the city where the organization associated with the CA certificate is located.
 	//
 	// example:
 	//
@@ -251,9 +251,15 @@ type DescribeCACertificateResponseBodyCertificate struct {
 	//
 	// Security
 	OrganizationUnit *string `json:"OrganizationUnit,omitempty" xml:"OrganizationUnit,omitempty"`
-	// The unique identifier of the root CA certificate that issued this CA certificate.
+	// The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
 	//
-	// > This parameter is returned only when **CertificateType*	- is **SUB_ROOT*	- (sub-CA certificate).
+	// example:
+	//
+	// 1234567890123456
+	OwnerUserId *int64 `json:"OwnerUserId,omitempty" xml:"OwnerUserId,omitempty"`
+	// The unique identifier of the root CA certificate that issued the CA certificate.
+	//
+	// > This parameter is returned only when **CertificateType*	- is set to **SUB_ROOT**, which indicates a subordinate CA certificate.
 	//
 	// example:
 	//
@@ -265,11 +271,11 @@ type DescribeCACertificateResponseBodyCertificate struct {
 	//
 	// rg-aek2pxd7ekpoo2y
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// **[Deprecated]*	- This parameter is deprecated.
+	// The subject alternative names (SANs) of the certificate.
 	//
 	// example:
 	//
-	// 1
+	// test.com
 	Sans *string `json:"Sans,omitempty" xml:"Sans,omitempty"`
 	// The serial number of the CA certificate.
 	//
@@ -289,9 +295,9 @@ type DescribeCACertificateResponseBodyCertificate struct {
 	//
 	// SHA256WITHRSA
 	SignAlgorithm *string `json:"SignAlgorithm,omitempty" xml:"SignAlgorithm,omitempty"`
-	// <props="china">The province, municipality, or autonomous region where the organization associated with the CA certificate is located.
+	// <props="china">The name of the province, municipality, or autonomous region where the organization associated with the CA certificate is located.
 	//
-	// <props="intl">The province or state where the organization associated with the CA certificate is located.
+	// <props="intl">The name of the province or state where the organization associated with the CA certificate is located.
 	//
 	// example:
 	//
@@ -299,29 +305,29 @@ type DescribeCACertificateResponseBodyCertificate struct {
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
 	// The status of the CA certificate. Valid values:
 	//
-	// - **ISSUE**: issued.
+	// - **ISSUE**: The certificate is issued.
 	//
-	// - **REVOKE**: revoked.
+	// - **REVOKE**: The certificate is revoked.
 	//
 	// example:
 	//
 	// ISSUE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The subject attributes of the CA certificate, which include the following information:
+	// The subject attributes of the CA certificate. The attributes include the following information:
 	//
-	// - **C**: The country code of the organization.
+	// - **C**: the country code of the organization.
 	//
-	// - **O**: The name of the organization.
+	// - **O**: the name of the organization.
 	//
-	// - **OU**: The department of the organization.
+	// - **OU**: the department in the organization.
 	//
-	// - **L**: The city where the organization is located.
+	// - **L**: the city where the organization is located.
 	//
-	// <props="china">- **ST**: The province, municipality, or autonomous region where the organization is located.
+	// <props="china">- **ST**: the province, municipality, or autonomous region where the organization is located.
 	//
-	// <props="intl">- **ST**: The province or state where the organization is located.
+	// <props="intl">- **ST**: the province or state where the organization is located.
 	//
-	// - **CN**: The common name or abbreviation of the organization.
+	// - **CN**: the common name or abbreviation of the organization.
 	//
 	// example:
 	//
@@ -445,6 +451,10 @@ func (s *DescribeCACertificateResponseBodyCertificate) GetOrganization() *string
 
 func (s *DescribeCACertificateResponseBodyCertificate) GetOrganizationUnit() *string {
 	return s.OrganizationUnit
+}
+
+func (s *DescribeCACertificateResponseBodyCertificate) GetOwnerUserId() *int64 {
+	return s.OwnerUserId
 }
 
 func (s *DescribeCACertificateResponseBodyCertificate) GetParentIdentifier() *string {
@@ -615,6 +625,11 @@ func (s *DescribeCACertificateResponseBodyCertificate) SetOrganizationUnit(v str
 	return s
 }
 
+func (s *DescribeCACertificateResponseBodyCertificate) SetOwnerUserId(v int64) *DescribeCACertificateResponseBodyCertificate {
+	s.OwnerUserId = &v
+	return s
+}
+
 func (s *DescribeCACertificateResponseBodyCertificate) SetParentIdentifier(v string) *DescribeCACertificateResponseBodyCertificate {
 	s.ParentIdentifier = &v
 	return s
@@ -695,7 +710,7 @@ type DescribeCACertificateResponseBodyCertificateTags struct {
 	//
 	// Usage status
 	TagKey *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
-	// The tag value.
+	// The tag.
 	//
 	// example:
 	//

@@ -36,13 +36,13 @@ type ListAllEndEntityInstanceResponseBody struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The list of instances.
 	List []map[string]interface{} `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// The maximum number of entries returned in this call.
+	// The maximum number of entries to return in this request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that you can use to retrieve the next page of results. If this parameter is empty, all results have been returned.
+	// The token used to start the next query. If NextToken is empty, no more results are available.
 	//
 	// example:
 	//
@@ -54,13 +54,13 @@ type ListAllEndEntityInstanceResponseBody struct {
 	//
 	// 1
 	PageCount *int32 `json:"PageCount,omitempty" xml:"PageCount,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 443C05A8-6C16-52B5-BB97-5D8798F7A49A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The maximum number of entries displayed on each page of a paged query.
+	// The maximum number of entries to return on each page during a paged query.
 	//
 	// example:
 	//

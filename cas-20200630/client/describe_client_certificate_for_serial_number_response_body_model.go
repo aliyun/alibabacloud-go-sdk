@@ -18,7 +18,7 @@ type iDescribeClientCertificateForSerialNumberResponseBody interface {
 type DescribeClientCertificateForSerialNumberResponseBody struct {
 	// The details of the client certificates or server certificates.
 	CertificateList []*DescribeClientCertificateForSerialNumberResponseBodyCertificateList `json:"CertificateList,omitempty" xml:"CertificateList,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -66,13 +66,13 @@ func (s *DescribeClientCertificateForSerialNumberResponseBody) Validate() error 
 }
 
 type DescribeClientCertificateForSerialNumberResponseBodyCertificateList struct {
-	// The expiration date of the certificate. The format is YYYY-MM-DD.
+	// The time when the certificate expires. Format: YYYY-MM-DD.
 	//
 	// example:
 	//
 	// 2022-08-23T16:15Z
 	AfterDate *string `json:"AfterDate,omitempty" xml:"AfterDate,omitempty"`
-	// The encryption algorithm type of the certificate. Valid values:
+	// The type of the encryption algorithm used for the certificate. Valid values:
 	//
 	// - **RSA**: RSA algorithm.
 	//
@@ -84,7 +84,7 @@ type DescribeClientCertificateForSerialNumberResponseBodyCertificateList struct 
 	//
 	// RSA
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The issuance date of the certificate. The format is YYYY-MM-DD.
+	// The time when the certificate was issued. Format: YYYY-MM-DD.
 	//
 	// example:
 	//
@@ -102,9 +102,9 @@ type DescribeClientCertificateForSerialNumberResponseBodyCertificateList struct 
 	//
 	// aliyun.com
 	CommonName *string `json:"CommonName,omitempty" xml:"CommonName,omitempty"`
-	// The code of the country where the organization associated with the subordinate CA certificate that issued this certificate is located.
+	// The code of the country where the organization that is associated with the subordinate CA certificate that issued the certificate is located.
 	//
-	// For more information about country codes, see the **International codes*	- section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
+	// For more information about country codes, see the **Country codes*	- section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
 	//
 	// example:
 	//
@@ -122,7 +122,7 @@ type DescribeClientCertificateForSerialNumberResponseBodyCertificateList struct 
 	//
 	// 4096
 	KeySize *int32 `json:"KeySize,omitempty" xml:"KeySize,omitempty"`
-	// The name of the city where the organization associated with the subordinate CA certificate that issued this certificate is located.
+	// The name of the city where the organization that is associated with the subordinate CA certificate that issued the certificate is located.
 	//
 	// example:
 	//
@@ -134,39 +134,41 @@ type DescribeClientCertificateForSerialNumberResponseBodyCertificateList struct 
 	//
 	// d3b95700998e47afc4d95f886579****
 	Md5 *string `json:"Md5,omitempty" xml:"Md5,omitempty"`
-	// The name of the organization associated with the subordinate CA certificate that issued this certificate.
+	// The name of the organization that is associated with the subordinate CA certificate that issued the certificate.
 	//
 	// example:
 	//
-	// Alibaba Cloud Computing Co., Ltd
+	// Alibaba Cloud Computing Ltd
 	Organization *string `json:"Organization,omitempty" xml:"Organization,omitempty"`
-	// The name of the department in the organization associated with the subordinate CA certificate that issued this certificate.
+	// The name of the department under the organization that is associated with the subordinate CA certificate that issued the certificate.
 	//
 	// example:
 	//
 	// Security
 	OrganizationUnit *string `json:"OrganizationUnit,omitempty" xml:"OrganizationUnit,omitempty"`
-	// If this parameter is not empty, the client certificate is issued by Alibaba Cloud.
+	// If this parameter is not empty, it indicates that the client certificate is issued by Alibaba Cloud.
 	//
 	// example:
 	//
 	// 1a83bcbb89e562885e40aa0108f5****
 	ParentIdentifier *string `json:"ParentIdentifier,omitempty" xml:"ParentIdentifier,omitempty"`
-	// The Subject Alternative Name (SAN) extension of the certificate, which indicates other domain names or IP addresses associated with the certificate.
+	// The Subject Alternative Name (SAN) extension attribute of the certificate, which indicates other domain names and IP addresses that are associated with the certificate.
 	//
-	// This parameter is represented as a string converted from a JSON array. Each element in the JSON array is a structure that corresponds to a SAN extension. Each SAN extension structure contains the following parameters:
+	// The value of this parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension.
 	//
-	// - **Type**: An Integer value that indicates the type of the extension. Valid values:
+	// Each SAN extension struct includes the following parameters:
 	//
-	// 	- **1**: an email address.
+	// - **Type**: the type of the extension. This parameter is of the INTEGER type. Valid values:
 	//
-	// 	- **2**: a domain name.
+	// 	- **1**: email address.
 	//
-	// 	- **6**: a Uniform Resource Identifier (URI).
+	// 	- **2**: domain name.
 	//
-	// 	- **7**: an IP address.
+	// 	- **6**: Uniform Resource Identifier (URI).
 	//
-	// - **Value**: A String value that indicates the content of the extension.
+	// 	- **7**: IP address.
+	//
+	// - **Value**: the content of the extension. This parameter is of the STRING type.
 	//
 	// example:
 	//
@@ -190,9 +192,9 @@ type DescribeClientCertificateForSerialNumberResponseBodyCertificateList struct 
 	//
 	// SHA256WITHRSA
 	SignAlgorithm *string `json:"SignAlgorithm,omitempty" xml:"SignAlgorithm,omitempty"`
-	// <props="china">The name of the province, municipality, or autonomous region where the organization associated with the subordinate CA certificate that issued this certificate is located.
+	// <props="china">The name of the province, municipality, or autonomous region where the organization that is associated with the subordinate CA certificate that issued the certificate is located.
 	//
-	// <props="intl">The name of the province or state where the organization associated with the subordinate CA certificate that issued this certificate is located.
+	// <props="intl">The name of the province or state where the organization that is associated with the subordinate CA certificate that issued the certificate is located.
 	//
 	// example:
 	//
@@ -200,33 +202,33 @@ type DescribeClientCertificateForSerialNumberResponseBodyCertificateList struct 
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
 	// The status of the certificate. Valid values:
 	//
-	// - **ISSUE**: issued.
+	// - **ISSUE**: The certificate is issued.
 	//
-	// - **REVOKE**: revoked.
+	// - **REVOKE**: The certificate is revoked.
 	//
 	// example:
 	//
 	// ISSUE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The distinguished name (DN) attribute of the certificate, which indicates the subject of the certificate. The DN contains the following information:
+	// The distinguished name (DN) attribute of the certificate, which indicates the subject of the certificate. The attribute includes the following information:
 	//
-	// - **C**: The country.
+	// - **C**: the country.
 	//
-	// - **O**: The organization.
+	// - **O**: the organization.
 	//
-	// - **OU**: The department.
+	// - **OU**: the organizational unit.
 	//
-	// - **L**: The city.
+	// - **L**: the locality.
 	//
-	// <props="china">- **ST**: The province, municipality, or autonomous region.
+	// <props="china">- **ST**: the province, municipality, or autonomous region.
 	//
-	// <props="intl">- **ST**: The province or state.
+	// <props="intl">- **ST**: the province or state.
 	//
-	// - **CN**: The common name.
+	// - **CN**: the common name.
 	//
 	// example:
 	//
-	// C=CN,O=Alibaba Cloud Computing Co., Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun
+	// C=CN,O=Alibaba Cloud Computing Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun
 	SubjectDN *string `json:"SubjectDN,omitempty" xml:"SubjectDN,omitempty"`
 	// The content of the certificate.
 	//

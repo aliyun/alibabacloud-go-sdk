@@ -24,7 +24,7 @@ type AssignCertificateCountResponseBody struct {
 	//
 	// 2
 	CertCount *int32 `json:"CertCount,omitempty" xml:"CertCount,omitempty"`
-	// The number of free certificates in the current year.
+	// The number of free certificates for the current year. **[Deprecated]**
 	//
 	// example:
 	//

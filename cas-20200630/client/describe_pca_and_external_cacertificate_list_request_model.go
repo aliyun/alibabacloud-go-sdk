@@ -32,13 +32,13 @@ type DescribePcaAndExternalCACertificateListRequest struct {
 	//
 	// aaa,bbb
 	Identifiers *string `json:"Identifiers,omitempty" xml:"Identifiers,omitempty"`
-	// The search keyword. Fuzzy search by name, domain name, or SANs is supported.
+	// The query keyword. Fuzzy search is supported by name, domain name, and SANs.
 	//
 	// example:
 	//
 	// test_name
 	KeyWord *string `json:"KeyWord,omitempty" xml:"KeyWord,omitempty"`
-	// The number of records to display per page. Default value: 50.
+	// Specifies the number of records to display on each page. Default value: 50.
 	//
 	// example:
 	//

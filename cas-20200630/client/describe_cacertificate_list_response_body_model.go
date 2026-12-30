@@ -24,9 +24,9 @@ type iDescribeCACertificateListResponseBody interface {
 }
 
 type DescribeCACertificateListResponseBody struct {
-	// The list of CA certificate details.
+	// The details of the CA certificates.
 	CertificateList []*DescribeCACertificateListResponseBodyCertificateList `json:"CertificateList,omitempty" xml:"CertificateList,omitempty" type:"Repeated"`
-	// The page number of the current page.
+	// The page number of the returned page.
 	//
 	// example:
 	//
@@ -44,13 +44,13 @@ type DescribeCACertificateListResponseBody struct {
 	//
 	// 15C66C7B-671A-4297-9187-2C4477247A74
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The number of CA certificates per page.
+	// The number of CA certificates returned per page.
 	//
 	// example:
 	//
 	// 20
 	ShowSize *int32 `json:"ShowSize,omitempty" xml:"ShowSize,omitempty"`
-	// The total number of root CA certificates and subordinate CA certificates.
+	// The total number of root and subordinate CA certificates returned.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *DescribeCACertificateListResponseBody) Validate() error {
 }
 
 type DescribeCACertificateListResponseBodyCertificateList struct {
-	// The expiration date of the CA certificate. The value is a UNIX timestamp. Unit: milliseconds.
+	// The expiration date of the CA certificate. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -142,23 +142,23 @@ type DescribeCACertificateListResponseBodyCertificateList struct {
 	AfterDate *int64 `json:"AfterDate,omitempty" xml:"AfterDate,omitempty"`
 	// The encryption algorithm type of the CA certificate. Valid values:
 	//
-	// - **RSA**: RSA algorithm.
+	// - **RSA**: RSA algorithm
 	//
-	// - **ECC**: ECC algorithm.
+	// - **ECC**: ECC algorithm
 	//
-	// - **SM2**: SM2 (Chinese national cryptographic) algorithm.
+	// - **SM2**: SM2 algorithm
 	//
 	// example:
 	//
 	// RSA
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The instance alias.
+	// The alias of the instance.
 	//
 	// example:
 	//
 	// Aliyun_CA
 	Alias *string `json:"Alias,omitempty" xml:"Alias,omitempty"`
-	// The issuance date of the CA certificate. The value is a UNIX timestamp. Unit: milliseconds.
+	// The issuance date of the CA certificate. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -166,9 +166,9 @@ type DescribeCACertificateListResponseBodyCertificateList struct {
 	BeforeDate *int64 `json:"BeforeDate,omitempty" xml:"BeforeDate,omitempty"`
 	// The type of the CA certificate. Valid values:
 	//
-	// - **ROOT**: root CA certificate.
+	// - **ROOT**: root CA certificate
 	//
-	// - **SUB_ROOT**: subordinate CA certificate.
+	// - **SUB_ROOT**: subordinate CA certificate
 	//
 	// example:
 	//
@@ -182,17 +182,17 @@ type DescribeCACertificateListResponseBodyCertificateList struct {
 	CommonName *string `json:"CommonName,omitempty" xml:"CommonName,omitempty"`
 	// The country code of the organization associated with the CA certificate.
 	//
-	// For more information about country codes, see the **International codes*	- section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
+	// For more information about country codes, see the **Country codes*	- section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
 	//
 	// example:
 	//
 	// CN
 	CountryCode *string `json:"CountryCode,omitempty" xml:"CountryCode,omitempty"`
-	// Indicates whether the instance is a complimentary instance. Valid values:
+	// Specifies whether the instance is a free instance. Valid values:
 	//
-	// - 0: No.
+	// - 0: no
 	//
-	// - 1: Yes.
+	// - 1: yes
 	//
 	// example:
 	//
@@ -226,17 +226,23 @@ type DescribeCACertificateListResponseBodyCertificateList struct {
 	//
 	// example:
 	//
-	// 阿里云计算有限公司
+	// Alibaba Cloud Computing Ltd
 	Organization *string `json:"Organization,omitempty" xml:"Organization,omitempty"`
-	// The name of the department within the organization associated with the CA certificate.
+	// The name of the department under the organization associated with the CA certificate.
 	//
 	// example:
 	//
 	// Security
 	OrganizationUnit *string `json:"OrganizationUnit,omitempty" xml:"OrganizationUnit,omitempty"`
-	// The unique identifier of the root CA certificate that issued this CA certificate.
+	// The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
 	//
-	// > This parameter is returned only when **CertificateType*	- is **SUB_ROOT*	- (subordinate CA certificate).
+	// example:
+	//
+	// 1234567890123456
+	OwnerUserId *int64 `json:"OwnerUserId,omitempty" xml:"OwnerUserId,omitempty"`
+	// The unique identifier of the root CA certificate that issued the CA certificate.
+	//
+	// > This parameter is returned only when **CertificateType*	- is set to **SUB_ROOT**, which indicates a subordinate CA certificate.
 	//
 	// example:
 	//
@@ -248,7 +254,7 @@ type DescribeCACertificateListResponseBodyCertificateList struct {
 	//
 	// rg-acfmzjwrhehpavi
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The Subject Alternative Names (SANs) of the certificate.
+	// The subject alternative names (SANs) of the certificate.
 	//
 	// example:
 	//
@@ -282,35 +288,35 @@ type DescribeCACertificateListResponseBodyCertificateList struct {
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
 	// The status of the CA certificate. Valid values:
 	//
-	// - **ISSUE**: The certificate is issued normally.
+	// - **ISSUE**: The certificate is normally issued.
 	//
-	// - **REVOKE**: The certificate has been revoked.
+	// - **REVOKE**: The certificate is revoked.
 	//
 	// example:
 	//
 	// ISSUE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The Distinguished Name (DN) attribute of the CA certificate, which represents the subject of the certificate. It contains the following information:
+	// The distinguished name (DN) attribute of the CA certificate, which indicates the subject of the certificate. The attribute includes the following information:
 	//
-	// - **C**: The country code of the organization.
+	// - **C**: the country code of the organization.
 	//
-	// - **O**: The name of the organization.
+	// - **O**: the name of the organization.
 	//
-	// - **OU**: The department within the organization.
+	// - **OU**: the department under the organization.
 	//
-	// - **L**: The city where the organization is located.
+	// - **L**: the city where the organization is located.
 	//
-	// - **CN**: The common name or abbreviation of the organization.
+	// - **CN**: the common name or abbreviation of the organization.
 	//
 	// example:
 	//
-	// C=CN,O=阿里云计算有限公司,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun
+	// C=CN,O=Alibaba Cloud Computing Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun
 	SubjectDN *string `json:"SubjectDN,omitempty" xml:"SubjectDN,omitempty"`
-	// Indicates whether the instance is a trial instance. Valid values:
+	// Specifies whether the instance is a trial instance. Valid values:
 	//
-	// - 0: No.
+	// - 0: no
 	//
-	// - 1: Yes.
+	// - 1: yes
 	//
 	// example:
 	//
@@ -392,6 +398,10 @@ func (s *DescribeCACertificateListResponseBodyCertificateList) GetOrganization()
 
 func (s *DescribeCACertificateListResponseBodyCertificateList) GetOrganizationUnit() *string {
 	return s.OrganizationUnit
+}
+
+func (s *DescribeCACertificateListResponseBodyCertificateList) GetOwnerUserId() *int64 {
+	return s.OwnerUserId
 }
 
 func (s *DescribeCACertificateListResponseBodyCertificateList) GetParentIdentifier() *string {
@@ -509,6 +519,11 @@ func (s *DescribeCACertificateListResponseBodyCertificateList) SetOrganization(v
 
 func (s *DescribeCACertificateListResponseBodyCertificateList) SetOrganizationUnit(v string) *DescribeCACertificateListResponseBodyCertificateList {
 	s.OrganizationUnit = &v
+	return s
+}
+
+func (s *DescribeCACertificateListResponseBodyCertificateList) SetOwnerUserId(v int64) *DescribeCACertificateListResponseBodyCertificateList {
+	s.OwnerUserId = &v
 	return s
 }
 

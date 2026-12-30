@@ -30,11 +30,11 @@ type iDescribeCACertificateListRequest interface {
 type DescribeCACertificateListRequest struct {
 	// The current status of the CA. Valid values:
 	//
-	// - issue: enabled.
+	// - issue: enabled
 	//
-	// - forbidden: disabled.
+	// - forbidden: disabled
 	//
-	// - revoke: revoked.
+	// - revoke: revoked
 	//
 	// example:
 	//
@@ -42,17 +42,17 @@ type DescribeCACertificateListRequest struct {
 	CaStatus *string `json:"CaStatus,omitempty" xml:"CaStatus,omitempty"`
 	// The type of the CA. Valid values:
 	//
-	// - root: root CA.
+	// - root: root CA
 	//
-	// - subRoot: subordinate CA.
+	// - subRoot: subordinate CA
 	//
-	// - externalCa: externally imported CA.
+	// - externalCa: externally imported CA
 	//
 	// example:
 	//
 	// subRoot
 	CertType *string `json:"CertType,omitempty" xml:"CertType,omitempty"`
-	// The page number of the current page in a paging query. Settings: specify the desired page number. Default value: **1**.
+	// The page number of the current page. Default value: **1**.
 	//
 	// example:
 	//
@@ -60,39 +60,39 @@ type DescribeCACertificateListRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The unique identifier of the CA certificate.
 	//
-	// > You can call [DescribeCACertificateList](https://help.aliyun.com/document_detail/328095.html) to query the unique identifiers of all CA certificates.
+	// > You can call the [DescribeCACertificateList](https://help.aliyun.com/document_detail/328095.html) operation to query the unique identifiers of all CA certificates.
 	//
 	// example:
 	//
 	// 1ee47e24-c51b-67cc-aa6b-1f7561cf9d9a
 	Identifier *string `json:"Identifier,omitempty" xml:"Identifier,omitempty"`
-	// The issuing authority of the CA. Valid values:
+	// The issuer of the CA. Valid values:
 	//
-	// - local: private certificate.
+	// - local: private certificate
 	//
-	// - iTrusChina: compliance CA.
+	// - iTrusChina: compliant CA
 	//
-	// - external: externally imported.
+	// - external: externally imported
 	//
 	// example:
 	//
 	// local
 	IssuerType *string `json:"IssuerType,omitempty" xml:"IssuerType,omitempty"`
-	// The resource group ID. You can obtain this ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
+	// The ID of the resource group. You can obtain the ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
 	//
 	// example:
 	//
 	// rg-ae******4wia
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The number of CA certificates per page in a paging query. Settings: specify the desired number of entries per page. Default value: **20**.
+	// The number of CA certificates to return on each page. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	ShowSize *int32 `json:"ShowSize,omitempty" xml:"ShowSize,omitempty"`
-	// The time-based validity status of the CA. Valid values:
+	// The validity status of the CA. Valid values:
 	//
-	// - valid: The CA is within its validity period.
+	// - valid: The CA is within the validity period.
 	//
 	// - notValid: The CA has expired.
 	//

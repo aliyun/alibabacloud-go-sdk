@@ -16,9 +16,9 @@ type iUpdatePcaCertificateResponseBody interface {
 }
 
 type UpdatePcaCertificateResponseBody struct {
-	// The error details of the authorization.
+	// The authentication error details.
 	AccessDeniedDetail *UpdatePcaCertificateResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
@@ -62,49 +62,53 @@ func (s *UpdatePcaCertificateResponseBody) Validate() error {
 }
 
 type UpdatePcaCertificateResponseBodyAccessDeniedDetail struct {
-	// The unauthorized operation that you attempted to perform.
+	// The unauthorized action that is attempted.
 	//
 	// example:
 	//
 	// yundun-cert:XXX
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The identity that is used for authorization in the request. Valid values:
+	// The identity used for authentication in the request. Valid values:
 	//
-	// - RAM user: UID of the RAM user
+	// - RAM user: the UID of the RAM user
 	//
 	// - RAM role: RoleName:RoleSessionName
 	//
-	// - Federated user: ProviderType/ProviderName
+	// - Federated: ProviderType/ProviderName
 	//
 	// example:
 	//
 	// RoleSessionName
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The ID of the Alibaba Cloud account to which the authorized principal belongs.
+	// AuthPrincipalOwnerId
 	//
 	// example:
 	//
 	// 186XXX
 	AuthPrincipalOwnerId *string `json:"AuthPrincipalOwnerId,omitempty" xml:"AuthPrincipalOwnerId,omitempty"`
-	// The type of the identity.
+	// The identity type.
 	//
 	// example:
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The complete diagnostic information that is encrypted.
+	// The encoded complete diagnostic message.
 	//
 	// example:
 	//
 	// AQEAAAAAaEjlETkzRkQ5QjVELTI3NTEtM0I2Ni1BM0E1LThBQUYzMkJBNEJCQg==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The reason why the authorization failed. Valid values: ExplicitDeny: The authorization is explicitly denied. ImplicitDeny: The authorization is implicitly denied.
+	// The cause of the authentication failure. Valid values:
+	//
+	// - ExplicitDeny: explicit denial
+	//
+	// - ImplicitDeny: implicit denial
 	//
 	// example:
 	//
 	// ImplicitDeny
 	NoPermissionType *string `json:"NoPermissionType,omitempty" xml:"NoPermissionType,omitempty"`
-	// The type of the policy.
+	// The policy type.
 	//
 	// example:
 	//

@@ -64,7 +64,7 @@ type CreateExternalCACertificateResponseBody struct {
 	//
 	// 1ed4068c-6f1b-6deb-8e32-3f8439a851cb
 	Identifier *string `json:"Identifier,omitempty" xml:"Identifier,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

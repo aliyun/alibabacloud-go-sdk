@@ -24,7 +24,7 @@ type iListRevokeCertificateResponseBody interface {
 }
 
 type ListRevokeCertificateResponseBody struct {
-	// The details of the revoked client or server-side certificates.
+	// The details of the revoked client certificates or server certificates.
 	CertificateList []*ListRevokeCertificateResponseBodyCertificateList `json:"CertificateList,omitempty" xml:"CertificateList,omitempty" type:"Repeated"`
 	// The page number of the current page.
 	//
@@ -32,7 +32,7 @@ type ListRevokeCertificateResponseBody struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The total number of pages returned.
+	// The total number of pages.
 	//
 	// example:
 	//
@@ -44,13 +44,13 @@ type ListRevokeCertificateResponseBody struct {
 	//
 	// 15C66C7B-671A-4297-9187-2C4477247A74
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The number of revoked certificates on each page.
+	// The number of revoked certificates returned on each page.
 	//
 	// example:
 	//
 	// 20
 	ShowSize *int32 `json:"ShowSize,omitempty" xml:"ShowSize,omitempty"`
-	// The total number of revoked client and server-side certificates.
+	// The total number of revoked client certificates and server certificates.
 	//
 	// example:
 	//
@@ -140,19 +140,19 @@ type ListRevokeCertificateResponseBodyCertificateList struct {
 	//
 	// 2021-12-31T00:00Z
 	AfterDate *string `json:"AfterDate,omitempty" xml:"AfterDate,omitempty"`
-	// The type of the encryption algorithm of the certificate. Valid values:
+	// The encryption algorithm type of the certificate. Valid values:
 	//
-	// - **RSA**: the RSA algorithm.
+	// - **RSA**: RSA algorithm.
 	//
-	// - **ECC**: the ECC algorithm.
+	// - **ECC**: ECC algorithm.
 	//
-	// - **SM2**: the SM2 algorithm.
+	// - **SM2**: SM2 algorithm.
 	//
 	// example:
 	//
 	// RSA
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The date when the certificate was issued. The format is `yyyy-MM-ddT00:00Z`. For example, `2021-01-01T00:00Z` indicates January 1, 2021.
+	// The issuance date of the certificate. The format is `yyyy-MM-ddT00:00Z`. For example, `2021-01-01T00:00Z` indicates January 1, 2021.
 	//
 	// example:
 	//
@@ -170,15 +170,15 @@ type ListRevokeCertificateResponseBodyCertificateList struct {
 	//
 	// aliyundoc.com
 	CommonName *string `json:"CommonName,omitempty" xml:"CommonName,omitempty"`
-	// The country code of the organization that is associated with the subordinate CA certificate that issued the certificate.
+	// The code of the country where the organization associated with the subordinate CA certificate that issued the certificate is located.
 	//
-	// For more information about country codes, see the "Country codes" section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
+	// For more information about country codes, see the **Country code*	- section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
 	//
 	// example:
 	//
 	// CN
 	CountryCode *string `json:"CountryCode,omitempty" xml:"CountryCode,omitempty"`
-	// The custom identifier. This is a unique key.
+	// The custom user identifier, which is a unique key.
 	//
 	// example:
 	//
@@ -196,7 +196,7 @@ type ListRevokeCertificateResponseBodyCertificateList struct {
 	//
 	// 4096
 	KeySize *int32 `json:"KeySize,omitempty" xml:"KeySize,omitempty"`
-	// The name of the city where the organization of the subordinate CA certificate that issued the certificate is located.
+	// The name of the city where the organization associated with the subordinate CA certificate that issued the certificate is located.
 	//
 	// example:
 	//
@@ -208,13 +208,13 @@ type ListRevokeCertificateResponseBodyCertificateList struct {
 	//
 	// 05e148d8d3ecc9976d9ecd2b2f25****
 	Md5 *string `json:"Md5,omitempty" xml:"Md5,omitempty"`
-	// The name of the organization that is associated with the subordinate CA certificate that issued the certificate.
+	// The name of the organization associated with the subordinate CA certificate that issued the certificate.
 	//
 	// example:
 	//
-	// 阿里云计算有限公司
+	// Alibaba Cloud Computing Co., Ltd
 	Organization *string `json:"Organization,omitempty" xml:"Organization,omitempty"`
-	// The name of the department of the organization that is associated with the subordinate CA certificate that issued the certificate.
+	// The name of the department in the organization associated with the subordinate CA certificate that issued the certificate.
 	//
 	// example:
 	//
@@ -232,21 +232,21 @@ type ListRevokeCertificateResponseBodyCertificateList struct {
 	//
 	// 2021-09-01T00:00Z
 	RevokeDate *string `json:"RevokeDate,omitempty" xml:"RevokeDate,omitempty"`
-	// The Subject Alternative Name (SAN) extension of the certificate.
+	// The Subject Alternative Name (SAN) extension attribute of the certificate.
 	//
-	// This parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension. Each SAN extension struct contains the following parameters:
+	// This parameter is represented by a string converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension. Each SAN extension struct includes the following parameters:
 	//
-	// - **Type**: The type of the extension. This parameter is of the integer type. Valid values:
+	// - **Type**: The type of the extension. This parameter is of the Integer type. Valid values:
 	//
-	//   - **1**: an email address.
+	// 	- **1**: Email address.
 	//
-	//   - **2**: a domain name.
+	// 	- **2**: Domain name.
 	//
-	//   - **6**: a Uniform Resource Identifier (URI).
+	// 	- **6**: Uniform Resource Identifier (URI).
 	//
-	//   - **7**: an IP address.
+	// 	- **7**: IP address.
 	//
-	// - **Value**: The content of the extension. This parameter is of the string type.
+	// - **Value**: The content of the extension. This parameter is of the String type.
 	//
 	// example:
 	//
@@ -270,47 +270,39 @@ type ListRevokeCertificateResponseBodyCertificateList struct {
 	//
 	// SHA256WITHRSA
 	SignAlgorithm *string `json:"SignAlgorithm,omitempty" xml:"SignAlgorithm,omitempty"`
-	// The name of the province or state of the organization that is associated with the subordinate CA certificate that issued the certificate.
+	// <props="china">The name of the province, municipality, or autonomous region where the organization associated with the subordinate CA certificate that issued the certificate is located.
+	//
+	// <props="intl">The name of the province or state where the organization associated with the subordinate CA certificate that issued the certificate is located.
 	//
 	// example:
 	//
 	// Zhejiang
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The status of the certificate.
+	// The status.
 	//
 	// example:
 	//
 	// ISSUE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The Distinguished Name (DN) of the certificate. The DN indicates the user of the certificate and contains the following information:
+	// The Distinguished Name (DN) attribute of the certificate, which indicates the subject of the certificate. The attribute includes the following information:
 	//
-	// - **C**: The country.
+	// - **C**: Country.
 	//
-	// - **O**: The organization.
+	// - **O**: Organization.
 	//
-	// - **OU**: The department.
+	// - **OU**: Organizational unit.
 	//
-	// - **CN**: The common name.
+	// - **L**: Locality.
 	//
-	// <props="china">
+	// <props="china">- **ST**: Province, municipality, or autonomous region.
 	//
-	// - **ST**: The province, municipality, or autonomous region.
+	// <props="intl">- **ST**: Province or state.
 	//
-	//
-	//
-	//
-	// <props="intl">
-	//
-	// - **ST**: The province or state.
-	//
-	//
-	//
-	//
-	// - **CN**: The common name.
+	// - **CN**: Common name.
 	//
 	// example:
 	//
-	// C=CN,O=阿里云计算有限公司,OU=Security,L=ZheJiang,ST=HangZhou,CN=aliyundoc.com
+	// C=CN,O=Alibaba Cloud Computing Co., Ltd.,OU=Security,L=ZheJiang,ST=HangZhou,CN=aliyundoc.com
 	SubjectDN *string `json:"SubjectDN,omitempty" xml:"SubjectDN,omitempty"`
 }
 

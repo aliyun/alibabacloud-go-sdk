@@ -16,7 +16,7 @@ type iListCACertificateLogResponseBody interface {
 }
 
 type ListCACertificateLogResponseBody struct {
-	// A list of operation logs for the CA certificate.
+	// The operation logs of the CA certificate.
 	LogList []*ListCACertificateLogResponseBodyLogList `json:"LogList,omitempty" xml:"LogList,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//
@@ -72,7 +72,7 @@ type ListCACertificateLogResponseBodyLogList struct {
 	//
 	// add sub-root ca
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The time of the operation. This is a UNIX timestamp. Unit: milliseconds.
+	// The time when the operation was performed. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -84,11 +84,11 @@ type ListCACertificateLogResponseBodyLogList struct {
 	//
 	// 160ae6bb538d538c70c01f81dcf2****
 	Identifier *string `json:"Identifier,omitempty" xml:"Identifier,omitempty"`
-	// The type of the operation. Valid values:
+	// The operation type. Valid values:
 	//
-	// - **ADD**: A CA certificate is created.
+	// - **ADD**: Creates a CA certificate.
 	//
-	// - **UPDATE**: The status of the CA certificate is updated.
+	// - **UPDATE**: Modifies the status of a CA certificate.
 	//
 	// example:
 	//

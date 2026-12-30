@@ -16,7 +16,7 @@ type iDescribeCertificatePrivateKeyResponseBody interface {
 }
 
 type DescribeCertificatePrivateKeyResponseBody struct {
-	// The encrypted content of the private key.
+	// The content of the encrypted private key.
 	//
 	// example:
 	//

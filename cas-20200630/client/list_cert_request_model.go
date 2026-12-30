@@ -32,13 +32,13 @@ type iListCertRequest interface {
 }
 
 type ListCertRequest struct {
-	// The host record bound to the certificate, in the YYYY-MM-DD format.
+	// The host record bound to the certificate (YYYY-MM-DD).
 	//
 	// example:
 	//
 	// 2024-05-13
 	AfterDate *string `json:"AfterDate,omitempty" xml:"AfterDate,omitempty"`
-	// The modification time of the certificate, in the YYYY-MM-DD format.
+	// The modification time of the certificate (YYYY-MM-DD).
 	//
 	// example:
 	//
@@ -56,19 +56,23 @@ type ListCertRequest struct {
 	//
 	// 1ef79512-569b-6a4e-9105-9b91473562f7
 	InstanceUuid *string `json:"InstanceUuid,omitempty" xml:"InstanceUuid,omitempty"`
-	// The maximum number of entries to return.
+	// The maximum number of entries to return in this request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. If this parameter is empty, no more results exist.
+	// The token used to start the next query. If NextToken is empty, no more results are available.
 	//
 	// example:
 	//
 	// 1d2db86sca4384811e0b5e8707e68181f
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The identifier of the intermediate CA that issued the certificate. You can call [DescribeCACertificateList](https://help.aliyun.com/document_detail/465957.html) to query the unique identifier of a CA certificate.
+	// The identifier of the intermediate CA that issued the certificate. You can call [DescribeCACertificateList](https://help.aliyun.com/document_detail/465957.html) to query the unique identifier of the CA certificate.
+	//
+	// This parameter is actually required. If it is not provided, the API returns MissingParameter.CaIdentifier (400), where CaIdentifier corresponds to ParentIdentifier.
+	//
+	// You must first call DescribeCACertificateList to obtain the CA identifier and pass it as ParentIdentifier.
 	//
 	// example:
 	//
@@ -80,7 +84,7 @@ type ListCertRequest struct {
 	//
 	// 50
 	ShowSize *int32 `json:"ShowSize,omitempty" xml:"ShowSize,omitempty"`
-	// The certificate status. Valid values:
+	// The status of the certificate. Valid values:
 	//
 	// - ISSUE: Normal.
 	//
@@ -90,13 +94,13 @@ type ListCertRequest struct {
 	//
 	// ISSUE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The certificate type. Valid values:
+	// The type of the certificate. Valid values:
 	//
-	// - SERVER: server certificate.
+	// - SERVER: Server certificate.
 	//
-	// - CLIENT: client certificate.
+	// - CLIENT: Client certificate.
 	//
-	// - END_ENTITY: end-entity certificate.
+	// - END_ENTITY: End-entity certificate.
 	//
 	// example:
 	//

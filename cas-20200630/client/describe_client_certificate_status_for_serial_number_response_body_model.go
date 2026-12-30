@@ -16,9 +16,9 @@ type iDescribeClientCertificateStatusForSerialNumberResponseBody interface {
 }
 
 type DescribeClientCertificateStatusForSerialNumberResponseBody struct {
-	// The certificate status details.
+	// The detailed information about the certificate status.
 	CertificateStatus []*DescribeClientCertificateStatusForSerialNumberResponseBodyCertificateStatus `json:"CertificateStatus,omitempty" xml:"CertificateStatus,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -66,9 +66,9 @@ func (s *DescribeClientCertificateStatusForSerialNumberResponseBody) Validate() 
 }
 
 type DescribeClientCertificateStatusForSerialNumberResponseBodyCertificateStatus struct {
-	// The date when the certificate was revoked. This value is a UNIX timestamp in milliseconds.
+	// The date when the certificate was revoked. The value is a timestamp in milliseconds.
 	//
-	// > This parameter is returned only when **Status*	- is **revoked*	- (indicating that the certificate has been revoked).
+	// > This parameter is returned only when **Status*	- is set to **revoked**, which indicates that the certificate is revoked.
 	//
 	// example:
 	//
@@ -82,9 +82,9 @@ type DescribeClientCertificateStatusForSerialNumberResponseBodyCertificateStatus
 	SerialNumber *string `json:"SerialNumber,omitempty" xml:"SerialNumber,omitempty"`
 	// The current status of the certificate. Valid values:
 	//
-	// - **good**: The certificate has not been revoked.
+	// - **good**: The certificate is not revoked.
 	//
-	// - **revoked**: The certificate has been revoked.
+	// - **revoked**: The certificate is revoked.
 	//
 	// - **unknown**: The server cannot determine the status of the certificate.
 	//

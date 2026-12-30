@@ -50,7 +50,7 @@ type CreateClientCertificateWithCsrResponseBody struct {
 	//
 	// example:
 	//
-	// -----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n
+	// -----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n
 	CertificateChain *string `json:"CertificateChain,omitempty" xml:"CertificateChain,omitempty"`
 	// The unique identifier of the client certificate.
 	//
@@ -74,7 +74,7 @@ type CreateClientCertificateWithCsrResponseBody struct {
 	//
 	// example:
 	//
-	// -----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----
+	// -----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----
 	X509Certificate *string `json:"X509Certificate,omitempty" xml:"X509Certificate,omitempty"`
 }
 

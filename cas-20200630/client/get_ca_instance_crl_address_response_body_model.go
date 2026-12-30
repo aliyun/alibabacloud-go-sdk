@@ -19,6 +19,8 @@ type iGetCaInstanceCrlAddressResponseBody interface {
 	GetHashCode() *string
 	SetNextUpdateTime(v string) *GetCaInstanceCrlAddressResponseBody
 	GetNextUpdateTime() *string
+	SetOwnerUserId(v int64) *GetCaInstanceCrlAddressResponseBody
+	GetOwnerUserId() *int64
 	SetRequestId(v string) *GetCaInstanceCrlAddressResponseBody
 	GetRequestId() *string
 }
@@ -30,7 +32,7 @@ type GetCaInstanceCrlAddressResponseBody struct {
 	//
 	// normal
 	CaInstanceStatus *string `json:"CaInstanceStatus,omitempty" xml:"CaInstanceStatus,omitempty"`
-	// The CA type.
+	// The type of the CA.
 	//
 	// example:
 	//
@@ -42,18 +44,24 @@ type GetCaInstanceCrlAddressResponseBody struct {
 	//
 	// https://crl-cn-publish.oss-cn-hangzhou.aliyuncs.com/pca/crl/35118048/1f0be094-14bd-6caa-bd7f-db45730d510a.crl
 	CrlUrl *string `json:"CrlUrl,omitempty" xml:"CrlUrl,omitempty"`
-	// The hash code used to identify whether new revoked certificates exist in the CRL.
+	// Indicates whether the CRL contains newly revoked certificates.
 	//
 	// example:
 	//
 	// 5481d1b1228fXXX40ee70dc8cd
 	HashCode *string `json:"HashCode,omitempty" xml:"HashCode,omitempty"`
-	// The next update time of the CRL. The value is a UNIX timestamp in milliseconds.
+	// The next update time of the CRL. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1778688000000
 	NextUpdateTime *string `json:"NextUpdateTime,omitempty" xml:"NextUpdateTime,omitempty"`
+	// The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
+	//
+	// example:
+	//
+	// 1234567890123456
+	OwnerUserId *int64 `json:"OwnerUserId,omitempty" xml:"OwnerUserId,omitempty"`
 	// Id of the request
 	//
 	// example:
@@ -90,6 +98,10 @@ func (s *GetCaInstanceCrlAddressResponseBody) GetNextUpdateTime() *string {
 	return s.NextUpdateTime
 }
 
+func (s *GetCaInstanceCrlAddressResponseBody) GetOwnerUserId() *int64 {
+	return s.OwnerUserId
+}
+
 func (s *GetCaInstanceCrlAddressResponseBody) GetRequestId() *string {
 	return s.RequestId
 }
@@ -116,6 +128,11 @@ func (s *GetCaInstanceCrlAddressResponseBody) SetHashCode(v string) *GetCaInstan
 
 func (s *GetCaInstanceCrlAddressResponseBody) SetNextUpdateTime(v string) *GetCaInstanceCrlAddressResponseBody {
 	s.NextUpdateTime = &v
+	return s
+}
+
+func (s *GetCaInstanceCrlAddressResponseBody) SetOwnerUserId(v int64) *GetCaInstanceCrlAddressResponseBody {
+	s.OwnerUserId = &v
 	return s
 }
 

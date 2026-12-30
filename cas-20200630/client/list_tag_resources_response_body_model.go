@@ -16,9 +16,9 @@ type iListTagResourcesResponseBody interface {
 }
 
 type ListTagResourcesResponseBody struct {
-	// The data returned.
+	// The data returned by the API operation.
 	Data *ListTagResourcesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,19 +62,18 @@ func (s *ListTagResourcesResponseBody) Validate() error {
 }
 
 type ListTagResourcesResponseBodyData struct {
-	// The maximum number of entries returned for this call.
+	// The maximum number of entries to return for the current request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used to start the next query. If this parameter is empty, no more results exist.
+	// The token for the next query. An empty value indicates that no more results are available.
 	//
 	// example:
 	//
 	// 24262
-	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The tag resources.
+	NextToken    *string                                       `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	TagResources *ListTagResourcesResponseBodyDataTagResources `json:"TagResources,omitempty" xml:"TagResources,omitempty" type:"Struct"`
 }
 

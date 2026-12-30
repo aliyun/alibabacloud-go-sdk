@@ -34,15 +34,15 @@ type ListCertResponseBody struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The data source ID to which the certificates belong.
+	// The ID of the data source to which the certificate belongs.
 	List []*ListCertResponseBodyList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// The maximum number of entries to return.
+	// The maximum number of entries to return in this request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. If this parameter is empty, no more results exist.
+	// The token used to start the next query. If NextToken is empty, no more results are available.
 	//
 	// example:
 	//
@@ -168,15 +168,15 @@ func (s *ListCertResponseBody) Validate() error {
 }
 
 type ListCertResponseBodyList struct {
-	// The expiration time of the certificate in UTC/GMT.
+	// The expiration time of the certificate (UTC/GMT).
 	//
 	// example:
 	//
 	// Mon Nov 05 16:33:52 CST 2035
 	AfterDate *string `json:"AfterDate,omitempty" xml:"AfterDate,omitempty"`
-	// The service expiration time of the client certificate, in timestamp format. Unit: milliseconds.
+	// The service expiration time of the client certificate. The value is a timestamp. Unit: milliseconds.
 	//
-	// >The **BeforeTime*	- and **AfterTime*	- parameters must both be empty or both be specified.
+	// >**BeforeTime*	- and **AfterTime*	- must be both empty or both specified.
 	//
 	// example:
 	//
@@ -188,33 +188,33 @@ type ListCertResponseBodyList struct {
 	//
 	// RSA
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The name of the issued certificate.
+	// The name set for the issued certificate.
 	//
 	// example:
 	//
 	// test
 	AliasName *string `json:"AliasName,omitempty" xml:"AliasName,omitempty"`
-	// The issuance time of the certificate in UTC/GMT.
+	// The issuance time of the certificate (UTC/GMT).
 	//
 	// example:
 	//
 	// Wed Nov 05 16:33:52 CST 2025
 	BeforeDate *string `json:"BeforeDate,omitempty" xml:"BeforeDate,omitempty"`
-	// The issuance time of the client certificate, in timestamp format. The default value is the time when you call this operation. Unit: milliseconds.
+	// The issuance time of the client certificate. The value is a timestamp. Default value: the time when you call this operation. Unit: milliseconds.
 	//
-	// >The **BeforeTime*	- and **AfterTime*	- parameters must both be empty or both be specified.
+	// >**BeforeTime*	- and **AfterTime*	- must be both empty or both specified.
 	//
 	// example:
 	//
 	// 1728921600000
 	BeforeTime *int64 `json:"BeforeTime,omitempty" xml:"BeforeTime,omitempty"`
-	// The certificate type. Valid values:
+	// The type of the certificate. Valid values:
 	//
-	// - free: free certificate.
+	// - free: Free certificate.
 	//
-	// - cas: China Security certificate.
+	// - cas: Cloud Shield certificate.
 	//
-	// - upload: custom upload.
+	// - upload: Custom upload.
 	//
 	// example:
 	//
@@ -226,7 +226,7 @@ type ListCertResponseBodyList struct {
 	//
 	// www.kfsjn.xyz
 	CommonName *string `json:"CommonName,omitempty" xml:"CommonName,omitempty"`
-	// The user-defined identifier, which serves as a unique key.
+	// The custom identifier of the user, which is a unique key.
 	//
 	// example:
 	//
@@ -238,7 +238,7 @@ type ListCertResponseBodyList struct {
 	//
 	// {"appId":"APP_PFHMIGUHKDUW6S3N7ZL2"}
 	Extra *string `json:"Extra,omitempty" xml:"Extra,omitempty"`
-	// The data source ID of the certificate order.
+	// The ID of the data source to which the certificate order belongs.
 	//
 	// example:
 	//
@@ -250,7 +250,7 @@ type ListCertResponseBodyList struct {
 	//
 	// 1ef539a8-1e1f-6b88-8c11-21cf01a203e9
 	Identifier *string `json:"Identifier,omitempty" xml:"Identifier,omitempty"`
-	// Indicates whether the certificate can be used. Valid values:
+	// Specifies whether the certificate can be used. Valid values:
 	//
 	// - true: The certificate can be used.
 	//
@@ -266,7 +266,7 @@ type ListCertResponseBodyList struct {
 	//
 	// test
 	Organization *string `json:"Organization,omitempty" xml:"Organization,omitempty"`
-	// The name of the company or organization to which the certificate purchaser belongs.
+	// The name of the company or organization to which the user who purchased the certificate belongs.
 	//
 	// example:
 	//
@@ -278,7 +278,7 @@ type ListCertResponseBodyList struct {
 	//
 	// 3a3ee3c3597d675e
 	SerialNumber *string `json:"SerialNumber,omitempty" xml:"SerialNumber,omitempty"`
-	// The certificate status. Valid values:
+	// The status of the certificate. Valid values:
 	//
 	// - ISSUE: Normal.
 	//
@@ -288,7 +288,7 @@ type ListCertResponseBodyList struct {
 	//
 	// complete
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The subscription relationship ID.
+	// The ID of the subscription relationship.
 	//
 	// example:
 	//

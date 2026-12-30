@@ -66,31 +66,33 @@ func (s *GetCAInstanceStatusResponseBody) Validate() error {
 }
 
 type GetCAInstanceStatusResponseBodyInstanceStatusList struct {
-	// The expiration date of the private CA certificate. This value is a UNIX timestamp. Unit: milliseconds.
+	// The expiration date of the private CA certificate. The value is a UNIX timestamp in milliseconds.
 	//
-	// > This parameter is returned only if **Status*	- is **USED*	- (the private CA instance is enabled) or **REVOKE*	- (the private CA instance is revoked).
+	// > This parameter is returned only when the **Status*	- is **USED*	- (the private CA instance is enabled) or **REVOKE*	- (the private CA instance is revoked).
 	//
 	// example:
 	//
 	// 1792944000000
 	AfterTime *int64 `json:"AfterTime,omitempty" xml:"AfterTime,omitempty"`
-	// The issuance date of the private CA certificate. This value is a UNIX timestamp. Unit: milliseconds.
+	// The issuance date of the private CA certificate. The value is a UNIX timestamp in milliseconds.
 	//
-	// > This parameter is returned only if **Status*	- is **USED*	- (the private CA instance is enabled) or **REVOKE*	- (the private CA instance is revoked).
+	// > This parameter is returned only when the **Status*	- is **USED*	- (the private CA instance is enabled) or **REVOKE*	- (the private CA instance is revoked).
 	//
 	// example:
 	//
 	// 1635177600000
 	BeforeTime *int64 `json:"BeforeTime,omitempty" xml:"BeforeTime,omitempty"`
-	// The number of certificates that the private CA instance has issued.
+	// The number of certificates that have been issued by the private CA instance.
 	//
 	// example:
 	//
 	// 1
 	CertIssuedCount *int32 `json:"CertIssuedCount,omitempty" xml:"CertIssuedCount,omitempty"`
-	// The number of certificates that the private CA instance can issue.
+	// The total number of certificates that the private CA instance can issue.
 	//
-	// If the private CA is a root CA (**Type*	- is **ROOT**), this parameter indicates the number of intermediate CA certificates that can be issued. If the private CA is an intermediate CA (**Type*	- is **SUB_ROOT**), this parameter indicates the total number of client certificates and server-side certificates that can be issued.
+	// For a private root CA instance whose **Type*	- is **ROOT**, this parameter indicates the number of subordinate CA certificates that can be issued.
+	//
+	// For a private subordinate CA instance whose **Type*	- is **SUB_ROOT**, this parameter indicates the total number of client certificates and server certificates that can be issued.
 	//
 	// example:
 	//
@@ -98,7 +100,7 @@ type GetCAInstanceStatusResponseBodyInstanceStatusList struct {
 	CertTotalCount *int32 `json:"CertTotalCount,omitempty" xml:"CertTotalCount,omitempty"`
 	// The unique identifier of the private CA certificate.
 	//
-	// > This parameter is returned only if **Status*	- is **USED*	- (the private CA instance is enabled) or **REVOKE*	- (the private CA instance is revoked).
+	// > This parameter is returned only when the **Status*	- is **USED*	- (the private CA instance is enabled) or **REVOKE*	- (the private CA instance is revoked).
 	//
 	// example:
 	//
@@ -110,15 +112,21 @@ type GetCAInstanceStatusResponseBodyInstanceStatusList struct {
 	//
 	// cas-member-0hmi****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
+	//
+	// example:
+	//
+	// 1234567890123456
+	OwnerUserId *int64 `json:"OwnerUserId,omitempty" xml:"OwnerUserId,omitempty"`
 	// The status of the private CA instance. Valid values:
 	//
-	// - **BUY**: The instance is purchased but not enabled.
+	// - **BUY**: Purchased but not enabled.
 	//
-	// - **USED**: The instance is enabled.
+	// - **USED**: Enabled.
 	//
-	// - **REFUND**: A refund has been issued for the instance.
+	// - **REFUND**: Refunded.
 	//
-	// - **REVOKE**: The instance is revoked.
+	// - **REVOKE**: Revoked.
 	//
 	// example:
 	//
@@ -128,15 +136,15 @@ type GetCAInstanceStatusResponseBodyInstanceStatusList struct {
 	//
 	// - **ROOT**: Root CA instance.
 	//
-	// - **SUB_ROOT**: Intermediate CA instance.
+	// - **SUB_ROOT**: Subordinate CA instance.
 	//
 	// example:
 	//
 	// ROOT
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The expiration date of the private CA instance. This value is a UNIX timestamp. Unit: milliseconds.
+	// The expiration date of the private CA instance. The value is a UNIX timestamp in milliseconds.
 	//
-	// > This parameter corresponds to the subscription duration that you selected for the Private Certificate Authority (PCA) service when you purchased the instance.
+	// > This parameter corresponds to the subscription duration that you selected when you purchased the private CA instance, which is the validity period of the Private Certificate Authority.
 	//
 	// example:
 	//
@@ -174,6 +182,10 @@ func (s *GetCAInstanceStatusResponseBodyInstanceStatusList) GetIdentifier() *str
 
 func (s *GetCAInstanceStatusResponseBodyInstanceStatusList) GetInstanceId() *string {
 	return s.InstanceId
+}
+
+func (s *GetCAInstanceStatusResponseBodyInstanceStatusList) GetOwnerUserId() *int64 {
+	return s.OwnerUserId
 }
 
 func (s *GetCAInstanceStatusResponseBodyInstanceStatusList) GetStatus() *string {
@@ -215,6 +227,11 @@ func (s *GetCAInstanceStatusResponseBodyInstanceStatusList) SetIdentifier(v stri
 
 func (s *GetCAInstanceStatusResponseBodyInstanceStatusList) SetInstanceId(v string) *GetCAInstanceStatusResponseBodyInstanceStatusList {
 	s.InstanceId = &v
+	return s
+}
+
+func (s *GetCAInstanceStatusResponseBodyInstanceStatusList) SetOwnerUserId(v int64) *GetCAInstanceStatusResponseBodyInstanceStatusList {
+	s.OwnerUserId = &v
 	return s
 }
 
