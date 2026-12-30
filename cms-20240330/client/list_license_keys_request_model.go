@@ -16,13 +16,13 @@ type iListLicenseKeysRequest interface {
 }
 
 type ListLicenseKeysRequest struct {
-	// The maximum number of results per page.
+	// The maximum number of results to return per page.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The next page token.
+	// The token for the next page.
 	//
 	// example:
 	//

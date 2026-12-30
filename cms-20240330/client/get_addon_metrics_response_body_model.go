@@ -16,7 +16,10 @@ type iGetAddonMetricsResponseBody interface {
 }
 
 type GetAddonMetricsResponseBody struct {
+	// The list of metric groups for the add-on.
 	Groups []*GetAddonMetricsResponseBodyGroups `json:"groups,omitempty" xml:"groups,omitempty" type:"Repeated"`
+	// Id of the request
+	//
 	// example:
 	//
 	// 264C3E89-XXXX-XXXX-XXXX-CE9C2196C7DC
@@ -63,11 +66,15 @@ func (s *GetAddonMetricsResponseBody) Validate() error {
 }
 
 type GetAddonMetricsResponseBodyGroups struct {
+	// The name of the metric group.
+	//
 	// example:
 	//
 	// app_overview
-	Group   *string                                     `json:"group,omitempty" xml:"group,omitempty"`
-	Labels  []*GetAddonMetricsResponseBodyGroupsLabels  `json:"labels,omitempty" xml:"labels,omitempty" type:"Repeated"`
+	Group *string `json:"group,omitempty" xml:"group,omitempty"`
+	// The list of label definitions for the metric group.
+	Labels []*GetAddonMetricsResponseBodyGroupsLabels `json:"labels,omitempty" xml:"labels,omitempty" type:"Repeated"`
+	// The list of metrics in the group.
 	Metrics []*GetAddonMetricsResponseBodyGroupsMetrics `json:"metrics,omitempty" xml:"metrics,omitempty" type:"Repeated"`
 }
 
@@ -129,14 +136,20 @@ func (s *GetAddonMetricsResponseBodyGroups) Validate() error {
 }
 
 type GetAddonMetricsResponseBodyGroupsLabels struct {
+	// The description of the group label.
+	//
 	// example:
 	//
-	// 应用ID
+	// Application ID
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The key of the group label.
+	//
 	// example:
 	//
 	// appId
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
+	// The source identifier of the group label. This field is returned when the source value is not empty and is omitted when the value is empty.
+	//
 	// example:
 	//
 	// console
@@ -183,19 +196,28 @@ func (s *GetAddonMetricsResponseBodyGroupsLabels) Validate() error {
 }
 
 type GetAddonMetricsResponseBodyGroupsMetrics struct {
+	// The description.
+	//
 	// example:
 	//
-	// 任务执行耗时
-	Description *string                                           `json:"description,omitempty" xml:"description,omitempty"`
-	Labels      []*GetAddonMetricsResponseBodyGroupsMetricsLabels `json:"labels,omitempty" xml:"labels,omitempty" type:"Repeated"`
+	// Task execution duration
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The list of label definitions for the metric.
+	Labels []*GetAddonMetricsResponseBodyGroupsMetricsLabels `json:"labels,omitempty" xml:"labels,omitempty" type:"Repeated"`
+	// The name of the metric.
+	//
 	// example:
 	//
 	// job_cost_time
 	Metric *string `json:"metric,omitempty" xml:"metric,omitempty"`
+	// The metric type, such as `Counter` or `Gauge`.
+	//
 	// example:
 	//
 	// Gauge
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	// The unit.
+	//
 	// example:
 	//
 	// s
@@ -269,14 +291,20 @@ func (s *GetAddonMetricsResponseBodyGroupsMetrics) Validate() error {
 }
 
 type GetAddonMetricsResponseBodyGroupsMetricsLabels struct {
+	// The description.
+	//
 	// example:
 	//
-	// 应用ID
+	// Application ID
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The key of the metric label.
+	//
 	// example:
 	//
 	// appId
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
+	// The business source.
+	//
 	// example:
 	//
 	// user

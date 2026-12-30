@@ -199,7 +199,7 @@ func (client *Client) AddMemoriesWithContext(ctx context.Context, workspace *str
 
 // Summary:
 //
-// Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.
+// Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.
 //
 // @param request - ApplyAlertRuleTemplateRequest
 //
@@ -1305,6 +1305,58 @@ func (client *Client) CreateAlertRuleWithContext(ctx context.Context, request *C
 		BodyType:    dara.String("json"),
 	}
 	_result = &CreateAlertRuleResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a custom alert rule template and returns the template information upon success.
+//
+// @param request - CreateAlertRuleTemplateRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateAlertRuleTemplateResponse
+func (client *Client) CreateAlertRuleTemplateWithContext(ctx context.Context, request *CreateAlertRuleTemplateRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateAlertRuleTemplateResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Body) {
+		query["body"] = request.Body
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["lang"] = request.Lang
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(request.TemplateBody),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateAlertRuleTemplate"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/alertRuleTemplate/create"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateAlertRuleTemplateResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -2454,13 +2506,13 @@ func (client *Client) CreateIntegrationPolicyWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Creates a collection credential in a specified workspace.
+// Creates a collection credential in the specified workspace.
 //
 // Description:
 //
-// A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create `system_initial` first. If the initial credential has been deleted, you can still create credentials with other names.
+// A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
 //
-// Only the request ID is returned after a successful creation. Call `GetLicenseKey` to obtain the credential value. If the request times out, call `ListLicenseKeys` to verify the creation result first to avoid duplicate creation.
+// Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.
 //
 // @param request - CreateLicenseKeyRequest
 //
@@ -4316,6 +4368,65 @@ func (client *Client) DeleteAlertRobotsWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
+// Deletes a specified custom alert rule template by its primary key ID.
+//
+// @param request - DeleteAlertRuleTemplateRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteAlertRuleTemplateResponse
+func (client *Client) DeleteAlertRuleTemplateWithContext(ctx context.Context, request *DeleteAlertRuleTemplateRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteAlertRuleTemplateResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ForceDelete) {
+		query["forceDelete"] = request.ForceDelete
+	}
+
+	if !dara.IsNil(request.Id) {
+		query["id"] = request.Id
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.Uuid) {
+		query["uuid"] = request.Uuid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteAlertRuleTemplate"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/alertRuleTemplate/delete"),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteAlertRuleTemplateResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes CloudMonitor 2.0 alert rules.
 //
 // @param tmpReq - DeleteAlertRulesRequest
@@ -5218,13 +5329,13 @@ func (client *Client) DeleteIntegrationPolicyWithContext(ctx context.Context, po
 
 // Summary:
 //
-// Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.
+// Deletes a collection credential in a specified workspace. After the deletion, the credential name cannot be reused during the lifecycle of the workspace.
 //
 // Description:
 //
-// *Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.*	- After the deletion takes effect, collection agents that use the original credential fail authentication.
+// *Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.*	- After the deletion takes effect, collection agents that use the original credential will fail authentication.
 //
-// A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call `ListLicenseKeys` to check `isDefault`.
+// A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call `ListLicenseKeys` to check the `isDefault` field.
 //
 // @param request - DeleteLicenseKeyRequest
 //
@@ -7001,7 +7112,7 @@ func (client *Client) DescribeSecurityGroupForIntranetSyntheticWithContext(ctx c
 
 // Summary:
 //
-// 获取内网拨测可以使用的VPC列表
+// Queries the virtual private clouds (VPCs) available for internal network probing in a specified region. The results can be filtered by VPC ID and include VPC IDs, names, and pagination information.
 //
 // @param request - DescribeVpcForIntranetSyntheticRequest
 //
@@ -8432,11 +8543,11 @@ func (client *Client) GetAddonCodeTemplateWithContext(ctx context.Context, addon
 
 // Summary:
 //
-// 插件metrics详情(Addon)
+// Queries the details of add-on metrics.
 //
 // Description:
 //
-// 获取Addon的指标信息。
+// Retrieves the metric information of an add-on.
 //
 // @param request - GetAddonMetricsRequest
 //
@@ -9916,11 +10027,11 @@ func (client *Client) GetIntegrationVersionForCSWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the details of an access credential in a specified workspace, including the plaintext credential.
+// Queries the details of a collection credential in a specified workspace, including the plaintext credential.
 //
 // Description:
 //
-// The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns `NotFound.LicenseKey`.
+// The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns `NotFound.LicenseKey`.
 //
 // **The `licenseKey` in the response is the plaintext credential.*	- Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call `ListLicenseKeys`.
 //
@@ -12548,6 +12659,135 @@ func (client *Client) ListAlertRobotsWithContext(ctx context.Context, tmpReq *Li
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListAlertRobotsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries alert rule templates.
+//
+// @param tmpReq - ListAlertRuleTemplateRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAlertRuleTemplateResponse
+func (client *Client) ListAlertRuleTemplateWithContext(ctx context.Context, tmpReq *ListAlertRuleTemplateRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAlertRuleTemplateResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListAlertRuleTemplateShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Tags) {
+		request.TagsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Tags, dara.String("tags"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AlertType) {
+		query["alertType"] = request.AlertType
+	}
+
+	if !dara.IsNil(request.Datasource) {
+		query["datasource"] = request.Datasource
+	}
+
+	if !dara.IsNil(request.FilterBody) {
+		query["filterBody"] = request.FilterBody
+	}
+
+	if !dara.IsNil(request.IsSystem) {
+		query["isSystem"] = request.IsSystem
+	}
+
+	if !dara.IsNil(request.Label) {
+		query["label"] = request.Label
+	}
+
+	if !dara.IsNil(request.Labels) {
+		query["labels"] = request.Labels
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.Namespace) {
+		query["namespace"] = request.Namespace
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProductCategory) {
+		query["productCategory"] = request.ProductCategory
+	}
+
+	if !dara.IsNil(request.ResourceGroupId) {
+		query["resourceGroupId"] = request.ResourceGroupId
+	}
+
+	if !dara.IsNil(request.Scenes) {
+		query["scenes"] = request.Scenes
+	}
+
+	if !dara.IsNil(request.SchemaVersion) {
+		query["schemaVersion"] = request.SchemaVersion
+	}
+
+	if !dara.IsNil(request.SubType) {
+		query["subType"] = request.SubType
+	}
+
+	if !dara.IsNil(request.TagsShrink) {
+		query["tags"] = request.TagsShrink
+	}
+
+	if !dara.IsNil(request.TemplateName) {
+		query["templateName"] = request.TemplateName
+	}
+
+	if !dara.IsNil(request.Uuid) {
+		query["uuid"] = request.Uuid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAlertRuleTemplate"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/alertruleTemplate/list"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAlertRuleTemplateResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -15214,13 +15454,11 @@ func (client *Client) ListIntegrationPolicyStorageRequirementsWithContext(ctx co
 
 // Summary:
 //
-// Lists the collection credentials in a specified workspace without returning the credential plaintext.
+// Lists the collection credentials in a specified workspace without returning the plaintext of the credentials.
 //
 // Description:
 //
-// Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential.
-//
-// Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
+// Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential. Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request, and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
 //
 // @param request - ListLicenseKeysRequest
 //
@@ -19657,6 +19895,62 @@ func (client *Client) UpdateAlertRuleWithContext(ctx context.Context, alertRuleI
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdateAlertRuleResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a custom alert rule template. You can modify the template name or description by specifying the fields.
+//
+// @param request - UpdateAlertRuleTemplateRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAlertRuleTemplateResponse
+func (client *Client) UpdateAlertRuleTemplateWithContext(ctx context.Context, request *UpdateAlertRuleTemplateRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateAlertRuleTemplateResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Body) {
+		query["body"] = request.Body
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.Uuid) {
+		query["uuid"] = request.Uuid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(request.TemplateBody),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAlertRuleTemplate"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/alertRuleTemplate/update"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateAlertRuleTemplateResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

@@ -18,14 +18,20 @@ type iGetAddonMetricsRequest interface {
 }
 
 type GetAddonMetricsRequest struct {
+	// The locale. Default value: zh. Valid values: zh, en.
+	//
 	// example:
 	//
 	// zh
 	AliyunLang *string `json:"aliyunLang,omitempty" xml:"aliyunLang,omitempty"`
+	// The environment.
+	//
 	// example:
 	//
 	// CS
 	EnvironmentType *string `json:"environmentType,omitempty" xml:"environmentType,omitempty"`
+	// The component version.
+	//
 	// example:
 	//
 	// 0.1.1

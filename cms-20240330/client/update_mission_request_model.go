@@ -30,17 +30,17 @@ type iUpdateMissionRequest interface {
 }
 
 type UpdateMissionRequest struct {
-	// The execution blueprints of the long-term mission. You can configure cron-based scheduled triggers and event-based triggers. When passed, the blueprint list is updated based on the submitted list, and existing blueprints retain their original trigger types.
+	// The execution blueprint for long-running tasks. You can configure cron-based scheduled triggers and event triggers. When this parameter is specified, the blueprints are updated based on the submitted list, and existing blueprints retain their original trigger types.
 	Blueprint *UpdateMissionRequestBlueprint `json:"blueprint,omitempty" xml:"blueprint,omitempty" type:"Struct"`
-	// The runtime configuration of the long-term mission, including the execution plan, model configuration, and custom configuration. Omitted configuration sub-fields retain their original values.
+	// The runtime configuration of the mission, including the execution plan, model configuration, and custom configuration. Omitted configuration sub-fields retain their original values.
 	Configuration *UpdateMissionRequestConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty" type:"Struct"`
-	// The description of the long-term mission, which can summarize the mission objectives and inspection content.
+	// The description of the mission, which can summarize the mission objectives and inspection content.
 	//
 	// example:
 	//
 	// Check the error rate and response latency of core services every hour, and summarize exceptions
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The name of the digital employee currently bound to the long-term mission. Specify the original bound name to retain the binding during the update.
+	// The name of the digital employee currently bound to the mission. Enter the original bound name to retain the binding during the update.
 	//
 	// This parameter is required.
 	//
@@ -48,19 +48,19 @@ type UpdateMissionRequest struct {
 	//
 	// test-employee
 	DigitalEmployeeName *string `json:"digitalEmployeeName,omitempty" xml:"digitalEmployeeName,omitempty"`
-	// The display name of the long-term mission.
+	// The display name of the mission.
 	//
 	// example:
 	//
 	// Hourly service inspection
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The enablement status of the long-term task. Set to `true` to enable or `false` to disable. The setting is synchronized to subordinate blueprints. If omitted, the existing status is retained.
+	// The enabled status of the long-term task. Set to `true` to enable or `false` to disable. The settings are synchronized to the subordinate blueprints. If omitted, the existing enabled status is retained.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The notification settings for long-term tasks. You can specify CloudMonitor notification recipient IDs and the receiving targets for instant messaging connectors.
+	// The notification settings for long-term nodes. You can specify CloudMonitor Notification Recipient IDs and the accept targets of instant messaging connectors.
 	Notification *UpdateMissionRequestNotification `json:"notification,omitempty" xml:"notification,omitempty" type:"Struct"`
-	// The notification policy for the long-term task, including the routing region, workspace, and instant messaging notification channels for human intervention.
+	// The notification policy for long-term nodes, including the routing region, workspace, and instant messaging notification channels for human-in-the-loop (HIL) interventions.
 	NotificationPolicy *UpdateMissionRequestNotificationPolicy `json:"notificationPolicy,omitempty" xml:"notificationPolicy,omitempty" type:"Struct"`
-	// The custom variables at the long-term task level. The variables are represented as a JSON object with string values. The original variables of the task are retained during updates.
+	// The custom variables at the long-term task level. Represented as a JSON object, where variable values are strings. The original variables of the task are retained during updates.
 	//
 	// example:
 	//
@@ -182,11 +182,11 @@ func (s *UpdateMissionRequest) Validate() error {
 }
 
 type UpdateMissionRequestBlueprint struct {
-	// The reserved list of calendar-based scheduling blueprints. Passing a non-empty list returns `400 NotSupported`. Omit this field when updating by using this operation.
+	// The reserved list of calendar scheduling blueprints. Passing a non-empty list returns `400 NotSupported`. Omit this field when updating through this operation.
 	Calendar []*UpdateMissionRequestBlueprintCalendar `json:"calendar,omitempty" xml:"calendar,omitempty" type:"Repeated"`
 	// The list of blueprints executed on a schedule based on cron expressions. Each blueprint configures the execution content and scheduling parameters for the scheduled trigger.
 	Cron []*UpdateMissionRequestBlueprintCron `json:"cron,omitempty" xml:"cron,omitempty" type:"Repeated"`
-	// The list of blueprints triggered by log or workspace events. Each blueprint can specify the event source, filter conditions, and execution content.
+	// The list of blueprints triggered by logs or workspace events. Each blueprint can specify the event source, filter conditions, and execution content.
 	Event []*UpdateMissionRequestBlueprintEvent `json:"event,omitempty" xml:"event,omitempty" type:"Repeated"`
 }
 
@@ -257,29 +257,73 @@ func (s *UpdateMissionRequestBlueprint) Validate() error {
 }
 
 type UpdateMissionRequestBlueprintCalendar struct {
-	// Reserved. The concurrent execution policy of the calendar-based blueprint.
+	// Reserved. The concurrent execution policy of the calendar-triggered blueprint.
+	//
+	// example:
+	//
+	// skip
 	ConcurrencyPolicy *string `json:"concurrencyPolicy,omitempty" xml:"concurrencyPolicy,omitempty"`
 	// Reserved. The trigger delay for the calendar schedule, in seconds.
+	//
+	// example:
+	//
+	// 60
 	Delay *int32 `json:"delay,omitempty" xml:"delay,omitempty"`
-	// Reserved. The description of the calendar-based blueprint.
+	// Reserved. The description of the calendar-triggered blueprint.
+	//
+	// example:
+	//
+	// Summarize the error rate of core services every day
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Reserved. The display name of the calendar-based blueprint.
+	// Reserved. The display name of the calendar-triggered blueprint.
+	//
+	// example:
+	//
+	// Calendar inspection
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// Reserved. The unique identifier of the calendar-based blueprint in the long-term mission.
+	// Reserved. The unique identifier of the calendar-triggered blueprint in the mission.
+	//
+	// example:
+	//
+	// calendar-daily-check
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// Reserved. The scheduling priority of the calendar-based blueprint.
+	// Reserved. The scheduling priority of the calendar-triggered blueprint.
+	//
+	// example:
+	//
+	// 2
 	Priority *int32 `json:"priority,omitempty" xml:"priority,omitempty"`
-	// Reserved. The execution instruction passed to the digital employee when the calendar trigger is fired.
+	// Reserved. The execution instruction passed to the digital employee when the calendar trigger fires.
+	//
+	// example:
+	//
+	// Check the error logs of core services and summarize exceptions
 	Prompt *string `json:"prompt,omitempty" xml:"prompt,omitempty"`
 	// Reserved. The iCalendar recurrence rule expression for the calendar trigger.
+	//
+	// example:
+	//
+	// FREQ=DAILY
 	Rrule *string `json:"rrule,omitempty" xml:"rrule,omitempty"`
 	// Reserved. The switch for immediate triggering of the calendar schedule.
 	RunImmediately *bool `json:"runImmediately,omitempty" xml:"runImmediately,omitempty"`
 	// Reserved. The time zone offset for the calendar schedule, in the `±HHMM` format.
+	//
+	// example:
+	//
+	// +0800
 	TimeZone *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
 	// Reserved. The execution timeout setting for a single calendar schedule, in seconds.
+	//
+	// example:
+	//
+	// 600
 	TimeoutSeconds *int32 `json:"timeoutSeconds,omitempty" xml:"timeoutSeconds,omitempty"`
-	// Reserved. The custom variables passed to the calendar-based blueprint. The variables are represented as a JSON object, and the variable values are strings.
+	// Reserved. The custom variables passed to the calendar blueprint. Use a JSON object to represent the variables, where the values are strings.
+	//
+	// example:
+	//
+	// {"reportFormat":"summary"}
 	Variables map[string]interface{} `json:"variables,omitempty" xml:"variables,omitempty"`
 }
 
@@ -404,7 +448,7 @@ func (s *UpdateMissionRequestBlueprintCalendar) Validate() error {
 }
 
 type UpdateMissionRequestBlueprintCron struct {
-	// The concurrent execution policy when cron triggers overlap. `skip` indicates that the current trigger is skipped, and `queue` indicates that the trigger is queued.
+	// The concurrent execution policy when cron triggers overlap. `skip` indicates skipping the current trigger, and `queue` indicates queuing.
 	//
 	// example:
 	//
@@ -434,19 +478,19 @@ type UpdateMissionRequestBlueprintCron struct {
 	//
 	// Hourly service inspection
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The identifier of the cron-based blueprint. The blueprint identifier must be unique within the same long-term mission.
+	// The identifier of the cron-based blueprint. The blueprint identifier must be unique within the same mission.
 	//
 	// example:
 	//
 	// cron-hourly-check
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The scheduling priority of the cron task.
+	// The scheduling priority of the cron-triggered task.
 	//
 	// example:
 	//
 	// 2
 	Priority *int32 `json:"priority,omitempty" xml:"priority,omitempty"`
-	// The execution instruction passed to the digital employee when the cron trigger is fired.
+	// The execution instruction passed to the digital employee when the cron trigger fires.
 	//
 	// example:
 	//
@@ -466,7 +510,7 @@ type UpdateMissionRequestBlueprintCron struct {
 	//
 	// 60
 	TimeoutSeconds *int32 `json:"timeoutSeconds,omitempty" xml:"timeoutSeconds,omitempty"`
-	// The custom variables passed to the cron task. The variables are represented as a JSON object, and the variable values are strings.
+	// The custom variables passed to the cron task. Use a JSON object to represent the variables, where the values are strings.
 	//
 	// example:
 	//
@@ -601,55 +645,55 @@ type UpdateMissionRequestBlueprintEvent struct {
 	//
 	// skip
 	ConcurrencyPolicy *string `json:"concurrencyPolicy,omitempty" xml:"concurrencyPolicy,omitempty"`
-	// The debounce window for event aggregation, in seconds. Events within the window are aggregated before triggering a task.
+	// The aggregation debounce window for events, in seconds. Events within the window are aggregated before triggering a task.
 	//
 	// example:
 	//
 	// 60
 	DebounceSeconds *int32 `json:"debounceSeconds,omitempty" xml:"debounceSeconds,omitempty"`
-	// The description of the event-based blueprint.
+	// The description of the event-triggered blueprint.
 	//
 	// example:
 	//
 	// Generate an analysis summary when an error event occurs in core services
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The display name of the event-based blueprint.
+	// The display name of the event-triggered blueprint.
 	//
 	// example:
 	//
 	// Service error event analysis
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The identifier of the event-based blueprint. The blueprint identifier must be unique within the same long-term mission.
+	// The identifier of the event-triggered blueprint. The blueprint identifier must be unique within the same mission.
 	//
 	// example:
 	//
 	// event-error-check
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The name of the SLS Logstore for the custom event source, provided in pairs with `project`. When updating an existing event-based blueprint, the original Logstore is retained.
+	// The name of the SLS Logstore for the custom event source, provided in pairs with `project`. The original Logstore is retained when updating an existing event blueprint.
 	//
 	// example:
 	//
 	// test-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The maximum number of concurrent tasks allowed for the event-based blueprint under the `skip` policy. When this concurrency limit is reached, new triggers are skipped.
+	// The maximum number of concurrent tasks allowed for the event blueprint under the `skip` policy. New triggers are skipped when this concurrency limit is reached.
 	//
 	// example:
 	//
 	// 10
 	MaxConcurrency *int32 `json:"maxConcurrency,omitempty" xml:"maxConcurrency,omitempty"`
-	// The scheduling priority of the event task.
+	// The scheduling priority of the event-triggered task.
 	//
 	// example:
 	//
 	// 3
 	Priority *int32 `json:"priority,omitempty" xml:"priority,omitempty"`
-	// The name of the Simple Log Service (SLS) project for the custom event source, provided in pairs with `logstore`. When updating an existing event-based blueprint, the original project is retained.
+	// The name of the Simple Log Service (SLS) project for the custom event source, provided in pairs with `logstore`. The original project is retained when updating an existing event blueprint.
 	//
 	// example:
 	//
 	// test-project
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The execution instruction passed to the digital employee when the event trigger is fired.
+	// The execution instruction passed to the digital employee when the event trigger fires.
 	//
 	// example:
 	//
@@ -661,19 +705,19 @@ type UpdateMissionRequestBlueprintEvent struct {
 	//
 	// 	- | where stage = \"ResponseStarted\"
 	Spl *string `json:"spl,omitempty" xml:"spl,omitempty"`
-	// The timeout setting for the event-based blueprint, in seconds. Valid values: 60 to 7200. It is used to check unfinished tasks during manual triggering.
+	// The timeout setting for the event blueprint, in seconds. Valid values: 60 to 7200. It is used to check unfinished tasks during manual triggering.
 	//
 	// example:
 	//
 	// 600
 	TimeoutSeconds *int32 `json:"timeoutSeconds,omitempty" xml:"timeoutSeconds,omitempty"`
-	// The custom variables passed to the event task. The variables are represented as a JSON object, and the variable values are strings.
+	// The custom variables passed to the event task. Use a JSON object to represent the variables, where the values are strings.
 	//
 	// example:
 	//
 	// {"region":"cn-hangzhou"}
 	Variables map[string]interface{} `json:"variables,omitempty" xml:"variables,omitempty"`
-	// The name of the CloudMonitor workspace where the default event source is located. This can be omitted when using a custom `project` and `logstore`. When updating an existing default event source, the original workspace is retained.
+	// The name of the CloudMonitor workspace where the default event source is located. This can be omitted when using a custom `project` and `logstore`. The original workspace is retained when updating an existing default event source.
 	//
 	// example:
 	//
@@ -820,19 +864,19 @@ func (s *UpdateMissionRequestBlueprintEvent) Validate() error {
 }
 
 type UpdateMissionRequestConfiguration struct {
-	// The reserved credit limit for the long-term mission. Currently, this configuration is only saved and echoed back.
+	// The reserved credit limit for the mission. Currently, this configuration is only saved and echoed back.
 	//
 	// example:
 	//
 	// 99
 	Credits *int32 `json:"credits,omitempty" xml:"credits,omitempty"`
-	// The custom configuration of the long-term mission. It is represented as a JSON object, and the values are strings. The service saves and returns the submitted configuration content.
+	// The custom configuration of the mission. Use a JSON object to represent the configuration, where the values are strings. The service saves and returns the submitted configuration content.
 	//
 	// example:
 	//
 	// {"reportLanguage":"zh-CN"}
 	CustomConfig map[string]interface{} `json:"customConfig,omitempty" xml:"customConfig,omitempty"`
-	// Specifies whether to enable the logon-free sharing link for task report artifacts. Set to `true` to enable, and `false` to disable.
+	// Specifies whether to enable the login-free sharing link for task report artifacts. Set to `true` to enable, or `false` to disable.
 	EnableShareToken *bool `json:"enableShareToken,omitempty" xml:"enableShareToken,omitempty"`
 	// The model configuration, passed as a serialized JSON object string. When setting the model, both `provider` and `modelId` must be provided. You can also set only supported inference parameters such as `temperature`.
 	//
@@ -840,19 +884,19 @@ type UpdateMissionRequestConfiguration struct {
 	//
 	// {"temperature":0.3}
 	ModelConfig *string `json:"modelConfig,omitempty" xml:"modelConfig,omitempty"`
-	// The Markdown plan that guides the execution of the long-term mission. If not empty, the length must be 256 to 40,960 bytes.
+	// The Markdown plan that guides the execution of the mission. When not empty, the length must be 256 to 40,960 bytes.
 	//
 	// example:
 	//
 	// # Hourly service inspection
 	//
-	// 1. Check the error rate, request volume, and response time of core services in the current workspace every hour. Compare the results with the previous hour, and record the service names and the time of occurrence for those with significant changes.
+	// 1. Check the error rate, request volume, and response latency of core services in the current workspace every hour. Compare the results with the previous hour, and record the service names with significant changes and the time of occurrence.
 	//
-	// 2. View the error logs during the abnormal period, and summarize the error types and quantities by service. Compare with the alerts during the same period, explain which alerts correspond to the exceptions in the logs, and highlight the phenomena that require further verification.
+	// 2. View the error logs during the abnormal period, and summarize the error types and counts by service. Compare with the alerts during the same period, explain which alerts correspond to the exceptions in the logs, and highlight phenomena that require further verification.
 	//
 	// 3. Output the inspection report for this session, specifying the observation time range, main findings, and follow-up items. Send the report to the notification recipients bound to the node. If the core metrics remain stable, record the inspection scope and check time in the report.
 	//
-	// 4. Note the data source and observation time window in the report, and attach log search conditions for easy review. Sort by impact scope, prioritizing the exceptions that require confirmation by the on-duty personnel
+	// 4. Specify the data source and observation time window in the report, and attach log search conditions for easy review. Sort by impact scope, prioritizing exceptions that require confirmation by on-duty personnel
 	Plan *string `json:"plan,omitempty" xml:"plan,omitempty"`
 }
 
@@ -914,25 +958,25 @@ func (s *UpdateMissionRequestConfiguration) Validate() error {
 }
 
 type UpdateMissionRequestNotification struct {
-	// The list of reserved notification recipient IDs for voice call notifications. Omit this channel in the current call.
+	// The reserved list of Notification Recipient IDs for voice call notifications. Omit this channel when you invoke the operation.
 	Call []*string `json:"call,omitempty" xml:"call,omitempty" type:"Repeated"`
 	// The IM connector notification targets.
 	//
 	// example:
 	//
-	// {"slack":[{"id":"C0DEMO12345","targetType":"group","displayName":"Inspection notification group"}]}
+	// {"slack":[{"id":"C0DEMO12345","targetType":"group","displayName":"Inspection Notification Group"}]}
 	Connector map[string][]*MissionConnectorTarget `json:"connector,omitempty" xml:"connector,omitempty"`
-	// The list of reserved notification recipient IDs for alert contact group notifications. Omit this channel in the current call.
+	// The reserved list of Notification Recipient IDs for alert contact group notifications. Omit this channel when you invoke the operation.
 	ContactGroup []*string `json:"contactGroup,omitempty" xml:"contactGroup,omitempty" type:"Repeated"`
 	// The list of object IDs for CloudMonitor DingTalk chatbots.
 	Dingtalk []*string `json:"dingtalk,omitempty" xml:"dingtalk,omitempty" type:"Repeated"`
-	// The list of CloudMonitor contact IDs for email notifications. You must configure a valid email address for each contact.
+	// The list of CloudMonitor contact IDs for email notifications. You must configure a valid email address for the contacts.
 	Email []*string `json:"email,omitempty" xml:"email,omitempty" type:"Repeated"`
 	// The list of object IDs for CloudMonitor Lark chatbots.
 	Feishu []*string `json:"feishu,omitempty" xml:"feishu,omitempty" type:"Repeated"`
 	// The list of object IDs for CloudMonitor Slack chatbots.
 	Slack []*string `json:"slack,omitempty" xml:"slack,omitempty" type:"Repeated"`
-	// The list of CloudMonitor contact IDs for text message notifications. You must configure a valid mobile phone number for each contact.
+	// The list of CloudMonitor contact IDs for text message notifications. You must configure a valid mobile phone number for the contacts.
 	Sms []*string `json:"sms,omitempty" xml:"sms,omitempty" type:"Repeated"`
 	// The list of object IDs for CloudMonitor custom alert webhooks.
 	Webhook []*string `json:"webhook,omitempty" xml:"webhook,omitempty" type:"Repeated"`
@@ -1047,15 +1091,15 @@ type UpdateMissionRequestNotificationPolicy struct {
 	//
 	// example:
 	//
-	// {"slack":[{"id":"C0DEMO12345","targetType":"group","displayName":"Inspection notification group"}]}
+	// {"slack":[{"id":"C0DEMO12345","targetType":"group","displayName":"Inspection Notification Group"}]}
 	HilChannels map[string][]*MissionConnectorTarget `json:"hilChannels,omitempty" xml:"hilChannels,omitempty"`
-	// The region ID associated with the notification policy. This parameter must be provided together with `workspace`.
+	// The region ID associated with the notification policy. Provide this parameter in pairs with `workspace`.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The name of the CloudMonitor workspace associated with the notification policy. This parameter must be provided together with `region`.
+	// The name of the CloudMonitor workspace associated with the notification policy. Provide this parameter in pairs with `region`.
 	//
 	// example:
 	//

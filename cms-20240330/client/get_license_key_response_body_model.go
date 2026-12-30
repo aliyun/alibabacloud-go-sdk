@@ -68,7 +68,7 @@ type GetLicenseKeyResponseBodyData struct {
 	//
 	// 2026-12-01T08:00:00.000Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The description of the purpose of the access credential. If not specified, null is returned.
+	// The description of the access credential. If not specified, null is returned.
 	//
 	// if can be null:
 	// true
@@ -77,7 +77,7 @@ type GetLicenseKeyResponseBodyData struct {
 	//
 	// Application access credential
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Indicates whether the access credential is the default credential.
+	// Indicates whether the access credential is the default one.
 	IsDefault *bool `json:"isDefault,omitempty" xml:"isDefault,omitempty"`
 	// The name of the access credential. The name is case-sensitive and must be 1 to 32 characters in length.
 	//
@@ -91,7 +91,7 @@ type GetLicenseKeyResponseBodyData struct {
 	//
 	// example-license-key-****
 	LicenseKey *string `json:"licenseKey,omitempty" xml:"licenseKey,omitempty"`
-	// The last modified time.
+	// The last update time.
 	//
 	// example:
 	//

@@ -16,9 +16,9 @@ type iApplyAlertRuleTemplateResponseBody interface {
 }
 
 type ApplyAlertRuleTemplateResponseBody struct {
-	// The application result of the alert rule template. For synchronous execution, this includes rule processing statistics, processing details, and information about successfully applied templates.
+	// The application result of the alert rule template. When executed synchronously, this includes the rule processing statistics, processing details, and information about the successfully applied templates.
 	Data *ApplyAlertRuleTemplateResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// Id of the request
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -68,9 +68,9 @@ type ApplyAlertRuleTemplateResponseBodyData struct {
 	//
 	// 0
 	ConvertFailed *string `json:"convertFailed,omitempty" xml:"convertFailed,omitempty"`
-	// The list of template information corresponding to the successfully created or updated alert rules. This list is empty if no rules are successfully created or updated.
+	// The list of template information corresponding to the alert rules that are successfully created or updated. This list is empty when no rules are successfully created or updated.
 	Data []*AlertRuleTemplate `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The number of alert rules that failed to be applied.
+	// The number of alert rules that fail to be applied.
 	//
 	// example:
 	//
@@ -78,13 +78,13 @@ type ApplyAlertRuleTemplateResponseBodyData struct {
 	Failed *string `json:"failed,omitempty" xml:"failed,omitempty"`
 	// The list of processing details, such as the reasons for filter misses or alert rule delivery failures. This list is empty when there are no details.
 	Messages []*string `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
-	// The number of alert rules skipped during the current processing.
+	// The number of alert rules that are skipped during the current processing.
 	//
 	// example:
 	//
 	// 0
 	Skipped *string `json:"skipped,omitempty" xml:"skipped,omitempty"`
-	// The number of successfully created alert rules.
+	// The number of alert rules that are successfully created.
 	//
 	// example:
 	//

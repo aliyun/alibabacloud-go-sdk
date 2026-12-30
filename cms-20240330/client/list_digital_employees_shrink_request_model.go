@@ -28,7 +28,7 @@ type iListDigitalEmployeesShrinkRequest interface {
 }
 
 type ListDigitalEmployeesShrinkRequest struct {
-	// 按数字员工渠道类型过滤。不填时使用默认渠道。
+	// The channel type.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListDigitalEmployeesShrinkRequest struct {
 	//
 	// custom
 	EmployeeType *string `json:"employeeType,omitempty" xml:"employeeType,omitempty"`
-	// The page size.
+	// The maximum number of results to return per page.
 	//
 	// Default value:
 	//
@@ -70,7 +70,7 @@ type ListDigitalEmployeesShrinkRequest struct {
 	//
 	// example:
 	//
-	// xxxxxx
+	// Zm9ybWF0LW9ubHktZXhhbXBsZS1vZi1hLXBhZ2luYXRpb24tY3Vyc29yLXZhbHVl
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
 	// The ID of the resource group.
 	//

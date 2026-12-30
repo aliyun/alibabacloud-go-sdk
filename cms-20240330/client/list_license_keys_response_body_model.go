@@ -20,15 +20,15 @@ type iListLicenseKeysResponseBody interface {
 }
 
 type ListLicenseKeysResponseBody struct {
-	// The list of access credential metadata in the workspace, excluding the credential plaintext.
+	// The list of collection credential metadata in the workspace. The plaintext of the credentials is not included.
 	Data []*ListLicenseKeysResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The maximum number of results per page.
+	// The maximum number of results to return per page.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The next page token.
+	// The token for the next page.
 	//
 	// if can be null:
 	// true
@@ -103,30 +103,30 @@ func (s *ListLicenseKeysResponseBody) Validate() error {
 }
 
 type ListLicenseKeysResponseBodyData struct {
-	// The creation time.
+	// The time when the credential was created.
 	//
 	// example:
 	//
 	// 2026-12-01T08:00:00.000Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The description of the purpose of the access credential. If not specified, null is returned.
+	// The description of the collection credential. If no description is provided, null is returned.
 	//
 	// if can be null:
 	// true
 	//
 	// example:
 	//
-	// Application access credential
+	// Application collection credential
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Indicates whether the access credential is the default credential.
+	// Indicates whether the credential is the default collection credential.
 	IsDefault *bool `json:"isDefault,omitempty" xml:"isDefault,omitempty"`
-	// The name of the access credential. The name is case-sensitive and must be 1 to 32 characters in length.
+	// The name of the collection credential. The name is case-sensitive and must be 1 to 32 characters in length.
 	//
 	// example:
 	//
 	// prod01
 	KeyName *string `json:"keyName,omitempty" xml:"keyName,omitempty"`
-	// The last modified time.
+	// The time when the credential was last modified.
 	//
 	// example:
 	//

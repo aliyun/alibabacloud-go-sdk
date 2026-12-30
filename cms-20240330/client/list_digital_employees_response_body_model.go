@@ -34,7 +34,7 @@ type ListDigitalEmployeesResponseBody struct {
 	//
 	// example:
 	//
-	// xxxxx
+	// Zm9ybWF0LW9ubHktZXhhbXBsZS1vZi1hLXBhZ2luYXRpb24tY3Vyc29yLXZhbHVl
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
 	// The request ID.
 	//
@@ -117,8 +117,13 @@ func (s *ListDigitalEmployeesResponseBody) Validate() error {
 }
 
 type ListDigitalEmployeesResponseBodyDigitalEmployees struct {
+	// The attributes.
+	//
+	// example:
+	//
+	// {"department":"support"}
 	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
-	// 数字员工渠道类型。
+	// The channel type.
 	//
 	// example:
 	//
@@ -176,7 +181,7 @@ type ListDigitalEmployeesResponseBodyDigitalEmployees struct {
 	//
 	// acs:ram::12345678912:role/testrole
 	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
-	// 数字员工状态：0 表示正常，1 表示禁用。
+	// The status of the digital employee.
 	//
 	// example:
 	//

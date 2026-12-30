@@ -25,8 +25,6 @@ type iCloudLensSubscription interface {
 	GetProduct() *string
 	SetRegionId(v string) *CloudLensSubscription
 	GetRegionId() *string
-	SetScope(v string) *CloudLensSubscription
-	GetScope() *string
 	SetSource(v string) *CloudLensSubscription
 	GetSource() *string
 	SetStatus(v string) *CloudLensSubscription
@@ -70,10 +68,6 @@ type CloudLensSubscription struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// example:
-	//
-	// INSTANCE
-	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
 	// example:
 	//
 	// MANUAL
@@ -132,10 +126,6 @@ func (s *CloudLensSubscription) GetRegionId() *string {
 	return s.RegionId
 }
 
-func (s *CloudLensSubscription) GetScope() *string {
-	return s.Scope
-}
-
 func (s *CloudLensSubscription) GetSource() *string {
 	return s.Source
 }
@@ -189,11 +179,6 @@ func (s *CloudLensSubscription) SetProduct(v string) *CloudLensSubscription {
 
 func (s *CloudLensSubscription) SetRegionId(v string) *CloudLensSubscription {
 	s.RegionId = &v
-	return s
-}
-
-func (s *CloudLensSubscription) SetScope(v string) *CloudLensSubscription {
-	s.Scope = &v
 	return s
 }
 

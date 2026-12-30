@@ -1,3 +1,10 @@
+2026-12-30 Version: v10.16.0
+- Support API CreateAlertRuleTemplate.
+- Support API DeleteAlertRuleTemplate.
+- Support API ListAlertRuleTemplate.
+- Support API UpdateAlertRuleTemplate.
+
+
 2026-12-28 Version: v10.15.0
 - Support API CreateEvaluationTask.
 - Support API CreateLicenseKey.
