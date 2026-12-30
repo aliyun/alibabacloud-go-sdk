@@ -9,8 +9,12 @@ type iUpdateLogicalModelRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetBillingMode(v string) *UpdateLogicalModelRequest
+	GetBillingMode() *string
 	SetCallStrategy(v string) *UpdateLogicalModelRequest
 	GetCallStrategy() *string
+	SetCredit(v *UpdateLogicalModelRequestCredit) *UpdateLogicalModelRequest
+	GetCredit() *UpdateLogicalModelRequestCredit
 	SetFallbackTargets(v []*UpdateLogicalModelRequestFallbackTargets) *UpdateLogicalModelRequest
 	GetFallbackTargets() []*UpdateLogicalModelRequestFallbackTargets
 	SetName(v string) *UpdateLogicalModelRequest
@@ -30,17 +34,25 @@ type iUpdateLogicalModelRequest interface {
 }
 
 type UpdateLogicalModelRequest struct {
-	// The call strategy. This parameter is required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.
+	// The billing basis for FinOps credits. Logical applies unified pricing based on the entry. Actual applies pricing based on the actual executed model. The default value for creation is Actual. If this parameter is omitted during an update, the original configuration is retained.
+	//
+	// example:
+	//
+	// Logical
+	BillingMode *string `json:"billingMode,omitempty" xml:"billingMode,omitempty"`
+	// The call strategy. This parameter is required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping and Weighted. The server performs conditional validation.
 	//
 	// example:
 	//
 	// balanced
 	CallStrategy *string `json:"callStrategy,omitempty" xml:"callStrategy,omitempty"`
-	// The ordered fallback targets. You can specify up to 5 fallback targets. The targets are deduplicated by actual card ID. This parameter can be an empty array.
+	// The credit configuration. This parameter is provided only when billingMode is set to Logical. You must specify the credits per million tokens for input, output, and cache hits. Zero is allowed.
+	Credit *UpdateLogicalModelRequestCredit `json:"credit,omitempty" xml:"credit,omitempty" type:"Struct"`
+	// The ordered fallback targets. You can specify up to 5 targets. The targets are deduplicated by actual card ID. This parameter can be an empty array.
 	//
 	// This parameter is required.
 	FallbackTargets []*UpdateLogicalModelRequestFallbackTargets `json:"fallbackTargets,omitempty" xml:"fallbackTargets,omitempty" type:"Repeated"`
-	// The client logical call name. The value can be up to 256 bytes in UTF-8 encoding, must not contain spaces or slashes, and must not start with auto.
+	// The client logical call name. The name can be up to 256 bytes in UTF-8 encoding, must not contain spaces or slashes, and must not start with auto.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +60,7 @@ type UpdateLogicalModelRequest struct {
 	//
 	// beta-chat
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The response model. Actual returns the public name of the actual model, and Logical returns the entry name, including SSE.
+	// The response model. Actual returns the public name of the actual model. Logical returns the entry name, including SSE.
 	//
 	// This parameter is required.
 	//
@@ -64,9 +76,9 @@ type UpdateLogicalModelRequest struct {
 	//
 	// Weighted
 	RoutingPolicy *string `json:"routingPolicy,omitempty" xml:"routingPolicy,omitempty"`
-	// The slots. This parameter is submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.
+	// The slots. This parameter is submitted only for Auto. You can specify 1 to 3 source cards for each of the simple, standard, and complex slots. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.
 	Slots *UpdateLogicalModelRequestSlots `json:"slots,omitempty" xml:"slots,omitempty" type:"Struct"`
-	// The primary targets. For Mapping, exactly one item is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, this must be an empty array.
+	// The primary targets. For Mapping, exactly one target is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, this must be an empty array.
 	//
 	// This parameter is required.
 	Targets []*UpdateLogicalModelRequestTargets `json:"targets,omitempty" xml:"targets,omitempty" type:"Repeated"`
@@ -94,8 +106,16 @@ func (s UpdateLogicalModelRequest) GoString() string {
 	return s.String()
 }
 
+func (s *UpdateLogicalModelRequest) GetBillingMode() *string {
+	return s.BillingMode
+}
+
 func (s *UpdateLogicalModelRequest) GetCallStrategy() *string {
 	return s.CallStrategy
+}
+
+func (s *UpdateLogicalModelRequest) GetCredit() *UpdateLogicalModelRequestCredit {
+	return s.Credit
 }
 
 func (s *UpdateLogicalModelRequest) GetFallbackTargets() []*UpdateLogicalModelRequestFallbackTargets {
@@ -130,8 +150,18 @@ func (s *UpdateLogicalModelRequest) GetExpectedRevision() *int64 {
 	return s.ExpectedRevision
 }
 
+func (s *UpdateLogicalModelRequest) SetBillingMode(v string) *UpdateLogicalModelRequest {
+	s.BillingMode = &v
+	return s
+}
+
 func (s *UpdateLogicalModelRequest) SetCallStrategy(v string) *UpdateLogicalModelRequest {
 	s.CallStrategy = &v
+	return s
+}
+
+func (s *UpdateLogicalModelRequest) SetCredit(v *UpdateLogicalModelRequestCredit) *UpdateLogicalModelRequest {
+	s.Credit = v
 	return s
 }
 
@@ -176,6 +206,11 @@ func (s *UpdateLogicalModelRequest) SetExpectedRevision(v int64) *UpdateLogicalM
 }
 
 func (s *UpdateLogicalModelRequest) Validate() error {
+	if s.Credit != nil {
+		if err := s.Credit.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.FallbackTargets != nil {
 		for _, item := range s.FallbackTargets {
 			if item != nil {
@@ -200,6 +235,81 @@ func (s *UpdateLogicalModelRequest) Validate() error {
 		}
 	}
 	return nil
+}
+
+type UpdateLogicalModelRequestCredit struct {
+	// The unit price per million cache hit tokens, in credits. The value cannot be less than 0.
+	//
+	// example:
+	//
+	// 3
+	CacheCost *float32 `json:"cacheCost,omitempty" xml:"cacheCost,omitempty"`
+	// The unit price per million input tokens, in credits. Cached tokens are billed based on cacheCost. The value cannot be less than 0.
+	//
+	// example:
+	//
+	// 17
+	InputCost *float32 `json:"inputCost,omitempty" xml:"inputCost,omitempty"`
+	// The unit price per million output tokens, in credits. The value cannot be less than 0.
+	//
+	// example:
+	//
+	// 23
+	OutputCost *float32 `json:"outputCost,omitempty" xml:"outputCost,omitempty"`
+	// The pricing type. Valid values: fixed. This value indicates that credits are deducted based on a fixed unit price.
+	//
+	// example:
+	//
+	// fixed
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s UpdateLogicalModelRequestCredit) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdateLogicalModelRequestCredit) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateLogicalModelRequestCredit) GetCacheCost() *float32 {
+	return s.CacheCost
+}
+
+func (s *UpdateLogicalModelRequestCredit) GetInputCost() *float32 {
+	return s.InputCost
+}
+
+func (s *UpdateLogicalModelRequestCredit) GetOutputCost() *float32 {
+	return s.OutputCost
+}
+
+func (s *UpdateLogicalModelRequestCredit) GetType() *string {
+	return s.Type
+}
+
+func (s *UpdateLogicalModelRequestCredit) SetCacheCost(v float32) *UpdateLogicalModelRequestCredit {
+	s.CacheCost = &v
+	return s
+}
+
+func (s *UpdateLogicalModelRequestCredit) SetInputCost(v float32) *UpdateLogicalModelRequestCredit {
+	s.InputCost = &v
+	return s
+}
+
+func (s *UpdateLogicalModelRequestCredit) SetOutputCost(v float32) *UpdateLogicalModelRequestCredit {
+	s.OutputCost = &v
+	return s
+}
+
+func (s *UpdateLogicalModelRequestCredit) SetType(v string) *UpdateLogicalModelRequestCredit {
+	s.Type = &v
+	return s
+}
+
+func (s *UpdateLogicalModelRequestCredit) Validate() error {
+	return dara.Validate(s)
 }
 
 type UpdateLogicalModelRequestFallbackTargets struct {
@@ -235,15 +345,15 @@ func (s *UpdateLogicalModelRequestFallbackTargets) Validate() error {
 }
 
 type UpdateLogicalModelRequestSlots struct {
-	// The complex slot. This slot requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+	// The complex slot. You can specify 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
 	//
 	// This parameter is required.
 	Complex []*UpdateLogicalModelRequestSlotsComplex `json:"complex,omitempty" xml:"complex,omitempty" type:"Repeated"`
-	// The simple slot. This slot requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+	// The simple slot. You can specify 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
 	//
 	// This parameter is required.
 	Simple []*UpdateLogicalModelRequestSlotsSimple `json:"simple,omitempty" xml:"simple,omitempty" type:"Repeated"`
-	// The standard slot. This slot requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+	// The standard slot. You can specify 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
 	//
 	// This parameter is required.
 	Standard []*UpdateLogicalModelRequestSlotsStandard `json:"standard,omitempty" xml:"standard,omitempty" type:"Repeated"`
@@ -316,7 +426,7 @@ func (s *UpdateLogicalModelRequestSlots) Validate() error {
 }
 
 type UpdateLogicalModelRequestSlotsComplex struct {
-	// The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
+	// The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -348,7 +458,7 @@ func (s *UpdateLogicalModelRequestSlotsComplex) Validate() error {
 }
 
 type UpdateLogicalModelRequestSlotsSimple struct {
-	// The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
+	// The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -380,7 +490,7 @@ func (s *UpdateLogicalModelRequestSlotsSimple) Validate() error {
 }
 
 type UpdateLogicalModelRequestSlotsStandard struct {
-	// The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
+	// The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -412,7 +522,7 @@ func (s *UpdateLogicalModelRequestSlotsStandard) Validate() error {
 }
 
 type UpdateLogicalModelRequestTargets struct {
-	// The ID of the actual source model card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
+	// The ID of the actual source model card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -420,7 +530,7 @@ type UpdateLogicalModelRequestTargets struct {
 	//
 	// msc-d00000000000000000000
 	ModelCardId *string `json:"modelCardId,omitempty" xml:"modelCardId,omitempty"`
-	// The weight. The value must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.
+	// The weight. Valid values: integers from 0 to 10000. The original value is saved. For Mapping, 0 is allowed.
 	//
 	// This parameter is required.
 	//

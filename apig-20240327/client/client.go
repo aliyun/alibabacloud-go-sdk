@@ -3252,8 +3252,16 @@ func (client *Client) CreateLogicalModelWithOptions(request *CreateLogicalModelR
 	}
 
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.BillingMode) {
+		body["billingMode"] = request.BillingMode
+	}
+
 	if !dara.IsNil(request.CallStrategy) {
 		body["callStrategy"] = request.CallStrategy
+	}
+
+	if !dara.IsNil(request.Credit) {
+		body["credit"] = request.Credit
 	}
 
 	if !dara.IsNil(request.FallbackTargets) {
@@ -8038,7 +8046,7 @@ func (client *Client) GetConsumerAccessOverview(consumerId *string, request *Get
 //
 // Description:
 //
-// This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
+// *[Deprecated]*	- This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
 //
 // @param headers - map
 //
@@ -8077,7 +8085,7 @@ func (client *Client) GetConsumerAuthorizationRuleWithOptions(consumerAuthorizat
 //
 // Description:
 //
-// This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
+// *[Deprecated]*	- This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
 //
 // @return GetConsumerAuthorizationRuleResponse
 // Deprecated
@@ -9276,7 +9284,7 @@ func (client *Client) GetHiMarketConsumerCredential(consumerId *string, request 
 
 // Summary:
 //
-// Retrieves the HTTP API information.
+// Retrieves HTTP API information.
 //
 // Description:
 //
@@ -9327,7 +9335,7 @@ func (client *Client) GetHttpApiWithOptions(httpApiId *string, request *GetHttpA
 
 // Summary:
 //
-// Retrieves the HTTP API information.
+// Retrieves HTTP API information.
 //
 // Description:
 //
@@ -10056,7 +10064,7 @@ func (client *Client) GetModelTokenRateLimit(gatewayId *string, modelId *string,
 
 // Summary:
 //
-// Queries a plugin attachment.
+// Queries a plug-in attachment.
 //
 // @param headers - map
 //
@@ -10089,7 +10097,7 @@ func (client *Client) GetPluginAttachmentWithOptions(pluginAttachmentId *string,
 
 // Summary:
 //
-// Queries a plugin attachment.
+// Queries a plug-in attachment.
 //
 // @return GetPluginAttachmentResponse
 func (client *Client) GetPluginAttachment(pluginAttachmentId *string) (_result *GetPluginAttachmentResponse, _err error) {
@@ -12085,7 +12093,7 @@ func (client *Client) ListChatSessions(request *ListChatSessionsRequest) (_resul
 //
 // Description:
 //
-// This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
+// This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.
 //
 // @param request - ListConsumerAuthorizationRulesRequest
 //
@@ -12146,7 +12154,7 @@ func (client *Client) ListConsumerAuthorizationRulesWithOptions(consumerId *stri
 //
 // Description:
 //
-// This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
+// This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.
 //
 // @param request - ListConsumerAuthorizationRulesRequest
 //
@@ -14663,7 +14671,7 @@ func (client *Client) ListK8sClusterSources(gatewayId *string, request *ListK8sC
 
 // Summary:
 //
-// Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
+// Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
 //
 // @param request - ListLogicalModelsRequest
 //
@@ -14722,7 +14730,7 @@ func (client *Client) ListLogicalModelsWithOptions(request *ListLogicalModelsReq
 
 // Summary:
 //
-// Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
+// Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
 //
 // @param request - ListLogicalModelsRequest
 //
@@ -17499,7 +17507,7 @@ func (client *Client) PreviewAiModelSourceModelEndpoints(request *PreviewAiModel
 
 // Summary:
 //
-// Previews the impact of modifying a logical model.
+// Simulates the impact of modifying a logical model.
 //
 // @param request - PreviewLogicalModelUpdateRequest
 //
@@ -17516,8 +17524,16 @@ func (client *Client) PreviewLogicalModelUpdateWithOptions(logicalModelId *strin
 		}
 	}
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.BillingMode) {
+		body["billingMode"] = request.BillingMode
+	}
+
 	if !dara.IsNil(request.CallStrategy) {
 		body["callStrategy"] = request.CallStrategy
+	}
+
+	if !dara.IsNil(request.Credit) {
+		body["credit"] = request.Credit
 	}
 
 	if !dara.IsNil(request.FallbackTargets) {
@@ -17570,7 +17586,7 @@ func (client *Client) PreviewLogicalModelUpdateWithOptions(logicalModelId *strin
 
 // Summary:
 //
-// Previews the impact of modifying a logical model.
+// Simulates the impact of modifying a logical model.
 //
 // @param request - PreviewLogicalModelUpdateRequest
 //
@@ -17655,7 +17671,7 @@ func (client *Client) PublishProduct(productId *string, request *PublishProductR
 
 // Summary:
 //
-// Queries consumer authorization rules.
+// Queries the consumer authorization rules.
 //
 // @param request - QueryConsumerAuthorizationRulesRequest
 //
@@ -17758,7 +17774,7 @@ func (client *Client) QueryConsumerAuthorizationRulesWithOptions(request *QueryC
 
 // Summary:
 //
-// Queries consumer authorization rules.
+// Queries the consumer authorization rules.
 //
 // @param request - QueryConsumerAuthorizationRulesRequest
 //
@@ -21004,8 +21020,16 @@ func (client *Client) UpdateLogicalModelWithOptions(logicalModelId *string, requ
 	}
 
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.BillingMode) {
+		body["billingMode"] = request.BillingMode
+	}
+
 	if !dara.IsNil(request.CallStrategy) {
 		body["callStrategy"] = request.CallStrategy
+	}
+
+	if !dara.IsNil(request.Credit) {
+		body["credit"] = request.Credit
 	}
 
 	if !dara.IsNil(request.FallbackTargets) {

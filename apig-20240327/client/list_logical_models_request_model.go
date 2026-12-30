@@ -34,7 +34,7 @@ type ListLogicalModelsRequest struct {
 	//
 	// chat
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The maximum number of entries to return per page. Valid values: 1 to 100. This parameter is required. This operation uses token-based pagination with maxResults and nextToken instead of pageNumber and pageSize.
+	// The maximum number of entries to return per page. Valid values: 1 to 100. This parameter is required. This operation uses token-based pagination with maxResults and nextToken, and does not use pageNumber or pageSize.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type ListLogicalModelsRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The nextToken value returned in the response of the previous page. Do not specify this parameter for the first page. The nextToken value is not returned on the last page.
+	// The nextToken value returned in the response of the previous page. Do not specify this parameter for the first page. The nextToken parameter is not returned on the last page.
 	//
 	// example:
 	//

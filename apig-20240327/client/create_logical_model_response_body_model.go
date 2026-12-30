@@ -20,7 +20,7 @@ type iCreateLogicalModelResponseBody interface {
 }
 
 type CreateLogicalModelResponseBody struct {
-	// The response status code. Ok is returned upon success, and a specific business error code is returned upon failure.
+	// The response status code. Returns Ok for a successful request or a specific business error code for a failed request.
 	//
 	// example:
 	//
@@ -28,7 +28,7 @@ type CreateLogicalModelResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The business result returned by the logical model operation.
 	Data *CreateLogicalModelResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The response message that describes the request processing result.
+	// The response message that describes the result of the request.
 	//
 	// example:
 	//
@@ -98,17 +98,25 @@ func (s *CreateLogicalModelResponseBody) Validate() error {
 type CreateLogicalModelResponseBodyData struct {
 	// The intersection of all supported paths for the primary targets.
 	AvailablePaths []*CreateLogicalModelResponseBodyDataAvailablePaths `json:"availablePaths,omitempty" xml:"availablePaths,omitempty" type:"Repeated"`
-	// Returned in the new Auto mode as balanced, cheap, fast, or quality. It can be omitted for legacy configurations while keeping the base name as balanced. Omitted for Mapping and Weighted modes.
+	// The billing basis for FinOps credits. If you set this parameter to Logical, unified pricing is applied based on the entry. If you set this parameter to Actual, pricing is applied based on the actual executed model. The default value for creation is Actual. If this parameter is omitted during an update, the original configuration is retained.
+	//
+	// example:
+	//
+	// Logical
+	BillingMode *string `json:"billingMode,omitempty" xml:"billingMode,omitempty"`
+	// The call strategy. Returned only for the new version of Auto mode. Valid values: balanced, cheap, fast, and quality. Omitted for legacy configurations, where the base name remains balanced. Omitted for Mapping and Weighted modes.
 	//
 	// example:
 	//
 	// balanced
 	CallStrategy *string `json:"callStrategy,omitempty" xml:"callStrategy,omitempty"`
-	// The independent configuration delivery corresponding to the save intent. Acceptance does not indicate that the configuration has taken effect.
+	// The credit configuration. This parameter is provided only when the billingMode parameter is set to Logical. You must specify the credits per million tokens for input, output, and cache hits. The value 0 is allowed.
+	Credit *CreateLogicalModelResponseBodyDataCredit `json:"credit,omitempty" xml:"credit,omitempty" type:"Struct"`
+	// The deployment of the independent configuration that corresponds to the save intent. Acceptance does not indicate that the configuration has taken effect.
 	Deployment *CreateLogicalModelResponseBodyDataDeployment `json:"deployment,omitempty" xml:"deployment,omitempty" type:"Struct"`
-	// The ordered fallback targets. A maximum of 5 targets are allowed. They are deduplicated by the actual card ID and can be an empty array.
+	// The ordered fallback targets. You can specify up to 5 fallback targets. They are deduplicated by the actual card ID and can be an empty array.
 	FallbackTargets []*CreateLogicalModelResponseBodyDataFallbackTargets `json:"fallbackTargets,omitempty" xml:"fallbackTargets,omitempty" type:"Repeated"`
-	// The intersection of boolean features for the primary targets.
+	// The intersection of boolean features across all primary targets.
 	//
 	// example:
 	//
@@ -128,37 +136,37 @@ type CreateLogicalModelResponseBodyData struct {
 	LogicalModelId *string `json:"logicalModelId,omitempty" xml:"logicalModelId,omitempty"`
 	// The capabilities of the primary target.
 	Meta *CreateLogicalModelResponseBodyDataMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
-	// The client logical call name. The name can be up to 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with auto.
+	// The client logical call name. The name can be up to 256 bytes in UTF-8 encoding, and cannot contain spaces or slashes or start with auto.
 	//
 	// example:
 	//
 	// beta-chat
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Returned only in Auto mode. The value is true if the AI Credits Router commodity is not activated, and false if it is activated. It is omitted when the read fails or the status is unknown. Omitted for Mapping and Weighted modes.
+	// The activation requirement. This field is returned only for Auto. The value is true if the AI Credits Router product is not activated, and false if it is activated. This field is omitted if the read operation fails or the status is unknown. This field is also omitted for Mapping or Weighted.
 	RequiresActivation *bool `json:"requiresActivation,omitempty" xml:"requiresActivation,omitempty"`
-	// The response model. Actual returns the public name of the actual model. Logical returns the entry name, including SSE.
+	// The response model. If you set this parameter to Actual, the public name of the actual model is returned. If you set this parameter to Logical, the entry name is returned, including Server-Sent Events (SSE).
 	//
 	// example:
 	//
 	// Actual
 	ResponseModel *string `json:"responseModel,omitempty" xml:"responseModel,omitempty"`
-	// The revision number. It is set to 1 upon creation and increments upon each successful update.
+	// The revision number. It is set to 1 upon creation and increments with each successful update.
 	//
 	// example:
 	//
 	// 1
 	Revision *int64 `json:"revision,omitempty" xml:"revision,omitempty"`
-	// The routing policy. Valid values: Mapping, Weighted, and Auto. If Auto is specified, targets must be an empty array and slots is required.
+	// The routing policy. Valid values: Mapping, Weighted, and Auto. If you set this parameter to Auto, the targets parameter must be an empty array and the slots parameter is required.
 	//
 	// example:
 	//
 	// Weighted
 	RoutingPolicy *string `json:"routingPolicy,omitempty" xml:"routingPolicy,omitempty"`
-	// Returned only in Auto mode. Includes one to three source cards for simple, standard, and complex modes, with global deduplication across the three slots by modelCardId. Omitted for Mapping and Weighted modes.
+	// Returned only for Auto mode. Includes 1 to 3 source cards for simple, standard, or complex configurations. The three slots are globally deduplicated by modelCardId. Omitted for Mapping and Weighted modes.
 	Slots *CreateLogicalModelResponseBodyDataSlots `json:"slots,omitempty" xml:"slots,omitempty" type:"Struct"`
-	// The primary targets. For Mapping, exactly one item is required. For Weighted, the sum of the original relative weights must be greater than 0. For Auto, it must be an empty array.
+	// The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this parameter must be an empty array.
 	Targets []*CreateLogicalModelResponseBodyDataTargets `json:"targets,omitempty" xml:"targets,omitempty" type:"Repeated"`
-	// The business modification time, which does not advance during dry runs. The time is formatted in ISO 8601 (RFC 3339) in the UTC time zone, such as 2026-11-12T00:00:00Z.
+	// The time when the business configuration was modified. Dry runs do not advance this time. The time is formatted in ISO 8601 (RFC 3339) in the UTC time zone, such as 2026-11-12T00:00:00Z.
 	//
 	// example:
 	//
@@ -178,8 +186,16 @@ func (s *CreateLogicalModelResponseBodyData) GetAvailablePaths() []*CreateLogica
 	return s.AvailablePaths
 }
 
+func (s *CreateLogicalModelResponseBodyData) GetBillingMode() *string {
+	return s.BillingMode
+}
+
 func (s *CreateLogicalModelResponseBodyData) GetCallStrategy() *string {
 	return s.CallStrategy
+}
+
+func (s *CreateLogicalModelResponseBodyData) GetCredit() *CreateLogicalModelResponseBodyDataCredit {
+	return s.Credit
 }
 
 func (s *CreateLogicalModelResponseBodyData) GetDeployment() *CreateLogicalModelResponseBodyDataDeployment {
@@ -243,8 +259,18 @@ func (s *CreateLogicalModelResponseBodyData) SetAvailablePaths(v []*CreateLogica
 	return s
 }
 
+func (s *CreateLogicalModelResponseBodyData) SetBillingMode(v string) *CreateLogicalModelResponseBodyData {
+	s.BillingMode = &v
+	return s
+}
+
 func (s *CreateLogicalModelResponseBodyData) SetCallStrategy(v string) *CreateLogicalModelResponseBodyData {
 	s.CallStrategy = &v
+	return s
+}
+
+func (s *CreateLogicalModelResponseBodyData) SetCredit(v *CreateLogicalModelResponseBodyDataCredit) *CreateLogicalModelResponseBodyData {
+	s.Credit = v
 	return s
 }
 
@@ -328,6 +354,11 @@ func (s *CreateLogicalModelResponseBodyData) Validate() error {
 			}
 		}
 	}
+	if s.Credit != nil {
+		if err := s.Credit.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Deployment != nil {
 		if err := s.Deployment.Validate(); err != nil {
 			return err
@@ -365,7 +396,7 @@ func (s *CreateLogicalModelResponseBodyData) Validate() error {
 }
 
 type CreateLogicalModelResponseBodyDataAvailablePaths struct {
-	// Populated with /v1/chat/completions only during new Messages conversion.
+	// The target path for conversion. This is set to /v1/chat/completions only when the new version of Messages conversion is used.
 	//
 	// example:
 	//
@@ -424,20 +455,95 @@ func (s *CreateLogicalModelResponseBodyDataAvailablePaths) Validate() error {
 	return dara.Validate(s)
 }
 
+type CreateLogicalModelResponseBodyDataCredit struct {
+	// The unit price per million cache hit tokens, in credits. The value cannot be less than 0.
+	//
+	// example:
+	//
+	// 3
+	CacheCost *float32 `json:"cacheCost,omitempty" xml:"cacheCost,omitempty"`
+	// The unit price per million input tokens, in credits. The cached portion is billed based on the cacheCost parameter. The value cannot be less than 0.
+	//
+	// example:
+	//
+	// 17
+	InputCost *float32 `json:"inputCost,omitempty" xml:"inputCost,omitempty"`
+	// The unit price per million output tokens, in credits. The value cannot be less than 0.
+	//
+	// example:
+	//
+	// 23
+	OutputCost *float32 `json:"outputCost,omitempty" xml:"outputCost,omitempty"`
+	// The pricing type. Valid value: fixed, which indicates that credits are deducted based on a fixed unit price.
+	//
+	// example:
+	//
+	// fixed
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s CreateLogicalModelResponseBodyDataCredit) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateLogicalModelResponseBodyDataCredit) GoString() string {
+	return s.String()
+}
+
+func (s *CreateLogicalModelResponseBodyDataCredit) GetCacheCost() *float32 {
+	return s.CacheCost
+}
+
+func (s *CreateLogicalModelResponseBodyDataCredit) GetInputCost() *float32 {
+	return s.InputCost
+}
+
+func (s *CreateLogicalModelResponseBodyDataCredit) GetOutputCost() *float32 {
+	return s.OutputCost
+}
+
+func (s *CreateLogicalModelResponseBodyDataCredit) GetType() *string {
+	return s.Type
+}
+
+func (s *CreateLogicalModelResponseBodyDataCredit) SetCacheCost(v float32) *CreateLogicalModelResponseBodyDataCredit {
+	s.CacheCost = &v
+	return s
+}
+
+func (s *CreateLogicalModelResponseBodyDataCredit) SetInputCost(v float32) *CreateLogicalModelResponseBodyDataCredit {
+	s.InputCost = &v
+	return s
+}
+
+func (s *CreateLogicalModelResponseBodyDataCredit) SetOutputCost(v float32) *CreateLogicalModelResponseBodyDataCredit {
+	s.OutputCost = &v
+	return s
+}
+
+func (s *CreateLogicalModelResponseBodyDataCredit) SetType(v string) *CreateLogicalModelResponseBodyDataCredit {
+	s.Type = &v
+	return s
+}
+
+func (s *CreateLogicalModelResponseBodyDataCredit) Validate() error {
+	return dara.Validate(s)
+}
+
 type CreateLogicalModelResponseBodyDataDeployment struct {
-	// The ID of the current shared configuration delivery.
+	// The ID of the current shared configuration deployment.
 	//
 	// example:
 	//
 	// op-d00000000000000000000
 	OperationId *string `json:"operationId,omitempty" xml:"operationId,omitempty"`
-	// The configuration version of the object.
+	// The revision of the object configuration.
 	//
 	// example:
 	//
 	// 1
 	Revision *int64 `json:"revision,omitempty" xml:"revision,omitempty"`
-	// The deployment status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This is not the API release status.
+	// The deployment status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This is not the API publish status.
 	//
 	// example:
 	//
@@ -517,27 +623,27 @@ func (s *CreateLogicalModelResponseBodyDataFallbackTargets) Validate() error {
 }
 
 type CreateLogicalModelResponseBodyDataMeta struct {
-	// The minimum value when all primary targets are known. Otherwise, it is omitted.
+	// The maximum number of input tokens. This is the minimum value across all primary targets when known. Otherwise, it is omitted.
 	//
 	// example:
 	//
 	// 32768
 	MaxInputTokens *int64 `json:"maxInputTokens,omitempty" xml:"maxInputTokens,omitempty"`
-	// The minimum value when all primary targets are known. Otherwise, it is omitted.
+	// The maximum number of input tokens. This is the minimum value across all primary targets when known. Otherwise, it is omitted.
 	//
 	// example:
 	//
 	// 8192
 	MaxOutputTokens *int64 `json:"maxOutputTokens,omitempty" xml:"maxOutputTokens,omitempty"`
-	// The minimum value when all primary targets are known. Otherwise, it is omitted.
+	// The maximum number of input tokens. This is the minimum value across all primary targets when known. Otherwise, it is omitted.
 	//
 	// example:
 	//
 	// 40960
 	MaxTokens *int64 `json:"maxTokens,omitempty" xml:"maxTokens,omitempty"`
-	// The intersection of supported input modalities for the primary targets.
+	// The intersection of supported input modalities across all primary targets.
 	SupportedInputModalities []*string `json:"supportedInputModalities,omitempty" xml:"supportedInputModalities,omitempty" type:"Repeated"`
-	// The intersection of supported input modalities for the primary targets.
+	// The intersection of supported input modalities across all primary targets.
 	SupportedOutputModalities []*string `json:"supportedOutputModalities,omitempty" xml:"supportedOutputModalities,omitempty" type:"Repeated"`
 }
 
@@ -599,15 +705,15 @@ func (s *CreateLogicalModelResponseBodyDataMeta) Validate() error {
 }
 
 type CreateLogicalModelResponseBodyDataSlots struct {
-	// The complex slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+	// The complex slot, which can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
 	//
 	// This parameter is required.
 	Complex []*CreateLogicalModelResponseBodyDataSlotsComplex `json:"complex,omitempty" xml:"complex,omitempty" type:"Repeated"`
-	// The simple slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+	// The simple slot, which can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
 	//
 	// This parameter is required.
 	Simple []*CreateLogicalModelResponseBodyDataSlotsSimple `json:"simple,omitempty" xml:"simple,omitempty" type:"Repeated"`
-	// The standard slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+	// The standard slot, which can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
 	//
 	// This parameter is required.
 	Standard []*CreateLogicalModelResponseBodyDataSlotsStandard `json:"standard,omitempty" xml:"standard,omitempty" type:"Repeated"`
@@ -680,7 +786,7 @@ func (s *CreateLogicalModelResponseBodyDataSlots) Validate() error {
 }
 
 type CreateLogicalModelResponseBodyDataSlotsComplex struct {
-	// The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
+	// The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -712,7 +818,7 @@ func (s *CreateLogicalModelResponseBodyDataSlotsComplex) Validate() error {
 }
 
 type CreateLogicalModelResponseBodyDataSlotsSimple struct {
-	// The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
+	// The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -744,7 +850,7 @@ func (s *CreateLogicalModelResponseBodyDataSlotsSimple) Validate() error {
 }
 
 type CreateLogicalModelResponseBodyDataSlotsStandard struct {
-	// The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
+	// The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -776,7 +882,7 @@ func (s *CreateLogicalModelResponseBodyDataSlotsStandard) Validate() error {
 }
 
 type CreateLogicalModelResponseBodyDataTargets struct {
-	// The ID of the actual source model card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
+	// The ID of the actual source model card in the same instance. The ID starts with msc-. Virtual machines (VMs) or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -784,7 +890,7 @@ type CreateLogicalModelResponseBodyDataTargets struct {
 	//
 	// msc-d00000000000000000000
 	ModelCardId *string `json:"modelCardId,omitempty" xml:"modelCardId,omitempty"`
-	// The weight. Valid values: integers from 0 to 10000. The original value is retained. For Mapping, 0 is allowed.
+	// The weight. The value must be an integer from 0 to 10000 and is saved as is. For the Mapping policy, 0 is allowed.
 	//
 	// This parameter is required.
 	//

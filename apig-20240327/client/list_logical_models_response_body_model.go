@@ -98,19 +98,19 @@ func (s *ListLogicalModelsResponseBody) Validate() error {
 type ListLogicalModelsResponseBodyData struct {
 	// The list of logical models.
 	Items []*ListLogicalModelsResponseBodyDataItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The maximum number of entries returned for the current request.
+	// The maximum number of entries returned in this request.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The cursor token for querying the next page. This parameter is not returned if no more data is available.
+	// The cursor token for querying the next page. This field is not returned when no more data is available.
 	//
 	// example:
 	//
 	// next-token-xxxxxxxx
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The total number of entries.
+	// The total number of items.
 	//
 	// example:
 	//
@@ -178,15 +178,23 @@ func (s *ListLogicalModelsResponseBodyData) Validate() error {
 type ListLogicalModelsResponseBodyDataItems struct {
 	// The list of call paths commonly supported by all primary targets.
 	AvailablePaths []*ListLogicalModelsResponseBodyDataItemsAvailablePaths `json:"availablePaths,omitempty" xml:"availablePaths,omitempty" type:"Repeated"`
-	// The call strategy. This parameter is returned only for the Auto policy. Valid values: balanced, cheap, fast, and quality. This parameter can be omitted. If omitted, the default strategy is balanced. This parameter is not returned for the Mapping and Weighted policies.
+	// The billing basis for FinOps credits. Logical applies unified pricing based on the entry. Actual applies pricing based on the actual executed model. The default value for creation is Actual. If omitted during an update, the original configuration is retained.
+	//
+	// example:
+	//
+	// Logical
+	BillingMode *string `json:"billingMode,omitempty" xml:"billingMode,omitempty"`
+	// The call strategy returned only for Auto. Valid values: balanced, cheap, fast, and quality. This field can be omitted. If omitted, the default strategy is balanced. This field is not returned for Mapping or Weighted.
 	//
 	// example:
 	//
 	// balanced
 	CallStrategy *string `json:"callStrategy,omitempty" xml:"callStrategy,omitempty"`
-	// The configuration delivery record. A successful API response only indicates that the request is accepted and does not mean that the configuration has taken effect.
+	// The credit configuration, which is provided only for Logical. It specifies the credits per million tokens for input, output, and cache hits. All three fields are required and can be zero.
+	Credit *ListLogicalModelsResponseBodyDataItemsCredit `json:"credit,omitempty" xml:"credit,omitempty" type:"Struct"`
+	// The configuration delivery record. A successful API response only indicates that the request is accepted, not that the configuration has taken effect.
 	Deployment *ListLogicalModelsResponseBodyDataItemsDeployment `json:"deployment,omitempty" xml:"deployment,omitempty" type:"Struct"`
-	// The ordered fallback targets. A maximum of 5 fallback targets are supported. The targets are deduplicated by the actual card ID. This parameter can be an empty array.
+	// The ordered fallback targets. A maximum of 5 targets are supported. They are deduplicated by the actual card ID and can be an empty array.
 	FallbackTargets []*ListLogicalModelsResponseBodyDataItemsFallbackTargets `json:"fallbackTargets,omitempty" xml:"fallbackTargets,omitempty" type:"Repeated"`
 	// The intersection of the Boolean capabilities of all primary targets.
 	//
@@ -200,45 +208,45 @@ type ListLogicalModelsResponseBodyDataItems struct {
 	//
 	// gw-xxxxxxxx
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The logical model ID. The ID starts with vm-.
+	// The logical model ID, which starts with vm-.
 	//
 	// example:
 	//
 	// vm-xxxxxxxx
 	LogicalModelId *string `json:"logicalModelId,omitempty" xml:"logicalModelId,omitempty"`
-	// The aggregated information about the capabilities of the primary targets.
+	// The aggregated information of the primary target capabilities.
 	Meta *ListLogicalModelsResponseBodyDataItemsMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
-	// The client logical call name. The name must be encoded in UTF-8, up to 256 bytes in length, and cannot contain spaces or slashes, or start with auto.
+	// The client logical call name. It supports up to 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with auto.
 	//
 	// example:
 	//
 	// chat-entry
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Specifies whether activation is required. This parameter is returned only for the Auto policy. The value is true if the AI Credits Router commodity is not activated, and false if it is activated. This parameter is omitted if the read operation fails or the status is unknown. This parameter is omitted for the Mapping and Weighted policies.
+	// Returned only for Auto. The value is true if the AI Credits Router commodity is not activated, and false if it is activated. This field is omitted if the read operation fails or the status is unknown. This field is also omitted for Mapping or Weighted.
 	RequiresActivation *bool `json:"requiresActivation,omitempty" xml:"requiresActivation,omitempty"`
-	// The response model type. If the value is Actual, the public name of the actual model is returned. If the value is Logical, the entry name of the logical model is returned.
+	// The response model type. Actual returns the public name of the actual model. Logical returns the entry name of the logical model.
 	//
 	// example:
 	//
 	// Logical
 	ResponseModel *string `json:"responseModel,omitempty" xml:"responseModel,omitempty"`
-	// The object version number. The initial value is 1 upon creation and increments with each successful update.
+	// The object version number. It is set to 1 upon creation and increments with each successful update.
 	//
 	// example:
 	//
 	// 1
 	Revision *int64 `json:"revision,omitempty" xml:"revision,omitempty"`
-	// The routing policy. Valid values: Mapping, Weighted, and Auto. If the value is Auto, the targets parameter must be an empty array and the slots parameter is required.
+	// The routing policy. Valid values: Mapping, Weighted, or Auto. If Auto is specified, targets must be an empty array and slots is required.
 	//
 	// example:
 	//
 	// Mapping
 	RoutingPolicy *string `json:"routingPolicy,omitempty" xml:"routingPolicy,omitempty"`
-	// The slots. This parameter is returned only for the Auto policy. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This parameter is omitted for the Mapping and Weighted policies.
+	// The slots. This field is returned only for Auto. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This field is omitted for Mapping and Weighted.
 	Slots *ListLogicalModelsResponseBodyDataItemsSlots `json:"slots,omitempty" xml:"slots,omitempty" type:"Struct"`
-	// The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this must be an empty array.
+	// The primary targets. For Mapping, exactly one item is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, it must be an empty array.
 	Targets []*ListLogicalModelsResponseBodyDataItemsTargets `json:"targets,omitempty" xml:"targets,omitempty" type:"Repeated"`
-	// The last modification time. The time is in the ISO 8601 (RFC 3339) format and in the UTC time zone, such as 2026-05-15T10:00:00Z.
+	// The last modification time in ISO 8601 (RFC 3339) format in the UTC time zone, such as 2026-05-15T10:00:00Z.
 	//
 	// example:
 	//
@@ -258,8 +266,16 @@ func (s *ListLogicalModelsResponseBodyDataItems) GetAvailablePaths() []*ListLogi
 	return s.AvailablePaths
 }
 
+func (s *ListLogicalModelsResponseBodyDataItems) GetBillingMode() *string {
+	return s.BillingMode
+}
+
 func (s *ListLogicalModelsResponseBodyDataItems) GetCallStrategy() *string {
 	return s.CallStrategy
+}
+
+func (s *ListLogicalModelsResponseBodyDataItems) GetCredit() *ListLogicalModelsResponseBodyDataItemsCredit {
+	return s.Credit
 }
 
 func (s *ListLogicalModelsResponseBodyDataItems) GetDeployment() *ListLogicalModelsResponseBodyDataItemsDeployment {
@@ -323,8 +339,18 @@ func (s *ListLogicalModelsResponseBodyDataItems) SetAvailablePaths(v []*ListLogi
 	return s
 }
 
+func (s *ListLogicalModelsResponseBodyDataItems) SetBillingMode(v string) *ListLogicalModelsResponseBodyDataItems {
+	s.BillingMode = &v
+	return s
+}
+
 func (s *ListLogicalModelsResponseBodyDataItems) SetCallStrategy(v string) *ListLogicalModelsResponseBodyDataItems {
 	s.CallStrategy = &v
+	return s
+}
+
+func (s *ListLogicalModelsResponseBodyDataItems) SetCredit(v *ListLogicalModelsResponseBodyDataItemsCredit) *ListLogicalModelsResponseBodyDataItems {
+	s.Credit = v
 	return s
 }
 
@@ -408,6 +434,11 @@ func (s *ListLogicalModelsResponseBodyDataItems) Validate() error {
 			}
 		}
 	}
+	if s.Credit != nil {
+		if err := s.Credit.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Deployment != nil {
 		if err := s.Deployment.Validate(); err != nil {
 			return err
@@ -445,7 +476,7 @@ func (s *ListLogicalModelsResponseBodyDataItems) Validate() error {
 }
 
 type ListLogicalModelsResponseBodyDataItemsAvailablePaths struct {
-	// The conversion target path. This parameter is set to /v1/chat/completions only when the new version of Messages conversion is used.
+	// The target path for conversion. This field is set to /v1/chat/completions only when the new Messages conversion is used.
 	//
 	// example:
 	//
@@ -504,6 +535,81 @@ func (s *ListLogicalModelsResponseBodyDataItemsAvailablePaths) Validate() error 
 	return dara.Validate(s)
 }
 
+type ListLogicalModelsResponseBodyDataItemsCredit struct {
+	// The unit price per million cache hit tokens, in credits. The value cannot be less than 0.
+	//
+	// example:
+	//
+	// 3
+	CacheCost *float32 `json:"cacheCost,omitempty" xml:"cacheCost,omitempty"`
+	// The unit price per million input tokens, in credits. Cache hits are billed based on cacheCost. The value cannot be less than 0.
+	//
+	// example:
+	//
+	// 17
+	InputCost *float32 `json:"inputCost,omitempty" xml:"inputCost,omitempty"`
+	// The unit price per million output tokens, in credits. The value cannot be less than 0.
+	//
+	// example:
+	//
+	// 23
+	OutputCost *float32 `json:"outputCost,omitempty" xml:"outputCost,omitempty"`
+	// The pricing type. Valid value: fixed, which indicates that credits are deducted based on a fixed unit price.
+	//
+	// example:
+	//
+	// fixed
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s ListLogicalModelsResponseBodyDataItemsCredit) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListLogicalModelsResponseBodyDataItemsCredit) GoString() string {
+	return s.String()
+}
+
+func (s *ListLogicalModelsResponseBodyDataItemsCredit) GetCacheCost() *float32 {
+	return s.CacheCost
+}
+
+func (s *ListLogicalModelsResponseBodyDataItemsCredit) GetInputCost() *float32 {
+	return s.InputCost
+}
+
+func (s *ListLogicalModelsResponseBodyDataItemsCredit) GetOutputCost() *float32 {
+	return s.OutputCost
+}
+
+func (s *ListLogicalModelsResponseBodyDataItemsCredit) GetType() *string {
+	return s.Type
+}
+
+func (s *ListLogicalModelsResponseBodyDataItemsCredit) SetCacheCost(v float32) *ListLogicalModelsResponseBodyDataItemsCredit {
+	s.CacheCost = &v
+	return s
+}
+
+func (s *ListLogicalModelsResponseBodyDataItemsCredit) SetInputCost(v float32) *ListLogicalModelsResponseBodyDataItemsCredit {
+	s.InputCost = &v
+	return s
+}
+
+func (s *ListLogicalModelsResponseBodyDataItemsCredit) SetOutputCost(v float32) *ListLogicalModelsResponseBodyDataItemsCredit {
+	s.OutputCost = &v
+	return s
+}
+
+func (s *ListLogicalModelsResponseBodyDataItemsCredit) SetType(v string) *ListLogicalModelsResponseBodyDataItemsCredit {
+	s.Type = &v
+	return s
+}
+
+func (s *ListLogicalModelsResponseBodyDataItemsCredit) Validate() error {
+	return dara.Validate(s)
+}
+
 type ListLogicalModelsResponseBodyDataItemsDeployment struct {
 	// The ID of the current configuration delivery operation.
 	//
@@ -511,13 +617,13 @@ type ListLogicalModelsResponseBodyDataItemsDeployment struct {
 	//
 	// op-xxxxxxxx
 	OperationId *string `json:"operationId,omitempty" xml:"operationId,omitempty"`
-	// The object configuration version.
+	// The configuration version of the object.
 	//
 	// example:
 	//
 	// 1
 	Revision *int64 `json:"revision,omitempty" xml:"revision,omitempty"`
-	// The configuration delivery status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This status is independent of the API release status.
+	// The configuration deployment status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This status is unrelated to the API release status.
 	//
 	// example:
 	//
@@ -597,19 +703,19 @@ func (s *ListLogicalModelsResponseBodyDataItemsFallbackTargets) Validate() error
 }
 
 type ListLogicalModelsResponseBodyDataItemsMeta struct {
-	// The minimum input token limit when all primary targets declare the limit. This parameter is not returned if the limit of any target is unknown.
+	// The minimum input token limit when all primary targets declare it. This field is not returned if any target is unknown.
 	//
 	// example:
 	//
 	// 128000
 	MaxInputTokens *int64 `json:"maxInputTokens,omitempty" xml:"maxInputTokens,omitempty"`
-	// The minimum output token limit when all primary targets declare the limit. This parameter is not returned if the limit of any target is unknown.
+	// The minimum output token limit when all primary targets declare it. This field is not returned if any target is unknown.
 	//
 	// example:
 	//
 	// 16384
 	MaxOutputTokens *int64 `json:"maxOutputTokens,omitempty" xml:"maxOutputTokens,omitempty"`
-	// The minimum total token limit when all primary targets declare the limit. This parameter is not returned if the limit of any target is unknown.
+	// The minimum total token limit when all primary targets declare it. This field is not returned if any target is unknown.
 	//
 	// example:
 	//
@@ -760,7 +866,7 @@ func (s *ListLogicalModelsResponseBodyDataItemsSlots) Validate() error {
 }
 
 type ListLogicalModelsResponseBodyDataItemsSlotsComplex struct {
-	// The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+	// The ID of the actual source card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -792,7 +898,7 @@ func (s *ListLogicalModelsResponseBodyDataItemsSlotsComplex) Validate() error {
 }
 
 type ListLogicalModelsResponseBodyDataItemsSlotsSimple struct {
-	// The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+	// The ID of the actual source card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -824,7 +930,7 @@ func (s *ListLogicalModelsResponseBodyDataItemsSlotsSimple) Validate() error {
 }
 
 type ListLogicalModelsResponseBodyDataItemsSlotsStandard struct {
-	// The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+	// The ID of the actual source card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -856,7 +962,7 @@ func (s *ListLogicalModelsResponseBodyDataItemsSlotsStandard) Validate() error {
 }
 
 type ListLogicalModelsResponseBodyDataItemsTargets struct {
-	// The ID of the actual source model card within the same instance. The ID starts with msc-. Virtual machines (VMs) or service overrides are not supported.
+	// The ID of the actual source model card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -864,7 +970,7 @@ type ListLogicalModelsResponseBodyDataItemsTargets struct {
 	//
 	// msc-xxxxxxxx
 	ModelCardId *string `json:"modelCardId,omitempty" xml:"modelCardId,omitempty"`
-	// The weight. The value must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.
+	// The weight. It must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.
 	//
 	// This parameter is required.
 	//

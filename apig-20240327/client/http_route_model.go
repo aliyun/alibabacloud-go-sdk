@@ -15,6 +15,8 @@ type iHttpRoute interface {
 	GetBuiltin() *string
 	SetCreateTimestamp(v int64) *HttpRoute
 	GetCreateTimestamp() *int64
+	SetDeployErrorMessage(v string) *HttpRoute
+	GetDeployErrorMessage() *string
 	SetDeployStatus(v string) *HttpRoute
 	GetDeployStatus() *string
 	SetDescription(v string) *HttpRoute
@@ -52,12 +54,18 @@ type HttpRoute struct {
 	//
 	// true
 	Builtin *string `json:"builtin,omitempty" xml:"builtin,omitempty"`
-	// The creation time. Unit: milliseconds.
+	// The creation time, in milliseconds.
 	//
 	// example:
 	//
 	// 1726649310593
 	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
+	// The reason for the last deployment failure.
+	//
+	// example:
+	//
+	// service not found
+	DeployErrorMessage *string `json:"deployErrorMessage,omitempty" xml:"deployErrorMessage,omitempty"`
 	// The deployment status.
 	//
 	// example:
@@ -70,13 +78,13 @@ type HttpRoute struct {
 	//
 	// Product center staging route
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The ExtProc service selection actually mounted for fixed dynamic forwarding routes. This field is not returned when there is no matching binding.
+	// The ExtProc service selection mounted to the fixed dynamic forwarding route. This field is not returned when there is no matching binding.
 	DfpConfig *HttpRouteDfpConfig `json:"dfpConfig,omitempty" xml:"dfpConfig,omitempty" type:"Struct"`
 	// The list of domain name information.
 	DomainInfos []*HttpRouteDomainInfos `json:"domainInfos,omitempty" xml:"domainInfos,omitempty" type:"Repeated"`
 	// The environment context of the routing.
 	EnvironmentInfo *HttpRouteEnvironmentInfo `json:"environmentInfo,omitempty" xml:"environmentInfo,omitempty" type:"Struct"`
-	// The route publish status.
+	// The routing publish status.
 	GatewayStatus map[string]*string `json:"gatewayStatus,omitempty" xml:"gatewayStatus,omitempty"`
 	// The matching rules for the route.
 	Match *HttpRouteMatch `json:"match,omitempty" xml:"match,omitempty"`
@@ -88,9 +96,9 @@ type HttpRoute struct {
 	//
 	// itemcenter-pre-route
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect upon the next successful publish.
+	// The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect after the next successful publication.
 	PolicyConfigs []*HttpApiPolicyConfigs `json:"policyConfigs,omitempty" xml:"policyConfigs,omitempty" type:"Repeated"`
-	// The version of the current policy list returned by GetHttpApiRoute. You can pass this value to expectedPolicyRevision when updating.
+	// The version of the current policy list returned by GetHttpApiRoute. Pass this value to expectedPolicyRevision when updating.
 	//
 	// example:
 	//
@@ -102,7 +110,7 @@ type HttpRoute struct {
 	//
 	// hr-crf5l7tlhtgp91t***
 	RouteId *string `json:"routeId,omitempty" xml:"routeId,omitempty"`
-	// The update time. Unit: milliseconds.
+	// The update time, in milliseconds.
 	//
 	// example:
 	//
@@ -128,6 +136,10 @@ func (s *HttpRoute) GetBuiltin() *string {
 
 func (s *HttpRoute) GetCreateTimestamp() *int64 {
 	return s.CreateTimestamp
+}
+
+func (s *HttpRoute) GetDeployErrorMessage() *string {
+	return s.DeployErrorMessage
 }
 
 func (s *HttpRoute) GetDeployStatus() *string {
@@ -194,6 +206,11 @@ func (s *HttpRoute) SetBuiltin(v string) *HttpRoute {
 
 func (s *HttpRoute) SetCreateTimestamp(v int64) *HttpRoute {
 	s.CreateTimestamp = &v
+	return s
+}
+
+func (s *HttpRoute) SetDeployErrorMessage(v string) *HttpRoute {
+	s.DeployErrorMessage = &v
 	return s
 }
 
@@ -420,9 +437,11 @@ type HttpRouteEnvironmentInfo struct {
 	//
 	// itemcenter-pre
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The list of default second-level domain names for the environment.
+	// The actually published domain names of the current route. This field is returned only for HTTP and WebSocket API routes. An empty array indicates that no domain names are published. If this field is not returned, it indicates that the information cannot be obtained.
+	PublishedDomains []*HttpRouteEnvironmentInfoPublishedDomains `json:"publishedDomains,omitempty" xml:"publishedDomains,omitempty" type:"Repeated"`
+	// The list of default second-level domain names of the environment.
 	SubDomains []*HttpRouteEnvironmentInfoSubDomains `json:"subDomains,omitempty" xml:"subDomains,omitempty" type:"Repeated"`
-	// Specifies whether to show only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.
+	// Specifies whether to display only the successfully published default domain names of the environment. If set to true, the absence of a default domain name indicates that no default entry is currently published. If this field is not returned, the original semantics of environment candidate domain names apply.
 	//
 	// example:
 	//
@@ -454,6 +473,10 @@ func (s *HttpRouteEnvironmentInfo) GetName() *string {
 	return s.Name
 }
 
+func (s *HttpRouteEnvironmentInfo) GetPublishedDomains() []*HttpRouteEnvironmentInfoPublishedDomains {
+	return s.PublishedDomains
+}
+
 func (s *HttpRouteEnvironmentInfo) GetSubDomains() []*HttpRouteEnvironmentInfoSubDomains {
 	return s.SubDomains
 }
@@ -482,6 +505,11 @@ func (s *HttpRouteEnvironmentInfo) SetName(v string) *HttpRouteEnvironmentInfo {
 	return s
 }
 
+func (s *HttpRouteEnvironmentInfo) SetPublishedDomains(v []*HttpRouteEnvironmentInfoPublishedDomains) *HttpRouteEnvironmentInfo {
+	s.PublishedDomains = v
+	return s
+}
+
 func (s *HttpRouteEnvironmentInfo) SetSubDomains(v []*HttpRouteEnvironmentInfoSubDomains) *HttpRouteEnvironmentInfo {
 	s.SubDomains = v
 	return s
@@ -496,6 +524,15 @@ func (s *HttpRouteEnvironmentInfo) Validate() error {
 	if s.GatewayInfo != nil {
 		if err := s.GatewayInfo.Validate(); err != nil {
 			return err
+		}
+	}
+	if s.PublishedDomains != nil {
+		for _, item := range s.PublishedDomains {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
 		}
 	}
 	if s.SubDomains != nil {
@@ -567,6 +604,81 @@ func (s *HttpRouteEnvironmentInfoGatewayInfo) SetName(v string) *HttpRouteEnviro
 }
 
 func (s *HttpRouteEnvironmentInfoGatewayInfo) Validate() error {
+	return dara.Validate(s)
+}
+
+type HttpRouteEnvironmentInfoPublishedDomains struct {
+	// The domain name ID. This field is not returned when it cannot be mapped to an existing domain name record.
+	//
+	// example:
+	//
+	// d-xxx
+	DomainId *string `json:"domainId,omitempty" xml:"domainId,omitempty"`
+	// The domain name.
+	//
+	// example:
+	//
+	// www.example.com
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The network type. Valid values: Internet and Intranet. This field is returned only for the default domain names of the environment.
+	//
+	// example:
+	//
+	// Internet
+	NetworkType *string `json:"networkType,omitempty" xml:"networkType,omitempty"`
+	// The access protocol. Valid values: HTTP and HTTPS.
+	//
+	// example:
+	//
+	// HTTPS
+	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
+}
+
+func (s HttpRouteEnvironmentInfoPublishedDomains) String() string {
+	return dara.Prettify(s)
+}
+
+func (s HttpRouteEnvironmentInfoPublishedDomains) GoString() string {
+	return s.String()
+}
+
+func (s *HttpRouteEnvironmentInfoPublishedDomains) GetDomainId() *string {
+	return s.DomainId
+}
+
+func (s *HttpRouteEnvironmentInfoPublishedDomains) GetName() *string {
+	return s.Name
+}
+
+func (s *HttpRouteEnvironmentInfoPublishedDomains) GetNetworkType() *string {
+	return s.NetworkType
+}
+
+func (s *HttpRouteEnvironmentInfoPublishedDomains) GetProtocol() *string {
+	return s.Protocol
+}
+
+func (s *HttpRouteEnvironmentInfoPublishedDomains) SetDomainId(v string) *HttpRouteEnvironmentInfoPublishedDomains {
+	s.DomainId = &v
+	return s
+}
+
+func (s *HttpRouteEnvironmentInfoPublishedDomains) SetName(v string) *HttpRouteEnvironmentInfoPublishedDomains {
+	s.Name = &v
+	return s
+}
+
+func (s *HttpRouteEnvironmentInfoPublishedDomains) SetNetworkType(v string) *HttpRouteEnvironmentInfoPublishedDomains {
+	s.NetworkType = &v
+	return s
+}
+
+func (s *HttpRouteEnvironmentInfoPublishedDomains) SetProtocol(v string) *HttpRouteEnvironmentInfoPublishedDomains {
+	s.Protocol = &v
+	return s
+}
+
+func (s *HttpRouteEnvironmentInfoPublishedDomains) Validate() error {
 	return dara.Validate(s)
 }
 
@@ -658,7 +770,7 @@ type HttpRouteMcpServerInfo struct {
 	//
 	// import-001
 	ImportInstanceId *string `json:"importInstanceId,omitempty" xml:"importInstanceId,omitempty"`
-	// The Nacos MCP server identifier.
+	// The Nacos MCP server ID.
 	//
 	// example:
 	//
@@ -670,7 +782,7 @@ type HttpRouteMcpServerInfo struct {
 	//
 	// default
 	ImportNamespace *string `json:"importNamespace,omitempty" xml:"importNamespace,omitempty"`
-	// The MCP routing information.
+	// The MCP route information.
 	McpRouteConfig *HttpRouteMcpServerInfoMcpRouteConfig `json:"mcpRouteConfig,omitempty" xml:"mcpRouteConfig,omitempty" type:"Struct"`
 	// The MCP server metadata configuration.
 	//

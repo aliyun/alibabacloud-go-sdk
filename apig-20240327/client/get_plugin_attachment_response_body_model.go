@@ -96,7 +96,7 @@ func (s *GetPluginAttachmentResponseBody) Validate() error {
 }
 
 type GetPluginAttachmentResponseBodyData struct {
-	// Indicates whether the plugin is enabled.
+	// Indicates whether the plug-in is enabled.
 	//
 	// example:
 	//
@@ -108,21 +108,21 @@ type GetPluginAttachmentResponseBodyData struct {
 	GatewayInfo *GatewayInfo `json:"gatewayInfo,omitempty" xml:"gatewayInfo,omitempty"`
 	// The parent mounted resource information.
 	ParentResourceInfo *ParentResourceInfo `json:"parentResourceInfo,omitempty" xml:"parentResourceInfo,omitempty"`
-	// The ID of the plugin attachment.
+	// The ID of the plug-in attachment.
 	//
 	// example:
 	//
 	// pa-d05f1tmm1hku195dd8j0
 	PluginAttachmentId *string `json:"pluginAttachmentId,omitempty" xml:"pluginAttachmentId,omitempty"`
-	// The plugin class information.
+	// The plug-in class information.
 	PluginClassInfo *PluginClassInfo `json:"pluginClassInfo,omitempty" xml:"pluginClassInfo,omitempty"`
-	// The Base64-encoded content of the original plugin configuration.
+	// The Base64-encoded content of the original plug-in configuration.
 	//
 	// example:
 	//
 	// cHJlcGVuZDoKLSByb2xlOiBzeXN0ZW0KICBjb250ZW50OiDor7fkvb/nlKjoi7Hor63lm57nrZTpl67popgKYXBwZW5kOgotIHJvbGU6IHVzZXIKICBjb250ZW50OiDmr4/mrKHlm57nrZTlrozpl67popjvvIzlsJ3or5Xov5vooYzlj43pl64K
 	PluginConfig *string `json:"pluginConfig,omitempty" xml:"pluginConfig,omitempty"`
-	// The ID of the plugin.
+	// The ID of the plug-in.
 	//
 	// example:
 	//

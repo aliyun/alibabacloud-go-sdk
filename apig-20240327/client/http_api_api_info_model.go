@@ -54,23 +54,23 @@ type HttpApiApiInfo struct {
 	AiProtocols []*string `json:"aiProtocols,omitempty" xml:"aiProtocols,omitempty" type:"Repeated"`
 	// The authentication configuration.
 	AuthConfig *AuthConfig `json:"authConfig,omitempty" xml:"authConfig,omitempty"`
-	// The API base path.
+	// The base path of the API.
 	//
 	// example:
 	//
 	// /v1
 	BasePath *string `json:"basePath,omitempty" xml:"basePath,omitempty"`
-	// The deployment status of API operations.
+	// The publishing status of API operations.
 	DeployCntMap map[string]*HttpApiApiInfoDeployCntMapValue `json:"deployCntMap,omitempty" xml:"deployCntMap,omitempty"`
 	// The list of API deployment configurations.
 	DeployConfigs []*HttpApiDeployConfig `json:"deployConfigs,omitempty" xml:"deployConfigs,omitempty" type:"Repeated"`
-	// The API description.
+	// The description of the API.
 	//
 	// example:
 	//
-	// Test API
+	// Test-only API
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Specifies whether to enable authentication.
+	// Specifies whether authentication is enabled.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type HttpApiApiInfo struct {
 	//
 	// api-xxx
 	HttpApiId *string `json:"httpApiId,omitempty" xml:"httpApiId,omitempty"`
-	// The HTTP Ingress API information.
+	// The information about the HTTP Ingress API.
 	IngressInfo *HttpApiApiInfoIngressInfo `json:"ingressInfo,omitempty" xml:"ingressInfo,omitempty" type:"Struct"`
 	// The model category.
 	//
@@ -118,7 +118,7 @@ type HttpApiApiInfo struct {
 	//
 	// Rest
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The API versioning information.
+	// The versioning information of the API.
 	VersionInfo *HttpApiVersionInfo `json:"versionInfo,omitempty" xml:"versionInfo,omitempty"`
 }
 
@@ -336,6 +336,12 @@ type HttpApiApiInfoEnvironments struct {
 	//
 	// test
 	Alias *string `json:"alias,omitempty" xml:"alias,omitempty"`
+	// The API deployment instance ID. This is returned only for REST APIs. Each deployment within the same gateway has a unique ID.
+	//
+	// example:
+	//
+	// ai-xxx
+	ApiInstanceId *string `json:"apiInstanceId,omitempty" xml:"apiInstanceId,omitempty"`
 	// The deployment scenario.
 	//
 	// example:
@@ -348,8 +354,20 @@ type HttpApiApiInfoEnvironments struct {
 	//
 	// Service
 	BackendType *string `json:"backendType,omitempty" xml:"backendType,omitempty"`
+	// The ID of the API revision used in the current deployment. This parameter is not returned if no revision exists.
+	//
+	// example:
+	//
+	// apr-xxx
+	CurrentRevisionId *string `json:"currentRevisionId,omitempty" xml:"currentRevisionId,omitempty"`
 	// The custom domain name information.
 	CustomDomains []*HttpApiDomainInfo `json:"customDomains,omitempty" xml:"customDomains,omitempty" type:"Repeated"`
+	// The cause of the most recent deployment failure.
+	//
+	// example:
+	//
+	// service not found
+	DeployErrorMessage *string `json:"deployErrorMessage,omitempty" xml:"deployErrorMessage,omitempty"`
 	// The deployment status of the API in the current environment.
 	//
 	// example:
@@ -362,7 +380,7 @@ type HttpApiApiInfoEnvironments struct {
 	//
 	// env-xxx
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
-	// The information about the gateway instance to which the current environment belongs.
+	// The gateway instance information for the current environment.
 	GatewayInfo *HttpApiApiInfoEnvironmentsGatewayInfo `json:"gatewayInfo,omitempty" xml:"gatewayInfo,omitempty" type:"Struct"`
 	// The environment name.
 	//
@@ -370,11 +388,13 @@ type HttpApiApiInfoEnvironments struct {
 	//
 	// test
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The existing service configurations.
+	// The domain names actually published in the current deployment. An empty array indicates that no domain names are published. If this parameter is not returned, the domain names cannot be obtained.
+	PublishedDomains []*HttpApiApiInfoEnvironmentsPublishedDomains `json:"publishedDomains,omitempty" xml:"publishedDomains,omitempty" type:"Repeated"`
+	// The existing service configuration.
 	ServiceConfigs []*HttpApiApiInfoEnvironmentsServiceConfigs `json:"serviceConfigs,omitempty" xml:"serviceConfigs,omitempty" type:"Repeated"`
 	// The list of default domain names for the environment.
 	SubDomains []*HttpApiApiInfoEnvironmentsSubDomains `json:"subDomains,omitempty" xml:"subDomains,omitempty" type:"Repeated"`
-	// Specifies whether to display only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry point has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.
+	// Specifies whether to display only the default domain names of the environment that are successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry is published. If this parameter is not returned, the original semantics of candidate domain names for the environment apply.
 	//
 	// example:
 	//
@@ -394,6 +414,10 @@ func (s *HttpApiApiInfoEnvironments) GetAlias() *string {
 	return s.Alias
 }
 
+func (s *HttpApiApiInfoEnvironments) GetApiInstanceId() *string {
+	return s.ApiInstanceId
+}
+
 func (s *HttpApiApiInfoEnvironments) GetBackendScene() *string {
 	return s.BackendScene
 }
@@ -402,8 +426,16 @@ func (s *HttpApiApiInfoEnvironments) GetBackendType() *string {
 	return s.BackendType
 }
 
+func (s *HttpApiApiInfoEnvironments) GetCurrentRevisionId() *string {
+	return s.CurrentRevisionId
+}
+
 func (s *HttpApiApiInfoEnvironments) GetCustomDomains() []*HttpApiDomainInfo {
 	return s.CustomDomains
+}
+
+func (s *HttpApiApiInfoEnvironments) GetDeployErrorMessage() *string {
+	return s.DeployErrorMessage
 }
 
 func (s *HttpApiApiInfoEnvironments) GetDeployStatus() *string {
@@ -420,6 +452,10 @@ func (s *HttpApiApiInfoEnvironments) GetGatewayInfo() *HttpApiApiInfoEnvironment
 
 func (s *HttpApiApiInfoEnvironments) GetName() *string {
 	return s.Name
+}
+
+func (s *HttpApiApiInfoEnvironments) GetPublishedDomains() []*HttpApiApiInfoEnvironmentsPublishedDomains {
+	return s.PublishedDomains
 }
 
 func (s *HttpApiApiInfoEnvironments) GetServiceConfigs() []*HttpApiApiInfoEnvironmentsServiceConfigs {
@@ -439,6 +475,11 @@ func (s *HttpApiApiInfoEnvironments) SetAlias(v string) *HttpApiApiInfoEnvironme
 	return s
 }
 
+func (s *HttpApiApiInfoEnvironments) SetApiInstanceId(v string) *HttpApiApiInfoEnvironments {
+	s.ApiInstanceId = &v
+	return s
+}
+
 func (s *HttpApiApiInfoEnvironments) SetBackendScene(v string) *HttpApiApiInfoEnvironments {
 	s.BackendScene = &v
 	return s
@@ -449,8 +490,18 @@ func (s *HttpApiApiInfoEnvironments) SetBackendType(v string) *HttpApiApiInfoEnv
 	return s
 }
 
+func (s *HttpApiApiInfoEnvironments) SetCurrentRevisionId(v string) *HttpApiApiInfoEnvironments {
+	s.CurrentRevisionId = &v
+	return s
+}
+
 func (s *HttpApiApiInfoEnvironments) SetCustomDomains(v []*HttpApiDomainInfo) *HttpApiApiInfoEnvironments {
 	s.CustomDomains = v
+	return s
+}
+
+func (s *HttpApiApiInfoEnvironments) SetDeployErrorMessage(v string) *HttpApiApiInfoEnvironments {
+	s.DeployErrorMessage = &v
 	return s
 }
 
@@ -471,6 +522,11 @@ func (s *HttpApiApiInfoEnvironments) SetGatewayInfo(v *HttpApiApiInfoEnvironment
 
 func (s *HttpApiApiInfoEnvironments) SetName(v string) *HttpApiApiInfoEnvironments {
 	s.Name = &v
+	return s
+}
+
+func (s *HttpApiApiInfoEnvironments) SetPublishedDomains(v []*HttpApiApiInfoEnvironmentsPublishedDomains) *HttpApiApiInfoEnvironments {
+	s.PublishedDomains = v
 	return s
 }
 
@@ -502,6 +558,15 @@ func (s *HttpApiApiInfoEnvironments) Validate() error {
 	if s.GatewayInfo != nil {
 		if err := s.GatewayInfo.Validate(); err != nil {
 			return err
+		}
+	}
+	if s.PublishedDomains != nil {
+		for _, item := range s.PublishedDomains {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
 		}
 	}
 	if s.ServiceConfigs != nil {
@@ -585,6 +650,81 @@ func (s *HttpApiApiInfoEnvironmentsGatewayInfo) Validate() error {
 	return dara.Validate(s)
 }
 
+type HttpApiApiInfoEnvironmentsPublishedDomains struct {
+	// The domain name ID. This parameter is not returned if it cannot be mapped to an existing domain name record.
+	//
+	// example:
+	//
+	// d-xxx
+	DomainId *string `json:"domainId,omitempty" xml:"domainId,omitempty"`
+	// The domain name.
+	//
+	// example:
+	//
+	// www.example.com
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The network type. Valid values: Internet and Intranet. This parameter is returned only for the default domain name of the environment.
+	//
+	// example:
+	//
+	// Internet
+	NetworkType *string `json:"networkType,omitempty" xml:"networkType,omitempty"`
+	// The access protocol. Valid values: HTTP and HTTPS.
+	//
+	// example:
+	//
+	// HTTPS
+	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
+}
+
+func (s HttpApiApiInfoEnvironmentsPublishedDomains) String() string {
+	return dara.Prettify(s)
+}
+
+func (s HttpApiApiInfoEnvironmentsPublishedDomains) GoString() string {
+	return s.String()
+}
+
+func (s *HttpApiApiInfoEnvironmentsPublishedDomains) GetDomainId() *string {
+	return s.DomainId
+}
+
+func (s *HttpApiApiInfoEnvironmentsPublishedDomains) GetName() *string {
+	return s.Name
+}
+
+func (s *HttpApiApiInfoEnvironmentsPublishedDomains) GetNetworkType() *string {
+	return s.NetworkType
+}
+
+func (s *HttpApiApiInfoEnvironmentsPublishedDomains) GetProtocol() *string {
+	return s.Protocol
+}
+
+func (s *HttpApiApiInfoEnvironmentsPublishedDomains) SetDomainId(v string) *HttpApiApiInfoEnvironmentsPublishedDomains {
+	s.DomainId = &v
+	return s
+}
+
+func (s *HttpApiApiInfoEnvironmentsPublishedDomains) SetName(v string) *HttpApiApiInfoEnvironmentsPublishedDomains {
+	s.Name = &v
+	return s
+}
+
+func (s *HttpApiApiInfoEnvironmentsPublishedDomains) SetNetworkType(v string) *HttpApiApiInfoEnvironmentsPublishedDomains {
+	s.NetworkType = &v
+	return s
+}
+
+func (s *HttpApiApiInfoEnvironmentsPublishedDomains) SetProtocol(v string) *HttpApiApiInfoEnvironmentsPublishedDomains {
+	s.Protocol = &v
+	return s
+}
+
+func (s *HttpApiApiInfoEnvironmentsPublishedDomains) Validate() error {
+	return dara.Validate(s)
+}
+
 type HttpApiApiInfoEnvironmentsServiceConfigs struct {
 	// The service ID.
 	//
@@ -592,7 +732,7 @@ type HttpApiApiInfoEnvironmentsServiceConfigs struct {
 	//
 	// gs-xxx
 	GatewayServiceId *string `json:"gatewayServiceId,omitempty" xml:"gatewayServiceId,omitempty"`
-	// The match condition.
+	// The matching condition.
 	Match *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
 	// The service name.
 	//
@@ -799,7 +939,7 @@ func (s *HttpApiApiInfoEnvironmentsSubDomains) Validate() error {
 type HttpApiApiInfoIngressInfo struct {
 	// The environment context.
 	EnvironmentInfo *HttpApiApiInfoIngressInfoEnvironmentInfo `json:"environmentInfo,omitempty" xml:"environmentInfo,omitempty" type:"Struct"`
-	// The Ingress class to listen to.
+	// The Ingress class to listen on.
 	//
 	// example:
 	//
@@ -819,7 +959,7 @@ type HttpApiApiInfoIngressInfo struct {
 	//
 	// src-xxx
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The watched namespace.
+	// The namespace to watch.
 	//
 	// example:
 	//

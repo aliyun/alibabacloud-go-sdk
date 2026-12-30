@@ -58,13 +58,13 @@ type ListHttpApisRequest struct {
 	//
 	// API
 	GatewayType *string `json:"gatewayType,omitempty" xml:"gatewayType,omitempty"`
-	// The search keyword. Fuzzy search by API name and exact search by API ID are supported.
+	// The search keyword. Fuzzy match by API name or exact match by API ID is supported.
 	//
 	// example:
 	//
 	// test-
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The API name for exact search.
+	// The name for exact search.
 	//
 	// example:
 	//
@@ -102,7 +102,7 @@ type ListHttpApisRequest struct {
 	//
 	// Http,Rest
 	Types *string `json:"types,omitempty" xml:"types,omitempty"`
-	// Specifies whether to return the information of APIs published to the specified environment.
+	// Specifies whether to return the API information published to the specified environment.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type ListHttpApisRequest struct {
 	WithAPIsPublishedToEnvironment *bool `json:"withAPIsPublishedToEnvironment,omitempty" xml:"withAPIsPublishedToEnvironment,omitempty"`
 	// Deprecated
 	//
-	// The consumer authentication policy information under the specified environment ID is included in the information of each API in the response.
+	// **[Deprecated]*	- Use gatewayId instead. The server resolves the unique default environment of the gateway. Specifies whether the response includes the consumer authentication policy information under the specified environment ID for each API.
 	//
 	// example:
 	//
@@ -122,13 +122,13 @@ type ListHttpApisRequest struct {
 	//
 	// true
 	WithAuthPolicyList *bool `json:"withAuthPolicyList,omitempty" xml:"withAuthPolicyList,omitempty"`
-	// The list of authorization rules for the specified consumer ID is included in the information of each API in the response.
+	// Specifies whether the response includes the list of authorization rules for the specified consumer ID for each API.
 	//
 	// example:
 	//
 	// cs-xxx
 	WithConsumerInfoById *string `json:"withConsumerInfoById,omitempty" xml:"withConsumerInfoById,omitempty"`
-	// The environment context.
+	// Specifies whether to include the environment context.
 	//
 	// example:
 	//
@@ -136,7 +136,7 @@ type ListHttpApisRequest struct {
 	WithEnvironmentInfo *bool `json:"withEnvironmentInfo,omitempty" xml:"withEnvironmentInfo,omitempty"`
 	// Deprecated
 	//
-	// The environment ID.
+	// The ID of the environment.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type ListHttpApisRequest struct {
 	//
 	// false
 	WithIngressInfo *bool `json:"withIngressInfo,omitempty" xml:"withIngressInfo,omitempty"`
-	// The plugin ID. The plugin release information is retrieved based on this plugin ID.
+	// The ID of the plugin used to retrieve the plugin publication information.
 	//
 	// example:
 	//

@@ -30,7 +30,7 @@ type iListGatewaysShrinkRequest interface {
 }
 
 type ListGatewaysShrinkRequest struct {
-	// The gateway ID for exact match queries.
+	// The gateway ID for exact match.
 	//
 	// example:
 	//
@@ -42,13 +42,13 @@ type ListGatewaysShrinkRequest struct {
 	//
 	// API
 	GatewayType *string `json:"gatewayType,omitempty" xml:"gatewayType,omitempty"`
-	// The keyword for case-insensitive full match searches.
+	// The keyword for full match search. The search is case-insensitive.
 	//
 	// example:
 	//
 	// dev
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The gateway name for exact match queries.
+	// The gateway name for exact match.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type ListGatewaysShrinkRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The ID of the resource group.
+	// The resource group.
 	//
 	// example:
 	//

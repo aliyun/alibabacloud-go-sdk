@@ -36,13 +36,13 @@ type ListPluginAttachmentsRequest struct {
 	//
 	// hr-cv2h58em1hkg7c6vt43g
 	AttachResourceId *string `json:"attachResourceId,omitempty" xml:"attachResourceId,omitempty"`
-	// The type of the plugin mount point. This parameter is not enabled.
+	// The plugin mount point type. This parameter is not enabled.
 	//
 	// example:
 	//
 	// GatewayRoute
 	AttachResourceType *string `json:"attachResourceType,omitempty" xml:"attachResourceType,omitempty"`
-	// The types of mount points. Separate multiple values with commas.
+	// The mount point types. Separate multiple values with commas.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type ListPluginAttachmentsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ListPluginAttachmentsRequest struct {
 	//
 	// pl-ct8181um1hkiqns9f6e0
 	PluginId *string `json:"pluginId,omitempty" xml:"pluginId,omitempty"`
-	// Specifies whether to return parent resource mounts.	Notice: When this parameter is set to true, it must be used together with a single value of attachResourceTypes. Valid values: GatewayRoute and Operation.</notice>
+	// Specifies whether to return parent resource mounts.	Notice: If this parameter is set to true, it must be used together with a single value of attachResourceTypes. The single value must be GatewayRoute or Operation.</notice>
 	//
 	// example:
 	//
