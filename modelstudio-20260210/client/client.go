@@ -6,6 +6,9 @@ import (
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
+	_uaReflect "reflect"
+	_uaDebug "runtime/debug"
+	_uaStrings "strings"
 )
 
 type Client struct {
@@ -25,6 +28,7 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	_endpointSource := dara.StringValue(client.Endpoint)
 	client.ProductId = dara.String("ModelStudio")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
@@ -42,6 +46,16 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		return _err
 	}
 
+	if client.AttributeMap != nil && client.AttributeMap.Key != nil {
+		client.AttributeMap.Key["productVersion"] = dara.String(_darabonbaProductVersion)
+		if dara.StringValue(client.Endpoint) == "" {
+			client.AttributeMap.Key["endpointSource"] = dara.String("u")
+		} else if dara.StringValue(client.Endpoint) != _endpointSource {
+			client.AttributeMap.Key["endpointSource"] = dara.String("l")
+		} else {
+			client.AttributeMap.Key["endpointSource"] = dara.String("p")
+		}
+	}
 	return nil
 }
 
@@ -2962,6 +2976,86 @@ func (client *Client) ListWorkspaces(request *ListWorkspacesRequest) (_result *L
 
 // Summary:
 //
+// Queries budget details.
+//
+// @param tmpReq - QueryPayAsYouGoQuotaRuleRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryPayAsYouGoQuotaRuleResponse
+func (client *Client) QueryPayAsYouGoQuotaRuleWithOptions(tmpReq *QueryPayAsYouGoQuotaRuleRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *QueryPayAsYouGoQuotaRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &QueryPayAsYouGoQuotaRuleShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AccSubObjValues) {
+		request.AccSubObjValuesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AccSubObjValues, dara.String("accSubObjValues"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccSubObjType) {
+		query["accSubObjType"] = request.AccSubObjType
+	}
+
+	if !dara.IsNil(request.AccSubObjValuesShrink) {
+		query["accSubObjValues"] = request.AccSubObjValuesShrink
+	}
+
+	if !dara.IsNil(request.BillTime) {
+		query["billTime"] = request.BillTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("QueryPayAsYouGoQuotaRule"),
+		Version:     dara.String("2026-02-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/modelstudio/budget/queryPayAsYouGoQuotaRule"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &QueryPayAsYouGoQuotaRuleResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries budget details.
+//
+// @param request - QueryPayAsYouGoQuotaRuleRequest
+//
+// @return QueryPayAsYouGoQuotaRuleResponse
+func (client *Client) QueryPayAsYouGoQuotaRule(request *QueryPayAsYouGoQuotaRuleRequest) (_result *QueryPayAsYouGoQuotaRuleResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryPayAsYouGoQuotaRuleResponse{}
+	_body, _err := client.QueryPayAsYouGoQuotaRuleWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Removes organization members. Before removal, checks whether the member holds a seat. If the member holds a seat, the removal is rejected.
 //
 // @param request - RemoveOrganizationMemberRequest
@@ -3225,6 +3319,98 @@ func (client *Client) RotateTokenPlanKey(request *RotateTokenPlanKeyRequest) (_r
 	headers := make(map[string]*string)
 	_result = &RotateTokenPlanKeyResponse{}
 	_body, _err := client.RotateTokenPlanKeyWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a budget.
+//
+// @param tmpReq - SetPayAsYouGoQuotaRuleRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SetPayAsYouGoQuotaRuleResponse
+func (client *Client) SetPayAsYouGoQuotaRuleWithOptions(tmpReq *SetPayAsYouGoQuotaRuleRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *SetPayAsYouGoQuotaRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &SetPayAsYouGoQuotaRuleShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AccSubObjValues) {
+		request.AccSubObjValuesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AccSubObjValues, dara.String("accSubObjValues"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccSubObjType) {
+		query["accSubObjType"] = request.AccSubObjType
+	}
+
+	if !dara.IsNil(request.AccSubObjValuesShrink) {
+		query["accSubObjValues"] = request.AccSubObjValuesShrink
+	}
+
+	if !dara.IsNil(request.AlertStatus) {
+		query["alertStatus"] = request.AlertStatus
+	}
+
+	if !dara.IsNil(request.AlertThresholdAmount) {
+		query["alertThresholdAmount"] = request.AlertThresholdAmount
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["status"] = request.Status
+	}
+
+	if !dara.IsNil(request.ThresholdAmount) {
+		query["thresholdAmount"] = request.ThresholdAmount
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SetPayAsYouGoQuotaRule"),
+		Version:     dara.String("2026-02-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/modelstudio/budget/setPayAsYouGoQuotaRule"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SetPayAsYouGoQuotaRuleResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a budget.
+//
+// @param request - SetPayAsYouGoQuotaRuleRequest
+//
+// @return SetPayAsYouGoQuotaRuleResponse
+func (client *Client) SetPayAsYouGoQuotaRule(request *SetPayAsYouGoQuotaRuleRequest) (_result *SetPayAsYouGoQuotaRuleResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SetPayAsYouGoQuotaRuleResponse{}
+	_body, _err := client.SetPayAsYouGoQuotaRuleWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3663,3 +3849,23 @@ func (client *Client) UpdateOrganizationMember(request *UpdateOrganizationMember
 	_result = _body
 	return _result, _err
 }
+
+var _darabonbaProductVersion = func() string {
+	info, ok := _uaDebug.ReadBuildInfo()
+	if !ok {
+		return "u"
+	}
+	pkg := _uaReflect.TypeOf((*Client)(nil)).Elem().PkgPath()
+	for _, dep := range info.Deps {
+		if dep.Path != pkg && dep.Path+"/client" != pkg {
+			continue
+		}
+		if dep.Replace != nil {
+			dep = dep.Replace
+		}
+		if _uaStrings.HasPrefix(dep.Version, "v") {
+			return dep.Version
+		}
+	}
+	return "u"
+}()

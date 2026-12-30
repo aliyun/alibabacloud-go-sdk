@@ -2070,6 +2070,67 @@ func (client *Client) ListWorkspacesWithContext(ctx context.Context, request *Li
 
 // Summary:
 //
+// Queries budget details.
+//
+// @param tmpReq - QueryPayAsYouGoQuotaRuleRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryPayAsYouGoQuotaRuleResponse
+func (client *Client) QueryPayAsYouGoQuotaRuleWithContext(ctx context.Context, tmpReq *QueryPayAsYouGoQuotaRuleRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *QueryPayAsYouGoQuotaRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &QueryPayAsYouGoQuotaRuleShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AccSubObjValues) {
+		request.AccSubObjValuesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AccSubObjValues, dara.String("accSubObjValues"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccSubObjType) {
+		query["accSubObjType"] = request.AccSubObjType
+	}
+
+	if !dara.IsNil(request.AccSubObjValuesShrink) {
+		query["accSubObjValues"] = request.AccSubObjValuesShrink
+	}
+
+	if !dara.IsNil(request.BillTime) {
+		query["billTime"] = request.BillTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("QueryPayAsYouGoQuotaRule"),
+		Version:     dara.String("2026-02-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/modelstudio/budget/queryPayAsYouGoQuotaRule"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &QueryPayAsYouGoQuotaRuleResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Removes organization members. Before removal, checks whether the member holds a seat. If the member holds a seat, the removal is rejected.
 //
 // @param request - RemoveOrganizationMemberRequest
@@ -2248,6 +2309,79 @@ func (client *Client) RotateTokenPlanKeyWithContext(ctx context.Context, request
 		BodyType:    dara.String("json"),
 	}
 	_result = &RotateTokenPlanKeyResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a budget.
+//
+// @param tmpReq - SetPayAsYouGoQuotaRuleRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SetPayAsYouGoQuotaRuleResponse
+func (client *Client) SetPayAsYouGoQuotaRuleWithContext(ctx context.Context, tmpReq *SetPayAsYouGoQuotaRuleRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *SetPayAsYouGoQuotaRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &SetPayAsYouGoQuotaRuleShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AccSubObjValues) {
+		request.AccSubObjValuesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AccSubObjValues, dara.String("accSubObjValues"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccSubObjType) {
+		query["accSubObjType"] = request.AccSubObjType
+	}
+
+	if !dara.IsNil(request.AccSubObjValuesShrink) {
+		query["accSubObjValues"] = request.AccSubObjValuesShrink
+	}
+
+	if !dara.IsNil(request.AlertStatus) {
+		query["alertStatus"] = request.AlertStatus
+	}
+
+	if !dara.IsNil(request.AlertThresholdAmount) {
+		query["alertThresholdAmount"] = request.AlertThresholdAmount
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["status"] = request.Status
+	}
+
+	if !dara.IsNil(request.ThresholdAmount) {
+		query["thresholdAmount"] = request.ThresholdAmount
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SetPayAsYouGoQuotaRule"),
+		Version:     dara.String("2026-02-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/modelstudio/budget/setPayAsYouGoQuotaRule"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SetPayAsYouGoQuotaRuleResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
