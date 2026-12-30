@@ -54,7 +54,7 @@ type iGetDashboardResponseBody interface {
 }
 
 type GetDashboardResponseBody struct {
-	// The source of the change.
+	// The change source.
 	//
 	// example:
 	//
@@ -66,17 +66,17 @@ type GetDashboardResponseBody struct {
 	//
 	// Initialize revenue dashboard
 	CommitMessage *string `json:"CommitMessage,omitempty" xml:"CommitMessage,omitempty"`
-	// The secure runtime payload compiled by the server, which is returned when IncludeContent=true. The payload includes the htmlSource object, validated insight snippets, and contentHash. For the specific structure, refer to the supplementary description of response parameters.
+	// The secure runtime payload compiled by the server, which is returned when IncludeContent=true. It includes the htmlSource object, validated insight snippets, and contentHash. For the specific structure, refer to the supplementary description of response parameters.
 	//
 	// example:
 	//
 	// {"protocolVersion":1,"contentHash":"0123456789abcdef","htmlSource":{"html":"<!doctype html><html><head><title>Dashboard</title><script src=\"https://cdn.tailwindcss.com\"></script></head><body><main data-ada-node-id=\"root\"><h1>Revenue Overview Dashboard</h1></main></body></html>","queries":{"q_revenue_daily":{"queryId":"q_revenue_daily","allowedFields":["dt","revenue"]}}}}
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The dashboard metadata object, which includes the current permissions and the concurrency control version number Revision.
+	// The dashboard metadata object, including the current permission and the concurrency control revision Revision.
 	//
 	// example:
 	//
-	// {"DashboardId":"dash_0123456789abcdef0123456789abcdef","Name":"revenue-dashboard","Title":"Revenue Overview Dashboard","Description":"Displays the daily revenue and order trends for core channels.","LatestVersion":"2","PublishedVersion":"1","Permission":"OWNER","Revision":"dash_0123456789abcdef0123456789abcdef.2","GmtCreate":1795140000000,"GmtModified":1795140300000}
+	// {"DashboardId":"dash_0123456789abcdef0123456789abcdef","Name":"revenue-dashboard","Title":"Revenue Overview Dashboard","Description":"Displays daily revenue and order trends for core channels.","LatestVersion":"2","PublishedVersion":"1","Permission":"OWNER","Revision":"dash_0123456789abcdef0123456789abcdef.2","GmtCreate":1795140000000,"GmtModified":1795140300000}
 	Dashboard *GetDashboardResponseBodyDashboard `json:"Dashboard,omitempty" xml:"Dashboard,omitempty" type:"Struct"`
 	// The data update time.
 	//
@@ -84,13 +84,13 @@ type GetDashboardResponseBody struct {
 	//
 	// 1795140360000
 	DataUpdateTime *int64 `json:"DataUpdateTime,omitempty" xml:"DataUpdateTime,omitempty"`
-	// The JSON string of the confirmed filter values.
+	// The JSON string for the confirmed filter values.
 	//
 	// example:
 	//
 	// {}
 	FilterValues *string `json:"FilterValues,omitempty" xml:"FilterValues,omitempty"`
-	// The JSON string of the global filter definition.
+	// The JSON string for the global filter definition.
 	//
 	// example:
 	//
@@ -108,13 +108,13 @@ type GetDashboardResponseBody struct {
 	//
 	// true
 	HasUnpublishedChanges *bool `json:"HasUnpublishedChanges,omitempty" xml:"HasUnpublishedChanges,omitempty"`
-	// The JSON string of the insight slot configuration.
+	// The JSON string for the insight slot configuration.
 	//
 	// example:
 	//
 	// []
 	InsightSlots *string `json:"InsightSlots,omitempty" xml:"InsightSlots,omitempty"`
-	// The current permissions.
+	// The current permission.
 	//
 	// example:
 	//
@@ -156,7 +156,7 @@ type GetDashboardResponseBody struct {
 	//
 	// 1
 	RestoredFromVersion *string `json:"RestoredFromVersion,omitempty" xml:"RestoredFromVersion,omitempty"`
-	// The JSON string of the author source code.
+	// The JSON string for the author source code.
 	//
 	// example:
 	//
@@ -404,11 +404,11 @@ type GetDashboardResponseBodyDashboard struct {
 	//
 	// dash_0123456789abcdef0123456789abcdef
 	DashboardId *string `json:"DashboardId,omitempty" xml:"DashboardId,omitempty"`
-	// The description of the dashboard. It can be up to 2,000 characters in length. If not specified, an empty string is returned.
+	// The description of the dashboard. It can be up to 2,000 characters in length. If not set, an empty string is returned.
 	//
 	// example:
 	//
-	// Displays the daily revenue and order trends for core channels
+	// Displays daily revenue and order trends for core channels
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The time when the dashboard was created. The value is a UNIX timestamp in milliseconds.
 	//
@@ -422,7 +422,7 @@ type GetDashboardResponseBodyDashboard struct {
 	//
 	// 1795140300000
 	GmtModified *int64 `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The latest saved version number of the dashboard. The version number monotonically increases starting from 1.
+	// The latest saved version number of the dashboard, which monotonically increases starting from 1.
 	//
 	// example:
 	//
@@ -434,7 +434,7 @@ type GetDashboardResponseBodyDashboard struct {
 	//
 	// revenue-dashboard
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The permission level of the current caller for the dashboard. Valid values: OWNER (owner, including the override rights of the primary account administrator), EDIT (editable), and READ (read-only).
+	// The permission level of the current caller for the dashboard. Valid values: OWNER (owner, including the override permission of the primary account administrator), EDIT (editable), and READ (read-only).
 	//
 	// example:
 	//
@@ -446,13 +446,19 @@ type GetDashboardResponseBodyDashboard struct {
 	//
 	// 1
 	PublishedVersion *string `json:"PublishedVersion,omitempty" xml:"PublishedVersion,omitempty"`
-	// The concurrency control version number of the dashboard, which is an opaque string. You must pass this value as is to the ExpectedRevision parameter in subsequent write operations.
+	// The concurrency control revision of the dashboard, which is an opaque string. You must pass this value as is to ExpectedRevision when performing subsequent write operations.
 	//
 	// example:
 	//
 	// dash_0123456789abcdef0123456789abcdef.2
 	Revision *string `json:"Revision,omitempty" xml:"Revision,omitempty"`
-	// The display title of the dashboard. It must be 1 to 128 characters in length.
+	// The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit on the server). This field is not returned if the thumbnail has not been generated. In standard metadata and list queries, the `READ` role only reads the published version, while the `OWNER` or `EDIT` role prioritizes the latest version and falls back to the published version if the image is missing. When `DashboardVersion` is specified in `GetDashboard(IncludeContent=true)`, only the target snapshot is signed (no fallback if the image is missing, and the `READ` role can only read the published version). When a thumbnail is bound in the `UpdateDashboard` response, the bound thumbnail is directly signed.
+	//
+	// example:
+	//
+	// https://example-bucket.oss-cn-hangzhou.aliyuncs.com/snapshot-thumbnail/demo.webp
+	ThumbnailUrl *string `json:"ThumbnailUrl,omitempty" xml:"ThumbnailUrl,omitempty"`
+	// The display title of the dashboard, which is 1 to 128 characters in length.
 	//
 	// example:
 	//
@@ -504,6 +510,10 @@ func (s *GetDashboardResponseBodyDashboard) GetRevision() *string {
 	return s.Revision
 }
 
+func (s *GetDashboardResponseBodyDashboard) GetThumbnailUrl() *string {
+	return s.ThumbnailUrl
+}
+
 func (s *GetDashboardResponseBodyDashboard) GetTitle() *string {
 	return s.Title
 }
@@ -553,6 +563,11 @@ func (s *GetDashboardResponseBodyDashboard) SetRevision(v string) *GetDashboardR
 	return s
 }
 
+func (s *GetDashboardResponseBodyDashboard) SetThumbnailUrl(v string) *GetDashboardResponseBodyDashboard {
+	s.ThumbnailUrl = &v
+	return s
+}
+
 func (s *GetDashboardResponseBodyDashboard) SetTitle(v string) *GetDashboardResponseBodyDashboard {
 	s.Title = &v
 	return s
@@ -581,7 +596,7 @@ type GetDashboardResponseBodyQueries struct {
 	//
 	// MYSQL
 	Dialect *string `json:"Dialect,omitempty" xml:"Dialect,omitempty"`
-	// The JSON string of the execution configuration.
+	// The JSON string for the execution configuration.
 	//
 	// example:
 	//

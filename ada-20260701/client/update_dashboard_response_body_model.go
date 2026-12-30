@@ -100,7 +100,7 @@ func (s *UpdateDashboardResponseBody) Validate() error {
 }
 
 type UpdateDashboardResponseBodyDashboard struct {
-	// The dashboard ID.
+	// The ID of the dashboard.
 	//
 	// example:
 	//
@@ -154,6 +154,12 @@ type UpdateDashboardResponseBodyDashboard struct {
 	//
 	// dash_0123456789abcdef0123456789abcdef.2
 	Revision *string `json:"Revision,omitempty" xml:"Revision,omitempty"`
+	// The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit enforced by the server). Not returned if no thumbnail has been generated. In common metadata and list queries: `READ` only reads the published version; `OWNER` and `EDIT` prioritize reading the latest version and fall back to the published version if the image is missing. In `GetDashboard(IncludeContent=true)` with a specified `DashboardVersion`, only the target snapshot is signed (no fallback if the image is missing, and `READ` can only read the published version). In `UpdateDashboard`, the response for binding a thumbnail directly signs the thumbnail bound in this request.
+	//
+	// example:
+	//
+	// https://example-bucket.oss-cn-hangzhou.aliyuncs.com/snapshot-thumbnail/demo.webp
+	ThumbnailUrl *string `json:"ThumbnailUrl,omitempty" xml:"ThumbnailUrl,omitempty"`
 	// The display title.
 	//
 	// example:
@@ -206,6 +212,10 @@ func (s *UpdateDashboardResponseBodyDashboard) GetRevision() *string {
 	return s.Revision
 }
 
+func (s *UpdateDashboardResponseBodyDashboard) GetThumbnailUrl() *string {
+	return s.ThumbnailUrl
+}
+
 func (s *UpdateDashboardResponseBodyDashboard) GetTitle() *string {
 	return s.Title
 }
@@ -252,6 +262,11 @@ func (s *UpdateDashboardResponseBodyDashboard) SetPublishedVersion(v string) *Up
 
 func (s *UpdateDashboardResponseBodyDashboard) SetRevision(v string) *UpdateDashboardResponseBodyDashboard {
 	s.Revision = &v
+	return s
+}
+
+func (s *UpdateDashboardResponseBodyDashboard) SetThumbnailUrl(v string) *UpdateDashboardResponseBodyDashboard {
+	s.ThumbnailUrl = &v
 	return s
 }
 

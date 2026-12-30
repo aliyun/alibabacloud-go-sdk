@@ -20,7 +20,7 @@ type iListDashboardsResponseBody interface {
 }
 
 type ListDashboardsResponseBody struct {
-	// The list of accessible dashboard metadata on the current page.
+	// The list of metadata for accessible dashboards on the current page.
 	//
 	// example:
 	//
@@ -32,13 +32,13 @@ type ListDashboardsResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The opaque pagination token required to query the next page. This field is empty or not returned if the last page is reached.
+	// The opaque pagination token required to query the next page. This field is empty or not returned when the last page is reached.
 	//
 	// example:
 	//
 	// eyJrIjoiZGFzaGJvYXJkcyJ9.0123456789abcdef012345
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The unique identity of the request. It is used for Tracing Analysis and troubleshooting.
+	// The unique identity of the request, used for tracing and troubleshooting.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type ListDashboardsResponseBodyDashboards struct {
 	//
 	// dash_0123456789abcdef0123456789abcdef
 	DashboardId *string `json:"DashboardId,omitempty" xml:"DashboardId,omitempty"`
-	// The description of the dashboard. The description can be up to 2,000 characters in length. If not set, an empty string is returned.
+	// The description of the dashboard. The length cannot exceed 2,000 characters. If not set, an empty string is returned.
 	//
 	// example:
 	//
@@ -128,25 +128,19 @@ type ListDashboardsResponseBodyDashboards struct {
 	//
 	// 1795140300000
 	GmtModified *int64 `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The latest saved version number of the dashboard. The version number monotonically increases starting from 1.
+	// The latest saved version number of the dashboard. It monotonically increases starting from 1.
 	//
 	// example:
 	//
 	// 2
 	LatestVersion *string `json:"LatestVersion,omitempty" xml:"LatestVersion,omitempty"`
-	// The URL name of the dashboard. It must be unique within the same tenant and can contain only lowercase letters, digits, underscores, and hyphens. The name must be 1 to 128 characters in length.
+	// The URL name of the dashboard. It must be unique within the same tenant and can contain only lowercase letters, digits, underscores, and hyphens. The length must be 1 to 128 characters.
 	//
 	// example:
 	//
 	// revenue-dashboard
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The permission level of the current caller on the dashboard. Valid values:
-	//
-	// - OWNER: Owner, including override rights for the primary account administrator.
-	//
-	// - EDIT: Editable.
-	//
-	// - READ: Read-only.
+	// The permission level of the current caller for the dashboard. Valid values: `OWNER` (owner, including override rights for the primary account administrator), `EDIT` (editable), and `READ` (read-only).
 	//
 	// example:
 	//
@@ -158,13 +152,19 @@ type ListDashboardsResponseBodyDashboards struct {
 	//
 	// 1
 	PublishedVersion *string `json:"PublishedVersion,omitempty" xml:"PublishedVersion,omitempty"`
-	// The concurrency control version of the dashboard. This is an opaque string. You must pass this value as ExpectedRevision in subsequent write operations.
+	// The concurrency control version number of the dashboard (opaque string). You must pass this value exactly as `ExpectedRevision` when performing subsequent write operations.
 	//
 	// example:
 	//
 	// dash_0123456789abcdef0123456789abcdef.2
 	Revision *string `json:"Revision,omitempty" xml:"Revision,omitempty"`
-	// The display title of the dashboard. The title must be 1 to 128 characters in length.
+	// The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit enforced by the server). This field is not returned if the thumbnail has not been generated. In the list, `READ` permission only retrieves the thumbnail of the published version, while `OWNER` or `EDIT` permission prioritizes the latest version and falls back to the published version if the thumbnail is missing.
+	//
+	// example:
+	//
+	// https://example-bucket.oss-cn-hangzhou.aliyuncs.com/snapshot-thumbnail/demo.webp
+	ThumbnailUrl *string `json:"ThumbnailUrl,omitempty" xml:"ThumbnailUrl,omitempty"`
+	// The display title of the dashboard. The length must be 1 to 128 characters.
 	//
 	// example:
 	//
@@ -216,6 +216,10 @@ func (s *ListDashboardsResponseBodyDashboards) GetRevision() *string {
 	return s.Revision
 }
 
+func (s *ListDashboardsResponseBodyDashboards) GetThumbnailUrl() *string {
+	return s.ThumbnailUrl
+}
+
 func (s *ListDashboardsResponseBodyDashboards) GetTitle() *string {
 	return s.Title
 }
@@ -262,6 +266,11 @@ func (s *ListDashboardsResponseBodyDashboards) SetPublishedVersion(v string) *Li
 
 func (s *ListDashboardsResponseBodyDashboards) SetRevision(v string) *ListDashboardsResponseBodyDashboards {
 	s.Revision = &v
+	return s
+}
+
+func (s *ListDashboardsResponseBodyDashboards) SetThumbnailUrl(v string) *ListDashboardsResponseBodyDashboards {
+	s.ThumbnailUrl = &v
 	return s
 }
 
