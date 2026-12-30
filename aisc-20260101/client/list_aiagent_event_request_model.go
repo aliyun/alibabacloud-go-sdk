@@ -47,6 +47,8 @@ type iListAIAgentEventRequest interface {
 	GetStatusList() []*string
 	SetVendor(v string) *ListAIAgentEventRequest
 	GetVendor() *string
+	SetWorkspaceId(v string) *ListAIAgentEventRequest
+	GetWorkspaceId() *string
 }
 
 type ListAIAgentEventRequest struct {
@@ -70,21 +72,21 @@ type ListAIAgentEventRequest struct {
 	AssetName *string `json:"AssetName,omitempty" xml:"AssetName,omitempty"`
 	// The type of the agent asset. Valid values:
 	//
-	// 1. rag
+	// - rag
 	//
-	// 2. internet
+	// - internet
 	//
-	// 3. datasets
+	// - datasets
 	//
-	// 4. tool
+	// - tool
 	//
-	// 5. model
+	// - model
 	//
-	// 6. skill
+	// - skill
 	//
-	// 7. app
+	// - app
 	//
-	// 8. identity
+	// - identity
 	//
 	// example:
 	//
@@ -96,7 +98,7 @@ type ListAIAgentEventRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The infrastructure instance ID.
+	// The instance ID of the basic Settings.
 	//
 	// example:
 	//
@@ -116,7 +118,7 @@ type ListAIAgentEventRequest struct {
 	InfraRegionId *string `json:"InfraRegionId,omitempty" xml:"InfraRegionId,omitempty"`
 	// The language of the notification message. Valid values:
 	//
-	// - **zh*	- (default): Chinese.
+	// - **zh**: Chinese. This is the default value.
 	//
 	// - **en**: English.
 	//
@@ -124,13 +126,17 @@ type ListAIAgentEventRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The sort order. Valid values: asc for ascending order; desc for descending order.
+	// The sort order. Valid values:
+	//
+	// - asc: ascending order
+	//
+	// - desc: descending order
 	//
 	// example:
 	//
 	// asc
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The field used for sorting. Currently, only sorting by check time is supported.
+	// The field by which to sort the results. Currently, only sorting by check time is supported.
 	//
 	// example:
 	//
@@ -142,7 +148,9 @@ type ListAIAgentEventRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the member account in the resource directory (Alibaba Cloud account). You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// >You can call the [DescribeMonitorAccounts](https://api.aliyun.com/document/Sas/2018-12-03/DescribeMonitorAccounts) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -168,15 +176,15 @@ type ListAIAgentEventRequest struct {
 	RiskName *string `json:"RiskName,omitempty" xml:"RiskName,omitempty"`
 	// The event source. Valid values:
 	//
-	// 1. cspm
+	// - cspm
 	//
-	// 2. aiguard
+	// - aiguard
 	//
-	// 3. SASE
+	// - SASE
 	//
-	// 4. SAS
+	// - SAS
 	//
-	// 5. Agent-Runtime-Guard
+	// - Agent-Runtime-Guard
 	//
 	// example:
 	//
@@ -184,15 +192,15 @@ type ListAIAgentEventRequest struct {
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The event status. Valid values:
 	//
-	// 1. unhandled: Pending.
+	// - unhandled: pending
 	//
-	// 2. handling: Processing.
+	// - handling: processing
 	//
-	// 3. fixed: Fixed.
+	// - fixed: fixed
 	//
-	// 4. ignored: Ignored.
+	// - ignored: ignored
 	//
-	// 5. rescanned: Rescanned.
+	// - rescanned: rescanned
 	//
 	// example:
 	//
@@ -202,22 +210,28 @@ type ListAIAgentEventRequest struct {
 	StatusList []*string `json:"StatusList,omitempty" xml:"StatusList,omitempty" type:"Repeated"`
 	// The cloud asset vendor. Valid values:
 	//
-	// - *	- DIFY**: DIFY.
+	// - *	- DIFY**: DIFY
 	//
-	// - *	- BAILIAN**: BAILIAN.
+	// - *	- BAILIAN**: BAILIAN
 	//
-	// - *	- VOLCAI**: VOLCAI.
+	// - *	- VOLCAI**: VOLCAI
 	//
-	// - *	- AGENTRUN**: AGENTRUN.
+	// - *	- AGENTRUN**: AGENTRUN
 	//
-	// - *	- PAI**: PAI.
+	// - *	- PAI**: PAI
 	//
-	// - *	- OpenClaw**: OpenClaw.
+	// - *	- OpenClaw**: OpenClaw
 	//
 	// example:
 	//
 	// DIFY
 	Vendor *string `json:"Vendor,omitempty" xml:"Vendor,omitempty"`
+	// The ID of the workspace to which the associated agent belongs. If you specify this parameter, only events in the specified workspace are returned. If you do not specify this parameter, events are not filtered by workspace.
+	//
+	// example:
+	//
+	// ws-0123456789abcdef
+	WorkspaceId *string `json:"WorkspaceId,omitempty" xml:"WorkspaceId,omitempty"`
 }
 
 func (s ListAIAgentEventRequest) String() string {
@@ -302,6 +316,10 @@ func (s *ListAIAgentEventRequest) GetStatusList() []*string {
 
 func (s *ListAIAgentEventRequest) GetVendor() *string {
 	return s.Vendor
+}
+
+func (s *ListAIAgentEventRequest) GetWorkspaceId() *string {
+	return s.WorkspaceId
 }
 
 func (s *ListAIAgentEventRequest) SetAppId(v string) *ListAIAgentEventRequest {
@@ -396,6 +414,11 @@ func (s *ListAIAgentEventRequest) SetStatusList(v []*string) *ListAIAgentEventRe
 
 func (s *ListAIAgentEventRequest) SetVendor(v string) *ListAIAgentEventRequest {
 	s.Vendor = &v
+	return s
+}
+
+func (s *ListAIAgentEventRequest) SetWorkspaceId(v string) *ListAIAgentEventRequest {
+	s.WorkspaceId = &v
 	return s
 }
 

@@ -18,7 +18,7 @@ type iListAIAgentEventResponseBody interface {
 }
 
 type ListAIAgentEventResponseBody struct {
-	// The list of returned event information.
+	// The list of returned events.
 	Data []*ListAIAgentEventResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The pagination information.
 	PageInfo *ListAIAgentEventResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
@@ -104,21 +104,21 @@ type ListAIAgentEventResponseBodyData struct {
 	AssetName *string `json:"AssetName,omitempty" xml:"AssetName,omitempty"`
 	// The type of the risky asset. Valid values:
 	//
-	// 1. rag
+	// - rag
 	//
-	// 2. internet
+	// - internet
 	//
-	// 3. datasets
+	// - datasets
 	//
-	// 4. tool
+	// - tool
 	//
-	// 5. model
+	// - model
 	//
-	// 6. skill
+	// - skill
 	//
-	// 7. app
+	// - app
 	//
-	// 8. identity
+	// - identity
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type ListAIAgentEventResponseBodyData struct {
 	//
 	// 1763949968
 	CheckTime *string `json:"CheckTime,omitempty" xml:"CheckTime,omitempty"`
-	// The event processing time. The value is a UNIX timestamp in seconds.
+	// The event handling time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -182,7 +182,7 @@ type ListAIAgentEventResponseBodyData struct {
 	//
 	// example:
 	//
-	// The workflow does not have AI security guardrails enabled, which may lead to various risks such as compliance violations, prompt injection and bypass, and sensitive data leakage
+	// The workflow does not have AI security guardrails enabled, which may lead to compliance violations, prompt injection and bypass, sensitive data leakage, and other risks
 	RiskDesc *string `json:"RiskDesc,omitempty" xml:"RiskDesc,omitempty"`
 	// The risk level of the scanned alert. Valid values:
 	//
@@ -210,15 +210,15 @@ type ListAIAgentEventResponseBodyData struct {
 	SkillId *int64 `json:"SkillId,omitempty" xml:"SkillId,omitempty"`
 	// The event source. Valid values:
 	//
-	// 1. cspm
+	// - cspm
 	//
-	// 2. aiguard
+	// - aiguard
 	//
-	// 3. SASE
+	// - SASE
 	//
-	// 4. SAS
+	// - SAS
 	//
-	// 5. Agent-Runtime-Guard
+	// - Agent-Runtime-Guard
 	//
 	// example:
 	//
@@ -226,15 +226,15 @@ type ListAIAgentEventResponseBodyData struct {
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The status. Valid values:
 	//
-	// 1. unhandled: Pending.
+	// - unhandled: pending
 	//
-	// 2. handling: Processing.
+	// - handling: processing
 	//
-	// 3. fixed: Fixed.
+	// - fixed: fixed
 	//
-	// 4. ignored: Ignored.
+	// - ignored: ignored
 	//
-	// 5. rescanned: Rescanned.
+	// - rescanned: rescanned
 	//
 	// example:
 	//
@@ -242,17 +242,17 @@ type ListAIAgentEventResponseBodyData struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The cloud asset vendor. Valid values:
 	//
-	// - *	- DIFY**: DIFY.
+	// - *	- DIFY**: DIFY
 	//
-	// - *	- BAILIAN**: BAILIAN.
+	// - *	- BAILIAN**: BAILIAN
 	//
-	// - *	- VOLCAI**: VOLCAI.
+	// - *	- VOLCAI**: VOLCAI
 	//
-	// - *	- AGENTRUN**: AGENTRUN.
+	// - *	- AGENTRUN**: AGENTRUN
 	//
-	// - *	- PAI**: PAI.
+	// - *	- PAI**: PAI
 	//
-	// - *	- OpenClaw**: OpenClaw.
+	// - *	- OpenClaw**: OpenClaw
 	//
 	// example:
 	//
