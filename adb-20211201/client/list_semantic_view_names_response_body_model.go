@@ -16,7 +16,7 @@ type iListSemanticViewNamesResponseBody interface {
 }
 
 type ListSemanticViewNamesResponseBody struct {
-	// The returned result data.
+	// The returned data.
 	Data []*ListSemanticViewNamesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// Id of the request
 	//
@@ -66,11 +66,11 @@ func (s *ListSemanticViewNamesResponseBody) Validate() error {
 }
 
 type ListSemanticViewNamesResponseBodyData struct {
-	// The annotation of the semantic view.
+	// The comment of the semantic view.
 	//
 	// example:
 	//
-	// 这是一个定义销售额相关指标的视图
+	// This is a view that defines metrics related to sales
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The name of the semantic view.
 	//
@@ -78,7 +78,7 @@ type ListSemanticViewNamesResponseBodyData struct {
 	//
 	// revenue_analysis
 	ViewName *string `json:"ViewName,omitempty" xml:"ViewName,omitempty"`
-	// The schema in which the semantic view resides.
+	// The schema where the semantic view is located.
 	//
 	// example:
 	//

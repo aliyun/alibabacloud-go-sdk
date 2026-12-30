@@ -16,7 +16,7 @@ type iExecuteSparkWarehouseBatchSQLResponseBody interface {
 }
 
 type ExecuteSparkWarehouseBatchSQLResponseBody struct {
-  // The returned data.
+  // The response data.
   // 
   // example:
   // 

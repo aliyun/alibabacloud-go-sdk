@@ -46,7 +46,7 @@ type QueryFormationTaskByIDResponseBody struct {
 	//
 	//     "failedCount": 0,
 	//
-	//     "lastTaskInstContent": "{\\"task_inst_id\\":67890,\\"state\\":\\"SUCCESS\\"}"
+	//     "lastTaskInstContent": "{\"task_inst_id\":67890,\"state\":\"SUCCESS\"}"
 	//
 	//   }
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`

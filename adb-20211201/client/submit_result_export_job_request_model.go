@@ -70,7 +70,7 @@ type SubmitResultExportJobRequest struct {
 	//
 	// example:
 	//
-	// SELECT 	- FROM `fotor_com_datastore_resource`.`fotor_ai_create_task` where `date` = \\"2023-05-13\\" LIMIT 10;
+	// SELECT 	- FROM `fotor_com_datastore_resource`.`fotor_ai_create_task` where `date` = \"2023-05-13\" LIMIT 10;
 	SQL *string `json:"SQL,omitempty" xml:"SQL,omitempty"`
 	// The name of the database.
 	//

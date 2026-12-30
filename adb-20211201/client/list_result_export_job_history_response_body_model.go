@@ -36,7 +36,7 @@ type ListResultExportJobHistoryResponseBody struct {
 	//
 	// InvalidInput
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The HTTP status code returned. A status code of 200 indicates that the request was successful.
+	// The HTTP status code. A status code of 200 indicates that the request was successful.
 	//
 	// example:
 	//
@@ -48,13 +48,13 @@ type ListResultExportJobHistoryResponseBody struct {
 	//
 	// - **Ok**: The request is normal.
 	//
-	// - Specific error code: An exception occurred.
+	// - Specific error code: The request is abnormal.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The page number, which is the same as the value passed in the request.
+	// The page number, which is the same as the value of the request parameter.
 	//
 	// example:
 	//
@@ -193,13 +193,13 @@ func (s *ListResultExportJobHistoryResponseBody) Validate() error {
 }
 
 type ListResultExportJobHistoryResponseBodyItems struct {
-	// The ID of the Resource Access Management (RAM) user.
+	// The ID of the Resource Access Management (RAM) users.
 	//
 	// example:
 	//
 	// 120010511678****
 	AliUid *string `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The time when the result set export task was created. Specify the time in the <i>yyyy-mm-ddThh:mm:ssZ</i> format. The time must be in UTC.
+	// The time when the result set export node was created. Specify the time in the <i>yyyy-mm-ddThh:mm:ssZ</i> format. The time must be in UTC.
 	//
 	// example:
 	//
@@ -231,15 +231,15 @@ type ListResultExportJobHistoryResponseBodyItems struct {
 	//
 	// XIHE
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The unique identifier of the result set export task.
+	// The unique identifier of the result set export node.
 	//
 	// example:
 	//
 	// export_2024051319271219802100800401300****
 	ExportJobId *string `json:"ExportJobId,omitempty" xml:"ExportJobId,omitempty"`
-	// The complete address of the result set.
+	// The full path of the result set.
 	ExportPath *string `json:"ExportPath,omitempty" xml:"ExportPath,omitempty"`
-	// The number of exported rows. This parameter is returned only when the operation call is successful.
+	// The number of exported rows. This parameter is returned only when the operation is successful.
 	//
 	// example:
 	//
@@ -251,19 +251,19 @@ type ListResultExportJobHistoryResponseBodyItems struct {
 	//
 	// OSS
 	ExportType *string `json:"ExportType,omitempty" xml:"ExportType,omitempty"`
-	// Indicates whether the task has expired. Valid values:
+	// Indicates whether the job has expired. Valid values:
 	//
-	// - **false**: The task has not expired.
+	// - **false**: The job has not expired.
 	//
-	// - **true**: The task has expired.
+	// - **true**: The job has expired.
 	IsExpired *bool `json:"IsExpired,omitempty" xml:"IsExpired,omitempty"`
-	// The error message of the SQL execution for the result set export. This message is returned only when the task fails.
+	// The error message of the SQL execution for the result set export. This parameter is returned only when the task fails.
 	//
 	// example:
 	//
 	// Failed to execute SQL
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The SQL query ID returned for diagnostics.
+	// The ID of the SQL query, which is returned for diagnostics.
 	//
 	// > You can call the [DescribeDiagnosisSQLInfo](https://help.aliyun.com/document_detail/612495.html) operation to diagnose the query.
 	//
@@ -271,7 +271,7 @@ type ListResultExportJobHistoryResponseBodyItems struct {
 	//
 	// 202306121421111720161451770345339****
 	ProcessId *string `json:"ProcessId,omitempty" xml:"ProcessId,omitempty"`
-	// The export progress. Unit: percentage (%). Valid values: 0 to 100.
+	// The export progress. Unit: %. Valid values: 0 to 100.
 	//
 	// example:
 	//
@@ -289,7 +289,7 @@ type ListResultExportJobHistoryResponseBodyItems struct {
 	//
 	// lake_db
 	Schema *string `json:"Schema,omitempty" xml:"Schema,omitempty"`
-	// The details of the SQL statement used in the result set export task.
+	// The details of the SQL statement used in the result set export node.
 	//
 	// example:
 	//
@@ -301,23 +301,23 @@ type ListResultExportJobHistoryResponseBodyItems struct {
 	//
 	// 2021-07-03T04:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The execution status of the export task. Valid values:
+	// The execution status of the export job. Valid values:
 	//
-	// 1. **SUBMITTED**: The task is submitted.
+	// 1. **SUBMITTED**: Export task is submitted.
 	//
-	// 2. **RUNNING**: The task is running.
+	// 2. **RUNNING**: Export task is running.
 	//
-	// 3. **SUCCEEDED**: The task succeeded.
+	// 3. **SUCCEEDED**: Export task succeeded.
 	//
-	// 4. **FAILED**: The task failed.
+	// 4. **FAILED**: Export task failed.
 	//
 	// example:
 	//
 	// RUNNING
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time consumed for data export, in milliseconds.
+	// The duration of the data export, in milliseconds.
 	//
-	// > The time is calculated from the start of the data export task to the end of the export.
+	// > The duration is calculated from the start of the data export node to the end of the export.
 	//
 	// example:
 	//

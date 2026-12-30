@@ -30,7 +30,7 @@ type DescribeElasticPlanSpecificationsRequest struct {
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
 	// The name of the resource group.
 	//
-	// >- To query the specifications supported by the elastic plan of an Interactive resource group (compute resource type), you must specify the resource group name. To query the specifications supported by the elastic plan of the storage acceleration service (EIU), you do not need to specify the resource group name.
+	// >- To query the specifications supported by the elastic plan of an Interactive resource group (compute resource type), you must specify the resource group name. To query the specifications supported by the elastic plan of a storage acceleration service (EIU), you do not need to specify the resource group name.
 	//
 	// - You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to query the resource group name of a specific cluster.
 	//
@@ -42,7 +42,7 @@ type DescribeElasticPlanSpecificationsRequest struct {
 	//
 	// - EXECUTOR: Interactive resource group, which is the compute resource type.
 	//
-	// - WORKER: storage acceleration service (EIU).
+	// - WORKER: Storage acceleration service (EIU).
 	//
 	// This parameter is required.
 	//

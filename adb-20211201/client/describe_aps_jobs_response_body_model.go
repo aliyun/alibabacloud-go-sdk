@@ -30,7 +30,7 @@ type iDescribeApsJobsResponseBody interface {
 }
 
 type DescribeApsJobsResponseBody struct {
-	// The list of tasks.
+	// The list of APS tasks.
 	//
 	// example:
 	//
@@ -46,13 +46,13 @@ type DescribeApsJobsResponseBody struct {
 	//
 	// example:
 	//
-	// ok
+	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
 	// The additional information about the call result. Valid values:
 	//
-	// - If the request is normal, **Success*	- is returned.
+	// - If the request is successful, **Success*	- is returned.
 	//
-	// - If the request is abnormal, a specific error code is returned.
+	// - If the request fails, a specific error code is returned.
 	//
 	// example:
 	//
@@ -197,19 +197,19 @@ func (s *DescribeApsJobsResponseBody) Validate() error {
 }
 
 type DescribeApsJobsResponseBodyAPSJobs struct {
-	// The ID of the task.
+	// The ID of the APS task.
 	//
 	// example:
 	//
 	// aps-******
 	ApsJobId *string `json:"ApsJobId,omitempty" xml:"ApsJobId,omitempty"`
-	// The name of the task.
+	// The name of the APS task.
 	//
 	// example:
 	//
 	// data-sync-******
 	ApsJobName *string `json:"ApsJobName,omitempty" xml:"ApsJobName,omitempty"`
-	// The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.
+	// The creation time. The format is yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//

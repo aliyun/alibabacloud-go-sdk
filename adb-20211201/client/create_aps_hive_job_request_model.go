@@ -38,23 +38,23 @@ type iCreateApsHiveJobRequest interface {
 }
 
 type CreateApsHiveJobRequest struct {
-	// The advanced configuration.
+	// The advanced configurations.
 	//
 	// example:
 	//
-	// -
+	// test.adv.config=value
 	AdvancedConfig *string `json:"AdvancedConfig,omitempty" xml:"AdvancedConfig,omitempty"`
-	// The policy for handling databases and tables with the same name at the destination.
+	// The policy for handling databases or tables with the same name at the destination.
 	//
 	// example:
 	//
-	// Intercept：报错拦截，暂停迁移
+	// Intercept: Reports an error and pauses the migration.
 	//
-	// Ignore：忽略并继续执行，仍然迁移相关库表
+	// Ignore: Ignores the conflict and continues to migrate the related databases and tables.
 	//
-	// Skip：跳过相关库表，只迁移其他库表
+	// Skip: Skips the related databases and tables and migrates only the others
 	ConflictStrategy *string `json:"ConflictStrategy,omitempty" xml:"ConflictStrategy,omitempty"`
-	// The AnalyticDB for MySQL cluster ID.
+	// The ID of the AnalyticDB for MySQL cluster.
 	//
 	// This parameter is required.
 	//
@@ -62,13 +62,13 @@ type CreateApsHiveJobRequest struct {
 	//
 	// amv-****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The data source ID.
+	// The ID of the data source.
 	//
 	// example:
 	//
 	// 40
 	DatasourceId *int64 `json:"DatasourceId,omitempty" xml:"DatasourceId,omitempty"`
-	// The number of AnalyticDB compute units (ACUs) required for the migration.
+	// The number of ACUs required for the migration.
 	//
 	// This parameter is required.
 	//
@@ -76,7 +76,7 @@ type CreateApsHiveJobRequest struct {
 	//
 	// 16
 	FullComputeUnit *string `json:"FullComputeUnit,omitempty" xml:"FullComputeUnit,omitempty"`
-	// The destination lakehouse address, which is a full OSS path.
+	// The full OSS path of the destination data lakehouse.
 	//
 	// This parameter is required.
 	OssLocation *string `json:"OssLocation,omitempty" xml:"OssLocation,omitempty"`
@@ -86,9 +86,9 @@ type CreateApsHiveJobRequest struct {
 	//
 	// 8
 	Parallelism *int32 `json:"Parallelism,omitempty" xml:"Parallelism,omitempty"`
-	// The region ID of the O&M event.
+	// The ID of the region where the O&M event is located.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to view the regions and zones supported by AnalyticDB for MySQL, including region IDs.
 	//
 	// This parameter is required.
 	//
@@ -104,25 +104,25 @@ type CreateApsHiveJobRequest struct {
 	//
 	// user_default
 	ResourceGroup *string `json:"ResourceGroup,omitempty" xml:"ResourceGroup,omitempty"`
-	// The expression that specifies the objects allowed for synchronization.
+	// The expression for allowed synchronization objects.
 	//
 	// example:
 	//
-	// *
+	// doctest_1234567_20261201_1200.*
 	SyncAllowExpression *string `json:"SyncAllowExpression,omitempty" xml:"SyncAllowExpression,omitempty"`
-	// The expression that specifies the objects allowed for synchronization.
+	// The expression for allowed synchronization objects.
 	//
 	// example:
 	//
 	// abc
 	SyncDenyExpression *string `json:"SyncDenyExpression,omitempty" xml:"SyncDenyExpression,omitempty"`
-	// The destination type.
+	// The type of the destination.
 	//
 	// example:
 	//
 	// OSS
 	TargetType *string `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
-	// The workload name.
+	// The name of the workload.
 	//
 	// This parameter is required.
 	//

@@ -58,7 +58,7 @@ type DeletePerformanceViewRequest struct {
 	//
 	// example:
 	//
-	// 自定义-全部指标-2列-联动
+	// Custom-All metrics-2 columns-linked
 	ViewName *string `json:"ViewName,omitempty" xml:"ViewName,omitempty"`
 }
 

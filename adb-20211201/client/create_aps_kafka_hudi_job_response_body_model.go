@@ -24,7 +24,7 @@ type iCreateApsKafkaHudiJobResponseBody interface {
 }
 
 type CreateApsKafkaHudiJobResponseBody struct {
-	// The code, which is the same as the HTTP status code.
+	// The status code. The value is the same as the HTTP status code.
 	//
 	// example:
 	//
@@ -56,9 +56,9 @@ type CreateApsKafkaHudiJobResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// - True: successful.
+	// true: The request is successful.
 	//
-	// - False: unsuccessful.
+	// false: The request fails.
 	//
 	// example:
 	//

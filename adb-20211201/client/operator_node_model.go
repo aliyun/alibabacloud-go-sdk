@@ -36,7 +36,7 @@ type OperatorNode struct {
 	//
 	// 0
 	Id *int32 `json:"id,omitempty" xml:"id,omitempty"`
-	// The total number of nodes at the tree level of the operator.
+	// The number of nodes at the tree level where the operator is located.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type OperatorNode struct {
 	//
 	// TableScan
 	NodeName *string `json:"nodeName,omitempty" xml:"nodeName,omitempty"`
-	// The left-to-right position of the node at the corresponding level.
+	// The position of the node from left to right at the corresponding level.
 	//
 	// example:
 	//
@@ -182,6 +182,10 @@ type OperatorNodeStats struct {
 	// 0
 	OutputRows *int64 `json:"outputRows,omitempty" xml:"outputRows,omitempty"`
 	// The operator parameters.
+	//
+	// example:
+	//
+	// Filter isnotnull(id#570)
 	Parameters *string `json:"parameters,omitempty" xml:"parameters,omitempty"`
 	// The maximum memory size consumed.
 	//

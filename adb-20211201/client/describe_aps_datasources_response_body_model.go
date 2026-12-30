@@ -26,7 +26,7 @@ type DescribeApsDatasourcesResponseBody struct {
 	//
 	// example:
 	//
-	// [{"CreateTime":"2024-01-10 14:44:33","DatasourceDescription":"Sample data source","DatasourceId":1,"DatasourceName":"example-source","DatasourceType":"SLS","HasJob":false}]
+	// [{"CreateTime":"2024-01-10 14:44:33","DatasourceDescription":"Example data source","DatasourceId":1,"DatasourceName":"example-source","DatasourceType":"SLS","HasJob":false}]
 	ApsDatasources []*DescribeApsDatasourcesResponseBodyApsDatasources `json:"ApsDatasources,omitempty" xml:"ApsDatasources,omitempty" type:"Repeated"`
 	// The page number.
 	//

@@ -98,7 +98,7 @@ type DescribeAvailableAdvicesRequest struct {
 	//
 	// example:
 	//
-	// [{\\"Field\\":\\"AdviceType\\",\\"Type\\":\\"Desc\\"}]
+	// [{\"Field\":\"AdviceType\",\"Type\":\"Desc\"}]
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
 	// The page number. Valid values: greater than 0 and up to the maximum value of the Integer data type. Default value: 1.
 	//

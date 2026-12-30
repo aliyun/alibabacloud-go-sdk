@@ -26,7 +26,7 @@ type DeleteSemanticViewRequest struct {
 	//
 	// am-bp11q28kvl688****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The name of the schema.
+	// The schema name.
 	//
 	// This parameter is required.
 	//

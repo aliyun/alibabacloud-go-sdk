@@ -28,7 +28,7 @@ type GetLakeStorageRequest struct {
 	//
 	// example:
 	//
-	// -
+	// adb-lake-cn-hangzhou-1a1aaaa11a
 	LakeStorageId *string `json:"LakeStorageId,omitempty" xml:"LakeStorageId,omitempty"`
 	// The region ID.
 	//

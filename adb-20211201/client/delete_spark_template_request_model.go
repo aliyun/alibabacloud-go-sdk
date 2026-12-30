@@ -16,7 +16,9 @@ type iDeleteSparkTemplateRequest interface {
 }
 
 type DeleteSparkTemplateRequest struct {
-	// The ID of the AnalyticDB for MySQL Data Lakehouse Edition cluster.
+	// <props="china">The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
+	//
+	// <props="intl">The ID of the Data Lakehouse Edition cluster.
 	//
 	// This parameter is required.
 	//
@@ -24,13 +26,11 @@ type DeleteSparkTemplateRequest struct {
 	//
 	// amv-bp11q28kvl688****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The directory ID or application ID of the template files that you want to delete.
+	// The directory ID or application ID of the template file to delete.
 	//
-	// >
+	// > - You can call the [GetSparkTemplateFullTree](https://help.aliyun.com/document_detail/612467.html) operation to query the directory ID or application ID.
 	//
-	// 	- You can call the [GetSparkTemplateFullTree](https://help.aliyun.com/document_detail/612467.html) operation to query the directory ID or application ID.
-	//
-	// 	- When you specify a directory ID, the directory and all template files that are included in the directory are deleted.
+	// - If you specify a directory ID, the directory and all application template files in the directory are deleted.
 	//
 	// This parameter is required.
 	//

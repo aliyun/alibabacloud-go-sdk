@@ -26,7 +26,7 @@ type DescribeLakeCacheSizeRequest struct {
 	//
 	// amv-bp10b6646l07akdt
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The region ID of the instance. The value must be the same as the region of the instance specified by DBClusterId.
+	// The ID of the region where the instance resides. The value must be the same as the region of the instance specified by DBClusterId.
 	//
 	// example:
 	//

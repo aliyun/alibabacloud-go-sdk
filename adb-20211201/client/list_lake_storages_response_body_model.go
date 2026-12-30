@@ -30,35 +30,35 @@ type iListLakeStoragesResponseBody interface {
 }
 
 type ListLakeStoragesResponseBody struct {
-	// The HTTP status code or the error code.
+	// The API status code or POP error code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response code. The status code 200 indicates that the request was successful.
+	// The HTTP status code returned by the request. A status code of 200 indicates that the request was successful.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The queried lake storages.
+	// The array of returned example directories.
 	//
 	// example:
 	//
-	// -
+	// [{"Description":"Sample lake storage"}]
 	Items []*ListLakeStoragesResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The returned message. Valid values:
+	// The additional information about the call result. Valid values:
 	//
-	// 	- If the request was successful, a success message is returned.****
+	// - **Ok**: The request was successful.
 	//
-	// 	- If the request failed, an error message is returned.
+	// - Specific error code: An exception occurred during the request.
 	//
 	// example:
 	//
 	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The token that is used for paging when the number of results is greater than the value of MaxResults.
+	// The pagination token used when the total number of results exceeds MaxResults.
 	//
 	// example:
 	//
@@ -76,17 +76,17 @@ type ListLakeStoragesResponseBody struct {
 	//
 	// ****-964D-****-9D31-****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the dry run succeeds. Valid values:
+	// The precheck result. Valid values:
 	//
-	// 	- **true**
+	// - **success**: The check passed.
 	//
-	// 	- **false**
+	// - **false**: The check failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of entries returned.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -197,7 +197,7 @@ func (s *ListLakeStoragesResponseBody) Validate() error {
 }
 
 type ListLakeStoragesResponseBodyItems struct {
-	// The time when the lake storage was created.
+	// The creation time. The time is displayed in UTC in the ISO 8601 format (yyyy-MM-ddTHH:mm:ssZ).
 	//
 	// example:
 	//
@@ -209,19 +209,19 @@ type ListLakeStoragesResponseBodyItems struct {
 	//
 	// 123456
 	CreatorUid *string `json:"CreatorUid,omitempty" xml:"CreatorUid,omitempty"`
-	// The ID of the AnalyticDB for MySQL cluster.
+	// The ADB instance ID.
 	//
 	// example:
 	//
 	// amv-*******
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The description of the lake storage.
+	// The lake storage description.
 	//
 	// example:
 	//
 	// Create a role to run ROS StackGroups.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The size of data files.
+	// The size of the data file.
 	//
 	// example:
 	//
@@ -231,7 +231,7 @@ type ListLakeStoragesResponseBodyItems struct {
 	//
 	// example:
 	//
-	// -
+	// adb-lake-cn-shanghai-11aa11a111
 	LakeStorageId *string `json:"LakeStorageId,omitempty" xml:"LakeStorageId,omitempty"`
 	// The operator UID.
 	//
@@ -239,17 +239,17 @@ type ListLakeStoragesResponseBodyItems struct {
 	//
 	// 123456
 	OperatorUid *string `json:"OperatorUid,omitempty" xml:"OperatorUid,omitempty"`
-	// The queried lake storage.
+	// The owner UID.
 	//
 	// example:
 	//
 	// 123456
 	OwnerUid *string `json:"OwnerUid,omitempty" xml:"OwnerUid,omitempty"`
-	// The permissions on the lake storage.
+	// The lake storage permissions.
 	//
 	// example:
 	//
-	// -
+	// [{"Account":"1234567890123456","Read":true,"Write":true}]
 	Permissions []*ListLakeStoragesResponseBodyItemsPermissions `json:"Permissions,omitempty" xml:"Permissions,omitempty" type:"Repeated"`
 	// The region ID.
 	//
@@ -257,25 +257,25 @@ type ListLakeStoragesResponseBodyItems struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The number of tables.
+	// The number of databases and tables.
 	//
 	// example:
 	//
 	// 30
 	TableCount *int32 `json:"TableCount,omitempty" xml:"TableCount,omitempty"`
-	// The total number of entries returned.
+	// The total number of data rows.
 	//
 	// example:
 	//
 	// 30
 	TotalRows *int64 `json:"TotalRows,omitempty" xml:"TotalRows,omitempty"`
-	// The total storage size.
+	// The total storage capacity.
 	//
 	// example:
 	//
 	// 111333
 	TotalStorage *string `json:"TotalStorage,omitempty" xml:"TotalStorage,omitempty"`
-	// The time when the lake storage was last updated.
+	// The update time. The time is displayed in UTC in the ISO 8601 format (yyyy-MM-ddTHH:mm:ssZ).
 	//
 	// example:
 	//
@@ -431,25 +431,25 @@ func (s *ListLakeStoragesResponseBodyItems) Validate() error {
 }
 
 type ListLakeStoragesResponseBodyItemsPermissions struct {
-	// The database account ID.
+	// The account ID.
 	//
 	// example:
 	//
-	// -
+	// 1234567890123456
 	Account *string `json:"Account,omitempty" xml:"Account,omitempty"`
-	// The read permissions.
+	// The read permission.
 	//
 	// example:
 	//
 	// true
 	Read *bool `json:"Read,omitempty" xml:"Read,omitempty"`
-	// The type of the database account.
+	// The account type.
 	//
 	// example:
 	//
-	// -
+	// CUSTOMER
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The write permissions.
+	// The write permission.
 	//
 	// example:
 	//

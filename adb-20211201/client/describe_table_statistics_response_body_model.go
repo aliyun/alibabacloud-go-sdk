@@ -55,7 +55,7 @@ type DescribeTableStatisticsResponseBody struct {
 	//
 	// example:
 	//
-	// [\\"adb_platform\\", \\"adb_ai\\", \\"adb_data\\"]
+	// [\"adb_platform\", \"adb_ai\", \"adb_data\"]
 	SchemaNames *string `json:"SchemaNames,omitempty" xml:"SchemaNames,omitempty"`
 	// The total number of entries.
 	//

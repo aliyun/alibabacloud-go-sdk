@@ -62,7 +62,7 @@ func (s *TriggerKnowledgeFileParseResponseBody) Validate() error {
 }
 
 type TriggerKnowledgeFileParseResponseBodyData struct {
-	// The ID of the file submitted for reparsing, which is a decimal string. This parameter is returned only when the request is successful.
+	// The ID of the file submitted for reparsing. The value is a decimal string. This parameter is returned only when the operation is successful.
 	//
 	// example:
 	//
@@ -74,19 +74,19 @@ type TriggerKnowledgeFileParseResponseBodyData struct {
 	//
 	// Reparse task submitted
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The status before submission. Valid values: PENDING, COMPLETED, FAILED, SKIPPED, and DUPLICATED. This parameter is returned only when the request is successful.
+	// The status before submission. Valid values: PENDING, COMPLETED, FAILED, SKIPPED, or DUPLICATED. This parameter is returned only when the operation is successful.
 	//
 	// example:
 	//
 	// COMPLETED
 	PreviousStatus *string `json:"PreviousStatus,omitempty" xml:"PreviousStatus,omitempty"`
-	// The status after submission. The value is fixed to PENDING. This parameter is returned only when the request is successful.
+	// The status after submission. The value is fixed to PENDING. This parameter is returned only when the operation is successful.
 	//
 	// example:
 	//
 	// PENDING
 	ProcessStatus *string `json:"ProcessStatus,omitempty" xml:"ProcessStatus,omitempty"`
-	// Indicates whether the operation is successful. If the operation fails, the Data parameter contains only the Success and Message parameters.
+	// Indicates whether the operation was successful. If the operation fails, Data contains only Success and Message.
 	//
 	// example:
 	//

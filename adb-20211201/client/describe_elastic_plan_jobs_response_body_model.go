@@ -22,7 +22,7 @@ type iDescribeElasticPlanJobsResponseBody interface {
 }
 
 type DescribeElasticPlanJobsResponseBody struct {
-	// The queried scaling plan jobs.
+	// The list of jobs.
 	Jobs []*DescribeElasticPlanJobsResponseBodyJobs `json:"Jobs,omitempty" xml:"Jobs,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -42,7 +42,7 @@ type DescribeElasticPlanJobsResponseBody struct {
 	//
 	// A5C433C2-001F-58E3-99F5-3274C14DF8BD
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of scaling plan jobs.
+	// The total number of jobs.
 	//
 	// example:
 	//
@@ -117,51 +117,45 @@ func (s *DescribeElasticPlanJobsResponseBody) Validate() error {
 }
 
 type DescribeElasticPlanJobsResponseBodyJobs struct {
-	// The amount of elastic resources.
+	// The elastic resources.
 	//
-	// >
+	// > - If Type is set to EXECUTOR, this parameter indicates the elastic resources of the current resource group.
 	//
-	// 	- If Type is set to EXECUTOR, ElasticAcu indicates the amount of elastic resources in the current resource group.
-	//
-	// 	- If Type is set to WORKER, ElasticAcu indicates the total amount of elastic storage resources in the current cluster.
+	// > - If Type is set to WORKER, this parameter indicates the total elastic storage resources of the current cluster.
 	//
 	// example:
 	//
 	// 16ACU
 	ElasticAcu *string `json:"ElasticAcu,omitempty" xml:"ElasticAcu,omitempty"`
-	// The name of the scaling plan.
+	// The name of the elastic plan.
 	//
 	// example:
 	//
 	// test
 	ElasticPlanName *string `json:"ElasticPlanName,omitempty" xml:"ElasticPlanName,omitempty"`
-	// The end time of the scaling plan job.
+	// The end time of the job.
 	//
-	// >  The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+	// > The time is in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2022-01-01T12:01:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The number of compute nodes or storage replica sets.
+	// The number of instances.
 	//
-	// >
+	// > - If Type is set to EXECUTOR, this parameter indicates the current number of compute nodes.
 	//
-	// 	- If Type is set to EXECUTOR, InstanceSize indicates the number of compute nodes in the cluster.
-	//
-	// 	- If Type is set to EXECUTOR, InstanceSize indicates the number of storage replica sets in the cluster.
+	// > - If Type is set to WORKER, this parameter indicates the number of storage replica sets in the current cluster.
 	//
 	// example:
 	//
 	// 1
 	InstanceSize *int32 `json:"InstanceSize,omitempty" xml:"InstanceSize,omitempty"`
-	// The amount of reserved resources.
+	// The reserved resources.
 	//
-	// >
+	// > - If Type is set to EXECUTOR, this parameter indicates the reserved resources of the current resource group.
 	//
-	// 	- If Type is set to EXECUTOR, ReserveAcu indicates the amount of reserved resources in the current resource group.
-	//
-	// 	- If Type is set to WORKER, ReserveAcu indicates the total amount of reserved storage resources in the current cluster.
+	// > - If Type is set to WORKER, this parameter indicates the total reserved storage resources of the current cluster.
 	//
 	// example:
 	//
@@ -173,49 +167,47 @@ type DescribeElasticPlanJobsResponseBodyJobs struct {
 	//
 	// test
 	ResourceGroupName *string `json:"ResourceGroupName,omitempty" xml:"ResourceGroupName,omitempty"`
-	// The start time of the scaling plan job.
+	// The start time of the job.
 	//
-	// >  The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+	// > The time is in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2022-01-01T11:01:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The state of the scaling plan job. Valid values:
+	// The job status. Valid values:
 	//
-	// 	- RUNNING
+	// - RUNNING: The job is running.
 	//
-	// 	- SUCCESSFUL
+	// - SUCCESSFUL: The job succeeded.
 	//
-	// 	- FAILED
+	// - FAILED: The job failed.
 	//
 	// example:
 	//
 	// SUCCESSFUL
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The desired specifications of elastic resources after scaling.
+	// The target specifications.
 	//
 	// example:
 	//
 	// 32ACU
 	TargetSize *string `json:"TargetSize,omitempty" xml:"TargetSize,omitempty"`
-	// The total amount of resources.
+	// The total resources.
 	//
-	// >
+	// > - If Type is set to EXECUTOR, this parameter indicates the total compute resources of the resource group.
 	//
-	// 	- If Type is set to EXECUTOR, TotalAcu indicates the total amount of computing resources in the current resource group.
-	//
-	// 	- If Type is set to WORKER, TotalAcu indicates the total amount of storage resources in the cluster.
+	// > - If Type is set to WORKER, this parameter indicates the total storage resources of the cluster.
 	//
 	// example:
 	//
 	// 32ACU
 	TotalAcu *string `json:"TotalAcu,omitempty" xml:"TotalAcu,omitempty"`
-	// The type of the scaling plan job. Valid values:
+	// The elastic plan job type. Valid values:
 	//
-	// 	- EXECUTOR: the interactive resource group type, which indicates the computing resource type.
+	// - EXECUTORE: The Interactive resource group type, which is the compute resource type.
 	//
-	// 	- WORKER: the EIU type.
+	// - WORKER: The storage acceleration service (EIU).
 	//
 	// example:
 	//

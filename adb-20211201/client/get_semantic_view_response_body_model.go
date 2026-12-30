@@ -16,13 +16,13 @@ type iGetSemanticViewResponseBody interface {
 }
 
 type GetSemanticViewResponseBody struct {
-	// The details of the semantic view.
+	// The returned data.
 	//
 	// example:
 	//
 	// 69
 	Data *SemanticViewModel `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//

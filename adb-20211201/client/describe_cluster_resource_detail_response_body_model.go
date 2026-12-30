@@ -18,13 +18,13 @@ type iDescribeClusterResourceDetailResponseBody interface {
 }
 
 type DescribeClusterResourceDetailResponseBody struct {
-	// The HTTP status code.
+	// The operation status or POP error code.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The queried resource usage.
+	// The detailed usage of cluster resources.
 	Data *DescribeClusterResourceDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -79,7 +79,7 @@ func (s *DescribeClusterResourceDetailResponseBody) Validate() error {
 }
 
 type DescribeClusterResourceDetailResponseBodyData struct {
-	// The amount of reserved computing resources. Unit: AnalyticDB compute units (ACUs). Valid values: 0 to 4096. The value must be in increments of 16 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.
+	// The reserved compute resources. Valid values: 0 to 4096 ACUs, in steps of 16. One ACU is approximately equal to 1 core and 4 GB of memory.
 	//
 	// example:
 	//
@@ -91,15 +91,15 @@ type DescribeClusterResourceDetailResponseBodyData struct {
 	//
 	// amv-adbxxxxx
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The amount of idle reserved computing resources. Unit: ACUs. Valid values: 0 to 4096. The value must be in increments of 16 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.
+	// The idle reserved compute resources. Valid values: 0 to 4096 ACUs, in steps of 16. One ACU is approximately equal to 1 core and 4 GB of memory.
 	//
 	// example:
 	//
 	// 0ACU
 	FreeComputeResource *string `json:"FreeComputeResource,omitempty" xml:"FreeComputeResource,omitempty"`
-	// The resource groups.
+	// The list of resource groups.
 	ResourceGroupList []*DescribeClusterResourceDetailResponseBodyDataResourceGroupList `json:"ResourceGroupList,omitempty" xml:"ResourceGroupList,omitempty" type:"Repeated"`
-	// The amount of reserved storage resources. Unit: ACUs. Valid values: 0 to 2064. The value must be in increments of 24 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.
+	// The reserved storage resources. Valid values: 0 to 2064 ACUs, in steps of 24. One ACU is approximately equal to 1 core and 4 GB of memory.
 	//
 	// example:
 	//
@@ -174,7 +174,7 @@ func (s *DescribeClusterResourceDetailResponseBodyData) Validate() error {
 }
 
 type DescribeClusterResourceDetailResponseBodyDataResourceGroupList struct {
-	// A reserved parameter.
+	// The reserved parameter. This parameter is not applicable.
 	//
 	// This parameter is required.
 	//
@@ -182,43 +182,43 @@ type DescribeClusterResourceDetailResponseBodyDataResourceGroupList struct {
 	//
 	// 0
 	ClusterMode *string `json:"ClusterMode,omitempty" xml:"ClusterMode,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter. This parameter is not applicable.
 	//
 	// example:
 	//
 	// 0
 	ClusterSizeResource *string `json:"ClusterSizeResource,omitempty" xml:"ClusterSizeResource,omitempty"`
-	// Indicates whether the preemptible instance feature is enabled for the resource group. After the preemptible instance feature is enabled, you are charged for resources at a lower unit price but the resources are probably released. Valid values:
+	// Specifies whether the spot instance feature is enabled for the resource group. After you enable spot instances, the unit price of resources decreases, but the instances may be released. Valid values:
 	//
-	// 	- **true**
+	// - **True**: The spot instance feature is enabled.
 	//
-	// 	- **false**
+	// - **False**: The spot instance feature is disabled.
 	//
-	// The True value is returned only for job resource groups.
+	// This parameter can be set to True only for job resource groups.
 	//
 	// example:
 	//
 	// true
 	EnableSpot *bool `json:"EnableSpot,omitempty" xml:"EnableSpot,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter. This parameter is not applicable.
 	//
 	// example:
 	//
 	// 0
 	MaxClusterCount *int32 `json:"MaxClusterCount,omitempty" xml:"MaxClusterCount,omitempty"`
-	// The maximum amount of reserved computing resources.
+	// The maximum reserved compute resources, in ACUs.
 	//
 	// example:
 	//
 	// 128ACU
 	MaxComputeResource *string `json:"MaxComputeResource,omitempty" xml:"MaxComputeResource,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter. This parameter is not applicable.
 	//
 	// example:
 	//
 	// 0
 	MinClusterCount *int32 `json:"MinClusterCount,omitempty" xml:"MinClusterCount,omitempty"`
-	// The minimum amount of reserved computing resources.
+	// The minimum reserved compute resources, in ACUs.
 	//
 	// example:
 	//
@@ -230,37 +230,37 @@ type DescribeClusterResourceDetailResponseBodyDataResourceGroupList struct {
 	//
 	// 17
 	PoolId *int64 `json:"PoolId,omitempty" xml:"PoolId,omitempty"`
-	// The name of the resource group.
+	// The resource group name.
 	//
 	// example:
 	//
 	// testadb
 	PoolName *string `json:"PoolName,omitempty" xml:"PoolName,omitempty"`
-	// The type of the resource group.
+	// The resource group type.
 	//
 	// example:
 	//
 	// interactive
 	PoolType *string `json:"PoolType,omitempty" xml:"PoolType,omitempty"`
-	// The user of the resource group.
+	// The users in the resource group.
 	//
 	// example:
 	//
 	// user1
 	PoolUsers *string `json:"PoolUsers,omitempty" xml:"PoolUsers,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter. This parameter is not applicable.
 	//
 	// example:
 	//
 	// 0
 	RunningClusterCount *int32 `json:"RunningClusterCount,omitempty" xml:"RunningClusterCount,omitempty"`
-	// The status of the resource group. Valid values:
+	// The resource group status. Valid values:
 	//
-	// 	- **running**
+	// - **running**: The resource group is running.
 	//
-	// 	- **deleting**
+	// - **deleting**: The resource group is being deleted.
 	//
-	// 	- **scaling**
+	// - **scaling**: The resource group is undergoing a specification change.
 	//
 	// example:
 	//

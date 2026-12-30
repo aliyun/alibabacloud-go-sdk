@@ -32,7 +32,7 @@ type CreateFormationCrawlerResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Indicates whether the request was processed successfully.
+	// Indicates whether the request is processed successfully.
 	//
 	// example:
 	//
@@ -50,17 +50,17 @@ type CreateFormationCrawlerResponseBody struct {
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request tracking ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// 019F3BE7-E8FA-3DC5-8EE7-501A90B5A54D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: The call is successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//

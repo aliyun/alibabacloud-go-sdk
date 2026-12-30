@@ -189,11 +189,11 @@ func (client *Client) AddKnowledgeUploadUserWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Applies for a public endpoint for a cluster.
+// Applies for a public network connection endpoint for a cluster.
 //
 // Description:
 //
-// For the endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - AllocateClusterPublicConnectionRequest
 //
@@ -253,7 +253,7 @@ func (client *Client) AllocateClusterPublicConnectionWithContext(ctx context.Con
 //
 // Description:
 //
-// For the endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - ApplyAdviceByIdRequest
 //
@@ -317,7 +317,7 @@ func (client *Client) ApplyAdviceByIdWithContext(ctx context.Context, request *A
 
 // Summary:
 //
-// Creates a VPC and an elastic network interface controller (NIC) for a cluster.
+// Creates a VPC elastic network interface (ENI) for a cluster.
 //
 // Description:
 //
@@ -437,7 +437,7 @@ func (client *Client) BatchApplyAdviceByIdListWithContext(ctx context.Context, r
 //
 // Description:
 //
-// For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration endpoint of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param tmpReq - BindAccountRequest
 //
@@ -499,11 +499,11 @@ func (client *Client) BindAccountWithContext(ctx context.Context, tmpReq *BindAc
 
 // Summary:
 //
-// Associates a resource group.
+// Binds a resource group.
 //
 // Description:
 //
-// For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - BindDBResourceGroupWithUserRequest
 //
@@ -545,6 +545,58 @@ func (client *Client) BindDBResourceGroupWithUserWithContext(ctx context.Context
 		BodyType:    dara.String("json"),
 	}
 	_result = &BindDBResourceGroupWithUserResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Cancels operator items that have not entered the publishing phase. Returns CANCELLED, TOO_LATE, or ALREADY_TERMINAL for each item. The CANCELLED status guarantees that no data is written to the customer\\"s OSS, and items that have already acquired publishing rights are not forcibly interrupted.
+//
+// @param request - CancelOperatorTaskRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CancelOperatorTaskResponse
+func (client *Client) CancelOperatorTaskWithContext(ctx context.Context, request *CancelOperatorTaskRequest, runtime *dara.RuntimeOptions) (_result *CancelOperatorTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBClusterId) {
+		query["DBClusterId"] = request.DBClusterId
+	}
+
+	if !dara.IsNil(request.ItemIds) {
+		query["ItemIds"] = request.ItemIds
+	}
+
+	if !dara.IsNil(request.TaskId) {
+		query["TaskId"] = request.TaskId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CancelOperatorTask"),
+		Version:     dara.String("2021-12-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CancelOperatorTaskResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -607,7 +659,7 @@ func (client *Client) CancelSparkReplStatementWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Cancels the execution of Spark SQL.
+// Cancels the execution of a Spark SQL statement.
 //
 // Description:
 //
@@ -615,7 +667,7 @@ func (client *Client) CancelSparkReplStatementWithContext(ctx context.Context, r
 //
 // - The VPC endpoint for the region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
 //
-// > If you encounter a 409 fault when initiating requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
+// > If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
 //
 // @param request - CancelSparkWarehouseBatchSQLRequest
 //
@@ -667,21 +719,21 @@ func (client *Client) CancelSparkWarehouseBatchSQLWithContext(ctx context.Contex
 
 // Summary:
 //
-// Cancels an SQL Pattern comparison report.
+// Cancels an SQL pattern comparison report.
 //
 // Description:
 //
-// Cancels a specified SQL Pattern comparison report. Reports in the following statuses can be canceled:
+// Cancels a specified SQL pattern comparison report. You can cancel reports in the following states:
 //
-// - `PENDING`: Waiting to be generated.
+// - `PENDING`: Pending generation.
 //
-// - `RUNNING`: Being generated.
+// - `RUNNING`: Generation in progress.
 //
 // > - Only reports with `CancelAvailable` set to `true` can be canceled.
 //
-// > - Reports that are completed, failed, or expired cannot be canceled.
+// > - Completed, failed, or expired reports cannot be canceled.
 //
-// > - When you cancel an already canceled report again, `Canceled` still returns `true`, and `CancelTime` retains the time of the first cancellation.
+// > - If you cancel an already canceled report again, `Canceled` still returns `true`, and `CancelTime` remains the time of the first cancellation.
 //
 // > - Reports are isolated by instance and Alibaba Cloud account.
 //
@@ -847,7 +899,7 @@ func (client *Client) CheckFormationSchemaExistsWithContext(ctx context.Context,
 //
 // Description:
 //
-// For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - CheckSampleDataSetRequest
 //
@@ -895,11 +947,11 @@ func (client *Client) CheckSampleDataSetWithContext(ctx context.Context, request
 //
 // Description:
 //
-// - Central public endpoint: `adb.aliyuncs.com`.
+// - The public endpoint for the center: `adb.aliyuncs.com`.
 //
-// - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+// - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
 //
-// - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+// - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
 //
 // @param request - CloseLogSyncToSLSRequest
 //
@@ -951,7 +1003,7 @@ func (client *Client) CloseLogSyncToSLSWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be configured once and used multiple times.
+// Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be reused across multiple operations.
 //
 // @param tmpReq - ConfigureResultExportRequest
 //
@@ -1117,7 +1169,7 @@ func (client *Client) CreateAPSJobWithContext(ctx context.Context, request *Crea
 //
 // Description:
 //
-// For the service registration endpoint of the current service, see [service registration](https://help.aliyun.com/document_detail/612373.html).
+// For the access address of the current service registration, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param tmpReq - CreateAccountRequest
 //
@@ -1287,7 +1339,7 @@ func (client *Client) CreateApsCopyWorkloadWithContext(ctx context.Context, requ
 //
 // Description:
 //
-// For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param tmpReq - CreateApsDatasoureRequest
 //
@@ -1413,7 +1465,7 @@ func (client *Client) CreateApsDatasoureWithContext(ctx context.Context, tmpReq 
 //
 // Description:
 //
-// For information about the service registration of this service, see [Endpoint](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - CreateApsHiveJobRequest
 //
@@ -1671,7 +1723,7 @@ func (client *Client) CreateApsKafkaHudiJobWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Creates an APS pipeline from SLS to an ADB data warehouse.
+// Creates an APS link from SLS to an ADB data warehouse.
 //
 // @param tmpReq - CreateApsSlsADBJobRequest
 //
@@ -1919,13 +1971,13 @@ func (client *Client) CreateApsWebhookWithContext(ctx context.Context, tmpReq *C
 //
 // Description:
 //
-// *Before using this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/ads/detail/ads_pre
+// *Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/ads/detail/ads_pre
 //
 // )
 //
 // <props="intl">[pricing](https://www.alibabacloud.com/zh/zh/pricing-calculator?_p_lc=1#/) of AnalyticDB for MySQL.*	-
 //
-// Temporary backups and regular backups have the same pricing and backup set retention period.
+// Temporary backups and regular backups have the same pricing and backup set retention periods.
 //
 // @param request - CreateBackupRequest
 //
@@ -1993,7 +2045,7 @@ func (client *Client) CreateBackupWithContext(ctx context.Context, request *Crea
 //
 // Description:
 //
-// For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration of the current service, see [Service registration](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - CreateDBClusterRequest
 //
@@ -2096,6 +2148,14 @@ func (client *Client) CreateDBClusterWithContext(ctx context.Context, request *C
 		query["RestoreType"] = request.RestoreType
 	}
 
+	if !dara.IsNil(request.RoutingControllerNodeCountPaid) {
+		query["RoutingControllerNodeCountPaid"] = request.RoutingControllerNodeCountPaid
+	}
+
+	if !dara.IsNil(request.RoutingControllerNodeSize) {
+		query["RoutingControllerNodeSize"] = request.RoutingControllerNodeSize
+	}
+
 	if !dara.IsNil(request.SecondaryVSwitchId) {
 		query["SecondaryVSwitchId"] = request.SecondaryVSwitchId
 	}
@@ -2161,7 +2221,7 @@ func (client *Client) CreateDBClusterWithContext(ctx context.Context, request *C
 //
 // Description:
 //
-// For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param tmpReq - CreateDBResourceGroupRequest
 //
@@ -2319,11 +2379,11 @@ func (client *Client) CreateDBResourceGroupWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Creates a scaling plan for an AnalyticDB for MySQL cluster.
+// Creates an elastic plan for a cluster.
 //
 // Description:
 //
-// For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration endpoint of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - CreateElasticPlanRequest
 //
@@ -2403,29 +2463,29 @@ func (client *Client) CreateElasticPlanWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Creates a Formation Crawler metadata discovery task in an ADB instance.
+// Creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.
 //
 // Description:
 //
-// ## Request description
+// ## Operation description
 //
 // - This operation creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.
 //
-// - The created task configuration is not executed immediately. You must call `StartFormationCrawler` to start the task.
+// - The created task configuration is not executed immediately. You must call StartFormationCrawler to start the task.
 //
-// - The `CrawlerInfo` field is a JSON string that contains the core configuration information of the task, such as the target database name and data source type.
+// - The CrawlerInfo field is a JSON string that contains the core configuration information of the task, such as the destination database name and data source type.
 //
-// - Note that some parameters, such as `classifiers` and `frequency`, require double JSON encoding.
+// - Note that some parameters, such as classifiers and frequency, require double JSON encoding.
 //
-// - The database name `dbName` is automatically converted to lowercase by the server.
+// - The database name specified by dbName is automatically converted to lowercase by the server.
 //
-// - `schemaChangePolicy` is required. You must provide both `updateRule` and `deleteRule`.
+// - schemaChangePolicy is required. You must specify both updateRule and deleteRule.
 //
-// - Use the `RUN_ON_DEMAND` scheduling mode to avoid unnecessary repeated scans.
+// - Use the RUN_ON_DEMAND scheduling mode to avoid unnecessary repeated scans.
 //
-// - Make sure that the product name is `adb` and the domain name format is `adb.{regionId}.aliyuncs.com`.
+// - Make sure that the product name is adb and the domain name format is adb.{regionId}.aliyuncs.com.
 //
-// - After the task is created, you must manually call `StartFormationCrawler` to trigger the first metadata discovery.
+// - After the task is created, you must manually call StartFormationCrawler to trigger the first metadata discovery.
 //
 // @param request - CreateFormationCrawlerRequest
 //
@@ -2545,7 +2605,7 @@ func (client *Client) CreateLakeStorageWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
-// Creates an automatic materialized view recommendation task.
+// Creates an automatic recommendation task for materialized views.
 //
 // @param request - CreateMaterializedViewRecommendRequest
 //
@@ -2645,15 +2705,15 @@ func (client *Client) CreateMaterializedViewRecommendWithContext(ctx context.Con
 
 // Summary:
 //
-// Creates a subdirectory in Object Storage Service (OSS).
+// Creates a subdirectory in OSS.
 //
 // Description:
 //
-// - Central public endpoint: `adb.aliyuncs.com`.
+// - Public endpoint for the center: `adb.aliyuncs.com`.
 //
-// - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.ap-southeast-1.aliyuncs.com`.
+// - Public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
 //
-// - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.ap-southeast-1.aliyuncs.com`.
+// - VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
 //
 // @param request - CreateOssSubDirectoryRequest
 //
@@ -2701,7 +2761,7 @@ func (client *Client) CreateOssSubDirectoryWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Creates a custom monitoring dashboard.
+// Creates a custom monitoring view.
 //
 // @param tmpReq - CreatePerformanceViewRequest
 //
@@ -2791,15 +2851,15 @@ func (client *Client) CreatePerformanceViewWithContext(ctx context.Context, tmpR
 //
 // Description:
 //
-// 创建语义视图。调用前请确认已满足以下条件：
+// Creates a semantic view. Before you call this operation, ensure that the following conditions are met:
 //
-// 1. 已创建 ADB 集群，可通过 DescribeDBClusters 获取集群 ID（DBClusterId）。
+// 1. An AnalyticDB for MySQL cluster is created. You can call the DescribeDBClusters operation to obtain the cluster ID (DBClusterId).
 //
-// 2. 集群中已存在 Super 类型的数据库账号，可通过 CreateAccount 创建。
+// 2. A Super database account exists in the cluster. You can call the CreateAccount operation to create one.
 //
-// 3. 当前 RAM 用户已绑定到该数据库账号：BindAccount 仅支持绑定数据库普通账号；若目标账号为 Super 类型，建议通过 CreateAccount 的 RamUserList 参数完成绑定。
+// 3. The current Resource Access Management (RAM) user is bound to the database account. The BindAccount operation only supports binding regular database accounts. If the target account is a Super account, use the RamUserList parameter of the CreateAccount operation to bind the RAM user.
 //
-// 4. SchemaName 指定的数据库已存在。
+// 4. The database specified by SchemaName exists.
 //
 // @param request - CreateSemanticViewRequest
 //
@@ -2859,11 +2919,11 @@ func (client *Client) CreateSemanticViewWithContext(ctx context.Context, request
 //
 // Description:
 //
-// - Public endpoint of a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.ap-southeast-1.aliyuncs.com`.
+// - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
 //
-// - VPC endpoint of a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.ap-southeast-1.aliyuncs.com`.
+// - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
 //
-// > If you encounter a 409 fault when sending requests from Hong Kong (China), contact technical support.
+// > If you encounter a 409 fault when initiating a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
 //
 // @param request - CreateSparkTemplateRequest
 //
@@ -2923,17 +2983,17 @@ func (client *Client) CreateSparkTemplateWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Creates an SQL pattern comparison report.
+// Creates a SQL pattern comparison report.
 //
 // Description:
 //
-// Compares two time windows and asynchronously generates an SQL pattern comparison report.
+// Compares two time windows and asynchronously generates a SQL pattern comparison report.
 //
 // > - The start time of each window must be earlier than the end time, and the duration must not exceed 24 hours. Select windows with the same duration and similar business cycles.
 //
 // > - The returned `ReportId` only indicates that the request is accepted. Call `DescribeSqlPatternCompareReports` to query the report status, and query the details when `DetailEnabled` is `true`.
 //
-// > - Only one report can be generated for the same instance at a time.
+// > - Only one report can be generated for an instance at a time.
 //
 // > - The report is valid for 7 days and is isolated by instance and Alibaba Cloud account.
 //
@@ -3007,7 +3067,7 @@ func (client *Client) CreateSqlPatternCompareReportWithContext(ctx context.Conte
 //
 // Description:
 //
-// For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DeleteAccountRequest
 //
@@ -3063,11 +3123,11 @@ func (client *Client) DeleteAccountWithContext(ctx context.Context, request *Del
 
 // Summary:
 //
-// Deletes an AnalyticDB Pipeline Service (APS) data source.
+// Deletes an APS data source.
 //
 // Description:
 //
-// For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DeleteApsDatasoureRequest
 //
@@ -3119,15 +3179,15 @@ func (client *Client) DeleteApsDatasoureWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Deletes an AnalyticDB Pipeline Service (APS) job.
+// Deletes an APS task.
 //
 // Description:
 //
-//	  Deleting backup sets is an asynchronous operation and may require 10 to 20 minutes to complete.
+// - Deleting a backup set is an asynchronous operation. The frontend display may be delayed, and it takes about 10 to 20 minutes to take effect.
 //
-//		- You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.
+// - You can delete a maximum of 100 backup sets at a time. To delete more than 100 backup sets, make multiple calls.
 //
-//		- To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.
+// - To ensure data security, the system forcibly retains one valid backup set. If you attempt to delete the only remaining backup set, the API rejects the request.
 //
 // @param request - DeleteApsJobRequest
 //
@@ -3175,11 +3235,11 @@ func (client *Client) DeleteApsJobWithContext(ctx context.Context, request *Dele
 
 // Summary:
 //
-// Deletes a specific webhook in a specified cluster.
+// Deletes a specific webhook in a specified database cluster.
 //
 // Description:
 //
-// This API allows users to delete an existing webhook configuration by providing `RegionId`, `DBClusterId`, and `WebhookId`. Make sure that the provided parameter values are accurate to avoid deleting important settings by mistake.
+// This operation deletes an existing webhook configuration by specifying the region ID, cluster ID, and webhook ID. Ensure that the parameter values are accurate to prevent accidental deletion of important settings.
 //
 // @param request - DeleteApsWebhookRequest
 //
@@ -3231,13 +3291,13 @@ func (client *Client) DeleteApsWebhookWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Manually deletes backup sets.
+// Deletes backup sets manually.
 //
 // Description:
 //
-//	  You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.
+// - You can delete up to 100 backup sets in a single call. To delete more than 100 backup sets, make multiple calls.
 //
-//		- To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.
+// - To ensure data security, the system forcibly retains one valid backup set. The API rejects requests to delete the only remaining backup set.
 //
 // @param request - DeleteBackupsRequest
 //
@@ -3305,17 +3365,17 @@ func (client *Client) DeleteBackupsWithContext(ctx context.Context, request *Del
 
 // Summary:
 //
-// Deletes an AnalyticDB for MySQL cluster.
+// Deletes a cluster.
 //
 // Description:
 //
-// ### [](#)
+// ### Precautions
 //
-//   - You can delete only pay-as-you-go clusters.
+// - Only pay-as-you-go clusters can be deleted.
 //
-//   - The cluster that you want to delete must be in the Running state.
+// - The cluster must be in the Running state.
 //
-//   - For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// - For the current service registration address, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DeleteDBClusterRequest
 //
@@ -3359,11 +3419,11 @@ func (client *Client) DeleteDBClusterWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// Deletes a resource group from an AnalyticDB for MySQL cluster.
+// Deletes a resource group in a specified cluster.
 //
 // Description:
 //
-// For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration endpoint of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DeleteDBResourceGroupRequest
 //
@@ -3411,11 +3471,13 @@ func (client *Client) DeleteDBResourceGroupWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Deletes a scaling plan from an AnalyticDB for MySQL cluster.
+// Deletes the elastic plan of a cluster.
 //
 // Description:
 //
-// For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// - Before you delete an elastic plan, disable it.
+//
+// - For the service registration address, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DeleteElasticPlanRequest
 //
@@ -3575,7 +3637,7 @@ func (client *Client) DeleteKnowledgeFileWithContext(ctx context.Context, reques
 //
 // Description:
 //
-// For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DeleteLakeStorageRequest
 //
@@ -3629,7 +3691,7 @@ func (client *Client) DeleteLakeStorageWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Deletes a materialized view recommendation task.
+// Deletes an automatic recommendation task for materialized views.
 //
 // @param request - DeleteMaterializedViewRecommendRequest
 //
@@ -3765,7 +3827,7 @@ func (client *Client) DeletePerformanceViewWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Deletes the specified semantic view.
+// Deletes a specified semantic view.
 //
 // @param request - DeleteSemanticViewRequest
 //
@@ -3817,15 +3879,15 @@ func (client *Client) DeleteSemanticViewWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Deletes Spark template files.
+// Deletes a Spark template file.
 //
 // Description:
 //
-//	  Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+// - Public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
 //
-//		- Regional Virtual Private Cloud (VPC) endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+// - VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
 //
-// >  If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.
+// > If you encounter a 409 fault when sending a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
 //
 // @param request - DeleteSparkTemplateRequest
 //
@@ -3873,15 +3935,15 @@ func (client *Client) DeleteSparkTemplateWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Deletes Spark template files.
+// Deletes a Spark template file.
 //
 // Description:
 //
-//	  Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+// - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
 //
-//		- Regional Virtual Private Cloud (VPC) endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+// - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
 //
-// >  If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.
+// > If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
 //
 // @param request - DeleteSparkTemplateFileRequest
 //
@@ -3929,11 +3991,11 @@ func (client *Client) DeleteSparkTemplateFileWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Retrieves the list of AnalyticDB for MySQL instances for APS federated analytics.
+// Retrieves the list of AnalyticDB instances for APS federated analytics.
 //
 // Description:
 //
-// Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring content such as SQL query duration, number of scanned rows, and scanned data volume.
+// Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. You can query slow SQL statements and view monitoring metrics such as SQL query duration, number of scanned rows, and amount of scanned data.
 //
 // @param request - DescribeAPSADBInstancesRequest
 //
@@ -5157,7 +5219,7 @@ func (client *Client) DescribeApsJobDetailWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries APS tasks.
+// Queries the list of APS tasks.
 //
 // @param request - DescribeApsJobsRequest
 //
@@ -5221,7 +5283,7 @@ func (client *Client) DescribeApsJobsWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// Queries the list of workloads for an APS migration task.
+// Queries the list of workloads for APS migration tasks.
 //
 // @param request - DescribeApsMigrationWorkloadsRequest
 //
@@ -5341,7 +5403,7 @@ func (client *Client) DescribeApsProgressWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Retrieves details about the resource groups used for data synchronization.
+// Queries the details of the resource groups used for data synchronization.
 //
 // Description:
 //
@@ -5403,9 +5465,9 @@ func (client *Client) DescribeApsResourceGroupsWithContext(ctx context.Context, 
 //
 // Description:
 //
-// - SQL audit logs can be queried only when SQL Audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL Audit is disabled and then re-enabled, only SQL audit logs generated after the re-enablement can be queried. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, or **UPSERT INTO VALUES*	- operations.
+// - You can query SQL audit logs only when the SQL audit feature is enabled. You can query only the SQL audit logs generated within the last 30 days. If you shutdown the SQL audit feature and then enable it again, you can query only the SQL audit logs generated after the feature is re-enabled. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, and **UPSERT INTO VALUES*	- operations.
 //
-// - For the current service endpoint, see [Service endpoints](https://help.aliyun.com/document_detail/612373.html).
+// - For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeAuditLogRecordsRequest
 //
@@ -5695,7 +5757,7 @@ func (client *Client) DescribeAvailableAdvicesWithContext(ctx context.Context, r
 //
 // Description:
 //
-// For more information about endpoints, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the endpoint of the current service, see [service registration](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeBackupPolicyRequest
 //
@@ -5759,7 +5821,7 @@ func (client *Client) DescribeBackupPolicyWithContext(ctx context.Context, reque
 //
 // Description:
 //
-// For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeBackupsRequest
 //
@@ -6031,11 +6093,11 @@ func (client *Client) DescribeClusterNetInfoWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the information about resource usage of an AnalyticDB for MySQL cluster.
+// Queries the detailed usage of cluster resources.
 //
 // Description:
 //
-// For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeClusterResourceDetailRequest
 //
@@ -6079,11 +6141,11 @@ func (client *Client) DescribeClusterResourceDetailWithContext(ctx context.Conte
 
 // Summary:
 //
-// Queries the resource usage of an AnalyticDB for MySQL cluster.
+// Queries the resource usage of a cluster.
 //
 // Description:
 //
-// For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeClusterResourceUsageRequest
 //
@@ -6123,13 +6185,13 @@ func (client *Client) DescribeClusterResourceUsageWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries a list of columns in a table.
+// Queries the list of columns for a specified table.
 //
 // Description:
 //
-//	  Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+// - The public endpoint of the region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
 //
-//		- Regional Virtual Private Cloud (VPC) endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+// - The VPC endpoint of the region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
 //
 // @param request - DescribeColumnsRequest
 //
@@ -6233,11 +6295,11 @@ func (client *Client) DescribeCompactionServiceSwitchWithContext(ctx context.Con
 
 // Summary:
 //
-// Queries the computing resource usage of a resource group in an AnalyticDB for MySQL cluster.
+// Queries the compute resource usage of a cluster resource group.
 //
 // Description:
 //
-// For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeComputeResourceUsageRequest
 //
@@ -6369,11 +6431,11 @@ func (client *Client) DescribeControllerDetectionWithContext(ctx context.Context
 
 // Summary:
 //
-// Returns the details of a specific cluster.
+// Queries the details of a specified cluster.
 //
 // Description:
 //
-// To find the endpoints for this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration addresses of this service, see [service registration](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeDBClusterAttributeRequest
 //
@@ -6537,11 +6599,11 @@ func (client *Client) DescribeDBClusterPerformanceWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the SSL configurations of a cluster.
+// Queries the SSL configuration of a cluster.
 //
 // Description:
 //
-//	Warning: 目前该功能处于内测阶段，控制台界面展示及API调用接口尚未稳定，可能持续变化。
+//	Warning: This feature is in the invitational preview stage. The console interface and API operations are not yet stable and may be subject to change.
 //
 // @param request - DescribeDBClusterSSLRequest
 //
@@ -6661,7 +6723,7 @@ func (client *Client) DescribeDBClusterSpaceSummaryWithContext(ctx context.Conte
 //
 // Description:
 //
-// For the service registration information of this service, see [Endpoint](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeDBClusterStatusRequest
 //
@@ -7113,11 +7175,11 @@ func (client *Client) DescribeDiagnosisSQLInfoWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the five most recent download tasks for SQL query results in a specified AnalyticDB for MySQL Lakehouse Edition (3.0) cluster.
+// Retrieves the list of the last five SQL query download tasks in the specified AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.
 //
 // Description:
 //
-// For a list of service endpoints, see [Service Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeDownloadRecordsRequest
 //
@@ -7169,11 +7231,11 @@ func (client *Client) DescribeDownloadRecordsWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the details of the elastic plan for a cluster.
+// Queries the details of an elastic plan for a cluster.
 //
 // Description:
 //
-// For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeElasticPlanAttributeRequest
 //
@@ -7221,11 +7283,11 @@ func (client *Client) DescribeElasticPlanAttributeWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries a list of scaling plan jobs for an AnalyticDB for MySQL cluster.
+// Queries the elastic plan jobs of a cluster.
 //
 // Description:
 //
-// For information about the endpoints of AnalyticDB for MySQL, see Endpoints.
+// For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeElasticPlanJobsRequest
 //
@@ -7297,7 +7359,7 @@ func (client *Client) DescribeElasticPlanJobsWithContext(ctx context.Context, re
 //
 // Description:
 //
-// For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeElasticPlanSpecificationsRequest
 //
@@ -7349,11 +7411,11 @@ func (client *Client) DescribeElasticPlanSpecificationsWithContext(ctx context.C
 
 // Summary:
 //
-// Queries scaling plans of an AnalyticDB for MySQL cluster.
+// Queries the elastic plans of a cluster by using a conditional query.
 //
 // Description:
 //
-// For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeElasticPlansRequest
 //
@@ -7681,11 +7743,11 @@ func (client *Client) DescribeExecutorDetectionWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Retrieves historical task records.
+// Queries historical task records.
 //
 // Description:
 //
-// You can view only tasks from the last 30 days.
+// Only tasks from the last 30 days can be viewed.
 //
 // @param request - DescribeHistoryTasksRequest
 //
@@ -8069,7 +8131,7 @@ func (client *Client) DescribeJobResourceUsageWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the kernel version information of a specified cluster.
+// Calls the DescrbeKernelVersion operation to query the kernel version information of the target cluster.
 //
 // @param request - DescribeKernelVersionRequest
 //
@@ -8913,9 +8975,7 @@ func (client *Client) DescribeRegionsWithContext(ctx context.Context, request *D
 //
 // Description:
 //
-// ### [](#)
-//
-// For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeResourceGroupSpecRequest
 //
@@ -9837,35 +9897,35 @@ func (client *Client) DescribeSqlPatternWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the details of an SQL Pattern comparison report.
+// Queries the details of an SQL pattern comparison report.
 //
 // Description:
 //
-// Performs a paged query of SQL Pattern comparison report details based on `MetricType` by using paging. Report type descriptions:
+// Queries the details of an SQL pattern comparison report by using paging based on `MetricType`. Report types:
 //
-// - NEW: Returns Patterns that are new in time window 2. `MetricValues` returns `Time2`.
+// - NEW: Returns patterns added at Time 2. `MetricValues` returns `Time2`.
 //
-// - CHANGED: Returns Patterns that exist in both time windows and have increased average values for the current metric. `MetricValues` returns `Avg`, `Sum`, and `Max`.
+// - CHANGED: Returns patterns that exist in both time windows and have an increased average value in the current dimension. `MetricValues` returns `Avg`, `Sum`, and `Max`.
 //
 // Metric calculation methods:
 //
-// - `Sum`: The sum of metric values across valid query minute buckets.
+// - `Sum`: The sum of metric values in valid query minute buckets.
 //
-// - `Avg`: The average of metric values across valid query minute buckets.
+// - `Avg`: The average of metric values in valid query minute buckets.
 //
-// - `Max`: The peak metric value within a single minute bucket.
+// - `Max`: The peak metric value in a single minute bucket.
 //
 // Metric units:
 //
-// - `QUERY_COUNT`: count.
+// - `QUERY_COUNT`: Count.
 //
-// - `CPU_COST`: seconds.
+// - `CPU_COST`: Seconds.
 //
-// - `SHUFFLE_SIZE`, `PEAK_MEMORY`, `SCAN_SIZE`: GB.
+// - `SHUFFLE_SIZE`, `PEAK_MEMORY`, and `SCAN_SIZE`: GB.
 //
-// > - Only reports with `DetailEnabled` set to `true` can be queried for details. Reports that are incomplete, canceled, or expired cannot be queried.
+// > - You can query the details of only reports whose `DetailEnabled` is set to `true`. You cannot query reports that are incomplete, canceled, or expired.
 //
-// > - Fields ending with `Percent` are already expressed as percentages. When the time window 1 metric value is 0, `ChangeRatePercent` may not be returned and should not be treated as 0%.
+// > - Fields ending with `Percent` are already percentages. If the metric value at Time 1 is 0, `ChangeRatePercent` may not be returned and should not be considered as 0%.
 //
 // > - Reports are isolated by instance and Alibaba Cloud account.
 //
@@ -9943,23 +10003,23 @@ func (client *Client) DescribeSqlPatternCompareReportWithContext(ctx context.Con
 
 // Summary:
 //
-// Queries the list of SQL Pattern comparison reports.
+// Queries SQL pattern comparison reports.
 //
 // Description:
 //
-// Queries the SQL Pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their parent Alibaba Cloud account.
+// Queries SQL pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their Alibaba Cloud account.
 //
 // The following pagination methods are supported:
 //
-// - Page number-based pagination (recommended): Use `PageNumber` and `PageSize`.
+// - Page number pagination (recommended): Use PageNumber and PageSize.
 //
-// - Token-based pagination: Use `MaxResults` and `NextToken`.
+// - Token pagination: Use MaxResults and NextToken.
 //
-// > - The two pagination methods cannot be used together. When you use page number-based pagination, the `MaxResults` parameter that is automatically included by the platform does not take effect.
+// > - You cannot mix the two pagination methods. When you use page number pagination, the MaxResults parameter automatically added by the platform does not take effect.
 //
-// > - The list returns only unexpired reports in the `PENDING`, `RUNNING`, or `SUCCESS` state.
+// > - The list returns only unexpired reports in the PENDING, RUNNING, or SUCCESS state.
 //
-// > - Use `DetailEnabled` to determine whether report details can be queried. Use `CancelAvailable` to determine whether a report can be canceled.
+// > - You can use DetailEnabled to check whether details can be queried, and CancelAvailable to check whether the report can be canceled.
 //
 // > - Reports are valid for 7 days and are isolated by instance and Alibaba Cloud account.
 //
@@ -10407,7 +10467,7 @@ func (client *Client) DescribeTablesWithContext(ctx context.Context, request *De
 //
 // Description:
 //
-// For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeUserQuotaRequest
 //
@@ -10447,7 +10507,7 @@ func (client *Client) DescribeUserQuotaWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Retrieves view tasks.
+// Queries view tasks.
 //
 // @param request - DescribeViewJobsRequest
 //
@@ -11067,11 +11127,11 @@ func (client *Client) ExecuteSparkReplStatementWithContext(ctx context.Context, 
 //
 // Description:
 //
-// - 地域的公网接入地址：`adb.<region-id>.aliyuncs.com`。示例：`adb.cn-hangzhou.aliyuncs.com`。
+// - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
 //
-// - 地域的VPC接入地址：`adb-vpc.<region-id>.aliyuncs.com`。示例：`adb-vpc.cn-hangzhou.aliyuncs.com`。
+// - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
 //
-// > 如果华北1（青岛）、华南1（深圳）、华南3（广州）、中国香港发起请求时，遇到409错误，请联系技术支持。
+// > If you encounter a 409 error when sending requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
 //
 // @param request - ExecuteSparkWarehouseBatchSQLRequest
 //
@@ -11201,11 +11261,11 @@ func (client *Client) ExistRunningSQLEngineWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Creates a reference record for a knowledge base file.
+// Creates a knowledge base file reference record.
 //
 // Description:
 //
-// 创建知识库文件引用记录。调用前需确保当前 RAM 用户已绑定到该 ADB 实例的数据库账号，可通过 CreateAccount 的 RamUserList 参数或 BindAccount 完成绑定；未绑定时接口返回错误码 119。
+// Creates a knowledge base file reference record. Before calling this operation, make sure that the current RAM user is bound to a database account of the ADB instance. You can bind the RAM user by using the RamUserList parameter of CreateAccount or by calling BindAccount. If the RAM user is not bound, the operation returns error code 119.
 //
 // @param request - ForkKnowledgeFileRequest
 //
@@ -11265,7 +11325,7 @@ func (client *Client) ForkKnowledgeFileWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Generates an executable SQL statement from a semantic SQL statement.
+// Generates executable SQL from semantic SQL.
 //
 // @param request - GenerateSqlBySemanticSqlRequest
 //
@@ -11567,7 +11627,7 @@ func (client *Client) GetFormationCrawlerWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Adds a document to the knowledge base.
+// Adds a document to a knowledge base.
 //
 // @param request - GetKnowledgeRecallRequest
 //
@@ -11582,6 +11642,10 @@ func (client *Client) GetKnowledgeRecallWithContext(ctx context.Context, request
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.Config) {
+		query["Config"] = request.Config
+	}
+
 	if !dara.IsNil(request.DBClusterId) {
 		query["DBClusterId"] = request.DBClusterId
 	}
@@ -11695,15 +11759,243 @@ func (client *Client) GetLakeStorageWithContext(ctx context.Context, request *Ge
 
 // Summary:
 //
+// Queries the direct upstream and downstream relationships of a specified object. You can filter the results by direction and the time range of recent lineage events. This operation returns only one level of relationships.
+//
+// @param request - GetLineageEdgesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetLineageEdgesResponse
+func (client *Client) GetLineageEdgesWithContext(ctx context.Context, request *GetLineageEdgesRequest, runtime *dara.RuntimeOptions) (_result *GetLineageEdgesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBClusterId) {
+		query["DBClusterId"] = request.DBClusterId
+	}
+
+	if !dara.IsNil(request.Direction) {
+		query["Direction"] = request.Direction
+	}
+
+	if !dara.IsNil(request.ObjectName) {
+		query["ObjectName"] = request.ObjectName
+	}
+
+	if !dara.IsNil(request.RecentSeconds) {
+		query["RecentSeconds"] = request.RecentSeconds
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetLineageEdges"),
+		Version:     dara.String("2021-12-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetLineageEdgesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the raw SQL of specified lineage evidence based on the process ID. If the evidence originates from Spark, the returned RawSql is an empty string.
+//
+// @param request - GetLineageEvidenceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetLineageEvidenceResponse
+func (client *Client) GetLineageEvidenceWithContext(ctx context.Context, request *GetLineageEvidenceRequest, runtime *dara.RuntimeOptions) (_result *GetLineageEvidenceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBClusterId) {
+		query["DBClusterId"] = request.DBClusterId
+	}
+
+	if !dara.IsNil(request.ProcessId) {
+		query["ProcessId"] = request.ProcessId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetLineageEvidence"),
+		Version:     dara.String("2021-12-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetLineageEvidenceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the current catalog name, database name, table or view name, and column name of a lineage object based on its canonical physical identifier.
+//
+// @param request - GetLineageLogicalObjectRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetLineageLogicalObjectResponse
+func (client *Client) GetLineageLogicalObjectWithContext(ctx context.Context, request *GetLineageLogicalObjectRequest, runtime *dara.RuntimeOptions) (_result *GetLineageLogicalObjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBClusterId) {
+		query["DBClusterId"] = request.DBClusterId
+	}
+
+	if !dara.IsNil(request.ObjectName) {
+		query["ObjectName"] = request.ObjectName
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetLineageLogicalObject"),
+		Version:     dara.String("2021-12-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetLineageLogicalObjectResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the canonical physical identifier of a lineage object based on the database name, table or view name, and an optional column name. You can use the returned ObjectName to query the upstream and downstream relationships of the object.
+//
+// @param request - GetLineageObjectNameRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetLineageObjectNameResponse
+func (client *Client) GetLineageObjectNameWithContext(ctx context.Context, request *GetLineageObjectNameRequest, runtime *dara.RuntimeOptions) (_result *GetLineageObjectNameResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Catalog) {
+		query["Catalog"] = request.Catalog
+	}
+
+	if !dara.IsNil(request.Column) {
+		query["Column"] = request.Column
+	}
+
+	if !dara.IsNil(request.DBClusterId) {
+		query["DBClusterId"] = request.DBClusterId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.Schema) {
+		query["Schema"] = request.Schema
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["Table"] = request.Table
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetLineageObjectName"),
+		Version:     dara.String("2021-12-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetLineageObjectNameResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the log synchronization configuration.
 //
 // Description:
 //
-// - Central public endpoint: `adb.aliyuncs.com`.
+// - The central public endpoint: `adb.aliyuncs.com`.
 //
-// - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+// - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
 //
-// - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+// - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
 //
 // @param request - GetLogSyncToSLSRequest
 //
@@ -11755,7 +12047,63 @@ func (client *Client) GetLogSyncToSLSWithContext(ctx context.Context, request *G
 
 // Summary:
 //
-// Retrieves the details of a semantic view.
+// 查询在线算子任务进度与逐条结果。按不透明任务 ID 索引查询，响应结构与 InvokeOperator 完全一致，终态为 SUCCEEDED、PARTIAL、FAILED、CANCELLED。
+//
+// @param request - GetOperatorTaskRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetOperatorTaskResponse
+func (client *Client) GetOperatorTaskWithContext(ctx context.Context, request *GetOperatorTaskRequest, runtime *dara.RuntimeOptions) (_result *GetOperatorTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBClusterId) {
+		query["DBClusterId"] = request.DBClusterId
+	}
+
+	if !dara.IsNil(request.IncludeData) {
+		query["IncludeData"] = request.IncludeData
+	}
+
+	if !dara.IsNil(request.ItemIds) {
+		query["ItemIds"] = request.ItemIds
+	}
+
+	if !dara.IsNil(request.TaskId) {
+		query["TaskId"] = request.TaskId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetOperatorTask"),
+		Version:     dara.String("2021-12-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetOperatorTaskResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a semantic view.
 //
 // @param request - GetSemanticViewRequest
 //
@@ -13367,13 +13715,13 @@ func (client *Client) KillSparkSQLEngineWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the webhook configurations for a specified database cluster.
+// Queries the webhook configuration information for a specified database cluster.
 //
 // Description:
 //
-// Queries the list of configured webhooks for a specified database cluster based on RegionId, DBClusterId, and the optional JobType parameter. The JobType parameter specifies the task type, such as SLS or OSS export tasks. If JobType is specified, only webhooks associated with the specified task type are returned. If JobType is not specified, webhooks of all types are returned.
+// Retrieves a list of configured webhooks based on `RegionId`, `DBClusterId`, and the optional `JobType`. The `JobType` parameter specifies the task type, such as an SLS or OSS export task. If this parameter is provided, webhooks related to the specified task type are returned. If this parameter is not provided, webhooks of all types are returned.
 //
-// Note: Ensure that the RegionId and DBClusterId values you provide are correct. Otherwise, the webhook information may not be retrieved.
+// Note: Ensure that the `RegionId` and `DBClusterId` you provide are correct. Otherwise, the webhook information may not be retrieved correctly.
 //
 // @param request - ListApsWebhookRequest
 //
@@ -13415,6 +13763,70 @@ func (client *Client) ListApsWebhookWithContext(ctx context.Context, request *Li
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListApsWebhookResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query for the lineage evidence between a source object and a target object based on their canonical physical identity. Use the returned ProcessId to call GetLineageEvidence to query the evidence details.
+//
+// @param request - ListEdgeEvidenceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListEdgeEvidenceResponse
+func (client *Client) ListEdgeEvidenceWithContext(ctx context.Context, request *ListEdgeEvidenceRequest, runtime *dara.RuntimeOptions) (_result *ListEdgeEvidenceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AfterProcessId) {
+		query["AfterProcessId"] = request.AfterProcessId
+	}
+
+	if !dara.IsNil(request.DBClusterId) {
+		query["DBClusterId"] = request.DBClusterId
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.SourceObjectName) {
+		query["SourceObjectName"] = request.SourceObjectName
+	}
+
+	if !dara.IsNil(request.TargetObjectName) {
+		query["TargetObjectName"] = request.TargetObjectName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListEdgeEvidence"),
+		Version:     dara.String("2021-12-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListEdgeEvidenceResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -13597,7 +14009,7 @@ func (client *Client) ListKnowledgeUploadUserWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries a list of lake storages.
+// Lists lake storage instances.
 //
 // @param request - ListLakeStoragesRequest
 //
@@ -13637,7 +14049,7 @@ func (client *Client) ListLakeStoragesWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the execution history of result set export jobs for the current Resource Access Management (RAM) user.
+// Invokes the ListResultExportJobHistory operation to query the list of history records of result set export tasks executed by the current Resource Access Management (RAM) user.
 //
 // @param tmpReq - ListResultExportJobHistoryRequest
 //
@@ -13727,11 +14139,11 @@ func (client *Client) ListResultExportJobHistoryWithContext(ctx context.Context,
 
 // Summary:
 //
-// # Query the list of semantic views
+// Queries a list of semantic views.
 //
 // Description:
 //
-// For the endpoints of the service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - ListSemanticViewNamesRequest
 //
@@ -15107,19 +15519,19 @@ func (client *Client) ModifyCompactionServiceSwitchWithContext(ctx context.Conte
 
 // Summary:
 //
-// Upgrades or downgrades the specifications of a Data Lakehouse Edition cluster.
+// Upgrades or downgrades a Data Lakehouse Edition cluster.
 //
 // Description:
 //
 // ### Precautions
 //
-// - During scaling, the `submit job` command for submitting asynchronous tasks is disabled. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.
+// - During scale-out or scale-in, the `submit job` operation for submitting asynchronous tasks is prohibited. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.
 //
-// - Scaling operations redistribute and migrate data. The migration duration is proportional to the data volume, and services are not interrupted during scaling. When you scale down a cluster from large specifications to small specifications, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with large data volumes.
+// - Scaling operations trigger data redistribution and migration. The migration duration is proportional to the data volume, and services are not interrupted during the scaling process. When you scale down a cluster from a large specification to a small specification, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with a large amount of data.
 //
-// - If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources when you scale down the cluster. Otherwise, the built-in datasets become unavailable.
+// - If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources during scale-in. Otherwise, the built-in datasets become unavailable.
 //
-// - Transient connections may occur when the scaling operation is about to complete. Execute scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.
+// - Transient disconnections may occur when the scaling operation is about to complete. Perform scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.
 //
 // - You cannot change a Data Lakehouse Edition cluster to a Data Warehouse Edition cluster. You can change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster. For more information, see Change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster.
 //
@@ -15176,6 +15588,14 @@ func (client *Client) ModifyDBClusterWithContext(ctx context.Context, request *M
 
 	if !dara.IsNil(request.ReservedNodeSize) {
 		query["ReservedNodeSize"] = request.ReservedNodeSize
+	}
+
+	if !dara.IsNil(request.RoutingControllerNodeCountPaid) {
+		query["RoutingControllerNodeCountPaid"] = request.RoutingControllerNodeCountPaid
+	}
+
+	if !dara.IsNil(request.RoutingControllerNodeSize) {
+		query["RoutingControllerNodeSize"] = request.RoutingControllerNodeSize
 	}
 
 	if !dara.IsNil(request.StorageResource) {
@@ -16217,15 +16637,15 @@ func (client *Client) ModifyUserEniVswitchOptionsWithContext(ctx context.Context
 
 // Summary:
 //
-// Enables log synchronization to Simple Log Service (SLS).
+// Enables log synchronization to Simple Log Service.
 //
 // Description:
 //
-// - Central public endpoint: `adb.aliyuncs.com`.
+// - The central public endpoint: `adb.aliyuncs.com`.
 //
-// - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+// - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
 //
-// - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+// - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
 //
 // @param request - OpenLogSyncToSLSRequest
 //
@@ -16559,7 +16979,7 @@ func (client *Client) ReleaseClusterPublicConnectionWithContext(ctx context.Cont
 
 // Summary:
 //
-// Deletes the tags of a knowledge base document.
+// Deletes tags from a knowledge base document.
 //
 // @param request - RemoveKnowledgeTagsRequest
 //
@@ -16615,7 +17035,7 @@ func (client *Client) RemoveKnowledgeTagsWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Deletes authorized users of a knowledge base document.
+// Deletes authorized users from a knowledge base document.
 //
 // @param request - RemoveKnowledgeUploadUserRequest
 //
@@ -17395,6 +17815,74 @@ func (client *Client) StopFormationCrawlerWithContext(ctx context.Context, reque
 
 // Summary:
 //
+// Performs an asynchronous commit of 1 to 50 online operator nodes and immediately returns the node ID. If a request with the same idempotency key is resubmitted, the latest snapshot of the existing node is returned directly without duplicate processing.
+//
+// @param request - SubmitOperatorTaskRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SubmitOperatorTaskResponse
+func (client *Client) SubmitOperatorTaskWithContext(ctx context.Context, request *SubmitOperatorTaskRequest, runtime *dara.RuntimeOptions) (_result *SubmitOperatorTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBClusterId) {
+		query["DBClusterId"] = request.DBClusterId
+	}
+
+	if !dara.IsNil(request.IdempotencyKey) {
+		query["IdempotencyKey"] = request.IdempotencyKey
+	}
+
+	if !dara.IsNil(request.Inputs) {
+		query["Inputs"] = request.Inputs
+	}
+
+	if !dara.IsNil(request.Operator) {
+		query["Operator"] = request.Operator
+	}
+
+	if !dara.IsNil(request.Output) {
+		query["Output"] = request.Output
+	}
+
+	if !dara.IsNil(request.Parameters) {
+		query["Parameters"] = request.Parameters
+	}
+
+	if !dara.IsNil(request.Version) {
+		query["Version"] = request.Version
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SubmitOperatorTask"),
+		Version:     dara.String("2021-12-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SubmitOperatorTaskResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Submits an SQL query and exports a result set.
 //
 // Description:
@@ -17647,7 +18135,7 @@ func (client *Client) SuspendApsJobWithContext(ctx context.Context, request *Sus
 
 // Summary:
 //
-// Submits a reparse task for a knowledge base file.
+// Submits a task to reparse a knowledge base file.
 //
 // @param request - TriggerKnowledgeFileParseRequest
 //
@@ -17971,6 +18459,62 @@ func (client *Client) UpdateFormationCrawlerScheduleStateWithContext(ctx context
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdateFormationCrawlerScheduleStateResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies or restores the title of a knowledge base document.
+//
+// @param request - UpdateKnowledgeFileTitleRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateKnowledgeFileTitleResponse
+func (client *Client) UpdateKnowledgeFileTitleWithContext(ctx context.Context, request *UpdateKnowledgeFileTitleRequest, runtime *dara.RuntimeOptions) (_result *UpdateKnowledgeFileTitleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBClusterId) {
+		query["DBClusterId"] = request.DBClusterId
+	}
+
+	if !dara.IsNil(request.FileId) {
+		query["FileId"] = request.FileId
+	}
+
+	if !dara.IsNil(request.FileLocation) {
+		query["FileLocation"] = request.FileLocation
+	}
+
+	if !dara.IsNil(request.Title) {
+		query["Title"] = request.Title
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateKnowledgeFileTitle"),
+		Version:     dara.String("2021-12-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateKnowledgeFileTitleResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

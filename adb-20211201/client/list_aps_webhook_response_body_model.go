@@ -48,13 +48,13 @@ type ListApsWebhookResponseBody struct {
 	//
 	// exampleRequestId
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// True
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The webhook array.
+	// The array of webhooks.
 	Webhook []*ListApsWebhookResponseBodyWebhook `json:"Webhook,omitempty" xml:"Webhook,omitempty" type:"Repeated"`
 }
 
@@ -152,7 +152,7 @@ type ListApsWebhookResponseBodyWebhook struct {
 	//
 	// https://example.com/webhook
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
-	// The webhook ID.
+	// The ID of the webhook to be deleted.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type iDescribeBackupsResponseBody interface {
 }
 
 type DescribeBackupsResponseBody struct {
-	// The free quota for backup sets. Unit: bytes.
+	// The free storage size of the backup set. Unit: bytes.
 	//
 	// example:
 	//
@@ -51,7 +51,7 @@ type DescribeBackupsResponseBody struct {
 	//
 	// CE17270B-F8F8-5A31-9DB4-DADDFDAD7940
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total size of backup sets. Unit: bytes.
+	// The total size of the backup sets. Unit: bytes.
 	//
 	// example:
 	//

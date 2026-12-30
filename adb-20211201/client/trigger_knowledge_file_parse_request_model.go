@@ -32,7 +32,7 @@ type TriggerKnowledgeFileParseRequest struct {
 	//
 	// 123
 	FileId *string `json:"FileId,omitempty" xml:"FileId,omitempty"`
-	// The URL of a single knowledge base file. You must specify either this parameter or FileId, but not both. You cannot specify a directory. The URL must uniquely point to an existing file.
+	// The path to a single knowledge base file. You must specify either this parameter or FileId, but not both. Do not specify a directory. The path must uniquely locate an existing file.
 	//
 	// example:
 	//

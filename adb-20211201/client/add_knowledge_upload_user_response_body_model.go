@@ -86,7 +86,7 @@ type AddKnowledgeUploadUserResponseBodyData struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The number of successfully added users.
+	// The number of users that are successfully added.
 	//
 	// example:
 	//
@@ -161,7 +161,7 @@ func (s *AddKnowledgeUploadUserResponseBodyData) Validate() error {
 }
 
 type AddKnowledgeUploadUserResponseBodyDataSkipped struct {
-	// The reason for skipping.
+	// The reason why the user is skipped.
 	//
 	// example:
 	//

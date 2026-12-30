@@ -24,23 +24,23 @@ type iDescribeBackupPolicyResponseBody interface {
 }
 
 type DescribeBackupPolicyResponseBody struct {
-	// The number of days to retain data backups.
+	// The data backup retention period in days.
 	//
 	// example:
 	//
 	// 7
 	BackupRetentionPeriod *int32 `json:"BackupRetentionPeriod,omitempty" xml:"BackupRetentionPeriod,omitempty"`
-	// Indicates whether real-time log backup is enabled. Valid values:
+	// Specifies whether to enable log (real-time) backup. Valid values:
 	//
-	// - **Enable**: enabled.
+	// - **Enable**: Enabled.
 	//
-	// - **Disable**: disabled.
+	// - **Disable**: Disabled.
 	//
 	// example:
 	//
 	// true
 	EnableBackupLog *string `json:"EnableBackupLog,omitempty" xml:"EnableBackupLog,omitempty"`
-	// The number of days to retain log backups.
+	// The log backup retention period in days.
 	//
 	// example:
 	//
@@ -48,25 +48,25 @@ type DescribeBackupPolicyResponseBody struct {
 	LogBackupRetentionPeriod *int32 `json:"LogBackupRetentionPeriod,omitempty" xml:"LogBackupRetentionPeriod,omitempty"`
 	// The data backup cycle. Separate multiple values with commas (,). Valid values:
 	//
-	// - Monday
+	// - Monday: Monday.
 	//
-	// - Tuesday
+	// - Tuesday: Tuesday.
 	//
-	// - Wednesday
+	// - Wednesday: Wednesday.
 	//
-	// - Thursday
+	// - Thursday: Thursday.
 	//
-	// - Friday
+	// - Friday: Friday.
 	//
-	// - Saturday
+	// - Saturday: Saturday.
 	//
-	// - Sunday
+	// - Sunday: Sunday.
 	//
 	// example:
 	//
 	// Wednesday,Saturday
 	PreferredBackupPeriod *string `json:"PreferredBackupPeriod,omitempty" xml:"PreferredBackupPeriod,omitempty"`
-	// The data backup time. The time is in the HH:mmZ-HH:mmZ format.
+	// The data backup time. Format: HH:mmZ-HH:mmZ.
 	//
 	// example:
 	//

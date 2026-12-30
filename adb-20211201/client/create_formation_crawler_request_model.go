@@ -64,11 +64,11 @@ type CreateFormationCrawlerRequest struct {
 	//
 	//   },
 	//
-	//   "configuration": "adb.crawler.csv.columns.specify.delimiter.char=auto\\nadb.crawler.csv.columns.specify.quote.char=auto\\n"
+	//   "configuration": "adb.crawler.csv.columns.specify.delimiter.char=auto\nadb.crawler.csv.columns.specify.quote.char=auto\n"
 	//
 	// }
 	CrawlerInfo *string `json:"CrawlerInfo,omitempty" xml:"CrawlerInfo,omitempty"`
-	// The ID of the ADB instance. This parameter specifies the resource-level scope of the operation.
+	// The ID of the AnalyticDB for MySQL instance. This parameter specifies the resource-level scope of the operation.
 	//
 	// This parameter is required.
 	//

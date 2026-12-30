@@ -42,7 +42,7 @@ type DeleteLakeStorageResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The job ID returned if the creation API is implemented asynchronously.
+	// The explicit job ID returned if the creation API is implemented asynchronously.
 	//
 	// example:
 	//
@@ -54,11 +54,11 @@ type DeleteLakeStorageResponseBody struct {
 	//
 	// 2******-B2C1-408E-AA73-DB8D59******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful.
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**: The call is successful.
+	// - **true**: Successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: Failed.
 	//
 	// example:
 	//

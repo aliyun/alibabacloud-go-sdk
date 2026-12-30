@@ -20,7 +20,7 @@ type iCreateSemanticViewRequest interface {
 }
 
 type CreateSemanticViewRequest struct {
-	// ADB cluster ID.
+	// The AnalyticDB for MySQL cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -28,15 +28,15 @@ type CreateSemanticViewRequest struct {
 	//
 	// am-bp198m028ih55****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// YAML definition of the semantic view.
+	// The YAML definition of the semantic view.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// YAML 内容
+	// YAML content
 	Definition *string `json:"Definition,omitempty" xml:"Definition,omitempty"`
-	// Schema name.
+	// The schema name.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type CreateSemanticViewRequest struct {
 	//
 	// adb_demo
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	// Semantic view name.
+	// The name of the semantic view.
 	//
 	// This parameter is required.
 	//

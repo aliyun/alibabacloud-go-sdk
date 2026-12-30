@@ -78,7 +78,9 @@ type CreateAPSJobRequest struct {
 	//
 	// {}
 	PartitionList *string `json:"PartitionList,omitempty" xml:"PartitionList,omitempty"`
-	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query region IDs.
+	// The region ID.
+	//
+	// >You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID.
 	//
 	// This parameter is required.
 	//
@@ -112,7 +114,7 @@ type CreateAPSJobRequest struct {
 	//
 	// example_user
 	SourceEndpointUserName *string `json:"SourceEndpointUserName,omitempty" xml:"SourceEndpointUserName,omitempty"`
-	// The mode of the destination table.
+	// The destination table mode.
 	//
 	// example:
 	//

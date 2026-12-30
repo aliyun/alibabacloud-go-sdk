@@ -22,7 +22,7 @@ type iForkKnowledgeFileRequest interface {
 }
 
 type ForkKnowledgeFileRequest struct {
-	// The ADB instance ID.
+	// The ID of the ADB instance.
 	//
 	// This parameter is required.
 	//
@@ -30,25 +30,25 @@ type ForkKnowledgeFileRequest struct {
 	//
 	// am-bp19aaaaaa****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The ID of the knowledge base file. You must specify either this parameter or FileLocation, but not both. Use a decimal positive integer string without leading zeros. Valid values: 1 to 9223372036854775807.
+	// The ID of the knowledge base file. You must specify either FileId or FileLocation, but not both. The value must be a decimal positive integer string without leading zeros, ranging from 1 to 9223372036854775807.
 	//
 	// example:
 	//
 	// 123
 	FileId *string `json:"FileId,omitempty" xml:"FileId,omitempty"`
-	// The address of a single file in the knowledge base. You must specify either this parameter or FileId, but not both. You cannot specify a directory. The address must uniquely locate an active file.
+	// The location of a single file in the knowledge base. You must specify either FileLocation or FileId, but not both. You cannot specify a directory. The location must uniquely identify an existing file.
 	//
 	// example:
 	//
 	// oss://bucket/doc.pdf
 	FileLocation *string `json:"FileLocation,omitempty" xml:"FileLocation,omitempty"`
-	// The initial business tags for the new record. Use a JSON string of a JSON object or an array of tag_key/tag_value objects. If omitted, the source tags are not inherited.
+	// The initial business tags for the new record. Use a JSON object or a JSON string of an array of tag_key/tag_value objects. If this parameter is omitted, the source tags are not inherited.
 	//
 	// example:
 	//
 	// {"biz.game":"yys"}
 	Tags *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// The initial authorized user for the new record. You can pass a JSON string of a single user identifier or a user array. If omitted, no initial user authorization is applied, and the source authorization is not inherited.
+	// The initial authorized user for the new record. You can pass a single user identifier or a JSON string of a user array. If this parameter is omitted, no initial user authorization is granted, and the source authorization is not inherited.
 	//
 	// example:
 	//

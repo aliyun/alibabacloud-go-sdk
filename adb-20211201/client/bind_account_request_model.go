@@ -28,9 +28,9 @@ type BindAccountRequest struct {
 	//
 	// test_accout
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// <props="china">The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
+	// <props="china">The cluster ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition.
 	//
-	// <props="intl">The ID of the Data Lakehouse Edition cluster.
+	// <props="intl">The cluster ID of the Data Lakehouse Edition.
 	//
 	// This parameter is required.
 	//
@@ -38,13 +38,13 @@ type BindAccountRequest struct {
 	//
 	// amv-wz99d9nh532****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The ID of the Alibaba Cloud RAM user to bind.
+	// The ID of the Alibaba Cloud RAM user to associate.
 	//
 	// example:
 	//
 	// 1444832459****
 	RamUser *string `json:"RamUser,omitempty" xml:"RamUser,omitempty"`
-	// The list of IDs of the Alibaba Cloud RAM users to bind. Currently, only one RAM user can be bound. If you specify this parameter, the RamUser parameter does not take effect.
+	// The list of IDs of the Alibaba Cloud RAM users to associate. Currently, only one RAM user can be associated. If you specify this parameter, the RamUser parameter does not take effect.
 	RamUserList []*string `json:"RamUserList,omitempty" xml:"RamUserList,omitempty" type:"Repeated"`
 }
 

@@ -66,13 +66,13 @@ func (s *DescribeApsHiveWorkloadResponseBody) Validate() error {
 }
 
 type DescribeApsHiveWorkloadResponseBodyApsWorkload struct {
-	// The advanced configuration.
+	// The advanced configurations.
 	//
 	// example:
 	//
 	// test.adv.config=value
 	AdvancedConfig *string `json:"AdvancedConfig,omitempty" xml:"AdvancedConfig,omitempty"`
-	// The handling strategy for databases or tables with the same name in the destination.
+	// The handling strategy for databases or tables with the same name at the destination.
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type DescribeApsHiveWorkloadResponseBodyApsWorkload struct {
 	//
 	// example:
 	//
-	// -
+	// thrift://metastore.example.com:9083
 	MetaStoreUri *string `json:"MetaStoreUri,omitempty" xml:"MetaStoreUri,omitempty"`
 	// The OSS address.
 	//

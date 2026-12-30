@@ -28,7 +28,7 @@ type iDescribeApsDatasourcesRequest interface {
 }
 
 type DescribeApsDatasourcesRequest struct {
-	// The ADB instance ID. This parameter is required when you invoke the operation. You can invoke the DescribeDBClusters operation to query the cluster ID in the target region.
+	// The ADB instance ID. This parameter is required. You can invoke the DescribeDBClusters operation to query the cluster ID in the target region.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type DescribeApsDatasourcesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// This parameter is required.
 	//

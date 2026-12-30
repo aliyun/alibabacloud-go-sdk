@@ -20,7 +20,9 @@ type iDescribeColumnsRequest interface {
 }
 
 type DescribeColumnsRequest struct {
-	// The ID of the AnalyticDB for MySQL Data Lakehouse Edition cluster.
+	// <props="china">The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
+	//
+	// <props="intl">The ID of the Data Lakehouse Edition cluster.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +44,7 @@ type DescribeColumnsRequest struct {
 	//
 	// adb_demo
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	// The name of the table.
+	// The name of the table to query.
 	//
 	// example:
 	//

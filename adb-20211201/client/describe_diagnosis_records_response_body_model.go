@@ -223,7 +223,7 @@ type DescribeDiagnosisRecordsResponseBodyQuerys struct {
 	//
 	// example:
 	//
-	// SELECT count(*)\\nFROM nation
+	// SELECT count(*)\nFROM nation
 	SQL *string `json:"SQL,omitempty" xml:"SQL,omitempty"`
 	// Indicates whether the length of the query result exceeds the threshold and is truncated. Valid values:
 	//

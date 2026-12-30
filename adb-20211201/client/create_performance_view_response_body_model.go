@@ -42,9 +42,9 @@ type CreatePerformanceViewResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The creation result. Valid values:
 	//
-	// - **SUCCESS**: succeeded.
+	// - **SUCCESS**: success
 	//
-	// - **FAILED**: failed.
+	// - **FAILED**: failed
 	//
 	// example:
 	//

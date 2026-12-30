@@ -16,7 +16,7 @@ type iSearchSemanticViewsResponseBody interface {
 }
 
 type SearchSemanticViewsResponseBody struct {
-	// The response data body.
+	// The response body.
 	Data []*SemanticViewModel `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// Id of the request
 	//

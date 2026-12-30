@@ -16,7 +16,7 @@ type iListKnowledgeUploadUserResponseBody interface {
 }
 
 type ListKnowledgeUploadUserResponseBody struct {
-	// The response data.
+	// The returned data.
 	Data *ListKnowledgeUploadUserResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// Id of the request
 	//

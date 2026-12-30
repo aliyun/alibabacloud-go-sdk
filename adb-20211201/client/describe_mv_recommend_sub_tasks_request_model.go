@@ -64,7 +64,7 @@ type DescribeMvRecommendSubTasksRequest struct {
 	//
 	// example:
 	//
-	// {\\"Type\\": \\"ASC\\", \\"Field\\": \\"StartTime\\"}
+	// {\"Type\": \"ASC\", \"Field\": \"StartTime\"}
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
 	// The page number.
 	//

@@ -14,7 +14,7 @@ type iReplaceSemanticViewResponseBody interface {
 }
 
 type ReplaceSemanticViewResponseBody struct {
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//

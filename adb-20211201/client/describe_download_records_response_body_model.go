@@ -18,13 +18,13 @@ type iDescribeDownloadRecordsResponseBody interface {
 }
 
 type DescribeDownloadRecordsResponseBody struct {
-	// The authentication failure message.
+	// The authentication failure information.
 	//
 	// example:
 	//
 	// Authentication failed.
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// A list of download tasks.
+	// The details.
 	Records []*DescribeDownloadRecordsResponseBodyRecords `json:"Records,omitempty" xml:"Records,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -83,13 +83,13 @@ func (s *DescribeDownloadRecordsResponseBody) Validate() error {
 }
 
 type DescribeDownloadRecordsResponseBodyRecords struct {
-	// The ID of the download task.
+	// The download task ID.
 	//
 	// example:
 	//
 	// 636890
 	DownloadId *int64 `json:"DownloadId,omitempty" xml:"DownloadId,omitempty"`
-	// The exception message returned if the download task fails.
+	// The exception message returned when the download task fails.
 	//
 	// example:
 	//
@@ -103,17 +103,17 @@ type DescribeDownloadRecordsResponseBodyRecords struct {
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
 	// The task status. Valid values:
 	//
-	// - **running**: The task is in progress.
+	// - **running**: Downloading.
 	//
-	// - **finished**: The task is complete.
+	// - **finished**: Completed.
 	//
-	// - **failed**: The task failed.
+	// - **failed**: Failed.
 	//
 	// example:
 	//
 	// finished
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The download URL of the result file.
+	// The file download URL.
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
 }
 

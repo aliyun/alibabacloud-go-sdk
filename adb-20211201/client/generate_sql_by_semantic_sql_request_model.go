@@ -18,7 +18,7 @@ type iGenerateSqlBySemanticSqlRequest interface {
 }
 
 type GenerateSqlBySemanticSqlRequest struct {
-	// The ID of the ADB cluster.
+	// The ADB cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type GenerateSqlBySemanticSqlRequest struct {
 	//
 	// adb_demo
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	// The SQL statement that queries the semantic view.
+	// The SQL statement for querying semantic views.
 	//
 	// This parameter is required.
 	//

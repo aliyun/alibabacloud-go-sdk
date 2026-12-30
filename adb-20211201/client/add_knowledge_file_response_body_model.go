@@ -18,13 +18,13 @@ type iAddKnowledgeFileResponseBody interface {
 }
 
 type AddKnowledgeFileResponseBody struct {
-	// The ID of the imported file.
+	// The ID of the ingested file.
 	//
 	// example:
 	//
 	// 2059412857631539200
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The location of the imported file.
+	// The location of the ingested file.
 	//
 	// example:
 	//

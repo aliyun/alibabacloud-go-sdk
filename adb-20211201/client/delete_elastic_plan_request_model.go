@@ -18,7 +18,7 @@ type iDeleteElasticPlanRequest interface {
 type DeleteElasticPlanRequest struct {
 	// The cluster ID.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all clusters in the specified region.
 	//
 	// This parameter is required.
 	//
@@ -26,9 +26,9 @@ type DeleteElasticPlanRequest struct {
 	//
 	// amv-wz9509beptiz****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The name of the scaling plan.
+	// The name of the elastic plan.
 	//
-	// >  You can call the [DescribeElasticPlans](https://help.aliyun.com/document_detail/601334.html) operation to query the names of scaling plans.
+	// > You can call the [DescribeElasticPlans](https://help.aliyun.com/document_detail/601334.html) operation to query the names of elastic plans in the cluster.
 	//
 	// This parameter is required.
 	//

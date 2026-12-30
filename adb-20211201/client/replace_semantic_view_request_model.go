@@ -20,7 +20,7 @@ type iReplaceSemanticViewRequest interface {
 }
 
 type ReplaceSemanticViewRequest struct {
-	// The ID of the AnalyticDB for MySQL cluster.
+	// The ID of the ADB cluster. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/454250.html) operation to query the cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type ReplaceSemanticViewRequest struct {
 	//
 	// example:
 	//
-	// YAML 内容
+	// YAML content
 	Definition *string `json:"Definition,omitempty" xml:"Definition,omitempty"`
 	// The name of the schema.
 	//

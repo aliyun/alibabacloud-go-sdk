@@ -24,7 +24,7 @@ type iConfigureResultExportShrinkRequest interface {
 type ConfigureResultExportShrinkRequest struct {
 	// The cluster ID.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the cluster IDs of all AnalyticDB for MySQL clusters in the destination region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL clusters in the specified region.
 	//
 	// This parameter is required.
 	//
@@ -34,15 +34,15 @@ type ConfigureResultExportShrinkRequest struct {
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
 	// The export type. Valid values:
 	//
-	// - SLS: Exports data to SLS.
+	// - SLS: Exports data to Simple Log Service (SLS).
 	//
-	// - OSS: Exports data to OSS.
+	// - OSS: Exports data to Object Storage Service (OSS).
 	//
 	// example:
 	//
 	// SLS
 	ExportType *string `json:"ExportType,omitempty" xml:"ExportType,omitempty"`
-	// The OSS configuration information when the export destination is OSS.
+	// The OSS configuration information when the export type is OSS.
 	OssInfoShrink *string `json:"OssInfo,omitempty" xml:"OssInfo,omitempty"`
 	// The region ID.
 	//
@@ -52,7 +52,7 @@ type ConfigureResultExportShrinkRequest struct {
 	//
 	// cn-shenzhen
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The SLS configuration information when the export destination is SLS.
+	// The SLS configuration information when the export type is SLS.
 	SlsInfoShrink *string `json:"SlsInfo,omitempty" xml:"SlsInfo,omitempty"`
 }
 

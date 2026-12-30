@@ -34,7 +34,7 @@ type DescribeKernelVersionResponseBody struct {
 	//
 	// 3.1.8
 	KernelVersion *string `json:"KernelVersion,omitempty" xml:"KernelVersion,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type DescribeKernelVersionResponseBodyAvailableKernelVersions struct {
 	//
 	// 3.1.9
 	KernelVersion *string `json:"KernelVersion,omitempty" xml:"KernelVersion,omitempty"`
-	// The release time of the kernel version. The time format is yyyy-MM-DD HH:mm:ss.
+	// The release time of the kernel version. The time is in the yyyy-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//

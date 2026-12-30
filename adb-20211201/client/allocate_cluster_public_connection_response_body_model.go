@@ -14,7 +14,7 @@ type iAllocateClusterPublicConnectionResponseBody interface {
 }
 
 type AllocateClusterPublicConnectionResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

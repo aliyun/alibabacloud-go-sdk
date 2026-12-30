@@ -100,7 +100,7 @@ type CancelSparkReplStatementResponseBodyData struct {
 	CodeType *string `json:"CodeType,omitempty" xml:"CodeType,omitempty"`
 	// The column names of the table when the output is a table.
 	Columns []*string `json:"Columns,omitempty" xml:"Columns,omitempty" type:"Repeated"`
-	// The end time of the execution, in milliseconds.
+	// The end time of the execution. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -120,15 +120,15 @@ type CancelSparkReplStatementResponseBodyData struct {
 	Output *string `json:"Output,omitempty" xml:"Output,omitempty"`
 	// The serialization format of the execution result. The structure is a JSON object. Valid values:
 	//
-	// - TEXT: The output is text content that complies with the Apache Livy standard.
+	// - TEXT: The output is text content based on the Apache Livy standard.
 	//
-	// - TABLE: The output is table content that complies with the Apache Livy standard.
+	// - TABLE: The output is table content based on the Apache Livy standard.
 	//
 	// example:
 	//
 	// TEXT
 	OutputType *string `json:"OutputType,omitempty" xml:"OutputType,omitempty"`
-	// The start time of the execution, in milliseconds.
+	// The start time of the execution. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//

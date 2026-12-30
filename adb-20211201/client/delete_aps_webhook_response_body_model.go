@@ -26,13 +26,13 @@ type iDeleteApsWebhookResponseBody interface {
 }
 
 type DeleteApsWebhookResponseBody struct {
-	// API status or POP error code.
+	// The API status or POP error code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The cluster ID.
+	// The instance ID.
 	//
 	// example:
 	//
@@ -56,13 +56,13 @@ type DeleteApsWebhookResponseBody struct {
 	//
 	// Operation succeeded
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// exampleRequestId
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the operation is successful.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type ListKnowledgeUploadUserRequest struct {
 	//
 	// am-bp19aaaaaa****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The file ID.
+	// The ID of the file.
 	//
 	// example:
 	//

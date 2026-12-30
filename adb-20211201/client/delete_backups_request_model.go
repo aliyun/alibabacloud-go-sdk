@@ -26,7 +26,7 @@ type iDeleteBackupsRequest interface {
 }
 
 type DeleteBackupsRequest struct {
-	// The ID of the backup set that you want to delete. Separate multiple backup set IDs with commas (,).
+	// The IDs of the backup sets to delete. Separate multiple IDs with commas (,).
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type DeleteBackupsRequest struct {
 	DBClusterId  *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the cluster.
+	// The region ID.
 	//
 	// example:
 	//

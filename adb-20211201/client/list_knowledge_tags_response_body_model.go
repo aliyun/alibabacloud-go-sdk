@@ -62,7 +62,7 @@ func (s *ListKnowledgeTagsResponseBody) Validate() error {
 }
 
 type ListKnowledgeTagsResponseBodyData struct {
-	// The location of the knowledge base file.
+	// The address of the knowledge base file.
 	//
 	// example:
 	//
@@ -74,17 +74,17 @@ type ListKnowledgeTagsResponseBodyData struct {
 	//
 	// Successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// - **true**: Successful.
+	// - **true**: The request was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The request failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The details of the list.
+	// The list details.
 	Tags []*ListKnowledgeTagsResponseBodyDataTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 

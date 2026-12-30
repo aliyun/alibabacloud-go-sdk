@@ -74,7 +74,7 @@ type AddKnowledgeTagsResponseBodyData struct {
 	//
 	// 1 tag skipped
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The number of tags that were successfully modified.
+	// The number of tags that are successfully updated.
 	//
 	// example:
 	//
@@ -82,17 +82,17 @@ type AddKnowledgeTagsResponseBodyData struct {
 	Replaced *int32 `json:"Replaced,omitempty" xml:"Replaced,omitempty"`
 	// The list of skipped tags.
 	Skipped []*AddKnowledgeTagsResponseBodyDataSkipped `json:"Skipped,omitempty" xml:"Skipped,omitempty" type:"Repeated"`
-	// Specifies whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: The request was successful.
+	// - **true**: Successful.
 	//
-	// - **false**: The request failed.
+	// - **false**: Failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The number of tags that were successfully added.
+	// The number of tags that are successfully added.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ func (s *AddKnowledgeTagsResponseBodyData) Validate() error {
 }
 
 type AddKnowledgeTagsResponseBodyDataSkipped struct {
-	// The reason why the tag was skipped.
+	// The reason why the tag is skipped.
 	//
 	// example:
 	//

@@ -30,11 +30,11 @@ type CreateApsCopyWorkloadResponseBody struct {
 	//
 	// InvalidInput
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The deleted application information.
+	// The information about the deleted application.
 	//
 	// example:
 	//
-	// -
+	// {"test":"test","test2":1}
 	Data map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The HTTP status code.
 	//
@@ -44,9 +44,9 @@ type CreateApsCopyWorkloadResponseBody struct {
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
 	// The additional information about the call result. Valid values:
 	//
-	// - If the request is normal, Success is returned.
+	// - Success: The request is normal.
 	//
-	// - If the request is abnormal, a specific error code is returned.
+	// - Specific error code: The request is abnormal.
 	//
 	// example:
 	//

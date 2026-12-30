@@ -78,7 +78,7 @@ type GetADBSparkNecessaryRAMPermissionsResponseBodyData struct {
 	//
 	// example:
 	//
-	// Grant the system RAM policy \\"AliyunADBDeveloperAccess\\" to current RAM user can quickly solve this issue.
+	// Grant the system RAM policy \"AliyunADBDeveloperAccess\" to current RAM user can quickly solve this issue.
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
 }
 

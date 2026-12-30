@@ -22,7 +22,7 @@ type iCheckFormationSchemaExistsRequest interface {
 type CheckFormationSchemaExistsRequest struct {
 	// The cluster ID.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Lakehouse Edition (3.0) clusters in the destination region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Lakehouse Edition (3.0) clusters in the target region.
 	//
 	// This parameter is required.
 	//
@@ -30,11 +30,7 @@ type CheckFormationSchemaExistsRequest struct {
 	//
 	// amv-bp11q28kvl688****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// Specifies whether the prefix mode is enabled. Valid values:
-	//
-	// - true: Yes.
-	//
-	// - false: No.
+	// The prefix mode. Valid values: true: Yes. false: No.
 	//
 	// This parameter is required.
 	//

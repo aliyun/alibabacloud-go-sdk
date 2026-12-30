@@ -28,25 +28,25 @@ type iDeleteApsJobResponseBody interface {
 }
 
 type DeleteApsJobResponseBody struct {
-	// The job ID.
+	// The task ID.
 	//
 	// example:
 	//
 	// aps-*****
 	ApsJobId *string `json:"ApsJobId,omitempty" xml:"ApsJobId,omitempty"`
-	// The HTTP status code or the error code.
+	// The API status code or POP error code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The error code returned when the request fails.
+	// The error code returned when an error occurs during the call.
 	//
 	// example:
 	//
 	// Success
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// The error code returned when the request fails.
+	// The error message returned when an error occurs during the call.
 	//
 	// example:
 	//
@@ -58,11 +58,11 @@ type DeleteApsJobResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The returned message. Valid values:
+	// The message about the call result. Valid values:
 	//
-	// 	- If the request was successful, a success message is returned.****
+	// - **Success**: The request is normal.
 	//
-	// 	- If the request failed, an error message is returned.
+	// - Other values: The specific exception information returned when an exception occurs.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type DeleteApsJobResponseBody struct {
 	//
 	// ****-****-5D14-AC9F-*********
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

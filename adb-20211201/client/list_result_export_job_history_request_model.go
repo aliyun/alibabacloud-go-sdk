@@ -56,11 +56,11 @@ type ListResultExportJobHistoryRequest struct {
 	//
 	// 2023-05-25T06:54:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The sorting conditions for SQL statements based on specified fields. The value is in JSON format and is an ordered JSON array that specifies composite sorting based on the sequence of the input array. The array contains the `Field` and `Type` fields. Example: `[{"Field":"CreateTimee", "Type": "desc" }]`. Details:
+	// The sorting rules for SQL statements based on specified fields. The value is a JSON array that specifies composite sorting in the order of the input array. The array contains the `Field` and `Type` fields. Example: `[{"Field":"CreateTimee", "Type": "desc" }]`.
 	//
-	// - `Field`: the name of the field by which to sort the statements. Valid values:
+	// - `Field`: the name of the field by which to sort. Valid values:
 	//
-	//     - `CreateTime`: the execution start time.
+	//     - `CreateTime`: the start time of the execution.
 	//
 	//     - `Status`: the execution status.
 	//
@@ -81,7 +81,7 @@ type ListResultExportJobHistoryRequest struct {
 	//
 	//     - `Asc`: ascending order.
 	Order *ListResultExportJobHistoryRequestOrder `json:"Order,omitempty" xml:"Order,omitempty" type:"Struct"`
-	// The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type.
+	// The page number. The value must be an integer greater than 0 and less than or equal to the maximum integer value.
 	//
 	// example:
 	//

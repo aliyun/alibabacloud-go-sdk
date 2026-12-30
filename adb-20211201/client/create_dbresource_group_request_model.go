@@ -82,13 +82,13 @@ type CreateDBResourceGroupRequest struct {
 	//
 	// SQL
 	Classification *string `json:"Classification,omitempty" xml:"Classification,omitempty"`
-	// The reserved parameter. This parameter is not applicable.
+	// The reserved parameter.
 	//
 	// example:
 	//
 	// AutoScale
 	ClusterMode *string `json:"ClusterMode,omitempty" xml:"ClusterMode,omitempty"`
-	// The reserved parameter. This parameter is not applicable.
+	// The reserved parameter.
 	//
 	// example:
 	//
@@ -158,7 +158,7 @@ type CreateDBResourceGroupRequest struct {
 	//
 	// Job
 	GroupType *string `json:"GroupType,omitempty" xml:"GroupType,omitempty"`
-	// The reserved parameter. This parameter is not applicable.
+	// The reserved parameter.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ type CreateDBResourceGroupRequest struct {
 	//
 	// 2
 	MaxGpuQuantity *int32 `json:"MaxGpuQuantity,omitempty" xml:"MaxGpuQuantity,omitempty"`
-	// The reserved parameter. This parameter is not applicable.
+	// The reserved parameter.
 	//
 	// example:
 	//
@@ -214,15 +214,15 @@ type CreateDBResourceGroupRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The job routing rules.
+	// The job delivery rules.
 	Rules []*CreateDBResourceGroupRequestRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
-	// The scale-out policy for the resource group. Valid values:
+	// The scale-out policy of the resource group. Valid values:
 	//
-	// - AutoScaling: enables the AutoScaling policy for auto scaling.
+	// - AutoScaling: enables the AutoScaling auto-elastic policy.
 	//
-	// - Disable: disables auto scaling.
+	// - Disable: disables auto-elasticity.
 	//
-	// - MultiCluster: enables the MultiCluster policy for auto scaling.
+	// - MultiCluster: enables the MultiCluster auto-elastic policy.
 	//
 	// example:
 	//
@@ -234,7 +234,7 @@ type CreateDBResourceGroupRequest struct {
 	//
 	// ADB.MLLarge.2
 	SpecName *string `json:"SpecName,omitempty" xml:"SpecName,omitempty"`
-	// The name of the target resource group.
+	// The name of the destination resource group.
 	//
 	// example:
 	//
@@ -519,7 +519,7 @@ type CreateDBResourceGroupRequestAtmConfig struct {
 	//
 	// 8ACU
 	InsertNodeSpec *string `json:"InsertNodeSpec,omitempty" xml:"InsertNodeSpec,omitempty"`
-	// The cache size of the query node, in GB.
+	// The cache size of the query node (GB).
 	//
 	// example:
 	//
@@ -543,7 +543,7 @@ type CreateDBResourceGroupRequestAtmConfig struct {
 	//
 	// 1
 	StorageNodeDiskSize *int32 `json:"StorageNodeDiskSize,omitempty" xml:"StorageNodeDiskSize,omitempty"`
-	// The disk type of the storage node (essd_pl1 or essd_pl2).
+	// The disk type of the storage node (essd_pl1, essd_pl2).
 	//
 	// example:
 	//
@@ -555,7 +555,7 @@ type CreateDBResourceGroupRequestAtmConfig struct {
 	//
 	// 2
 	StorageNodeNum *int32 `json:"StorageNodeNum,omitempty" xml:"StorageNodeNum,omitempty"`
-	// The storage node specifications ([0-9+] ACUs).
+	// The node specifications of the storage node ([0-9+] ACUs).
 	//
 	// example:
 	//
@@ -729,13 +729,13 @@ func (s *CreateDBResourceGroupRequestGpuElasticPlan) Validate() error {
 }
 
 type CreateDBResourceGroupRequestGpuElasticPlanRules struct {
-	// The end time, specified as a cron expression. The interval must be no less than 1 hour.
+	// The end time, which is a cron expression. The interval must be no less than 1 hour.
 	//
 	// example:
 	//
 	// 0 0 3 	- 	- ?
 	EndCronExpression *string `json:"EndCronExpression,omitempty" xml:"EndCronExpression,omitempty"`
-	// The start time, specified as a cron expression. The interval must be no less than 1 hour.
+	// The start time, which is a cron expression. The interval must be no less than 1 hour.
 	//
 	// example:
 	//
@@ -816,9 +816,9 @@ type CreateDBResourceGroupRequestRayConfig struct {
 	//
 	// CPU
 	HeadSpecType *string `json:"HeadSpecType,omitempty" xml:"HeadSpecType,omitempty"`
-	// The list of storage resources to mount.
+	// The list of storage to mount.
 	StorageMounts []*CreateDBResourceGroupRequestRayConfigStorageMounts `json:"StorageMounts,omitempty" xml:"StorageMounts,omitempty" type:"Repeated"`
-	// The custom Python dependencies for RayCluster. Specify the content in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are allowed, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported. Shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.
+	// The custom Python dependencies for RayCluster. The content must be in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are allowed, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported, but shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.
 	//
 	// example:
 	//
@@ -949,19 +949,19 @@ func (s *CreateDBResourceGroupRequestRayConfig) Validate() error {
 }
 
 type CreateDBResourceGroupRequestRayConfigStorageMounts struct {
-	// The storage mount path.
+	// The mount path of the storage.
 	//
 	// example:
 	//
 	// /mnt/data01
 	MountPath *string `json:"MountPath,omitempty" xml:"MountPath,omitempty"`
-	// The ID of the storage resource to mount.
+	// The ID of the storage to mount.
 	//
 	// example:
 	//
 	// 1
 	StorageId *int64 `json:"StorageId,omitempty" xml:"StorageId,omitempty"`
-	// The name of the storage resource to mount. This parameter and StorageId are mutually exclusive.
+	// The name of the storage to mount. This parameter and StorageId are mutually exclusive.
 	//
 	// example:
 	//
@@ -1147,7 +1147,7 @@ type CreateDBResourceGroupRequestRules struct {
 	//
 	// 180000
 	QueryTime *string `json:"QueryTime,omitempty" xml:"QueryTime,omitempty"`
-	// The name of the target resource group.
+	// The name of the destination resource group.
 	//
 	// example:
 	//

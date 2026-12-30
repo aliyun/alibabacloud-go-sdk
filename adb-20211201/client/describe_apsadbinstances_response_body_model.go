@@ -42,11 +42,11 @@ type DescribeAPSADBInstancesResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The list of items.
+	// The list.
 	//
 	// example:
 	//
-	// [{"DBClusterId":"amv-example","DBClusterDescription":"Example cluster"}]
+	// [{"DBClusterId":"amv-example","DBClusterDescription":"Sample cluster"}]
 	Items []*DescribeAPSADBInstancesResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
 	// The additional information about the call result. Valid values:
 	//
@@ -86,7 +86,7 @@ type DescribeAPSADBInstancesResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of returned entries.
+	// The total number of entries returned.
 	//
 	// example:
 	//
@@ -231,9 +231,9 @@ type DescribeAPSADBInstancesResponseBodyItems struct {
 	//
 	// example:
 	//
-	// 24ACU
+	// 24
 	StorageResource *int64 `json:"StorageResource,omitempty" xml:"StorageResource,omitempty"`
-	// The zone ID of the cluster.
+	// The ID of the zone where the cluster is deployed.
 	//
 	// example:
 	//

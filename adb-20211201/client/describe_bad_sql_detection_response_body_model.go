@@ -265,7 +265,7 @@ type DescribeBadSqlDetectionResponseBodyDetectionItemsResults struct {
 	//
 	// example:
 	//
-	// SELECT 	- FROM device WHERE product_key = \\"h66zXfxet2X\\" AND name = \\"device@zntbtfptv5_9237117\\"
+	// SELECT 	- FROM device WHERE product_key = \"h66zXfxet2X\" AND name = \"device@zntbtfptv5_9237117\"
 	SQL *string `json:"SQL,omitempty" xml:"SQL,omitempty"`
 	// The amount of scanned data. Unit: bytes.
 	//

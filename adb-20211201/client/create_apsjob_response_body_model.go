@@ -30,13 +30,13 @@ type CreateAPSJobResponseBody struct {
 	//
 	// aps-bj1xxxxxx
 	ApsJobId *string `json:"ApsJobId,omitempty" xml:"ApsJobId,omitempty"`
-	// The API status code or POP error code.
+	// The status code of the operation or the POP error code.
 	//
 	// example:
 	//
 	// InvalidInput
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The HTTP status code. A value of 200 indicates that the request was successful.
+	// The HTTP status code returned for the request. A value of 200 indicates that the request was sent successfully.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type CreateAPSJobResponseBody struct {
 	//
 	// - If the request is normal, **OK*	- is returned.
 	//
-	// - If the request is abnormal, a specific error code is returned.
+	// - If an exception occurs, a specific error code is returned.
 	//
 	// example:
 	//

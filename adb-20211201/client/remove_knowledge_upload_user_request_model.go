@@ -28,7 +28,7 @@ type RemoveKnowledgeUploadUserRequest struct {
 	//
 	// am-bp19aaaaaa****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The file ID.
+	// The ID of the file.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type RemoveKnowledgeUploadUserRequest struct {
 	//
 	// oss://bucket/doc.pdf
 	FileLocation *string `json:"FileLocation,omitempty" xml:"FileLocation,omitempty"`
-	// The JSON string of the array of authorized users to delete.
+	// The JSON string of the authorized users to remove.
 	//
 	// This parameter is required.
 	//

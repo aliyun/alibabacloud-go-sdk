@@ -255,13 +255,13 @@ type DescribeHistoryTasksResponseBodyAccessDeniedDetail struct {
 	//
 	// - **ControlPolicy**: Control policy.
 	//
-	// - **SessionPolicy**: Session policy, which is an additional permission policy added to a temporary token.
+	// - **SessionPolicy**: Session policy that is temporarily added to a token.
 	//
-	// - **AssumeRolePolicy**: Assume role policy, which is the trust policy of a RAM role.
+	// - **AssumeRolePolicy**: Trust policy of a RAM role.
 	//
-	// - **AccountLevelIdentityBasedPolicy**: Account-level identity-access policy, which includes custom policies and system policies.
+	// - **AccountLevelIdentityBasedPolicy**: Identity-access policy at the account level, including custom policies and system policies.
 	//
-	// - **ResourceGroupLevelIdentityBasedPolicy**: Resource group-level identity-access policy, which includes custom policies and system policies.
+	// - **ResourceGroupLevelIdentityBasedPolicy**: Identity-access policy at the resource group level, including custom policies and system policies.
 	//
 	// example:
 	//
@@ -345,13 +345,13 @@ func (s *DescribeHistoryTasksResponseBodyAccessDeniedDetail) Validate() error {
 }
 
 type DescribeHistoryTasksResponseBodyItems struct {
-	// The allowed operation information. When you use this parameter, the system matches the operation action based on the currentStepName and status in this information. If no action is matched, the current task status does not support the operation.
+	// The information about allowed operations. When you use this field, the operation action is matched based on currentStepName and status. If no action is matched, the operation is not supported in the current task status.
 	//
 	// example:
 	//
-	// {\\"steps\\":[{\\"action_info\\":{\\"Waiting\\":[\\"modifySwitchTime\\"]},\\"step_name\\":\\"exec_task\\"}]}
+	// {\"steps\":[{\"action_info\":{\"Waiting\":[\"modifySwitchTime\"]},\"step_name\":\"exec_task\"}]}
 	ActionInfo *string `json:"ActionInfo,omitempty" xml:"ActionInfo,omitempty"`
-	// The ID of the requesting user. If callerSource is User, it represents the user UID.
+	// The ID of the requesting user. If callerSource is User, this field represents the user UID.
 	//
 	// example:
 	//
@@ -367,7 +367,7 @@ type DescribeHistoryTasksResponseBodyItems struct {
 	//
 	// User
 	CallerUid *string `json:"CallerUid,omitempty" xml:"CallerUid,omitempty"`
-	// The name of the current step. If this parameter is empty, the task has not started.
+	// The name of the current step. If this field is empty, the task has not started.
 	//
 	// example:
 	//
@@ -379,7 +379,7 @@ type DescribeHistoryTasksResponseBodyItems struct {
 	//
 	// analyticdb
 	DbType *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
-	// The end time of the task. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
+	// The end time of the task, in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
 	//
 	// example:
 	//
@@ -433,13 +433,13 @@ type DescribeHistoryTasksResponseBodyItems struct {
 	//
 	// 1000
 	RemainTime *int32 `json:"RemainTime,omitempty" xml:"RemainTime,omitempty"`
-	// The start time of the task. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
+	// The start time of the task, in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
 	//
 	// example:
 	//
 	// 2022-02-03T11:31:03Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The task status. Valid values:
+	// The task status.
 	//
 	// - **Scheduled**: Pending execution.
 	//
@@ -449,11 +449,11 @@ type DescribeHistoryTasksResponseBodyItems struct {
 	//
 	// - **Failed**: Failed.
 	//
-	// - **Cancelling**: Being canceled.
+	// - **Cancelling**: Canceling.
 	//
 	// - **Canceled**: Canceled.
 	//
-	// - **Waiting**: Waiting for the scheduled time.
+	// - **Waiting**: Waiting for the preset time.
 	//
 	// example:
 	//
@@ -463,7 +463,7 @@ type DescribeHistoryTasksResponseBodyItems struct {
 	//
 	// example:
 	//
-	// {\\"callerUid\\":\\"test\\"}
+	// {\"callerUid\":\"test\"}
 	TaskDetail *string `json:"TaskDetail,omitempty" xml:"TaskDetail,omitempty"`
 	// The task ID.
 	//

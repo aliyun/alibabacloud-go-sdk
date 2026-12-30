@@ -30,7 +30,7 @@ type DeleteFormationCrawlerResponseBody struct {
 	//
 	// InvalidInput
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Indicates whether the deletion is successful. Valid values: - true: The deletion is successful. - false: The deletion fails.
+	// Indicates whether the task is deleted. Valid values: - true: Deleted. - false: Deletion failed.
 	//
 	// example:
 	//

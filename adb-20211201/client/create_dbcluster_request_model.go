@@ -53,6 +53,10 @@ type iCreateDBClusterRequest interface {
 	GetRestoreToTime() *string
 	SetRestoreType(v string) *CreateDBClusterRequest
 	GetRestoreType() *string
+	SetRoutingControllerNodeCountPaid(v string) *CreateDBClusterRequest
+	GetRoutingControllerNodeCountPaid() *string
+	SetRoutingControllerNodeSize(v string) *CreateDBClusterRequest
+	GetRoutingControllerNodeSize() *string
 	SetSecondaryVSwitchId(v string) *CreateDBClusterRequest
 	GetSecondaryVSwitchId() *string
 	SetSecondaryZoneId(v string) *CreateDBClusterRequest
@@ -88,7 +92,7 @@ type CreateDBClusterRequest struct {
 	AINodeSpec *string `json:"AINodeSpec,omitempty" xml:"AINodeSpec,omitempty"`
 	// The ID of the backup set used for restoration.
 	//
-	// > You can call the [DescribeBackups](https://help.aliyun.com/document_detail/612318.html) operation to query the backup sets of the cluster.
+	// You can call the [DescribeBackups](https://help.aliyun.com/document_detail/612318.html) operation to query the backup sets of the cluster.
 	//
 	// example:
 	//
@@ -96,15 +100,13 @@ type CreateDBClusterRequest struct {
 	BackupSetId *string `json:"BackupSetId,omitempty" xml:"BackupSetId,omitempty"`
 	// The region of the source cluster.
 	//
-	// > This parameter is required for cross-region cloning.
+	// This parameter is required for cross-region cloning.
 	//
 	// example:
 	//
 	// cn-beijing
 	CloneSourceRegionId *string `json:"CloneSourceRegionId,omitempty" xml:"CloneSourceRegionId,omitempty"`
-	// The reserved compute resources. Valid values: 0 ACU to 4096 ACU, in steps of 16 ACU. 1 ACU is approximately equal to 1 core and 4 GB of memory.
-	//
-	// > You must include the unit when you specify this parameter.
+	// The reserved computing resources. Valid values: 0 ACU to 4096 ACU. Step: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory. Specify the unit when you set this parameter.
 	//
 	// example:
 	//
@@ -140,7 +142,7 @@ type CreateDBClusterRequest struct {
 	//
 	// false
 	DiskEncryption *bool `json:"DiskEncryption,omitempty" xml:"DiskEncryption,omitempty"`
-	// Specifies whether to allocate all reserved compute resources to the default resource group (user_default). Valid values:
+	// Specifies whether to allocate all reserved computing resources to the default resource group (user_default). Valid values:
 	//
 	// - **true*	- (default): yes.
 	//
@@ -162,7 +164,7 @@ type CreateDBClusterRequest struct {
 	EnableSSL *bool `json:"EnableSSL,omitempty" xml:"EnableSSL,omitempty"`
 	// The ID of the key used to encrypt cloud disk data.
 	//
-	// > This parameter is used only when cloud disk encryption is enabled for the AnalyticDB for MySQL cluster.
+	// This parameter is used only when cloud disk encryption is enabled for the AnalyticDB for MySQL cluster.
 	//
 	// example:
 	//
@@ -186,7 +188,7 @@ type CreateDBClusterRequest struct {
 	//
 	// - **Month**: monthly subscription.
 	//
-	// > This parameter is required when PayType is set to **Prepaid**.
+	// This parameter is required when PayType is set to **Prepaid**.
 	//
 	// example:
 	//
@@ -208,15 +210,13 @@ type CreateDBClusterRequest struct {
 	//
 	// - **EnterpriseVersion**: Enterprise Edition.
 	//
-	// > This parameter is required only when ProductForm is set to IntegrationForm.
+	// This parameter is required only when ProductForm is set to IntegrationForm.
 	//
 	// example:
 	//
 	// BasicVersion
 	ProductVersion *string `json:"ProductVersion,omitempty" xml:"ProductVersion,omitempty"`
-	// The region ID.
-	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the region ID of a specified Data Lakehouse Edition cluster.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the region ID of a specified Data Lakehouse Edition cluster.
 	//
 	// This parameter is required.
 	//
@@ -226,11 +226,11 @@ type CreateDBClusterRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The number of reserved nodes.
 	//
-	// - For Enterprise Edition, the default value is 3, and the step size is 3.
+	// - For Enterprise Edition, the default value is 3 and the step is 3.
 	//
 	// - For Basic Edition, the default value is 1.
 	//
-	// > This parameter is required only when ProductForm is set to IntegrationForm.
+	// This parameter is required only when ProductForm is set to IntegrationForm.
 	//
 	// example:
 	//
@@ -256,17 +256,29 @@ type CreateDBClusterRequest struct {
 	RestoreToTime *string `json:"RestoreToTime,omitempty" xml:"RestoreToTime,omitempty"`
 	// The restoration method. Valid values:
 	//
-	// 	- **backup**: restores the cluster from a backup set. You must also specify the **BackupSetId*	- and **SourceDBClusterId*	- parameters.
+	// - **backup**: restores the cluster from a backup set. You must also specify the **BackupSetId*	- and **SourceDBClusterId*	- parameters.
 	//
-	// 	- **timepoint**: restores the cluster to a specific point in time. You must also specify the **RestoreToTime*	- and **SourceDBClusterId*	- parameters.
+	// - **timepoint**: restores the cluster to a specific point in time. You must also specify the **RestoreToTime*	- and **SourceDBClusterId*	- parameters.
 	//
 	// example:
 	//
 	// backup
 	RestoreType *string `json:"RestoreType,omitempty" xml:"RestoreType,omitempty"`
+	// The number of purchased routing controller (RC) nodes. Pass an integer string with a value from 1 to 128. This parameter is required when public cloud customers purchase instances that support RC purchases, and must be passed together with RoutingControllerNodeSize.
+	//
+	// example:
+	//
+	// 2
+	RoutingControllerNodeCountPaid *string `json:"RoutingControllerNodeCountPaid,omitempty" xml:"RoutingControllerNodeCountPaid,omitempty"`
+	// The specifications of a single routing controller (RC) node. Unit: ACU. Pass a pure numeric string, such as 4 for 4 ACUs. The available specifications are subject to the sales configurations in the target region. This parameter is required when public cloud customers purchase instances that support RC purchases, and must be passed together with RoutingControllerNodeCountPaid.
+	//
+	// example:
+	//
+	// 4
+	RoutingControllerNodeSize *string `json:"RoutingControllerNodeSize,omitempty" xml:"RoutingControllerNodeSize,omitempty"`
 	// The ID of the secondary vSwitch.
 	//
-	// > The value of this parameter cannot be the same as the value of the VSwitchId parameter.
+	// The value of this parameter cannot be the same as the value of the VSwitchId parameter.
 	//
 	// example:
 	//
@@ -274,21 +286,19 @@ type CreateDBClusterRequest struct {
 	SecondaryVSwitchId *string `json:"SecondaryVSwitchId,omitempty" xml:"SecondaryVSwitchId,omitempty"`
 	// The ID of the secondary zone.
 	//
-	// > The value of this parameter cannot be the same as the value of the ZoneId parameter.
+	// The value of this parameter cannot be the same as the value of the ZoneId parameter.
 	//
 	// example:
 	//
 	// cn-beijing-h
 	SecondaryZoneId *string `json:"SecondaryZoneId,omitempty" xml:"SecondaryZoneId,omitempty"`
-	// The source instance ID of the AnalyticDB for MySQL Data Warehouse Edition cluster. If you specify this parameter, you can recover the Data Lakehouse Edition cluster from the Data Warehouse Edition cluster.
+	// The source instance ID of the AnalyticDB for MySQL Data Warehouse Edition cluster. If you specify this parameter, a Data Lakehouse Edition cluster is recovered from the Data Warehouse Edition cluster.
 	//
 	// example:
 	//
 	// amv-bp1r053byu48p****
 	SourceDbClusterId *string `json:"SourceDbClusterId,omitempty" xml:"SourceDbClusterId,omitempty"`
-	// The reserved storage resources. Valid values: 0 ACU to 2064 ACU, in steps of 24 ACU. 1 ACU is approximately equal to 1 core and 4 GB of memory.
-	//
-	// > You must include the unit when you specify this parameter.
+	// The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory. Specify the unit when you set this parameter.
 	//
 	// example:
 	//
@@ -298,11 +308,11 @@ type CreateDBClusterRequest struct {
 	Tag []*CreateDBClusterRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The subscription duration of the subscription cluster. Valid values:
 	//
-	// - When **Period*	- is set to Year, valid values are 1 to 3.
+	// - If **Period*	- is set to Year, valid values are 1 to 3.
 	//
-	// - When **Period*	- is set to Month, valid values are 1 to 9.
+	// - If **Period*	- is set to Month, valid values are 1 to 9.
 	//
-	// > This parameter is required when PayType is set to **Prepaid**.
+	// This parameter is required when PayType is set to **Prepaid**.
 	//
 	// example:
 	//
@@ -324,9 +334,7 @@ type CreateDBClusterRequest struct {
 	//
 	// vsw-bp1aadw9k19x6cis9****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The zone ID.
-	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the zone ID of a specified Data Lakehouse Edition cluster.
+	// The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the zone ID of a specified Data Lakehouse Edition cluster.
 	//
 	// This parameter is required.
 	//
@@ -430,6 +438,14 @@ func (s *CreateDBClusterRequest) GetRestoreToTime() *string {
 
 func (s *CreateDBClusterRequest) GetRestoreType() *string {
 	return s.RestoreType
+}
+
+func (s *CreateDBClusterRequest) GetRoutingControllerNodeCountPaid() *string {
+	return s.RoutingControllerNodeCountPaid
+}
+
+func (s *CreateDBClusterRequest) GetRoutingControllerNodeSize() *string {
+	return s.RoutingControllerNodeSize
 }
 
 func (s *CreateDBClusterRequest) GetSecondaryVSwitchId() *string {
@@ -578,6 +594,16 @@ func (s *CreateDBClusterRequest) SetRestoreType(v string) *CreateDBClusterReques
 	return s
 }
 
+func (s *CreateDBClusterRequest) SetRoutingControllerNodeCountPaid(v string) *CreateDBClusterRequest {
+	s.RoutingControllerNodeCountPaid = &v
+	return s
+}
+
+func (s *CreateDBClusterRequest) SetRoutingControllerNodeSize(v string) *CreateDBClusterRequest {
+	s.RoutingControllerNodeSize = &v
+	return s
+}
+
 func (s *CreateDBClusterRequest) SetSecondaryVSwitchId(v string) *CreateDBClusterRequest {
 	s.SecondaryVSwitchId = &v
 	return s
@@ -637,17 +663,17 @@ func (s *CreateDBClusterRequest) Validate() error {
 }
 
 type CreateDBClusterRequestTag struct {
-	// The tag key. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to `Tag.N.Value`.
+	// The tag key. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of Tag.N.Key corresponds to Tag.N.Value.
 	//
-	// > The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+	// The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
 	//
 	// example:
 	//
 	// testkey1
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to `Tag.N.Value`.
+	// The tag value. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of Tag.N.Key corresponds to Tag.N.Value.
 	//
-	// > The tag value can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+	// The tag value can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type iDescribeElasticPlansResponseBody interface {
 }
 
 type DescribeElasticPlansResponseBody struct {
-	// The queried scaling plans.
+	// The list of elastic plans.
 	ElasticPlans []*DescribeElasticPlansResponseBodyElasticPlans `json:"ElasticPlans,omitempty" xml:"ElasticPlans,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -42,7 +42,7 @@ type DescribeElasticPlansResponseBody struct {
 	//
 	// A5C433C2-001F-58E3-99F5-3274C14DF8BD
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of elastic plans.
 	//
 	// example:
 	//
@@ -117,35 +117,35 @@ func (s *DescribeElasticPlansResponseBody) Validate() error {
 }
 
 type DescribeElasticPlansResponseBodyElasticPlans struct {
-	// Indicates whether **Proportional Default Scaling for EIUs*	- is enabled. Valid values:
+	// Specifies whether to **enable default proportional elastic scaling for the storage acceleration service (EIU)**. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Enabled.
 	//
-	// 	- **false**
+	// - **false**: Not enabled.
 	//
 	// example:
 	//
 	// false
 	AutoScale *bool `json:"AutoScale,omitempty" xml:"AutoScale,omitempty"`
-	// The name of the scaling plan.
+	// The name of the elastic plan.
 	//
 	// example:
 	//
 	// test
 	ElasticPlanName *string `json:"ElasticPlanName,omitempty" xml:"ElasticPlanName,omitempty"`
-	// Indicates whether the scaling plan is immediately enabled after the plan is created. Valid values:
+	// Specifies whether to immediately enable the elastic plan after it is created. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Immediately enabled.
 	//
-	// 	- **false**
+	// - **false**: Not enabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The time when the next scheduling is performed.
+	// The next scheduling time.
 	//
-	// > The time is in the yyyy-MM-ddTHH:mm:ssZ format.
+	// > The time follows the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -153,23 +153,23 @@ type DescribeElasticPlansResponseBodyElasticPlans struct {
 	NextScheduleTime *string `json:"NextScheduleTime,omitempty" xml:"NextScheduleTime,omitempty"`
 	// The name of the resource group.
 	//
-	// > You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to query the name of a resource group within a cluster.
+	// > You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to view the resource group name of the cluster.
 	//
 	// example:
 	//
 	// test
 	ResourceGroupName *string `json:"ResourceGroupName,omitempty" xml:"ResourceGroupName,omitempty"`
-	// The amount of elastic resources after scaling.
+	// The target specifications.
 	//
 	// example:
 	//
 	// 32ACU
 	TargetSize *string `json:"TargetSize,omitempty" xml:"TargetSize,omitempty"`
-	// The type of the scaling plan. Valid values:
+	// The type of the elastic plan. Valid values:
 	//
-	// 	- **EXECUTOR**: the interactive resource group type, which specifies the computing resource type.
+	// - **EXECUTORE**: Interactive resource group type, which is a compute resource type.
 	//
-	// 	- **WORKER**: the EIU type.
+	// - **WORKER**: Storage acceleration service (EIU).
 	//
 	// example:
 	//

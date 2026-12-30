@@ -28,7 +28,7 @@ type AddKnowledgeTagsRequest struct {
 	//
 	// am-bp19aaaaaa****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The ID of the file.
+	// The file ID.
 	//
 	// example:
 	//

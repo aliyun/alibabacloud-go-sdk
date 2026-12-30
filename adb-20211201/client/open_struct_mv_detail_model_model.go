@@ -116,7 +116,7 @@ type OpenStructMvDetailModel struct {
 	//
 	// example:
 	//
-	// (now() + INTERVAL \\"10\\" SECOND)
+	// (now() + INTERVAL \"10\" SECOND)
 	RefreshInterval *string `json:"RefreshInterval,omitempty" xml:"RefreshInterval,omitempty"`
 	// The refresh model of the materialized view.
 	//

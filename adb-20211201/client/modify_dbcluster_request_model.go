@@ -29,6 +29,10 @@ type iModifyDBClusterRequest interface {
 	GetReservedNodeCount() *int32
 	SetReservedNodeSize(v string) *ModifyDBClusterRequest
 	GetReservedNodeSize() *string
+	SetRoutingControllerNodeCountPaid(v int32) *ModifyDBClusterRequest
+	GetRoutingControllerNodeCountPaid() *int32
+	SetRoutingControllerNodeSize(v string) *ModifyDBClusterRequest
+	GetRoutingControllerNodeSize() *string
 	SetStorageResource(v string) *ModifyDBClusterRequest
 	GetStorageResource() *string
 }
@@ -46,9 +50,9 @@ type ModifyDBClusterRequest struct {
 	//
 	// ADB.MLPlus.4
 	AINodeSpec *string `json:"AINodeSpec,omitempty" xml:"AINodeSpec,omitempty"`
-	// The reserved compute resources. Valid values: 0 ACU to 4096 ACU. Step: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.
+	// The reserved computing resources. Valid values: 0 ACU to 4096 ACU. Step size: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.
 	//
-	// > Include the unit when you specify this parameter.
+	// > Specify the unit when you set this parameter.
 	//
 	// example:
 	//
@@ -64,7 +68,7 @@ type ModifyDBClusterRequest struct {
 	//
 	// amv-bp1r053byu48p****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// Specifies whether to allocate all reserved compute resources to the default resource group (user_default). Valid values:
+	// Specifies whether to allocate all reserved computing resources to the default resource group (user_default). Valid values:
 	//
 	// - true (default): Yes.
 	//
@@ -84,7 +88,7 @@ type ModifyDBClusterRequest struct {
 	//
 	// LegacyForm
 	ProductForm *string `json:"ProductForm,omitempty" xml:"ProductForm,omitempty"`
-	// The target product version. When you switch from LegacyForm to IntegrationForm Enterprise Edition in-place, set this parameter to enterprise_version and specify ProductForm, ReservedNodeSize, and ReservedNodeCount at the same time.
+	// The target product edition. When you switch from LegacyForm to IntegrationForm Enterprise Edition in-place, set this parameter to enterprise_version, and specify ProductForm, ReservedNodeSize, and ReservedNodeCount at the same time.
 	//
 	// example:
 	//
@@ -100,11 +104,11 @@ type ModifyDBClusterRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The number of reserved nodes.
 	//
-	// - For Enterprise Edition, the default value is 3 and the step is 3.
+	// - For Enterprise Edition, the default value is 3, and the step size is 3.
 	//
 	// - For Basic Edition, the default value is 1.
 	//
-	// > Specify this parameter only when ProductForm is set to IntegrationForm.
+	// > This parameter is required only when ProductForm is set to IntegrationForm.
 	//
 	// example:
 	//
@@ -112,15 +116,27 @@ type ModifyDBClusterRequest struct {
 	ReservedNodeCount *int32 `json:"ReservedNodeCount,omitempty" xml:"ReservedNodeCount,omitempty"`
 	// The node specifications for reserved storage resources. Valid values: 8 ACU, 12 ACU, and 16 ACU.
 	//
-	// > Include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to IntegrationForm.
+	// > Specify the unit when you set this parameter. This parameter is required only when ProductForm is set to IntegrationForm.
 	//
 	// example:
 	//
 	// 8ACU
 	ReservedNodeSize *string `json:"ReservedNodeSize,omitempty" xml:"ReservedNodeSize,omitempty"`
-	// The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory.
+	// The total number of paid routing controller (RC) nodes after the specification change. Valid values: 0 to 128. The actual available quantity is subject to instance limits. You can set this parameter to 0 when applicable, and free nodes are calculated separately. You can omit this parameter if you do not want to change the quantity. When you migrate a Data Warehouse Edition cluster to Enterprise Edition, you must purchase at least one paid routing controller node and specify this parameter together with RoutingControllerNodeSize.
 	//
-	// > Include the unit when you specify this parameter.
+	// example:
+	//
+	// 2
+	RoutingControllerNodeCountPaid *int32 `json:"RoutingControllerNodeCountPaid,omitempty" xml:"RoutingControllerNodeCountPaid,omitempty"`
+	// The target specification of a single routing controller (RC) node after the specification change, in ACUs. Pass a pure numeric string. For example, `4` indicates 4 ACUs. The available specifications are subject to the sales configurations in the region where the instance resides. You can omit this parameter if you do not want to change the specification. When you migrate a Data Warehouse Edition cluster to Enterprise Edition, you must specify this parameter together with RoutingControllerNodeCountPaid.
+	//
+	// example:
+	//
+	// 4
+	RoutingControllerNodeSize *string `json:"RoutingControllerNodeSize,omitempty" xml:"RoutingControllerNodeSize,omitempty"`
+	// The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step size: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory.
+	//
+	// > Specify the unit when you set this parameter.
 	//
 	// example:
 	//
@@ -176,6 +192,14 @@ func (s *ModifyDBClusterRequest) GetReservedNodeSize() *string {
 	return s.ReservedNodeSize
 }
 
+func (s *ModifyDBClusterRequest) GetRoutingControllerNodeCountPaid() *int32 {
+	return s.RoutingControllerNodeCountPaid
+}
+
+func (s *ModifyDBClusterRequest) GetRoutingControllerNodeSize() *string {
+	return s.RoutingControllerNodeSize
+}
+
 func (s *ModifyDBClusterRequest) GetStorageResource() *string {
 	return s.StorageResource
 }
@@ -227,6 +251,16 @@ func (s *ModifyDBClusterRequest) SetReservedNodeCount(v int32) *ModifyDBClusterR
 
 func (s *ModifyDBClusterRequest) SetReservedNodeSize(v string) *ModifyDBClusterRequest {
 	s.ReservedNodeSize = &v
+	return s
+}
+
+func (s *ModifyDBClusterRequest) SetRoutingControllerNodeCountPaid(v int32) *ModifyDBClusterRequest {
+	s.RoutingControllerNodeCountPaid = &v
+	return s
+}
+
+func (s *ModifyDBClusterRequest) SetRoutingControllerNodeSize(v string) *ModifyDBClusterRequest {
+	s.RoutingControllerNodeSize = &v
 	return s
 }
 

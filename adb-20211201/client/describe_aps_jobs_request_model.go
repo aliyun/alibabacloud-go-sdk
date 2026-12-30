@@ -24,7 +24,7 @@ type iDescribeApsJobsRequest interface {
 }
 
 type DescribeApsJobsRequest struct {
-	// The name of the task.
+	// The name of the APS task.
 	//
 	// example:
 	//

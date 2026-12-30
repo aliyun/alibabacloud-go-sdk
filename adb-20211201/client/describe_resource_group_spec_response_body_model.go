@@ -16,13 +16,13 @@ type iDescribeResourceGroupSpecResponseBody interface {
 }
 
 type DescribeResourceGroupSpecResponseBody struct {
-	// The request ID.
+	// requestId
 	//
 	// example:
 	//
 	// 10226189-4391-5B10-97AF-5CA5XXXXXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The queried specifications.
+	// The list of specifications.
 	Specs []*DescribeResourceGroupSpecResponseBodySpecs `json:"Specs,omitempty" xml:"Specs,omitempty" type:"Repeated"`
 }
 
@@ -66,9 +66,9 @@ func (s *DescribeResourceGroupSpecResponseBody) Validate() error {
 }
 
 type DescribeResourceGroupSpecResponseBodySpecs struct {
-	// The allocation units supported by this specification.
+	// The list of allocation units supported by the specification.
 	AllocateUnits []*string `json:"AllocateUnits,omitempty" xml:"AllocateUnits,omitempty" type:"Repeated"`
-	// The maximum number of resource groups that can be used with this specification.
+	// The maximum quantity that can be used for the specification.
 	//
 	// example:
 	//

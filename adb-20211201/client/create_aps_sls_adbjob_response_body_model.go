@@ -24,7 +24,7 @@ type iCreateApsSlsADBJobResponseBody interface {
 }
 
 type CreateApsSlsADBJobResponseBody struct {
-	// The operation status code or POP error code.
+	// The API status or POP error code.
 	//
 	// example:
 	//
@@ -36,17 +36,17 @@ type CreateApsSlsADBJobResponseBody struct {
 	//
 	// aps-aa11111aa1aa1a1a
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The HTTP status code returned by the request. A status code of 200 indicates that the request was successful.
+	// The HTTP status code. A value of 200 indicates that the request succeeded.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The message returned for the call result. Valid values:
+	// The message about the call result.
 	//
 	// - If the request is normal, **Success*	- is returned.
 	//
-	// - If the request is abnormal, the specific error message is returned.
+	// - If the request is abnormal, specific exception information is returned.
 	//
 	// example:
 	//

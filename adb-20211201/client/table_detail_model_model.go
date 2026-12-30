@@ -86,7 +86,7 @@ type TableDetailModel struct {
 	//
 	// example:
 	//
-	// {"escape.delim":"\\\\","field.delim":" "}
+	// {"escape.delim":"\\","field.delim":" "}
 	Parameters map[string]*string `json:"Parameters,omitempty" xml:"Parameters,omitempty"`
 	// The logical database name.
 	//

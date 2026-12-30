@@ -18,7 +18,7 @@ type iDeletePerformanceViewResponseBody interface {
 }
 
 type DeletePerformanceViewResponseBody struct {
-	// The details about the access denial.
+	// The access denial details.
 	//
 	// > This field is returned only when RAM authentication fails.
 	//
@@ -42,11 +42,11 @@ type DeletePerformanceViewResponseBody struct {
 	//
 	// }
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The deletion result. Valid values:
+	// Indicates whether the deletion was successful. Valid values:
 	//
-	// - **SUCCESS**: Succeeded.
+	// - true: Successful.
 	//
-	// - **FAILED**: Failed.
+	// - false: Failed.
 	//
 	// example:
 	//

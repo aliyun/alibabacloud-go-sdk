@@ -82,13 +82,13 @@ type CreateDBResourceGroupShrinkRequest struct {
 	//
 	// SQL
 	Classification *string `json:"Classification,omitempty" xml:"Classification,omitempty"`
-	// The reserved parameter. This parameter is not applicable.
+	// The reserved parameter.
 	//
 	// example:
 	//
 	// AutoScale
 	ClusterMode *string `json:"ClusterMode,omitempty" xml:"ClusterMode,omitempty"`
-	// The reserved parameter. This parameter is not applicable.
+	// The reserved parameter.
 	//
 	// example:
 	//
@@ -158,7 +158,7 @@ type CreateDBResourceGroupShrinkRequest struct {
 	//
 	// Job
 	GroupType *string `json:"GroupType,omitempty" xml:"GroupType,omitempty"`
-	// The reserved parameter. This parameter is not applicable.
+	// The reserved parameter.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ type CreateDBResourceGroupShrinkRequest struct {
 	//
 	// 2
 	MaxGpuQuantity *int32 `json:"MaxGpuQuantity,omitempty" xml:"MaxGpuQuantity,omitempty"`
-	// The reserved parameter. This parameter is not applicable.
+	// The reserved parameter.
 	//
 	// example:
 	//
@@ -214,15 +214,15 @@ type CreateDBResourceGroupShrinkRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The job routing rules.
+	// The job delivery rules.
 	RulesShrink *string `json:"Rules,omitempty" xml:"Rules,omitempty"`
-	// The scale-out policy for the resource group. Valid values:
+	// The scale-out policy of the resource group. Valid values:
 	//
-	// - AutoScaling: enables the AutoScaling policy for auto scaling.
+	// - AutoScaling: enables the AutoScaling auto-elastic policy.
 	//
-	// - Disable: disables auto scaling.
+	// - Disable: disables auto-elasticity.
 	//
-	// - MultiCluster: enables the MultiCluster policy for auto scaling.
+	// - MultiCluster: enables the MultiCluster auto-elastic policy.
 	//
 	// example:
 	//
@@ -234,7 +234,7 @@ type CreateDBResourceGroupShrinkRequest struct {
 	//
 	// ADB.MLLarge.2
 	SpecName *string `json:"SpecName,omitempty" xml:"SpecName,omitempty"`
-	// The name of the target resource group.
+	// The name of the destination resource group.
 	//
 	// example:
 	//

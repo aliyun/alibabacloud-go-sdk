@@ -16,7 +16,7 @@ type iCreateSparkTemplateResponseBody interface {
 }
 
 type CreateSparkTemplateResponseBody struct {
-	// The result of creating the application template.
+	// The creation result of the application template.
 	Data *CreateSparkTemplateResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,9 +62,9 @@ func (s *CreateSparkTemplateResponseBody) Validate() error {
 }
 
 type CreateSparkTemplateResponseBodyData struct {
-	// Indicates whether the creation is successful. Valid values:
+	// Indicates whether the application template is created. Valid values:
 	//
-	// - **True**: Successful.
+	// - **True**: Created.
 	//
 	// - **False**: Failed.
 	//

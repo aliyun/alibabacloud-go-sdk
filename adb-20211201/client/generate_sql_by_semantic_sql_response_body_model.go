@@ -16,7 +16,7 @@ type iGenerateSqlBySemanticSqlResponseBody interface {
 }
 
 type GenerateSqlBySemanticSqlResponseBody struct {
-	// The returned data.
+	// The response data.
 	Data *GenerateSqlBySemanticSqlResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// Id of the request
 	//
@@ -62,13 +62,13 @@ func (s *GenerateSqlBySemanticSqlResponseBody) Validate() error {
 }
 
 type GenerateSqlBySemanticSqlResponseBodyData struct {
-	// The error message returned when the task fails to be created.
+	// The error message returned when task creation fails.
 	//
 	// example:
 	//
-	// Failed to rewrite semantic SQL: Ambiguous path from \\"lineitem\\" to \\"nation\\". Multiple paths found
+	// Failed to rewrite semantic SQL: Ambiguous path from \"lineitem\" to \"nation\". Multiple paths found
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The generated executable SQL statement.
+	// The generated executable SQL.
 	//
 	// example:
 	//

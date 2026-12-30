@@ -42,7 +42,7 @@ type DescribeApsMigrationWorkloadsResponseBody struct {
 	//
 	// ******-3EEC-57F0-9F06-******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries.
+	// The total number of entries returned.
 	//
 	// example:
 	//
@@ -133,7 +133,7 @@ type DescribeApsMigrationWorkloadsResponseBodyMigrationWorkloads struct {
 	//
 	// example:
 	//
-	// The task execution failed
+	// Task execution failed
 	FailedMsg *string `json:"FailedMsg,omitempty" xml:"FailedMsg,omitempty"`
 	// The task ID.
 	//

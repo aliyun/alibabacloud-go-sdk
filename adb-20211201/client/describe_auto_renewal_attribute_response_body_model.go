@@ -29,7 +29,7 @@ type DescribeAutoRenewalAttributeResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned per page.
+	// The number of records per page.
 	//
 	// example:
 	//
@@ -41,7 +41,7 @@ type DescribeAutoRenewalAttributeResponseBody struct {
 	//
 	// BA0F6761-7A8C-59F8-9624-FB56788C0EDF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries.
+	// The total number of records.
 	//
 	// example:
 	//

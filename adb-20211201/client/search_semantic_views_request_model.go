@@ -30,7 +30,7 @@ type SearchSemanticViewsRequest struct {
 	//
 	// example:
 	//
-	// Sales revenue
+	// Sales
 	QueryText *string `json:"QueryText,omitempty" xml:"QueryText,omitempty"`
 	// The number of most relevant documents to return.
 	//

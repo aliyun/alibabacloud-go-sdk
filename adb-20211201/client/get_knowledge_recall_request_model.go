@@ -9,6 +9,8 @@ type iGetKnowledgeRecallRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetConfig(v string) *GetKnowledgeRecallRequest
+	GetConfig() *string
 	SetDBClusterId(v string) *GetKnowledgeRecallRequest
 	GetDBClusterId() *string
 	SetImages(v string) *GetKnowledgeRecallRequest
@@ -28,6 +30,12 @@ type iGetKnowledgeRecallRequest interface {
 }
 
 type GetKnowledgeRecallRequest struct {
+	// The query configuration for retrieval. Use the k1=v1;k2=v2 format and separate configuration items with semicolons.
+	//
+	// example:
+	//
+	// max_chunks_per_file=2;max_bytes_per_file=4096
+	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
 	// The ID of the AnalyticDB for MySQL cluster.
 	//
 	// This parameter is required.
@@ -36,7 +44,7 @@ type GetKnowledgeRecallRequest struct {
 	//
 	// am-bp19aaaaaa****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The array of images to search for image retrieval. Currently, only one image is supported. The image must be Base64-encoded and passed in JSON format. Set the base64 key to the encoded image and the mime_type key to the image format. For more information, see the examples.
+	// The array of images to search for during image retrieval. Currently, only one image is supported. The image must be Base64-encoded and passed in JSON format. Set the base64 key to the encoded image result and the mime_type key to the image format. For more information, see the examples.
 	//
 	// example:
 	//
@@ -90,6 +98,10 @@ func (s GetKnowledgeRecallRequest) GoString() string {
 	return s.String()
 }
 
+func (s *GetKnowledgeRecallRequest) GetConfig() *string {
+	return s.Config
+}
+
 func (s *GetKnowledgeRecallRequest) GetDBClusterId() *string {
 	return s.DBClusterId
 }
@@ -120,6 +132,11 @@ func (s *GetKnowledgeRecallRequest) GetTopk() *int32 {
 
 func (s *GetKnowledgeRecallRequest) GetUser() *string {
 	return s.User
+}
+
+func (s *GetKnowledgeRecallRequest) SetConfig(v string) *GetKnowledgeRecallRequest {
+	s.Config = &v
+	return s
 }
 
 func (s *GetKnowledgeRecallRequest) SetDBClusterId(v string) *GetKnowledgeRecallRequest {

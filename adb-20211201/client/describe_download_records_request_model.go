@@ -20,7 +20,7 @@ type iDescribeDownloadRecordsRequest interface {
 type DescribeDownloadRecordsRequest struct {
 	// The cluster ID.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL Lakehouse Edition (3.0) clusters in a specific region, including the cluster ID.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL Data Lakehouse Edition (3.0) clusters in the specified region, including the cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type DescribeDownloadRecordsRequest struct {
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
 	// Deprecated
 	//
-	// The language of the response. Valid values:
+	// The language configuration. Valid values:
 	//
 	// - **zh**: Simplified Chinese (default).
 	//

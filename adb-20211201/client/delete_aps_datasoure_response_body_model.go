@@ -24,7 +24,7 @@ type iDeleteApsDatasoureResponseBody interface {
 }
 
 type DeleteApsDatasoureResponseBody struct {
-	// The response code.
+	// The return code.
 	//
 	// example:
 	//
@@ -42,27 +42,27 @@ type DeleteApsDatasoureResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *string `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The returned message. Valid values:
+	// The message about the call result. Valid values:
 	//
-	// 	- If the request was successful, a success message is returned.****
+	// - If the request is normal, **Success*	- is returned.
 	//
-	// 	- If the request failed, an error message is returned.
+	// - If the request is abnormal, specific error information is returned.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// FAE98A4F-****-****-BF6D-67EEAC9C39DE
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **True**
+	// - **True**: Successful.
 	//
-	// 	- **False**
+	// - **False**: Failed.
 	//
 	// example:
 	//

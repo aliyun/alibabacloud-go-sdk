@@ -32,11 +32,11 @@ type iCreatePerformanceViewShrinkRequest interface {
 }
 
 type CreatePerformanceViewShrinkRequest struct {
-	// The type of the original monitoring dashboard from which the current monitoring dashboard is copied. Valid values:
+	// The type of the original monitoring view from which the current monitoring view is copied. Valid values:
 	//
-	// - **Basic**: basic dashboard.
+	// - **Basic**: basic view
 	//
-	// - **Advanced**: advanced dashboard.
+	// - **Advanced**: advanced view
 	//
 	// example:
 	//
@@ -54,11 +54,11 @@ type CreatePerformanceViewShrinkRequest struct {
 	//
 	// amv-bp1ub9grke1****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// Specifies whether to populate the keys from the original monitoring dashboard when viewing the monitoring dashboard. Valid values:
+	// Specifies whether to populate the keys completed in the original monitoring view when viewing the monitoring view. Valid values:
 	//
-	// - **true**
+	// - **true**: Yes.
 	//
-	// - **false**
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type CreatePerformanceViewShrinkRequest struct {
 	OwnerId            *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The region ID.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the supported regions and zones, including region IDs.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query information about supported regions and zones, including region IDs.
 	//
 	// This parameter is required.
 	//
@@ -78,17 +78,17 @@ type CreatePerformanceViewShrinkRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The details of the monitoring dashboard.
+	// The details of the monitoring view.
 	//
 	// This parameter is required.
 	ViewDetailShrink *string `json:"ViewDetail,omitempty" xml:"ViewDetail,omitempty"`
-	// The name of the monitoring dashboard.
+	// The name of the monitoring view.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 自定义-全部指标-2列-联动
+	// Custom-all metrics-2 columns-linked
 	ViewName *string `json:"ViewName,omitempty" xml:"ViewName,omitempty"`
 }
 

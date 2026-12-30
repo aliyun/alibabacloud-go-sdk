@@ -50,7 +50,7 @@ type OpenLogSyncToSLSRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The Simple Log Service LogStore.
+	// The Simple Log Service Logstore.
 	//
 	// This parameter is required.
 	//

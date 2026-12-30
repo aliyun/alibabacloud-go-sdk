@@ -79,7 +79,7 @@ func (s *DescribeLakeCacheSizeResponseBody) Validate() error {
 }
 
 type DescribeLakeCacheSizeResponseBodyData struct {
-	// The size of the lake storage acceleration cache space, in GB.
+	// The size of the lake storage acceleration cache space. Unit: GB.
 	//
 	// example:
 	//
@@ -91,7 +91,7 @@ type DescribeLakeCacheSizeResponseBodyData struct {
 	//
 	// amv-bp10b6646l07akdt
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The used capacity of the lake storage cache space, in GB.
+	// The used capacity of the lake storage cache space. Unit: GB.
 	//
 	// example:
 	//

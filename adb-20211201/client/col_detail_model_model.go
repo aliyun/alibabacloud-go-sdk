@@ -44,7 +44,7 @@ type ColDetailModel struct {
 	//
 	// example:
 	//
-	// 2023-01-05\\"T\\"13:17:55\\"Z\\"
+	// 2023-01-05\"T\"13:17:55\"Z\"
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The description of the column.
 	//
@@ -98,7 +98,7 @@ type ColDetailModel struct {
 	//
 	// example:
 	//
-	// 2023-01-05\\"T\\"13:17:55\\"Z\\"
+	// 2023-01-05\"T\"13:17:55\"Z\"
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
 }
 

@@ -70,7 +70,9 @@ type iCreateApsKafkaHudiJobShrinkRequest interface {
 }
 
 type CreateApsKafkaHudiJobShrinkRequest struct {
-	// The RAM role whose trusted entity is an Alibaba Cloud account. For more information about how to create a RAM role, see Create a RAM role for a trusted Alibaba Cloud account. In the RAM role, the Alibaba Cloud account to which AnalyticDB for MySQL belongs is configured as a trusted account for the Alibaba Cloud account to which Kafka belongs.
+	// The RAM role whose trusted entity is an Alibaba Cloud account. For more information about how to create a RAM role, see Create a RAM role for a trusted Alibaba Cloud account.
+	//
+	// The Alibaba Cloud account to which AnalyticDB for MySQL belongs must be configured as a trusted account for the Alibaba Cloud account to which the Kafka instance belongs in the RAM role.
 	//
 	// example:
 	//
@@ -86,7 +88,7 @@ type CreateApsKafkaHudiJobShrinkRequest struct {
 	//
 	// example:
 	//
-	// -
+	// test.adv.config=value
 	AdvancedConfig *string `json:"AdvancedConfig,omitempty" xml:"AdvancedConfig,omitempty"`
 	// The column information.
 	//
@@ -94,7 +96,7 @@ type CreateApsKafkaHudiJobShrinkRequest struct {
 	ColumnsShrink *string `json:"Columns,omitempty" xml:"Columns,omitempty"`
 	// The cluster ID.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the IDs of all AnalyticDB for MySQL Data Lakehouse Edition (3.0) clusters in the target region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Lakehouse Edition (3.0) clusters in the specified region.
 	//
 	// This parameter is required.
 	//
@@ -110,9 +112,9 @@ type CreateApsKafkaHudiJobShrinkRequest struct {
 	DataFormatType *string `json:"DataFormatType,omitempty" xml:"DataFormatType,omitempty"`
 	// The data output format. Valid values:
 	//
-	// - Single: the source is a single-line JSON record.
+	// Single: The source data is a single-line JSON record.
 	//
-	// - Multi: the source is a JSON array. A single JSON record must be output.
+	// Multi: The source data is a JSON array. A single JSON record must be output.
 	//
 	// example:
 	//
@@ -132,19 +134,19 @@ type CreateApsKafkaHudiJobShrinkRequest struct {
 	//
 	// testDB
 	DbName *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
-	// The full data synchronization configurations.
+	// The full synchronization configurations.
 	//
 	// example:
 	//
 	// 2ACU
 	FullComputeUnit *string `json:"FullComputeUnit,omitempty" xml:"FullComputeUnit,omitempty"`
-	// The advanced HUDI configurations for the target.
+	// The advanced Hudi configurations for the destination.
 	//
 	// example:
 	//
 	// hoodie.keep.min.commits=20
 	HudiAdvancedConfig *string `json:"HudiAdvancedConfig,omitempty" xml:"HudiAdvancedConfig,omitempty"`
-	// The incremental data synchronization configurations.
+	// The incremental synchronization configurations.
 	//
 	// This parameter is required.
 	//
@@ -152,19 +154,19 @@ type CreateApsKafkaHudiJobShrinkRequest struct {
 	//
 	// 2ACU
 	IncrementalComputeUnit *string `json:"IncrementalComputeUnit,omitempty" xml:"IncrementalComputeUnit,omitempty"`
-	// Specifies the JSON nesting parse level. Valid values:
+	// The JSON nesting parse level. Valid values:
 	//
-	// - 0: does not parse JSON.
+	// 0: does not parse the JSON data.
 	//
-	// - 1: parses one level.
+	// 1: parses one level.
 	//
-	// - 2: parses two levels.
+	// 2: parses two levels.
 	//
-	// - 3: parses three levels.
+	// 3: parses three levels.
 	//
-	// - 4: parses four levels.
+	// 4: parses four levels.
 	//
-	// Default value: 1. For more information about the JSON nesting parse strategy, see JSON parsing levels and schema field inference examples.
+	// Default value: 1. For more information about the JSON nesting parse strategy, see JSON parse levels and schema field inference examples.
 	//
 	// example:
 	//
@@ -188,13 +190,13 @@ type CreateApsKafkaHudiJobShrinkRequest struct {
 	//
 	// 123
 	LakehouseId *int64 `json:"LakehouseId,omitempty" xml:"LakehouseId,omitempty"`
-	// The maximum number of messages to consume per trigger.
+	// The maximum number of messages consumed per trigger.
 	//
 	// example:
 	//
 	// 50000
 	MaxOffsetsPerTrigger *int64 `json:"MaxOffsetsPerTrigger,omitempty" xml:"MaxOffsetsPerTrigger,omitempty"`
-	// The destination data lakehouse address, which is the complete OSS path.
+	// The destination data lakehouse address, which is a complete OSS path.
 	//
 	// example:
 	//
@@ -211,7 +213,7 @@ type CreateApsKafkaHudiJobShrinkRequest struct {
 	// if can be null:
 	// true
 	PartitionSpecsShrink *string `json:"PartitionSpecs,omitempty" xml:"PartitionSpecs,omitempty"`
-	// The primary key settings, including the UUID strategy and the mapping strategy. Details:
+	// The primary key settings, including the UUID strategy and the mapping strategy.
 	//
 	// UUID strategy: "Strategy": "uuid".
 	//
@@ -227,9 +229,9 @@ type CreateApsKafkaHudiJobShrinkRequest struct {
 	//
 	// ],
 	//
-	// "RecordVersionField":"xxx"
+	// "RecordVersionField": "xxx"
 	//
-	// RecordVersionField specifies the HUDI record version.
+	// RecordVersionField specifies the Hudi record version.
 	//
 	// example:
 	//
@@ -259,11 +261,11 @@ type CreateApsKafkaHudiJobShrinkRequest struct {
 	SourceRegionId *string `json:"SourceRegionId,omitempty" xml:"SourceRegionId,omitempty"`
 	// The starting consumption offset for Kafka. Valid values:
 	//
-	// - begin_cursor: the earliest offset.
+	// begin_cursor: the earliest offset.
 	//
-	// - end_cursor: the latest offset.
+	// end_cursor: the latest offset.
 	//
-	// - timestamp: a specified timestamp.
+	// timestamp: a specified timestamp.
 	//
 	// This parameter is required.
 	//
@@ -279,13 +281,13 @@ type CreateApsKafkaHudiJobShrinkRequest struct {
 	//
 	// testTB
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The target generation rule.
+	// The destination generation rule.
 	//
 	// example:
 	//
-	// xxx
+	// NEW
 	TargetGenerateRule *string `json:"TargetGenerateRule,omitempty" xml:"TargetGenerateRule,omitempty"`
-	// The target type.
+	// The destination type.
 	//
 	// example:
 	//

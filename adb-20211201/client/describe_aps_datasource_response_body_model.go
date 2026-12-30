@@ -18,7 +18,7 @@ type iDescribeApsDatasourceResponseBody interface {
 type DescribeApsDatasourceResponseBody struct {
 	// The APS data source information.
 	ApsDatasource *DescribeApsDatasourceResponseBodyApsDatasource `json:"ApsDatasource,omitempty" xml:"ApsDatasource,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type DescribeApsDatasourceResponseBodyApsDatasource struct {
 	//
 	// 2024-04-12T15:03:38Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The ID of the cluster.
+	// The cluster ID.
 	//
 	// example:
 	//
@@ -110,13 +110,13 @@ type DescribeApsDatasourceResponseBodyApsDatasource struct {
 	//
 	// {"KafkaClusterId":"alikafka_pre-cn-aaa1a1aaa111","KafkaTopic":"example-topic"}
 	KafkaInfo *DescribeApsDatasourceResponseBodyApsDatasourceKafkaInfo `json:"KafkaInfo,omitempty" xml:"KafkaInfo,omitempty" type:"Struct"`
-	// This parameter is no longer supported.
+	// This field is no longer supported.
 	//
 	// example:
 	//
 	// -
 	PolarDBMysqlInfo *DescribeApsDatasourceResponseBodyApsDatasourcePolarDBMysqlInfo `json:"PolarDBMysqlInfo,omitempty" xml:"PolarDBMysqlInfo,omitempty" type:"Struct"`
-	// This parameter is no longer supported.
+	// This field is no longer supported.
 	//
 	// example:
 	//
@@ -278,7 +278,7 @@ type DescribeApsDatasourceResponseBodyApsDatasourceDatabricksInfo struct {
 	//
 	// example****token
 	AccessToken *string `json:"accessToken,omitempty" xml:"accessToken,omitempty"`
-	// The URL of the workspace.
+	// The workspace URL.
 	//
 	// example:
 	//
@@ -317,7 +317,7 @@ func (s *DescribeApsDatasourceResponseBodyApsDatasourceDatabricksInfo) Validate(
 }
 
 type DescribeApsDatasourceResponseBodyApsDatasourceHiveInfo struct {
-	// The ID of the EMR cluster.
+	// The EMR cluster ID.
 	//
 	// example:
 	//
@@ -327,7 +327,7 @@ type DescribeApsDatasourceResponseBodyApsDatasourceHiveInfo struct {
 	//
 	// example:
 	//
-	// -
+	// thrift://metastore.example.com:9083
 	MetaStoreUri *string `json:"MetaStoreUri,omitempty" xml:"MetaStoreUri,omitempty"`
 	// The security group ID.
 	//
@@ -402,7 +402,7 @@ type DescribeApsDatasourceResponseBodyApsDatasourceKafkaInfo struct {
 	//
 	// example:
 	//
-	// [{\\"value\\": \\"hongxian_test\\"}]
+	// [{\"value\": \"hongxian_test\"}]
 	KafkaTopic *string `json:"KafkaTopic,omitempty" xml:"KafkaTopic,omitempty"`
 }
 
@@ -437,53 +437,53 @@ func (s *DescribeApsDatasourceResponseBodyApsDatasourceKafkaInfo) Validate() err
 }
 
 type DescribeApsDatasourceResponseBodyApsDatasourcePolarDBMysqlInfo struct {
-	// -
+	// Specifies whether the resource belongs to a different account.
 	//
 	// example:
 	//
-	// -
+	// false
 	Across *bool `json:"Across,omitempty" xml:"Across,omitempty"`
-	// -
+	// The name of the cross-account role.
 	//
 	// example:
 	//
-	// -
+	// example-role
 	AcrossRole *string `json:"AcrossRole,omitempty" xml:"AcrossRole,omitempty"`
-	// -
+	// The cross-account UID.
 	//
 	// example:
 	//
-	// -
+	// 1234567890123456
 	AcrossUid *string `json:"AcrossUid,omitempty" xml:"AcrossUid,omitempty"`
-	// -
+	// The endpoint of the data source.
 	//
 	// example:
 	//
 	// -
 	ConnectUrl *string `json:"ConnectUrl,omitempty" xml:"ConnectUrl,omitempty"`
-	// -
+	// The ID of the data source instance.
 	//
 	// example:
 	//
 	// -
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// -
+	// The ID of the region where the data source resides.
 	//
 	// example:
 	//
-	// -
+	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// -
+	// The security group ID.
 	//
 	// example:
 	//
-	// -
+	// sg-bp1234567890abcde
 	SecurityGroup *string `json:"SecurityGroup,omitempty" xml:"SecurityGroup,omitempty"`
-	// -
+	// The username used to connect to the data source.
 	//
 	// example:
 	//
-	// -
+	// example_user
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
 }
 
@@ -572,35 +572,35 @@ func (s *DescribeApsDatasourceResponseBodyApsDatasourcePolarDBMysqlInfo) Validat
 }
 
 type DescribeApsDatasourceResponseBodyApsDatasourceRdsMysqlInfo struct {
-	// -
+	// The endpoint of the data source.
 	//
 	// example:
 	//
 	// -
 	ConnectUrl *string `json:"ConnectUrl,omitempty" xml:"ConnectUrl,omitempty"`
-	// -
+	// The ID of the data source instance.
 	//
 	// example:
 	//
-	// -
+	// rm-example1234567890
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// -
+	// The ID of the region where the data source resides.
 	//
 	// example:
 	//
-	// -
+	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// -
+	// The security group ID.
 	//
 	// example:
 	//
-	// -
+	// sg-bp1234567890abcde
 	SecurityGroup *string `json:"SecurityGroup,omitempty" xml:"SecurityGroup,omitempty"`
-	// -
+	// The username used to connect to the data source.
 	//
 	// example:
 	//
-	// -
+	// example_user
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
 }
 

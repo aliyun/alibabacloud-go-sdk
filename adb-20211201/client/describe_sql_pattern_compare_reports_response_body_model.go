@@ -26,27 +26,27 @@ type iDescribeSqlPatternCompareReportsResponseBody interface {
 }
 
 type DescribeSqlPatternCompareReportsResponseBody struct {
-	// The list of reports on the current page. An empty array is returned if no reports match the conditions.
+	// The list of reports on the current page. If no reports meet the query conditions, an empty array is returned.
 	Items []*DescribeSqlPatternCompareReportsResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The number of rows per page used in this query.
+	// The number of entries per page used for the current query.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next page. An empty value indicates that no more pages are available.
+	// The token for the next page. An empty value indicates that no more pages exist.
 	//
 	// example:
 	//
 	// djE6Mjo1MA
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The page number used in this query. Pages start from 1.
+	// The page number used for the current query. Pages start from 1.
 	//
 	// example:
 	//
 	// 2
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of rows per page used in this query.
+	// The number of entries per page used for the current query.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type DescribeSqlPatternCompareReportsResponseBody struct {
 	//
 	// 9A1B2C3D-4E5F-6789-ABCD-0123456789AB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of reports that match the conditions.
+	// The total number of reports that meet the query conditions.
 	//
 	// example:
 	//
@@ -151,43 +151,43 @@ func (s *DescribeSqlPatternCompareReportsResponseBody) Validate() error {
 }
 
 type DescribeSqlPatternCompareReportsResponseBodyItems struct {
-	// Indicates whether the report can be canceled. The value is true when the report is in the PENDING or RUNNING state.
+	// Indicates whether the report can be canceled. The value is true when the status is PENDING or RUNNING.
 	//
 	// example:
 	//
 	// false
 	CancelAvailable *bool `json:"CancelAvailable,omitempty" xml:"CancelAvailable,omitempty"`
-	// The end time of time range 2. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+	// The end time of Time 2. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
 	//
 	// example:
 	//
 	// 2026-09-08T01:00Z
 	CompareEndTime *string `json:"CompareEndTime,omitempty" xml:"CompareEndTime,omitempty"`
-	// The start time of time range 2. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+	// The start time of Time 2. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
 	//
 	// example:
 	//
 	// 2026-09-08T00:00Z
 	CompareStartTime *string `json:"CompareStartTime,omitempty" xml:"CompareStartTime,omitempty"`
-	// The time when the report was created. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+	// The time when the report was created. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
 	//
 	// example:
 	//
 	// 2026-09-08T01:05Z
 	CreatedAt *string `json:"CreatedAt,omitempty" xml:"CreatedAt,omitempty"`
-	// Indicates whether report details can be queried. The value is true when the report is in the SUCCESS state.
+	// Indicates whether details can be queried. The value is true when the status is SUCCESS.
 	//
 	// example:
 	//
 	// true
 	DetailEnabled *bool `json:"DetailEnabled,omitempty" xml:"DetailEnabled,omitempty"`
-	// The end time of time range 1. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+	// The end time of Time 1. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
 	//
 	// example:
 	//
 	// 2026-09-07T01:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The ID of the SQL Pattern comparison report.
+	// The ID of the SQL pattern comparison report.
 	//
 	// example:
 	//
@@ -195,9 +195,9 @@ type DescribeSqlPatternCompareReportsResponseBodyItems struct {
 	ReportId *int64 `json:"ReportId,omitempty" xml:"ReportId,omitempty"`
 	// The report type. Valid values:
 	//
-	// - `NEW`: new patterns.
+	// - NEW: new pattern.
 	//
-	// - `CHANGED`: patterns with increased metrics.
+	// - CHANGED: pattern with metric growth.
 	//
 	// example:
 	//
@@ -207,15 +207,15 @@ type DescribeSqlPatternCompareReportsResponseBodyItems struct {
 	//
 	// example:
 	//
-	// Changed Pattern Comparison Report
+	// Changed pattern comparison report
 	ReportTypeName *string `json:"ReportTypeName,omitempty" xml:"ReportTypeName,omitempty"`
-	// The sequence number in the current sorted result. The value starts from 1.
+	// The sequence number in the current sorted result. Sequence numbers start from 1.
 	//
 	// example:
 	//
 	// 1
 	RowNumber *int32 `json:"RowNumber,omitempty" xml:"RowNumber,omitempty"`
-	// The start time of time range 1. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+	// The start time of Time 1. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
 	//
 	// example:
 	//
@@ -223,19 +223,19 @@ type DescribeSqlPatternCompareReportsResponseBodyItems struct {
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The report status. Valid values:
 	//
-	// - `PENDING`: waiting to be generated.
+	// - PENDING: waiting to be generated.
 	//
-	// - `RUNNING`: being generated.
+	// - RUNNING: being generated.
 	//
-	// - `SUCCESS`: generated.
+	// - SUCCESS: generated.
 	//
-	// - `FAILED`: failed to be generated.
+	// - FAILED: generation failed.
 	//
-	// - `CANCELED`: canceled.
+	// - CANCELED: canceled.
 	//
-	// - `EXPIRED`: expired.
+	// - EXPIRED: expired.
 	//
-	// > The current list returns only reports in the `PENDING`, `RUNNING`, or `SUCCESS` state.
+	// > The current list returns only reports in the PENDING, RUNNING, or SUCCESS state.
 	//
 	// example:
 	//

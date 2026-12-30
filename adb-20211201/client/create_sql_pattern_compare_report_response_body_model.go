@@ -16,7 +16,7 @@ type iCreateSqlPatternCompareReportResponseBody interface {
 }
 
 type CreateSqlPatternCompareReportResponseBody struct {
-	// The ID of the newly created report. The returned value only indicates that the request is accepted.
+	// The ID of the new report. The returned value only indicates that the request is accepted.
 	//
 	// example:
 	//

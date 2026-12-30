@@ -76,7 +76,7 @@ type ListKnowledgeFilesResponseBodyData struct {
 	//
 	// 1
 	Page *int32 `json:"Page,omitempty" xml:"Page,omitempty"`
-	// The number of entries per page.
+	// The number of records per page.
 	//
 	// example:
 	//
@@ -84,15 +84,15 @@ type ListKnowledgeFilesResponseBodyData struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: The request is successful.
+	// - **true**: Successful.
 	//
-	// - **false**: The request fails.
+	// - **false**: Failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of entries.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ func (s *ListKnowledgeFilesResponseBodyData) Validate() error {
 }
 
 type ListKnowledgeFilesResponseBodyDataFiles struct {
-	// The time when the file was added to the knowledge base. The time is in the yyyy-MM-dd HH:mm:ss format.
+	// The time when the file was added to the knowledge base. The format is yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ type ListKnowledgeFilesResponseBodyDataFiles struct {
 	//
 	// oss://bucketName/path/to/file
 	FileUrl *string `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
-	// The format of the file.
+	// The format.
 	//
 	// example:
 	//
@@ -232,15 +232,15 @@ type ListKnowledgeFilesResponseBodyDataFiles struct {
 	ProcessMessage *string `json:"ProcessMessage,omitempty" xml:"ProcessMessage,omitempty"`
 	// The status of the file in the knowledge base. Valid values:
 	//
-	// - Processing: The file is being processed.
+	// - Processing: In progress.
 	//
-	// - Finished: The file has been processed.
+	// - Finished: Completed.
 	//
 	// example:
 	//
 	// Finished
 	ProcessStatus *string `json:"ProcessStatus,omitempty" xml:"ProcessStatus,omitempty"`
-	// The time when the file was updated. The time is in the yyyy-MM-dd HH:mm:ss format.
+	// The update time. The format is yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//

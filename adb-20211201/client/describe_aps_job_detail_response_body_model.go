@@ -84,7 +84,7 @@ type DescribeApsJobDetailResponseBodyAPSJobDetail struct {
 	//
 	// cn-beijing
 	DestinationEndpointRegion *string `json:"DestinationEndpointRegion,omitempty" xml:"DestinationEndpointRegion,omitempty"`
-	// The partition list.
+	// The list of partitions.
 	//
 	// example:
 	//

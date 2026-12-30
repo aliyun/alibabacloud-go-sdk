@@ -72,7 +72,7 @@ type DescribeSparkSQLDiagnosisListRequest struct {
 	//
 	// example:
 	//
-	// [{\\"Field\\":\\"QueryStartTime\\",\\"Type\\":\\"Desc\\"}]
+	// [{\"Field\":\"QueryStartTime\",\"Type\":\"Desc\"}]
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
 	// The page number.
 	//

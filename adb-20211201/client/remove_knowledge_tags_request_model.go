@@ -34,13 +34,13 @@ type RemoveKnowledgeTagsRequest struct {
 	//
 	// 2131234
 	FileId *string `json:"FileId,omitempty" xml:"FileId,omitempty"`
-	// The knowledge base document location.
+	// The location of the knowledge base document.
 	//
 	// example:
 	//
 	// oss://bucket/doc.pdf
 	FileLocation *string `json:"FileLocation,omitempty" xml:"FileLocation,omitempty"`
-	// The JSON string of the tag array to be deleted.
+	// The JSON string of the array of tags to delete.
 	//
 	// example:
 	//

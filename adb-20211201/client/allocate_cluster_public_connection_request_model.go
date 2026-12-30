@@ -20,7 +20,7 @@ type iAllocateClusterPublicConnectionRequest interface {
 }
 
 type AllocateClusterPublicConnectionRequest struct {
-	// Specifies the prefix of the public endpoint. The prefix must meet the following requirements:
+	// The prefix of the public network connection endpoint. The prefix must meet the following requirements:
 	//
 	// - It must start with a lowercase letter and can contain lowercase letters, digits, and hyphens (-).
 	//

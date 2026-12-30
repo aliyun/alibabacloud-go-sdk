@@ -14,7 +14,7 @@ type iDeleteSemanticViewResponseBody interface {
 }
 
 type DeleteSemanticViewResponseBody struct {
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//

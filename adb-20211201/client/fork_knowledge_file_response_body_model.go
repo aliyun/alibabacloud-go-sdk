@@ -62,13 +62,13 @@ func (s *ForkKnowledgeFileResponseBody) Validate() error {
 }
 
 type ForkKnowledgeFileResponseBodyData struct {
-	// The ID of the newly created reference record, represented as a decimal string. Use this ID for subsequent management of the record. This parameter is returned only when the operation is successful.
+	// The ID of the newly created reference record, which is a decimal string. Use this ID for subsequent management of the record. This parameter is returned only when the operation is successful.
 	//
 	// example:
 	//
 	// 456
 	FileId *string `json:"FileId,omitempty" xml:"FileId,omitempty"`
-	// The address of the new reference record, in the format of fork://<source file ID>/<new file ID>. This parameter is returned only when the operation is successful.
+	// The location of the new reference record, in the format of fork://<source file ID>/<new file ID>. This parameter is returned only when the operation is successful.
 	//
 	// example:
 	//
@@ -80,25 +80,25 @@ type ForkKnowledgeFileResponseBodyData struct {
 	//
 	// Fork succeeded
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the content host file, represented as a decimal string. Currently, this value is the same as the source file ID. This parameter is returned only when the operation is successful.
+	// The ID of the content host file, which is a decimal string. Currently, this value is the same as the source file ID. This parameter is returned only when the operation is successful.
 	//
 	// example:
 	//
 	// 123
 	OwnerFileId *string `json:"OwnerFileId,omitempty" xml:"OwnerFileId,omitempty"`
-	// The status of the new reference record. The value is fixed to DUPLICATED. This parameter is returned only when the operation is successful.
+	// The status of the new reference record, which is fixed to DUPLICATED. This parameter is returned only when the operation is successful.
 	//
 	// example:
 	//
 	// DUPLICATED
 	ProcessStatus *string `json:"ProcessStatus,omitempty" xml:"ProcessStatus,omitempty"`
-	// The ID of the source file, represented as a decimal string. This parameter is returned only when the operation is successful.
+	// The ID of the source file, which is a decimal string. This parameter is returned only when the operation is successful.
 	//
 	// example:
 	//
 	// 123
 	SourceFileId *string `json:"SourceFileId,omitempty" xml:"SourceFileId,omitempty"`
-	// Indicates whether the business operation is successful. If the operation fails, the Data parameter contains only Success and Message.
+	// Indicates whether the business operation is successful. If the operation fails, Data contains only Success and Message.
 	//
 	// example:
 	//

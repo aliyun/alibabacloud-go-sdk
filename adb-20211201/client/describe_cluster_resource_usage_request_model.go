@@ -20,7 +20,7 @@ type iDescribeClusterResourceUsageRequest interface {
 type DescribeClusterResourceUsageRequest struct {
 	// The cluster ID.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612397.html) operation to query the IDs of all AnalyticDB for MySQL clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612397.html) operation to query the cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type DescribeClusterResourceUsageRequest struct {
 	//
 	// amv-bp11q28kvl688****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The end time of the query in UTC. Format: yyyy-MM-ddTHH:mmZ.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type DescribeClusterResourceUsageRequest struct {
 	//
 	// 2022-08-22T01:06:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The beginning of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ	- format. The time must be in UTC.
+	// The start time of the query in UTC. Format: <i>yyyy-MM-ddTHH:mmZ</i>.
 	//
 	// This parameter is required.
 	//

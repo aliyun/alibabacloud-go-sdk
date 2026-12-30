@@ -34,9 +34,9 @@ type GetLakeStorageResponseBody struct {
 	//
 	// example:
 	//
-	// -
+	// {"Description":"Sample lake storage","RowCount":1000,"TableCount":1,"PartitionCount":"1"}
 	Data *GetLakeStorageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The HTTP status code returned for the request. A value of 200 indicates that the request was successful.
+	// The HTTP status code. A value of 200 indicates that the request was successful.
 	//
 	// example:
 	//
@@ -44,9 +44,9 @@ type GetLakeStorageResponseBody struct {
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
 	// The additional information about the call result. Valid values:
 	//
-	// - If the request is normal, **Ok*	- is returned.
+	// - **Ok**: The request was successful.
 	//
-	// - If the request is abnormal, a specific error code is returned.
+	// - Specific error code: An exception occurred.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type GetLakeStorageResponseBody struct {
 	//
 	// ******-3EEC-******-9F06-******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Specifies whether the call was successful. Valid values:
 	//
 	// - **true**: The call was successful.
 	//
@@ -142,7 +142,7 @@ func (s *GetLakeStorageResponseBody) Validate() error {
 }
 
 type GetLakeStorageResponseBodyData struct {
-	// The creation time.
+	// The creation time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ (ISO 8601).
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ type GetLakeStorageResponseBodyData struct {
 	//
 	// example:
 	//
-	// -
+	// adb-lake-cn-hangzhou-1a1aaaa11a
 	LakeStorageId *string `json:"LakeStorageId,omitempty" xml:"LakeStorageId,omitempty"`
 	// The UID of the operator.
 	//
@@ -194,13 +194,13 @@ type GetLakeStorageResponseBodyData struct {
 	//
 	// example:
 	//
-	// -
+	// 1
 	PartitionCount *string `json:"PartitionCount,omitempty" xml:"PartitionCount,omitempty"`
 	// The permissions of the lake storage.
 	//
 	// example:
 	//
-	// -
+	// [{"Account":"1234567890123456","Read":true,"Write":true}]
 	Permissions []*GetLakeStorageResponseBodyDataPermissions `json:"Permissions,omitempty" xml:"Permissions,omitempty" type:"Repeated"`
 	// The region ID.
 	//
@@ -212,15 +212,15 @@ type GetLakeStorageResponseBodyData struct {
 	//
 	// example:
 	//
-	// -
+	// 1000
 	RowCount *int64 `json:"RowCount,omitempty" xml:"RowCount,omitempty"`
 	// The number of databases and tables.
 	//
 	// example:
 	//
-	// -
+	// 1
 	TableCount *int32 `json:"TableCount,omitempty" xml:"TableCount,omitempty"`
-	// The update time.
+	// The update time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ (ISO 8601).
 	//
 	// example:
 	//
@@ -380,7 +380,7 @@ type GetLakeStorageResponseBodyDataPermissions struct {
 	//
 	// example:
 	//
-	// test
+	// 1234567890123456
 	Account *string `json:"Account,omitempty" xml:"Account,omitempty"`
 	// The read permission.
 	//
@@ -392,7 +392,7 @@ type GetLakeStorageResponseBodyDataPermissions struct {
 	//
 	// example:
 	//
-	// -
+	// CUSTOMER
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 	// The write permission.
 	//

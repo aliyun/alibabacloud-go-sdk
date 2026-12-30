@@ -30,7 +30,7 @@ type CreateApsWebhookRequest struct {
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
 	// The node type. Valid values:
 	//
-	// - ResultExport: SLS or OSS export task.
+	// - ResultExport: SLS/OSS export task.
 	//
 	// This parameter is required.
 	//

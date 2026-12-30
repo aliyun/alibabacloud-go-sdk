@@ -40,7 +40,7 @@ type DescribeHistoryTasksStatResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The list of tasks.
+	// The list of task information.
 	Items []*DescribeHistoryTasksStatResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
 	// The additional information about the call result. Valid values:
 	//
@@ -60,9 +60,9 @@ type DescribeHistoryTasksStatResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: Successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: Failed.
 	//
 	// example:
 	//
@@ -192,7 +192,7 @@ type DescribeHistoryTasksStatResponseBodyAccessDeniedDetail struct {
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
 	// The type of the access policy denial. Valid values:
 	//
-	// - **ImplicitDeny**: The resource owner has not configured a relevant access policy for the current user, and unauthorized operations are denied by default.
+	// - **ImplicitDeny**: The resource owner has not configured a relevant access policy for the current user. Unauthorized operations are denied by default.
 	//
 	// - **ExplicitDeny**: The RAM policy configured by the resource owner explicitly denies the current user access to the corresponding resource.
 	//
@@ -204,7 +204,7 @@ type DescribeHistoryTasksStatResponseBodyAccessDeniedDetail struct {
 	//
 	// - **ControlPolicy**: Control policy.
 	//
-	// - **SessionPolicy**: An additional permission policy added to the temporary token.
+	// - **SessionPolicy**: An additional permission policy attached to the temporary token.
 	//
 	// - **AssumeRolePolicy**: The trust policy of the RAM role.
 	//
@@ -304,7 +304,7 @@ type DescribeHistoryTasksStatResponseBodyItems struct {
 	//
 	// - **Failed**: Failed.
 	//
-	// - **Cancelling**: Cancelling.
+	// - **Cancelling**: Canceling.
 	//
 	// - **Canceled**: Canceled.
 	//

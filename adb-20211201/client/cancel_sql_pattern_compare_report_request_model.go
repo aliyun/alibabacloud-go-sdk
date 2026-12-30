@@ -18,7 +18,7 @@ type iCancelSqlPatternCompareReportRequest interface {
 }
 
 type CancelSqlPatternCompareReportRequest struct {
-	// The AnalyticDB for MySQL instance ID.
+	// The ID of the AnalyticDB for MySQL instance.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type CancelSqlPatternCompareReportRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The SQL Pattern comparison report ID.
+	// The ID of the SQL pattern comparison report.
 	//
 	// This parameter is required.
 	//

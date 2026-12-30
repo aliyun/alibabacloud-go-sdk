@@ -16,7 +16,7 @@ type iDeleteSparkTemplateResponseBody interface {
 }
 
 type DeleteSparkTemplateResponseBody struct {
-	// The returned result.
+	// The deletion result.
 	Data *DeleteSparkTemplateResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,11 +62,11 @@ func (s *DeleteSparkTemplateResponseBody) Validate() error {
 }
 
 type DeleteSparkTemplateResponseBodyData struct {
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the deletion is successful. Valid values:
 	//
-	// 	- **True**
+	// - **True**: The deletion is successful.
 	//
-	// 	- **False**
+	// - **False**: The deletion failed.
 	//
 	// example:
 	//

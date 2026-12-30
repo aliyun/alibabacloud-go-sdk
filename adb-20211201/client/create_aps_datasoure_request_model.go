@@ -50,7 +50,7 @@ type CreateApsDatasoureRequest struct {
 	//
 	// example:
 	//
-	// -
+	// {"WorkspaceURL":"https://workspace.example.com"}
 	DatabricksInfo *CreateApsDatasoureRequestDatabricksInfo `json:"DatabricksInfo,omitempty" xml:"DatabricksInfo,omitempty" type:"Struct"`
 	// The data source description.
 	//
@@ -98,11 +98,7 @@ type CreateApsDatasoureRequest struct {
 	//
 	// {"RegionId":"cn-shanghai"}
 	PolarDBMysqlInfo *CreateApsDatasoureRequestPolarDBMysqlInfo `json:"PolarDBMysqlInfo,omitempty" xml:"PolarDBMysqlInfo,omitempty" type:"Struct"`
-	// The PolarDB-X data source information.
-	//
-	// example:
-	//
-	// -
+	// **[Deprecated]*	- The PolarDB-X data source information. This parameter is not required.
 	PolarDBXInfo *CreateApsDatasoureRequestPolarDBXInfo `json:"PolarDBXInfo,omitempty" xml:"PolarDBXInfo,omitempty" type:"Struct"`
 	// The ApsaraDB RDS for MySQL data source information.
 	//
@@ -295,13 +291,13 @@ type CreateApsDatasoureRequestDatabricksInfo struct {
 	//
 	// example:
 	//
-	// ******
+	// example****token
 	AccessToken *string `json:"AccessToken,omitempty" xml:"AccessToken,omitempty"`
 	// The workspace URL.
 	//
 	// example:
 	//
-	// xxxxx
+	// https://workspace.example.com
 	WorkspaceURL *string `json:"WorkspaceURL,omitempty" xml:"WorkspaceURL,omitempty"`
 }
 
@@ -340,19 +336,19 @@ type CreateApsDatasoureRequestHiveInfo struct {
 	//
 	// example:
 	//
-	// ******
+	// c-1234567890abcdef
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The host configuration.
+	// The IP address and hostname mapping for the Hive data source. Separate the IP address and hostname in each pair with a space, and separate multiple pairs with commas. Replace the IP address and hostname in the example with actual values.
 	//
 	// example:
 	//
-	// ******
+	// 192.0.2.10 hive-master.example.com,192.0.2.11 hive-worker.example.com
 	HostConfig *string `json:"HostConfig,omitempty" xml:"HostConfig,omitempty"`
 	// The metastore endpoint.
 	//
 	// example:
 	//
-	// ******
+	// thrift://metastore.example.com:9083
 	MetaStoreUri *string `json:"MetaStoreUri,omitempty" xml:"MetaStoreUri,omitempty"`
 	// The security group.
 	//
@@ -493,11 +489,11 @@ type CreateApsDatasoureRequestPolarDBMysqlInfo struct {
 	//
 	// 123456789*
 	AcrossUid *string `json:"AcrossUid,omitempty" xml:"AcrossUid,omitempty"`
-	// The private custom RDS endpoint.
+	// The connection endpoint of the PolarDB for MySQL data source, in the format of jdbc:polar://<hostname>:<port>. Replace the hostname and port in the example with actual values.
 	//
 	// example:
 	//
-	// ****
+	// jdbc:polar://polardb-mysql.example.com:3306
 	ConnectUrl *string `json:"ConnectUrl,omitempty" xml:"ConnectUrl,omitempty"`
 	// The instance ID.
 	//
@@ -625,7 +621,7 @@ func (s *CreateApsDatasoureRequestPolarDBMysqlInfo) Validate() error {
 }
 
 type CreateApsDatasoureRequestPolarDBXInfo struct {
-	// The OceanBase cluster ID.
+	// **[Deprecated]*	- The PolarDB-X instance ID. This parameter is not required.
 	//
 	// example:
 	//
@@ -655,11 +651,11 @@ func (s *CreateApsDatasoureRequestPolarDBXInfo) Validate() error {
 }
 
 type CreateApsDatasoureRequestRdsMysqlInfo struct {
-	// The endpoint of the read-only instance.
+	// The connection endpoint of the ApsaraDB RDS for MySQL read-only instance, in the format of jdbc:mysql://<hostname>:<port>. Replace the hostname and port in the example with actual values.
 	//
 	// example:
 	//
-	// ******
+	// jdbc:mysql://rds-mysql.example.com:3306
 	ConnectUrl *string `json:"ConnectUrl,omitempty" xml:"ConnectUrl,omitempty"`
 	// The instance ID.
 	//
@@ -776,7 +772,7 @@ type CreateApsDatasoureRequestSlsInfo struct {
 	//
 	// example:
 	//
-	// xxxx
+	// 1234567890123456
 	AcrossUid *string `json:"AcrossUid,omitempty" xml:"AcrossUid,omitempty"`
 	// The Simple Log Service (SLS) project.
 	//
@@ -790,7 +786,7 @@ type CreateApsDatasoureRequestSlsInfo struct {
 	//
 	// cn-beijing
 	SourceRegionId *string `json:"SourceRegionId,omitempty" xml:"SourceRegionId,omitempty"`
-	// The Simple Log Service (SLS) Logstore.
+	// The SLS Logstore name.
 	//
 	// example:
 	//

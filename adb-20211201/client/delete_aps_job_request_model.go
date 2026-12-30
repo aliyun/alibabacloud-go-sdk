@@ -16,7 +16,7 @@ type iDeleteApsJobRequest interface {
 }
 
 type DeleteApsJobRequest struct {
-	// The job ID.
+	// The task ID.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type DeleteApsJobRequest struct {
 	ApsJobId *string `json:"ApsJobId,omitempty" xml:"ApsJobId,omitempty"`
 	// The region ID.
 	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID.
 	//
 	// This parameter is required.
 	//

@@ -74,13 +74,13 @@ type RemoveKnowledgeUploadUserResponseBodyData struct {
 	//
 	// Successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The number of successfully deleted users.
+	// The number of users that were successfully removed.
 	//
 	// example:
 	//
 	// 1
 	Removed *int32 `json:"Removed,omitempty" xml:"Removed,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
 	// - **true**: Successful.
 	//

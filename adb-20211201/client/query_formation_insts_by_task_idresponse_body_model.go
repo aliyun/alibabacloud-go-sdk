@@ -268,7 +268,7 @@ type QueryFormationInstsByTaskIDResponseBodyData struct {
 	//
 	// example:
 	//
-	// Update\\"\\"
+	// Update\"\"
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
 }
 

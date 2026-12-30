@@ -34,15 +34,15 @@ type DescribeSqlPatternCompareReportsRequest struct {
 	//
 	// am-2ze1234567890****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The number of rows per page for token-based pagination. Valid values: 1 to 100.
+	// The number of entries per page for token pagination. Valid values: 1 to 100.
 	//
 	// Default value: 50.
 	//
-	// > - When you use `NextToken` for pagination, keep this parameter unchanged.
+	// > - When you use NextToken to turn pages, this parameter must remain unchanged.
 	//
-	// > - This parameter does not take effect when you use `PageNumber` and `PageSize` for pagination.
+	// > - When you use PageNumber and PageSize for pagination, this parameter does not take effect.
 	//
-	// > - We recommend that you use `PageNumber` and `PageSize` for pagination.
+	// > - Use PageNumber and PageSize for pagination.
 	//
 	// example:
 	//
@@ -50,33 +50,33 @@ type DescribeSqlPatternCompareReportsRequest struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The token for the next page.
 	//
-	// > - Do not specify this parameter for the first query. For subsequent queries, pass in the `NextToken` value returned by the previous query.
+	// > - Do not specify this parameter for the first query. For subsequent queries, pass the NextToken value returned in the previous response.
 	//
-	// > - Do not use this parameter together with `PageNumber` or `PageSize`.
+	// > - Do not use this parameter together with PageNumber or PageSize.
 	//
-	// > - Use `PageNumber` and `PageSize` for pagination.
+	// > - Use PageNumber and PageSize for pagination.
 	//
 	// example:
 	//
 	// djE6Mjo1MA
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// Sorts the query results by a specified field. The value is a JSON array string, for example, `[{"Field":"CreatedAt","Type":"Desc"}]`. The array can contain only one object. Fields:
+	// Sorts the query results by a specified field. The value is a JSON array string, such as `[{"Field":"CreatedAt","Type":"Desc"}]`. The array can contain only one object. Parameters:
 	//
-	// - `Field`: the field by which to sort. Valid values:
+	// - Field: the field by which to sort. Valid values:
 	//
-	//     - `CreatedAt`: the time when the report was created.
+	//     - CreatedAt: the time when the report was created.
 	//
-	//     - `StartTime`: the start time of time range 1.
+	//     - StartTime: the start time of Time 1.
 	//
-	//     - `CompareStartTime`: the start time of time range 2.
+	//     - CompareStartTime: the start time of Time 2.
 	//
-	// - `Type`: the sort order. This value is case-insensitive. Valid values:
+	// - Type: the sort order. The value is not case-sensitive. Valid values:
 	//
-	//     - `Asc`: ascending order.
+	//     - Asc: ascending order.
 	//
-	//     - `Desc`: descending order.
+	//     - Desc: descending order.
 	//
-	// > If you do not specify this parameter, the results are sorted by `CreatedAt` in descending order by default.
+	// > If you do not specify this parameter, the results are sorted in descending order of the CreatedAt field by default.
 	//
 	// example:
 	//
@@ -86,17 +86,17 @@ type DescribeSqlPatternCompareReportsRequest struct {
 	//
 	// Default value: 1.
 	//
-	// > Use this parameter together with `PageSize`. If you specify this parameter, `NextToken` must be empty.
+	// > This parameter is used together with PageSize. When you specify this parameter, NextToken must be empty.
 	//
 	// example:
 	//
 	// 2
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of rows per page. Valid values: 1 to 100.
+	// The number of entries per page. Valid values: 1 to 100.
 	//
 	// Default value: 50.
 	//
-	// > Use this parameter together with `PageNumber`. If you specify this parameter, `NextToken` must be empty.
+	// > This parameter is used together with PageNumber. When you specify this parameter, NextToken must be empty.
 	//
 	// example:
 	//

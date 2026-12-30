@@ -170,7 +170,7 @@ type DescribeSparkSQLDiagnosisListResponseBodySQLDiagnosisList struct {
 	//
 	// example:
 	//
-	// select 	- from device where name = \\"105506012112790031\\"
+	// select 	- from device where name = \"105506012112790031\"
 	SQL *string `json:"SQL,omitempty" xml:"SQL,omitempty"`
 	// The number of scanned rows.
 	//

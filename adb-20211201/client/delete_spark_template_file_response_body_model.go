@@ -64,9 +64,9 @@ func (s *DeleteSparkTemplateFileResponseBody) Validate() error {
 type DeleteSparkTemplateFileResponseBodyData struct {
 	// Indicates whether the template file is deleted. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The deletion succeeded.
 	//
-	// 	- **false**
+	// - **false**: The deletion failed.
 	//
 	// example:
 	//

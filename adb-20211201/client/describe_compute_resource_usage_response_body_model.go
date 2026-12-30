@@ -18,13 +18,13 @@ type iDescribeComputeResourceUsageResponseBody interface {
 }
 
 type DescribeComputeResourceUsageResponseBody struct {
-	// The HTTP status code.
+	// The status code or POP error code.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The queried resource usage.
+	// The returned data.
 	Data *DescribeComputeResourceUsageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -79,7 +79,7 @@ func (s *DescribeComputeResourceUsageResponseBody) Validate() error {
 }
 
 type DescribeComputeResourceUsageResponseBodyData struct {
-	// The AnalyticDB compute unit (ACU) usage of the cluster.
+	// The ACU resource usage of the cluster.
 	AcuInfo []*DescribeComputeResourceUsageResponseBodyDataAcuInfo `json:"AcuInfo,omitempty" xml:"AcuInfo,omitempty" type:"Repeated"`
 	// The cluster ID.
 	//
@@ -87,7 +87,7 @@ type DescribeComputeResourceUsageResponseBodyData struct {
 	//
 	// amv-clusterxxx
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The end time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ	- format. The time is displayed in UTC.
+	// The end time of the query. Format: <i>yyyy-MM-ddTHH:mmZ</i>.
 	//
 	// example:
 	//
@@ -105,7 +105,7 @@ type DescribeComputeResourceUsageResponseBodyData struct {
 	//
 	// interative
 	ResourceGroupType *string `json:"ResourceGroupType,omitempty" xml:"ResourceGroupType,omitempty"`
-	// The start time of the query. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The start time of the query. Format: yyyy-MM-ddTHH:mmZ.
 	//
 	// example:
 	//
@@ -189,19 +189,19 @@ func (s *DescribeComputeResourceUsageResponseBodyData) Validate() error {
 }
 
 type DescribeComputeResourceUsageResponseBodyDataAcuInfo struct {
-	// The resource usage metric. Valid values:
+	// The status of the corresponding metric value. Valid values:
 	//
-	// 	- `TotalAcuNumber`: the total number of ACUs.
+	// - `TotalAcuNumber`: The total number of ACU resources.
 	//
-	// 	- `ReservedAcuNumber`: the number of ACUs for the reserved resources.
+	// - `ReservedAcuNumber`: The number of reserved ACU resources.
 	//
-	// 	- `ReservedAcuUsageNumber`: the number of ACUs for the reserved resources that are used.
+	// - `ReservedAcuUsageNumber`: The number of used reserved ACU resources.
 	//
 	// example:
 	//
 	// TotalAcuNumber
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The values of the metric at specific points in time.
+	// The list of values for the corresponding metric at each time point.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 

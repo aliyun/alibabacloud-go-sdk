@@ -24,7 +24,7 @@ type iCreateOssSubDirectoryResponseBody interface {
 type CreateOssSubDirectoryResponseBody struct {
 	// The returned data.
 	Data *CreateOssSubDirectoryResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The HTTP status code returned. A value of 200 indicates that the request was successful.
+	// The HTTP status code returned for the request. A status code of 200 indicates that the request was sent successfully.
 	//
 	// example:
 	//
@@ -32,9 +32,9 @@ type CreateOssSubDirectoryResponseBody struct {
 	HttpStatusCode *int64 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
 	// The additional information about the call result. Valid values:
 	//
-	// - If the request was successful, **Success*	- is returned.
+	// - **Success**: The request is successful.
 	//
-	// - If the request failed, a specific error code is returned.
+	// - Specific error code: Returned when an exception occurs.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type CreateOssSubDirectoryResponseBody struct {
 	//
 	// 3A0DE2E0-A37B-5EE4-9136-C4C473714802
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: The call is successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//
@@ -121,13 +121,13 @@ func (s *CreateOssSubDirectoryResponseBody) Validate() error {
 }
 
 type CreateOssSubDirectoryResponseBodyData struct {
-	// The client CRC check value.
+	// The client CRC checksum.
 	//
 	// example:
 	//
 	// 1
 	ClientCRC *int64 `json:"ClientCRC,omitempty" xml:"ClientCRC,omitempty"`
-	// The ETag of the OSS path.
+	// The tag of the OSS path.
 	//
 	// example:
 	//

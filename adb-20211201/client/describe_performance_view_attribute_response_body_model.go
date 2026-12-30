@@ -80,7 +80,7 @@ type DescribePerformanceViewAttributeResponseBody struct {
 	//
 	// E031AABF-BD56-5966-A063-4283EF18DB45
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The details of the monitoring view.
+	// The monitoring view details.
 	ViewDetail *DescribePerformanceViewAttributeResponseBodyViewDetail `json:"ViewDetail,omitempty" xml:"ViewDetail,omitempty" type:"Struct"`
 	// The name of the monitoring view.
 	//
@@ -298,6 +298,13 @@ func (s *DescribePerformanceViewAttributeResponseBodyViewDetailCategories) Valid
 }
 
 type DescribePerformanceViewAttributeResponseBodyViewDetailCategoriesKeys struct {
+	// The multi-cluster automatic scaling (AutoMC) status of the resource groups to which the monitoring metrics apply.
+	//
+	// - `true`: matches resource groups with AutoMC enabled.
+	//
+	// - `false`: matches resource groups with AutoMC disabled.
+	//
+	// If this field is not returned, the metrics are not filtered by AutoMC status. The chart for this metric is displayed only when `Selected` is `true` and all configured filter conditions are met.
 	EnableAutoMc *bool `json:"EnableAutoMc,omitempty" xml:"EnableAutoMc,omitempty"`
 	// The list of applicable cluster engines.
 	Engine []*string `json:"Engine,omitempty" xml:"Engine,omitempty" type:"Repeated"`

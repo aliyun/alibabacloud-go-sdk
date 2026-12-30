@@ -20,19 +20,19 @@ type iCancelSqlPatternCompareReportResponseBody interface {
 }
 
 type CancelSqlPatternCompareReportResponseBody struct {
-	// The time when the report was first canceled. The time is in UTC in the yyyy-MM-ddTHH:mmZ format.
+	// The time of the first cancellation. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2026-09-08T01:06Z
 	CancelTime *string `json:"CancelTime,omitempty" xml:"CancelTime,omitempty"`
-	// Indicates whether the report is canceled. The value true is returned when the report is successfully canceled or canceled again.
+	// Indicates whether the report is canceled. Returns true upon successful or repeated cancellation.
 	//
 	// example:
 	//
 	// true
 	Canceled *bool `json:"Canceled,omitempty" xml:"Canceled,omitempty"`
-	// The SQL Pattern comparison report ID.
+	// The ID of the SQL pattern comparison report.
 	//
 	// example:
 	//

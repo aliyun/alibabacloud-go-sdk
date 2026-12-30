@@ -190,7 +190,7 @@ type QueryFormationTasksByTypeResponseBodyData struct {
 	//
 	// example:
 	//
-	// {\\"cron\\":\\"\\",\\"type\\":\\"run_on_demand\\"}
+	// {\"cron\":\"\",\"type\":\"run_on_demand\"}
 	SyncTime *string `json:"SyncTime,omitempty" xml:"SyncTime,omitempty"`
 	// The task ID.
 	//

@@ -72,7 +72,7 @@ type CreateAccountRequest struct {
 	AccountPassword *string `json:"AccountPassword,omitempty" xml:"AccountPassword,omitempty"`
 	// The type of the account. Valid values:
 	//
-	// - **Normal**: standard account.
+	// - **Normal**: regular account.
 	//
 	// - **Super**: privileged account.
 	//
@@ -112,7 +112,7 @@ type CreateAccountRequest struct {
 	PromqlSelectNodePercentage *float64 `json:"PromqlSelectNodePercentage,omitempty" xml:"PromqlSelectNodePercentage,omitempty"`
 	// The list of PromQL query permissions.
 	PromqlSelectPrivileges []*string `json:"PromqlSelectPrivileges,omitempty" xml:"PromqlSelectPrivileges,omitempty" type:"Repeated"`
-	// The IDs of the Alibaba Cloud Resource Access Management (RAM) users to bind. Currently, only one RAM user can be bound.
+	// The list of IDs of the Alibaba Cloud Resource Access Management (RAM) users to be bound. Currently, only one RAM user can be bound.
 	RamUserList []*string `json:"RamUserList,omitempty" xml:"RamUserList,omitempty" type:"Repeated"`
 	// The name of the resource group.
 	//

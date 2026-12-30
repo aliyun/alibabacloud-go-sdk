@@ -28,7 +28,7 @@ type iDescribeElasticPlanJobsRequest interface {
 type DescribeElasticPlanJobsRequest struct {
 	// The cluster ID.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -36,13 +36,11 @@ type DescribeElasticPlanJobsRequest struct {
 	//
 	// amv-wz9509beptiz****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The name of the scaling plan.
+	// The name of the elastic plan.
 	//
-	// >
+	// > - If you do not specify the elastic plan name, all elastic plans are queried.
 	//
-	// 	- If you do not specify this parameter, all scaling plans of the cluster are queried.
-	//
-	// 	- You can call the [DescribeElasticPlans](https://help.aliyun.com/document_detail/601334.html) operation to query the names of scaling plans.
+	// - You can call the [DescribeElasticPlans](https://help.aliyun.com/document_detail/601334.html) operation to view the elastic plan names of the cluster.
 	//
 	// example:
 	//
@@ -66,31 +64,29 @@ type DescribeElasticPlanJobsRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The name of the resource group.
 	//
-	// >
+	// > - If you do not specify this parameter, elastic plans of all resource groups are queried, including the Interactive resource group type and the storage acceleration service (EIU).
 	//
-	// 	- If you do not specify this parameter, the scaling plans of all resource groups are queried, including the interactive resource group and elastic I/O unit (EIU) types.
-	//
-	// 	- You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to query the resource group name for a cluster.
+	// - You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to view the resource group names of the cluster.
 	//
 	// example:
 	//
 	// test
 	ResourceGroupName *string `json:"ResourceGroupName,omitempty" xml:"ResourceGroupName,omitempty"`
-	// The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The start time. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2022-01-01T12:01:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The state of the scaling plan job. Valid values:
+	// The job status. Valid values:
 	//
-	// 	- RUNNING
+	// - RUNNING: The job is running.
 	//
-	// 	- SUCCESSFUL
+	// - SUCCESSFUL: The job succeeded.
 	//
-	// 	- FAILED
+	// - FAILED: The job failed.
 	//
-	// >  If you do not specify this parameter, the scaling plans in all states are queried.
+	// > If you do not specify this parameter, elastic plans in all statuses are queried.
 	//
 	// example:
 	//

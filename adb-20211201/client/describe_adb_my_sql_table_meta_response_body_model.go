@@ -154,7 +154,7 @@ type DescribeAdbMySqlTableMetaResponseBodyTableMeta struct {
 	//
 	// example:
 	//
-	// DATE_FORMAT(login_time, \\"%Y%m%d\\")
+	// DATE_FORMAT(login_time, \"%Y%m%d\")
 	PartitionColumn *string `json:"PartitionColumn,omitempty" xml:"PartitionColumn,omitempty"`
 	// The partition type.
 	//

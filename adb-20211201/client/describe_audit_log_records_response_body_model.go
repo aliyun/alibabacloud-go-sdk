@@ -24,9 +24,9 @@ type iDescribeAuditLogRecordsResponseBody interface {
 }
 
 type DescribeAuditLogRecordsResponseBody struct {
-	// <props="china">The cluster ID of an Enterprise Edition, Basic Edition, or Lakehouse Edition cluster.
+	// <props="china">The ID of the cluster. The cluster is of Enterprise Edition, Basic Edition, or Data Lakehouse Edition.
 	//
-	// <props="intl">The cluster ID of a Lakehouse Edition cluster.
+	// <props="intl">The ID of the Data Lakehouse Edition cluster.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type DescribeAuditLogRecordsResponseBody struct {
 	//
 	// 8A564B7F-8C00-43C0-8EC5-919FBB70573
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -142,19 +142,35 @@ type DescribeAuditLogRecordsResponseBodyItems struct {
 	//
 	// 14356****
 	ConnId *string `json:"ConnId,omitempty" xml:"ConnId,omitempty"`
-	// The name of the database on which the target SQL statement is executed.
+	// The name of the database in which the target SQL statement is executed.
 	//
 	// example:
 	//
 	// adb_demo
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// The start time of the target SQL statement execution. The time is displayed in local time and in the yyyy-MM-dd HH:mm:ss format.
+	// - For Serverless SQL execution, this field is returned and indicates the error code if an exception occurs.
+	//
+	// - For data warehouse instance SQL execution, this field is not returned if an exception occurs.
+	//
+	// example:
+	//
+	// XX_ERROR
+	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// - For Serverless SQL execution, this field is returned and indicates the error message if an exception occurs.
+	//
+	// - For data warehouse instance SQL execution, this field is not returned if an exception occurs.
+	//
+	// example:
+	//
+	// line 1:8: Column \"xxx\" cannot be resolved. Did you mean \"xxx\" or \"xxxx\"?
+	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
+	// The start time when the target SQL statement is executed. The time is displayed in the local time zone and in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2022-08-12 10:10:00
 	ExecuteTime *string `json:"ExecuteTime,omitempty" xml:"ExecuteTime,omitempty"`
-	// The start time of the target SQL statement execution, represented as a millisecond timestamp.
+	// The start time when the target SQL statement is executed. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -193,23 +209,23 @@ type DescribeAuditLogRecordsResponseBodyItems struct {
 	//
 	// SELECT
 	SQLType *string `json:"SQLType,omitempty" xml:"SQLType,omitempty"`
-	// Indicates whether the target SQL statement is executed successfully. Valid values:
+	// Indicates whether the target SQL statement is successfully executed. Valid values:
 	//
-	// - **true**: The SQL statement is executed successfully.
+	// - **true**: The execution is successful.
 	//
-	// - **false**: The SQL statement fails to be executed.
+	// - **false**: The execution fails.
 	//
 	// example:
 	//
 	// true
 	Succeed *string `json:"Succeed,omitempty" xml:"Succeed,omitempty"`
-	// The execution duration of the target SQL statement. Unit: milliseconds (ms).
+	// The execution duration of the target SQL statement. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 216
 	TotalTime *string `json:"TotalTime,omitempty" xml:"TotalTime,omitempty"`
-	// The username that executes the target SQL statement.
+	// The username of the user who executes the target SQL statement.
 	//
 	// example:
 	//
@@ -231,6 +247,14 @@ func (s *DescribeAuditLogRecordsResponseBodyItems) GetConnId() *string {
 
 func (s *DescribeAuditLogRecordsResponseBodyItems) GetDBName() *string {
 	return s.DBName
+}
+
+func (s *DescribeAuditLogRecordsResponseBodyItems) GetErrorCode() *string {
+	return s.ErrorCode
+}
+
+func (s *DescribeAuditLogRecordsResponseBodyItems) GetErrorMessage() *string {
+	return s.ErrorMessage
 }
 
 func (s *DescribeAuditLogRecordsResponseBodyItems) GetExecuteTime() *string {
@@ -280,6 +304,16 @@ func (s *DescribeAuditLogRecordsResponseBodyItems) SetConnId(v string) *Describe
 
 func (s *DescribeAuditLogRecordsResponseBodyItems) SetDBName(v string) *DescribeAuditLogRecordsResponseBodyItems {
 	s.DBName = &v
+	return s
+}
+
+func (s *DescribeAuditLogRecordsResponseBodyItems) SetErrorCode(v string) *DescribeAuditLogRecordsResponseBodyItems {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *DescribeAuditLogRecordsResponseBodyItems) SetErrorMessage(v string) *DescribeAuditLogRecordsResponseBodyItems {
+	s.ErrorMessage = &v
 	return s
 }
 

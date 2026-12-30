@@ -22,7 +22,7 @@ type iCreateLakeStorageShrinkRequest interface {
 }
 
 type CreateLakeStorageShrinkRequest struct {
-	// The client token that is used to ensure request idempotence. If you use the same token for requests with different parameters, the IdempotentParameterMismatch error is returned.
+	// The client token for idempotency. If the same token is used for requests with different parameters, the IdempotentParameterMismatch error is returned.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type CreateLakeStorageShrinkRequest struct {
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// When you create a lake storage, permissions are automatically granted to the Resource Access Management (RAM) users and the primary account used for the operation. You can increase additional authorizations for the primary account here.
+	// When you create a lake storage, permissions are automatically granted to the Resource Access Management (RAM) users and the Alibaba Cloud account that perform the operation. You can use this parameter to increase additional authorizations for the Alibaba Cloud account.
 	//
 	// example:
 	//

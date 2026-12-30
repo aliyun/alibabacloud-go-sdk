@@ -68,7 +68,7 @@ type DescribeTablePartitionDiagnoseRequest struct {
 	//
 	// example:
 	//
-	// [{\\"Field\\":\\"TotalSize\\",\\"Type\\":\\"Desc\\"}]
+	// [{\"Field\":\"TotalSize\",\"Type\":\"Desc\"}]
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
 	// The page number.
 	//

@@ -20,25 +20,25 @@ type iAdb4MysqlSparkDiagnosisInfo interface {
 }
 
 type Adb4MysqlSparkDiagnosisInfo struct {
-	// The diagnostic code.
+	// The diagnosis code.
 	//
 	// example:
 	//
 	// task_long_tail
 	DiagnosisCode *string `json:"DiagnosisCode,omitempty" xml:"DiagnosisCode,omitempty"`
-	// The diagnostic cause.
+	// The diagnosis cause.
 	//
 	// example:
 	//
-	// 查询执行耗时较长。
+	// The query execution takes a long time
 	DiagnosisCodeLabel *string `json:"DiagnosisCodeLabel,omitempty" xml:"DiagnosisCodeLabel,omitempty"`
-	// The diagnostic suggestion.
+	// The diagnosis suggestion.
 	//
 	// example:
 	//
-	// 检查查询执行计划并优化 SQL。
+	// Check the query execution plan and optimize the SQL
 	DiagnosisMsg *string `json:"DiagnosisMsg,omitempty" xml:"DiagnosisMsg,omitempty"`
-	// The diagnostic information type.
+	// The diagnosis information type.
 	//
 	// example:
 	//

@@ -74,11 +74,11 @@ type DeleteKnowledgeFileResponseBodyData struct {
 	//
 	// Successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Specifies whether the request is successful. Valid values:
 	//
-	// - **true**: The request is successful.
+	// - **true**: Successful.
 	//
-	// - **false**: The request fails.
+	// - **false**: Failed.
 	//
 	// example:
 	//

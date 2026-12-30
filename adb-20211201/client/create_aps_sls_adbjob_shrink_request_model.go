@@ -88,11 +88,11 @@ type CreateApsSlsADBJobShrinkRequest struct {
 	//
 	// 123456
 	AcrossUid *string `json:"AcrossUid,omitempty" xml:"AcrossUid,omitempty"`
-	// The advanced configuration.
+	// The advanced configurations.
 	//
 	// example:
 	//
-	// -
+	// test.adv.config=value
 	AdvancedConfig *string `json:"AdvancedConfig,omitempty" xml:"AdvancedConfig,omitempty"`
 	// The column information.
 	//
@@ -138,7 +138,7 @@ type CreateApsSlsADBJobShrinkRequest struct {
 	//
 	// STOP
 	DirtyDataProcessPattern *string `json:"DirtyDataProcessPattern,omitempty" xml:"DirtyDataProcessPattern,omitempty"`
-	// Specifies whether exactly-once semantics is enabled.
+	// Specifies whether exactly-once consistency is enabled.
 	//
 	// example:
 	//
@@ -150,11 +150,11 @@ type CreateApsSlsADBJobShrinkRequest struct {
 	//
 	// 16
 	FullComputeUnit *string `json:"FullComputeUnit,omitempty" xml:"FullComputeUnit,omitempty"`
-	// The Hudi advanced configuration.
+	// The Hudi advanced configurations.
 	//
 	// example:
 	//
-	// -
+	// hoodie.keep.min.commits=20
 	HudiAdvancedConfig *string `json:"HudiAdvancedConfig,omitempty" xml:"HudiAdvancedConfig,omitempty"`
 	// The incremental ACUs.
 	//
@@ -174,7 +174,7 @@ type CreateApsSlsADBJobShrinkRequest struct {
 	//
 	// 20000
 	MaxOffsetsPerTrigger *int64 `json:"MaxOffsetsPerTrigger,omitempty" xml:"MaxOffsetsPerTrigger,omitempty"`
-	// The OSS location.
+	// The OSS endpoint.
 	//
 	// example:
 	//
@@ -184,7 +184,7 @@ type CreateApsSlsADBJobShrinkRequest struct {
 	//
 	// example:
 	//
-	// -
+	// HUDI
 	OutputFormat *string `json:"OutputFormat,omitempty" xml:"OutputFormat,omitempty"`
 	// The partition information.
 	//
@@ -204,7 +204,7 @@ type CreateApsSlsADBJobShrinkRequest struct {
 	//
 	// example:
 	//
-	// -
+	// {"Strategy":"uuid"}
 	PrimaryKeyDefinition *string `json:"PrimaryKeyDefinition,omitempty" xml:"PrimaryKeyDefinition,omitempty"`
 	// The project name.
 	//
@@ -240,7 +240,7 @@ type CreateApsSlsADBJobShrinkRequest struct {
 	//
 	// test
 	StartingOffsets *string `json:"StartingOffsets,omitempty" xml:"StartingOffsets,omitempty"`
-	// The SLS store.
+	// The SLS Logstore name.
 	//
 	// example:
 	//
@@ -254,7 +254,7 @@ type CreateApsSlsADBJobShrinkRequest struct {
 	//
 	// test
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The destination generation rule.
+	// **[Deprecated]*	- The destination generation rule. The backend no longer uses this parameter. The system processes it based on default rules. You do not need to pass this parameter.
 	//
 	// example:
 	//

@@ -34,7 +34,7 @@ type AddKnowledgeFileRequest struct {
 	//
 	// am-bp19aaaaaa****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The file location. Only OSS paths are supported.
+	// The file location. Currently, only OSS paths are supported.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type AddKnowledgeFileRequest struct {
 	//
 	// pdf
 	FileType *string `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// Specifies whether the object is a directory.
+	// Specifies whether it is a directory.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type AddKnowledgeFileRequest struct {
 	//
 	// {"type":"game"}
 	Tags *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// The user who uploads the file to the knowledge base.
+	// The user who uploaded the knowledge base.
 	//
 	// example:
 	//

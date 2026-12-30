@@ -34,7 +34,7 @@ type DeleteApsWebhookRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the webhook to be deleted.
+	// The ID of the webhook to delete.
 	//
 	// This parameter is required.
 	//

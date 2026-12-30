@@ -36,13 +36,13 @@ type CreateLakeStorageResponseBody struct {
 	//
 	// true
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The HTTP status code returned. 200 indicates that the request was successful.
+	// The HTTP status code returned. A status code of 200 indicates that the request was sent successfully.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The explicit job ID returned if the creation operation is asynchronous.
+	// The job ID returned if the creation operation is implemented asynchronously.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iConfigureResultExportRequest interface {
 type ConfigureResultExportRequest struct {
 	// The cluster ID.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the cluster IDs of all AnalyticDB for MySQL clusters in the destination region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL clusters in the specified region.
 	//
 	// This parameter is required.
 	//
@@ -34,15 +34,15 @@ type ConfigureResultExportRequest struct {
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
 	// The export type. Valid values:
 	//
-	// - SLS: Exports data to SLS.
+	// - SLS: Exports data to Simple Log Service (SLS).
 	//
-	// - OSS: Exports data to OSS.
+	// - OSS: Exports data to Object Storage Service (OSS).
 	//
 	// example:
 	//
 	// SLS
 	ExportType *string `json:"ExportType,omitempty" xml:"ExportType,omitempty"`
-	// The OSS configuration information when the export destination is OSS.
+	// The OSS configuration information when the export type is OSS.
 	OssInfo *ConfigureResultExportRequestOssInfo `json:"OssInfo,omitempty" xml:"OssInfo,omitempty" type:"Struct"`
 	// The region ID.
 	//
@@ -52,7 +52,7 @@ type ConfigureResultExportRequest struct {
 	//
 	// cn-shenzhen
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The SLS configuration information when the export destination is SLS.
+	// The SLS configuration information when the export type is SLS.
 	SlsInfo *ConfigureResultExportRequestSlsInfo `json:"SlsInfo,omitempty" xml:"SlsInfo,omitempty" type:"Struct"`
 }
 
@@ -136,7 +136,7 @@ type ConfigureResultExportRequestOssInfo struct {
 	//
 	// aps
 	ResourceGroup *string `json:"ResourceGroup,omitempty" xml:"ResourceGroup,omitempty"`
-	// The expiration time of the OSS file. Unit: days. The minimum value is 1 day and the maximum value is 30 days. An error is returned if the value is out of range.
+	// The expiration time of the OSS file. Unit: days. Valid values: 1 to 30. An error is returned if the value is out of range.
 	//
 	// example:
 	//
@@ -184,7 +184,7 @@ func (s *ConfigureResultExportRequestOssInfo) Validate() error {
 }
 
 type ConfigureResultExportRequestSlsInfo struct {
-	// The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after expiration. The minimum value is 1 day and the maximum value is 30 days. An error is returned if the value is out of range.
+	// The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after it expires. Valid values: 1 to 30. An error is returned if the value is out of range.
 	//
 	// example:
 	//

@@ -62,25 +62,25 @@ func (s *RemoveKnowledgeTagsResponseBody) Validate() error {
 }
 
 type RemoveKnowledgeTagsResponseBodyData struct {
-	// The knowledge base file location.
+	// The location of the knowledge base file.
 	//
 	// example:
 	//
 	// oss://bucket/doc.pdf
 	FileLocation *string `json:"FileLocation,omitempty" xml:"FileLocation,omitempty"`
-	// The API message.
+	// The message returned by the API.
 	//
 	// example:
 	//
 	// Successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The number of tags successfully deleted.
+	// The number of tags that were successfully deleted.
 	//
 	// example:
 	//
 	// 1
 	Removed *int32 `json:"Removed,omitempty" xml:"Removed,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
 	// - **true**: Successful.
 	//

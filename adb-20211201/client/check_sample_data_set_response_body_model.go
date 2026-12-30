@@ -24,7 +24,7 @@ type CheckSampleDataSetResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status of the built-in dataset. Valid values:
 	//
-	// - **SUCCEED**: Loaded successfully.
+	// - **SUCCEED**: Loaded.
 	//
 	// - **INIT**: Loading.
 	//

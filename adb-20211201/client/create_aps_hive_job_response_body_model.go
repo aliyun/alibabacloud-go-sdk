@@ -24,7 +24,7 @@ type iCreateApsHiveJobResponseBody interface {
 }
 
 type CreateApsHiveJobResponseBody struct {
-	// The API status code or POP error code.
+	// The operation status code or POP error code.
 	//
 	// example:
 	//
@@ -34,25 +34,25 @@ type CreateApsHiveJobResponseBody struct {
 	//
 	// example:
 	//
-	// -
+	// 1
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The HTTP status code. A value of 200 indicates that the request was successful.
+	// The HTTP status code returned for the request. A status code of 200 indicates that the request was successful.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *string `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The additional information about the result. Valid values:
+	// The additional information about the call result. Valid values:
 	//
-	// - If the request was successful, **Success*	- is returned.
+	// - If the request is successful, Success is returned.
 	//
-	// - If the request failed, the specific error code is returned.
+	// - If an exception occurs, a specific error code is returned.
 	//
 	// example:
 	//
 	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

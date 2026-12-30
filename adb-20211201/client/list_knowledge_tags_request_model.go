@@ -18,7 +18,7 @@ type iListKnowledgeTagsRequest interface {
 }
 
 type ListKnowledgeTagsRequest struct {
-	// The ADB instance ID.
+	// The ID of the ADB instance.
 	//
 	// This parameter is required.
 	//
@@ -26,13 +26,13 @@ type ListKnowledgeTagsRequest struct {
 	//
 	// am-bp19aaaaaa****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The file ID.
+	// The ID of the file.
 	//
 	// example:
 	//
 	// 2112314
 	FileId *string `json:"FileId,omitempty" xml:"FileId,omitempty"`
-	// The location of the knowledge base document.
+	// The address of the knowledge base document.
 	//
 	// example:
 	//

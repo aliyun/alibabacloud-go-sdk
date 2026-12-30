@@ -24,7 +24,7 @@ type iCreateApsWebhookResponseBody interface {
 }
 
 type CreateApsWebhookResponseBody struct {
-	// The response code.
+	// The return code.
 	//
 	// example:
 	//

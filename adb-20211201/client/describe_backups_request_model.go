@@ -44,7 +44,7 @@ type DescribeBackupsRequest struct {
 	//
 	// <props="intl">The ID of the Data Lakehouse Edition cluster.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/454250.html) operation to query the IDs of all clusters in the specified region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/454250.html) operation to query the IDs of all clusters in the target region.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type DescribeBackupsRequest struct {
 	//
 	// am-bp18934i73vb5****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The end time of the query. The end time must be later than the start time. Specify the time in the yyyy-MM-ddTHH:mmZ format.
+	// The end time of the query. The end time must be later than the start time. Format: yyyy-MM-ddTHH:mmZ.
 	//
 	// This parameter is required.
 	//
@@ -90,7 +90,7 @@ type DescribeBackupsRequest struct {
 	Remote               *bool   `json:"Remote,omitempty" xml:"Remote,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The start time of the query. Specify the time in the yyyy-MM-ddTHH:mmZ format.
+	// The start time of the query. Format: yyyy-MM-ddTHH:mmZ.
 	//
 	// This parameter is required.
 	//

@@ -50,7 +50,7 @@ type CreateApsDatasoureShrinkRequest struct {
 	//
 	// example:
 	//
-	// -
+	// {"WorkspaceURL":"https://workspace.example.com"}
 	DatabricksInfoShrink *string `json:"DatabricksInfo,omitempty" xml:"DatabricksInfo,omitempty"`
 	// The data source description.
 	//
@@ -98,11 +98,7 @@ type CreateApsDatasoureShrinkRequest struct {
 	//
 	// {"RegionId":"cn-shanghai"}
 	PolarDBMysqlInfoShrink *string `json:"PolarDBMysqlInfo,omitempty" xml:"PolarDBMysqlInfo,omitempty"`
-	// The PolarDB-X data source information.
-	//
-	// example:
-	//
-	// -
+	// **[Deprecated]*	- The PolarDB-X data source information. This parameter is not required.
 	PolarDBXInfoShrink *string `json:"PolarDBXInfo,omitempty" xml:"PolarDBXInfo,omitempty"`
 	// The ApsaraDB RDS for MySQL data source information.
 	//

@@ -42,9 +42,9 @@ type DeleteAccountRequest struct {
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
 	// The database engine. Valid values:
 	//
-	// - **AnalyticDB*	- (default): AnalyticDB for MySQL.
+	// - **AnalyticDB*	- (default): the AnalyticDB for MySQL engine.
 	//
-	// - **Clickhouse**: wide table engine.
+	// - **Clickhouse**: the wide-table engine.
 	//
 	// example:
 	//

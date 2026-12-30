@@ -32,7 +32,7 @@ type ConfigureResultExportResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The configured result set export information.
 	Data *ConfigureResultExportResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The HTTP status code. A status code of 200 indicates that the request was successful.
+	// The HTTP status code returned. A status code of 200 indicates that the request was sent successfully.
 	//
 	// example:
 	//
@@ -140,17 +140,17 @@ func (s *ConfigureResultExportResponseBody) Validate() error {
 type ConfigureResultExportResponseBodyData struct {
 	// The export type. Valid values:
 	//
-	// - SLS: Exports data to SLS.
+	// - SLS: The export destination is SLS.
 	//
-	// - OSS: Exports data to OSS.
+	// - OSS: The export destination is OSS.
 	//
 	// example:
 	//
 	// SLS
 	ExportType *string `json:"ExportType,omitempty" xml:"ExportType,omitempty"`
-	// The OSS export information configured when the export destination is OSS.
+	// The configured OSS export information when the export type is OSS.
 	OssInfo *ConfigureResultExportResponseBodyDataOssInfo `json:"OssInfo,omitempty" xml:"OssInfo,omitempty" type:"Struct"`
-	// The SLS configuration information when the export destination is SLS.
+	// The SLS configuration information when the export type is SLS.
 	SlsInfo *ConfigureResultExportResponseBodyDataSlsInfo `json:"SlsInfo,omitempty" xml:"SlsInfo,omitempty" type:"Struct"`
 }
 
@@ -216,7 +216,7 @@ type ConfigureResultExportResponseBodyDataOssInfo struct {
 	//
 	// aps
 	ResourceGroup *string `json:"ResourceGroup,omitempty" xml:"ResourceGroup,omitempty"`
-	// The expiration time of the OSS file. Unit: days. The minimum value is 1 day and the maximum value is 30 days.
+	// The expiration time of the OSS file. Unit: days. Valid values: 1 to 30.
 	//
 	// example:
 	//
@@ -264,7 +264,7 @@ func (s *ConfigureResultExportResponseBodyDataOssInfo) Validate() error {
 }
 
 type ConfigureResultExportResponseBodyDataSlsInfo struct {
-	// The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after expiration. The minimum value is 1 day and the maximum value is 30 days.
+	// The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after it expires. Valid values: 1 to 30.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type iDescribeApsResourceGroupsResponseBody interface {
 }
 
 type DescribeApsResourceGroupsResponseBody struct {
-	// The information about the resource groups.
+	// The list of resource group information.
 	Data *DescribeApsResourceGroupsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -30,11 +30,11 @@ type DescribeApsResourceGroupsResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int64 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Additional information about the call. Valid values:
+	// The additional information about the call result. Valid values:
 	//
-	// - Success is returned if the request is successful.
+	// - Success: The request is successful.
 	//
-	// - An error code is returned if the request fails.
+	// - Specific error code: An exception occurred during the request.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type DescribeApsResourceGroupsResponseBody struct {
 	//
 	// 6FC370D7-1D4C-5A8E-805E-F73366382C66
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **True**
+	// - **True**: Successful.
 	//
-	// - **False**
+	// - **False**: Failed.
 	//
 	// example:
 	//
@@ -121,13 +121,13 @@ func (s *DescribeApsResourceGroupsResponseBody) Validate() error {
 }
 
 type DescribeApsResourceGroupsResponseBodyData struct {
-	// The resource groups.
+	// The list of resource groups.
 	ResourceGroups []*DescribeApsResourceGroupsResponseBodyDataResourceGroups `json:"ResourceGroups,omitempty" xml:"ResourceGroups,omitempty" type:"Repeated"`
-	// The step size of the resource group, in ACU.
+	// The step size of the resource group. Unit: ACU.
 	//
-	// - If GroupType is **Interactive**, the step size is 16 ACU.
+	// - When GroupType is **Interactive**, the step size is 16 ACU.
 	//
-	// - If GroupType is **Job**, the step size is 8 ACU.
+	// - When GroupType is **Job**, the step size is 8 ACU.
 	//
 	// example:
 	//
@@ -177,15 +177,15 @@ func (s *DescribeApsResourceGroupsResponseBodyData) Validate() error {
 type DescribeApsResourceGroupsResponseBodyDataResourceGroups struct {
 	// Indicates whether the resource group is available. Valid values:
 	//
-	// - **True**
+	// - **True**: Available.
 	//
-	// - **False**
+	// - **False**: Unavailable.
 	//
 	// example:
 	//
 	// True
 	Available *bool `json:"Available,omitempty" xml:"Available,omitempty"`
-	// The resource gradient values.
+	// The list of resource gradient values.
 	CuOptions []*int64 `json:"CuOptions,omitempty" xml:"CuOptions,omitempty" type:"Repeated"`
 	// The name of the resource group.
 	//
@@ -199,33 +199,33 @@ type DescribeApsResourceGroupsResponseBodyDataResourceGroups struct {
 	//
 	// - **Job**
 	//
-	// > For more information about resource groups in Data Lakehouse Edition, see [Resource groups](https://help.aliyun.com/document_detail/428610.html).
+	// > For more information about Data Lakehouse Edition resource groups, see [Resource group overview](https://help.aliyun.com/document_detail/428610.html).
 	//
 	// example:
 	//
 	// Job
 	GroupType *string `json:"GroupType,omitempty" xml:"GroupType,omitempty"`
-	// The remaining computing resources, in ACU.
+	// The remaining compute resource. Unit: ACU.
 	//
 	// example:
 	//
 	// 512
 	LeftComputeResource *int32 `json:"LeftComputeResource,omitempty" xml:"LeftComputeResource,omitempty"`
-	// The maximum reserved computing resources, in ACU.
+	// The maximum reserved compute resource. Unit: ACU.
 	//
-	// - If GroupType is **Interactive**, the maximum reserved computing resources are the current unallocated resources of the cluster, and the step size is 16 ACU.
+	// - When GroupType is **Interactive**, the maximum reserved compute resource is the current unallocated resource of the cluster, and the step size is 16 ACU.
 	//
-	// - If GroupType is **Job**, the maximum reserved computing resources are the current unallocated resources of the cluster, and the step size is 8 ACU.
+	// - When GroupType is **Job**, the maximum reserved compute resource is the current unallocated resource of the cluster, and the step size is 8 ACU.
 	//
 	// example:
 	//
 	// 512
 	MaxComputeResource *int32 `json:"MaxComputeResource,omitempty" xml:"MaxComputeResource,omitempty"`
-	// The minimum reserved computing resources, in ACU.
+	// The minimum reserved compute resource. Unit: ACU.
 	//
-	// - If GroupType is **Interactive**, the minimum reserved computing resources are 16 ACU.
+	// - When GroupType is **Interactive**, the minimum reserved compute resource is 16 ACU.
 	//
-	// - If GroupType is **Job**, the minimum reserved computing resources are 0 ACU.
+	// - When GroupType is **Job**, the minimum reserved compute resource is 0 ACU.
 	//
 	// example:
 	//

@@ -42,7 +42,7 @@ type DescribeViewJobsRequest struct {
 	//
 	// admin
 	FilterOwner *string `json:"FilterOwner,omitempty" xml:"FilterOwner,omitempty"`
-	// The name of the view.
+	// The view name.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type DescribeViewJobsRequest struct {
 	//
 	// - Desc
 	//
-	// Valid values for the field:
+	// Valid values for the sort field:
 	//
 	// - StartTime
 	//
@@ -76,7 +76,7 @@ type DescribeViewJobsRequest struct {
 	//
 	// example:
 	//
-	// {\\"Field\\":\\"StartTime\\",\\"Type\\":\\"Desc\\"}
+	// {\"Field\":\"StartTime\",\"Type\":\"Desc\"}
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
 	// The page number.
 	//
@@ -96,7 +96,7 @@ type DescribeViewJobsRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The name of the database.
+	// The database name.
 	//
 	// example:
 	//

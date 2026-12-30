@@ -62,7 +62,7 @@ type CreateMaterializedViewRecommendRequest struct {
 	//
 	// 3
 	MinRewriteQueryCount *int32 `json:"MinRewriteQueryCount,omitempty" xml:"MinRewriteQueryCount,omitempty"`
-	// The minimum number of patterns that can be accelerated.
+	// The minimum number of accelerable patterns.
 	//
 	// example:
 	//
@@ -78,13 +78,13 @@ type CreateMaterializedViewRecommendRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The scan time range. Unit: days. Default value: 3.
+	// The time range to scan, in days. Default value: 3.
 	//
 	// example:
 	//
 	// 3
 	ScanQueriesRange *int32 `json:"ScanQueriesRange,omitempty" xml:"ScanQueriesRange,omitempty"`
-	// Valid only when SchedulingPolicy is set to weekly. Valid values:
+	// The days of the week when the task is scheduled. This parameter takes effect only when SchedulingPolicy is set to weekly. Valid values:
 	//
 	// - Monday
 	//
@@ -100,17 +100,17 @@ type CreateMaterializedViewRecommendRequest struct {
 	//
 	// - Sunday
 	//
-	// Separate multiple days with commas.
+	// Separate multiple days with commas (,).
 	//
 	// example:
 	//
 	// Monday;Wednesday
 	SchedulingDay *string `json:"SchedulingDay,omitempty" xml:"SchedulingDay,omitempty"`
-	// The recommendation policy. Valid values:
+	// The scheduling policy. Valid values:
 	//
-	// daily: scheduled on a daily basis.
+	// - daily: Scheduled daily.
 	//
-	// weekly: scheduled on a weekly basis.
+	// - weekly: Scheduled weekly.
 	//
 	// This parameter is required.
 	//
@@ -124,7 +124,7 @@ type CreateMaterializedViewRecommendRequest struct {
 	//
 	// 2
 	SlowQueryThreshold *int32 `json:"SlowQueryThreshold,omitempty" xml:"SlowQueryThreshold,omitempty"`
-	// The execution time of the task. Format: HH:MM:SS.
+	// The execution time of the task. Specify the time in the HH:MM:SS format.
 	//
 	// This parameter is required.
 	//

@@ -42,7 +42,7 @@ type UpdateApsWebhookResponseBody struct {
 	//
 	// example:
 	//
-	// -
+	// []
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The HTTP status code.
 	//
