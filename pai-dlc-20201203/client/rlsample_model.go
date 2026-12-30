@@ -9,6 +9,8 @@ type iRLSample interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetGlobalStep(v string) *RLSample
+	GetGlobalStep() *string
 	SetLatestDetail(v string) *RLSample
 	GetLatestDetail() *string
 	SetLatestStage(v string) *RLSample
@@ -28,6 +30,12 @@ type iRLSample interface {
 }
 
 type RLSample struct {
+	// The global step to which the latest matched evaluation reward event belongs when GlobalStep or Task is specified. The value is returned as a decimal string. This field is omitted if the global step is not recorded for the event.
+	//
+	// example:
+	//
+	// 12
+	GlobalStep *string `json:"GlobalStep,omitempty" xml:"GlobalStep,omitempty"`
 	// The detail of the latest event.
 	//
 	// example:
@@ -58,19 +66,29 @@ type RLSample struct {
 	//
 	// 321fa56f-e1e5-4eb3-8047-db7a230c9a75
 	PromptUid *string `json:"PromptUid,omitempty" xml:"PromptUid,omitempty"`
-	// The trajectory index (numeric string).
+	// The trajectory index represented as a numeric string.
 	//
 	// example:
 	//
 	// 2
 	SampleIndex *string `json:"SampleIndex,omitempty" xml:"SampleIndex,omitempty"`
-	// A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates that the trajectory is discarded, and cancelled indicates that the trajectory is canceled. An empty string indicates that the terminal state has not been recorded.
+	// Valid values:
+	//
+	// - trained: Training is completed.
+	//
+	// - eval: Evaluation trajectory.
+	//
+	// - discarded: Discarded.
+	//
+	// - cancelled: Cancelled.
+	//
+	// An empty string indicates that the terminal state is not yet recorded.
 	//
 	// example:
 	//
 	// trained
 	TerminalState *string `json:"TerminalState,omitempty" xml:"TerminalState,omitempty"`
-	// The number of event records associated with the trajectory.
+	// The number of event records for the trajectory within the query window. When GlobalStep or Task is specified, only matched evaluation reward events are counted.
 	//
 	// example:
 	//
@@ -84,6 +102,10 @@ func (s RLSample) String() string {
 
 func (s RLSample) GoString() string {
 	return s.String()
+}
+
+func (s *RLSample) GetGlobalStep() *string {
+	return s.GlobalStep
 }
 
 func (s *RLSample) GetLatestDetail() *string {
@@ -116,6 +138,11 @@ func (s *RLSample) GetTerminalState() *string {
 
 func (s *RLSample) GetTraceCount() *int64 {
 	return s.TraceCount
+}
+
+func (s *RLSample) SetGlobalStep(v string) *RLSample {
+	s.GlobalStep = &v
+	return s
 }
 
 func (s *RLSample) SetLatestDetail(v string) *RLSample {

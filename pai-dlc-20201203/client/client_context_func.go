@@ -2727,11 +2727,11 @@ func (client *Client) ListJobsWithContext(ctx context.Context, tmpReq *ListJobsR
 
 // Summary:
 //
-// Retrieves a paginated list of RL trajectory samples for a DLC job.
+// Retrieves a paginated list of reinforcement learning (RL) trajectory samples for a Deep Learning Containers (DLC) job.
 //
 // Description:
 //
-// Retrieves a paginated list of RL trajectory samples for a DLC job.
+// Retrieves a paginated list of reinforcement learning (RL) trajectory samples for a Deep Learning Containers (DLC) job.
 //
 // @param request - ListRLSamplesRequest
 //
@@ -2752,6 +2752,10 @@ func (client *Client) ListRLSamplesWithContext(ctx context.Context, JobId *strin
 		query["EndTime"] = request.EndTime
 	}
 
+	if !dara.IsNil(request.GlobalStep) {
+		query["GlobalStep"] = request.GlobalStep
+	}
+
 	if !dara.IsNil(request.PageNumber) {
 		query["PageNumber"] = request.PageNumber
 	}
@@ -2762,6 +2766,10 @@ func (client *Client) ListRLSamplesWithContext(ctx context.Context, JobId *strin
 
 	if !dara.IsNil(request.StartTime) {
 		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.Task) {
+		query["Task"] = request.Task
 	}
 
 	if !dara.IsNil(request.TrajectoryKind) {

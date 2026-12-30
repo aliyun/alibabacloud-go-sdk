@@ -30,13 +30,13 @@ type ListRLSamplesResponseBody struct {
 	//
 	// dlc5yfk7eyg95lac
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The actual page number returned. If pagination parameters are not specified, the default value 1 is used.
+	// The actual page number. If pagination parameters are not provided, the default value 1 is used.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The actual number of entries per page returned. If pagination parameters are not specified, the default value 10 is used.
+	// The actual number of entries per page. If pagination parameters are not provided, the default value 10 is used.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ListRLSamplesResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The list of trajectories on the current page.
 	Samples []*RLSample `json:"Samples,omitempty" xml:"Samples,omitempty" type:"Repeated"`
-	// The total number of trajectories within the query window before pagination. If Truncated is true, this value represents a lower bound rather than the exact total.
+	// The total number of trajectories in the window before pagination. If Truncated is true, this value is a lower bound rather than the exact total count.
 	//
 	// example:
 	//
