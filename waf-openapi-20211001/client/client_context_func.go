@@ -241,7 +241,7 @@ func (client *Client) ClearMajorProtectionBlackIpWithContext(ctx context.Context
 
 // Summary:
 //
-// Copies the current mitigation template and generates a new mitigation template.
+// Copies the current protection template and generates a new protection template.
 //
 // @param request - CopyDefenseTemplateRequest
 //
@@ -256,6 +256,10 @@ func (client *Client) CopyDefenseTemplateWithContext(ctx context.Context, reques
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
 	if !dara.IsNil(request.DryRun) {
 		query["DryRun"] = request.DryRun
 	}
@@ -759,7 +763,7 @@ func (client *Client) CreateDefenseResourceGroupWithContext(ctx context.Context,
 
 // Summary:
 //
-// Creates a web core protection rule.
+// Creates a core web protection rule.
 //
 // @param request - CreateDefenseRuleRequest
 //
@@ -774,6 +778,10 @@ func (client *Client) CreateDefenseRuleWithContext(ctx context.Context, request 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
 	if !dara.IsNil(request.DefenseScene) {
 		query["DefenseScene"] = request.DefenseScene
 	}
@@ -856,6 +864,10 @@ func (client *Client) CreateDefenseTemplateWithContext(ctx context.Context, requ
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
 	if !dara.IsNil(request.DefenseScene) {
 		query["DefenseScene"] = request.DefenseScene
 	}
@@ -2136,6 +2148,10 @@ func (client *Client) DeleteDefenseRuleWithContext(ctx context.Context, request 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
 	if !dara.IsNil(request.DefenseType) {
 		query["DefenseType"] = request.DefenseType
 	}
@@ -2272,6 +2288,10 @@ func (client *Client) DeleteDefenseTemplateWithContext(ctx context.Context, requ
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
 	if !dara.IsNil(request.DryRun) {
 		query["DryRun"] = request.DryRun
 	}
@@ -9323,11 +9343,11 @@ func (client *Client) DescribeIpAbroadCountryInfosWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+// Queries the automatic log capacity expansion policy for the pay-as-you-go billing method.
 //
 // Description:
 //
-// Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+// Before you call this operation, make sure that the Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
 //
 // @param request - DescribeLogAutoScalePolicyRequest
 //
@@ -14814,6 +14834,10 @@ func (client *Client) ModifyDefenseRuleWithContext(ctx context.Context, request 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
 	if !dara.IsNil(request.DefenseScene) {
 		query["DefenseScene"] = request.DefenseScene
 	}
@@ -14945,7 +14969,7 @@ func (client *Client) ModifyDefenseRuleCacheWithContext(ctx context.Context, req
 //
 // Description:
 //
-// Before calling this operation, make sure that you have created a protection rule by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
+// Before you call this operation, ensure that a protection rule has been created by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
 //
 // @param request - ModifyDefenseRuleStatusRequest
 //
@@ -14960,6 +14984,10 @@ func (client *Client) ModifyDefenseRuleStatusWithContext(ctx context.Context, re
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
 	if !dara.IsNil(request.DefenseType) {
 		query["DefenseType"] = request.DefenseType
 	}
@@ -15104,6 +15132,10 @@ func (client *Client) ModifyDefenseTemplateWithContext(ctx context.Context, requ
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
 	if !dara.IsNil(request.Description) {
 		query["Description"] = request.Description
 	}
@@ -15176,6 +15208,10 @@ func (client *Client) ModifyDefenseTemplateStatusWithContext(ctx context.Context
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
 	if !dara.IsNil(request.DryRun) {
 		query["DryRun"] = request.DryRun
 	}
@@ -16027,11 +16063,11 @@ func (client *Client) ModifyHybridCloudServerWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+// Modifies the automatic scaling policy for the log storage capacity of an instance that uses the pay-as-you-go billing method.
 //
 // Description:
 //
-// Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+// Before you call this operation, make sure that your Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the log analysis feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the log analysis feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
 //
 // @param request - ModifyLogAutoScalePolicyRequest
 //
@@ -16534,6 +16570,10 @@ func (client *Client) ModifyResourceLogStatusWithContext(ctx context.Context, tm
 	}
 
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
 	if !dara.IsNil(request.DryRun) {
 		query["DryRun"] = request.DryRun
 	}
@@ -16591,7 +16631,7 @@ func (client *Client) ModifyResourceLogStatusWithContext(ctx context.Context, tm
 
 // Summary:
 //
-// Associates or disassociates protected resources with or from a protection template.
+// Binds or unbinds protection resources to or from a protection template.
 //
 // @param request - ModifyTemplateResourcesRequest
 //
@@ -16616,6 +16656,10 @@ func (client *Client) ModifyTemplateResourcesWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.BindResources) {
 		query["BindResources"] = request.BindResources
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
 	}
 
 	if !dara.IsNil(request.DryRun) {

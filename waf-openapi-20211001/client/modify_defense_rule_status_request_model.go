@@ -9,6 +9,8 @@ type iModifyDefenseRuleStatusRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetClientToken(v string) *ModifyDefenseRuleStatusRequest
+	GetClientToken() *string
 	SetDefenseType(v string) *ModifyDefenseRuleStatusRequest
 	GetDefenseType() *string
 	SetDryRun(v bool) *ModifyDefenseRuleStatusRequest
@@ -32,17 +34,33 @@ type iModifyDefenseRuleStatusRequest interface {
 }
 
 type ModifyDefenseRuleStatusRequest struct {
+	// The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, idempotence is not verified. You can use the client to generate the value, but you must ensure that it is unique among different requests. We recommend that you use a UUID. The token must be 1 to 64 characters in length, and can contain only letters, digits, and hyphens (-). It is case-sensitive.
+	//
+	// - When you retry a request, use the same **ClientToken*	- and keep other business request parameters unchanged.
+	//
+	// - Within the idempotence validity period, if the original request has been successfully executed, a repeated request returns the business result of the original request.
+	//
+	// - If the original request is being processed, the **IdempotentRequestInProgress*	- error is returned. Try again later.
+	//
+	// - If you use the same **ClientToken*	- but specify different business request parameters, the **IdempotentParameterMismatch*	- error is returned.
+	//
+	// - The idempotence record of a successful request is valid for **10*	- minutes. After the validity period expires, a repeated request may be executed again.
+	//
+	// example:
+	//
+	// 123e4567-e89b-12d3-a456-426614174000
+	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The type of the protection rule.
 	//
 	// example:
 	//
 	// template
 	DefenseType *string `json:"DefenseType,omitempty" xml:"DefenseType,omitempty"`
-	// Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is initiated. Valid values:
+	// Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is sent. Valid values:
 	//
-	// - **true**: initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the operations specified in the request. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.
+	// - **true**: Sends a dry run request. The system only checks whether the request meets the execution conditions and does not perform the operation specified by the request. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the Defense.Control.DryRunOperation error code is returned.
 	//
-	// - **false**: initiates a normal request. If the check succeeds, the operations specified in the request are performed.
+	// - **false**: Sends a normal request. If the check succeeds, the operation specified by the request is performed.
 	//
 	// example:
 	//
@@ -60,15 +78,15 @@ type ModifyDefenseRuleStatusRequest struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The region where the WAF instance resides. Valid values:
 	//
-	// - **cn-hangzhou**: the Chinese mainland.
+	// - **cn-hangzhou**: The Chinese mainland.
 	//
-	// - **ap-southeast-1**: outside the Chinese mainland.
+	// - **ap-southeast-1**: Outside the Chinese mainland.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The protection object or protection group. This parameter is used for protection rules whose **DefenseType*	- is **resource**. Specify the name of the protection object or protection group based on **ResourceType**.
+	// The protected object or protected group. This parameter is used for protection rules whose **DefenseType*	- is **resource**. Specify the name of the protected object or protected group based on **ResourceType**.
 	//
 	// example:
 	//
@@ -80,11 +98,11 @@ type ModifyDefenseRuleStatusRequest struct {
 	//
 	// rg-acfm***q
 	ResourceManagerResourceGroupId *string `json:"ResourceManagerResourceGroupId,omitempty" xml:"ResourceManagerResourceGroupId,omitempty"`
-	// The type of the protection target. This parameter is applicable to rules whose **DefenseType*	- is **resource**. Valid values:
+	// The type of the protected target. This parameter is applicable to rules whose **DefenseType*	- is **resource**. Valid values:
 	//
-	// - **single (default)**: single protection object.
+	// - **single (default)**: A single protected object.
 	//
-	// - **group**: protection group.
+	// - **group**: A protected group.
 	//
 	// example:
 	//
@@ -100,11 +118,11 @@ type ModifyDefenseRuleStatusRequest struct {
 	//
 	// 20002615
 	RuleId *int64 `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-	// The status of the protection rule to be modified. Valid values:
+	// The target status of the protection rule. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// This parameter is required.
 	//
@@ -126,6 +144,10 @@ func (s ModifyDefenseRuleStatusRequest) String() string {
 
 func (s ModifyDefenseRuleStatusRequest) GoString() string {
 	return s.String()
+}
+
+func (s *ModifyDefenseRuleStatusRequest) GetClientToken() *string {
+	return s.ClientToken
 }
 
 func (s *ModifyDefenseRuleStatusRequest) GetDefenseType() *string {
@@ -166,6 +188,11 @@ func (s *ModifyDefenseRuleStatusRequest) GetRuleStatus() *int32 {
 
 func (s *ModifyDefenseRuleStatusRequest) GetTemplateId() *int64 {
 	return s.TemplateId
+}
+
+func (s *ModifyDefenseRuleStatusRequest) SetClientToken(v string) *ModifyDefenseRuleStatusRequest {
+	s.ClientToken = &v
+	return s
 }
 
 func (s *ModifyDefenseRuleStatusRequest) SetDefenseType(v string) *ModifyDefenseRuleStatusRequest {

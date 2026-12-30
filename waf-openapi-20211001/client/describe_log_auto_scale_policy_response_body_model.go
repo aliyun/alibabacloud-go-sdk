@@ -22,7 +22,7 @@ type iDescribeLogAutoScalePolicyResponseBody interface {
 }
 
 type DescribeLogAutoScalePolicyResponseBody struct {
-	// Specifies whether automatic log expansion is enabled. Valid values:
+	// Indicates whether automatic capacity expansion for logs is enabled. Valid values:
 	//
 	// - **true**: enabled.
 	//
@@ -38,13 +38,13 @@ type DescribeLogAutoScalePolicyResponseBody struct {
 	//
 	// 10
 	ExpandMaxCapacityTB *float64 `json:"ExpandMaxCapacityTB,omitempty" xml:"ExpandMaxCapacityTB,omitempty"`
-	// The log capacity increased per expansion. Unit: TB.
+	// The log capacity increment for each expansion. Unit: TB.
 	//
 	// example:
 	//
 	// 0.1
 	ExpandStepTB *float64 `json:"ExpandStepTB,omitempty" xml:"ExpandStepTB,omitempty"`
-	// The log usage threshold that triggers expansion. Unit: %.
+	// The log usage threshold that triggers capacity expansion. Unit: percentage.
 	//
 	// example:
 	//

@@ -16,17 +16,17 @@ type iModifyResourceLogStatusResponseBody interface {
 }
 
 type ModifyResourceLogStatusResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 7C55A3E5-638A-5D6E-9A2F-C3CE5A677EC5
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The log enabling status of the protected object. Valid values:
+	// The enabling status of logging for the protected object. Valid values:
 	//
 	// - **true**: Enabled.
 	//
-	// - **false**: Not enabled.
+	// - **false**: Disabled.
 	//
 	// example:
 	//

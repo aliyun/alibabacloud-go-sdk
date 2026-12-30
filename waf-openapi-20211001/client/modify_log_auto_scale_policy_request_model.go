@@ -40,19 +40,19 @@ type ModifyLogAutoScalePolicyRequest struct {
 	ExpandEnabled *bool `json:"ExpandEnabled,omitempty" xml:"ExpandEnabled,omitempty"`
 	// The maximum log storage capacity for automatic scaling. Unit: TB. Valid values: 0.1 to 500. The value can be rounded to one decimal place. This parameter is required when **ExpandEnabled*	- is set to **true**.
 	//
-	// > Automatic scaling stops when the capacity of the Logstore reaches or exceeds the upper limit.
+	// > Automatic scaling stops when the capacity of the Logstore reaches or exceeds the specified upper limit.
 	//
 	// example:
 	//
 	// 30
 	ExpandMaxCapacityTB *float64 `json:"ExpandMaxCapacityTB,omitempty" xml:"ExpandMaxCapacityTB,omitempty"`
-	// The log storage capacity increment per scaling. Unit: TB. Valid values: 0.1 to 10. The value can be rounded to one decimal place. This parameter is required when **ExpandEnabled*	- is set to **true**.
+	// The log storage capacity increment for each scaling event. Unit: TB. Valid values: 0.1 to 10. The value can be rounded to one decimal place. This parameter is required when **ExpandEnabled*	- is set to **true**.
 	//
 	// example:
 	//
 	// 0.1
 	ExpandStepTB *float64 `json:"ExpandStepTB,omitempty" xml:"ExpandStepTB,omitempty"`
-	// The log usage threshold that triggers automatic scaling. Unit: percent. Valid values: 50 to 95. This parameter is required when **ExpandEnabled*	- is set to **true**.
+	// The log usage threshold that triggers automatic scaling. Unit: percentage. Valid values: 50 to 95. This parameter is required when **ExpandEnabled*	- is set to **true**.
 	//
 	// example:
 	//

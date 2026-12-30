@@ -15,6 +15,8 @@ type iModifyTemplateResourcesRequest interface {
 	GetBindResourceGroups() []*string
 	SetBindResources(v []*string) *ModifyTemplateResourcesRequest
 	GetBindResources() []*string
+	SetClientToken(v string) *ModifyTemplateResourcesRequest
+	GetClientToken() *string
 	SetDryRun(v bool) *ModifyTemplateResourcesRequest
 	GetDryRun() *bool
 	SetInstanceId(v string) *ModifyTemplateResourcesRequest
@@ -34,17 +36,33 @@ type iModifyTemplateResourcesRequest interface {
 }
 
 type ModifyTemplateResourcesRequest struct {
-	// The IDs of the protected assets to associate, in the format of ["XX1","XX2",...].
+	// The IDs of the protection assets to bind. Specify the value in the ["XX1","XX2",...] format.
 	BindAssets []*string `json:"BindAssets,omitempty" xml:"BindAssets,omitempty" type:"Repeated"`
-	// The protected object groups to associate, in the format of [**"group1","group2",...**].
+	// The protection object groups to bind. Specify the value in the [**"group1","group2",...**] format.
 	BindResourceGroups []*string `json:"BindResourceGroups,omitempty" xml:"BindResourceGroups,omitempty" type:"Repeated"`
-	// The protected objects to associate, in the format of [**"XX1","XX2",...**].
+	// The protection objects to bind. Specify the value in the [**"XX1","XX2",...**] format.
 	BindResources []*string `json:"BindResources,omitempty" xml:"BindResources,omitempty" type:"Repeated"`
-	// Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is sent. Valid values:
+	// The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, idempotence is not verified. The client generates the token value and ensures that it is unique across different requests. Use a UUID. The token must be 1 to 64 characters in length and can contain only letters, digits, and hyphens (-). It is case-sensitive.
 	//
-	// - **true**: A dry run request is sent. The system checks whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.
+	// - When you retry a request, use the same **ClientToken*	- and keep other business request parameters unchanged.
 	//
-	// - **false**: A normal request is sent. The specified operation is performed after the request passes the check.
+	// - Within the idempotence validity period, if the original request is successfully executed, a repeated request returns the business result of the original request.
+	//
+	// - If the original request is being processed, the **IdempotentRequestInProgress*	- error is returned. Try again later.
+	//
+	// - If you use the same **ClientToken*	- but specify different business request parameters, the **IdempotentParameterMismatch*	- error is returned.
+	//
+	// - The idempotence record of a successful request is valid for **10*	- minutes. After the validity period expires, a repeated request may be executed again.
+	//
+	// example:
+	//
+	// 123e4567-e89b-12d3-a456-426614174000
+	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// Specifies whether to enable the dry-run mode. If you do not specify this parameter, a normal request is initiated. Valid values:
+	//
+	// - **true**: initiates a dry-run request. The system only checks whether the request meets the execution conditions and does not perform the operations specified in the request. If the dry run fails, the system returns the corresponding error code. If the dry run succeeds, the system returns the Defense.Control.DryRunOperation error code.
+	//
+	// - **false**: initiates a normal request. If the check succeeds, the system performs the operations specified in the request.
 	//
 	// example:
 	//
@@ -52,7 +70,7 @@ type ModifyTemplateResourcesRequest struct {
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// Instance ID of the WAF instance.
 	//
-	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of the current WAF instance.
+	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of the WAF instance.
 	//
 	// This parameter is required.
 	//
@@ -84,11 +102,11 @@ type ModifyTemplateResourcesRequest struct {
 	//
 	// 2291
 	TemplateId *int64 `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The IDs of the protected assets to disassociate, in the format of ["XX1","XX2",...].
+	// The IDs of the protection assets to unbind. Specify the value in the ["XX1","XX2",...] format.
 	UnbindAssets []*string `json:"UnbindAssets,omitempty" xml:"UnbindAssets,omitempty" type:"Repeated"`
-	// The protected object groups to disassociate, in the format of [**"group1","group2",...**].
+	// The protection object groups to unbind. Specify the value in the [**"group1","group2",...**] format.
 	UnbindResourceGroups []*string `json:"UnbindResourceGroups,omitempty" xml:"UnbindResourceGroups,omitempty" type:"Repeated"`
-	// The protected objects to disassociate, in the format of [**"XX1","XX2",...**].
+	// The protection objects to unbind. Specify the value in the [**"XX1","XX2",...**] format.
 	UnbindResources []*string `json:"UnbindResources,omitempty" xml:"UnbindResources,omitempty" type:"Repeated"`
 }
 
@@ -110,6 +128,10 @@ func (s *ModifyTemplateResourcesRequest) GetBindResourceGroups() []*string {
 
 func (s *ModifyTemplateResourcesRequest) GetBindResources() []*string {
 	return s.BindResources
+}
+
+func (s *ModifyTemplateResourcesRequest) GetClientToken() *string {
+	return s.ClientToken
 }
 
 func (s *ModifyTemplateResourcesRequest) GetDryRun() *bool {
@@ -156,6 +178,11 @@ func (s *ModifyTemplateResourcesRequest) SetBindResourceGroups(v []*string) *Mod
 
 func (s *ModifyTemplateResourcesRequest) SetBindResources(v []*string) *ModifyTemplateResourcesRequest {
 	s.BindResources = v
+	return s
+}
+
+func (s *ModifyTemplateResourcesRequest) SetClientToken(v string) *ModifyTemplateResourcesRequest {
+	s.ClientToken = &v
 	return s
 }
 
