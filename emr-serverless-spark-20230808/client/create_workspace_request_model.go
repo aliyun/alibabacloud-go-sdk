@@ -58,13 +58,13 @@ type CreateWorkspaceRequest struct {
 	//
 	// false
 	AutoRenew *string `json:"autoRenew,omitempty" xml:"autoRenew,omitempty"`
-	// The auto-renewal duration. This parameter is required when the paymentType parameter is set to Pre.
+	// The auto-renewal period. This parameter is required when the paymentType parameter is set to Pre.
 	//
 	// example:
 	//
 	// 100
 	AutoRenewPeriod *string `json:"autoRenewPeriod,omitempty" xml:"autoRenewPeriod,omitempty"`
-	// The auto-renewal cycle. This parameter is required when the paymentType parameter is set to Pre.
+	// The auto-renewal epoch. This parameter is required when the paymentType parameter is set to Pre.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type CreateWorkspaceRequest struct {
 	//
 	// false
 	AutoStartSessionCluster *bool `json:"autoStartSessionCluster,omitempty" xml:"autoStartSessionCluster,omitempty"`
-	// The client token used to ensure the idempotence of the request.
+	// The client token that is used to ensure idempotence.
 	//
 	// example:
 	//
@@ -108,7 +108,7 @@ type CreateWorkspaceRequest struct {
 	//
 	// oss://test-bucket/
 	OssBucket *string `json:"ossBucket,omitempty" xml:"ossBucket,omitempty"`
-	// The unit of the subscription period.
+	// The subscription period.
 	//
 	// example:
 	//
@@ -116,15 +116,15 @@ type CreateWorkspaceRequest struct {
 	PaymentDurationUnit *string `json:"paymentDurationUnit,omitempty" xml:"paymentDurationUnit,omitempty"`
 	// The billing method of the instance. Valid values:
 	//
-	// - PayAsYouGo: pay-as-you-go
+	// - PayAsYouGo: pay-as-you-go.
 	//
-	// - Pre: subscription
+	// - Pre: subscription.
 	//
 	// example:
 	//
 	// PayAsYouGo
 	PaymentType *string `json:"paymentType,omitempty" xml:"paymentType,omitempty"`
-	// Supported only for subscription instances. Use the voucher option ID returned by the price inquiry API. To not use a voucher, pass youhuiquan_promotion_option_id_for_blank. If this parameter is omitted, the previous calling behavior is maintained.
+	// This parameter is supported only when you create a subscription instance. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If this parameter is omitted, the previous call behavior is maintained.
 	//
 	// example:
 	//
@@ -376,7 +376,7 @@ func (s *CreateWorkspaceRequest) Validate() error {
 }
 
 type CreateWorkspaceRequestResourceSpec struct {
-	// The maximum resource limit for the workspace.
+	// The resource limit of the workspace.
 	//
 	// example:
 	//

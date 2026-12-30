@@ -144,10 +144,6 @@ type ListCatalogsResponseBodyCatalogs struct {
 	// The environment type.
 	Environments []*string `json:"environments,omitempty" xml:"environments,omitempty" type:"Repeated"`
 	// The extra information.
-	//
-	// example:
-	//
-	// {"networkName":"hms","metastoreUrl":"thrift://metastore.example.com:9083"}
 	Extras map[string]*string `json:"extras,omitempty" xml:"extras,omitempty"`
 	// The creation time.
 	//

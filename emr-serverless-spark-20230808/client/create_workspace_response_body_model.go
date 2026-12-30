@@ -18,7 +18,7 @@ type iCreateWorkspaceResponseBody interface {
 }
 
 type CreateWorkspaceResponseBody struct {
-	// The ID of the operation flow.
+	// The ID of the operation.
 	//
 	// example:
 	//

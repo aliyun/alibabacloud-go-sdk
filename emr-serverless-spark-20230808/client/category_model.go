@@ -28,67 +28,20 @@ type iCategory interface {
 }
 
 type Category struct {
-	// The ID of the folder.
-	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// w-d8********
 	BizId *string `json:"bizId,omitempty" xml:"bizId,omitempty"`
-	// The UID of the creator.
-	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// 150978934701****
 	Creator *int64 `json:"creator,omitempty" xml:"creator,omitempty"`
-	// The creation time.
-	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// 2025-03-10T02:02:41.000+00:00
 	GmtCreated *string `json:"gmtCreated,omitempty" xml:"gmtCreated,omitempty"`
-	// The last updated time.
-	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// 2025-03-10T02:02:41.000+00:00
 	GmtModified *string `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The UID of the last updater.
-	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// 150978934701****
 	Modifier *int64 `json:"modifier,omitempty" xml:"modifier,omitempty"`
-	// The name of the folder.
-	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// name
-	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The ID of the parent folder.
-	//
-	// example:
-	//
-	// w-d6********
+	Name        *string `json:"name,omitempty" xml:"name,omitempty"`
 	ParentBizId *string `json:"parentBizId,omitempty" xml:"parentBizId,omitempty"`
-	// The type of the folder.
-	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// TASK
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
 }
 

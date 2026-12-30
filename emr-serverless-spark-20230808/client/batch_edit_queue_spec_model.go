@@ -22,19 +22,19 @@ type iBatchEditQueueSpec interface {
 }
 
 type BatchEditQueueSpec struct {
-	// The description of the queue. If this parameter is not specified, the description is not modified.
+	// 队列描述。不传表示不修改。
 	//
 	// example:
 	//
-	// Development and debugging queue
+	// 开发调试队列
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The runtime environments. If this parameter is not specified, the runtime environments are not modified.
+	// 运行环境。不传表示不修改。
 	Environments []*string `json:"environments,omitempty" xml:"environments,omitempty" type:"Repeated"`
-	// The list of GPU instance types. If this parameter is not specified, the GPU specifications are not modified.
+	// GPU 机型列表。不传表示不修改。
 	GpuSpec []*string `json:"gpuSpec,omitempty" xml:"gpuSpec,omitempty" type:"Repeated"`
-	// The resource specifications, which represent the absolute target value. If this parameter is not specified, only the description, environments, or GPU specifications are modified, and the quota is not recalculated.
+	// 资源规格（绝对目标值）。不传表示只修改描述 / 环境 / gpuSpec，不重算配额。
 	ResourceSpec *ResourceSpec `json:"resourceSpec,omitempty" xml:"resourceSpec,omitempty"`
-	// The name of the queue.
+	// 队列名称。
 	//
 	// This parameter is required.
 	//

@@ -16,7 +16,7 @@ type iSparkConf interface {
 }
 
 type SparkConf struct {
-	// The key of the SparkConf object.
+	// The Spark Conf configuration key.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type SparkConf struct {
 	//
 	// spark.app.name
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// The value of the SparkConf object.
+	// The Spark Conf configuration value.
 	//
 	// This parameter is required.
 	//

@@ -20,17 +20,17 @@ type iBatchEditWorkspaceQueuesReceipt interface {
 }
 
 type BatchEditWorkspaceQueuesReceipt struct {
-	// The target states of these queues are progressively written during the workflow.
+	// 这些队列的目标形态会在工作流里被逐步写下去。
 	AcceptedQueues []*string `json:"acceptedQueues,omitempty" xml:"acceptedQueues,omitempty" type:"Repeated"`
-	// The current values are already equal to the target values, so no write operations are required.
+	// 现值已经等于目标值，无需任何写入。
 	SkippedQueues []*string `json:"skippedQueues,omitempty" xml:"skippedQueues,omitempty" type:"Repeated"`
-	// A null value indicates that all queues in this request are already in the target state and no workflow is started (idempotent no-op).
+	// 为 null 表示本次请求的全部队列都已经是目标形态，没有起工作流（幂等 no-op）。
 	//
 	// example:
 	//
 	// 9527
 	WorkflowInstanceId *int64 `json:"workflowInstanceId,omitempty" xml:"workflowInstanceId,omitempty"`
-	// The workspace ID.
+	// 工作空间id。
 	//
 	// example:
 	//

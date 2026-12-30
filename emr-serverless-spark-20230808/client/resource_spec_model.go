@@ -22,31 +22,25 @@ type iResourceSpec interface {
 }
 
 type ResourceSpec struct {
-	// The number of CUs. Currently, 1 CU is equivalent to 1 vCPU and 4 GB of memory.
+	// cu 数，目前 1cu = 1c4g。
 	//
 	// example:
 	//
 	// 4
 	Cu *int32 `json:"cu,omitempty" xml:"cu,omitempty"`
-	// The number of GPUs.
-	//
 	// example:
 	//
 	// 1
 	Gpu *int32 `json:"gpu,omitempty" xml:"gpu,omitempty"`
-	// The number of GPU machines.
-	//
 	// example:
 	//
 	// 1
 	GpuMachineNum *int32 `json:"gpuMachineNum,omitempty" xml:"gpuMachineNum,omitempty"`
-	// The instance type ID.
-	//
 	// example:
 	//
 	// ecs.gn7i-c32g1.8xlarge
 	InstanceTypeId *string `json:"instanceTypeId,omitempty" xml:"instanceTypeId,omitempty"`
-	// The upper limit of the absolute value for the queue quota. If not specified, the backend falls back to the number of CUs.
+	// 队列配额的绝对值上限；不传时后端回落到 cu。
 	//
 	// example:
 	//

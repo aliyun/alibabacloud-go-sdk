@@ -16,17 +16,13 @@ type iPrincipalAction interface {
 }
 
 type PrincipalAction struct {
-	// The action ARN.
-	//
 	// example:
 	//
 	// acs:emr::workspaceId:action/create_queue
 	ActionArn *string `json:"actionArn,omitempty" xml:"actionArn,omitempty"`
-	// The principal ARN.
-	//
 	// example:
 	//
-	// acs:emr::workspaceId:user/23759369154162****
+	// acs:emr::workspaceId:user/237593691541622267
 	PrincipalArn *string `json:"principalArn,omitempty" xml:"principalArn,omitempty"`
 }
 

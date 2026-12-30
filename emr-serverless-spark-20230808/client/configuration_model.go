@@ -18,19 +18,19 @@ type iConfiguration interface {
 }
 
 type Configuration struct {
-	// The name of the configuration file.
+	// The configuration file name.
 	//
 	// example:
 	//
 	// common.conf
 	ConfigFileName *string `json:"configFileName,omitempty" xml:"configFileName,omitempty"`
-	// The name of the configuration item.
+	// The configuration item name.
 	//
 	// example:
 	//
 	// hive.metastore.type
 	ConfigItemKey *string `json:"configItemKey,omitempty" xml:"configItemKey,omitempty"`
-	// The value of the configuration item.
+	// The configuration item value.
 	//
 	// example:
 	//

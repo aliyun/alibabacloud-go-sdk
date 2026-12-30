@@ -119,10 +119,6 @@ type CreateProcessDefinitionWithScheduleShrinkRequest struct {
 	// The schedule structure.
 	ScheduleShrink *string `json:"schedule,omitempty" xml:"schedule,omitempty"`
 	// The tags.
-	//
-	// example:
-	//
-	// {"tagkey":"tagvalue"}
 	TagsShrink *string `json:"tags,omitempty" xml:"tags,omitempty"`
 	// The JSON array of task definitions. It contains the description information of all tasks in the workflow.
 	//

@@ -32,7 +32,7 @@ type iUpdateWorkspaceRequest interface {
 }
 
 type UpdateWorkspaceRequest struct {
-	// The resource limit for the workspace.
+	// The resource limit of the workspace.
 	//
 	// example:
 	//
@@ -44,9 +44,9 @@ type UpdateWorkspaceRequest struct {
 	//
 	// 100
 	Gpu *int32 `json:"gpu,omitempty" xml:"gpu,omitempty"`
-	// The GPU instance type.
+	// The GPU model.
 	GpuSpec []*string `json:"gpuSpec,omitempty" xml:"gpuSpec,omitempty" type:"Repeated"`
-	// The GPU subscription information.
+	// The subscription information for GPUs.
 	GpuSubscription *UpdateWorkspaceRequestGpuSubscription `json:"gpuSubscription,omitempty" xml:"gpuSubscription,omitempty" type:"Struct"`
 	// The IP address whitelist of the workspace.
 	IpWhiteList []*string `json:"ipWhiteList,omitempty" xml:"ipWhiteList,omitempty" type:"Repeated"`
@@ -211,7 +211,7 @@ type UpdateWorkspaceRequestGpuSubscription struct {
 	//
 	// w-xxxxxx-quota-gpu-xxxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The GPU instance type.
+	// The GPU model.
 	//
 	// example:
 	//
@@ -229,7 +229,7 @@ type UpdateWorkspaceRequestGpuSubscription struct {
 	//
 	// MONTH
 	PaymentDurationUnit *string `json:"paymentDurationUnit,omitempty" xml:"paymentDurationUnit,omitempty"`
-	// Supported only for new GPU subscription purchases (BUY). Not supported for upgrades (UPGRADE). Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
+	// Supported only for new GPU subscription purchases (BUY) and not supported for upgrades (UPGRADE). Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
 	//
 	// example:
 	//
@@ -328,7 +328,7 @@ type UpdateWorkspaceRequestSubscription struct {
 	//
 	// true
 	AutoRenew *string `json:"autoRenew,omitempty" xml:"autoRenew,omitempty"`
-	// The auto-renewal period. This parameter is required for the subscription billing method.
+	// The auto-renewal duration. This parameter is required for the subscription billing method.
 	//
 	// example:
 	//
@@ -340,7 +340,7 @@ type UpdateWorkspaceRequestSubscription struct {
 	//
 	// MONTH
 	AutoRenewPeriodUnit *string `json:"autoRenewPeriodUnit,omitempty" xml:"autoRenewPeriodUnit,omitempty"`
-	// The client token for idempotence verification.
+	// The client token for idempotency verification.
 	//
 	// example:
 	//
@@ -358,13 +358,13 @@ type UpdateWorkspaceRequestSubscription struct {
 	//
 	// MONTH
 	PaymentDurationUnit *string `json:"paymentDurationUnit,omitempty" xml:"paymentDurationUnit,omitempty"`
-	// Supported only when you switch the billing method of CUs from pay-as-you-go to subscription. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
+	// Supported only when you switch the CU billing method from pay-as-you-go to subscription. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
 	//
 	// example:
 	//
 	// youhuiquan_promotion_option_id_for_blank
 	PromotionOptionNo *string `json:"promotionOptionNo,omitempty" xml:"promotionOptionNo,omitempty"`
-	// The list of running queues to be converted.
+	// The list of running queues to be switched.
 	Queue []*string `json:"queue,omitempty" xml:"queue,omitempty" type:"Repeated"`
 }
 

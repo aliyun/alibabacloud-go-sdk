@@ -119,10 +119,6 @@ type CreateProcessDefinitionWithScheduleRequest struct {
 	// The schedule structure.
 	Schedule *CreateProcessDefinitionWithScheduleRequestSchedule `json:"schedule,omitempty" xml:"schedule,omitempty" type:"Struct"`
 	// The tags.
-	//
-	// example:
-	//
-	// {"tagkey":"tagvalue"}
 	Tags map[string]*string `json:"tags,omitempty" xml:"tags,omitempty"`
 	// The JSON array of task definitions. It contains the description information of all tasks in the workflow.
 	//
@@ -541,10 +537,6 @@ type CreateProcessDefinitionWithScheduleRequestTaskDefinitionJson struct {
 	// false
 	StartAlertEnable *bool `json:"startAlertEnable,omitempty" xml:"startAlertEnable,omitempty"`
 	// The tags.
-	//
-	// example:
-	//
-	// {"tagkey":"tagvalue"}
 	Tags map[string]*string `json:"tags,omitempty" xml:"tags,omitempty"`
 	// The task definition parameters.
 	//

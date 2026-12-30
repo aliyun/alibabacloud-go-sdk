@@ -100,7 +100,12 @@ type CacheCluster struct {
 	//
 	// 123456
 	Creator *string `json:"creator,omitempty" xml:"creator,omitempty"`
-	Extra   *string `json:"extra,omitempty" xml:"extra,omitempty"`
+	// The additional metadata, represented as a JSON string.
+	//
+	// example:
+	//
+	// {"extraInfoKey":"extraInfoValue"}
+	Extra *string `json:"extra,omitempty" xml:"extra,omitempty"`
 	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
