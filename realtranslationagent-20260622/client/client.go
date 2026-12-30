@@ -6,6 +6,9 @@ import (
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
+	_uaReflect "reflect"
+	_uaDebug "runtime/debug"
+	_uaStrings "strings"
 )
 
 type Client struct {
@@ -25,6 +28,7 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	_endpointSource := dara.StringValue(client.Endpoint)
 	client.ProductId = dara.String("RealTranslationAgent")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
@@ -45,6 +49,16 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		return _err
 	}
 
+	if client.AttributeMap != nil && client.AttributeMap.Key != nil {
+		client.AttributeMap.Key["productVersion"] = dara.String(_darabonbaProductVersion)
+		if dara.StringValue(client.Endpoint) == "" {
+			client.AttributeMap.Key["endpointSource"] = dara.String("u")
+		} else if dara.StringValue(client.Endpoint) != _endpointSource {
+			client.AttributeMap.Key["endpointSource"] = dara.String("l")
+		} else {
+			client.AttributeMap.Key["endpointSource"] = dara.String("p")
+		}
+	}
 	return nil
 }
 
@@ -297,6 +311,74 @@ func (client *Client) GetOriginalFileUrl(request *GetOriginalFileUrlRequest) (_r
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetOriginalFileUrlResponse{}
 	_body, _err := client.GetOriginalFileUrlWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the upload credentials for user-provided subtitles of a video task.
+//
+// @param request - GetSubtitleUploadCredentialRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetSubtitleUploadCredentialResponse
+func (client *Client) GetSubtitleUploadCredentialWithOptions(request *GetSubtitleUploadCredentialRequest, runtime *dara.RuntimeOptions) (_result *GetSubtitleUploadCredentialResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.APIKey) {
+		query["APIKey"] = request.APIKey
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.TaskId) {
+		body["TaskId"] = request.TaskId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetSubtitleUploadCredential"),
+		Version:     dara.String("2026-06-22"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetSubtitleUploadCredentialResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the upload credentials for user-provided subtitles of a video task.
+//
+// @param request - GetSubtitleUploadCredentialRequest
+//
+// @return GetSubtitleUploadCredentialResponse
+func (client *Client) GetSubtitleUploadCredential(request *GetSubtitleUploadCredentialRequest) (_result *GetSubtitleUploadCredentialResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetSubtitleUploadCredentialResponse{}
+	_body, _err := client.GetSubtitleUploadCredentialWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -955,3 +1037,23 @@ func _postOSSObject_opResponse(response_ *dara.Response) (_result map[string]int
 
 	return _result, _err
 }
+
+var _darabonbaProductVersion = func() string {
+	info, ok := _uaDebug.ReadBuildInfo()
+	if !ok {
+		return "u"
+	}
+	pkg := _uaReflect.TypeOf((*Client)(nil)).Elem().PkgPath()
+	for _, dep := range info.Deps {
+		if dep.Path != pkg && dep.Path+"/client" != pkg {
+			continue
+		}
+		if dep.Replace != nil {
+			dep = dep.Replace
+		}
+		if _uaStrings.HasPrefix(dep.Version, "v") {
+			return dep.Version
+		}
+	}
+	return "u"
+}()
