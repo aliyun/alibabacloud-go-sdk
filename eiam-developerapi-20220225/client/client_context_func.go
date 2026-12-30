@@ -1882,6 +1882,88 @@ func (client *Client) GetUserInfoWithContext(ctx context.Context, instanceId *st
 
 // Summary:
 //
+// Performs a paged query for cloud roles with authorization for the current user or application. You can use paging to simultaneously query roles with authorization through permission templates. This operation returns only role information and does not issue temporary access credentials.
+//
+// Description:
+//
+// ## Prerequisites
+//
+// Use an access token issued by IDaaS. The token must have the "Obtain cloud role access credentials" permission in Privileged Access Management (PAM), which corresponds to the OAuth scope `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`. The query target is determined by the token, so you do not need to pass a user ID or application ID.
+//
+// ## Query scope
+//
+// - To query only directly authorized cloud roles, omit `includePermissionTemplateRoles` or set it to `false`.
+//
+// - To also query cloud roles authorized through permission templates, pass `includePermissionTemplateRoles=true` on each page. Only templates that are enabled, have a usage type matching the current principal, and are associated with roles are merged. User principals correspond to human-user templates, and application principals correspond to machine-user templates. If a role has multiple authorization paths, it is deduplicated by role ID before pagination.
+//
+// ## Pagination and credential exchange
+//
+// Do not pass `nextToken` in the first request. To continue the query, keep the instance, calling principal, and query mode unchanged, and pass the `nextToken` returned from the previous page as is. When switching the query mode, restart the query from the first page.
+//
+// The list may contain disabled roles. When temporary credentials are required, select an enabled target role from `entities` and pass its `cloudAccountRoleExternalId` to `ObtainCloudAccountRoleAccessCredential`. Access permissions are re-verified during credential exchange.
+//
+// @param request - ListAssumableCloudAccountRolesRequest
+//
+// @param headers - ListAssumableCloudAccountRolesHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAssumableCloudAccountRolesResponse
+func (client *Client) ListAssumableCloudAccountRolesWithContext(ctx context.Context, instanceId *string, request *ListAssumableCloudAccountRolesRequest, headers *ListAssumableCloudAccountRolesHeaders, runtime *dara.RuntimeOptions) (_result *ListAssumableCloudAccountRolesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.IncludePermissionTemplateRoles) {
+		query["includePermissionTemplateRoles"] = request.IncludePermissionTemplateRoles
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	realHeaders := make(map[string]*string)
+	if !dara.IsNil(headers.CommonHeaders) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !dara.IsNil(headers.Authorization) {
+		realHeaders["Authorization"] = dara.String(dara.ToString(dara.StringValue(headers.Authorization)))
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAssumableCloudAccountRoles"),
+		Version:     dara.String("2022-02-25"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v2/" + dara.PercentEncode(dara.StringValue(instanceId)) + "/cloudAccountRoles/_/actions/listAssumableCloudAccountRoles"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("Anonymous"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAssumableCloudAccountRolesResponse{}
+	_body, _err := client.DoROARequestWithCtx(ctx, params.Action, params.Version, params.Protocol, params.Method, params.AuthType, params.Pathname, params.BodyType, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Lists authentication tokens.
 //
 // Description:
@@ -2342,13 +2424,13 @@ func (client *Client) ListUsersForGroupWithContext(ctx context.Context, instance
 
 // Summary:
 //
-// Retrieves temporary access credentials for a cloud role.
+// Retrieves the temporary access credentials for a cloud account role.
 //
 // Description:
 //
-// This API performs authentication and authorization based on an access token issued by IDaaS.
+// This API authenticates and authorizes requests based on an access token issued by IDaaS.
 //
-// Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.
+// Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud account role access credentials.
 //
 // > The corresponding scope is `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`.
 //
