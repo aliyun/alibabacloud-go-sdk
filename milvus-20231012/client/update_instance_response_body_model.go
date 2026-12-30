@@ -33,6 +33,10 @@ type UpdateInstanceResponseBody struct {
 	// true
 	Data *bool `json:"data,omitempty" xml:"data,omitempty"`
 	// The order ID.
+	//
+	// example:
+	//
+	// 2001234567890123
 	OrderId *string `json:"orderId,omitempty" xml:"orderId,omitempty"`
 	// Indicates whether the request is successful.
 	//

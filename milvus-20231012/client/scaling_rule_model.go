@@ -28,26 +28,14 @@ type iScalingRule interface {
 }
 
 type ScalingRule struct {
-	// The list of target resource configurations for each component.
-	AdjustInfos []*ScalingRuleAdjustInfos `json:"adjustInfos,omitempty" xml:"adjustInfos,omitempty" type:"Repeated"`
-	// The scheduled execution expression of the rule.
-	CronStr *string `json:"cronStr,omitempty" xml:"cronStr,omitempty"`
-	// Indicates whether the rule is disabled.
-	Disabled *bool `json:"disabled,omitempty" xml:"disabled,omitempty"`
-	// The end time of the effective period for the rule.
-	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The ID of the elastic scaling rule.
-	RuleId *string `json:"ruleId,omitempty" xml:"ruleId,omitempty"`
-	// The name of the elastic scaling rule.
-	ScalingRuleName *string `json:"scalingRuleName,omitempty" xml:"scalingRuleName,omitempty"`
-	// The start time of the effective period for the rule.
-	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The time zone used for the execution time of the rule.
-	//
-	// example:
-	//
-	// Asia/Shanghai
-	TimeZone *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
+	AdjustInfos     []*ScalingRuleAdjustInfos `json:"adjustInfos,omitempty" xml:"adjustInfos,omitempty" type:"Repeated"`
+	CronStr         *string                   `json:"cronStr,omitempty" xml:"cronStr,omitempty"`
+	Disabled        *bool                     `json:"disabled,omitempty" xml:"disabled,omitempty"`
+	EndTime         *int64                    `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	RuleId          *string                   `json:"ruleId,omitempty" xml:"ruleId,omitempty"`
+	ScalingRuleName *string                   `json:"scalingRuleName,omitempty" xml:"scalingRuleName,omitempty"`
+	StartTime       *int64                    `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	TimeZone        *string                   `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
 }
 
 func (s ScalingRule) String() string {
@@ -144,14 +132,8 @@ func (s *ScalingRule) Validate() error {
 }
 
 type ScalingRuleAdjustInfos struct {
-	// index  query data proxy streaming mix_coordinator
 	ComponentType *string `json:"componentType,omitempty" xml:"componentType,omitempty"`
-	// The target number of nodes for the component after the rule is executed.
-	//
-	// example:
-	//
-	// 2
-	TargetValue *string `json:"targetValue,omitempty" xml:"targetValue,omitempty"`
+	TargetValue   *string `json:"targetValue,omitempty" xml:"targetValue,omitempty"`
 }
 
 func (s ScalingRuleAdjustInfos) String() string {

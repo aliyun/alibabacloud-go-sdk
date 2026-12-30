@@ -26,7 +26,7 @@ type iGetInstanceDetailResponseBody interface {
 }
 
 type GetInstanceDetailResponseBody struct {
-	// The access denied details.
+	// The access denial details.
 	//
 	// example:
 	//
@@ -147,13 +147,13 @@ func (s *GetInstanceDetailResponseBody) Validate() error {
 }
 
 type GetInstanceDetailResponseBodyData struct {
-	// The ID of the public network access control list (ACL).
+	// The ACL ID for public network access control.
 	//
 	// example:
 	//
 	// acl-123xxx
 	AclId *string `json:"AclId,omitempty" xml:"AclId,omitempty"`
-	// The start time. It is a UNIX timestamp in milliseconds.
+	// The start time, which is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -186,14 +186,18 @@ type GetInstanceDetailResponseBodyData struct {
 	// true
 	EnableHa *bool `json:"EnableHa,omitempty" xml:"EnableHa,omitempty"`
 	// The encryption information of the instance.
+	//
+	// example:
+	//
+	// true
 	Encrypted *string `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
-	// The expiration time. It is a UNIX timestamp in milliseconds.
+	// The expiration time, which is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1721664000000
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The high availability configuration information of the instance.
+	// The high-availability configuration information of the instance.
 	HighAvailability *GetInstanceDetailResponseBodyDataHighAvailability `json:"HighAvailability,omitempty" xml:"HighAvailability,omitempty" type:"Struct"`
 	// The instance ID.
 	//
@@ -207,7 +211,7 @@ type GetInstanceDetailResponseBodyData struct {
 	//
 	// - running: The instance is running.
 	//
-	// - updating: The instance is being updated. This includes specification changes, configuration changes, and enabling or disabling public network access.
+	// - updating: The instance is being upgraded. This includes cluster specification upgrades and downgrades, configuration changes, and enabling or disabling public network access.
 	//
 	// - disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.
 	//
@@ -220,18 +224,30 @@ type GetInstanceDetailResponseBodyData struct {
 	// running
 	InstanceStatus *string `json:"InstanceStatus,omitempty" xml:"InstanceStatus,omitempty"`
 	// The KMS key ID.
+	//
+	// example:
+	//
+	// key-xxx
 	KmsKeyId *string `json:"KmsKeyId,omitempty" xml:"KmsKeyId,omitempty"`
 	// The maintenance window of the instance.
+	//
+	// example:
+	//
+	// 00:00-02:00
 	MaintainablePeriod *string `json:"MaintainablePeriod,omitempty" xml:"MaintainablePeriod,omitempty"`
 	// The configuration information.
 	MeasureConfig *GetInstanceDetailResponseBodyDataMeasureConfig `json:"MeasureConfig,omitempty" xml:"MeasureConfig,omitempty" type:"Struct"`
 	// The zone deployment mode of the instance.
+	//
+	// example:
+	//
+	// Single
 	MultiZoneMode *string `json:"MultiZoneMode,omitempty" xml:"MultiZoneMode,omitempty"`
 	// The node type. Valid values:
 	//
-	// 	- perf: compute-optimized
+	// 	- perf: Compute-optimized instance.
 	//
-	// 	- cap: storage-optimized
+	// 	- cap: Storage-optimized.
 	//
 	// example:
 	//
@@ -245,9 +261,9 @@ type GetInstanceDetailResponseBodyData struct {
 	OpenPublicNet *bool `json:"OpenPublicNet,omitempty" xml:"OpenPublicNet,omitempty"`
 	// The edition details. Valid values:
 	//
-	// - trial: starter edition
+	// - trial: Starter Edition.
 	//
-	// - standard: standard edition
+	// - standard: Standard Edition.
 	//
 	// example:
 	//
@@ -255,9 +271,9 @@ type GetInstanceDetailResponseBodyData struct {
 	PackageType *string `json:"PackageType,omitempty" xml:"PackageType,omitempty"`
 	// The billing method. Valid values:
 	//
-	// - 0: pay-as-you-go
+	// - 0: Pay-as-you-go.
 	//
-	// - 1: subscription
+	// - 1: Subscription.
 	//
 	// example:
 	//
@@ -305,7 +321,7 @@ type GetInstanceDetailResponseBodyData struct {
 	//
 	// example:
 	//
-	// dataCoord:\\n  segment:\\n    maxSize: 1024
+	// dataCoord:\n  segment:\n    maxSize: 1024
 	UserConfig *string `json:"UserConfig,omitempty" xml:"UserConfig,omitempty"`
 	// The list of vSwitches associated with the instance.
 	VSwitches []*GetInstanceDetailResponseBodyDataVSwitches `json:"VSwitches,omitempty" xml:"VSwitches,omitempty" type:"Repeated"`
@@ -332,8 +348,19 @@ type GetInstanceDetailResponseBodyData struct {
 	// example:
 	//
 	// cn-beijing-g
-	ZoneId                     *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
+	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
+	// The time zone used for the instance maintenance time window.
+	//
+	// example:
+	//
+	// Asia/Shanghai
 	MaintainablePeriodTimeZone *string `json:"maintainablePeriodTimeZone,omitempty" xml:"maintainablePeriodTimeZone,omitempty"`
+	// The Alibaba Cloud account ID of the resource owner.
+	//
+	// example:
+	//
+	// 1234567890123456
+	ResourceOwnerId *int64 `json:"resourceOwnerId,omitempty" xml:"resourceOwnerId,omitempty"`
 }
 
 func (s GetInstanceDetailResponseBodyData) String() string {
@@ -478,6 +505,10 @@ func (s *GetInstanceDetailResponseBodyData) GetZoneId() *string {
 
 func (s *GetInstanceDetailResponseBodyData) GetMaintainablePeriodTimeZone() *string {
 	return s.MaintainablePeriodTimeZone
+}
+
+func (s *GetInstanceDetailResponseBodyData) GetResourceOwnerId() *int64 {
+	return s.ResourceOwnerId
 }
 
 func (s *GetInstanceDetailResponseBodyData) SetAclId(v string) *GetInstanceDetailResponseBodyData {
@@ -650,6 +681,11 @@ func (s *GetInstanceDetailResponseBodyData) SetMaintainablePeriodTimeZone(v stri
 	return s
 }
 
+func (s *GetInstanceDetailResponseBodyData) SetResourceOwnerId(v int64) *GetInstanceDetailResponseBodyData {
+	s.ResourceOwnerId = &v
+	return s
+}
+
 func (s *GetInstanceDetailResponseBodyData) Validate() error {
 	if s.ClusterInfo != nil {
 		if err := s.ClusterInfo.Validate(); err != nil {
@@ -726,13 +762,13 @@ type GetInstanceDetailResponseBodyDataClusterInfo struct {
 	//
 	// 125.15 GB
 	OssStorageSize *string `json:"OssStorageSize,omitempty" xml:"OssStorageSize,omitempty"`
-	// The time when the OSS storage metric is collected.
+	// The timestamp for OSS storage metrics.
 	//
 	// example:
 	//
 	// 1718604000000
 	OssStorageTimestamp *int64 `json:"OssStorageTimestamp,omitempty" xml:"OssStorageTimestamp,omitempty"`
-	// The port of the proxy.
+	// The proxy port.
 	//
 	// example:
 	//
@@ -762,7 +798,7 @@ type GetInstanceDetailResponseBodyDataClusterInfo struct {
 	//
 	// 24
 	TotalCuNum *int32 `json:"TotalCuNum,omitempty" xml:"TotalCuNum,omitempty"`
-	// The total disk size.
+	// The total number of disks.
 	//
 	// example:
 	//
@@ -936,7 +972,7 @@ type GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList struct {
 	//
 	// standalone
 	ComponentType *string `json:"ComponentType,omitempty" xml:"ComponentType,omitempty"`
-	// The number of compute units (CUs).
+	// The number of CUs.
 	//
 	// example:
 	//
@@ -944,9 +980,9 @@ type GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList struct {
 	CuNum *int32 `json:"CuNum,omitempty" xml:"CuNum,omitempty"`
 	// The CU specification. Valid values:
 	//
-	// - 4: 1 core corresponds to 4 GB.
+	// 	- 4: 1 core corresponds to 4 GB.
 	//
-	// - 8: 1 core corresponds to 8 GB.
+	// 	- 8: 1 core corresponds to 8 GB.
 	//
 	// example:
 	//
@@ -965,6 +1001,10 @@ type GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList struct {
 	// essd
 	DiskType *string `json:"DiskType,omitempty" xml:"DiskType,omitempty"`
 	// The billing method of the component.
+	//
+	// example:
+	//
+	// postPaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
 	// The number of replicas.
 	//
@@ -973,20 +1013,24 @@ type GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList struct {
 	// 2
 	Replica *int32 `json:"Replica,omitempty" xml:"Replica,omitempty"`
 	// The ID of the zone where the component is deployed.
+	//
+	// example:
+	//
+	// cn-shanghai-f
 	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
-	// Indicates whether the data cloud disk is enabled.
+	// Specifies whether the data disk is enabled.
 	//
 	// example:
 	//
 	// true
 	DataDiskEnabled *bool `json:"dataDiskEnabled,omitempty" xml:"dataDiskEnabled,omitempty"`
-	// The capacity of the data cloud disk. Unit: GiB.
+	// The capacity of the data disk, in GiB.
 	//
 	// example:
 	//
 	// 100
 	DataDiskSize *int32 `json:"dataDiskSize,omitempty" xml:"dataDiskSize,omitempty"`
-	// The storage class of the data cloud disk.
+	// The storage class of the data disk.
 	//
 	// example:
 	//
@@ -994,6 +1038,8 @@ type GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList struct {
 	DataDiskStorageClass *string `json:"dataDiskStorageClass,omitempty" xml:"dataDiskStorageClass,omitempty"`
 	// The list of pods for the component.
 	PodsList []*GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoListPodsList `json:"podsList,omitempty" xml:"podsList,omitempty" type:"Repeated"`
+	// Specifies whether the DN/SN uses a local disk. If this parameter is not returned, the legacy storage policy is used.
+	ServiceLocalDisk *bool `json:"serviceLocalDisk,omitempty" xml:"serviceLocalDisk,omitempty"`
 }
 
 func (s GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList) String() string {
@@ -1050,6 +1096,10 @@ func (s *GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList) Get
 
 func (s *GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList) GetPodsList() []*GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoListPodsList {
 	return s.PodsList
+}
+
+func (s *GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList) GetServiceLocalDisk() *bool {
+	return s.ServiceLocalDisk
 }
 
 func (s *GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList) SetComponentType(v string) *GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList {
@@ -1112,6 +1162,11 @@ func (s *GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList) Set
 	return s
 }
 
+func (s *GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList) SetServiceLocalDisk(v bool) *GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList {
+	s.ServiceLocalDisk = &v
+	return s
+}
+
 func (s *GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList) Validate() error {
 	if s.PodsList != nil {
 		for _, item := range s.PodsList {
@@ -1127,8 +1182,16 @@ func (s *GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList) Val
 
 type GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoListPodsList struct {
 	// The pod ID.
+	//
+	// example:
+	//
+	// milvus-milvus-standalone-123abc456-7defg
 	PodId *string `json:"podId,omitempty" xml:"podId,omitempty"`
 	// The name of the pod.
+	//
+	// example:
+	//
+	// milvus-milvus-standalone-123abc456-7defg
 	PodName *string `json:"podName,omitempty" xml:"podName,omitempty"`
 }
 
@@ -1164,12 +1227,28 @@ func (s *GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoListPodsL
 
 type GetInstanceDetailResponseBodyDataHighAvailability struct {
 	// The current active zone.
+	//
+	// example:
+	//
+	// primary
 	CurrentActiveAZ *string `json:"CurrentActiveAZ,omitempty" xml:"CurrentActiveAZ,omitempty"`
-	// The high availability pattern.
+	// The high-availability mode.
+	//
+	// example:
+	//
+	// single
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The ID of the primary zone in the high availability deployment.
+	// The primary zone ID in the high-availability deployment.
+	//
+	// example:
+	//
+	// cn-shanghai-f
 	PrimaryZoneId *string `json:"PrimaryZoneId,omitempty" xml:"PrimaryZoneId,omitempty"`
-	// The ID of the secondary zone in the high availability deployment.
+	// The secondary zone ID in the high-availability deployment.
+	//
+	// example:
+	//
+	// cn-shenzhen-e
 	SecondaryZoneId *string `json:"SecondaryZoneId,omitempty" xml:"SecondaryZoneId,omitempty"`
 }
 
@@ -1222,7 +1301,7 @@ func (s *GetInstanceDetailResponseBodyDataHighAvailability) Validate() error {
 }
 
 type GetInstanceDetailResponseBodyDataMeasureConfig struct {
-	// The number of compute units (CUs) for data nodes.
+	// The number of CUs for data nodes.
 	//
 	// example:
 	//
@@ -1234,7 +1313,7 @@ type GetInstanceDetailResponseBodyDataMeasureConfig struct {
 	//
 	// 2
 	DataNodeReplica *int32 `json:"DataNodeReplica,omitempty" xml:"DataNodeReplica,omitempty"`
-	// The number of compute units (CUs) for index nodes.
+	// The number of CUs for index nodes.
 	//
 	// example:
 	//
@@ -1246,19 +1325,19 @@ type GetInstanceDetailResponseBodyDataMeasureConfig struct {
 	//
 	// 2
 	IndexNodeReplica *int32 `json:"IndexNodeReplica,omitempty" xml:"IndexNodeReplica,omitempty"`
-	// The number of compute units (CUs) for MixCoordinator nodes.
+	// The number of CUs for mix coordinator nodes.
 	//
 	// example:
 	//
 	// 4
 	MixCoodinatorNodeCuNum *int32 `json:"MixCoodinatorNodeCuNum,omitempty" xml:"MixCoodinatorNodeCuNum,omitempty"`
-	// The number of replicas for MixCoordinator nodes.
+	// The number of replicas for mix coordinator nodes.
 	//
 	// example:
 	//
 	// 2
 	MixCoodinatorNodeReplica *int32 `json:"MixCoodinatorNodeReplica,omitempty" xml:"MixCoodinatorNodeReplica,omitempty"`
-	// The number of compute units (CUs) for proxy nodes.
+	// The number of CUs for proxy nodes.
 	//
 	// example:
 	//
@@ -1270,7 +1349,7 @@ type GetInstanceDetailResponseBodyDataMeasureConfig struct {
 	//
 	// 2
 	ProxyNodeReplica *int32 `json:"ProxyNodeReplica,omitempty" xml:"ProxyNodeReplica,omitempty"`
-	// The number of compute units (CUs) for query nodes.
+	// The number of CUs for query nodes.
 	//
 	// example:
 	//
@@ -1433,8 +1512,16 @@ func (s *GetInstanceDetailResponseBodyDataTags) Validate() error {
 
 type GetInstanceDetailResponseBodyDataVSwitches struct {
 	// The vSwitch ID.
+	//
+	// example:
+	//
+	// vsw-123xxx
 	VswId *string `json:"VswId,omitempty" xml:"VswId,omitempty"`
 	// The zone ID of the vSwitch.
+	//
+	// example:
+	//
+	// cn-beijing-g
 	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
 }
 

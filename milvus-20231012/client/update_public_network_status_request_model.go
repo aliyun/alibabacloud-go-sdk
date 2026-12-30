@@ -21,10 +21,6 @@ type iUpdatePublicNetworkStatusRequest interface {
 
 type UpdatePublicNetworkStatusRequest struct {
 	// The CIDR block.
-	//
-	// example:
-	//
-	// ``192.168.**.**``/24,``172.1.**.**``/16
 	Cidr *string `json:"Cidr,omitempty" xml:"Cidr,omitempty"`
 	// The component type. Valid values:
 	//

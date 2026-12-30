@@ -26,13 +26,13 @@ type iDescribeAccessControlListResponseBody interface {
 }
 
 type DescribeAccessControlListResponseBody struct {
-	// The detailed information about the failed permission verification.
+	// The access denial details.
 	//
 	// example:
 	//
 	// {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxxx",     "EncodedDiagnosticMessage": "xxxx",     "AuthPrincipalType": "SubUser",     "AuthPrincipalDisplayName": "xxxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "milvus:xxxx" }
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The returned result.
+	// The response data.
 	Data *DescribeAccessControlListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -40,25 +40,25 @@ type DescribeAccessControlListResponseBody struct {
 	//
 	// Failed to find instance c-123xxx
 	ErrMessage *string `json:"ErrMessage,omitempty" xml:"ErrMessage,omitempty"`
-	// The error code returned.
+	// The error code.
 	//
 	// example:
 	//
 	// Instance.NotFound
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The HTTP status code.
+	// The HTTP request status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// ABCD-1234-5678-EFGH
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -147,13 +147,13 @@ func (s *DescribeAccessControlListResponseBody) Validate() error {
 }
 
 type DescribeAccessControlListResponseBodyData struct {
-	// AclId for public network access control.
+	// The ACL ID for public network access control.
 	//
 	// example:
 	//
 	// acl-xxxx
 	AclId *string `json:"AclId,omitempty" xml:"AclId,omitempty"`
-	// The CIDR blocks.
+	// The CIDR block.
 	Cidr []*string `json:"Cidr,omitempty" xml:"Cidr,omitempty" type:"Repeated"`
 }
 

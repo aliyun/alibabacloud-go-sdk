@@ -40,7 +40,7 @@ type ModifyInstanceConfigRequest struct {
 	//
 	// example:
 	//
-	// dataCoord:\\n  segment:\\n    maxSize: 1024
+	// dataCoord:\n  segment:\n    maxSize: 1024
 	UserConfig *string `json:"UserConfig,omitempty" xml:"UserConfig,omitempty"`
 	// Submits the instance configurations to be updated as a JSON object.
 	Body *ModifyInstanceConfigRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
@@ -104,7 +104,7 @@ type ModifyInstanceConfigRequestBody struct {
 	//
 	// example:
 	//
-	// dataCoord:\\n  segment:\\n    maxSize: 1024
+	// dataCoord:\n  segment:\n    maxSize: 1024
 	UserConfig *string `json:"userConfig,omitempty" xml:"userConfig,omitempty"`
 }
 

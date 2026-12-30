@@ -26,13 +26,13 @@ type iUpdateAclGroupCidrsResponseBody interface {
 }
 
 type UpdateAclGroupCidrsResponseBody struct {
-	// Details about why access was denied. Returned only when RAM denies access due to insufficient permissions.
+	// The details of the access denial. This parameter is returned only when access is denied due to insufficient RAM permissions.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
-	// A value of `true` indicates that the operation was successful.
+	// The operation result.
 	//
 	// example:
 	//

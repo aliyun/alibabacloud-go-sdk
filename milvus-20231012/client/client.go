@@ -2,9 +2,13 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
+	_uaReflect "reflect"
+	_uaDebug "runtime/debug"
+	_uaStrings "strings"
 )
 
 type Client struct {
@@ -24,6 +28,14 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	_endpointSource := dara.StringValue(client.Endpoint)
+	client.ProductId = dara.String("milvus")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
@@ -34,6 +46,16 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		return _err
 	}
 
+	if client.AttributeMap != nil && client.AttributeMap.Key != nil {
+		client.AttributeMap.Key["productVersion"] = dara.String(_darabonbaProductVersion)
+		if dara.StringValue(client.Endpoint) == "" {
+			client.AttributeMap.Key["endpointSource"] = dara.String("u")
+		} else if dara.StringValue(client.Endpoint) != _endpointSource {
+			client.AttributeMap.Key["endpointSource"] = dara.String("l")
+		} else {
+			client.AttributeMap.Key["endpointSource"] = dara.String("p")
+		}
+	}
 	return nil
 }
 
@@ -58,7 +80,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Changes the resource group of a resource.
+// Transfers a resource to another resource group.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -121,7 +143,7 @@ func (client *Client) ChangeResourceGroupWithOptions(request *ChangeResourceGrou
 
 // Summary:
 //
-// Changes the resource group of a resource.
+// Transfers a resource to another resource group.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -140,7 +162,7 @@ func (client *Client) ChangeResourceGroup(request *ChangeResourceGroupRequest) (
 
 // Summary:
 //
-// Creates an ACL group.
+// Creates an access control list (ACL) group.
 //
 // @param request - CreateAclGroupRequest
 //
@@ -199,7 +221,7 @@ func (client *Client) CreateAclGroupWithOptions(request *CreateAclGroupRequest, 
 
 // Summary:
 //
-// Creates an ACL group.
+// Creates an access control list (ACL) group.
 //
 // @param request - CreateAclGroupRequest
 //
@@ -218,7 +240,7 @@ func (client *Client) CreateAclGroup(request *CreateAclGroupRequest) (_result *C
 
 // Summary:
 //
-// Creates the service role required by Milvus to access other cloud products.
+// Creates the service role required for Milvus to access other Alibaba Cloud services.
 //
 // @param headers - map
 //
@@ -251,7 +273,7 @@ func (client *Client) CreateDefaultRoleWithOptions(headers map[string]*string, r
 
 // Summary:
 //
-// Creates the service role required by Milvus to access other cloud products.
+// Creates the service role required for Milvus to access other Alibaba Cloud services.
 //
 // @return CreateDefaultRoleResponse
 func (client *Client) CreateDefaultRole() (_result *CreateDefaultRoleResponse, _err error) {
@@ -285,6 +307,10 @@ func (client *Client) CreateInstanceWithOptions(request *CreateInstanceRequest, 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
 	}
@@ -514,7 +540,7 @@ func (client *Client) DeleteInstance(request *DeleteInstanceRequest) (_result *D
 
 // Summary:
 //
-// Get the public IP address whitelist of a Milvus instance.
+// Retrieves the public network access IP whitelist for a Milvus instance.
 //
 // @param request - DescribeAccessControlListRequest
 //
@@ -561,7 +587,7 @@ func (client *Client) DescribeAccessControlListWithOptions(request *DescribeAcce
 
 // Summary:
 //
-// Get the public IP address whitelist of a Milvus instance.
+// Retrieves the public network access IP whitelist for a Milvus instance.
 //
 // @param request - DescribeAccessControlListRequest
 //
@@ -852,7 +878,7 @@ func (client *Client) ListAclGroups(request *ListAclGroupsRequest) (_result *Lis
 
 // Summary:
 //
-// Retrieves a list of Milvus instances under the current account.
+// Queries the Milvus instances under the current account.
 //
 // @param tmpReq - ListInstancesRequest
 //
@@ -903,6 +929,14 @@ func (client *Client) ListInstancesWithOptions(tmpReq *ListInstancesRequest, hea
 		query["Tag"] = request.TagShrink
 	}
 
+	if !dara.IsNil(request.DbVersion) {
+		query["dbVersion"] = request.DbVersion
+	}
+
+	if !dara.IsNil(request.ExcludeDbVersion) {
+		query["excludeDbVersion"] = request.ExcludeDbVersion
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Headers: headers,
 		Query:   openapiutil.Query(query),
@@ -929,7 +963,7 @@ func (client *Client) ListInstancesWithOptions(tmpReq *ListInstancesRequest, hea
 
 // Summary:
 //
-// Retrieves a list of Milvus instances under the current account.
+// Queries the Milvus instances under the current account.
 //
 // @param request - ListInstancesRequest
 //
@@ -948,7 +982,7 @@ func (client *Client) ListInstances(request *ListInstancesRequest) (_result *Lis
 
 // Summary:
 //
-// Searches for clusters by cluster ID or name.
+// Queries clusters by cluster ID or name.
 //
 // @param tmpReq - ListInstancesV2Request
 //
@@ -1033,7 +1067,7 @@ func (client *Client) ListInstancesV2WithOptions(tmpReq *ListInstancesV2Request,
 
 // Summary:
 //
-// Searches for clusters by cluster ID or name.
+// Queries clusters by cluster ID or name.
 //
 // @param request - ListInstancesV2Request
 //
@@ -1138,7 +1172,7 @@ func (client *Client) ModifyInstanceConfig(request *ModifyInstanceConfigRequest)
 
 // Summary:
 //
-// Adds tags to resources.
+// Tags specified resources.
 //
 // @param request - TagResourcesRequest
 //
@@ -1197,7 +1231,7 @@ func (client *Client) TagResourcesWithOptions(request *TagResourcesRequest, head
 
 // Summary:
 //
-// Adds tags to resources.
+// Tags specified resources.
 //
 // @param request - TagResourcesRequest
 //
@@ -1216,7 +1250,7 @@ func (client *Client) TagResources(request *TagResourcesRequest) (_result *TagRe
 
 // Summary:
 //
-// Remove resource tags.
+// Deletes tags.
 //
 // @param tmpReq - UnTagResourcesRequest
 //
@@ -1289,7 +1323,7 @@ func (client *Client) UnTagResourcesWithOptions(tmpReq *UnTagResourcesRequest, h
 
 // Summary:
 //
-// Remove resource tags.
+// Deletes tags.
 //
 // @param request - UnTagResourcesRequest
 //
@@ -1308,7 +1342,7 @@ func (client *Client) UnTagResources(request *UnTagResourcesRequest) (_result *U
 
 // Summary:
 //
-// Sets the IP address whitelist for public access to a Milvus instance.
+// Configures the IP address whitelist for public network access to Milvus.
 //
 // @param request - UpdateAccessControlListRequest
 //
@@ -1363,7 +1397,7 @@ func (client *Client) UpdateAccessControlListWithOptions(request *UpdateAccessCo
 
 // Summary:
 //
-// Sets the IP address whitelist for public access to a Milvus instance.
+// Configures the IP address whitelist for public network access to Milvus.
 //
 // @param request - UpdateAccessControlListRequest
 //
@@ -1382,7 +1416,7 @@ func (client *Client) UpdateAccessControlList(request *UpdateAccessControlListRe
 
 // Summary:
 //
-// Modifies the CIDR blocks in a specified allow list group.
+// Modifies the whitelist in a group.
 //
 // @param request - UpdateAclGroupCidrsRequest
 //
@@ -1437,7 +1471,7 @@ func (client *Client) UpdateAclGroupCidrsWithOptions(request *UpdateAclGroupCidr
 
 // Summary:
 //
-// Modifies the CIDR blocks in a specified allow list group.
+// Modifies the whitelist in a group.
 //
 // @param request - UpdateAclGroupCidrsRequest
 //
@@ -1510,6 +1544,10 @@ func (client *Client) UpdateInstanceWithOptions(request *UpdateInstanceRequest, 
 		body["instanceName"] = request.InstanceName
 	}
 
+	if !dara.IsNil(request.ResizePreviewId) {
+		body["resizePreviewId"] = request.ResizePreviewId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Headers: headers,
 		Query:   openapiutil.Query(query),
@@ -1556,7 +1594,7 @@ func (client *Client) UpdateInstance(request *UpdateInstanceRequest) (_result *U
 
 // Summary:
 //
-// Changes the name of an instance.
+// Modifies the name of an instance.
 //
 // @param request - UpdateInstanceNameRequest
 //
@@ -1607,7 +1645,7 @@ func (client *Client) UpdateInstanceNameWithOptions(request *UpdateInstanceNameR
 
 // Summary:
 //
-// Changes the name of an instance.
+// Modifies the name of an instance.
 //
 // @param request - UpdateInstanceNameRequest
 //
@@ -1701,3 +1739,23 @@ func (client *Client) UpdatePublicNetworkStatus(request *UpdatePublicNetworkStat
 	_result = _body
 	return _result, _err
 }
+
+var _darabonbaProductVersion = func() string {
+	info, ok := _uaDebug.ReadBuildInfo()
+	if !ok {
+		return "u"
+	}
+	pkg := _uaReflect.TypeOf((*Client)(nil)).Elem().PkgPath()
+	for _, dep := range info.Deps {
+		if dep.Path != pkg && dep.Path+"/client" != pkg {
+			continue
+		}
+		if dep.Replace != nil {
+			dep = dep.Replace
+		}
+		if _uaStrings.HasPrefix(dep.Version, "v") {
+			return dep.Version
+		}
+	}
+	return "u"
+}()

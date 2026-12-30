@@ -26,7 +26,7 @@ type GetInstanceResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The instance details.
 	Instance *InstanceDetail `json:"instance,omitempty" xml:"instance,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

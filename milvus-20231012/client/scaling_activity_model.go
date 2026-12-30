@@ -38,32 +38,19 @@ type iScalingActivity interface {
 }
 
 type ScalingActivity struct {
-	// The types of components involved in the auto scaling activity.
-	ComponentTypes *string `json:"componentTypes,omitempty" xml:"componentTypes,omitempty"`
-	// The detailed description of the auto scaling activity, which can be used to identify the cause when the activity fails.
-	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The end time of the auto scaling activity.
-	EndTime *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The ID of the Milvus instance.
-	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The type of the elastic scaling policy.
-	PolicyType *string `json:"policyType,omitempty" xml:"policyType,omitempty"`
-	// The ID of the elastic scaling activity.
-	ScalingActivityId *string `json:"scalingActivityId,omitempty" xml:"scalingActivityId,omitempty"`
-	// The execution status of the auto scaling activity.
+	ComponentTypes       *string `json:"componentTypes,omitempty" xml:"componentTypes,omitempty"`
+	Description          *string `json:"description,omitempty" xml:"description,omitempty"`
+	EndTime              *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	InstanceId           *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
+	PolicyType           *string `json:"policyType,omitempty" xml:"policyType,omitempty"`
+	ScalingActivityId    *string `json:"scalingActivityId,omitempty" xml:"scalingActivityId,omitempty"`
 	ScalingActivityState *string `json:"scalingActivityState,omitempty" xml:"scalingActivityState,omitempty"`
-	// The ID of the elastic scaling policy.
-	ScalingPolicyId *string `json:"scalingPolicyId,omitempty" xml:"scalingPolicyId,omitempty"`
-	// The details of the elastic scaling rule.
-	ScalingRuleDetail *string `json:"scalingRuleDetail,omitempty" xml:"scalingRuleDetail,omitempty"`
-	// The ID of the elastic scaling rule.
-	ScalingRuleId *string `json:"scalingRuleId,omitempty" xml:"scalingRuleId,omitempty"`
-	// The name of the rule that triggered the auto scaling activity.
-	ScalingRuleName *string `json:"scalingRuleName,omitempty" xml:"scalingRuleName,omitempty"`
-	// The start time of the auto scaling activity.
-	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The time zone used by the elastic scaling rule.
-	TimeZone *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
+	ScalingPolicyId      *string `json:"scalingPolicyId,omitempty" xml:"scalingPolicyId,omitempty"`
+	ScalingRuleDetail    *string `json:"scalingRuleDetail,omitempty" xml:"scalingRuleDetail,omitempty"`
+	ScalingRuleId        *string `json:"scalingRuleId,omitempty" xml:"scalingRuleId,omitempty"`
+	ScalingRuleName      *string `json:"scalingRuleName,omitempty" xml:"scalingRuleName,omitempty"`
+	StartTime            *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	TimeZone             *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
 }
 
 func (s ScalingActivity) String() string {

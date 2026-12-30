@@ -14,7 +14,7 @@ type iDescribeAccessControlListRequest interface {
 }
 
 type DescribeAccessControlListRequest struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//

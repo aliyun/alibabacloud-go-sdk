@@ -142,9 +142,9 @@ type InstanceDetail struct {
 	OrderId *string `json:"orderId,omitempty" xml:"orderId,omitempty"`
 	// The billing method. Valid values:
 	//
-	// - PayAsYouGo: pay-as-you-go billing method.
+	// - PayAsYouGo: pay-as-you-go billing method
 	//
-	// - Subscription: subscription.
+	// - Subscription: subscription
 	//
 	// example:
 	//
@@ -176,9 +176,9 @@ type InstanceDetail struct {
 	//
 	// - running: The instance is running.
 	//
-	// - updating: The instance is being upgraded, such as cluster scaling, configuration changes, and enabling or disabling public network access.
+	// - updating: The instance is being updated, such as cluster scaling, configuration changes, and enabling or disabling public network access.
 	//
-	// - disable: The instance is unavailable. The cluster has expired and must be renewed for activation.
+	// - disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.
 	//
 	// - deleting: The instance is being deleted.
 	//
@@ -198,7 +198,7 @@ type InstanceDetail struct {
 	//
 	// vpc-xxx
 	VpcId *string `json:"vpcId,omitempty" xml:"vpcId,omitempty"`
-	// The zone ID of the instance.
+	// The ID of the zone where the instance is located.
 	//
 	// example:
 	//
@@ -465,17 +465,21 @@ type InstanceDetailComponents struct {
 	//
 	// general
 	CuType *string `json:"cuType,omitempty" xml:"cuType,omitempty"`
-	// The query node data cloud disk configuration.
+	// The data cloud disk configuration of the query node.
 	DataDisk *InstanceDetailComponentsDataDisk `json:"dataDisk,omitempty" xml:"dataDisk,omitempty" type:"Struct"`
-	// The disk size type of the query node. The value is Large for storage-optimized configurations, and Normal for other configurations.
+	// The disk size type of the query node. The value is Large for storage-optimized configurations and Normal for other configurations.
 	//
 	// example:
 	//
 	// Normal
 	DiskSizeType *string `json:"diskSizeType,omitempty" xml:"diskSizeType,omitempty"`
 	// The billing method of the component.
+	//
+	// example:
+	//
+	// postPaid
 	PayType *string `json:"payType,omitempty" xml:"payType,omitempty"`
-	// The pod list of the component.
+	// The list of pods for the component.
 	PodsList []*InstanceDetailComponentsPodsList `json:"podsList,omitempty" xml:"podsList,omitempty" type:"Repeated"`
 	// The number of replicas.
 	//
@@ -590,13 +594,25 @@ func (s *InstanceDetailComponents) Validate() error {
 }
 
 type InstanceDetailComponentsDataDisk struct {
-	// Specifies whether to enable the data cloud disk for the query node.
+	// Specifies whether the data cloud disk of the query node is enabled.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// The performance level of the ESSD.
+	//
+	// example:
+	//
+	// PL1
 	PerformanceLevel *string `json:"performanceLevel,omitempty" xml:"performanceLevel,omitempty"`
 	// The capacity of the data cloud disk, in GiB.
+	//
+	// example:
+	//
+	// 100
 	Size *int32 `json:"size,omitempty" xml:"size,omitempty"`
 	// The storage class of the data cloud disk.
+	//
+	// example:
+	//
+	// alicloud-disk-essd-pl1
 	StorageClass *string `json:"storageClass,omitempty" xml:"storageClass,omitempty"`
 }
 
@@ -649,9 +665,17 @@ func (s *InstanceDetailComponentsDataDisk) Validate() error {
 }
 
 type InstanceDetailComponentsPodsList struct {
-	// The Pod ID.
+	// The pod ID.
+	//
+	// example:
+	//
+	// milvus-milvus-standalone-123abc456-7defg
 	PodId *string `json:"podId,omitempty" xml:"podId,omitempty"`
 	// The pod name.
+	//
+	// example:
+	//
+	// milvus-milvus-standalone-123abc456-7defg
 	PodName *string `json:"podName,omitempty" xml:"podName,omitempty"`
 }
 

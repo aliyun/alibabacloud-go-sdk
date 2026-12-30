@@ -32,25 +32,25 @@ type ListInstancesV2ResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The list of instances.
 	Instances []*InstanceDetail `json:"instances,omitempty" xml:"instances,omitempty" type:"Repeated"`
-	// The maximum number of records to retrieve in a single request.
+	// The maximum number of records to return in a single request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token (not currently enabled).
+	// The pagination token. This parameter is currently not enabled.
 	//
 	// example:
 	//
 	// None
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//

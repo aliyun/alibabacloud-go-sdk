@@ -18,12 +18,9 @@ type iDBVersionDetail interface {
 }
 
 type DBVersionDetail struct {
-	// The list of specifications supported by the database version.
-	Specs []*DBVersionDetailSpecs `json:"specs,omitempty" xml:"specs,omitempty" type:"Repeated"`
-	// The status of the database version.
-	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The database version.
-	Version *string `json:"version,omitempty" xml:"version,omitempty"`
+	Specs   []*DBVersionDetailSpecs `json:"specs,omitempty" xml:"specs,omitempty" type:"Repeated"`
+	Status  *string                 `json:"status,omitempty" xml:"status,omitempty"`
+	Version *string                 `json:"version,omitempty" xml:"version,omitempty"`
 }
 
 func (s DBVersionDetail) String() string {
@@ -75,16 +72,11 @@ func (s *DBVersionDetail) Validate() error {
 }
 
 type DBVersionDetailSpecs struct {
-	// The list of component specification configurations.
-	ComponentSpecs []*DBVersionDetailSpecsComponentSpecs `json:"componentSpecs,omitempty" xml:"componentSpecs,omitempty" type:"Repeated"`
-	// Specifies whether high-availability deployment is supported.
-	IsHA *bool `json:"isHA,omitempty" xml:"isHA,omitempty"`
-	// Specifies whether standalone deployment is supported.
-	IsStandalone *bool `json:"isStandalone,omitempty" xml:"isStandalone,omitempty"`
-	// Specifies whether Standalone Pro deployment is supported.
-	IsStandalonePro *bool `json:"isStandalonePro,omitempty" xml:"isStandalonePro,omitempty"`
-	// The zone deployment mode supported by the specification.
-	ZoneMode *string `json:"zoneMode,omitempty" xml:"zoneMode,omitempty"`
+	ComponentSpecs  []*DBVersionDetailSpecsComponentSpecs `json:"componentSpecs,omitempty" xml:"componentSpecs,omitempty" type:"Repeated"`
+	IsHA            *bool                                 `json:"isHA,omitempty" xml:"isHA,omitempty"`
+	IsStandalone    *bool                                 `json:"isStandalone,omitempty" xml:"isStandalone,omitempty"`
+	IsStandalonePro *bool                                 `json:"isStandalonePro,omitempty" xml:"isStandalonePro,omitempty"`
+	ZoneMode        *string                               `json:"zoneMode,omitempty" xml:"zoneMode,omitempty"`
 }
 
 func (s DBVersionDetailSpecs) String() string {
@@ -154,20 +146,13 @@ func (s *DBVersionDetailSpecs) Validate() error {
 }
 
 type DBVersionDetailSpecsComponentSpecs struct {
-	// The default number of replicas for the component.
-	DefaultReplicas *int32 `json:"defaultReplicas,omitempty" xml:"defaultReplicas,omitempty"`
-	// The maximum number of replicas allowed for the component.
-	MaxReplicas *int32 `json:"maxReplicas,omitempty" xml:"maxReplicas,omitempty"`
-	// The minimum number of replicas allowed for the component.
-	MinReplicas *int32 `json:"minReplicas,omitempty" xml:"minReplicas,omitempty"`
-	// The name of the component.
-	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The list of specifications supported by the component.
-	Specs []*string `json:"specs,omitempty" xml:"specs,omitempty" type:"Repeated"`
-	// The step size for adjusting the number of replicas for the component.
-	Step *int32 `json:"step,omitempty" xml:"step,omitempty"`
-	// The type of the component.
-	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	DefaultReplicas *int32    `json:"defaultReplicas,omitempty" xml:"defaultReplicas,omitempty"`
+	MaxReplicas     *int32    `json:"maxReplicas,omitempty" xml:"maxReplicas,omitempty"`
+	MinReplicas     *int32    `json:"minReplicas,omitempty" xml:"minReplicas,omitempty"`
+	Name            *string   `json:"name,omitempty" xml:"name,omitempty"`
+	Specs           []*string `json:"specs,omitempty" xml:"specs,omitempty" type:"Repeated"`
+	Step            *int32    `json:"step,omitempty" xml:"step,omitempty"`
+	Type            *string   `json:"type,omitempty" xml:"type,omitempty"`
 }
 
 func (s DBVersionDetailSpecsComponentSpecs) String() string {

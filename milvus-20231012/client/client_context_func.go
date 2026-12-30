@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// Changes the resource group of a resource.
+// Transfers a resource to another resource group.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -72,7 +72,7 @@ func (client *Client) ChangeResourceGroupWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Creates an ACL group.
+// Creates an access control list (ACL) group.
 //
 // @param request - CreateAclGroupRequest
 //
@@ -131,7 +131,7 @@ func (client *Client) CreateAclGroupWithContext(ctx context.Context, request *Cr
 
 // Summary:
 //
-// Creates the service role required by Milvus to access other cloud products.
+// Creates the service role required for Milvus to access other Alibaba Cloud services.
 //
 // @param headers - map
 //
@@ -181,6 +181,10 @@ func (client *Client) CreateInstanceWithContext(ctx context.Context, request *Cr
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
 	}
@@ -372,7 +376,7 @@ func (client *Client) DeleteInstanceWithContext(ctx context.Context, request *De
 
 // Summary:
 //
-// Get the public IP address whitelist of a Milvus instance.
+// Retrieves the public network access IP whitelist for a Milvus instance.
 //
 // @param request - DescribeAccessControlListRequest
 //
@@ -615,7 +619,7 @@ func (client *Client) ListAclGroupsWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Retrieves a list of Milvus instances under the current account.
+// Queries the Milvus instances under the current account.
 //
 // @param tmpReq - ListInstancesRequest
 //
@@ -666,6 +670,14 @@ func (client *Client) ListInstancesWithContext(ctx context.Context, tmpReq *List
 		query["Tag"] = request.TagShrink
 	}
 
+	if !dara.IsNil(request.DbVersion) {
+		query["dbVersion"] = request.DbVersion
+	}
+
+	if !dara.IsNil(request.ExcludeDbVersion) {
+		query["excludeDbVersion"] = request.ExcludeDbVersion
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Headers: headers,
 		Query:   openapiutil.Query(query),
@@ -692,7 +704,7 @@ func (client *Client) ListInstancesWithContext(ctx context.Context, tmpReq *List
 
 // Summary:
 //
-// Searches for clusters by cluster ID or name.
+// Queries clusters by cluster ID or name.
 //
 // @param tmpReq - ListInstancesV2Request
 //
@@ -844,7 +856,7 @@ func (client *Client) ModifyInstanceConfigWithContext(ctx context.Context, tmpRe
 
 // Summary:
 //
-// Adds tags to resources.
+// Tags specified resources.
 //
 // @param request - TagResourcesRequest
 //
@@ -903,7 +915,7 @@ func (client *Client) TagResourcesWithContext(ctx context.Context, request *TagR
 
 // Summary:
 //
-// Remove resource tags.
+// Deletes tags.
 //
 // @param tmpReq - UnTagResourcesRequest
 //
@@ -976,7 +988,7 @@ func (client *Client) UnTagResourcesWithContext(ctx context.Context, tmpReq *UnT
 
 // Summary:
 //
-// Sets the IP address whitelist for public access to a Milvus instance.
+// Configures the IP address whitelist for public network access to Milvus.
 //
 // @param request - UpdateAccessControlListRequest
 //
@@ -1031,7 +1043,7 @@ func (client *Client) UpdateAccessControlListWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Modifies the CIDR blocks in a specified allow list group.
+// Modifies the whitelist in a group.
 //
 // @param request - UpdateAclGroupCidrsRequest
 //
@@ -1140,6 +1152,10 @@ func (client *Client) UpdateInstanceWithContext(ctx context.Context, request *Up
 		body["instanceName"] = request.InstanceName
 	}
 
+	if !dara.IsNil(request.ResizePreviewId) {
+		body["resizePreviewId"] = request.ResizePreviewId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Headers: headers,
 		Query:   openapiutil.Query(query),
@@ -1167,7 +1183,7 @@ func (client *Client) UpdateInstanceWithContext(ctx context.Context, request *Up
 
 // Summary:
 //
-// Changes the name of an instance.
+// Modifies the name of an instance.
 //
 // @param request - UpdateInstanceNameRequest
 //

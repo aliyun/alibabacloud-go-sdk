@@ -18,20 +18,14 @@ type iRamBindingEntry interface {
 }
 
 type RamBindingEntry struct {
-	// The bound Alibaba Cloud UID.
-	//
 	// example:
 	//
 	// 1234567890123456
 	BoundUid *string `json:"boundUid,omitempty" xml:"boundUid,omitempty"`
-	// The name of the bound RAM user.
-	//
 	// example:
 	//
 	// test-user
 	BoundUserName *string `json:"boundUserName,omitempty" xml:"boundUserName,omitempty"`
-	// The Milvus database username.
-	//
 	// example:
 	//
 	// root

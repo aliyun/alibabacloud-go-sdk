@@ -26,13 +26,13 @@ type iChangeResourceGroupResponseBody interface {
 }
 
 type ChangeResourceGroupResponseBody struct {
-	// The details about the access denial.
+	// AccessDeniedDetail
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The data returned.
+	// The returned data.
 	//
 	// example:
 	//

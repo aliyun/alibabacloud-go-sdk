@@ -18,20 +18,14 @@ type iDlfDatabase interface {
 }
 
 type DlfDatabase struct {
-	// The database name.
-	//
 	// example:
 	//
 	// my_database
 	DatabaseName *string `json:"databaseName,omitempty" xml:"databaseName,omitempty"`
-	// The database description.
-	//
 	// example:
 	//
 	// Test database
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The number of tables.
-	//
 	// example:
 	//
 	// 10

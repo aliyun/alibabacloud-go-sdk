@@ -23,6 +23,10 @@ type iListInstancesRequest interface {
 	GetResourceGroupId() *string
 	SetTag(v []*ListInstancesRequestTag) *ListInstancesRequest
 	GetTag() []*ListInstancesRequestTag
+	SetDbVersion(v string) *ListInstancesRequest
+	GetDbVersion() *string
+	SetExcludeDbVersion(v string) *ListInstancesRequest
+	GetExcludeDbVersion() *string
 }
 
 type ListInstancesRequest struct {
@@ -44,7 +48,7 @@ type ListInstancesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -64,6 +68,18 @@ type ListInstancesRequest struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The tag information.
 	Tag []*ListInstancesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
+	// The Milvus version.
+	//
+	// example:
+	//
+	// 3.0
+	DbVersion *string `json:"dbVersion,omitempty" xml:"dbVersion,omitempty"`
+	// The Milvus versions to exclude.
+	//
+	// example:
+	//
+	// 3.0
+	ExcludeDbVersion *string `json:"excludeDbVersion,omitempty" xml:"excludeDbVersion,omitempty"`
 }
 
 func (s ListInstancesRequest) String() string {
@@ -102,6 +118,14 @@ func (s *ListInstancesRequest) GetTag() []*ListInstancesRequestTag {
 	return s.Tag
 }
 
+func (s *ListInstancesRequest) GetDbVersion() *string {
+	return s.DbVersion
+}
+
+func (s *ListInstancesRequest) GetExcludeDbVersion() *string {
+	return s.ExcludeDbVersion
+}
+
 func (s *ListInstancesRequest) SetClusterId(v string) *ListInstancesRequest {
 	s.ClusterId = &v
 	return s
@@ -134,6 +158,16 @@ func (s *ListInstancesRequest) SetResourceGroupId(v string) *ListInstancesReques
 
 func (s *ListInstancesRequest) SetTag(v []*ListInstancesRequestTag) *ListInstancesRequest {
 	s.Tag = v
+	return s
+}
+
+func (s *ListInstancesRequest) SetDbVersion(v string) *ListInstancesRequest {
+	s.DbVersion = &v
+	return s
+}
+
+func (s *ListInstancesRequest) SetExcludeDbVersion(v string) *ListInstancesRequest {
+	s.ExcludeDbVersion = &v
 	return s
 }
 

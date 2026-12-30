@@ -206,9 +206,9 @@ type ListInstancesResponseBodyData struct {
 	//
 	// - running: The instance is running.
 	//
-	// - updating: The instance is being upgraded, such as cluster specification changes, configuration modifications, and public endpoint toggling.
+	// - updating: The instance is being upgraded, such as cluster scaling, configuration changes, and enabling or disabling public network access.
 	//
-	// - disable: The instance is unavailable because the cluster has expired and requires renewal.
+	// - disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.
 	//
 	// - deleting: The instance is being deleted.
 	//
@@ -224,7 +224,7 @@ type ListInstancesResponseBodyData struct {
 	//
 	// perf
 	NodeType *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
-	// Indicates whether the public endpoint is enabled.
+	// Indicates whether public network access is enabled.
 	//
 	// example:
 	//
@@ -232,9 +232,9 @@ type ListInstancesResponseBodyData struct {
 	OpenPublicNet *bool `json:"OpenPublicNet,omitempty" xml:"OpenPublicNet,omitempty"`
 	// The edition details. Valid values:
 	//
-	// - trial: trial edition
+	// - trial: Starter Edition.
 	//
-	// - standard: standard edition
+	// - standard: Standard Edition.
 	//
 	// example:
 	//
@@ -242,9 +242,9 @@ type ListInstancesResponseBodyData struct {
 	PackageType *string `json:"PackageType,omitempty" xml:"PackageType,omitempty"`
 	// The billing method. Valid values:
 	//
-	// - 0: pay-as-you-go
+	// - 0: Pay-as-you-go.
 	//
-	// - 1: subscription
+	// - 1: Subscription.
 	//
 	// example:
 	//
@@ -274,7 +274,7 @@ type ListInstancesResponseBodyData struct {
 	//
 	// 1234567890123456
 	ResourceOwnerId *string `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The running duration of the instance, in seconds.
+	// The runtime of the instance, in seconds.
 	//
 	// example:
 	//
@@ -289,8 +289,16 @@ type ListInstancesResponseBodyData struct {
 	// The tag information.
 	Tags []*ListInstancesResponseBodyDataTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The software stack version.
+	//
+	// example:
+	//
+	// 2.4.1-1.0-0.0.1
 	TemplateVersion *string `json:"TemplateVersion,omitempty" xml:"TemplateVersion,omitempty"`
 	// The Milvus version.
+	//
+	// example:
+	//
+	// 2.4
 	Version *string `json:"Version,omitempty" xml:"Version,omitempty"`
 	// The VPC ID.
 	//
@@ -304,7 +312,7 @@ type ListInstancesResponseBodyData struct {
 	//
 	// vsw-123xxx
 	VswId *string `json:"VswId,omitempty" xml:"VswId,omitempty"`
-	// The zone.
+	// The zone ID.
 	//
 	// example:
 	//
@@ -546,19 +554,19 @@ func (s *ListInstancesResponseBodyData) Validate() error {
 }
 
 type ListInstancesResponseBodyDataClusterInfo struct {
-	// The port of the Attu component.
+	// The Attu component port.
 	//
 	// example:
 	//
 	// 3000
 	AttuPort *int32 `json:"AttuPort,omitempty" xml:"AttuPort,omitempty"`
-	// The public endpoint.
+	// The public network address.
 	//
 	// example:
 	//
 	// c-123xxx.milvus.aliyuncs.com
 	InternetUrl *string `json:"InternetUrl,omitempty" xml:"InternetUrl,omitempty"`
-	// The internal endpoint.
+	// The internal network address.
 	//
 	// example:
 	//

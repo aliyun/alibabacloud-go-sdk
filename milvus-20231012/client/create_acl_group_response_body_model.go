@@ -26,25 +26,25 @@ type iCreateAclGroupResponseBody interface {
 }
 
 type CreateAclGroupResponseBody struct {
-	// Details about the access denial. This parameter is returned only if a request is denied due to insufficient RAM permissions.
+	// The access denial details. This field is returned only when access is denied due to insufficient RAM permissions.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
-	// The data returned for the request.
+	// The returned result.
 	//
 	// example:
 	//
-	// {\\"instanceId\\": \\"c-fa521a2393de4623\\", \\"orderId\\": \\"271129670950939\\"}
+	// true
 	Data *bool `json:"data,omitempty" xml:"data,omitempty"`
-	// The error code returned if the request fails.
+	// The error code.
 	//
 	// example:
 	//
 	// 0
 	ErrCode *string `json:"errCode,omitempty" xml:"errCode,omitempty"`
-	// The error message returned if the request fails.
+	// The error message.
 	//
 	// example:
 	//
@@ -56,13 +56,13 @@ type CreateAclGroupResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The unique ID generated for the request. Use this ID for troubleshooting.
+	// The request ID.
 	//
 	// example:
 	//
 	// BE7E95C4-10DE-5EA7-9D10-2D3E0FCCE68C
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates if the request succeeded, where a value of `true` means success.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

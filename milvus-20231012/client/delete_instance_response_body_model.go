@@ -20,7 +20,7 @@ type iDeleteInstanceResponseBody interface {
 }
 
 type DeleteInstanceResponseBody struct {
-	// The unique request ID.
+	// The request ID.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type DeleteInstanceResponseBody struct {
 	//
 	// 123456
 	OrderId *string `json:"orderId,omitempty" xml:"orderId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

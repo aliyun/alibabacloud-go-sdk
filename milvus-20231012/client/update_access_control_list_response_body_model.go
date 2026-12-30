@@ -26,13 +26,13 @@ type iUpdateAccessControlListResponseBody interface {
 }
 
 type UpdateAccessControlListResponseBody struct {
-	// The details of the access denial.
+	// The access denial details.
 	//
 	// example:
 	//
 	// {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxxx",     "EncodedDiagnosticMessage": "xxxx",     "AuthPrincipalType": "SubUser",     "AuthPrincipalDisplayName": "xxxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "milvus:xxxx" }
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The returned data.
+	// The response data.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type UpdateAccessControlListResponseBody struct {
 	//
 	// ILLEGAL.MilvusCidrFormat
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The HTTP status code of the request.
+	// The HTTP status code.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type UpdateAccessControlListResponseBody struct {
 	//
 	// ABCD-1234-5678-EFGH
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

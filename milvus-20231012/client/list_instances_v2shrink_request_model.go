@@ -48,13 +48,13 @@ type ListInstancesV2ShrinkRequest struct {
 	//
 	// milvus-test
 	InstanceName *string `json:"instanceName,omitempty" xml:"instanceName,omitempty"`
-	// The maximum number of records to retrieve in a single request.
+	// The maximum number of records to return in a single request.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token for the next request (not currently enabled).
+	// The pagination token for the next request. This parameter is currently not enabled.
 	//
 	// example:
 	//

@@ -18,7 +18,11 @@ type iUpdateAclGroupCidrsRequest interface {
 }
 
 type UpdateAclGroupCidrsRequest struct {
-	// The name of the allow list group.
+	// The name of the whitelist group.
+	//
+	// example:
+	//
+	// acl_demo_001
 	GroupName *string `json:"groupName,omitempty" xml:"groupName,omitempty"`
 	// The instance ID.
 	//
@@ -26,7 +30,7 @@ type UpdateAclGroupCidrsRequest struct {
 	//
 	// c-xxxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The new CIDR blocks for the allow list group. To specify multiple CIDR blocks, separate them with a comma.
+	// The CIDR blocks.
 	//
 	// example:
 	//

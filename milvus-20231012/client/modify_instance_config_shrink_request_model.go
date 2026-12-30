@@ -40,7 +40,7 @@ type ModifyInstanceConfigShrinkRequest struct {
 	//
 	// example:
 	//
-	// dataCoord:\\n  segment:\\n    maxSize: 1024
+	// dataCoord:\n  segment:\n    maxSize: 1024
 	UserConfig *string `json:"UserConfig,omitempty" xml:"UserConfig,omitempty"`
 	// Submits the instance configurations to be updated as a JSON object.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`

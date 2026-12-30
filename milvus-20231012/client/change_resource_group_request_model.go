@@ -22,7 +22,7 @@ type iChangeResourceGroupRequest interface {
 }
 
 type ChangeResourceGroupRequest struct {
-	// The new resource group ID.
+	// The ID of the destination resource group.
 	//
 	// This parameter is required.
 	//

@@ -23,6 +23,10 @@ type iListInstancesShrinkRequest interface {
 	GetResourceGroupId() *string
 	SetTagShrink(v string) *ListInstancesShrinkRequest
 	GetTagShrink() *string
+	SetDbVersion(v string) *ListInstancesShrinkRequest
+	GetDbVersion() *string
+	SetExcludeDbVersion(v string) *ListInstancesShrinkRequest
+	GetExcludeDbVersion() *string
 }
 
 type ListInstancesShrinkRequest struct {
@@ -44,7 +48,7 @@ type ListInstancesShrinkRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -64,6 +68,18 @@ type ListInstancesShrinkRequest struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The tag information.
 	TagShrink *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
+	// The Milvus version.
+	//
+	// example:
+	//
+	// 3.0
+	DbVersion *string `json:"dbVersion,omitempty" xml:"dbVersion,omitempty"`
+	// The Milvus versions to exclude.
+	//
+	// example:
+	//
+	// 3.0
+	ExcludeDbVersion *string `json:"excludeDbVersion,omitempty" xml:"excludeDbVersion,omitempty"`
 }
 
 func (s ListInstancesShrinkRequest) String() string {
@@ -102,6 +118,14 @@ func (s *ListInstancesShrinkRequest) GetTagShrink() *string {
 	return s.TagShrink
 }
 
+func (s *ListInstancesShrinkRequest) GetDbVersion() *string {
+	return s.DbVersion
+}
+
+func (s *ListInstancesShrinkRequest) GetExcludeDbVersion() *string {
+	return s.ExcludeDbVersion
+}
+
 func (s *ListInstancesShrinkRequest) SetClusterId(v string) *ListInstancesShrinkRequest {
 	s.ClusterId = &v
 	return s
@@ -134,6 +158,16 @@ func (s *ListInstancesShrinkRequest) SetResourceGroupId(v string) *ListInstances
 
 func (s *ListInstancesShrinkRequest) SetTagShrink(v string) *ListInstancesShrinkRequest {
 	s.TagShrink = &v
+	return s
+}
+
+func (s *ListInstancesShrinkRequest) SetDbVersion(v string) *ListInstancesShrinkRequest {
+	s.DbVersion = &v
+	return s
+}
+
+func (s *ListInstancesShrinkRequest) SetExcludeDbVersion(v string) *ListInstancesShrinkRequest {
+	s.ExcludeDbVersion = &v
 	return s
 }
 

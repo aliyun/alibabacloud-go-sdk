@@ -18,7 +18,7 @@ type iCreateInstanceResponseBody interface {
 }
 
 type CreateInstanceResponseBody struct {
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
@@ -89,7 +89,7 @@ type CreateInstanceResponseBodyData struct {
 	//
 	// example:
 	//
-	// xxx
+	// 270000000000001
 	OrderId *string `json:"orderId,omitempty" xml:"orderId,omitempty"`
 }
 

@@ -16,7 +16,7 @@ type iUpdateInstanceNameRequest interface {
 }
 
 type UpdateInstanceNameRequest struct {
-	// The name of the instance.
+	// The instance name.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type UpdateInstanceNameRequest struct {
 	//
 	// milvus-test
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//

@@ -18,17 +18,13 @@ type iUpdateAccessControlListRequest interface {
 }
 
 type UpdateAccessControlListRequest struct {
-	// The public access control ID.
+	// The public network access control ID.
 	//
 	// example:
 	//
 	// acl-123xxx
 	AclId *string `json:"AclId,omitempty" xml:"AclId,omitempty"`
 	// The CIDR block.
-	//
-	// example:
-	//
-	// ``192.168.**.**``/24,``172.1.**.**``/16
 	Cidr *string `json:"Cidr,omitempty" xml:"Cidr,omitempty"`
 	// The instance ID.
 	//

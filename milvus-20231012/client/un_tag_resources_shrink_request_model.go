@@ -22,7 +22,7 @@ type iUnTagResourcesShrinkRequest interface {
 }
 
 type UnTagResourcesShrinkRequest struct {
-	// Specifies whether to remove all tags from the resources. This parameter takes effect only when the TagKey parameter is left empty. Valid values: true, false, True, and False. Default: false.
+	// Specifies whether to delete all tags. This parameter takes effect only when the tags parameter is empty. Valid values: true, false, True, and False. Default value: false.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type UnTagResourcesShrinkRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource IDs. A maximum of 50 resource IDs are supported.
+	// The resource IDs. You can specify up to 50 resource IDs.
 	//
 	// This parameter is required.
 	ResourceIdShrink *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
@@ -48,7 +48,7 @@ type UnTagResourcesShrinkRequest struct {
 	//
 	// instance
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tag keys to remove. A maximum of 20 tag keys are supported.
+	// The tag keys. You can specify up to 20 tag keys.
 	TagKeyShrink *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
 }
 

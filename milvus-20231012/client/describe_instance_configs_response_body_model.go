@@ -36,7 +36,7 @@ type DescribeInstanceConfigsResponseBody struct {
 	//
 	// example:
 	//
-	// dataCoord:\\n  enableCompaction: true
+	// dataCoord:\n  enableCompaction: true
 	Data []byte `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The error code.
 	//

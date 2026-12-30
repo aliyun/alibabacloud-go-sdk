@@ -20,26 +20,18 @@ type iRamAccount interface {
 }
 
 type RamAccount struct {
-	// Indicates whether the RAM user can be bound.
-	//
 	// example:
 	//
 	// true
 	Bindable *bool `json:"bindable,omitempty" xml:"bindable,omitempty"`
-	// The display name.
-	//
 	// example:
 	//
 	// Test User
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The Alibaba Cloud UID.
-	//
 	// example:
 	//
 	// 1234567890123456
 	Uid *string `json:"uid,omitempty" xml:"uid,omitempty"`
-	// The RAM username.
-	//
 	// example:
 	//
 	// test-user

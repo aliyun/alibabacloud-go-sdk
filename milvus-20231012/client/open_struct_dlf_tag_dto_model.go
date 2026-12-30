@@ -11,6 +11,8 @@ type iOpenStructDlfTagDto interface {
 	GoString() string
 	SetSnapshotId(v int64) *OpenStructDlfTagDto
 	GetSnapshotId() *int64
+	SetSnapshotIdString(v string) *OpenStructDlfTagDto
+	GetSnapshotIdString() *string
 	SetTagName(v string) *OpenStructDlfTagDto
 	GetTagName() *string
 	SetTimeMillis(v int64) *OpenStructDlfTagDto
@@ -24,6 +26,10 @@ type OpenStructDlfTagDto struct {
 	//
 	// 123456789
 	SnapshotId *int64 `json:"snapshotId,omitempty" xml:"snapshotId,omitempty"`
+	// example:
+	//
+	// 9007199254740993
+	SnapshotIdString *string `json:"snapshotIdString,omitempty" xml:"snapshotIdString,omitempty"`
 	// example:
 	//
 	// milvus-auto-20260101
@@ -50,6 +56,10 @@ func (s *OpenStructDlfTagDto) GetSnapshotId() *int64 {
 	return s.SnapshotId
 }
 
+func (s *OpenStructDlfTagDto) GetSnapshotIdString() *string {
+	return s.SnapshotIdString
+}
+
 func (s *OpenStructDlfTagDto) GetTagName() *string {
 	return s.TagName
 }
@@ -64,6 +74,11 @@ func (s *OpenStructDlfTagDto) GetTotalRecordCount() *int64 {
 
 func (s *OpenStructDlfTagDto) SetSnapshotId(v int64) *OpenStructDlfTagDto {
 	s.SnapshotId = &v
+	return s
+}
+
+func (s *OpenStructDlfTagDto) SetSnapshotIdString(v string) *OpenStructDlfTagDto {
+	s.SnapshotIdString = &v
 	return s
 }
 

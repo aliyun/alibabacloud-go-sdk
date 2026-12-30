@@ -26,7 +26,7 @@ type iUpdateInstanceNameResponseBody interface {
 }
 
 type UpdateInstanceNameResponseBody struct {
-	// Details about the access denied error.
+	// The access denied details.
 	//
 	// example:
 	//

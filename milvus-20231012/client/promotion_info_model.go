@@ -26,20 +26,13 @@ type iPromotionInfo interface {
 }
 
 type PromotionInfo struct {
-	// The available discount amount.
-	CanPromFee *string `json:"canPromFee,omitempty" xml:"canPromFee,omitempty"`
-	// Specifies whether the promotion is selected.
-	IsSelected *bool `json:"isSelected,omitempty" xml:"isSelected,omitempty"`
-	// The promotion description.
-	PromotionDesc *string `json:"promotionDesc,omitempty" xml:"promotionDesc,omitempty"`
-	// The promotion name.
-	PromotionName *string `json:"promotionName,omitempty" xml:"promotionName,omitempty"`
-	// The promotion option code.
+	CanPromFee          *string `json:"canPromFee,omitempty" xml:"canPromFee,omitempty"`
+	IsSelected          *bool   `json:"isSelected,omitempty" xml:"isSelected,omitempty"`
+	PromotionDesc       *string `json:"promotionDesc,omitempty" xml:"promotionDesc,omitempty"`
+	PromotionName       *string `json:"promotionName,omitempty" xml:"promotionName,omitempty"`
 	PromotionOptionCode *string `json:"promotionOptionCode,omitempty" xml:"promotionOptionCode,omitempty"`
-	// The promotion option number.
-	PromotionOptionNo *string `json:"promotionOptionNo,omitempty" xml:"promotionOptionNo,omitempty"`
-	// Indicates whether the promotion is selected.
-	Selected *bool `json:"selected,omitempty" xml:"selected,omitempty"`
+	PromotionOptionNo   *string `json:"promotionOptionNo,omitempty" xml:"promotionOptionNo,omitempty"`
+	Selected            *bool   `json:"selected,omitempty" xml:"selected,omitempty"`
 }
 
 func (s PromotionInfo) String() string {

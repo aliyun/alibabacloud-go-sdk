@@ -32,62 +32,42 @@ type iDlfFieldSchema interface {
 }
 
 type DlfFieldSchema struct {
-	// The field comment.
-	//
 	// example:
 	//
 	// Primary key field
 	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
-	// The vector dimensions.
-	//
 	// example:
 	//
 	// 128
 	Dimension *int32 `json:"dimension,omitempty" xml:"dimension,omitempty"`
-	// The DLF field type.
-	//
 	// example:
 	//
 	// BIGINT
 	DlfFieldType *string `json:"dlfFieldType,omitempty" xml:"dlfFieldType,omitempty"`
-	// The field name.
-	//
 	// example:
 	//
 	// id
 	FieldName *string `json:"fieldName,omitempty" xml:"fieldName,omitempty"`
-	// Indicates whether the field is a primary key.
-	//
 	// example:
 	//
 	// true
 	IsPrimaryKey *bool `json:"isPrimaryKey,omitempty" xml:"isPrimaryKey,omitempty"`
-	// Indicates whether mapping is supported.
-	//
 	// example:
 	//
 	// true
 	IsSupported *bool `json:"isSupported,omitempty" xml:"isSupported,omitempty"`
-	// Indicates whether the field is a vector field.
-	//
 	// example:
 	//
 	// false
 	IsVectorField *bool `json:"isVectorField,omitempty" xml:"isVectorField,omitempty"`
-	// The Milvus field type.
-	//
 	// example:
 	//
 	// Int64
 	MilvusFieldType *string `json:"milvusFieldType,omitempty" xml:"milvusFieldType,omitempty"`
-	// Indicates whether the field can be null.
-	//
 	// example:
 	//
 	// true
 	Nullable *bool `json:"nullable,omitempty" xml:"nullable,omitempty"`
-	// The reason mapping is not supported.
-	//
 	// example:
 	//
 	// Unsupported type

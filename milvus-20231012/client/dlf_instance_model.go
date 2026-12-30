@@ -22,32 +22,22 @@ type iDlfInstance interface {
 }
 
 type DlfInstance struct {
-	// The DLF instance ID.
-	//
 	// example:
 	//
 	// dlf-cn-xxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The DLF instance name.
-	//
 	// example:
 	//
 	// my-dlf-instance
 	InstanceName *string `json:"instanceName,omitempty" xml:"instanceName,omitempty"`
-	// The instance type.
-	//
 	// example:
 	//
 	// DLF_2_0
 	InstanceType *string `json:"instanceType,omitempty" xml:"instanceType,omitempty"`
-	// The region ID.
-	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The instance status.
-	//
 	// example:
 	//
 	// RUNNING

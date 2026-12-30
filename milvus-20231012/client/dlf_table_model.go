@@ -22,32 +22,22 @@ type iDlfTable interface {
 }
 
 type DlfTable struct {
-	// The table description.
-	//
 	// example:
 	//
 	// Test table
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The table storage location.
-	//
 	// example:
 	//
 	// oss://bucket/path
 	Location *string `json:"location,omitempty" xml:"location,omitempty"`
-	// The table format.
-	//
 	// example:
 	//
 	// PAIMON
 	TableFormat *string `json:"tableFormat,omitempty" xml:"tableFormat,omitempty"`
-	// The table name.
-	//
 	// example:
 	//
 	// my_table
 	TableName *string `json:"tableName,omitempty" xml:"tableName,omitempty"`
-	// The table type.
-	//
 	// example:
 	//
 	// MANAGED

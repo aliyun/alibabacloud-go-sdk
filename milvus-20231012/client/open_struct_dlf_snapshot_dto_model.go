@@ -19,6 +19,8 @@ type iOpenStructDlfSnapshotDto interface {
 	GetSchemaId() *int64
 	SetSnapshotId(v int64) *OpenStructDlfSnapshotDto
 	GetSnapshotId() *int64
+	SetSnapshotIdString(v string) *OpenStructDlfSnapshotDto
+	GetSnapshotIdString() *string
 	SetTimeMillis(v int64) *OpenStructDlfSnapshotDto
 	GetTimeMillis() *int64
 	SetTotalRecordCount(v int64) *OpenStructDlfSnapshotDto
@@ -46,6 +48,10 @@ type OpenStructDlfSnapshotDto struct {
 	//
 	// 123456789
 	SnapshotId *int64 `json:"snapshotId,omitempty" xml:"snapshotId,omitempty"`
+	// example:
+	//
+	// 9007199254740993
+	SnapshotIdString *string `json:"snapshotIdString,omitempty" xml:"snapshotIdString,omitempty"`
 	// example:
 	//
 	// 1711334400000
@@ -84,6 +90,10 @@ func (s *OpenStructDlfSnapshotDto) GetSnapshotId() *int64 {
 	return s.SnapshotId
 }
 
+func (s *OpenStructDlfSnapshotDto) GetSnapshotIdString() *string {
+	return s.SnapshotIdString
+}
+
 func (s *OpenStructDlfSnapshotDto) GetTimeMillis() *int64 {
 	return s.TimeMillis
 }
@@ -114,6 +124,11 @@ func (s *OpenStructDlfSnapshotDto) SetSchemaId(v int64) *OpenStructDlfSnapshotDt
 
 func (s *OpenStructDlfSnapshotDto) SetSnapshotId(v int64) *OpenStructDlfSnapshotDto {
 	s.SnapshotId = &v
+	return s
+}
+
+func (s *OpenStructDlfSnapshotDto) SetSnapshotIdString(v string) *OpenStructDlfSnapshotDto {
+	s.SnapshotIdString = &v
 	return s
 }
 
