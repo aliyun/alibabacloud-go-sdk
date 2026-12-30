@@ -50,7 +50,7 @@ type ListAiModelSourceModelsRequest struct {
 	//
 	// ms-d00000000000000000000
 	ModelSourceId *string `json:"modelSourceId,omitempty" xml:"modelSourceId,omitempty"`
-	// The pagination token returned from the previous page. Omit this parameter for the first page. The value is empty or omitted for the last page.
+	// The query position returned from the previous page. Omit this parameter for the first page. For the last page, this parameter is empty or omitted.
 	//
 	// example:
 	//

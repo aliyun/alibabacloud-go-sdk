@@ -20,7 +20,7 @@ type iListAiModelCardsRequest interface {
 }
 
 type ListAiModelCardsRequest struct {
-	// The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.
+	// The ID of the AI target instance. The specified instance must exist, belong to the current account, and be an AI target instance.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type ListAiModelCardsRequest struct {
 	//
 	// qwen
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The page number. Default value: 1. The value must be greater than or equal to 1.
+	// The page number. Default value: 1. Valid values: greater than or equal to 1.
 	//
 	// example:
 	//

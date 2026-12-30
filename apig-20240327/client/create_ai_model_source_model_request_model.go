@@ -34,13 +34,13 @@ type CreateAiModelSourceModelRequest struct {
 	AvailablePaths []*CreateAiModelSourceModelRequestAvailablePaths `json:"availablePaths,omitempty" xml:"availablePaths,omitempty" type:"Repeated"`
 	// The credit pricing configuration for the model.
 	Credit *CreateAiModelSourceModelRequestCredit `json:"credit,omitempty" xml:"credit,omitempty" type:"Struct"`
-	// The endpoint declaration version. A value of 1 or the default value follows the legacy rules. A value of 2 uses the confirmed invocation method.
+	// The endpoint schema version. If this parameter is left empty or set to 1, the original rules are used. If this parameter is set to 2, the confirmed invocation method is used.
 	//
 	// example:
 	//
 	// 2
 	EndpointSchemaVersion *int32 `json:"endpointSchemaVersion,omitempty" xml:"endpointSchemaVersion,omitempty"`
-	// The confirmation basis returned in the preview after you bind the model source. Submit this value along with the complete endpoint list when you use the new declaration version.
+	// The confirmation basis returned in the preview after binding the model source. Submit this parameter together with the complete endpoint list when using the new schema.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type CreateAiModelSourceModelRequest struct {
 	//
 	// {"nativeStreaming":true}
 	Features map[string]interface{} `json:"features,omitempty" xml:"features,omitempty"`
-	// The token limits and input and output modality information for the model.
+	// The token limits and input and output modality information of the model.
 	Meta *CreateAiModelSourceModelRequestMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
 	// The actual model name used by the upstream service.
 	//
@@ -62,7 +62,7 @@ type CreateAiModelSourceModelRequest struct {
 	//
 	// qwen-plus
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The ID of the model source. Use the modelSourceId returned by the CreateAiModelSource operation.
+	// The model source ID. Use the modelSourceId returned by CreateAiModelSource.
 	//
 	// This parameter is required.
 	//
@@ -191,7 +191,7 @@ func (s *CreateAiModelSourceModelRequest) Validate() error {
 }
 
 type CreateAiModelSourceModelRequestAvailablePaths struct {
-	// Specify /v1/chat/completions only when you convert messages in the new version.
+	// Specify /v1/chat/completions only when converting to the new Messages format.
 	//
 	// example:
 	//
@@ -203,7 +203,7 @@ type CreateAiModelSourceModelRequestAvailablePaths struct {
 	//
 	// /v1/chat/completions
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The protocol type used for the invocation path.
+	// The protocol type used by the invocation path.
 	//
 	// example:
 	//
@@ -251,25 +251,25 @@ func (s *CreateAiModelSourceModelRequestAvailablePaths) Validate() error {
 }
 
 type CreateAiModelSourceModelRequestCredit struct {
-	// The number of credits per million cached input tokens. Must be a non-negative number. A value of 0 indicates that cached input is free of charge.
+	// The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.
 	//
 	// example:
 	//
 	// 0.1
 	CacheCost *float32 `json:"cacheCost,omitempty" xml:"cacheCost,omitempty"`
-	// The number of credits per million input tokens. Must be a non-negative number. A value of 0 indicates that the input is free of charge.
+	// The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.
 	//
 	// example:
 	//
 	// 1
 	InputCost *float32 `json:"inputCost,omitempty" xml:"inputCost,omitempty"`
-	// The number of credits per million output tokens. Must be a non-negative number. A value of 0 indicates that the output is free of charge.
+	// The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
 	//
 	// example:
 	//
 	// 2
 	OutputCost *float32 `json:"outputCost,omitempty" xml:"outputCost,omitempty"`
-	// The pricing method. Valid value: fixed (fixed credit pricing).
+	// The pricing method. Valid values: fixed (fixed credit pricing).
 	//
 	// example:
 	//
@@ -344,10 +344,24 @@ type CreateAiModelSourceModelRequestMeta struct {
 	//
 	// 40960
 	MaxTokens *int64 `json:"maxTokens,omitempty" xml:"maxTokens,omitempty"`
+	// The custom metering rules for non-catalog models. Both mediaTemplate and usageWeights must be configured.
+	MediaMetering *CreateAiModelSourceModelRequestMetaMediaMetering `json:"mediaMetering,omitempty" xml:"mediaMetering,omitempty" type:"Struct"`
+	// The standard model name from the same provider reused for non-catalog models. Use this parameter together with usageWeights. Omit this parameter for standard models.
+	//
+	// example:
+	//
+	// wan2.7-image-pro
+	MediaTemplate *string `json:"mediaTemplate,omitempty" xml:"mediaTemplate,omitempty"`
 	// The input modalities supported by the model.
 	SupportedInputModalities []*string `json:"supportedInputModalities,omitempty" xml:"supportedInputModalities,omitempty" type:"Repeated"`
 	// The output modalities supported by the model.
 	SupportedOutputModalities []*string `json:"supportedOutputModalities,omitempty" xml:"supportedOutputModalities,omitempty" type:"Repeated"`
+	// The itemized unit prices. The key is the metric name or "metric name:tier", and the value is an integer from 0 to 1000000000000, in microcredits.
+	//
+	// example:
+	//
+	// {"output_images":500000}
+	UsageWeights map[string]*int64 `json:"usageWeights,omitempty" xml:"usageWeights,omitempty"`
 }
 
 func (s CreateAiModelSourceModelRequestMeta) String() string {
@@ -370,12 +384,24 @@ func (s *CreateAiModelSourceModelRequestMeta) GetMaxTokens() *int64 {
 	return s.MaxTokens
 }
 
+func (s *CreateAiModelSourceModelRequestMeta) GetMediaMetering() *CreateAiModelSourceModelRequestMetaMediaMetering {
+	return s.MediaMetering
+}
+
+func (s *CreateAiModelSourceModelRequestMeta) GetMediaTemplate() *string {
+	return s.MediaTemplate
+}
+
 func (s *CreateAiModelSourceModelRequestMeta) GetSupportedInputModalities() []*string {
 	return s.SupportedInputModalities
 }
 
 func (s *CreateAiModelSourceModelRequestMeta) GetSupportedOutputModalities() []*string {
 	return s.SupportedOutputModalities
+}
+
+func (s *CreateAiModelSourceModelRequestMeta) GetUsageWeights() map[string]*int64 {
+	return s.UsageWeights
 }
 
 func (s *CreateAiModelSourceModelRequestMeta) SetMaxInputTokens(v int64) *CreateAiModelSourceModelRequestMeta {
@@ -393,6 +419,16 @@ func (s *CreateAiModelSourceModelRequestMeta) SetMaxTokens(v int64) *CreateAiMod
 	return s
 }
 
+func (s *CreateAiModelSourceModelRequestMeta) SetMediaMetering(v *CreateAiModelSourceModelRequestMetaMediaMetering) *CreateAiModelSourceModelRequestMeta {
+	s.MediaMetering = v
+	return s
+}
+
+func (s *CreateAiModelSourceModelRequestMeta) SetMediaTemplate(v string) *CreateAiModelSourceModelRequestMeta {
+	s.MediaTemplate = &v
+	return s
+}
+
 func (s *CreateAiModelSourceModelRequestMeta) SetSupportedInputModalities(v []*string) *CreateAiModelSourceModelRequestMeta {
 	s.SupportedInputModalities = v
 	return s
@@ -403,6 +439,87 @@ func (s *CreateAiModelSourceModelRequestMeta) SetSupportedOutputModalities(v []*
 	return s
 }
 
+func (s *CreateAiModelSourceModelRequestMeta) SetUsageWeights(v map[string]*int64) *CreateAiModelSourceModelRequestMeta {
+	s.UsageWeights = v
+	return s
+}
+
 func (s *CreateAiModelSourceModelRequestMeta) Validate() error {
+	if s.MediaMetering != nil {
+		if err := s.MediaMetering.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type CreateAiModelSourceModelRequestMetaMediaMetering struct {
+	// The display name of each metering metric. The key must match the metric name in dimensions.
+	//
+	// example:
+	//
+	// {"pages":"页数"}
+	Labels map[string]*string `json:"labels,omitempty" xml:"labels,omitempty"`
+	// Submit a JSON object and retain the original field names and nested structure of the rules. strategy specifies the pre-authorization method. dimensions defines the actual usage actual and the on-demand estimated usage estimate by metric. For fixed pre-authorization, use fixed_micros, in microcredits.
+	//
+	// example:
+	//
+	// {"strategy":"fixed","fixed_micros":1000000,"dimensions":{"pages":{"actual":{"op":"count","path":"output.pages"}}}}
+	Program map[string]interface{} `json:"program,omitempty" xml:"program,omitempty"`
+	// The custom pricing tiers. Omit this parameter if no tiers are defined.
+	Tiers []*string `json:"tiers,omitempty" xml:"tiers,omitempty" type:"Repeated"`
+	// The pricing unit of each metering metric. The key must match the metric name in dimensions.
+	//
+	// example:
+	//
+	// {"pages":"页"}
+	Units map[string]*string `json:"units,omitempty" xml:"units,omitempty"`
+}
+
+func (s CreateAiModelSourceModelRequestMetaMediaMetering) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateAiModelSourceModelRequestMetaMediaMetering) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAiModelSourceModelRequestMetaMediaMetering) GetLabels() map[string]*string {
+	return s.Labels
+}
+
+func (s *CreateAiModelSourceModelRequestMetaMediaMetering) GetProgram() map[string]interface{} {
+	return s.Program
+}
+
+func (s *CreateAiModelSourceModelRequestMetaMediaMetering) GetTiers() []*string {
+	return s.Tiers
+}
+
+func (s *CreateAiModelSourceModelRequestMetaMediaMetering) GetUnits() map[string]*string {
+	return s.Units
+}
+
+func (s *CreateAiModelSourceModelRequestMetaMediaMetering) SetLabels(v map[string]*string) *CreateAiModelSourceModelRequestMetaMediaMetering {
+	s.Labels = v
+	return s
+}
+
+func (s *CreateAiModelSourceModelRequestMetaMediaMetering) SetProgram(v map[string]interface{}) *CreateAiModelSourceModelRequestMetaMediaMetering {
+	s.Program = v
+	return s
+}
+
+func (s *CreateAiModelSourceModelRequestMetaMediaMetering) SetTiers(v []*string) *CreateAiModelSourceModelRequestMetaMediaMetering {
+	s.Tiers = v
+	return s
+}
+
+func (s *CreateAiModelSourceModelRequestMetaMediaMetering) SetUnits(v map[string]*string) *CreateAiModelSourceModelRequestMetaMediaMetering {
+	s.Units = v
+	return s
+}
+
+func (s *CreateAiModelSourceModelRequestMetaMediaMetering) Validate() error {
 	return dara.Validate(s)
 }

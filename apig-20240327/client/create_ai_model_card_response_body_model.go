@@ -26,7 +26,7 @@ type CreateAiModelCardResponseBody struct {
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The model card information returned after the model card is created.
+	// The model card information returned upon successful creation.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ func (s *CreateAiModelCardResponseBody) Validate() error {
 }
 
 type CreateAiModelCardResponseBodyData struct {
-	// The list of call paths supported by the model.
+	// The list of invocation paths supported by the model.
 	//
 	// example:
 	//
@@ -112,13 +112,13 @@ type CreateAiModelCardResponseBodyData struct {
 	//
 	// {"type":"fixed","inputCost":1.5,"outputCost":3,"cacheCost":0.5}
 	Credit *CreateAiModelCardResponseBodyDataCredit `json:"credit,omitempty" xml:"credit,omitempty" type:"Struct"`
-	// The model capability switches.
+	// The model feature switches.
 	//
 	// example:
 	//
 	// {"functionCalling":true,"toolChoice":true}
 	Features map[string]interface{} `json:"features,omitempty" xml:"features,omitempty"`
-	// The AI gateway instance ID to which the model card belongs.
+	// The instance ID of the AI gateway to which the model card belongs.
 	//
 	// example:
 	//
@@ -130,13 +130,13 @@ type CreateAiModelCardResponseBodyData struct {
 	//
 	// {"maxInputTokens":131072,"maxOutputTokens":8192,"maxTokens":131072,"supportedInputModalities":["text","image"],"supportedOutputModalities":["text"]}
 	Meta *CreateAiModelCardResponseBodyDataMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
-	// The ID of the model card.
+	// The model card ID.
 	//
 	// example:
 	//
 	// mc-8c13d2b4f8a1
 	ModelCardId *string `json:"modelCardId,omitempty" xml:"modelCardId,omitempty"`
-	// The name of the model.
+	// The model name.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type CreateAiModelCardResponseBodyData struct {
 	//
 	// qwen
 	ModelProvider *string `json:"modelProvider,omitempty" xml:"modelProvider,omitempty"`
-	// The source of the model card. Currently, user is returned.
+	// The source of the model card. The current value is user.
 	//
 	// example:
 	//
@@ -284,7 +284,7 @@ func (s *CreateAiModelCardResponseBodyData) Validate() error {
 }
 
 type CreateAiModelCardResponseBodyDataAvailablePaths struct {
-	// The model call path.
+	// The model invocation path.
 	//
 	// example:
 	//
@@ -329,25 +329,25 @@ func (s *CreateAiModelCardResponseBodyDataAvailablePaths) Validate() error {
 }
 
 type CreateAiModelCardResponseBodyDataCredit struct {
-	// The cost of cache hit tokens, in Credits per million tokens.
+	// The cache hit token cost, in Credits per million tokens.
 	//
 	// example:
 	//
 	// 0.5
 	CacheCost *float32 `json:"cacheCost,omitempty" xml:"cacheCost,omitempty"`
-	// The cost of input tokens, in Credits per million tokens.
+	// The input token cost, in Credits per million tokens.
 	//
 	// example:
 	//
 	// 1.5
 	InputCost *float32 `json:"inputCost,omitempty" xml:"inputCost,omitempty"`
-	// The cost of output tokens, in Credits per million tokens.
+	// The output token cost, in Credits per million tokens.
 	//
 	// example:
 	//
 	// 3
 	OutputCost *float32 `json:"outputCost,omitempty" xml:"outputCost,omitempty"`
-	// The billing type. Currently, fixed is returned.
+	// The billing type. The current value is fixed.
 	//
 	// example:
 	//
@@ -422,6 +422,14 @@ type CreateAiModelCardResponseBodyDataMeta struct {
 	//
 	// 131072
 	MaxTokens *int64 `json:"maxTokens,omitempty" xml:"maxTokens,omitempty"`
+	// The custom metering rules for out-of-catalog models. Both mediaTemplate and usageWeights must be configured.
+	MediaMetering *CreateAiModelCardResponseBodyDataMetaMediaMetering `json:"mediaMetering,omitempty" xml:"mediaMetering,omitempty" type:"Struct"`
+	// The standard model name of the same provider reused for out-of-catalog models. Use this parameter together with usageWeights. Omit this parameter for standard models.
+	//
+	// example:
+	//
+	// wan2.7-image-pro
+	MediaTemplate *string `json:"mediaTemplate,omitempty" xml:"mediaTemplate,omitempty"`
 	// The list of input modalities supported by the model.
 	//
 	// example:
@@ -434,6 +442,12 @@ type CreateAiModelCardResponseBodyDataMeta struct {
 	//
 	// ["text"]
 	SupportedOutputModalities []*string `json:"supportedOutputModalities,omitempty" xml:"supportedOutputModalities,omitempty" type:"Repeated"`
+	// The itemized unit prices. The key is the metric name or "metric name:tier", and the value is an integer from 0 to 1,000,000,000,000, in millionths of a Credit.
+	//
+	// example:
+	//
+	// {"output_images":500000}
+	UsageWeights map[string]*int64 `json:"usageWeights,omitempty" xml:"usageWeights,omitempty"`
 }
 
 func (s CreateAiModelCardResponseBodyDataMeta) String() string {
@@ -456,12 +470,24 @@ func (s *CreateAiModelCardResponseBodyDataMeta) GetMaxTokens() *int64 {
 	return s.MaxTokens
 }
 
+func (s *CreateAiModelCardResponseBodyDataMeta) GetMediaMetering() *CreateAiModelCardResponseBodyDataMetaMediaMetering {
+	return s.MediaMetering
+}
+
+func (s *CreateAiModelCardResponseBodyDataMeta) GetMediaTemplate() *string {
+	return s.MediaTemplate
+}
+
 func (s *CreateAiModelCardResponseBodyDataMeta) GetSupportedInputModalities() []*string {
 	return s.SupportedInputModalities
 }
 
 func (s *CreateAiModelCardResponseBodyDataMeta) GetSupportedOutputModalities() []*string {
 	return s.SupportedOutputModalities
+}
+
+func (s *CreateAiModelCardResponseBodyDataMeta) GetUsageWeights() map[string]*int64 {
+	return s.UsageWeights
 }
 
 func (s *CreateAiModelCardResponseBodyDataMeta) SetMaxInputTokens(v int64) *CreateAiModelCardResponseBodyDataMeta {
@@ -479,6 +505,16 @@ func (s *CreateAiModelCardResponseBodyDataMeta) SetMaxTokens(v int64) *CreateAiM
 	return s
 }
 
+func (s *CreateAiModelCardResponseBodyDataMeta) SetMediaMetering(v *CreateAiModelCardResponseBodyDataMetaMediaMetering) *CreateAiModelCardResponseBodyDataMeta {
+	s.MediaMetering = v
+	return s
+}
+
+func (s *CreateAiModelCardResponseBodyDataMeta) SetMediaTemplate(v string) *CreateAiModelCardResponseBodyDataMeta {
+	s.MediaTemplate = &v
+	return s
+}
+
 func (s *CreateAiModelCardResponseBodyDataMeta) SetSupportedInputModalities(v []*string) *CreateAiModelCardResponseBodyDataMeta {
 	s.SupportedInputModalities = v
 	return s
@@ -489,6 +525,87 @@ func (s *CreateAiModelCardResponseBodyDataMeta) SetSupportedOutputModalities(v [
 	return s
 }
 
+func (s *CreateAiModelCardResponseBodyDataMeta) SetUsageWeights(v map[string]*int64) *CreateAiModelCardResponseBodyDataMeta {
+	s.UsageWeights = v
+	return s
+}
+
 func (s *CreateAiModelCardResponseBodyDataMeta) Validate() error {
+	if s.MediaMetering != nil {
+		if err := s.MediaMetering.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type CreateAiModelCardResponseBodyDataMetaMediaMetering struct {
+	// The display name of each metering metric. The key must be consistent with the metric name in dimensions.
+	//
+	// example:
+	//
+	// {"pages":"页数"}
+	Labels map[string]*string `json:"labels,omitempty" xml:"labels,omitempty"`
+	// The custom usage extraction rules. Submit a JSON object and retain the original field names and nested structure of the rules. The strategy field specifies the reservation method. The dimensions field defines the actual usage as actual and the on-demand estimated usage as estimate based on metrics. For fixed reservation, use fixed_micros, in millionths of a Credit.
+	//
+	// example:
+	//
+	// {"strategy":"fixed","fixed_micros":1000000,"dimensions":{"pages":{"actual":{"op":"count","path":"output.pages"}}}}
+	Program map[string]interface{} `json:"program,omitempty" xml:"program,omitempty"`
+	// The custom pricing tiers. Omit this parameter if no tiers are defined.
+	Tiers []*string `json:"tiers,omitempty" xml:"tiers,omitempty" type:"Repeated"`
+	// The pricing unit of each metering metric. The key must be consistent with the metric name in dimensions.
+	//
+	// example:
+	//
+	// {"pages":"页"}
+	Units map[string]*string `json:"units,omitempty" xml:"units,omitempty"`
+}
+
+func (s CreateAiModelCardResponseBodyDataMetaMediaMetering) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateAiModelCardResponseBodyDataMetaMediaMetering) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAiModelCardResponseBodyDataMetaMediaMetering) GetLabels() map[string]*string {
+	return s.Labels
+}
+
+func (s *CreateAiModelCardResponseBodyDataMetaMediaMetering) GetProgram() map[string]interface{} {
+	return s.Program
+}
+
+func (s *CreateAiModelCardResponseBodyDataMetaMediaMetering) GetTiers() []*string {
+	return s.Tiers
+}
+
+func (s *CreateAiModelCardResponseBodyDataMetaMediaMetering) GetUnits() map[string]*string {
+	return s.Units
+}
+
+func (s *CreateAiModelCardResponseBodyDataMetaMediaMetering) SetLabels(v map[string]*string) *CreateAiModelCardResponseBodyDataMetaMediaMetering {
+	s.Labels = v
+	return s
+}
+
+func (s *CreateAiModelCardResponseBodyDataMetaMediaMetering) SetProgram(v map[string]interface{}) *CreateAiModelCardResponseBodyDataMetaMediaMetering {
+	s.Program = v
+	return s
+}
+
+func (s *CreateAiModelCardResponseBodyDataMetaMediaMetering) SetTiers(v []*string) *CreateAiModelCardResponseBodyDataMetaMediaMetering {
+	s.Tiers = v
+	return s
+}
+
+func (s *CreateAiModelCardResponseBodyDataMetaMediaMetering) SetUnits(v map[string]*string) *CreateAiModelCardResponseBodyDataMetaMediaMetering {
+	s.Units = v
+	return s
+}
+
+func (s *CreateAiModelCardResponseBodyDataMetaMediaMetering) Validate() error {
 	return dara.Validate(s)
 }

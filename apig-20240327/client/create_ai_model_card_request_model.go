@@ -26,7 +26,7 @@ type iCreateAiModelCardRequest interface {
 }
 
 type CreateAiModelCardRequest struct {
-	// The list of API call paths supported by the model. Each item must include both path and type.
+	// The list of API paths supported by the model. Each item must include both path and type.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type CreateAiModelCardRequest struct {
 	//
 	// {"type":"fixed","inputCost":1.5,"outputCost":3,"cacheCost":0.5}
 	Credit *CreateAiModelCardRequestCredit `json:"credit,omitempty" xml:"credit,omitempty" type:"Struct"`
-	// The model capability switches. The key must be the name of a model capability supported by API Gateway, and the value must be a Boolean value.
+	// The model capability switches. The key must be the name of a model capability supported by API Gateway, and the value is a Boolean value.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type CreateAiModelCardRequest struct {
 	//
 	// {"maxInputTokens":131072,"maxOutputTokens":8192,"maxTokens":131072,"supportedInputModalities":["text","image"],"supportedOutputModalities":["text"]}
 	Meta *CreateAiModelCardRequestMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
-	// The name of the model. The model name must be unique within the same AI gateway instance and the same model provider, and be up to 256 characters in length.
+	// The model name. The model name must be unique within the same AI gateway instance and model provider, and be up to 256 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -171,7 +171,7 @@ func (s *CreateAiModelCardRequest) Validate() error {
 }
 
 type CreateAiModelCardRequestAvailablePaths struct {
-	// The path. The model call path, which is up to 2,048 characters in length.
+	// The path. The model invocation path, which is up to 2,048 characters in length.
 	//
 	// example:
 	//
@@ -309,6 +309,14 @@ type CreateAiModelCardRequestMeta struct {
 	//
 	// 131072
 	MaxTokens *int64 `json:"maxTokens,omitempty" xml:"maxTokens,omitempty"`
+	// The custom metering rules for out-of-catalog models. Both mediaTemplate and usageWeights must be configured.
+	MediaMetering *CreateAiModelCardRequestMetaMediaMetering `json:"mediaMetering,omitempty" xml:"mediaMetering,omitempty" type:"Struct"`
+	// The standard model name of the same provider reused for out-of-catalog models. Use this parameter together with usageWeights. Omit this parameter for standard models.
+	//
+	// example:
+	//
+	// wan2.7-image-pro
+	MediaTemplate *string `json:"mediaTemplate,omitempty" xml:"mediaTemplate,omitempty"`
 	// The list of input modalities supported by the model. The list can contain up to 16 items, and each item cannot be empty.
 	//
 	// example:
@@ -321,6 +329,12 @@ type CreateAiModelCardRequestMeta struct {
 	//
 	// ["text"]
 	SupportedOutputModalities []*string `json:"supportedOutputModalities,omitempty" xml:"supportedOutputModalities,omitempty" type:"Repeated"`
+	// The itemized unit prices. The key is the metric name or "metric name:tier", and the value is an integer from 0 to 1,000,000,000,000, in millionths of a Credit.
+	//
+	// example:
+	//
+	// {"output_images":500000}
+	UsageWeights map[string]*int64 `json:"usageWeights,omitempty" xml:"usageWeights,omitempty"`
 }
 
 func (s CreateAiModelCardRequestMeta) String() string {
@@ -343,12 +357,24 @@ func (s *CreateAiModelCardRequestMeta) GetMaxTokens() *int64 {
 	return s.MaxTokens
 }
 
+func (s *CreateAiModelCardRequestMeta) GetMediaMetering() *CreateAiModelCardRequestMetaMediaMetering {
+	return s.MediaMetering
+}
+
+func (s *CreateAiModelCardRequestMeta) GetMediaTemplate() *string {
+	return s.MediaTemplate
+}
+
 func (s *CreateAiModelCardRequestMeta) GetSupportedInputModalities() []*string {
 	return s.SupportedInputModalities
 }
 
 func (s *CreateAiModelCardRequestMeta) GetSupportedOutputModalities() []*string {
 	return s.SupportedOutputModalities
+}
+
+func (s *CreateAiModelCardRequestMeta) GetUsageWeights() map[string]*int64 {
+	return s.UsageWeights
 }
 
 func (s *CreateAiModelCardRequestMeta) SetMaxInputTokens(v int64) *CreateAiModelCardRequestMeta {
@@ -366,6 +392,16 @@ func (s *CreateAiModelCardRequestMeta) SetMaxTokens(v int64) *CreateAiModelCardR
 	return s
 }
 
+func (s *CreateAiModelCardRequestMeta) SetMediaMetering(v *CreateAiModelCardRequestMetaMediaMetering) *CreateAiModelCardRequestMeta {
+	s.MediaMetering = v
+	return s
+}
+
+func (s *CreateAiModelCardRequestMeta) SetMediaTemplate(v string) *CreateAiModelCardRequestMeta {
+	s.MediaTemplate = &v
+	return s
+}
+
 func (s *CreateAiModelCardRequestMeta) SetSupportedInputModalities(v []*string) *CreateAiModelCardRequestMeta {
 	s.SupportedInputModalities = v
 	return s
@@ -376,6 +412,87 @@ func (s *CreateAiModelCardRequestMeta) SetSupportedOutputModalities(v []*string)
 	return s
 }
 
+func (s *CreateAiModelCardRequestMeta) SetUsageWeights(v map[string]*int64) *CreateAiModelCardRequestMeta {
+	s.UsageWeights = v
+	return s
+}
+
 func (s *CreateAiModelCardRequestMeta) Validate() error {
+	if s.MediaMetering != nil {
+		if err := s.MediaMetering.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type CreateAiModelCardRequestMetaMediaMetering struct {
+	// The display name of each metering metric. The key must be consistent with the metric name in dimensions.
+	//
+	// example:
+	//
+	// {"pages":"页数"}
+	Labels map[string]*string `json:"labels,omitempty" xml:"labels,omitempty"`
+	// The custom usage extraction rules. Submit a JSON object and retain the original field names and nested structure of the rules. The strategy field specifies the reservation method. The dimensions field defines the actual usage as actual and the on-demand estimated usage as estimate based on metrics. For fixed reservation, use fixed_micros, in millionths of a Credit.
+	//
+	// example:
+	//
+	// {"strategy":"fixed","fixed_micros":1000000,"dimensions":{"pages":{"actual":{"op":"count","path":"output.pages"}}}}
+	Program map[string]interface{} `json:"program,omitempty" xml:"program,omitempty"`
+	// The custom pricing tiers. Omit this parameter if no tiers are defined.
+	Tiers []*string `json:"tiers,omitempty" xml:"tiers,omitempty" type:"Repeated"`
+	// The pricing unit of each metering metric. The key must be consistent with the metric name in dimensions.
+	//
+	// example:
+	//
+	// {"pages":"页"}
+	Units map[string]*string `json:"units,omitempty" xml:"units,omitempty"`
+}
+
+func (s CreateAiModelCardRequestMetaMediaMetering) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateAiModelCardRequestMetaMediaMetering) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAiModelCardRequestMetaMediaMetering) GetLabels() map[string]*string {
+	return s.Labels
+}
+
+func (s *CreateAiModelCardRequestMetaMediaMetering) GetProgram() map[string]interface{} {
+	return s.Program
+}
+
+func (s *CreateAiModelCardRequestMetaMediaMetering) GetTiers() []*string {
+	return s.Tiers
+}
+
+func (s *CreateAiModelCardRequestMetaMediaMetering) GetUnits() map[string]*string {
+	return s.Units
+}
+
+func (s *CreateAiModelCardRequestMetaMediaMetering) SetLabels(v map[string]*string) *CreateAiModelCardRequestMetaMediaMetering {
+	s.Labels = v
+	return s
+}
+
+func (s *CreateAiModelCardRequestMetaMediaMetering) SetProgram(v map[string]interface{}) *CreateAiModelCardRequestMetaMediaMetering {
+	s.Program = v
+	return s
+}
+
+func (s *CreateAiModelCardRequestMetaMediaMetering) SetTiers(v []*string) *CreateAiModelCardRequestMetaMediaMetering {
+	s.Tiers = v
+	return s
+}
+
+func (s *CreateAiModelCardRequestMetaMediaMetering) SetUnits(v map[string]*string) *CreateAiModelCardRequestMetaMediaMetering {
+	s.Units = v
+	return s
+}
+
+func (s *CreateAiModelCardRequestMetaMediaMetering) Validate() error {
 	return dara.Validate(s)
 }

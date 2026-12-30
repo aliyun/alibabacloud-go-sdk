@@ -20,15 +20,15 @@ type iGetAiModelSourceModelResponseBody interface {
 }
 
 type GetAiModelSourceModelResponseBody struct {
-	// The response status code. Returns Ok upon success or a specific business error code upon failure.
+	// The response status code. Ok is returned for a successful request, and a specific business error code is returned for a failed request.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The business result returned by the model source operation.
+	// The business result returned by the operation on the model within the source.
 	Data *GetAiModelSourceModelResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The response message that describes the request processing result.
+	// The response message that describes the result of the request.
 	//
 	// example:
 	//
@@ -96,9 +96,9 @@ func (s *GetAiModelSourceModelResponseBody) Validate() error {
 }
 
 type GetAiModelSourceModelResponseBodyData struct {
-	// The protocols and invocation paths supported by the model.
+	// The protocols and call paths supported by the model.
 	AvailablePaths []*GetAiModelSourceModelResponseBodyDataAvailablePaths `json:"availablePaths,omitempty" xml:"availablePaths,omitempty" type:"Repeated"`
-	// The full name used to call this model, in the format of model source valid invocation name prefix/model name. If the model source uses the default prefix, the prefix is the provider identifier.
+	// The full name used to call this model, in the format of valid call name prefix of the model source/model name. If the model source uses the default prefix, the prefix is the provider identifier.
 	//
 	// example:
 	//
@@ -106,7 +106,7 @@ type GetAiModelSourceModelResponseBodyData struct {
 	CallName *string `json:"callName,omitempty" xml:"callName,omitempty"`
 	// The credit pricing configuration of the model.
 	Credit *GetAiModelSourceModelResponseBodyDataCredit `json:"credit,omitempty" xml:"credit,omitempty" type:"Struct"`
-	// The endpoint declaration version. A default value or 1 follows the original rules, while 2 uses the confirmed invocation method.
+	// The endpoint declaration version. A default value or 1 indicates that the original rules are used. A value of 2 indicates that the confirmed call method is used.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type GetAiModelSourceModelResponseBodyData struct {
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
 	// The token limits and input and output modality information of the model.
 	Meta *GetAiModelSourceModelResponseBodyDataMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
-	// The model identifier. For standard models, use the source model card ID. For logical model entries, use the vm- prefix.
+	// The model identifier. For regular models, use the source model card ID. For logical model entries, use the vm- prefix.
 	//
 	// example:
 	//
@@ -162,7 +162,7 @@ type GetAiModelSourceModelResponseBodyData struct {
 	//
 	// 1
 	ModelSourceVersion *int64 `json:"modelSourceVersion,omitempty" xml:"modelSourceVersion,omitempty"`
-	// The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized, and Ready indicates that it is synchronized.
+	// The synchronization status of the model pricing configuration. Pending indicates that the current version is not synchronized. Ready indicates that the current version is synchronized.
 	//
 	// example:
 	//
@@ -174,13 +174,13 @@ type GetAiModelSourceModelResponseBodyData struct {
 	//
 	// svc-d00000000000000000000
 	ServiceId *string `json:"serviceId,omitempty" xml:"serviceId,omitempty"`
-	// The source of the model asset. A value of user indicates a user model, and builtin indicates a system built-in model.
+	// The source of the model asset. A value of user indicates a user-defined model, and builtin indicates a system built-in model.
 	//
 	// example:
 	//
 	// user
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The last business update time in RFC 3339 format and UTC time zone.
+	// The time of the last business update, in RFC 3339 format and the UTC time zone.
 	//
 	// example:
 	//
@@ -388,19 +388,19 @@ func (s *GetAiModelSourceModelResponseBodyData) Validate() error {
 }
 
 type GetAiModelSourceModelResponseBodyDataAvailablePaths struct {
-	// Specify /v1/chat/completions only for new Messages conversion.
+	// Specify /v1/chat/completions only when converting to the new Messages format.
 	//
 	// example:
 	//
 	// /v1/chat/completions
 	ConvertTo *string `json:"convertTo,omitempty" xml:"convertTo,omitempty"`
-	// The invocation path of the model.
+	// The call path of the model.
 	//
 	// example:
 	//
 	// /v1/chat/completions
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The protocol type used by the invocation path.
+	// The protocol type used by the call path.
 	//
 	// example:
 	//
@@ -448,25 +448,25 @@ func (s *GetAiModelSourceModelResponseBodyDataAvailablePaths) Validate() error {
 }
 
 type GetAiModelSourceModelResponseBodyDataCredit struct {
-	// The number of credits per million cached input tokens. This is a non-negative number. A value of 0 indicates that it is free of charge.
+	// The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that the cached input is free of charge.
 	//
 	// example:
 	//
 	// 0.1
 	CacheCost *float32 `json:"cacheCost,omitempty" xml:"cacheCost,omitempty"`
-	// The number of credits per million input tokens. This is a non-negative number. A value of 0 indicates that it is free of charge.
+	// The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.
 	//
 	// example:
 	//
 	// 1
 	InputCost *float32 `json:"inputCost,omitempty" xml:"inputCost,omitempty"`
-	// The number of credits per million output tokens. This is a non-negative number. A value of 0 indicates that it is free of charge.
+	// The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
 	//
 	// example:
 	//
 	// 2
 	OutputCost *float32 `json:"outputCost,omitempty" xml:"outputCost,omitempty"`
-	// The pricing method. Valid values: fixed (fixed credit pricing).
+	// The pricing method. Currently, only fixed (fixed credit pricing) is supported.
 	//
 	// example:
 	//
@@ -541,10 +541,24 @@ type GetAiModelSourceModelResponseBodyDataMeta struct {
 	//
 	// 40960
 	MaxTokens *int64 `json:"maxTokens,omitempty" xml:"maxTokens,omitempty"`
+	// The custom metering rules for non-catalog models. Both mediaTemplate and usageWeights must be configured.
+	MediaMetering *GetAiModelSourceModelResponseBodyDataMetaMediaMetering `json:"mediaMetering,omitempty" xml:"mediaMetering,omitempty" type:"Struct"`
+	// The standard model name of the same provider reused by non-catalog models. Use it together with usageWeights. Omit this field for standard models.
+	//
+	// example:
+	//
+	// wan2.7-image-pro
+	MediaTemplate *string `json:"mediaTemplate,omitempty" xml:"mediaTemplate,omitempty"`
 	// The input modalities supported by the model.
 	SupportedInputModalities []*string `json:"supportedInputModalities,omitempty" xml:"supportedInputModalities,omitempty" type:"Repeated"`
 	// The output modalities supported by the model.
 	SupportedOutputModalities []*string `json:"supportedOutputModalities,omitempty" xml:"supportedOutputModalities,omitempty" type:"Repeated"`
+	// The itemized unit prices. The key is the metric name or metric name:tier. The value is an integer ranging from 0 to 1,000,000,000,000, in microcredits.
+	//
+	// example:
+	//
+	// {"output_images":500000}
+	UsageWeights map[string]*int64 `json:"usageWeights,omitempty" xml:"usageWeights,omitempty"`
 }
 
 func (s GetAiModelSourceModelResponseBodyDataMeta) String() string {
@@ -567,12 +581,24 @@ func (s *GetAiModelSourceModelResponseBodyDataMeta) GetMaxTokens() *int64 {
 	return s.MaxTokens
 }
 
+func (s *GetAiModelSourceModelResponseBodyDataMeta) GetMediaMetering() *GetAiModelSourceModelResponseBodyDataMetaMediaMetering {
+	return s.MediaMetering
+}
+
+func (s *GetAiModelSourceModelResponseBodyDataMeta) GetMediaTemplate() *string {
+	return s.MediaTemplate
+}
+
 func (s *GetAiModelSourceModelResponseBodyDataMeta) GetSupportedInputModalities() []*string {
 	return s.SupportedInputModalities
 }
 
 func (s *GetAiModelSourceModelResponseBodyDataMeta) GetSupportedOutputModalities() []*string {
 	return s.SupportedOutputModalities
+}
+
+func (s *GetAiModelSourceModelResponseBodyDataMeta) GetUsageWeights() map[string]*int64 {
+	return s.UsageWeights
 }
 
 func (s *GetAiModelSourceModelResponseBodyDataMeta) SetMaxInputTokens(v int64) *GetAiModelSourceModelResponseBodyDataMeta {
@@ -590,6 +616,16 @@ func (s *GetAiModelSourceModelResponseBodyDataMeta) SetMaxTokens(v int64) *GetAi
 	return s
 }
 
+func (s *GetAiModelSourceModelResponseBodyDataMeta) SetMediaMetering(v *GetAiModelSourceModelResponseBodyDataMetaMediaMetering) *GetAiModelSourceModelResponseBodyDataMeta {
+	s.MediaMetering = v
+	return s
+}
+
+func (s *GetAiModelSourceModelResponseBodyDataMeta) SetMediaTemplate(v string) *GetAiModelSourceModelResponseBodyDataMeta {
+	s.MediaTemplate = &v
+	return s
+}
+
 func (s *GetAiModelSourceModelResponseBodyDataMeta) SetSupportedInputModalities(v []*string) *GetAiModelSourceModelResponseBodyDataMeta {
 	s.SupportedInputModalities = v
 	return s
@@ -600,6 +636,87 @@ func (s *GetAiModelSourceModelResponseBodyDataMeta) SetSupportedOutputModalities
 	return s
 }
 
+func (s *GetAiModelSourceModelResponseBodyDataMeta) SetUsageWeights(v map[string]*int64) *GetAiModelSourceModelResponseBodyDataMeta {
+	s.UsageWeights = v
+	return s
+}
+
 func (s *GetAiModelSourceModelResponseBodyDataMeta) Validate() error {
+	if s.MediaMetering != nil {
+		if err := s.MediaMetering.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type GetAiModelSourceModelResponseBodyDataMetaMediaMetering struct {
+	// The display name of each metering metric. The key must be consistent with the metric name in dimensions.
+	//
+	// example:
+	//
+	// {"pages":"页数"}
+	Labels map[string]*string `json:"labels,omitempty" xml:"labels,omitempty"`
+	// The JSON object submitted, which retains the original field names and nested structure of the rules. strategy specifies the reservation method. dimensions defines the actual usage actual and the on-demand estimated usage estimate by metric. Fixed reservation uses fixed_micros, in microcredits.
+	//
+	// example:
+	//
+	// {"strategy":"fixed","fixed_micros":1000000,"dimensions":{"pages":{"actual":{"op":"count","path":"output.pages"}}}}
+	Program map[string]interface{} `json:"program,omitempty" xml:"program,omitempty"`
+	// The custom pricing tiers. Omit this field if no tiers are defined.
+	Tiers []*string `json:"tiers,omitempty" xml:"tiers,omitempty" type:"Repeated"`
+	// The pricing unit of each metering metric. The key must be consistent with the metric name in dimensions.
+	//
+	// example:
+	//
+	// {"pages":"页"}
+	Units map[string]*string `json:"units,omitempty" xml:"units,omitempty"`
+}
+
+func (s GetAiModelSourceModelResponseBodyDataMetaMediaMetering) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetAiModelSourceModelResponseBodyDataMetaMediaMetering) GoString() string {
+	return s.String()
+}
+
+func (s *GetAiModelSourceModelResponseBodyDataMetaMediaMetering) GetLabels() map[string]*string {
+	return s.Labels
+}
+
+func (s *GetAiModelSourceModelResponseBodyDataMetaMediaMetering) GetProgram() map[string]interface{} {
+	return s.Program
+}
+
+func (s *GetAiModelSourceModelResponseBodyDataMetaMediaMetering) GetTiers() []*string {
+	return s.Tiers
+}
+
+func (s *GetAiModelSourceModelResponseBodyDataMetaMediaMetering) GetUnits() map[string]*string {
+	return s.Units
+}
+
+func (s *GetAiModelSourceModelResponseBodyDataMetaMediaMetering) SetLabels(v map[string]*string) *GetAiModelSourceModelResponseBodyDataMetaMediaMetering {
+	s.Labels = v
+	return s
+}
+
+func (s *GetAiModelSourceModelResponseBodyDataMetaMediaMetering) SetProgram(v map[string]interface{}) *GetAiModelSourceModelResponseBodyDataMetaMediaMetering {
+	s.Program = v
+	return s
+}
+
+func (s *GetAiModelSourceModelResponseBodyDataMetaMediaMetering) SetTiers(v []*string) *GetAiModelSourceModelResponseBodyDataMetaMediaMetering {
+	s.Tiers = v
+	return s
+}
+
+func (s *GetAiModelSourceModelResponseBodyDataMetaMediaMetering) SetUnits(v map[string]*string) *GetAiModelSourceModelResponseBodyDataMetaMediaMetering {
+	s.Units = v
+	return s
+}
+
+func (s *GetAiModelSourceModelResponseBodyDataMetaMediaMetering) Validate() error {
 	return dara.Validate(s)
 }

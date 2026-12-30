@@ -962,7 +962,9 @@ func (client *Client) CheckCommodityStatusWithContext(ctx context.Context, reque
 //
 // Description:
 //
-// Performs model creation for a model card under an existing model provider of a specified AI gateway instance. The target gateway must exist, belong to the current account, and be of the AI gateway type. The modelProvider parameter must reference an existing model provider in the gateway. The modelName must be unique within the same AI gateway instance and the same model provider. You can create up to 1,000 model cards for a single gateway instance. The credit parameter currently supports only the fixed type, and the billing unit is Credits per million tokens. If this parameter is not specified, the type defaults to fixed and all costs default to 0. Each item in availablePaths must include both path and type.
+// Creates a model card for model creation under an existing model provider of a specified AI gateway instance. The target gateway must exist, belong to the current account, and be of the AI gateway type. The modelProvider parameter must reference an existing model provider in the gateway.
+//
+// The modelName must be unique within the same AI gateway instance and model provider. A single gateway instance supports up to 1,000 model cards. The credit parameter currently supports only the fixed type, and the billing unit is Credits per million tokens. If this parameter is not specified, the type defaults to fixed and all costs default to 0. Each item in availablePaths must include both path and type.
 //
 // @param request - CreateAiModelCardRequest
 //
@@ -1171,7 +1173,11 @@ func (client *Client) CreateAiModelSourceWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Creates an AI model in a model source.
+// Creates an in-source AI model.
+//
+// Description:
+//
+// Confirm the pricing template from ListModelCards by using the provider and model name of the model source. When configuring multimodal unit prices for a dedicated Professional AI gateway, commit itemized unit prices in meta.usageWeights and explicitly set the three token unit prices for credit to 0 to avoid using the default catalog prices. The current DPI engine version must be 2.1.30 or later.
 //
 // @param request - CreateAiModelSourceModelRequest
 //
@@ -5315,6 +5321,10 @@ func (client *Client) ForceDeleteSourceWithContext(ctx context.Context, sourceId
 //
 // Queries the details of an AI model card.
 //
+// Description:
+//
+// View the pricing template of the current model from mediaPricing and read the instance unit price from meta.usageWeights. Retain the required meta fields when updating. mediaPricing is for query purposes only.
+//
 // @param request - GetAiModelCardRequest
 //
 // @param headers - map
@@ -5481,7 +5491,11 @@ func (client *Client) GetAiModelSourceEditImpactWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries AI models in a model source.
+// Queries the AI models within a source.
+//
+// Description:
+//
+// Reads the unit price from meta.usageWeights. Queries ListModelCards by using modelProvider and the model name to obtain the standard template. If meta.mediaTemplate is bound, this template name is used. A pricingStatus of Ready indicates that the price of the current version is synchronized.
 //
 // @param request - GetAiModelSourceModelRequest
 //
@@ -6357,7 +6371,7 @@ func (client *Client) GetGatewayQuotaRuleWithContext(ctx context.Context, gatewa
 //
 // Description:
 //
-// This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before calling this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
+// This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before you call this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
 //
 // @param request - GetGatewayQuotaRuleSubjectUsageRequest
 //
@@ -8140,6 +8154,10 @@ func (client *Client) InvokeAIAgentWithContext(ctx context.Context, request *Inv
 //
 // Queries the list of AI model cards.
 //
+// Description:
+//
+// For each card in the list, mediaPricing provides metrics and optional tiers, while meta.usageWeights returns the configured itemized unit prices.
+//
 // @param request - ListAiModelCardsRequest
 //
 // @param headers - map
@@ -8261,6 +8279,10 @@ func (client *Client) ListAiModelProvidersWithContext(ctx context.Context, reque
 // Summary:
 //
 // Queries the AI models in a model source.
+//
+// Description:
+//
+// Reads the configured itemized unit prices from the meta.usageWeights of each model card in the source. When pricingStatus is Pending, the prices are not yet synchronized. Use the version of the card when updating.
 //
 // @param request - ListAiModelSourceModelsRequest
 //
@@ -10940,11 +10962,11 @@ func (client *Client) ListModelApisWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier.
+// Queries a list of model cards and returns the model name, provider identifier, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
 //
 // Description:
 //
-// Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each model card. Supports filtering by model provider and gateway.
+// Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each card. Supports filtering by model provider and gateway.
 //
 // @param request - ListModelCardsRequest
 //
@@ -13882,6 +13904,10 @@ func (client *Client) UntagResourcesWithContext(ctx context.Context, tmpReq *Unt
 //
 // Updates an AI model card.
 //
+// Description:
+//
+// This operation completely replaces the model card configuration. Before updating, call GetAiModelCard to retain the meta, features, and availablePaths that are still in use. Omitting meta clears the original multimodal unit prices and custom rules. When using meta.usageWeights, set the three token unit prices in credit to 0.
+//
 // @param request - UpdateAiModelCardRequest
 //
 // @param headers - map
@@ -14057,7 +14083,11 @@ func (client *Client) UpdateAiModelSourceWithContext(ctx context.Context, modelS
 
 // Summary:
 //
-// Updates an AI model in a model source.
+// Updates an AI model in a source.
+//
+// Description:
+//
+// Use the version returned by GetAiModelSourceModel as expectedVersion. If meta is omitted, the original value is retained. If meta is submitted, it is replaced entirely. When adjusting prices, retain other metadata and custom rules, and confirm the synchronization status through pricingStatus.
 //
 // @param request - UpdateAiModelSourceModelRequest
 //
