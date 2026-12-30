@@ -11,6 +11,8 @@ type iModifyInstanceAutoRenewAttributeRequest interface {
 	GoString() string
 	SetAutoRenew(v bool) *ModifyInstanceAutoRenewAttributeRequest
 	GetAutoRenew() *bool
+	SetDryRun(v bool) *ModifyInstanceAutoRenewAttributeRequest
+	GetDryRun() *bool
 	SetDuration(v int32) *ModifyInstanceAutoRenewAttributeRequest
 	GetDuration() *int32
 	SetInstanceId(v string) *ModifyInstanceAutoRenewAttributeRequest
@@ -32,11 +34,11 @@ type iModifyInstanceAutoRenewAttributeRequest interface {
 }
 
 type ModifyInstanceAutoRenewAttributeRequest struct {
-	// Specifies whether to enable auto-renewal before the instance expires.
+	// Specifies whether auto-renewal is enabled before the instance expires. Valid values:
 	//
-	// - true: enables auto-renewal.
+	// - true: yes.
 	//
-	// - false: disables auto-renewal.
+	// - false: no.
 	//
 	// Default value: false.
 	//
@@ -44,37 +46,49 @@ type ModifyInstanceAutoRenewAttributeRequest struct {
 	//
 	// true
 	AutoRenew *bool `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
+	// Specifies whether to only precheck the request. Valid values:
+	//
+	// - true: A precheck request is sent, and the auto-renewal attributes are not modified. If the check succeeds, the DryRunOperation error code is returned.
+	//
+	// - false: A normal request is sent, and the auto-renewal attributes are modified if the check succeeds.
+	//
+	// Default value: false.
+	//
+	// example:
+	//
+	// False
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The auto-renewal duration of the instance.
 	//
 	// <props="china">
 	//
-	// - If `PeriodUnit` is set to `Year`, valid values of `Duration` are: {"1", "2", "3", "4", "5"}.
+	// - When PeriodUnit is set to Year, valid values of Duration are: {"1", "2", "3", "4", "5"}.
 	//
-	// - If `PeriodUnit` is set to `Month`, valid values of `Duration` are: {"1", "2", "3", "6", "12", "24", "36", "48", "60"}.
+	// - When PeriodUnit is set to Month, valid values of Duration are: {"1", "2", "3", "6", "12", "24", "36", "48", "60"}.
 	//
-	// - If `PeriodUnit` is set to `Week`, valid values of `Duration` are: {"1", "2", "3", "4"}.
+	// - When PeriodUnit is set to Week, valid values of Duration are: {"1", "2", "3", "4"}.
 	//
 	//
 	//
 	// <props="intl">
 	//
-	// - If `PeriodUnit` is set to `Year`, valid values of `Duration` are: {"1", "2", "3", "4", "5"}.
+	// - When PeriodUnit is set to Year, valid values of Duration are: {"1", "2", "3", "4", "5"}.
 	//
-	// - If `PeriodUnit` is set to `Month`, valid values of `Duration` are: {"1", "2", "3", "6", "12", "24", "36", "48", "60"}.
+	// - When PeriodUnit is set to Month, valid values of Duration are: {"1", "2", "3", "6", "12", "24", "36", "48", "60"}.
 	//
 	//
 	//
 	// <props="partner">
 	//
-	// - If `PeriodUnit` is set to `Year`, valid values of `Duration` are: {"1", "2", "3", "4", "5"}.
+	// - When PeriodUnit is set to Year, valid values of Duration are: {"1", "2", "3", "4", "5"}.
 	//
-	// - If `PeriodUnit` is set to `Month`, valid values of `Duration` are: {"1", "2", "3", "6", "12", "24", "36", "48", "60"}.
+	// - When PeriodUnit is set to Month, valid values of Duration are: {"1", "2", "3", "6", "12", "24", "36", "48", "60"}.
 	//
 	// example:
 	//
 	// 1
 	Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The instance IDs. You can specify up to 100 subscription instance IDs at a time. Separate multiple instance IDs with commas (,).
+	// The instance ID. You can specify up to 100 subscription instance IDs at a time. Separate multiple instance IDs with commas (,).
 	//
 	// This parameter is required.
 	//
@@ -84,7 +98,7 @@ type ModifyInstanceAutoRenewAttributeRequest struct {
 	InstanceId   *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The unit of the renewal duration specified by the `Duration` parameter. Valid values:
+	// The unit of the renewal duration, which is the unit of the Duration parameter. Valid values:
 	//
 	// <props="china">
 	//
@@ -114,7 +128,7 @@ type ModifyInstanceAutoRenewAttributeRequest struct {
 	//
 	// Month
 	PeriodUnit *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
-	// The region ID of the instances. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+	// The region ID of the instance. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
 	//
 	// This parameter is required.
 	//
@@ -122,15 +136,15 @@ type ModifyInstanceAutoRenewAttributeRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The auto-renewal status of ECS instance. Valid values:
+	// The auto-renewal status of the instance. Valid values:
 	//
-	// - AutoRenewal: enables auto-renewal.
+	// - AutoRenewal: The instance is automatically renewed.
 	//
-	// - Normal: disables auto-renewal.
+	// - Normal: Auto-renewal is disabled for the instance.
 	//
-	// - NotRenewal: does not renew ECS instance. After this value is specified, the system no longer sends expiration notifications. Only a non-renewal reminder is sent three days before ECS instance expires. You can change the value for an instance from NotRenewal to `Normal` and then manually renew ECS instance or configure auto-renewal.
+	// - NotRenewal: The instance is not renewed. After you set this parameter to NotRenewal, the system no longer sends expiration reminders, but sends a non-renewal reminder only on the third day before expiration. You can change the status of an ECS instance that is not renewed to Normal, and then manually renew the instance or enable auto-renewal for the instance.
 	//
-	// > The `RenewalStatus` parameter takes precedence over the `AutoRenew` parameter. If `RenewalStatus` is not specified, the `AutoRenew` parameter is used by default.
+	// > The RenewalStatus parameter takes precedence over the AutoRenew parameter. If you do not specify the RenewalStatus parameter, the AutoRenew parameter is used by default.
 	//
 	// example:
 	//
@@ -150,6 +164,10 @@ func (s ModifyInstanceAutoRenewAttributeRequest) GoString() string {
 
 func (s *ModifyInstanceAutoRenewAttributeRequest) GetAutoRenew() *bool {
 	return s.AutoRenew
+}
+
+func (s *ModifyInstanceAutoRenewAttributeRequest) GetDryRun() *bool {
+	return s.DryRun
 }
 
 func (s *ModifyInstanceAutoRenewAttributeRequest) GetDuration() *int32 {
@@ -190,6 +208,11 @@ func (s *ModifyInstanceAutoRenewAttributeRequest) GetResourceOwnerId() *int64 {
 
 func (s *ModifyInstanceAutoRenewAttributeRequest) SetAutoRenew(v bool) *ModifyInstanceAutoRenewAttributeRequest {
 	s.AutoRenew = &v
+	return s
+}
+
+func (s *ModifyInstanceAutoRenewAttributeRequest) SetDryRun(v bool) *ModifyInstanceAutoRenewAttributeRequest {
+	s.DryRun = &v
 	return s
 }
 

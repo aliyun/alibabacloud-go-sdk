@@ -178,9 +178,9 @@ type RunInstancesRequest struct {
 	SystemDisk         *RunInstancesRequestSystemDisk         `json:"SystemDisk,omitempty" xml:"SystemDisk,omitempty" type:"Struct"`
 	// Specifies whether the dedicated host instance is associated with a dedicated host. Valid values:
 	//
-	// - default: The instance is not associated with a dedicated host. If economical mode is enabled for the instance and the original dedicated host has insufficient resources when the instance is restarted after being stopped, the instance is placed on another dedicated host in the automatic deployment resource pool.
+	// - default: The instance is not associated with a dedicated host. If an instance with economical mode enabled is stopped and then started, and the original dedicated host has insufficient resources, the instance is placed on another dedicated host in the automatic deployment resource pool.
 	//
-	// - host: The instance is associated with a dedicated host. If economical mode is enabled for the instance and the instance is restarted after being stopped, the instance is still placed on the original dedicated host. If the original dedicated host has insufficient resources, the instance fails to restart.
+	// - host: The instance is associated with a dedicated host. If an instance with economical mode enabled is stopped and then started, it is still placed on the original dedicated host. If the original dedicated host has insufficient resources, the instance fails to restart.
 	//
 	// Default value: default.
 	//
@@ -192,15 +192,15 @@ type RunInstancesRequest struct {
 	//
 	// The number of successfully created ECS instances depends on the specified Amount and minAmount values:
 	//
-	// - If minAmount is not specified: The system creates instances based on the Amount value. If the inventory is insufficient, the API returns a creation failure, and no instances are created.
+	// - If minAmount is not specified: The number of instances created is equal to the Amount value. If the inventory is insufficient, the API returns a creation failure, and no instances are created.
 	//
 	// - If minAmount is specified:
 	//
 	//   - If the ECS inventory is less than minAmount: No ECS instances are created, and the API returns a creation failure.
 	//
-	//   - If minAmount is less than or equal to the ECS inventory and the ECS inventory is less than Amount: Instances are created based on the inventory, and the API returns a creation success.
+	//   - If minAmount is less than or equal to the ECS inventory and the inventory is less than Amount: Instances are created based on the inventory, and the API returns a creation success.
 	//
-	//   - If the ECS inventory is greater than or equal to Amount: Instances are created based on the specified Amount value, and the API returns a creation success.
+	//   - If the ECS inventory is greater than or equal to Amount: Instances are created based on the specified Amount, and the API returns a creation success.
 	//
 	// Default value: 1.
 	//
@@ -208,13 +208,13 @@ type RunInstancesRequest struct {
 	//
 	// 3
 	Amount *int32 `json:"Amount,omitempty" xml:"Amount,omitempty"`
-	// > This parameter is not yet available for use.
+	// > This parameter is not available.
 	Arn []*RunInstancesRequestArn `json:"Arn,omitempty" xml:"Arn,omitempty" type:"Repeated"`
-	// Specifies whether to automatically pay for the instance when you create it. Valid values:
+	// Specifies whether to automatically pay for the instance when you create the instance. Valid values:
 	//
 	// - true: Automatically pays for the instance.
 	//
-	//     > If you set this parameter to true, make sure that automatic payment method has sufficient balance. Otherwise, an abnormal order is generated and can only be canceled. If automatic payment method has insufficient balance, you can set `AutoPay` to `false`. In this case, an unpaid order is generated, and you can log on to the ECS console to pay for the order.
+	//     > If you set this parameter to true, make sure that automatic payment method has sufficient balance. Otherwise, an abnormal order is generated and can only be canceled. If automatic payment method has insufficient balance, you can set the `AutoPay` parameter to `false`. In this case, an unpaid order is generated, and you can log on to the ECS console to pay for the order.
 	//
 	// - false: Generates an order without deducting fees.
 	//
@@ -228,11 +228,11 @@ type RunInstancesRequest struct {
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
 	// The automatic release time of the pay-as-you-go instance. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
-	// - If the seconds (ss) value is not 00, it is automatically set to the start of the current minute (mm).
+	// - If the seconds (ss) value is not 00, the time is automatically rounded down to the current minute (mm).
 	//
-	// - The earliest release time is half an hour after the current time.
+	// - The minimum release time is half an hour after the current time.
 	//
-	// - The latest release time cannot be more than three years after the current time.
+	// - The maximum release time cannot be more than three years after the current time.
 	//
 	// example:
 	//
@@ -240,9 +240,9 @@ type RunInstancesRequest struct {
 	AutoReleaseTime *string `json:"AutoReleaseTime,omitempty" xml:"AutoReleaseTime,omitempty"`
 	// Specifies whether to enable auto-renewal. This parameter takes effect only when the InstanceChargeType parameter is set to PrePaid. Valid values:
 	//
-	// - true: enables auto-renewal.
+	// - true: Enables auto-renewal.
 	//
-	// - false: disables auto-renewal.
+	// - false: Disables auto-renewal.
 	//
 	// Default value: false.
 	//
@@ -256,13 +256,13 @@ type RunInstancesRequest struct {
 	//
 	// <props="china">
 	//
-	// - When PeriodUnit is set to Week: 1, 2, and 3.
+	// - If PeriodUnit is set to Week: 1, 2, and 3.
 	//
-	// - When PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
+	// - If PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
 	//
 	//
 	//
-	// <props="intl">When PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
+	// <props="intl">If PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
 	//
 	// Default value: 1.
 	//
@@ -270,31 +270,31 @@ type RunInstancesRequest struct {
 	//
 	// 1
 	AutoRenewPeriod *int32 `json:"AutoRenewPeriod,omitempty" xml:"AutoRenewPeriod,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can generate the value from your client. Make sure that the value is unique across different requests. **ClientToken*	- can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The **ClientToken*	- value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-426655440000
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The clock attributes of the instance.
+	// The clock attribute parameters of the instance.
 	ClockOptions *RunInstancesRequestClockOptions `json:"ClockOptions,omitempty" xml:"ClockOptions,omitempty" type:"Struct"`
-	// The running mode of the burstable instance. Valid values:
+	// The performance mode of the burstable instance. Valid values:
 	//
-	// - Standard: standard mode. For more information about instance performance, see the Performance constraint mode section in [What are burstable instances?](https://help.aliyun.com/document_detail/59977.html).
+	// - Standard: standard mode. For more information about instance performance, see the "Performance constraint mode" section in [What are burstable instances?](https://help.aliyun.com/document_detail/59977.html).
 	//
-	// - Unlimited: unlimited mode. For more information about instance performance, see the Unlimited mode section in [What are burstable instances?](https://help.aliyun.com/document_detail/59977.html).
+	// - Unlimited: unlimited mode. For more information about instance performance, see the "Unlimited mode" section in [What are burstable instances?](https://help.aliyun.com/document_detail/59977.html).
 	//
 	// example:
 	//
 	// Standard
 	CreditSpecification *string `json:"CreditSpecification,omitempty" xml:"CreditSpecification,omitempty"`
-	// The list of data disk configurations.
+	// The list of data disk information.
 	DataDisk []*RunInstancesRequestDataDisk `json:"DataDisk,omitempty" xml:"DataDisk,omitempty" type:"Repeated"`
 	// The dedicated host ID.
 	//
-	// <props="china">You can call [DescribeDedicatedHosts](https://help.aliyun.com/document_detail/134242.html) to query the list of dedicated host IDs.
+	// <props="china">You can call [DescribeDedicatedHosts](https://help.aliyun.com/document_detail/134242.html) to query the dedicated host ID list.
 	//
-	// <props="intl">You can call [DescribeDedicatedHosts](https://help.aliyun.com/document_detail/134242.html) to query the list of dedicated host IDs.
+	// <props="intl">You can call [DescribeDedicatedHosts](https://help.aliyun.com/document_detail/134242.html) to query the dedicated host ID list.
 	//
 	// 	Notice: Dedicated hosts do not support the creation of spot instances. After you specify the DedicatedHostId parameter, the SpotStrategy and SpotPriceLimit settings in the request are automatically ignored.</notice>
 	//
@@ -302,21 +302,21 @@ type RunInstancesRequest struct {
 	//
 	// dh-bp67acfmxazb4p****
 	DedicatedHostId *string `json:"DedicatedHostId,omitempty" xml:"DedicatedHostId,omitempty"`
-	// Specifies whether release protection is enabled for the instance. This attribute determines whether the instance can be released by using the console or by calling the [DeleteInstance](https://help.aliyun.com/document_detail/25507.html) operation. Valid values:
+	// The release protection property of the instance. It specifies whether the instance can be released through the console or API ([DeleteInstance](https://help.aliyun.com/document_detail/25507.html)). Valid values:
 	//
-	// - true: Enables release protection for the instance.
+	// -  true: Enables release protection.
 	//
-	// - false: Disables release protection for the instance.
+	// -  false: Disables release protection.
 	//
 	// Default value: false.
 	//
-	// > This attribute applies only to pay-as-you-go instances. It restricts only manual release operations and does not prevent system-initiated release operations.
+	// > This property applies only to pay-as-you-go instances and can only restrict manual release operations. It does not take effect on system release operations.
 	//
 	// example:
 	//
 	// false
 	DeletionProtection *bool `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
-	// The group number of the instance in the deployment set. If the policy of the deployment set is the high availability policy for deployment set groups (AvailabilityGroup), you can use this parameter to specify the group number. Valid values: 1 to 7.
+	// The group number of the instance in the deployment set. You can specify this parameter if the policy of the deployment set is the high availability policy (AvailabilityGroup). Valid values: 1 to 7.
 	//
 	// example:
 	//
@@ -334,33 +334,33 @@ type RunInstancesRequest struct {
 	//
 	// Instance_Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to only pre-check this request. Valid values:
+	// Specifies whether to pre-check this request. Valid values:
 	//
-	// - true: sends a check request, and no instance is created. The system checks whether required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
+	// -  true: Sends a check request. No instances are created. The check items include whether required parameters are specified, request format, business limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
 	//
-	// - false (default): sends a normal request, and the instance is created directly after the check succeeds.
+	// -  false (default): Sends a regular request. Instances are created directly after the check succeeds.
 	//
 	// example:
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The instance hostname. Limits:
+	// The hostname of the instance. Limits:
 	//
-	// - Periods (.) and hyphens (-) cannot be used as the first or last character, and cannot be used consecutively.
+	// - Periods (.) and hyphens (-) cannot be used as the first or last character and cannot be used consecutively.
 	//
-	// - Windows instances: The hostname must be 2 to 15 characters in length. It cannot contain periods (.) or contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
+	// - Windows instances: The hostname must be 2 to 15 characters in length. It cannot contain periods (.) and cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
 	//
-	// - Other instance types (such as Linux):
+	// - Other instances (such as Linux instances):
 	//
-	//     - The hostname must be 2 to 64 characters in length. It can contain multiple periods (.). The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
+	//     - The hostname must be 2 to 64 characters in length. It can contain multiple periods (.). The string between two consecutive periods is a segment, which can contain uppercase and lowercase letters, digits, and hyphens (-).
 	//
 	//     - You can use the ${instance_id} placeholder to write the instance ID into the HostName parameter. For example, if HostName=k8s-${instance_id} and the created ECS instance ID is i-123abc****, the hostname of the instance is k8s-i-123abc****.
 	//
 	// When you create multiple ECS instances, you can:
 	//
-	// - Batch configure sequential hostnames. For more information, see [Batch configure sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+	// - Specify sequential hostnames in batches. For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
 	//
-	// - Use the HostNames.N parameter to set hostnames for multiple instances separately. Note that you cannot set both the HostName and HostNames.N parameters.
+	// - Use the HostNames.N parameter to specify hostnames for multiple instances separately. Note that you cannot specify both HostName and HostNames.N.
 	//
 	// example:
 	//
@@ -370,7 +370,7 @@ type RunInstancesRequest struct {
 	HostNames []*string `json:"HostNames,omitempty" xml:"HostNames,omitempty" type:"Repeated"`
 	// The ID of the HPC cluster to which the instance belongs.
 	//
-	// This parameter is required when you create an SCC instance. You can refer to [CreateHpcCluster](https://help.aliyun.com/document_detail/109138.html) to create an HPC cluster.
+	// This parameter is required when you create an SCC instance. You can call [CreateHpcCluster](https://help.aliyun.com/document_detail/109138.html) to create an HPC cluster.
 	//
 	// example:
 	//
@@ -378,9 +378,9 @@ type RunInstancesRequest struct {
 	HpcClusterId *string `json:"HpcClusterId,omitempty" xml:"HpcClusterId,omitempty"`
 	// Specifies whether to enable the access channel for instance metadata. Valid values:
 	//
-	// - enabled: enables the access channel.
+	// - enabled: The access channel is enabled.
 	//
-	// - disabled: disables the access channel.
+	// - disabled: The access channel is disabled.
 	//
 	// Default value: enabled.
 	//
@@ -390,17 +390,17 @@ type RunInstancesRequest struct {
 	//
 	// enabled
 	HttpEndpoint *string `json:"HttpEndpoint,omitempty" xml:"HttpEndpoint,omitempty"`
-	// > This parameter is not yet available for use.
+	// > This parameter is not available.
 	//
 	// example:
 	//
 	// 0
 	HttpPutResponseHopLimit *int32 `json:"HttpPutResponseHopLimit,omitempty" xml:"HttpPutResponseHopLimit,omitempty"`
-	// Specifies whether to forcibly use the hardened mode (IMDSv2) when you access instance metadata. Valid values:
+	// Specifies whether to forcibly use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
 	//
-	// - optional: does not forcibly use the hardened mode.
+	// - optional: The hardened mode is not forcibly used.
 	//
-	// - required: forcibly uses the hardened mode. After you set this value, the normal mode cannot be used to access instance metadata.
+	// - required: The hardened mode is forcibly used. After this value is set, instance metadata cannot be accessed in normal mode.
 	//
 	// Default value: optional.
 	//
@@ -410,19 +410,19 @@ type RunInstancesRequest struct {
 	//
 	// optional
 	HttpTokens *string `json:"HttpTokens,omitempty" xml:"HttpTokens,omitempty"`
-	// The name of the image family. Set this parameter to obtain the latest available image in the specified image family to create the instance.
+	// The name of the image family. You can set this parameter to obtain the latest available image in the specified image family to create the instance.
 	//
-	// The name must be 2 to 128 characters in length. It cannot start with a special character, a digit, http://, or https://. It can contain only the following special characters: periods (.), underscores (_), hyphens (-), and colons (:).
+	// The name must be 2 to 128 characters in length. It cannot start with a special character, digit, http://, or https://. It can contain only the following special characters: periods (.), underscores (_), hyphens (-), and colons (:).
 	//
 	// Take note of the following items:
 	//
-	// - If ImageId is set, you cannot set this parameter.
+	// - If ImageId is specified, you cannot specify this parameter.
 	//
-	// - If ImageId is not set but ImageId is set in the launch template specified by LaunchTemplateId or LaunchTemplateName, you cannot set this parameter.
+	// - If ImageId is not specified but the launch template specified by LaunchTemplateId or LaunchTemplateName has ImageId configured, you cannot specify this parameter.
 	//
-	// - If ImageId is not set and ImageId is not set in the launch template specified by LaunchTemplateId or LaunchTemplateName, you can set this parameter.
+	// - If ImageId is not specified and the launch template specified by LaunchTemplateId or LaunchTemplateName does not have ImageId configured, you can specify this parameter.
 	//
-	// - If ImageId, LaunchTemplateId, and LaunchTemplateName are not set, you can set this parameter.
+	// - If neither ImageId nor LaunchTemplateId and LaunchTemplateName are specified, you can specify this parameter.
 	//
 	// > For information about the image families associated with Alibaba Cloud official images, see [Public image overview](https://help.aliyun.com/document_detail/108393.html).
 	//
@@ -436,37 +436,37 @@ type RunInstancesRequest struct {
 	//
 	// aliyun_2_1903_x64_20G_alibase_20200324.vhd
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The image attributes.
+	// The image attribute information.
 	ImageOptions *RunInstancesRequestImageOptions `json:"ImageOptions,omitempty" xml:"ImageOptions,omitempty" type:"Struct"`
 	// The billing method of the instance. Valid values:
 	//
-	// - PrePaid: subscription.
+	// -  PrePaid: subscription.
 	//
-	// - PostPaid: pay-as-you-go.
+	// -  PostPaid: pay-as-you-go.
 	//
 	// Default value: PostPaid.
 	//
-	// <props="china">If you select subscription, you must ensure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error is returned.
+	// <props="china">If you select subscription, ensure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error is returned.
 	//
-	// <props="intl">If you select subscription, you must ensure that your account supports credit payment. Otherwise, an InvalidPayMethod error is returned.
+	// <props="intl">If you select subscription, ensure that your account supports credit payment. Otherwise, an InvalidPayMethod error is returned.
 	//
 	// example:
 	//
 	// PrePaid
 	InstanceChargeType *string `json:"InstanceChargeType,omitempty" xml:"InstanceChargeType,omitempty"`
-	// The instance name. The name must be 2 to 128 characters in length. It can contain letters (including English and Chinese letters) and digits in the Unicode letter category. It can also contain colons (:), underscores (_), periods (.), and hyphens (-). The default value is the InstanceId of the instance.
+	// The instance name. The name must be 2 to 128 characters in length. It can contain letters and digits in the Unicode Letter category. It can also contain colons (:), underscores (_), periods (.), and hyphens (-). Default value: the InstanceId of the instance.
 	//
-	// When you create multiple ECS instances, you can batch configure sequential instance names, which can contain brackets ([]) and commas (,). For more information, see [Batch configure sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+	// When you create multiple ECS instances, you can specify sequential instance names in batches. The names can contain square brackets ([]) and commas (,). For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
 	//
 	// example:
 	//
 	// k8s-node-[1,4]-alibabacloud
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The instance type. If you do not specify `LaunchTemplateId` or `LaunchTemplateName` to determine a launch template, the `InstanceType` parameter is required.
+	// The instance type. If you do not specify `LaunchTemplateId` or `LaunchTemplateName` to determine a launch template, `InstanceType` is a required parameter.
 	//
-	// - Instance family selection: See [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to view the performance data of the target instance. You can also see [Best practices for instance type selection](https://help.aliyun.com/document_detail/58291.html) to learn how to select an instance type.
+	// - Instance type selection: See [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) to view the performance data of the target instance type. You can also see [Best practices for instance type selection](https://help.aliyun.com/document_detail/58291.html) to learn how to select an instance type.
 	//
-	// - Inventory query: invoke the [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) operation to view the resource active in a specific region or zone.
+	// - Inventory query: Invoke [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) to view the resource availability in a specified region or active zone.
 	//
 	// example:
 	//
@@ -488,9 +488,9 @@ type RunInstancesRequest struct {
 	InternetChargeType *string `json:"InternetChargeType,omitempty" xml:"InternetChargeType,omitempty"`
 	// The maximum inbound public bandwidth. Unit: Mbit/s. Valid values:
 	//
-	// - When the purchased outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.
+	// - If the purchased outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.
 	//
-	// - When the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of InternetMaxBandwidthOut. Default value: the value of InternetMaxBandwidthOut.
+	// - If the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of InternetMaxBandwidthOut. Default value: the value of InternetMaxBandwidthOut.
 	//
 	// example:
 	//
@@ -504,17 +504,17 @@ type RunInstancesRequest struct {
 	//
 	// 10
 	InternetMaxBandwidthOut *int32 `json:"InternetMaxBandwidthOut,omitempty" xml:"InternetMaxBandwidthOut,omitempty"`
-	// Specifies whether the instance is an I/O optimized instance. The default value is `none` for [retired instance type](https://help.aliyun.com/document_detail/55263.html) and `optimized` for other instance type. Valid values:
+	// Specifies whether the instance is an I/O optimized instance. The default value is none for [retired instance types](https://help.aliyun.com/document_detail/55263.html) and optimized for other instance types. Valid values:
 	//
-	// - none: The instance is not I/O optimization.
+	// - none: The instance is not an I/O optimized instance.
 	//
-	// - optimized: The instance is I/O optimization.
+	// - optimized: The instance is an I/O optimized instance.
 	//
 	// example:
 	//
 	// optimized
 	IoOptimized *string `json:"IoOptimized,omitempty" xml:"IoOptimized,omitempty"`
-	// Specifies one or more IPv6 addresses for the primary ENI. You can specify up to 10 IPv6 addresses. That is, the valid values of N are 1 to 10.
+	// Specifies one or more IPv6 addresses for the primary ENI. You can specify up to 10 IPv6 addresses. Valid values of N: 1 to 10.
 	//
 	// Example: `Ipv6Address.1=2001:db8:1234:1a00::***`.
 	//
@@ -534,15 +534,15 @@ type RunInstancesRequest struct {
 	//
 	// Take note of the following items:
 	//
-	// - You cannot set both Ipv6Address.N and Ipv6AddressCount.
+	// - You cannot specify both Ipv6Address.N and Ipv6AddressCount.
 	//
-	// - If NetworkInterface.N.InstanceType is set to Primary, you cannot set Ipv6Address.N or Ipv6AddressCount. You can only set NetworkInterface.N.Ipv6Address.N or NetworkInterface.N.Ipv6AddressCount.
+	// - If NetworkInterface.N.InstanceType is set to Primary, you cannot specify Ipv6Address.N or Ipv6AddressCount. You can only specify NetworkInterface.N.Ipv6Address.N or NetworkInterface.N.Ipv6AddressCount.
 	//
 	// example:
 	//
 	// 1
 	Ipv6AddressCount *int32 `json:"Ipv6AddressCount,omitempty" xml:"Ipv6AddressCount,omitempty"`
-	// > This parameter is in invitational preview and is not yet available for use.
+	// > This parameter is in invitational preview and is not available.
 	//
 	// example:
 	//
@@ -550,7 +550,7 @@ type RunInstancesRequest struct {
 	Isp *string `json:"Isp,omitempty" xml:"Isp,omitempty"`
 	// The name of the key pair.
 	//
-	// > For Windows instances, this parameter is ignored. The default value is empty. Even if this parameter is specified, only the Password parameter takes effect.
+	// > For Windows instances, this parameter is ignored. The default value is empty. Even if this parameter is specified, only the Password value is executed.
 	//
 	// example:
 	//
@@ -572,51 +572,51 @@ type RunInstancesRequest struct {
 	//
 	// LaunchTemplate_Name
 	LaunchTemplateName *string `json:"LaunchTemplateName,omitempty" xml:"LaunchTemplateName,omitempty"`
-	// The launch template version. If you specify LaunchTemplateId or LaunchTemplateName without specifying the launch template version, the default version is used.
+	// The launch template version. If you specify LaunchTemplateId or LaunchTemplateName but do not specify the launch template version, the default version is used.
 	//
 	// example:
 	//
 	// 3
 	LaunchTemplateVersion *int64 `json:"LaunchTemplateVersion,omitempty" xml:"LaunchTemplateVersion,omitempty"`
-	// The unique identifier of the managed host, such as mh-f2d3647ca21****.
+	// The unique identifier of the managed host. Example: mh-f2d3647ca21****.
 	//
 	// example:
 	//
 	// mh-f2d3647ca21****
 	ManagedHostId *string `json:"ManagedHostId,omitempty" xml:"ManagedHostId,omitempty"`
-	// The minimum Quantity of ECS instances to purchase. Valid values: 1 to 100.
+	// The minimum quantity of ECS instances to purchase. Valid values: 1 to 100.
 	//
-	// The number of created ECS instances depends on the specified `Amount` and `MinAmount` values:
+	// The number of successfully created ECS instances depends on the specified `Amount` and `minAmount` values:
 	//
-	// - If `MinAmount` is not specified: Instances are created based on the `Amount` value. If the inventory is insufficient, the API returns a creation failed, and no instances are created.
+	// - If `minAmount` is not specified: The number of instances created is equal to the `Amount` value. If the inventory is insufficient, the API returns a creation failure, and no instances are created.
 	//
-	// - If `MinAmount` is specified:
+	// - If `minAmount` is specified:
 	//
-	//   - If the ECS inventory is less than `MinAmount`: No ECS instances are created, and the API returns a creation failed.
+	//   - If the ECS inventory is less than `minAmount`: No ECS instances are created, and the API returns a creation failure.
 	//
-	//   - If `MinAmount` ≤ ECS inventory < `Amount`: Instances are created based on the inventory, and the API returns a creation success.
+	//   - If `minAmount` is less than or equal to the ECS inventory and the inventory is less than `Amount`: Instances are created based on the inventory, and the API returns a creation success.
 	//
-	//   - If the ECS inventory ≥ `Amount`: Instances are created based on the specified `Amount` value, and the API returns a creation success.
+	//   - If the ECS inventory is greater than or equal to `Amount`: Instances are created based on the specified `Amount`, and the API returns a creation success.
 	//
 	// example:
 	//
 	// 2
 	MinAmount *int32 `json:"MinAmount,omitempty" xml:"MinAmount,omitempty"`
-	// The elastic network interface (ENI) information.
+	// The ENI information.
 	NetworkInterface []*RunInstancesRequestNetworkInterface `json:"NetworkInterface,omitempty" xml:"NetworkInterface,omitempty" type:"Repeated"`
 	// The number of queues for the primary ENI. Take note of the following items:
 	//
 	// - The value cannot exceed the maximum number of queues per ENI allowed by the instance type.
 	//
-	// - The total number of queues for all ENIs of the instance cannot exceed the total queue quota allowed by the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the MaximumQueueNumberPerEni and TotalEniQueueQuantity fields for the maximum number of queues per ENI and the total quota of the instance type.
+	// - The sum of queues for all ENIs of the instance cannot exceed the total queue quota allowed by the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the MaximumQueueNumberPerEni and TotalEniQueueQuantity fields for the maximum number of queues per ENI and the total quota of the instance type.
 	//
-	// - If NetworkInterface.N.InstanceType is set to Primary, you cannot set NetworkInterfaceQueueNumber. You can only set NetworkInterface.N.QueueNumber.
+	// - If NetworkInterface.N.InstanceType is set to Primary, you cannot specify NetworkInterfaceQueueNumber. You can only specify NetworkInterface.N.QueueNumber.
 	//
 	// example:
 	//
 	// 8
 	NetworkInterfaceQueueNumber *int32 `json:"NetworkInterfaceQueueNumber,omitempty" xml:"NetworkInterfaceQueueNumber,omitempty"`
-	// The network attributes.
+	// The network attribute parameters.
 	NetworkOptions *RunInstancesRequestNetworkOptions `json:"NetworkOptions,omitempty" xml:"NetworkOptions,omitempty" type:"Struct"`
 	OwnerAccount   *string                            `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId        *int64                             `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
@@ -630,7 +630,7 @@ type RunInstancesRequest struct {
 	//
 	// For Windows instances, the password cannot start with a forward slash (/).
 	//
-	// > If you specify the Password parameter, use HTTPS to send the request to prevent password leaks.
+	// > If you pass in the Password parameter, use HTTPS to send the request to prevent password leaks.
 	//
 	// example:
 	//
@@ -644,7 +644,7 @@ type RunInstancesRequest struct {
 	//
 	// Default value: false.
 	//
-	// > When you use this parameter, the Password parameter must be empty, and you must ensure that the image in use has a preset password.
+	// > When you use this parameter, the Password parameter must be empty. Make sure that the image you use has a password configured.
 	//
 	// example:
 	//
@@ -654,19 +654,19 @@ type RunInstancesRequest struct {
 	//
 	// <props="china">
 	//
-	// - When PeriodUnit is set to Week, valid values of Period are 1, 2, 3, and 4.
+	// - If PeriodUnit is set to Week, valid values of Period are 1, 2, 3, and 4.
 	//
-	// - When PeriodUnit is set to Month, valid values of Period are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+	// - If PeriodUnit is set to Month, valid values of Period are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
 	//
 	//
 	//
-	// <props="intl">When PeriodUnit is set to Month, valid values of Period are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+	// <props="intl">If PeriodUnit is set to Month, valid values of Period are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
 	//
 	// example:
 	//
 	// 1
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The unit of the billing cycle for the subscription billing method. Valid values:
+	// The time unit of the subscription billing method. Valid values:
 	//
 	// <props="china">
 	//
@@ -682,32 +682,32 @@ type RunInstancesRequest struct {
 	//
 	// Month
 	PeriodUnit *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
-	// The private DNS name configurations of the instance.
+	// The private domain name configuration information of the instance.
 	//
 	//
-	// For more information about private domain resolution, see [Private domain resolution for ECS](https://help.aliyun.com/document_detail/2844797.html).
+	// For more information about private private domain resolution, see [Private private domain resolution for ECS instances](https://help.aliyun.com/document_detail/2844797.html).
 	PrivateDnsNameOptions *RunInstancesRequestPrivateDnsNameOptions `json:"PrivateDnsNameOptions,omitempty" xml:"PrivateDnsNameOptions,omitempty" type:"Struct"`
-	// The private IP address of the instance. When you configure a private IP address for a VPC-type ECS instance, you must select an idle CIDR block from the vSwitch (VSwitchId).
+	// The private IP address of the instance. When you specify system reserved IP address for a VPC-connected ECS instance, the IP address must be selected from the idle CIDR block of the vSwitch (VSwitchId).
 	//
 	// Take note of the following items:
 	//
-	// - After you set PrivateIpAddress:
+	// - After PrivateIpAddress is specified:
 	//
-	//     - If the Amount parameter is set to 1, the specified private IP address is assigned to the created ECS instance.
+	//     - If the Amount parameter is set to 1, system reserved IP address is assigned to the created ECS instance.
 	//
-	//     - If the Amount parameter is set to a value greater than 1, consecutive private IP addresses starting from the specified private IP address are assigned to the ECS instances created in a batch. Note that in this case, you cannot bind secondary ENIs to the instances (that is, you cannot configure parameters such as NetworkInterface.N.*).
+	//     - If the Amount parameter is greater than 1, consecutive private IP addresses starting from the specified private IP address are assigned to multiple ECS instances created in a batch. Note that in this case, you cannot bind secondary ENIs to the instances (that is, you cannot specify parameters such as NetworkInterface.N.*).
 	//
-	// - If NetworkInterface.N.InstanceType is set to Primary, you cannot set PrivateIpAddress. You can only set NetworkInterface.N.PrimaryIpAddress.
+	// -  If NetworkInterface.N.InstanceType is set to Primary, you cannot specify PrivateIpAddress. You can only specify NetworkInterface.N.PrimaryIpAddress.
 	//
-	// > The first and last three IP addresses of each vSwitch are system reserved IP addresses and cannot be specified.
+	// > The first and last three IP addresses of each vSwitch are system reserved addresses and cannot be specified.
 	//
-	// For example, if the CIDR block of the vSwitch is 192.168.1.0/24, the IP addresses 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255 are system reserved IP addresses.
+	// For example, if the CIDR block of the vSwitch is 192.168.1.0/24, the four addresses 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255 are system reserved addresses.
 	//
 	// example:
 	//
 	// `10.1.**.**`
 	PrivateIpAddress *string `json:"PrivateIpAddress,omitempty" xml:"PrivateIpAddress,omitempty"`
-	// The name of the instance RAM role. You can use the RAM API [ListRoles](https://help.aliyun.com/document_detail/28713.html) to query the instance RAM roles that you have created.
+	// The name of the instance RAM role. You can use the RAM API operation [ListRoles](https://help.aliyun.com/document_detail/28713.html) to query the instance RAM roles that you have created.
 	//
 	// example:
 	//
@@ -731,29 +731,29 @@ type RunInstancesRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// Specifies whether to enable security hardening. Valid values:
 	//
-	// - Active: enables security hardening. This value takes effect only for public images.
+	// - Active: Enables security hardening. This value takes effect only for public images.
 	//
-	// - Deactive: disables security hardening. This value takes effect for all image types.
+	// - Deactive: Disables security hardening. This value takes effect for all image types.
 	//
 	// example:
 	//
 	// Active
 	SecurityEnhancementStrategy *string `json:"SecurityEnhancementStrategy,omitempty" xml:"SecurityEnhancementStrategy,omitempty"`
-	// The ID of the security group to which the new instance belongs. Instances in the same security group can access each other. The maximum number of instances that a security group can accommodate depends on the security group type. For more information, see the Security group section in [Limits](~~25412#SecurityGroupQuota~~).
+	// The ID of the security group to which the new instance belongs. Instances in the same security group can access each other. The maximum number of instances that a security group can contain depends on the security group type. For more information, see the "Security group limits" section in [Limits](~~25412#SecurityGroupQuota~~).
 	//
-	// > SecurityGroupId determines the network type of the instance. For example, if the network type of the specified security group is VPC, the instance is of the VPC type, and you must also specify the VSwitchId parameter.
+	// > SecurityGroupId determines the network type of the instance. For example, if the network type of the specified security group is VPC, the instance is a VPC-connected instance and the VSwitchId parameter must be specified.
 	//
-	// If you do not set LaunchTemplateId or LaunchTemplateName to determine a launch template, the security group ID is required. Take note of the following items:
+	// If you do not specify LaunchTemplateId or LaunchTemplateName to determine a launch template, the security group ID is required. Take note of the following items:
 	//
-	// - You can set SecurityGroupId to specify one security group, or set SecurityGroupIds.N to specify one or more security groups. However, you cannot set both SecurityGroupId and SecurityGroupIds.N.
+	// - You can use SecurityGroupId to specify one security group, or use SecurityGroupIds.N to specify one or more security groups. However, you cannot specify both SecurityGroupId and SecurityGroupIds.N.
 	//
-	// - If NetworkInterface.N.InstanceType is set to Primary, you cannot set SecurityGroupId or SecurityGroupIds.N. You can only set NetworkInterface.N.SecurityGroupId or NetworkInterface.N.SecurityGroupIds.N.
+	// - If NetworkInterface.N.InstanceType is set to Primary, you cannot specify SecurityGroupId or SecurityGroupIds.N. You can only specify NetworkInterface.N.SecurityGroupId or NetworkInterface.N.SecurityGroupIds.N.
 	//
 	// example:
 	//
 	// sg-bp15ed6xe1yxeycg7****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// Adds the instance to multiple security groups. The valid values of N depend on the quota of security groups that the instance can join. For more information, see [Security group limits](https://help.aliyun.com/document_detail/101348.html).
+	// Adds the instance to multiple security groups at the same time. The valid values of N depend on the quota of security groups that the instance can join. For more information, see [Security group limits](https://help.aliyun.com/document_detail/101348.html).
 	//
 	// Note:
 	//
@@ -763,19 +763,19 @@ type RunInstancesRequest struct {
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Repeated"`
 	// The protection period of the spot instance. Unit: hours. Valid values:
 	//
-	// - 1: Alibaba Cloud guarantees that the instance runs for 1 hour after creation and is not automatic release. After 1 hour, the system compares the bid price with the marketplace price in real-time and checks the resource inventory to determine whether to retain or revoke the instance.
+	// - 1: After the instance is created, Alibaba Cloud guarantees that the instance is not automatically released within 1 hour. After 1 hour, the system compares the bid price with the marketplace price in real-time and checks the resource inventory to determine whether to retain or revoke the instance.
 	//
-	// - 0: Alibaba Cloud does not guarantee the runtime of the instance after creation. The system compares the bid price with the marketplace price in real-time and checks the resource inventory to determine whether to retain or revoke the instance.
+	// - 0: After the instance is created, Alibaba Cloud does not guarantee the runtime of the instance. The system compares the bid price with the marketplace price in real-time and checks the resource inventory to determine whether to retain or revoke the instance.
 	//
 	// Default value: 1.
 	//
 	// >
 	//
-	// > - This parameter can only be set to 0 or 1.
+	// > - This parameter currently only supports 0 or 1.
 	//
-	// > - Spot instances are billed by the second. We recommend that you select an appropriate protection period based on the execution duration of your specific task.
+	// > - Spot instances are billed by second. Select an appropriate protection period based on the execution duration of your specific task.
 	//
-	// > - Alibaba Cloud sends you a notification through an ECS system event 5 minutes before the instance is revoke.
+	// > - Alibaba Cloud sends a notification through an ECS system event 5 minutes before the instance is revoked.
 	//
 	// example:
 	//
@@ -783,11 +783,11 @@ type RunInstancesRequest struct {
 	SpotDuration *int32 `json:"SpotDuration,omitempty" xml:"SpotDuration,omitempty"`
 	// The break mode of the spot instance. Valid values:
 	//
-	// - Terminate: The instance is released.
+	// - Terminate: Releases the instance.
 	//
-	// - Stop: The instance enters economical mode.
+	// - Stop: Puts the instance into economical mode.
 	//
-	//   For more information about economical mode, see [economical mode for pay-as-you-go instances](https://help.aliyun.com/document_detail/63353.html).
+	//   For more information about economical mode, see [Economical mode for pay-as-you-go instances](https://help.aliyun.com/document_detail/63353.html).
 	//
 	// Default value: Terminate.
 	//
@@ -795,19 +795,19 @@ type RunInstancesRequest struct {
 	//
 	// Terminate
 	SpotInterruptionBehavior *string `json:"SpotInterruptionBehavior,omitempty" xml:"SpotInterruptionBehavior,omitempty"`
-	// The maximum hourly price of the instance. The value can contain up to three decimal places. This parameter takes effect when the SpotStrategy parameter is set to SpotWithPriceLimit.
+	// The maximum hourly price of the instance. The value can have up to three decimal places. This parameter takes effect only when the SpotStrategy parameter is set to SpotWithPriceLimit.
 	//
 	// example:
 	//
 	// 0.97
 	SpotPriceLimit *float32 `json:"SpotPriceLimit,omitempty" xml:"SpotPriceLimit,omitempty"`
-	// The bidding policy for the pay-as-you-go instance. This parameter takes effect when the InstanceChargeType parameter is set to PostPaid. Valid values:
+	// The bidding policy for the pay-as-you-go instance. This parameter takes effect only when the InstanceChargeType parameter is set to PostPaid. Valid values:
 	//
 	// - NoSpot: regular pay-as-you-go instance.
 	//
 	// - SpotWithPriceLimit: spot instance with a maximum price limit.
 	//
-	// - SpotAsPriceGo: spot instance whose price is automatically set by the system based on the current market price.
+	// - SpotAsPriceGo: spot instance whose price is automatically offered based on the current market price.
 	//
 	// Default value: NoSpot.
 	//
@@ -821,19 +821,19 @@ type RunInstancesRequest struct {
 	//
 	// ss-bp67acfmxazb4p****
 	StorageSetId *string `json:"StorageSetId,omitempty" xml:"StorageSetId,omitempty"`
-	// The maximum number of partitions in the storage set. Valid values: greater than or equal to 1.
+	// The maximum number of partitions in the storage set. Valid values: integers greater than or equal to 1.
 	//
 	// example:
 	//
 	// 2
 	StorageSetPartitionNumber *int32 `json:"StorageSetPartitionNumber,omitempty" xml:"StorageSetPartitionNumber,omitempty"`
-	// The tags of the instance, disks, and primary ENI.
+	// The tag information of the instance, cloud disks, and primary ENI.
 	Tag []*RunInstancesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// Specifies whether to create the instance on a dedicated host. Valid values:
 	//
-	// - default: The instance is not created on a dedicated host.
+	// - default: A non-dedicated host instance is created.
 	//
-	// - host: The instance is created on a dedicated host. If you do not specify `DedicatedHostId`, Alibaba Cloud automatically selects a dedicated host to place the instance.
+	// - host: A dedicated host instance is created. If you do not specify `DedicatedHostId`, Alibaba Cloud automatically selects a dedicated host for the instance.
 	//
 	// Default value: default.
 	//
@@ -849,31 +849,31 @@ type RunInstancesRequest struct {
 	//
 	// Default value: false.
 	//
-	// If HostName or InstanceName is set in a specified sorting format without the naming suffix name_suffix (that is, the naming format is name_prefix[begin_number,bits]), UniqueSuffix does not take effect, and the names are sorted only in the specified order.
+	// If HostName or InstanceName is set in a specified sorting format and the naming suffix name_suffix is not specified (that is, the naming format is `name_prefix[begin_number,bits]`), UniqueSuffix does not take effect, and the names are sorted only in the specified order.
 	//
-	// For more information, see [Batch configure sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+	// For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
 	//
 	// example:
 	//
 	// true
 	UniqueSuffix *bool `json:"UniqueSuffix,omitempty" xml:"UniqueSuffix,omitempty"`
-	// The instance user data. The data must be Base64-encoded, and the size of the user data before Base64 encoding cannot exceed 32 KB.
+	// The user data of the instance. The data must be encoded in Base64. The maximum size of the custom data before Base64 encoding is 32 KB.
 	//
 	// For more information about the limits, format, and execution frequency of instance user data, see [Instance user data](https://help.aliyun.com/document_detail/49121.html).
 	//
-	// > To ensure the security of UserData during transmission, avoid transmitting sensitive data such as passwords and private keys in plaintext. If you need to transmit such information, we recommend that you encrypt the data first, encode it in Base64, and then decrypt it inside the instance to ensure information security.
+	// > To ensure the security of UserData during transmission, avoid transmitting sensitive data such as passwords and private keys in plaintext. If you need to transmit such information, encrypt the data first, encode it in Base64, and then decrypt it inside the instance to ensure information security.
 	//
 	// example:
 	//
 	// ZWNobyBoZWxsbyBlY3Mh
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// The vSwitch ID. If you create a VPC-type ECS instance, you must specify a vSwitch ID, and the security group and the vSwitch must belong to the same VPC. You can call [DescribeVSwitches](https://help.aliyun.com/document_detail/35748.html) to query information about created vSwitches.
+	// The vSwitch ID. If you create a VPC-connected ECS instance, you must specify a vSwitch ID. The security group and the vSwitch must belong to the same VPC. You can call [DescribeVSwitches](https://help.aliyun.com/document_detail/35748.html) to query information about created vSwitches.
 	//
 	// Take note of the following items:
 	//
-	// - If you set the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave the ZoneId parameter empty, and the system automatically selects the zone where the specified vSwitch resides.
+	// - If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave ZoneId unspecified, and the system automatically selects the zone where the specified vSwitch resides.
 	//
-	// - If NetworkInterface.N.InstanceType is set to Primary, you cannot set VSwitchId. You can only set NetworkInterface.N.VSwitchId.
+	// - If NetworkInterface.N.InstanceType is set to Primary, you cannot specify VSwitchId. You can only specify NetworkInterface.N.VSwitchId.
 	//
 	// example:
 	//
@@ -881,7 +881,7 @@ type RunInstancesRequest struct {
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
 	// The zone ID of the instance. You can call [DescribeZones](https://help.aliyun.com/document_detail/25610.html) to obtain the zone list.
 	//
-	// > If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave the ZoneId parameter empty, and the system automatically selects the zone where the specified vSwitch resides.
+	// > If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave the ZoneId parameter unspecified, and the system automatically selects the zone where the specified vSwitch resides.
 	//
 	// Default value: automatically selected by the system.
 	//
@@ -1715,11 +1715,11 @@ type RunInstancesRequestCpuOptions struct {
 	//
 	// 1
 	Numa *string `json:"Numa,omitempty" xml:"Numa,omitempty"`
-	// The number of threads per core. The number of vCPUs of the ECS instance is calculated by using the following formula: Number of vCPUs = Value of `CpuOptions.Core` × Value of `CpuOptions.ThreadsPerCore`.
+	// The number of CPU threads. The number of vCPUs of the ECS instance is calculated by using the following formula: Number of vCPUs = Value of `CpuOptions.Core` × Value of `CpuOptions.ThreadsPerCore`.
 	//
-	// - A value of 1 for `CpuOptions.ThreadsPerCore` indicates that CPU hyper-threading is disabled.
+	// - `CpuOptions.ThreadsPerCore=1` indicates that CPU hyper-threading is disabled.
 	//
-	// - Only specific instance types support the configuration of the number of threads per core.
+	// - Only specific instance types support configuring the number of CPU threads.
 	//
 	// <props="china">Valid values and default value: For more information, see [Customize CPU options](https://help.aliyun.com/document_detail/145895.html).
 	//
@@ -1729,11 +1729,11 @@ type RunInstancesRequestCpuOptions struct {
 	ThreadsPerCore *int32 `json:"ThreadsPerCore,omitempty" xml:"ThreadsPerCore,omitempty"`
 	// The CPU topology type of the instance. Valid values:
 	//
-	// - ContinuousCoreToHTMapping: When ContinuousCoreToHTMapping is selected, the hyper-threads (HTs) of the same core in the CPU topology of the instance are continuous.
+	// - ContinuousCoreToHTMapping: The hyper-threads of the same core in the CPU topology of the instance are continuous.
 	//
-	// - DiscreteCoreToHTMapping: When DiscreteCoreToHTMapping is selected, the HTs of the same core in the instance are discrete.
+	// - DiscreteCoreToHTMapping: The hyper-threads of the same core in the CPU topology of the instance are discrete.
 	//
-	// Default value: none.
+	// Default value: None.
 	//
 	// > Only specific instance families support this parameter. For more information about the supported instance families, see [View and modify the CPU topology](https://help.aliyun.com/document_detail/2636059.html).
 	//
@@ -1741,7 +1741,7 @@ type RunInstancesRequestCpuOptions struct {
 	//
 	// DiscreteCoreToHTMapping
 	TopologyType *string `json:"TopologyType,omitempty" xml:"TopologyType,omitempty"`
-	// The list of allowed CPU platforms, such as CpuOptions.AllowedCpuPlatforms.1=intel.
+	// The list of allowed CPU platforms. Example: CpuOptions.AllowedCpuPlatforms.1=intel.
 	//
 	// if can be null:
 	// true
@@ -1821,7 +1821,7 @@ func (s *RunInstancesRequestCpuOptions) Validate() error {
 }
 
 type RunInstancesRequestHibernationOptions struct {
-	// > This parameter is in invitational preview and is not yet available for use.
+	// > This parameter is in invitational preview and is not available.
 	//
 	// example:
 	//
@@ -1857,21 +1857,21 @@ type RunInstancesRequestPrivatePoolOptions struct {
 	//
 	// eap-bp67acfmxazb4****
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The private pool capacity option for instance startup. After an elasticity assurance or capacity reservation takes effect, a private pool capacity is generated for you to select when you start an instance. Valid values:
+	// The private pool capacity option for instance startup. After the elasticity assurance or capacity reservation service takes effect, private pool capacity is generated for you to select when starting an instance. Valid values:
 	//
-	// - Open: open mode. The system automatically matches an open private pool capacity. If no eligible private pool capacity is available, the instance is started by using public pool resources. In this mode, you do not need to specify the `PrivatePoolOptions.Id` parameter.
+	// - Open: The system automatically matches open private pool capacity. If no eligible private pool capacity is available, public pool resources are used for startup. In this mode, you do not need to specify the `PrivatePoolOptions.Id` parameter.
 	//
-	// - Target: specified mode. The instance is started by using the specified private pool capacity. If the specified private pool capacity is unavailable, the instance fails to start. In this mode, you must specify the private pool ID, which means the `PrivatePoolOptions.Id` parameter is required.
+	// - Target: The instance is started by using the specified private pool capacity. If the private pool capacity is unavailable, the instance fails to start. In this mode, you must specify the private pool ID, which means the `PrivatePoolOptions.Id` parameter is required.
 	//
-	// - None: no private pool mode. The instance is started without using private pool capacity.
+	// - None: The instance is started without using private pool capacity.
 	//
 	// Default value: None.
 	//
-	// In any of the following scenarios, the private pool capacity option for instance startup can only be set to `None` or left empty:
+	// In any of the following scenarios, the private pool capacity option for instance startup can only be set to `None` or left unspecified:
 	//
-	// - Creating a spot instance.
+	// - You create a spot instance.
 	//
-	// - Creating an ECS instance on a dedicated host (DDH).
+	// - You create an ECS instance on a dedicated host.
 	//
 	// example:
 	//
@@ -1914,7 +1914,7 @@ type RunInstancesRequestSchedulerOptions struct {
 	//
 	// > This parameter takes effect only when `Tenancy` is set to `host`.
 	//
-	// When you specify both a dedicated host (`DedicatedHostId`) and a dedicated host cluster (`SchedulerOptions.DedicatedHostClusterId`):
+	// If you specify both a dedicated host (`DedicatedHostId`) and a dedicated host cluster (`SchedulerOptions.DedicatedHostClusterId`):
 	//
 	// - If the dedicated host belongs to the dedicated host cluster, the ECS instance is preferentially deployed on the specified dedicated host.
 	//
@@ -1954,23 +1954,23 @@ func (s *RunInstancesRequestSchedulerOptions) Validate() error {
 }
 
 type RunInstancesRequestSecurityOptions struct {
-	// The confidential computing mode. Set the value to Enclave.
+	// The confidential computing mode. Valid value: Enclave.
 	//
-	// When this parameter is set to Enclave, the ECS instance uses Enclave to build a confidential computing environment. Currently, only the c7, g7, and r7 instance families support specifying this parameter to use Enclave-based confidential computing when you call RunInstances. Take note of the following items:
+	// If this parameter is set to Enclave, the ECS instance uses Enclave to build a confidential computing environment. Currently, only the c7, g7, and r7 instance families support specifying this parameter when you call `RunInstances` to use Enclave confidential computing. Take note of the following items:
 	//
 	// - The confidential computing feature is in invitational preview.
 	//
-	// - To create an ECS instance with Enclave-based confidential computing by calling an API operation, you can only call RunInstances. CreateInstance does not support the SecurityOptions.ConfidentialComputingMode parameter.
+	// - When you create an ECS instance with Enclave confidential computing by calling an API operation, you can only call `RunInstances`. `CreateInstance` does not support the `SecurityOptions.ConfidentialComputingMode` parameter.
 	//
-	// - Enclave-based confidential computing relies on the trusted system (vTPM). When you specify that an ECS instance uses Enclave to build a confidential computing environment, the trusted system is also enabled for the instance. Therefore, when you call this operation and set SecurityOptions.ConfidentialComputingMode to Enclave, the created ECS instance will have both the Enclave-based confidential computing mode and the trusted system enabled, regardless of whether you set SecurityOptions.TrustedSystemMode to vTPM.
+	// - Enclave confidential computing relies on the trusted system (vTPM). When you specify that an ECS instance uses Enclave to build a confidential computing environment, the trusted system is also enabled for the instance. Therefore, if you set `SecurityOptions.ConfidentialComputingMode=Enclave` when you call this operation, the created ECS instance will have both the Enclave confidential computing mode and the trusted system enabled, regardless of whether you set `SecurityOptions.TrustedSystemMode=vTPM`.
 	//
-	// For more information about confidential computing, see [Build a confidential computing environment by using Enclave](https://help.aliyun.com/document_detail/203433.html).
+	// For more information about confidential computing, see [Use Enclave to build a confidential computing environment](https://help.aliyun.com/document_detail/203433.html).
 	//
 	// example:
 	//
 	// Enclave
 	ConfidentialComputingMode *string `json:"ConfidentialComputingMode,omitempty" xml:"ConfidentialComputingMode,omitempty"`
-	// The trusted system mode. Set the value to vTPM.
+	// The trusted system mode. Valid value: vTPM.
 	//
 	// Currently, the trusted system mode supports the following instance families:
 	//
@@ -1978,15 +1978,15 @@ type RunInstancesRequestSecurityOptions struct {
 	//
 	// - Security-enhanced instance families (g7t, c7t, and r7t).
 	//
-	// When you create ECS instances of the preceding instance families, you must configure this parameter. Details:
+	// When you create an ECS instance of the preceding instance families, you must configure this parameter. Take note of the following items:
 	//
-	// - If you use the Alibaba Cloud trusted system, set this parameter to vTPM. The trusted verification is completed through the Alibaba Cloud trusted system when the instance starts.
+	// - If you use the Alibaba Cloud trusted system, set this parameter to vTPM. This allows the instance to complete trusted verification through the Alibaba Cloud trusted system upon startup.
 	//
-	// - If you do not use the Alibaba Cloud trusted system, you can leave this parameter unspecified. However, note that if the ECS instance you create uses the Enclave-based confidential computing mode (SecurityOptions.ConfidentialComputingMode=Enclave), the trusted system is also enabled for the instance.
+	// - If you do not use the Alibaba Cloud trusted system, you can leave this parameter unspecified. However, if the ECS instance you create uses the Enclave confidential computing mode (`SecurityOptions.ConfidentialComputingMode=Enclave`), the trusted system is also enabled for the instance.
 	//
-	// - To create a trusted ECS instance by calling an API operation, you can only call RunInstances. CreateInstance does not support the SecurityOptions.TrustedSystemMode parameter.
+	// - When you create a trusted ECS instance by calling an API operation, you can only call `RunInstances`. `CreateInstance` does not support the `SecurityOptions.TrustedSystemMode` parameter.
 	//
-	// > If you specify an instance as a trusted instance when you create it, you can only use images that support the trusted system when you replace the system disk.
+	// > If you specify an instance as a trusted instance when you create it, you can only use an image that supports the trusted system when you replace the system disk.
 	//
 	// For more information about the trusted system, see [Overview of the trusted feature for security-enhanced instances](https://help.aliyun.com/document_detail/201394.html).
 	//
@@ -1994,7 +1994,7 @@ type RunInstancesRequestSecurityOptions struct {
 	//
 	// vTPM
 	TrustedSystemMode *string `json:"TrustedSystemMode,omitempty" xml:"TrustedSystemMode,omitempty"`
-	// Specifies whether UEFI Secure Boot is enabled. Valid values:
+	// Specifies whether to enable UEFI Secure Boot. Valid values:
 	//
 	// - true: Enabled.
 	//
@@ -2070,39 +2070,39 @@ type RunInstancesRequestSystemDisk struct {
 	//
 	// Default value description:
 	//
-	// - If the instance type specified by `InstanceType` is a retired and non-I/O optimization instance type, the default value is `cloud`.
+	// - If `InstanceType` is a retired and non-I/O optimization instance type, the default value is `cloud`.
 	//
-	// - In other cases, the default value is `cloud_efficiency`. <props="china">After January 30, 2026, for instance type that only support `cloud_essd`, the default value is changed from `cloud_efficiency` to `cloud_essd` PL0. For more details, see [Announcement](https://www.aliyun.com/notice/117844).
+	// - In other cases, the default value is `cloud_efficiency`.<props="china">After January 30, 2026, for instance types that only support `cloud_essd`, the default value will be changed from `cloud_efficiency` to `cloud_essd` PL0. For details, see [Announcement](https://www.aliyun.com/notice/117844).
 	//
-	// > This parameter can be set to `cloud_essd_entry` only when `InstanceType` is set to [u1, universal instance family](https://help.aliyun.com/document_detail/457079.html) (`ecs.u1`) or [e, economy instance family](https://help.aliyun.com/document_detail/108489.html) (`ecs.e`).
+	// > You can set this parameter to `cloud_essd_entry` only when `InstanceType` is set to [u1, universal instance family](https://help.aliyun.com/document_detail/457079.html) (`ecs.u1`) or [e, economy instance family](https://help.aliyun.com/document_detail/108489.html) (`ecs.e`).
 	//
 	// example:
 	//
 	// cloud_ssd
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The system disk description. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
+	// The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	//
 	// example:
 	//
 	// SystemDisk_Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The system disk name. The name must be 2 to 128 characters in length. It can contain letters (including English and Chinese letters) and digits in the Unicode letter category. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+	// The name of the system disk. The name must be 2 to 128 characters in length. It can contain letters and digits in the Unicode Letter category. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
 	//
 	// example:
 	//
 	// cloud_ssdSystem
 	DiskName *string `json:"DiskName,omitempty" xml:"DiskName,omitempty"`
-	// The performance level settings for the enterprise SSD used as the system disk. Valid values:
+	// The performance level of the ESSD used as the system disk. Valid values:
 	//
-	// - PL0: A single enterprise SSD can deliver up to 10,000 random read/write IOPS.
+	// - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
 	//
-	// - PL1 (default): A single enterprise SSD can deliver up to 50,000 random read/write IOPS.
+	// - PL1 (default): A single disk can deliver up to 50,000 random read/write IOPS.
 	//
-	// - PL2: A single enterprise SSD can deliver up to 100,000 random read/write IOPS.
+	// - PL2: A single disk can deliver up to 100,000 random read/write IOPS.
 	//
-	// - PL3: A single enterprise SSD can deliver up to 1,000,000 random read/write IOPS.
+	// - PL3: A single disk can deliver up to 1,000,000 random read/write IOPS.
 	//
-	// For more information about how to select an enterprise SSD performance level, see [enterprise SSDs](https://help.aliyun.com/document_detail/122389.html).
+	// For more information about how to select an ESSD performance level, see [enterprise SSD](https://help.aliyun.com/document_detail/122389.html).
 	//
 	// example:
 	//
@@ -2112,7 +2112,7 @@ type RunInstancesRequestSystemDisk struct {
 	//
 	// - Basic disk: 20 to 500.
 	//
-	// - enterprise SSD:
+	// - ESSD:
 	//
 	//   - PL0: 1 to 2048.
 	//
@@ -2126,7 +2126,7 @@ type RunInstancesRequestSystemDisk struct {
 	//
 	// - Other disk categories: 20 to 2048.
 	//
-	// The value of this parameter must be greater than or equal to max{1, ImageSize}.
+	// The value must be greater than or equal to max{1, ImageSize}.
 	//
 	// Default value: max{40, the size of the image specified by the `ImageId` parameter}.
 	//
@@ -2140,13 +2140,13 @@ type RunInstancesRequestSystemDisk struct {
 	//
 	// - false: Disables the feature.
 	//
-	// > This parameter is supported only when `SystemDisk.Category` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
+	// >This parameter is supported only when `SystemDisk.Category` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
 	//
 	// example:
 	//
 	// false
 	BurstingEnabled *bool `json:"BurstingEnabled,omitempty" xml:"BurstingEnabled,omitempty"`
-	// > This parameter is not yet available for use.
+	// > This parameter is not available.
 	//
 	// example:
 	//
@@ -2162,7 +2162,7 @@ type RunInstancesRequestSystemDisk struct {
 	//
 	// >System disk encryption during instance creation is not supported in Zone D of the China (Hong Kong) region and Zone A of the Singapore region.
 	//
-	// 	Notice: When you use a shared encrypted image to create a disk based on an encrypted snapshot, you must set the Encrypted request parameter of the disk to true. This ensures that the created disk uses the key of the shared image recipient.
+	// 	Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted of the cloud disk as true to ensure that the created cloud disk uses the key of the shared image recipient.
 	//
 	// example:
 	//
@@ -2170,15 +2170,15 @@ type RunInstancesRequestSystemDisk struct {
 	Encrypted *string `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
 	// The ID of the KMS key used to encrypt the system disk.
 	//
-	// > If you set Encrypted to true but do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+	// > If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
 	//
-	// > - If the disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
+	// > - - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
 	//
-	// > - If the disk is created from a shared encrypted snapshot, the service key is used by default.
+	// > - - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
 	//
-	// > - If the disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
+	// > - - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
 	//
-	// > - In other cases, the service key is used by default.
+	// > - - In other cases, the service key is used by default.
 	//
 	// example:
 	//
@@ -2188,13 +2188,13 @@ type RunInstancesRequestSystemDisk struct {
 	//
 	// Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
 	//
-	// > This parameter is supported only when `SystemDisk.Category` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
+	// >This parameter is supported only when `SystemDisk.Category` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
 	//
 	// example:
 	//
 	// 40000
 	ProvisionedIops *int64 `json:"ProvisionedIops,omitempty" xml:"ProvisionedIops,omitempty"`
-	// The ID of the dedicated block storage cluster. If you want to use disks in a dedicated block storage cluster as the system disk when you create an ECS instance, specify this parameter.
+	// The ID of the dedicated block storage cluster. If you want to use cloud disk resources in a dedicated block storage cluster as the system disk when you create an ECS instance, specify this parameter.
 	//
 	// example:
 	//
@@ -2323,19 +2323,19 @@ func (s *RunInstancesRequestSystemDisk) Validate() error {
 }
 
 type RunInstancesRequestArn struct {
-	// > This parameter is not yet available for use.
+	// > This parameter is not available.
 	//
 	// example:
 	//
 	// 0
 	AssumeRoleFor *int64 `json:"AssumeRoleFor,omitempty" xml:"AssumeRoleFor,omitempty"`
-	// > This parameter is not yet available for use.
+	// > This parameter is not available.
 	//
 	// example:
 	//
 	// null
 	RoleType *string `json:"RoleType,omitempty" xml:"RoleType,omitempty"`
-	// > This parameter is not yet available for use.
+	// > This parameter is not available.
 	//
 	// example:
 	//
@@ -2383,7 +2383,7 @@ func (s *RunInstancesRequestArn) Validate() error {
 }
 
 type RunInstancesRequestClockOptions struct {
-	// The Precision Time Protocol (PTP) status. Valid values:
+	// The PTP status. Valid values:
 	//
 	// - enabled: Enables PTP.
 	//
@@ -2431,13 +2431,13 @@ type RunInstancesRequestDataDisk struct {
 	//
 	// - false: Disables the feature.
 	//
-	// > This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
+	// >This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
 	//
 	// example:
 	//
 	// false
 	BurstingEnabled *bool `json:"BurstingEnabled,omitempty" xml:"BurstingEnabled,omitempty"`
-	// Specifies the category of data disk N. Valid values:
+	// The category of data disk N. Valid values:
 	//
 	// - cloud_efficiency: ultra disk.
 	//
@@ -2449,23 +2449,23 @@ type RunInstancesRequestDataDisk struct {
 	//
 	// - cloud_auto: ESSD AutoPL disk.
 	//
-	// - cloud_regional_disk_auto: regional Enterprise SSD (ESSD).
+	// - cloud_regional_disk_auto: regional ESSD.
 	//
 	// - cloud_essd_entry: ESSD Entry disk.
 	//
-	//   >This value is supported only when `InstanceType` is set to an instance type in the `ecs.u1` or `ecs.e` instance family.
+	//   >This value is supported only when `InstanceType` is specified as an instance type in the `ecs.u1` or `ecs.e` instance family.
 	//
-	// - elastic_ephemeral_disk_standard: standard elastic ephemeral disk.
+	// - elastic_ephemeral_disk_standard: Elastic Ephemeral Disk - Standard Edition.
 	//
-	// - elastic_ephemeral_disk_premium: premium elastic ephemeral disk.
+	// - elastic_ephemeral_disk_premium: Elastic Ephemeral Disk - Premium Edition.
 	//
 	// For I/O optimized instances, the default value is cloud_efficiency. For non-I/O optimized instances, the default value is cloud.
 	//
-	// Default value description:
+	// Default parameter description:
 	//
-	// - If the instance type specified by InstanceType is a retired and non-I/O optimized instance type, the default value is `cloud`.
+	// - If InstanceType is specified as a retired and non-I/O optimized instance type, the default value is `cloud`.
 	//
-	// - In other cases, the default value is `cloud_efficiency`.<props="china">After January 30, 2026, if the I/O optimized instance type does not support cloud_auto, the default value is cloud_efficiency. Otherwise, the default value is cloud_auto, and the performance burst feature is enabled by default (which incurs additional fees. For more information, see [Billing examples](~~368372#p_75k_2hp_7gp~~)). For more information, see [Announcement](https://www.aliyun.com/notice/117844).
+	// - In other cases, the default value is `cloud_efficiency`.<props="china">After January 30, 2026, if the I/O optimized instance type does not support cloud_auto, the default value is cloud_efficiency. Otherwise, the default value is cloud_auto, and the performance burst feature is enabled by default (which incurs additional fees. For details, see [Billing examples](~~368372#p_75k_2hp_7gp~~)). For details, see [Announcement](https://www.aliyun.com/notice/117844).
 	//
 	// example:
 	//
@@ -2503,13 +2503,13 @@ type RunInstancesRequestDataDisk struct {
 	//
 	// /dev/xvdb
 	Device *string `json:"Device,omitempty" xml:"Device,omitempty"`
-	// The name of the data disk. The name must be 2 to 128 characters in length and can contain Unicode letters (such as English and Chinese characters) and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+	// The name of the data disk. The name must be 2 to 128 characters in length and can contain characters in the Letter category of Unicode, including letters, digits, and characters from other languages. It can contain colons (:), underscores (_), periods (.), and hyphens (-).
 	//
 	// example:
 	//
 	// cloud_ssdData
 	DiskName *string `json:"DiskName,omitempty" xml:"DiskName,omitempty"`
-	// > This parameter is not yet available for use.
+	// > This parameter is not available.
 	//
 	// example:
 	//
@@ -2524,29 +2524,29 @@ type RunInstancesRequestDataDisk struct {
 	// Default value: false.
 	//
 	//
-	// 	Notice: When you use a shared encrypted image to create a disk based on an encrypted snapshot, you must set the Encrypted request parameter of the disk to true. This ensures that the created disk uses the key of the shared image recipient.
+	// 	Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted of the cloud disk as true to ensure that the created cloud disk uses the key of the shared image recipient.
 	//
 	// example:
 	//
 	// false
 	Encrypted *string `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
-	// The ID of the Key Management Service (KMS) key used to encrypt the data disk.
+	// The ID of the KMS key used to encrypt the data disk.
 	//
-	// > If you set Encrypted to true but do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+	// > If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
 	//
-	// > - If the disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
+	// > - - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
 	//
-	// > - If the disk is created from a shared encrypted snapshot, the service key is used by default.
+	// > - - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
 	//
-	// > - If the disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
+	// > - - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
 	//
-	// > - In other cases, the service key is used by default.
+	// > - - In other cases, the service key is used by default.
 	//
 	// example:
 	//
 	// 0e478b7a-4262-4802-b8cb-00d3fb40****
 	KMSKeyId *string `json:"KMSKeyId,omitempty" xml:"KMSKeyId,omitempty"`
-	// Sets the performance level of the ESSD when it is used as a data disk. The value of N must be the same as the value of N in `DataDisk.N.Category=cloud_essd`. Valid values:
+	// When you create an ESSD as a data disk, specify the performance level of the disk. The value of N must be the same as the value of N in `DataDisk.N.Category=cloud_essd`. Valid values:
 	//
 	// - PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.
 	//
@@ -2556,7 +2556,7 @@ type RunInstancesRequestDataDisk struct {
 	//
 	// - PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.
 	//
-	// For more information about how to select the performance level of an ESSD, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
+	// For more information about how to select an ESSD performance level, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
 	//
 	// example:
 	//
@@ -2566,7 +2566,7 @@ type RunInstancesRequestDataDisk struct {
 	//
 	// Baseline performance = min{1,800 + 50 × Capacity, 50000}.
 	//
-	// > This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
+	// >This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
 	//
 	// example:
 	//
@@ -2594,7 +2594,7 @@ type RunInstancesRequestDataDisk struct {
 	//
 	// - cloud_essd_entry: 10 to 32768.
 	//
-	// > The value of this parameter must be greater than or equal to the size of the snapshot specified by the `SnapshotId` parameter.
+	// >The value of this parameter must be greater than or equal to the size of the snapshot specified by the `SnapshotId` parameter.
 	//
 	// example:
 	//
@@ -2602,13 +2602,13 @@ type RunInstancesRequestDataDisk struct {
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
 	// The ID of the snapshot used to create data disk N. Valid values of N: 1 to 16.
 	//
-	// If you specify the `DataDisk.N.SnapshotId` parameter, the `DataDisk.N.Size` parameter is ignored. The size of the created disk is the same as the size of the specified snapshot. You cannot use snapshots created on or before July 15, 2013. Otherwise, the request is rejected and an error is returned.
+	// If you specify the `DataDisk.N.SnapshotId` parameter, the `DataDisk.N.Size` parameter is ignored. The size of the created cloud disk is the same as the size of the specified snapshot. You cannot use snapshots created on or before July 15, 2013. Otherwise, the request is rejected with an error.
 	//
 	// example:
 	//
 	// s-bp17441ohwka0yuh****
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
-	// The ID of the dedicated block storage cluster. If you want to use disks in a dedicated block storage cluster as data disks when you create an ECS instance, specify this parameter.
+	// The ID of the dedicated block storage cluster. If you want to use cloud disk resources in a dedicated block storage cluster as data disks when you create an ECS instance, specify this parameter.
 	//
 	// example:
 	//
@@ -2764,11 +2764,11 @@ func (s *RunInstancesRequestDataDisk) Validate() error {
 }
 
 type RunInstancesRequestImageOptions struct {
-	// Specifies whether the instance that uses the image supports logons by using the ecs-user username. Valid values:
+	// Specifies whether the instance that uses this image supports logon as the ecs-user user. Valid values:
 	//
-	// - true: Supports logons by using the ecs-user username.
+	// - true: Supports logon as the ecs-user user.
 	//
-	// - false: Does not support logons by using the ecs-user username.
+	// - false: Does not support logon as the ecs-user user.
 	//
 	// example:
 	//
@@ -2806,27 +2806,27 @@ type RunInstancesRequestNetworkInterface struct {
 	//
 	// Default value: true.
 	//
-	// > This parameter takes effect only for secondary ENIs.
+	// >This parameter takes effect only for secondary ENIs.
 	//
 	// example:
 	//
 	// true
 	DeleteOnRelease *bool `json:"DeleteOnRelease,omitempty" xml:"DeleteOnRelease,omitempty"`
-	// The description of the Elastic Network Interface (ENI).
+	// The description of the ENI.
 	//
-	// Take note of the following items:
+	// Note:
 	//
-	// - The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.
+	// - The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.
 	//
 	// - The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, you do not need to set this parameter.
+	// - If `NetworkInterface.N.InstanceType` is specified as `Primary`, you do not need to specify this parameter.
 	//
 	// example:
 	//
 	// Network_Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The type of the Elastic Network Interface (ENI). The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.
+	// The ENI type. The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.
 	//
 	// Valid values:
 	//
@@ -2840,7 +2840,7 @@ type RunInstancesRequestNetworkInterface struct {
 	//
 	// Secondary
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// Specifies one or more IPv6 addresses for the primary ENI. You can specify up to 10 IPv6 addresses. That is, the valid values of the second N are 1 to 10.
+	// Specifies one or more IPv6 addresses for the primary ENI. You can specify up to 10 IPv6 addresses. Valid values of the second N: 1 to 10.
 	//
 	// Example: `Ipv6Address.1=2001:db8:1234:1a00::***`
 	//
@@ -2862,37 +2862,37 @@ type RunInstancesRequestNetworkInterface struct {
 	//
 	// 1
 	Ipv6AddressCount *int64 `json:"Ipv6AddressCount,omitempty" xml:"Ipv6AddressCount,omitempty"`
-	// The index of the network card specified for the network interface controller (NIC).
+	// The index of the physical network card specified for the network interface controller (NIC).
 	//
-	// Take note of the following items:
+	// Note:
 	//
-	// - Only specific instance types support specifying the network card index.
+	// - Only specific instance types support specifying the physical network card index.
 	//
-	// - When NetworkInterface.N.InstanceType is set to Primary, for instance types that support network cards, if you set this parameter, you can only set it to 0.
+	// - When NetworkInterface.N.InstanceType is specified as Primary, if the instance type supports physical network cards and you specify this parameter, you can only specify it as 0.
 	//
-	// - When NetworkInterface.N.InstanceType is set to Secondary or left empty, for instance types that support network cards, you can set this parameter based on the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html).
+	// - When NetworkInterface.N.InstanceType is specified as Secondary or left empty, if the instance type supports physical network cards, you can specify this parameter based on the instance family. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
 	//
 	// example:
 	//
 	// 0
 	NetworkCardIndex *int32 `json:"NetworkCardIndex,omitempty" xml:"NetworkCardIndex,omitempty"`
-	// The ID of the Elastic Network Interface (ENI) attached to the instance.
+	// The ID of the ENI attached to the instance.
 	//
-	// After you set this parameter, you can only set `Amount` to 1.
+	// After you specify this parameter, the value of `Amount` can only be 1.
 	//
-	// >This parameter takes effect only on secondary Elastic Network Interfaces (ENIs). After you specify an existing secondary ENI, you cannot configure other ENI creation parameters.
+	// >This parameter takes effect only for secondary ENIs. After you specify an existing secondary ENI, you cannot configure other network interface controller (NIC) creation parameters.
 	//
 	// example:
 	//
 	// eni-bp1gn106np8jhxhj****
 	NetworkInterfaceId *string `json:"NetworkInterfaceId,omitempty" xml:"NetworkInterfaceId,omitempty"`
-	// The name of the Elastic Network Interface (ENI). The name must be 2 to 128 characters in length and can contain characters in the Unicode letter categorization (including English, Chinese, and digits). It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+	// The name of the ENI. The name must be 2 to 128 characters in length and can contain characters in the Letter categorization of Unicode, including letters, digits, and characters from other languages. It can contain colons (:), underscores (_), periods (.), and hyphens (-).
 	//
-	// Take note of the following items:
+	// Note:
 	//
-	// - The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.
+	// - The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, you do not need to set this parameter.
+	// - If `NetworkInterface.N.InstanceType` is specified as `Primary`, you do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -2900,31 +2900,31 @@ type RunInstancesRequestNetworkInterface struct {
 	NetworkInterfaceName *string `json:"NetworkInterfaceName,omitempty" xml:"NetworkInterfaceName,omitempty"`
 	// The communication mode of the network interface controller (NIC). Valid values:
 	//
-	// - Standard: uses the TCP communication mode.
+	// - Standard: Uses the TCP communication mode.
 	//
-	// - HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.
+	// - HighPerformance: Enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.
 	//
 	// Default value: Standard.
 	//
-	// > The number of Elastic Network Interfaces (ENIs) in RDMA mode cannot exceed the limit of the instance family. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html).
+	// >The number of ENIs in RDMA mode cannot exceed the limit of the instance family. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
 	//
 	// example:
 	//
 	// Standard
 	NetworkInterfaceTrafficMode *string `json:"NetworkInterfaceTrafficMode,omitempty" xml:"NetworkInterfaceTrafficMode,omitempty"`
-	// Adds an Elastic Network Interface (ENI) and sets the primary IP address.
+	// Adds an ENI and specifies a primary IP address for the ENI.
 	//
-	// Take note of the following items:
+	// Note:
 	//
-	// - The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.
+	// - The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.
 	//
-	//     - When you configure one ENI, you can configure one primary ENI or one secondary ENI. If the `Amount` parameter is set to a value greater than 1, and you configure a primary ENI and set this parameter, consecutive primary IP addresses starting from the specified primary IP address are allocated to multiple ECS instances created in a batch. Note that you cannot attach secondary ENIs to target instances in this case.
+	//     - When you configure one ENI, you can configure one primary ENI or one secondary ENI. If the value of the `Amount` parameter is greater than 1, and you configure a primary ENI and specify this parameter, consecutive primary IP addresses starting from the specified primary IP address are allocated to multiple ECS instances when you batch create target instances. Note that you cannot attach secondary ENIs to the target instances in this case.
 	//
-	//     - Note that if the `Amount` parameter is set to a value greater than 1 and you have set this parameter for the primary ENI, you cannot configure secondary ENIs (that is, you cannot set `NetworkInterface.2.InstanceType` to `Secondary`).
+	//     - Note that if the value of the `Amount` parameter is greater than 1 and you have specified this parameter for the primary ENI, you cannot configure secondary ENIs (that is, you cannot specify `NetworkInterface.2.InstanceType` as `Secondary`).
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, this parameter serves the same purpose as `PrivateIpAddress`, but you cannot set both `PrivateIpAddress` and this parameter at the same time.
+	// - If `NetworkInterface.N.InstanceType` is specified as `Primary`, this parameter serves the same purpose as `PrivateIpAddress`, but you cannot specify both `PrivateIpAddress` and this parameter.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter specifies the primary IP address for the secondary ENI. By default, an IP address is randomly selected from the vSwitch CIDR block of the vSwitch to which the ENI belongs.
+	// - If `NetworkInterface.N.InstanceType` is specified as `Secondary` or left empty, this parameter specifies the primary IP address for the secondary ENI. By default, an IP address is randomly selected from the vSwitch CIDR block of the vSwitch to which the ENI belongs.
 	//
 	// >- The first and last three IP addresses of each vSwitch are system reserved IP addresses and cannot be specified.
 	//
@@ -2934,38 +2934,38 @@ type RunInstancesRequestNetworkInterface struct {
 	//
 	// `172.16.**.**`
 	PrimaryIpAddress *string `json:"PrimaryIpAddress,omitempty" xml:"PrimaryIpAddress,omitempty"`
-	// The number of queues for the Elastic Network Interface (ENI).
+	// The number of ENI queues.
 	//
-	// Take note of the following items:
+	// Note:
 	//
-	// - The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.
+	// - The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.
 	//
-	// - The value cannot exceed the maximum number of queues per NIC allowed by the target instance type.
+	// - The value cannot exceed the maximum number of queues per ENI allowed by the instance type.
 	//
-	// - The total number of queues for all NICs of the target instance cannot exceed the total queue quota allowed by the target instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the `MaximumQueueNumberPerEni` and `TotalEniQueueQuantity` fields for the maximum number of queues per NIC and the total quota of the target instance type.
+	// - The total number of queues for all ENIs of the instance cannot exceed the total queue quota allowed by the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the `MaximumQueueNumberPerEni` and `TotalEniQueueQuantity` fields for the maximum number of queues per ENI and the total quota of the instance type.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Primary` and you set this parameter, you cannot set the `NetworkInterfaceQueueNumber` parameter.
+	// - If `NetworkInterface.N.InstanceType` is specified as `Primary` and you specify this parameter, you cannot specify the `NetworkInterfaceQueueNumber` parameter.
 	//
 	// example:
 	//
 	// 8
 	QueueNumber *int32 `json:"QueueNumber,omitempty" xml:"QueueNumber,omitempty"`
-	// The number of queues for the RDMA ENI.
+	// The number of RDMA ENI queues.
 	//
-	// If you want to attach multiple RDMA ENIs to the instance, we recommend that you manually specify QueuePairNumber for each ENI based on the upper limit of `QueuePairNumber` for RDMA ENIs supported by the instance type and the number of ENIs you plan to use. Make sure that the total number of QueuePairNumber for all ENIs does not exceed the maximum value allowed for the instance type. Call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the upper limit for the instance type.
+	// If you want to attach multiple RDMA ENIs to the instance, we recommend that you manually specify the QueuePairNumber for each ENI based on the upper limit of QueuePairNumber for RDMA ENIs supported by the instance type and the planned number of ENIs. Make sure that the total number of QueuePairNumber for all ENIs does not exceed the maximum value allowed by the instance type. Call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the upper limit of the instance type.
 	//
-	// 	Notice: If you do not specify QueuePairNumber for an RDMA ENI, the upper limit of QueuePairNumber for all RDMA ENIs supported by the instance type is used by default. Therefore, after you attach an RDMA ENI for which QueuePairNumber is not specified, you cannot attach more RDMA ENIs (regular ENIs are not subject to this limit).</notice>
+	// 	Notice: If QueuePairNumber is not specified for an RDMA ENI, the upper limit of QueuePairNumber for all RDMA ENIs supported by the instance type is used by default. Therefore, after you attach an RDMA ENI for which QueuePairNumber is not specified, you cannot attach more RDMA ENIs (regular ENIs are not subject to this limit).</notice>
 	//
 	// example:
 	//
 	// 0
 	QueuePairNumber *int64 `json:"QueuePairNumber,omitempty" xml:"QueuePairNumber,omitempty"`
-	// The inbound queue depth of the Elastic Network Interface (ENI).
+	// The inbound queue depth of the network interface controller (NIC).
 	//
 	//
 	// <props="china">
 	//
-	// >This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to apply for whitelist access.
+	// >This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to commit a whitelist application.
 	//
 	//
 	//
@@ -2974,15 +2974,15 @@ type RunInstancesRequestNetworkInterface struct {
 	//
 	// <props="intl">
 	//
-	// > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to apply for whitelist access.
+	// > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to commit a whitelist application.
 	//
 	//
 	//
-	// When you use this parameter, take note of the following items:
+	// When you use this parameter, note the following items:
 	//
-	// - This parameter applies only to ECS instance types of Generation 7 and later.
+	// - This parameter is applicable only to ECS instance types of Generation 7 and later.
 	//
-	// - This parameter applies only to Linux images.
+	// - This parameter is applicable only to Linux images.
 	//
 	// - A larger inbound queue depth can improve inbound throughput and reduce the packet loss rate, but it consumes more memory.
 	//
@@ -2992,39 +2992,39 @@ type RunInstancesRequestNetworkInterface struct {
 	RxQueueSize *int32 `json:"RxQueueSize,omitempty" xml:"RxQueueSize,omitempty"`
 	// The number of secondary private IPv4 addresses to allocate to the network interface controller (NIC). Valid values: 1 to 49.
 	//
-	// - The value cannot exceed the limit on the number of IP addresses for the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html).
+	// - The value cannot exceed the limit on the number of IP addresses for the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
 	//
-	// - `NetworkInterface.N.SecondaryPrivateIpAddressCount` specifies the number of secondary private IPv4 addresses to allocate to the network interface controller (NIC) (excluding the primary private IP address of the NIC). The system randomly allocates the addresses from the active CIDR block of the vSwitch (`NetworkInterface.N.VSwitchId`) to which the NIC belongs.
+	// - `NetworkInterface.N.SecondaryPrivateIpAddressCount` is used to allocate the number of secondary private IPv4 addresses to the network interface controller (NIC) (excluding the primary private IP address of the network interface controller (NIC)). The system randomly allocates the addresses from the available CIDR block of the vSwitch (`NetworkInterface.N.VSwitchId`) to which the network interface controller (NIC) belongs.
 	//
 	// example:
 	//
 	// 10
 	SecondaryPrivateIpAddressCount *int32 `json:"SecondaryPrivateIpAddressCount,omitempty" xml:"SecondaryPrivateIpAddressCount,omitempty"`
-	// The ID of the security group to which the Elastic Network Interface (ENI) belongs.
+	// The ID of the security group to which the ENI belongs.
 	//
-	// Take note of the following items:
+	// Note:
 	//
-	// - The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.
+	// - The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, you must set this parameter. In this case, this parameter serves the same purpose as `SecurityGroupId`, but you cannot set `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupIds.N` at the same time.
+	// - If `NetworkInterface.N.InstanceType` is specified as `Primary`, you must specify this parameter. In this case, this parameter serves the same purpose as `SecurityGroupId`, but you cannot specify `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupIds.N`.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
+	// - If `NetworkInterface.N.InstanceType` is specified as `Secondary` or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
 	//
 	// example:
 	//
 	// sg-bp67acfmxazb4p****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The IDs of one or more security groups to which the Elastic Network Interface (ENI) belongs.
+	// The IDs of one or more security groups to which the ENI belongs.
 	//
-	// - The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.
+	// - The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.
 	//
-	// - The second N indicates that you can specify one or more security group IDs. The value range of N depends on the quota of security groups that the target instance can join. For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
+	// - The second N indicates that you can specify one or more security group IDs. The valid values of N depend on the quota of security groups that the instance can join. For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
 	//
-	// Take note of the following items:
+	// Note:
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, you must set this parameter or `NetworkInterface.N.SecurityGroupId`. In this case, this parameter serves the same purpose as `SecurityGroupIds.N`, but you cannot set `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupId` at the same time.
+	// - If `NetworkInterface.N.InstanceType` is specified as `Primary`, you must specify this parameter or `NetworkInterface.N.SecurityGroupId`. In this case, this parameter serves the same purpose as `SecurityGroupIds.N`, but you cannot specify `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupId`.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
+	// - If `NetworkInterface.N.InstanceType` is specified as `Secondary` or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Repeated"`
 	// Specifies whether to enable the source/destination checking feature. We recommend that you enable this feature to improve network security. Valid values:
 	//
@@ -3040,12 +3040,12 @@ type RunInstancesRequestNetworkInterface struct {
 	//
 	// false
 	SourceDestCheck *bool `json:"SourceDestCheck,omitempty" xml:"SourceDestCheck,omitempty"`
-	// The outbound queue depth of the Elastic Network Interface (ENI).
+	// The outbound queue depth of the network interface controller (NIC).
 	//
 	//
 	// <props="china">
 	//
-	// >This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to apply for whitelist access.
+	// >This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to commit a whitelist application.
 	//
 	//
 	//
@@ -3054,15 +3054,15 @@ type RunInstancesRequestNetworkInterface struct {
 	//
 	// <props="intl">
 	//
-	// > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to apply for whitelist access.
+	// > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to commit a whitelist application.
 	//
 	//
 	//
-	// When you use this parameter, take note of the following items:
+	// When you use this parameter, note the following items:
 	//
-	// - This parameter applies only to ECS instance types of Generation 7 and later.
+	// - This parameter is applicable only to ECS instance types of Generation 7 and later.
 	//
-	// - This parameter applies only to Linux images.
+	// - This parameter is applicable only to Linux images.
 	//
 	// - A larger outbound queue depth can improve outbound throughput and reduce the packet loss rate, but it consumes more memory.
 	//
@@ -3070,15 +3070,15 @@ type RunInstancesRequestNetworkInterface struct {
 	//
 	// 8192
 	TxQueueSize *int32 `json:"TxQueueSize,omitempty" xml:"TxQueueSize,omitempty"`
-	// The ID of the vSwitch to which the Elastic Network Interface (ENI) belongs.
+	// The ID of the vSwitch to which the ENI belongs.
 	//
-	// Take note of the following items:
+	// Note:
 	//
-	// - The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.
+	// - The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, you must set this parameter. In this case, this parameter serves the same purpose as `VSwitchId`, but you cannot set both `VSwitchId` and this parameter at the same time.
+	// - If `NetworkInterface.N.InstanceType` is specified as `Primary`, you must specify this parameter. In this case, this parameter serves the same purpose as `VSwitchId`, but you cannot specify both `VSwitchId` and this parameter.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the vSwitch to which the ECS instance belongs.
+	// - If `NetworkInterface.N.InstanceType` is specified as `Secondary` or left empty, this parameter is optional. The default value is the vSwitch to which the ECS instance belongs.
 	//
 	// example:
 	//
@@ -3270,7 +3270,7 @@ func (s *RunInstancesRequestNetworkInterface) Validate() error {
 }
 
 type RunInstancesRequestNetworkOptions struct {
-	// The bandwidth weight of the instance. The valid values vary based on the instance type. You can call the DescribeInstanceTypes operation to query the valid values for a specific instance type. The BandwidthWeighting field in the response indicates the supported bandwidth weight levels. You can use the name field in the response as the dictionary value, such as Vpc-L1 and Ebs-L1.
+	// The bandwidth weight of the instance. The valid values vary based on the instance type. You can call the DescribeInstanceTypes operation to query the valid values supported by a specific instance type. The BandwidthWeighting field in the response indicates the bandwidth weight levels supported by the instance type. You can use the name field in the response as the dictionary value, such as Vpc-L1 and Ebs-L1.
 	//
 	// example:
 	//
@@ -3278,13 +3278,13 @@ type RunInstancesRequestNetworkOptions struct {
 	BandwidthWeighting *string `json:"BandwidthWeighting,omitempty" xml:"BandwidthWeighting,omitempty"`
 	// Specifies whether to enable the Jumbo Frame feature for the instance. Valid values:
 	//
-	// - false: Disables the Jumbo Frame feature. The maximum transmission unit (MTU) of all ENIs (including the primary ENI and secondary ENIs) of the instance is set to 1500.
+	// - false: Disables the Jumbo Frame feature. The MTU value of all ENIs (including the primary ENI and secondary ENIs) of the instance is set to 1500.
 	//
-	// - true: Enables the Jumbo Frame feature. The MTU of all ENIs (including the primary ENI and secondary ENIs) of the instance is set to 8500.
+	// - true: Enables the Jumbo Frame feature. The MTU value of all ENIs (including the primary ENI and secondary ENIs) of the instance is set to 8500.
 	//
 	// Default value: true.
 	//
-	// > Only specific instance types of the eighth generation and later support the Jumbo Frame feature. For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
+	// >Only specific instance types of Generation 8 and later support the Jumbo Frame feature. For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
 	//
 	// example:
 	//
@@ -3370,7 +3370,7 @@ type RunInstancesRequestPrivateDnsNameOptions struct {
 	//
 	// true
 	EnableIpDnsARecord *bool `json:"EnableIpDnsARecord,omitempty" xml:"EnableIpDnsARecord,omitempty"`
-	// Specifies whether to enable or disable the reverse DNS resolution from IPv4 addresses to IP-based domain names. Valid values:
+	// Specifies whether to enable or disable the resolution of IPv4 addresses to IP-based domain names. Valid values:
 	//
 	// - true: Enables the resolution.
 	//
@@ -3456,13 +3456,13 @@ func (s *RunInstancesRequestPrivateDnsNameOptions) Validate() error {
 }
 
 type RunInstancesRequestTag struct {
-	// The tag key of the instance, disks, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// The tag key of the instance, cloud disks, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:, or contain http:// or https://.
 	//
 	// example:
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the instance, disks, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
+	// The tag value of the instance, cloud disks, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain http:// or https://.
 	//
 	// example:
 	//
