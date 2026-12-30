@@ -28,7 +28,7 @@ type DeleteStrategyRequest struct {
 	//
 	// 1404656
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Specifies the language of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language for the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -37,7 +37,14 @@ type DeleteStrategyRequest struct {
 	// example:
 	//
 	// zh
-	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member account (Alibaba Cloud account) in the resource directory.
+	//
+	// >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//

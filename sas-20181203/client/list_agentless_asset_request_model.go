@@ -32,7 +32,7 @@ type iListAgentlessAssetRequest interface {
 }
 
 type ListAgentlessAssetRequest struct {
-	// The page number of the current page during paging for a paged query.
+	// The page number of the current page for paging in a paged query.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type ListAgentlessAssetRequest struct {
 	//
 	// ca_cpm_******
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The maximum number of entries to return per page during paging for a paged query.
+	// The maximum number of entries to return on each page for paging in a paged query.
 	//
 	// example:
 	//
@@ -74,6 +74,10 @@ type ListAgentlessAssetRequest struct {
 	//
 	// CentOS
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	// The ID of the Alibaba Cloud account that belongs to the member accounts in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 127608589417****
@@ -84,13 +88,13 @@ type ListAgentlessAssetRequest struct {
 	//
 	// cn-beijing
 	ScanRegionId *string `json:"ScanRegionId,omitempty" xml:"ScanRegionId,omitempty"`
-	// The object type. Valid values:
+	// The object type to scan. Valid values:
 	//
 	// - **3**: user snapshot
 	//
 	// - **4**: custom image
 	//
-	// This parameter is required. If this parameter is not specified, the service returns InvalidTargetTypeParam (HTTP 400).
+	// This parameter is required. If it is not provided, the service returns InvalidTargetTypeParam (HTTP 400).
 	//
 	// example:
 	//

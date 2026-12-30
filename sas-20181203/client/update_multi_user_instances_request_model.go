@@ -20,7 +20,7 @@ type UpdateMultiUserInstancesRequest struct {
 	MemberInstances []*UpdateMultiUserInstancesRequestMemberInstances `json:"MemberInstances,omitempty" xml:"MemberInstances,omitempty" type:"Repeated"`
 	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
 	//
-	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -82,11 +82,9 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	AntiRansomwareCapacity *int64 `json:"AntiRansomwareCapacity,omitempty" xml:"AntiRansomwareCapacity,omitempty"`
 	// The billing method. Valid values:
 	//
-	// - **PREPAID**: subscription.
+	// - **PREPAID**: subscription
 	//
-	// - **POSTPAID**: pay-as-you-go.
-	//
-	// Default value: POSTPAID.
+	// - **POSTPAID*	- (default): pay-as-you-go
 	//
 	// example:
 	//
@@ -116,7 +114,7 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	//
 	// 1
 	ImageScanCapacity *int64 `json:"ImageScanCapacity,omitempty" xml:"ImageScanCapacity,omitempty"`
-	// The Security Center instance ID purchased by the member accounts.
+	// The instance ID of the Security Center purchased by the member accounts.
 	//
 	// example:
 	//
@@ -134,7 +132,13 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	//
 	// CHANGE
 	OptType *string `json:"OptType,omitempty" xml:"OptType,omitempty"`
-	// The number of application protection authorizations allocated to the member. Unit: authorizations per month.
+	// The synthetic order ID pre-registered by the frontend for custom binding during new purchases. This is not a real transaction order ID. If you specify this parameter, the system uses it and skips the default binding. If you do not specify this parameter, the backend generates an ID and performs the default binding.
+	//
+	// example:
+	//
+	// 123
+	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
+	// The application protection quota allocated to the member. Unit: quotas per month.
 	//
 	// example:
 	//
@@ -168,13 +172,13 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	//
 	// 10
 	ThreatAnalysisCapacity *int64 `json:"ThreatAnalysisCapacity,omitempty" xml:"ThreatAnalysisCapacity,omitempty"`
-	// The log ingestion traffic for Cloud Threat Detection and Response (CTDR) allocated to the member. Unit: GB per day.
+	// The log ingestion traffic for Cloud Threat Detection and Response allocated to the member. Unit: GB per day.
 	//
 	// example:
 	//
 	// 0
 	ThreatAnalysisFlow *int64 `json:"ThreatAnalysisFlow,omitempty" xml:"ThreatAnalysisFlow,omitempty"`
-	// The Security Center edition to be bound. Valid values:
+	// The Security Center edition to bind. Valid values:
 	//
 	// - **1**: Free Edition
 	//
@@ -242,6 +246,10 @@ func (s *UpdateMultiUserInstancesRequestMemberInstances) GetInstanceId() *string
 
 func (s *UpdateMultiUserInstancesRequestMemberInstances) GetOptType() *string {
 	return s.OptType
+}
+
+func (s *UpdateMultiUserInstancesRequestMemberInstances) GetOrderId() *int64 {
+	return s.OrderId
 }
 
 func (s *UpdateMultiUserInstancesRequestMemberInstances) GetRaspCapacity() *int64 {
@@ -325,6 +333,11 @@ func (s *UpdateMultiUserInstancesRequestMemberInstances) SetOptType(v string) *U
 	return s
 }
 
+func (s *UpdateMultiUserInstancesRequestMemberInstances) SetOrderId(v int64) *UpdateMultiUserInstancesRequestMemberInstances {
+	s.OrderId = &v
+	return s
+}
+
 func (s *UpdateMultiUserInstancesRequestMemberInstances) SetRaspCapacity(v int64) *UpdateMultiUserInstancesRequestMemberInstances {
 	s.RaspCapacity = &v
 	return s
@@ -384,13 +397,13 @@ func (s *UpdateMultiUserInstancesRequestMemberInstances) Validate() error {
 }
 
 type UpdateMultiUserInstancesRequestMemberInstancesVersionSummary struct {
-	// The number of core authorizations allocated to the member.
+	// The number of authorized cores allocated to the member.
 	//
 	// example:
 	//
 	// 6
 	CoreCount *int64 `json:"CoreCount,omitempty" xml:"CoreCount,omitempty"`
-	// The number of ECS instance authorizations allocated to the member.
+	// The number of authorized instances allocated to the member.
 	//
 	// example:
 	//
@@ -408,7 +421,7 @@ type UpdateMultiUserInstancesRequestMemberInstancesVersionSummary struct {
 	//
 	// - **7**: Ultimate Edition
 	//
-	// - **8**: Multi-edition
+	// - **8**: Multiple editions
 	//
 	// - **10**: Value-added services only
 	//

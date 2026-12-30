@@ -30,28 +30,35 @@ type AddUninstallClientsByUuidsRequest struct {
 	//
 	// init
 	CallMethod *string `json:"CallMethod,omitempty" xml:"CallMethod,omitempty"`
-	// The feedback.
+	// The feedback information.
 	//
 	// example:
 	//
 	// reinstall
 	Feedback *string `json:"Feedback,omitempty" xml:"Feedback,omitempty"`
-	// The region in which the server resides.
+	// The region where the server is located.
 	//
 	// example:
 	//
 	// cn-hangzhou
-	Region                     *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
 	//
 	// example:
 	//
 	// 1.2.XXX.XXX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The UUID of the server that you want to unbind. Separate multiple UUIDs with commas (,).
+	// The UUIDs of the non-Alibaba Cloud servers to unbind. Separate multiple UUIDs with commas (,).
 	//
-	// >  You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to query the UUIDs of servers.
+	// > Call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//

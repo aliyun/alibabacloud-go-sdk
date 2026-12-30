@@ -6,6 +6,9 @@ import (
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
+	_uaReflect "reflect"
+	_uaDebug "runtime/debug"
+	_uaStrings "strings"
 )
 
 type Client struct {
@@ -25,6 +28,7 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	_endpointSource := dara.StringValue(client.Endpoint)
 	client.ProductId = dara.String("Sas")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
@@ -83,6 +87,16 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		return _err
 	}
 
+	if client.AttributeMap != nil && client.AttributeMap.Key != nil {
+		client.AttributeMap.Key["productVersion"] = dara.String(_darabonbaProductVersion)
+		if dara.StringValue(client.Endpoint) == "" {
+			client.AttributeMap.Key["endpointSource"] = dara.String("u")
+		} else if dara.StringValue(client.Endpoint) != _endpointSource {
+			client.AttributeMap.Key["endpointSource"] = dara.String("l")
+		} else {
+			client.AttributeMap.Key["endpointSource"] = dara.String("p")
+		}
+	}
 	return nil
 }
 
@@ -2063,7 +2077,7 @@ func (client *Client) AddTagWithUuid(request *AddTagWithUuidRequest) (_result *A
 
 // Summary:
 //
-// Adds servers from which you want to uninstall the Security Center agent.
+// Adds the client uninstallation instance name.
 //
 // @param request - AddUninstallClientsByUuidsRequest
 //
@@ -2127,7 +2141,7 @@ func (client *Client) AddUninstallClientsByUuidsWithOptions(request *AddUninstal
 
 // Summary:
 //
-// Adds servers from which you want to uninstall the Security Center agent.
+// Adds the client uninstallation instance name.
 //
 // @param request - AddUninstallClientsByUuidsRequest
 //
@@ -53500,7 +53514,7 @@ func (client *Client) ListAegisForLingjunStatus(request *ListAegisForLingjunStat
 
 // Summary:
 //
-// Queries the assets for agentless scanning.
+// Queries agentless scan assets.
 //
 // Description:
 //
@@ -53584,7 +53598,7 @@ func (client *Client) ListAgentlessAssetWithOptions(request *ListAgentlessAssetR
 
 // Summary:
 //
-// Queries the assets for agentless scanning.
+// Queries agentless scan assets.
 //
 // Description:
 //
@@ -69403,6 +69417,10 @@ func (client *Client) ModifyServerlessAuthToMachineWithOptions(request *ModifySe
 		query["AutoBind"] = request.AutoBind
 	}
 
+	if !dara.IsNil(request.AutoOpenServerless) {
+		query["AutoOpenServerless"] = request.AutoOpenServerless
+	}
+
 	if !dara.IsNil(request.BindAll) {
 		query["BindAll"] = request.BindAll
 	}
@@ -69413,6 +69431,10 @@ func (client *Client) ModifyServerlessAuthToMachineWithOptions(request *ModifySe
 
 	if !dara.IsNil(request.BindAssetType) {
 		query["BindAssetType"] = request.BindAssetType
+	}
+
+	if !dara.IsNil(request.BindTemplateIdList) {
+		query["BindTemplateIdList"] = request.BindTemplateIdList
 	}
 
 	if !dara.IsNil(request.BindUuidList) {
@@ -69453,6 +69475,10 @@ func (client *Client) ModifyServerlessAuthToMachineWithOptions(request *ModifySe
 
 	if !dara.IsNil(request.UnBindAppList) {
 		query["UnBindAppList"] = request.UnBindAppList
+	}
+
+	if !dara.IsNil(request.UnBindTemplateIdList) {
+		query["UnBindTemplateIdList"] = request.UnBindTemplateIdList
 	}
 
 	if !dara.IsNil(request.UnBindUuidList) {
@@ -80109,7 +80135,7 @@ func (client *Client) UpdateMaliciousFileWhitelistConfig(request *UpdateMaliciou
 
 // Summary:
 //
-// Modifies the allocation of authorizations in multi-account authorization management.
+// Modifies the authorization allocation in multi-account authorization management.
 //
 // @param request - UpdateMultiUserInstancesRequest
 //
@@ -80157,7 +80183,7 @@ func (client *Client) UpdateMultiUserInstancesWithOptions(request *UpdateMultiUs
 
 // Summary:
 //
-// Modifies the allocation of authorizations in multi-account authorization management.
+// Modifies the authorization allocation in multi-account authorization management.
 //
 // @param request - UpdateMultiUserInstancesRequest
 //
@@ -82222,3 +82248,23 @@ func (client *Client) createFileDeepAnalyzeWithSSE_opYieldFunc(_yield chan *Crea
 
 	}
 }
+
+var _darabonbaProductVersion = func() string {
+	info, ok := _uaDebug.ReadBuildInfo()
+	if !ok {
+		return "u"
+	}
+	pkg := _uaReflect.TypeOf((*Client)(nil)).Elem().PkgPath()
+	for _, dep := range info.Deps {
+		if dep.Path != pkg && dep.Path+"/client" != pkg {
+			continue
+		}
+		if dep.Replace != nil {
+			dep = dep.Replace
+		}
+		if _uaStrings.HasPrefix(dep.Version, "v") {
+			return dep.Version
+		}
+	}
+	return "u"
+}()

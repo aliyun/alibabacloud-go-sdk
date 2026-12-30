@@ -1568,7 +1568,7 @@ func (client *Client) AddTagWithUuidWithContext(ctx context.Context, request *Ad
 
 // Summary:
 //
-// Adds servers from which you want to uninstall the Security Center agent.
+// Adds the client uninstallation instance name.
 //
 // @param request - AddUninstallClientsByUuidsRequest
 //
@@ -40526,7 +40526,7 @@ func (client *Client) ListAegisForLingjunStatusWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the assets for agentless scanning.
+// Queries agentless scan assets.
 //
 // Description:
 //
@@ -52808,6 +52808,10 @@ func (client *Client) ModifyServerlessAuthToMachineWithContext(ctx context.Conte
 		query["AutoBind"] = request.AutoBind
 	}
 
+	if !dara.IsNil(request.AutoOpenServerless) {
+		query["AutoOpenServerless"] = request.AutoOpenServerless
+	}
+
 	if !dara.IsNil(request.BindAll) {
 		query["BindAll"] = request.BindAll
 	}
@@ -52818,6 +52822,10 @@ func (client *Client) ModifyServerlessAuthToMachineWithContext(ctx context.Conte
 
 	if !dara.IsNil(request.BindAssetType) {
 		query["BindAssetType"] = request.BindAssetType
+	}
+
+	if !dara.IsNil(request.BindTemplateIdList) {
+		query["BindTemplateIdList"] = request.BindTemplateIdList
 	}
 
 	if !dara.IsNil(request.BindUuidList) {
@@ -52858,6 +52866,10 @@ func (client *Client) ModifyServerlessAuthToMachineWithContext(ctx context.Conte
 
 	if !dara.IsNil(request.UnBindAppList) {
 		query["UnBindAppList"] = request.UnBindAppList
+	}
+
+	if !dara.IsNil(request.UnBindTemplateIdList) {
+		query["UnBindTemplateIdList"] = request.UnBindTemplateIdList
 	}
 
 	if !dara.IsNil(request.UnBindUuidList) {
@@ -60965,7 +60977,7 @@ func (client *Client) UpdateMaliciousFileWhitelistConfigWithContext(ctx context.
 
 // Summary:
 //
-// Modifies the allocation of authorizations in multi-account authorization management.
+// Modifies the authorization allocation in multi-account authorization management.
 //
 // @param request - UpdateMultiUserInstancesRequest
 //
