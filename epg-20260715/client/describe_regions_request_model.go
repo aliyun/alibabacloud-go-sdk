@@ -18,7 +18,7 @@ type DescribeRegionsRequest struct {
 	//
 	// - **zh-CN**: Chinese
 	//
-	// - **en-US*	- (default): English
+	// - **en-US**: English (default)
 	//
 	// - **ja**: Japanese
 	//

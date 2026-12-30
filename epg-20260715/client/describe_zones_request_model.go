@@ -18,7 +18,7 @@ type DescribeZonesRequest struct {
 	//
 	// - **zh-CN**: Chinese
 	//
-	// - **en-US**: English (default)
+	// - **en-US*	- (default): English
 	//
 	// - **ja**: Japanese
 	//

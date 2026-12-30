@@ -14,7 +14,7 @@ type iDeleteEgressProxyIpPoolResponseBody interface {
 }
 
 type DeleteEgressProxyIpPoolResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

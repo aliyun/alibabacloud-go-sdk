@@ -22,9 +22,9 @@ type iCreateEgressProxyRulesRequest interface {
 type CreateEgressProxyRulesRequest struct {
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+	// You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter can contain only ASCII characters.
 	//
-	// > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
+	// > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type CreateEgressProxyRulesRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// Specifies whether to perform only a dry run on the request. Valid values:
 	//
-	// - **true**: performs a dry run. The system checks the request for potential issues, including missing required parameters, invalid request formats, and service limits, but does not create the rules. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+	// - **true**: performs a dry run and does not create the rules. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
 	//
 	// - **false*	- (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
 	//
@@ -48,7 +48,7 @@ type CreateEgressProxyRulesRequest struct {
 	//
 	// eprg-uf60966a9633667c****
 	EgressProxyRuleGroupId *string `json:"EgressProxyRuleGroupId,omitempty" xml:"EgressProxyRuleGroupId,omitempty"`
-	// The list of egress rules grouped by effective phase (PreDns, PreRequest, or PostResponse).
+	// The list of egress rules grouped by effective phase (PreDns, PreRequest, and PostResponse).
 	//
 	// This parameter is required.
 	EgressProxyRules *CreateEgressProxyRulesRequestEgressProxyRules `json:"EgressProxyRules,omitempty" xml:"EgressProxyRules,omitempty" type:"Struct"`
@@ -110,9 +110,9 @@ func (s *CreateEgressProxyRulesRequest) Validate() error {
 type CreateEgressProxyRulesRequestEgressProxyRules struct {
 	// The list of rules in the PostResponse phase (after the response is returned).
 	PostResponse []*CreateEgressProxyRulesRequestEgressProxyRulesPostResponse `json:"PostResponse,omitempty" xml:"PostResponse,omitempty" type:"Repeated"`
-	// The list of rules for the pre-DNS stage (before DNS resolution).
+	// The list of rules for the PreDns phase (before DNS resolution).
 	PreDns []*CreateEgressProxyRulesRequestEgressProxyRulesPreDns `json:"PreDns,omitempty" xml:"PreDns,omitempty" type:"Repeated"`
-	// The list of rules in the PreRequest stage (before request forwarding).
+	// The list of rules for the PreRequest stage (before request forwarding).
 	PreRequest []*CreateEgressProxyRulesRequestEgressProxyRulesPreRequest `json:"PreRequest,omitempty" xml:"PreRequest,omitempty" type:"Repeated"`
 }
 
@@ -195,11 +195,11 @@ type CreateEgressProxyRulesRequestEgressProxyRulesPostResponse struct {
 	//
 	// Allow
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.
+	// The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). Within the same rule, the combination of a condition key and an operator cannot be duplicated.
 	//
 	// This parameter is required.
 	Conditions []*CreateEgressProxyRulesRequestEgressProxyRulesPostResponseConditions `json:"Conditions,omitempty" xml:"Conditions,omitempty" type:"Repeated"`
-	// The description of the egress rule. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+	// The description of the egress rule. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
 	//
 	// example:
 	//
@@ -213,7 +213,7 @@ type CreateEgressProxyRulesRequestEgressProxyRulesPostResponse struct {
 	//
 	// testEpg
 	EgressProxyRuleName *string `json:"EgressProxyRuleName,omitempty" xml:"EgressProxyRuleName,omitempty"`
-	// The priority of the egress rule within the phase to which it belongs. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules must be unique.
+	// The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of the same rule group, rule priorities cannot be duplicated.
 	//
 	// This parameter is required.
 	//
@@ -290,7 +290,7 @@ func (s *CreateEgressProxyRulesRequestEgressProxyRulesPostResponse) Validate() e
 }
 
 type CreateEgressProxyRulesRequestEgressProxyRulesPostResponseConditions struct {
-	// The key of the matching condition. The value must match the effective phase (Phase) of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:
+	// The key of the matching condition. The value must match the effective phase (Phase) of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:
 	//
 	// - **request:SourceIp**: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
 	//
@@ -314,7 +314,7 @@ type CreateEgressProxyRulesRequestEgressProxyRulesPostResponseConditions struct 
 	//
 	// request:SourceIp
 	ConditionKey *string `json:"ConditionKey,omitempty" xml:"ConditionKey,omitempty"`
-	// The operator of the matching condition. Must be used with a condition key (ConditionKey). Valid values:
+	// The operator of the matching condition. This parameter must be used with the condition key (ConditionKey). Valid values:
 	//
 	// - **StringEquals**: exact string match.
 	//
@@ -420,11 +420,11 @@ type CreateEgressProxyRulesRequestEgressProxyRulesPreDns struct {
 	//
 	// Allow
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.
+	// The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). Within the same rule, the combination of a condition key and an operator cannot be duplicated.
 	//
 	// This parameter is required.
 	Conditions []*CreateEgressProxyRulesRequestEgressProxyRulesPreDnsConditions `json:"Conditions,omitempty" xml:"Conditions,omitempty" type:"Repeated"`
-	// The description of the egress rule. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+	// The description of the egress rule. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
 	//
 	// example:
 	//
@@ -438,7 +438,7 @@ type CreateEgressProxyRulesRequestEgressProxyRulesPreDns struct {
 	//
 	// testEpg
 	EgressProxyRuleName *string `json:"EgressProxyRuleName,omitempty" xml:"EgressProxyRuleName,omitempty"`
-	// The priority of the egress rule within the phase to which it belongs. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules must be unique.
+	// The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of the same rule group, rule priorities cannot be duplicated.
 	//
 	// This parameter is required.
 	//
@@ -515,7 +515,7 @@ func (s *CreateEgressProxyRulesRequestEgressProxyRulesPreDns) Validate() error {
 }
 
 type CreateEgressProxyRulesRequestEgressProxyRulesPreDnsConditions struct {
-	// The key of the matching condition. The value must match the effective phase (Phase) of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:
+	// The key of the matching condition. The value must match the effective phase (Phase) of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:
 	//
 	// - **request:SourceIp**: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
 	//
@@ -539,7 +539,7 @@ type CreateEgressProxyRulesRequestEgressProxyRulesPreDnsConditions struct {
 	//
 	// request:DestinationDomain
 	ConditionKey *string `json:"ConditionKey,omitempty" xml:"ConditionKey,omitempty"`
-	// The operator of the matching condition. Must be used with a condition key (ConditionKey). Valid values:
+	// The operator of the matching condition. This parameter must be used with the condition key (ConditionKey). Valid values:
 	//
 	// - **StringEquals**: exact string match.
 	//
@@ -645,11 +645,11 @@ type CreateEgressProxyRulesRequestEgressProxyRulesPreRequest struct {
 	//
 	// Allow
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.
+	// The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). Within the same rule, the combination of a condition key and an operator cannot be duplicated.
 	//
 	// This parameter is required.
 	Conditions []*CreateEgressProxyRulesRequestEgressProxyRulesPreRequestConditions `json:"Conditions,omitempty" xml:"Conditions,omitempty" type:"Repeated"`
-	// The description of the egress rule. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+	// The description of the egress rule. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
 	//
 	// example:
 	//
@@ -663,7 +663,7 @@ type CreateEgressProxyRulesRequestEgressProxyRulesPreRequest struct {
 	//
 	// testEpg
 	EgressProxyRuleName *string `json:"EgressProxyRuleName,omitempty" xml:"EgressProxyRuleName,omitempty"`
-	// The priority of the egress rule within the phase to which it belongs. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules must be unique.
+	// The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of the same rule group, rule priorities cannot be duplicated.
 	//
 	// This parameter is required.
 	//
@@ -740,7 +740,7 @@ func (s *CreateEgressProxyRulesRequestEgressProxyRulesPreRequest) Validate() err
 }
 
 type CreateEgressProxyRulesRequestEgressProxyRulesPreRequestConditions struct {
-	// The key of the matching condition. The value must match the effective phase (Phase) of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:
+	// The key of the matching condition. The value must match the effective phase (Phase) of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:
 	//
 	// - **request:SourceIp**: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
 	//
@@ -764,7 +764,7 @@ type CreateEgressProxyRulesRequestEgressProxyRulesPreRequestConditions struct {
 	//
 	// request:DestinationDomain
 	ConditionKey *string `json:"ConditionKey,omitempty" xml:"ConditionKey,omitempty"`
-	// The operator of the matching condition. Must be used with a condition key (ConditionKey). Valid values:
+	// The operator of the matching condition. This parameter must be used with the condition key (ConditionKey). Valid values:
 	//
 	// - **StringEquals**: exact string match.
 	//

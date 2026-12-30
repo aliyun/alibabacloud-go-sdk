@@ -28,26 +28,42 @@ type iListEgressProxyIpPoolsRequest interface {
 }
 
 type ListEgressProxyIpPoolsRequest struct {
-	EgressProxyGatewayIds  []*string `json:"EgressProxyGatewayIds,omitempty" xml:"EgressProxyGatewayIds,omitempty" type:"Repeated"`
-	EgressProxyIpPoolIds   []*string `json:"EgressProxyIpPoolIds,omitempty" xml:"EgressProxyIpPoolIds,omitempty" type:"Repeated"`
+	// Filters by egress proxy gateway ID.
+	EgressProxyGatewayIds []*string `json:"EgressProxyGatewayIds,omitempty" xml:"EgressProxyGatewayIds,omitempty" type:"Repeated"`
+	// Filters by egress proxy IP pool ID.
+	EgressProxyIpPoolIds []*string `json:"EgressProxyIpPoolIds,omitempty" xml:"EgressProxyIpPoolIds,omitempty" type:"Repeated"`
+	// Filters by egress proxy IP pool name.
 	EgressProxyIpPoolNames []*string `json:"EgressProxyIpPoolNames,omitempty" xml:"EgressProxyIpPoolNames,omitempty" type:"Repeated"`
+	// The maximum number of entries to return per page during paging. Valid values: 1 to 1000. Default value: 20.
+	//
 	// example:
 	//
 	// 12
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The token for the next query. Valid values:
+	//
+	// - For the first query or when no next query is required, leave this parameter empty.
+	//
+	// - If a next query is required, set this parameter to the NextToken value returned from the previous API call.
+	//
 	// example:
 	//
-	// a8cfe419acc68a35e0b5e8707e68181f
+	// FFmyTO70tTpLG6I3FmYAXG****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The number of entries to skip during paging. Default value: 0.
+	//
 	// example:
 	//
 	// 1
 	Skip *int32 `json:"Skip,omitempty" xml:"Skip,omitempty"`
+	// Filters by the status of the egress proxy IP pool.
+	//
 	// example:
 	//
-	// Active
-	Status *string                             `json:"Status,omitempty" xml:"Status,omitempty"`
-	Tag    []*ListEgressProxyIpPoolsRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
+	// Available
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// Filters by tag.
+	Tag []*ListEgressProxyIpPoolsRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
 func (s ListEgressProxyIpPoolsRequest) String() string {
@@ -144,13 +160,17 @@ func (s *ListEgressProxyIpPoolsRequest) Validate() error {
 }
 
 type ListEgressProxyIpPoolsRequestTag struct {
+	// The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	//
 	// example:
 	//
-	// apitest_msgkey_20260529101130_key_1780020691018
+	// testKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value. The value can be up to 256 characters in length, and cannot contain `http://` or `https://`.
+	//
 	// example:
 	//
-	// 1770104466
+	// testValue
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

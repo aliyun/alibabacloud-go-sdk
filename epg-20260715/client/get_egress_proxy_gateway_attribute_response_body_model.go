@@ -54,7 +54,7 @@ type GetEgressProxyGatewayAttributeResponseBody struct {
 	//
 	// eppool-gw80d96a96ca0b00****
 	DefaultEgressProxyIpPoolId *string `json:"DefaultEgressProxyIpPoolId,omitempty" xml:"DefaultEgressProxyIpPoolId,omitempty"`
-	// The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain Chinese characters and English letters. It can also contain digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
+	// The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain letters, Chinese characters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type GetEgressProxyGatewayAttributeResponseBody struct {
 	//
 	// epg-gw80bb6a94f835db****
 	EgressProxyGatewayId *string `json:"EgressProxyGatewayId,omitempty" xml:"EgressProxyGatewayId,omitempty"`
-	// The name of the egress proxy gateway. The name must be 2 to 128 characters in length and can contain English letters and Chinese characters. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-).
+	// The name of the egress proxy gateway. The name must be 2 to 128 characters in length and can contain letters, Chinese characters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type GetEgressProxyGatewayAttributeResponseBody struct {
 	//
 	// 01A05AB7-6C14-5A12-94E7-F20F9F69AE3D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type GetEgressProxyGatewayAttributeResponseBody struct {
 	//
 	// - **Active**: The instance is running.
 	//
-	// - **Configuring**: The instance is being reconfigured.
+	// - **Configuring**: Upgrade/Downgrade in progress.
 	//
 	// - **Inactive**: The instance is stopped.
 	//
@@ -355,7 +355,7 @@ func (s *GetEgressProxyGatewayAttributeResponseBodyListenerProperties) Validate(
 }
 
 type GetEgressProxyGatewayAttributeResponseBodyTags struct {
-	// The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+	// The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// example:
 	//
@@ -449,13 +449,15 @@ func (s *GetEgressProxyGatewayAttributeResponseBodyTlsInterceptProperties) Valid
 }
 
 type GetEgressProxyGatewayAttributeResponseBodyZoneMappings struct {
-	// The zone status. Valid values:
+	// The health check status of the gateway private IP address in the zone.
+	HcStatus *GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus `json:"HcStatus,omitempty" xml:"HcStatus,omitempty" type:"Struct"`
+	// The status of the zone. Valid values:
 	//
 	// - **Provisioning**: The zone is being created.
 	//
 	// - **Available**: The zone is available.
 	//
-	// - **Configuring**: The zone is being reconfigured.
+	// - **Configuring**: The zone configuration is being changed.
 	//
 	// example:
 	//
@@ -483,6 +485,10 @@ func (s GetEgressProxyGatewayAttributeResponseBodyZoneMappings) GoString() strin
 	return s.String()
 }
 
+func (s *GetEgressProxyGatewayAttributeResponseBodyZoneMappings) GetHcStatus() *GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus {
+	return s.HcStatus
+}
+
 func (s *GetEgressProxyGatewayAttributeResponseBodyZoneMappings) GetStatus() *string {
 	return s.Status
 }
@@ -493,6 +499,11 @@ func (s *GetEgressProxyGatewayAttributeResponseBodyZoneMappings) GetVSwitchId() 
 
 func (s *GetEgressProxyGatewayAttributeResponseBodyZoneMappings) GetZoneId() *string {
 	return s.ZoneId
+}
+
+func (s *GetEgressProxyGatewayAttributeResponseBodyZoneMappings) SetHcStatus(v *GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus) *GetEgressProxyGatewayAttributeResponseBodyZoneMappings {
+	s.HcStatus = v
+	return s
 }
 
 func (s *GetEgressProxyGatewayAttributeResponseBodyZoneMappings) SetStatus(v string) *GetEgressProxyGatewayAttributeResponseBodyZoneMappings {
@@ -511,5 +522,40 @@ func (s *GetEgressProxyGatewayAttributeResponseBodyZoneMappings) SetZoneId(v str
 }
 
 func (s *GetEgressProxyGatewayAttributeResponseBodyZoneMappings) Validate() error {
+	if s.HcStatus != nil {
+		if err := s.HcStatus.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus struct {
+	// The health check status of the private IPv4 address. A value of Healthy indicates that the address is healthy. A value of Unhealthy indicates that the address is unhealthy.
+	//
+	// example:
+	//
+	// Healthy
+	PrivateIpv4HcStatus *string `json:"PrivateIpv4HcStatus,omitempty" xml:"PrivateIpv4HcStatus,omitempty"`
+}
+
+func (s GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus) GoString() string {
+	return s.String()
+}
+
+func (s *GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus) GetPrivateIpv4HcStatus() *string {
+	return s.PrivateIpv4HcStatus
+}
+
+func (s *GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus) SetPrivateIpv4HcStatus(v string) *GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus {
+	s.PrivateIpv4HcStatus = &v
+	return s
+}
+
+func (s *GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus) Validate() error {
 	return dara.Validate(s)
 }

@@ -20,7 +20,7 @@ type iListTagResourcesResponseBody interface {
 }
 
 type ListTagResourcesResponseBody struct {
-	// The maximum number of entries returned for the current request.
+	// The maximum number of entries returned in the current request.
 	//
 	// example:
 	//

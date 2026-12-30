@@ -2,9 +2,13 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
+	_uaReflect "reflect"
+	_uaDebug "runtime/debug"
+	_uaStrings "strings"
 )
 
 type Client struct {
@@ -24,6 +28,14 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	_endpointSource := dara.StringValue(client.Endpoint)
+	client.ProductId = dara.String("EPG")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
@@ -34,6 +46,16 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		return _err
 	}
 
+	if client.AttributeMap != nil && client.AttributeMap.Key != nil {
+		client.AttributeMap.Key["productVersion"] = dara.String(_darabonbaProductVersion)
+		if dara.StringValue(client.Endpoint) == "" {
+			client.AttributeMap.Key["endpointSource"] = dara.String("u")
+		} else if dara.StringValue(client.Endpoint) != _endpointSource {
+			client.AttributeMap.Key["endpointSource"] = dara.String("l")
+		} else {
+			client.AttributeMap.Key["endpointSource"] = dara.String("p")
+		}
+	}
 	return nil
 }
 
@@ -58,7 +80,27 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// 向出口代理地址池添加IP地址
+// Adds IP addresses to an egress proxy IP address pool.
+//
+// Description:
+//
+// When you call this operation to add IP addresses to an egress proxy IP address pool, note the following:
+//
+// - You can add IP addresses only when the egress proxy IP address pool is in the **Available*	- state.
+//
+// - The type of the IP addresses to be added must match the address type (AddressType) of the IP address pool:
+//
+//   - If the IP address pool uses private addresses (Intranet), you can add private IPv4 addresses in a vSwitch by specifying PrivateIpv4Address, or automatically allocate private IPv4 addresses by specifying IpCount.
+//
+//   - If the IP address pool uses public addresses (Internet), you can add elastic IP addresses (EIPs) by specifying EipAllocationId.
+//
+// - The IP addresses to be added must not duplicate existing IP addresses in the IP address pool, and must be unique within the same request.
+//
+// - The **AddIpAddressesToEgressProxyIpPool*	- operation is asynchronous. After the operation is called, the IP addresses are not immediately added, and the system continues to process the addition task in the background. You can call **GetEgressProxyIpPoolAttribute*	- to query the status of the egress proxy IP address pool:
+//
+//   - If the egress proxy IP address pool is in the **Configuring*	- state, the configuration change is in progress.
+//
+//   - If the egress proxy IP address pool is in the **Available*	- state, the IP addresses are added.
 //
 // @param request - AddIpAddressesToEgressProxyIpPoolRequest
 //
@@ -117,7 +159,27 @@ func (client *Client) AddIpAddressesToEgressProxyIpPoolWithOptions(request *AddI
 
 // Summary:
 //
-// 向出口代理地址池添加IP地址
+// Adds IP addresses to an egress proxy IP address pool.
+//
+// Description:
+//
+// When you call this operation to add IP addresses to an egress proxy IP address pool, note the following:
+//
+// - You can add IP addresses only when the egress proxy IP address pool is in the **Available*	- state.
+//
+// - The type of the IP addresses to be added must match the address type (AddressType) of the IP address pool:
+//
+//   - If the IP address pool uses private addresses (Intranet), you can add private IPv4 addresses in a vSwitch by specifying PrivateIpv4Address, or automatically allocate private IPv4 addresses by specifying IpCount.
+//
+//   - If the IP address pool uses public addresses (Internet), you can add elastic IP addresses (EIPs) by specifying EipAllocationId.
+//
+// - The IP addresses to be added must not duplicate existing IP addresses in the IP address pool, and must be unique within the same request.
+//
+// - The **AddIpAddressesToEgressProxyIpPool*	- operation is asynchronous. After the operation is called, the IP addresses are not immediately added, and the system continues to process the addition task in the background. You can call **GetEgressProxyIpPoolAttribute*	- to query the status of the egress proxy IP address pool:
+//
+//   - If the egress proxy IP address pool is in the **Configuring*	- state, the configuration change is in progress.
+//
+//   - If the egress proxy IP address pool is in the **Available*	- state, the IP addresses are added.
 //
 // @param request - AddIpAddressesToEgressProxyIpPoolRequest
 //
@@ -135,19 +197,19 @@ func (client *Client) AddIpAddressesToEgressProxyIpPool(request *AddIpAddressesT
 
 // Summary:
 //
-// Attaches egress proxy rule groups to an egress proxy configuration.
+// Attaches egress rule groups to an egress configuration.
 //
 // Description:
 //
-// When you call this operation to attach egress proxy rule groups to an egress proxy configuration, take note of the following items:
+// When you call this operation to attach egress rule groups to an egress proxy configuration, note the following items:
 //
-// - This operation attaches one or more egress proxy rule groups to a specified egress proxy configuration and specifies the priority of each egress proxy rule group in the egress proxy configuration.
+// - This operation attaches one or more egress rule groups to a specified egress configuration and specifies the priority of each egress rule group in the egress configuration.
 //
-// - The **AttachEgressProxyRuleGroupsToConfiguration*	- operation is asynchronous. After you send the request, the system returns a response, but the egress proxy rule groups are not yet attached. The attachment task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:
+// - The **AttachEgressProxyRuleGroupsToConfiguration*	- operation is asynchronous. After the request is sent, the system returns a response, but the egress rule groups are not yet attached. The attachment task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress configuration:
 //
-//   - If the egress proxy configuration is in the **Configuring*	- state, the configuration is being updated.
+//   - If the egress configuration is in the **Configuring*	- state, the configuration is being updated.
 //
-//   - If the egress proxy configuration is in the **Available*	- state, the attachment is successful.
+//   - If the egress configuration is in the **Available*	- state, the attachment is successful.
 //
 // @param request - AttachEgressProxyRuleGroupsToConfigurationRequest
 //
@@ -206,19 +268,19 @@ func (client *Client) AttachEgressProxyRuleGroupsToConfigurationWithOptions(requ
 
 // Summary:
 //
-// Attaches egress proxy rule groups to an egress proxy configuration.
+// Attaches egress rule groups to an egress configuration.
 //
 // Description:
 //
-// When you call this operation to attach egress proxy rule groups to an egress proxy configuration, take note of the following items:
+// When you call this operation to attach egress rule groups to an egress proxy configuration, note the following items:
 //
-// - This operation attaches one or more egress proxy rule groups to a specified egress proxy configuration and specifies the priority of each egress proxy rule group in the egress proxy configuration.
+// - This operation attaches one or more egress rule groups to a specified egress configuration and specifies the priority of each egress rule group in the egress configuration.
 //
-// - The **AttachEgressProxyRuleGroupsToConfiguration*	- operation is asynchronous. After you send the request, the system returns a response, but the egress proxy rule groups are not yet attached. The attachment task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:
+// - The **AttachEgressProxyRuleGroupsToConfiguration*	- operation is asynchronous. After the request is sent, the system returns a response, but the egress rule groups are not yet attached. The attachment task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress configuration:
 //
-//   - If the egress proxy configuration is in the **Configuring*	- state, the configuration is being updated.
+//   - If the egress configuration is in the **Configuring*	- state, the configuration is being updated.
 //
-//   - If the egress proxy configuration is in the **Available*	- state, the attachment is successful.
+//   - If the egress configuration is in the **Available*	- state, the attachment is successful.
 //
 // @param request - AttachEgressProxyRuleGroupsToConfigurationRequest
 //
@@ -240,9 +302,9 @@ func (client *Client) AttachEgressProxyRuleGroupsToConfiguration(request *Attach
 //
 // Description:
 //
-// When you call this operation to create an egress proxy configuration, take note of the following items:
+// Take note of the following when you call this operation to create an egress proxy configuration:
 //
-// - The **CreateEgressProxyConfiguration*	- operation is asynchronous. After you call this operation, the system returns the ID of the egress proxy configuration, but the configuration is not yet created. The creation task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:
+// - The **CreateEgressProxyConfiguration*	- operation is asynchronous. The system returns the ID of the egress proxy configuration, but the configuration is not yet created. The creation task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:
 //
 //   - If the egress proxy configuration is in the **Provisioning*	- state, the configuration is being created.
 //
@@ -321,9 +383,9 @@ func (client *Client) CreateEgressProxyConfigurationWithOptions(request *CreateE
 //
 // Description:
 //
-// When you call this operation to create an egress proxy configuration, take note of the following items:
+// Take note of the following when you call this operation to create an egress proxy configuration:
 //
-// - The **CreateEgressProxyConfiguration*	- operation is asynchronous. After you call this operation, the system returns the ID of the egress proxy configuration, but the configuration is not yet created. The creation task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:
+// - The **CreateEgressProxyConfiguration*	- operation is asynchronous. The system returns the ID of the egress proxy configuration, but the configuration is not yet created. The creation task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:
 //
 //   - If the egress proxy configuration is in the **Provisioning*	- state, the configuration is being created.
 //
@@ -466,7 +528,21 @@ func (client *Client) CreateEgressProxyGateway(request *CreateEgressProxyGateway
 
 // Summary:
 //
-// 创建出口代理地址池
+// Creates an egress proxy IP pool under a specified egress proxy gateway.
+//
+// Description:
+//
+// When you call this operation to create an egress proxy IP pool under a specified egress proxy gateway, take note of the following items:
+//
+// - The address type (AddressType) of the egress proxy IP pool cannot be modified after creation. If the value is set to private network address (Intranet), only private network IPv4 addresses in a vSwitch are supported. If the value is set to public IP address (Internet), only elastic IP addresses (EIPs) are supported.
+//
+// - If the scheduling algorithm (Scheduler) is set to ConsistentHash, you must specify a hash factor (HashFactor). If the hash factor is set to HttpHeader, you must also specify the corresponding HTTP request header name.
+//
+// - The **CreateEgressProxyIpPool*	- operation is asynchronous. After you call this operation, the system returns an egress proxy IP pool ID, but the IP pool is not yet created and the creation task is still running in the background. You can call **GetEgressProxyIpPoolAttribute*	- to query the creation status of the egress proxy IP pool:
+//
+//   - If the egress proxy IP pool is in the **Provisioning*	- state, the IP pool is being created.
+//
+//   - If the egress proxy IP pool is in the **Available*	- state, the IP pool is created.
 //
 // @param request - CreateEgressProxyIpPoolRequest
 //
@@ -553,7 +629,21 @@ func (client *Client) CreateEgressProxyIpPoolWithOptions(request *CreateEgressPr
 
 // Summary:
 //
-// 创建出口代理地址池
+// Creates an egress proxy IP pool under a specified egress proxy gateway.
+//
+// Description:
+//
+// When you call this operation to create an egress proxy IP pool under a specified egress proxy gateway, take note of the following items:
+//
+// - The address type (AddressType) of the egress proxy IP pool cannot be modified after creation. If the value is set to private network address (Intranet), only private network IPv4 addresses in a vSwitch are supported. If the value is set to public IP address (Internet), only elastic IP addresses (EIPs) are supported.
+//
+// - If the scheduling algorithm (Scheduler) is set to ConsistentHash, you must specify a hash factor (HashFactor). If the hash factor is set to HttpHeader, you must also specify the corresponding HTTP request header name.
+//
+// - The **CreateEgressProxyIpPool*	- operation is asynchronous. After you call this operation, the system returns an egress proxy IP pool ID, but the IP pool is not yet created and the creation task is still running in the background. You can call **GetEgressProxyIpPoolAttribute*	- to query the creation status of the egress proxy IP pool:
+//
+//   - If the egress proxy IP pool is in the **Provisioning*	- state, the IP pool is being created.
+//
+//   - If the egress proxy IP pool is in the **Available*	- state, the IP pool is created.
 //
 // @param request - CreateEgressProxyIpPoolRequest
 //
@@ -577,11 +667,11 @@ func (client *Client) CreateEgressProxyIpPool(request *CreateEgressProxyIpPoolRe
 //
 // When you call this operation to create an egress rule group, take note of the following items:
 //
-// - You can create egress rules in batches by phase (PreDns, PreRequest, and PostResponse) when you create the rule group.
+// - You can create egress rules in batches by effective phase (PreDns, PreRequest, and PostResponse) while creating the rule group.
 //
-// - Within the same phase of a rule group, rule priorities (Priority) must be unique. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+// - Within the same effective phase of a rule group, the priority of rules cannot be duplicated. The priority value ranges from 1 to 1000. A smaller value indicates a higher priority.
 //
-// - This operation is asynchronous. After you call this operation, the system returns the ID of the egress rule group, but the rule group is not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:
+// - This operation is asynchronous. The system returns the ID of the created egress rule group, but the rule group is not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:
 //
 //   - If the egress rule group is in the **Provisioning*	- state, the rule group is being created.
 //
@@ -625,6 +715,10 @@ func (client *Client) CreateEgressProxyRuleGroupWithOptions(request *CreateEgres
 		bodyFlat["EgressProxyRules"] = request.EgressProxyRules
 	}
 
+	if !dara.IsNil(request.ForwardPolicy) {
+		bodyFlat["ForwardPolicy"] = request.ForwardPolicy
+	}
+
 	if !dara.IsNil(request.ResourceGroupId) {
 		body["ResourceGroupId"] = request.ResourceGroupId
 	}
@@ -666,11 +760,11 @@ func (client *Client) CreateEgressProxyRuleGroupWithOptions(request *CreateEgres
 //
 // When you call this operation to create an egress rule group, take note of the following items:
 //
-// - You can create egress rules in batches by phase (PreDns, PreRequest, and PostResponse) when you create the rule group.
+// - You can create egress rules in batches by effective phase (PreDns, PreRequest, and PostResponse) while creating the rule group.
 //
-// - Within the same phase of a rule group, rule priorities (Priority) must be unique. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+// - Within the same effective phase of a rule group, the priority of rules cannot be duplicated. The priority value ranges from 1 to 1000. A smaller value indicates a higher priority.
 //
-// - This operation is asynchronous. After you call this operation, the system returns the ID of the egress rule group, but the rule group is not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:
+// - This operation is asynchronous. The system returns the ID of the created egress rule group, but the rule group is not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:
 //
 //   - If the egress rule group is in the **Provisioning*	- state, the rule group is being created.
 //
@@ -698,13 +792,13 @@ func (client *Client) CreateEgressProxyRuleGroup(request *CreateEgressProxyRuleG
 //
 // When you call this operation to create multiple egress proxy rules in a specified egress rule group, note the following items:
 //
-// - Egress rules are created in groups based on the effective phase (PreDns, PreRequest, or PostResponse).
+// - Egress rules are created in groups based on the effective phase (PreDns, PreRequest, and PostResponse).
 //
-// - Within the same effective phase of an egress rule group, the priority of rules must be unique.
+// - Within the same effective phase of the same egress rule group, rule priorities cannot be duplicated.
 //
-// - Valid values for the priority: 1 to 1000. A smaller value indicates a higher priority.
+// - Valid values for the priority range from 1 to 1000. A smaller value indicates a higher priority.
 //
-// - This operation is asynchronous. After you call this operation, the system returns the IDs of the created egress rules, but the rules are not yet created. The creation task is still running in the background. You can call the GetEgressProxyRuleGroupAttribute operation to query the status of the egress rule group:
+// - This operation is asynchronous. The system returns the IDs of the created egress rules, but the rules are not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:
 //
 //   - If the egress rule group is in the **Provisioning*	- state, the rules are being created.
 //
@@ -773,13 +867,13 @@ func (client *Client) CreateEgressProxyRulesWithOptions(request *CreateEgressPro
 //
 // When you call this operation to create multiple egress proxy rules in a specified egress rule group, note the following items:
 //
-// - Egress rules are created in groups based on the effective phase (PreDns, PreRequest, or PostResponse).
+// - Egress rules are created in groups based on the effective phase (PreDns, PreRequest, and PostResponse).
 //
-// - Within the same effective phase of an egress rule group, the priority of rules must be unique.
+// - Within the same effective phase of the same egress rule group, rule priorities cannot be duplicated.
 //
-// - Valid values for the priority: 1 to 1000. A smaller value indicates a higher priority.
+// - Valid values for the priority range from 1 to 1000. A smaller value indicates a higher priority.
 //
-// - This operation is asynchronous. After you call this operation, the system returns the IDs of the created egress rules, but the rules are not yet created. The creation task is still running in the background. You can call the GetEgressProxyRuleGroupAttribute operation to query the status of the egress rule group:
+// - This operation is asynchronous. The system returns the IDs of the created egress rules, but the rules are not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:
 //
 //   - If the egress rule group is in the **Provisioning*	- state, the rules are being created.
 //
@@ -801,7 +895,7 @@ func (client *Client) CreateEgressProxyRules(request *CreateEgressProxyRulesRequ
 
 // Summary:
 //
-// Deletes an egress proxy configuration.
+// Deletes an egress configuration.
 //
 // @param request - DeleteEgressProxyConfigurationRequest
 //
@@ -853,7 +947,7 @@ func (client *Client) DeleteEgressProxyConfigurationWithOptions(request *DeleteE
 
 // Summary:
 //
-// Deletes an egress proxy configuration.
+// Deletes an egress configuration.
 //
 // @param request - DeleteEgressProxyConfigurationRequest
 //
@@ -877,7 +971,7 @@ func (client *Client) DeleteEgressProxyConfiguration(request *DeleteEgressProxyC
 //
 // ## Request description
 //
-// - `EgressProxyGatewayId` is a required parameter that specifies the egress proxy gateway instance ID to delete.
+// - `EgressProxyGatewayId` is a required parameter used to specify the instance ID of the egress proxy gateway to delete.
 //
 // - `ClientToken` is an optional parameter used to ensure the idempotence of the request.
 //
@@ -937,7 +1031,7 @@ func (client *Client) DeleteEgressProxyGatewayWithOptions(request *DeleteEgressP
 //
 // ## Request description
 //
-// - `EgressProxyGatewayId` is a required parameter that specifies the egress proxy gateway instance ID to delete.
+// - `EgressProxyGatewayId` is a required parameter used to specify the instance ID of the egress proxy gateway to delete.
 //
 // - `ClientToken` is an optional parameter used to ensure the idempotence of the request.
 //
@@ -963,11 +1057,11 @@ func (client *Client) DeleteEgressProxyGateway(request *DeleteEgressProxyGateway
 //
 // ## Request description
 //
-// - **EgressProxyIpPoolId*	- is a required parameter that specifies the ID of the egress proxy IP address pool to delete.
+// - **EgressProxyIpPoolId*	- is a required parameter. You must specify the ID of the egress proxy IP address pool to delete.
 //
 // - **ClientToken*	- is an optional parameter used to ensure the idempotence of the request.
 //
-// - **DryRun*	- is an optional parameter. Default value: `false`. If you set this parameter to `true`, the system only prechecks the request and does not perform the delete operation.
+// - **DryRun*	- is an optional parameter. Default value: `false`. If you set this parameter to `true`, the system only prechecks the request without actually performing the delete operation.
 //
 // @param request - DeleteEgressProxyIpPoolRequest
 //
@@ -1025,11 +1119,11 @@ func (client *Client) DeleteEgressProxyIpPoolWithOptions(request *DeleteEgressPr
 //
 // ## Request description
 //
-// - **EgressProxyIpPoolId*	- is a required parameter that specifies the ID of the egress proxy IP address pool to delete.
+// - **EgressProxyIpPoolId*	- is a required parameter. You must specify the ID of the egress proxy IP address pool to delete.
 //
 // - **ClientToken*	- is an optional parameter used to ensure the idempotence of the request.
 //
-// - **DryRun*	- is an optional parameter. Default value: `false`. If you set this parameter to `true`, the system only prechecks the request and does not perform the delete operation.
+// - **DryRun*	- is an optional parameter. Default value: `false`. If you set this parameter to `true`, the system only prechecks the request without actually performing the delete operation.
 //
 // @param request - DeleteEgressProxyIpPoolRequest
 //
@@ -1047,7 +1141,7 @@ func (client *Client) DeleteEgressProxyIpPool(request *DeleteEgressProxyIpPoolRe
 
 // Summary:
 //
-// Deletes an egress proxy rule group.
+// Deletes an egress rule group.
 //
 // @param request - DeleteEgressProxyRuleGroupRequest
 //
@@ -1099,7 +1193,7 @@ func (client *Client) DeleteEgressProxyRuleGroupWithOptions(request *DeleteEgres
 
 // Summary:
 //
-// Deletes an egress proxy rule group.
+// Deletes an egress rule group.
 //
 // @param request - DeleteEgressProxyRuleGroupRequest
 //
@@ -1117,7 +1211,7 @@ func (client *Client) DeleteEgressProxyRuleGroup(request *DeleteEgressProxyRuleG
 
 // Summary:
 //
-// Deletes multiple egress proxy rules.
+// Deletes egress proxy rules in batches.
 //
 // @param request - DeleteEgressProxyRulesRequest
 //
@@ -1176,7 +1270,7 @@ func (client *Client) DeleteEgressProxyRulesWithOptions(request *DeleteEgressPro
 
 // Summary:
 //
-// Deletes multiple egress proxy rules.
+// Deletes egress proxy rules in batches.
 //
 // @param request - DeleteEgressProxyRulesRequest
 //
@@ -1326,7 +1420,7 @@ func (client *Client) DescribeZones(request *DescribeZonesRequest) (_result *Des
 //
 // - This operation disassociates one or more egress proxy rule groups from a specified egress proxy configuration. After the disassociation, these egress proxy rule groups no longer take effect in the egress proxy configuration.
 //
-// - The **DetachEgressProxyRuleGroupsFromConfiguration*	- operation is asynchronous. After you send a request, the system returns a response, but the egress proxy rule groups are not yet disassociated. The disassociation task is still running in the background. You can call the GetEgressProxyConfigurationAttribute operation to query the status of the egress proxy configuration:
+// - The **DetachEgressProxyRuleGroupsFromConfiguration*	- operation is asynchronous. After you send a request, the system returns a response, but the egress proxy rule groups are not immediately disassociated. The disassociation task is still running in the background. You can call the GetEgressProxyConfigurationAttribute operation to query the status of the egress proxy configuration:
 //
 //   - If the egress proxy configuration is in the **Configuring*	- state, the configuration is being updated.
 //
@@ -1397,7 +1491,7 @@ func (client *Client) DetachEgressProxyRuleGroupsFromConfigurationWithOptions(re
 //
 // - This operation disassociates one or more egress proxy rule groups from a specified egress proxy configuration. After the disassociation, these egress proxy rule groups no longer take effect in the egress proxy configuration.
 //
-// - The **DetachEgressProxyRuleGroupsFromConfiguration*	- operation is asynchronous. After you send a request, the system returns a response, but the egress proxy rule groups are not yet disassociated. The disassociation task is still running in the background. You can call the GetEgressProxyConfigurationAttribute operation to query the status of the egress proxy configuration:
+// - The **DetachEgressProxyRuleGroupsFromConfiguration*	- operation is asynchronous. After you send a request, the system returns a response, but the egress proxy rule groups are not immediately disassociated. The disassociation task is still running in the background. You can call the GetEgressProxyConfigurationAttribute operation to query the status of the egress proxy configuration:
 //
 //   - If the egress proxy configuration is in the **Configuring*	- state, the configuration is being updated.
 //
@@ -1423,7 +1517,9 @@ func (client *Client) DetachEgressProxyRuleGroupsFromConfiguration(request *Deta
 //
 // Description:
 //
-// *GetEgressProxyConfigurationAttribute*	- is a synchronous API operation that returns the details of a specified egress proxy configuration in real time after the call. You can determine the current status of the egress proxy configuration based on the returned **Status**. For example, **Provisioning*	- indicates that the configuration is being created, and **Available*	- indicates that the configuration is created and available.
+// *GetEgressProxyConfigurationAttribute*	- is a synchronous API operation. After you call this operation, it returns the details of the specified egress proxy configuration in real time.
+//
+// You can determine the current status of the egress proxy configuration based on the returned **Status*	- parameter. For example, **Provisioning*	- indicates that the configuration is being created, and **Available*	- indicates that the configuration is created and available.
 //
 // @param request - GetEgressProxyConfigurationAttributeRequest
 //
@@ -1471,7 +1567,9 @@ func (client *Client) GetEgressProxyConfigurationAttributeWithOptions(request *G
 //
 // Description:
 //
-// *GetEgressProxyConfigurationAttribute*	- is a synchronous API operation that returns the details of a specified egress proxy configuration in real time after the call. You can determine the current status of the egress proxy configuration based on the returned **Status**. For example, **Provisioning*	- indicates that the configuration is being created, and **Available*	- indicates that the configuration is created and available.
+// *GetEgressProxyConfigurationAttribute*	- is a synchronous API operation. After you call this operation, it returns the details of the specified egress proxy configuration in real time.
+//
+// You can determine the current status of the egress proxy configuration based on the returned **Status*	- parameter. For example, **Provisioning*	- indicates that the configuration is being created, and **Available*	- indicates that the configuration is created and available.
 //
 // @param request - GetEgressProxyConfigurationAttributeRequest
 //
@@ -1493,9 +1591,9 @@ func (client *Client) GetEgressProxyConfigurationAttribute(request *GetEgressPro
 //
 // Description:
 //
-// *GetEgressProxyGatewayAttribute*	- is a synchronous operation that returns the current attribute information of the egress proxy gateway in real time after it is called.
+// *GetEgressProxyGatewayAttribute*	- is a synchronous operation that returns the current attributes of the egress proxy gateway in real time.
 //
-// You can determine the current status of the egress proxy gateway based on the returned **Status**. For example, **Provisioning*	- indicates that the instance is being created, **Active*	- indicates that the instance is running, **Configuring*	- indicates that the instance is being reconfigured, and **Inactive*	- indicates that the instance is stopped.
+// You can determine the current status of the egress proxy gateway based on the returned **Status*	- value. For example, **Provisioning*	- indicates that the gateway is being created, **Active*	- indicates that the gateway is running, **Configuring*	- indicates that the gateway configuration is being changed, and **Inactive*	- indicates that the gateway is stopped.
 //
 // @param request - GetEgressProxyGatewayAttributeRequest
 //
@@ -1543,9 +1641,9 @@ func (client *Client) GetEgressProxyGatewayAttributeWithOptions(request *GetEgre
 //
 // Description:
 //
-// *GetEgressProxyGatewayAttribute*	- is a synchronous operation that returns the current attribute information of the egress proxy gateway in real time after it is called.
+// *GetEgressProxyGatewayAttribute*	- is a synchronous operation that returns the current attributes of the egress proxy gateway in real time.
 //
-// You can determine the current status of the egress proxy gateway based on the returned **Status**. For example, **Provisioning*	- indicates that the instance is being created, **Active*	- indicates that the instance is running, **Configuring*	- indicates that the instance is being reconfigured, and **Inactive*	- indicates that the instance is stopped.
+// You can determine the current status of the egress proxy gateway based on the returned **Status*	- value. For example, **Provisioning*	- indicates that the gateway is being created, **Active*	- indicates that the gateway is running, **Configuring*	- indicates that the gateway configuration is being changed, and **Inactive*	- indicates that the gateway is stopped.
 //
 // @param request - GetEgressProxyGatewayAttributeRequest
 //
@@ -1563,13 +1661,13 @@ func (client *Client) GetEgressProxyGatewayAttribute(request *GetEgressProxyGate
 
 // Summary:
 //
-// 查询出口代理地址池详细信息
+// Queries the details of an egress proxy IP pool.
 //
 // Description:
 //
-// ## 请求说明
+// *GetEgressProxyIpPoolAttribute*	- is a synchronous API operation that returns the current attribute information of the egress proxy IP pool in real time after it is called.
 //
-// 通过提供`EgressProxyIpPoolId`，可以获取到与该ID关联的出口代理IP池的所有相关信息，包括但不限于名称、描述、网络类型等。请确保提供的`EgressProxyIpPoolId`是有效的且属于您的账户。
+// You can determine the current status of the egress proxy IP pool based on the returned **Status*	- parameter. For example, **Provisioning*	- indicates that the pool is being created, **Available*	- indicates that the pool is available, and **Configuring*	- indicates that the pool is being reconfigured.
 //
 // @param request - GetEgressProxyIpPoolAttributeRequest
 //
@@ -1613,13 +1711,13 @@ func (client *Client) GetEgressProxyIpPoolAttributeWithOptions(request *GetEgres
 
 // Summary:
 //
-// 查询出口代理地址池详细信息
+// Queries the details of an egress proxy IP pool.
 //
 // Description:
 //
-// ## 请求说明
+// *GetEgressProxyIpPoolAttribute*	- is a synchronous API operation that returns the current attribute information of the egress proxy IP pool in real time after it is called.
 //
-// 通过提供`EgressProxyIpPoolId`，可以获取到与该ID关联的出口代理IP池的所有相关信息，包括但不限于名称、描述、网络类型等。请确保提供的`EgressProxyIpPoolId`是有效的且属于您的账户。
+// You can determine the current status of the egress proxy IP pool based on the returned **Status*	- parameter. For example, **Provisioning*	- indicates that the pool is being created, **Available*	- indicates that the pool is available, and **Configuring*	- indicates that the pool is being reconfigured.
 //
 // @param request - GetEgressProxyIpPoolAttributeRequest
 //
@@ -1637,7 +1735,13 @@ func (client *Client) GetEgressProxyIpPoolAttribute(request *GetEgressProxyIpPoo
 
 // Summary:
 //
-// 查询出口代理规则组详细信息
+// Queries the details of an egress proxy rule group.
+//
+// Description:
+//
+// *GetEgressProxyRuleGroupAttribute*	- is a synchronous operation that returns the current attributes of an egress proxy rule group in real time.
+//
+// The list of egress rules is grouped by effective stage. Rules within the same stage are sorted in ascending order of priority.
 //
 // @param request - GetEgressProxyRuleGroupAttributeRequest
 //
@@ -1681,7 +1785,13 @@ func (client *Client) GetEgressProxyRuleGroupAttributeWithOptions(request *GetEg
 
 // Summary:
 //
-// 查询出口代理规则组详细信息
+// Queries the details of an egress proxy rule group.
+//
+// Description:
+//
+// *GetEgressProxyRuleGroupAttribute*	- is a synchronous operation that returns the current attributes of an egress proxy rule group in real time.
+//
+// The list of egress rules is grouped by effective stage. Rules within the same stage are sorted in ascending order of priority.
 //
 // @param request - GetEgressProxyRuleGroupAttributeRequest
 //
@@ -1699,15 +1809,15 @@ func (client *Client) GetEgressProxyRuleGroupAttribute(request *GetEgressProxyRu
 
 // Summary:
 //
-// Queries the list of egress proxy configurations.
+// Queries egress proxy configurations.
 //
 // Description:
 //
-// *ListEgressProxyConfigurations*	- is a synchronous API operation that returns a list of egress proxy configurations that meet the specified conditions in real time after the call. The returned results are paginated by using **MaxResults*	- and **NextToken**:
+// *ListEgressProxyConfigurations*	- is a synchronous operation that returns a list of egress proxy configurations that meet the specified conditions in real time. The results are paginated by using **MaxResults*	- and **NextToken**:
 //
 // - If **NextToken*	- is empty, all data has been returned.
 //
-// - If **NextToken*	- has a value, you can use it as the **NextToken*	- for the next call to continue the query.
+// - If **NextToken*	- has a value, you can use it as the **NextToken*	- parameter in the next call to continue the query.
 //
 // @param request - ListEgressProxyConfigurationsRequest
 //
@@ -1782,15 +1892,15 @@ func (client *Client) ListEgressProxyConfigurationsWithOptions(request *ListEgre
 
 // Summary:
 //
-// Queries the list of egress proxy configurations.
+// Queries egress proxy configurations.
 //
 // Description:
 //
-// *ListEgressProxyConfigurations*	- is a synchronous API operation that returns a list of egress proxy configurations that meet the specified conditions in real time after the call. The returned results are paginated by using **MaxResults*	- and **NextToken**:
+// *ListEgressProxyConfigurations*	- is a synchronous operation that returns a list of egress proxy configurations that meet the specified conditions in real time. The results are paginated by using **MaxResults*	- and **NextToken**:
 //
 // - If **NextToken*	- is empty, all data has been returned.
 //
-// - If **NextToken*	- has a value, you can use it as the **NextToken*	- for the next call to continue the query.
+// - If **NextToken*	- has a value, you can use it as the **NextToken*	- parameter in the next call to continue the query.
 //
 // @param request - ListEgressProxyConfigurationsRequest
 //
@@ -1808,29 +1918,19 @@ func (client *Client) ListEgressProxyConfigurations(request *ListEgressProxyConf
 
 // Summary:
 //
-// 查询出口代理网关列表
+// Queries egress proxy gateway instances.
 //
 // Description:
 //
-// ## 请求说明
+// You can invoke this API operation to perform a paged query on egress proxy gateway instances in a specified region and return the basic information of each instance.
 //
-// - `MaxResults` 参数用于指定每页返回的最大结果数量，默认值为20，最大可设置为1000。
+// You can perform a filtered query based on conditional parameters such as the egress proxy gateway instance ID, name, VPC, status, associated egress proxy configuration, resource group, or label.
 //
-// - `NextToken` 参数用于分页查询时获取下一页的数据。
+// **ListEgressProxyGateways*	- is a synchronization operation. After you invoke the operation, it returns a list of egress proxy gateway instances that meet the specified conditions in real-time. The results support paging through **MaxResults*	- and **NextToken**:
 //
-// - `Skip` 参数用于跳过指定数量的结果，默认值为0。
+// - If **NextToken*	- is empty, all data is returned.
 //
-// - `VpcIds` 参数允许通过指定一个或多个VPC ID来过滤查询结果，一次最多支持20个ID。
-//
-// - `EgressProxyGatewayIds` 和 `EgressProxyGatewayNames` 分别允许通过实例ID和实例名称来过滤查询结果，每次请求中每个参数最多支持20个值。
-//
-// - `Status` 参数可用于根据实例状态（如Active, Inactive等）进行过滤。
-//
-// - `ResourceGroupId` 参数允许按资源组ID过滤查询结果。
-//
-// - `Tags` 参数支持基于标签键值对的过滤条件，可以用来更精确地定位特定资源。
-//
-// 请注意，所有数组类型的参数在实际使用时需要按照API的具体要求格式化输入数据。
+// - If **NextToken*	- has a value, you can use it as the **NextToken*	- parameter the next time you invoke the operation to continue the paged query.
 //
 // @param request - ListEgressProxyGatewaysRequest
 //
@@ -1913,29 +2013,19 @@ func (client *Client) ListEgressProxyGatewaysWithOptions(request *ListEgressProx
 
 // Summary:
 //
-// 查询出口代理网关列表
+// Queries egress proxy gateway instances.
 //
 // Description:
 //
-// ## 请求说明
+// You can invoke this API operation to perform a paged query on egress proxy gateway instances in a specified region and return the basic information of each instance.
 //
-// - `MaxResults` 参数用于指定每页返回的最大结果数量，默认值为20，最大可设置为1000。
+// You can perform a filtered query based on conditional parameters such as the egress proxy gateway instance ID, name, VPC, status, associated egress proxy configuration, resource group, or label.
 //
-// - `NextToken` 参数用于分页查询时获取下一页的数据。
+// **ListEgressProxyGateways*	- is a synchronization operation. After you invoke the operation, it returns a list of egress proxy gateway instances that meet the specified conditions in real-time. The results support paging through **MaxResults*	- and **NextToken**:
 //
-// - `Skip` 参数用于跳过指定数量的结果，默认值为0。
+// - If **NextToken*	- is empty, all data is returned.
 //
-// - `VpcIds` 参数允许通过指定一个或多个VPC ID来过滤查询结果，一次最多支持20个ID。
-//
-// - `EgressProxyGatewayIds` 和 `EgressProxyGatewayNames` 分别允许通过实例ID和实例名称来过滤查询结果，每次请求中每个参数最多支持20个值。
-//
-// - `Status` 参数可用于根据实例状态（如Active, Inactive等）进行过滤。
-//
-// - `ResourceGroupId` 参数允许按资源组ID过滤查询结果。
-//
-// - `Tags` 参数支持基于标签键值对的过滤条件，可以用来更精确地定位特定资源。
-//
-// 请注意，所有数组类型的参数在实际使用时需要按照API的具体要求格式化输入数据。
+// - If **NextToken*	- has a value, you can use it as the **NextToken*	- parameter the next time you invoke the operation to continue the paged query.
 //
 // @param request - ListEgressProxyGatewaysRequest
 //
@@ -1953,27 +2043,19 @@ func (client *Client) ListEgressProxyGateways(request *ListEgressProxyGatewaysRe
 
 // Summary:
 //
-// 查询出口代理地址池列表
+// Queries egress proxy IP pools.
 //
 // Description:
 //
-// ## 请求说明
+// Invokes this API operation to perform a paged query of egress proxy IP pools.
 //
-// - `MaxResults` 参数用于控制每页返回的结果数量，默认为20，最大值为1000。
+// You can filter the query results by egress proxy gateway ID, egress proxy IP pool ID, egress proxy IP pool name, status, or tag.
 //
-// - `NextToken` 用于分页查询时获取下一页的数据。
+// **ListEgressProxyIpPools*	- is a synchronous API operation that returns a list of egress proxy IP pools that meet the specified conditions in real time after you invoke it. The response is paginated by using **MaxResults*	- and **NextToken**:
 //
-// - `Skip` 参数用于跳过指定数量的记录，默认值为0。
+// - If **NextToken*	- is empty, all data has been returned.
 //
-// - 可以通过 `EgressProxyGatewayIds`, `EgressProxyIpPoolIds`, `EgressProxyIpPoolNames` 等参数进行过滤查询。
-//
-// - `Status` 参数支持按状态过滤结果。
-//
-// - `Tags` 参数可用于更细粒度的资源筛选。
-//
-// - 返回结果中包含 `NextToken` 以便于继续请求后续页面的数据。
-//
-// - `CreateTime` 字段表示的是UTC时间格式。
+// - If **NextToken*	- has a value, you can use it as the **NextToken*	- parameter in the next invocation to continue the paged query.
 //
 // @param request - ListEgressProxyIpPoolsRequest
 //
@@ -2048,27 +2130,19 @@ func (client *Client) ListEgressProxyIpPoolsWithOptions(request *ListEgressProxy
 
 // Summary:
 //
-// 查询出口代理地址池列表
+// Queries egress proxy IP pools.
 //
 // Description:
 //
-// ## 请求说明
+// Invokes this API operation to perform a paged query of egress proxy IP pools.
 //
-// - `MaxResults` 参数用于控制每页返回的结果数量，默认为20，最大值为1000。
+// You can filter the query results by egress proxy gateway ID, egress proxy IP pool ID, egress proxy IP pool name, status, or tag.
 //
-// - `NextToken` 用于分页查询时获取下一页的数据。
+// **ListEgressProxyIpPools*	- is a synchronous API operation that returns a list of egress proxy IP pools that meet the specified conditions in real time after you invoke it. The response is paginated by using **MaxResults*	- and **NextToken**:
 //
-// - `Skip` 参数用于跳过指定数量的记录，默认值为0。
+// - If **NextToken*	- is empty, all data has been returned.
 //
-// - 可以通过 `EgressProxyGatewayIds`, `EgressProxyIpPoolIds`, `EgressProxyIpPoolNames` 等参数进行过滤查询。
-//
-// - `Status` 参数支持按状态过滤结果。
-//
-// - `Tags` 参数可用于更细粒度的资源筛选。
-//
-// - 返回结果中包含 `NextToken` 以便于继续请求后续页面的数据。
-//
-// - `CreateTime` 字段表示的是UTC时间格式。
+// - If **NextToken*	- has a value, you can use it as the **NextToken*	- parameter in the next invocation to continue the paged query.
 //
 // @param request - ListEgressProxyIpPoolsRequest
 //
@@ -2086,7 +2160,19 @@ func (client *Client) ListEgressProxyIpPools(request *ListEgressProxyIpPoolsRequ
 
 // Summary:
 //
-// 查询出口代理规则组列表
+// Queries egress proxy rule groups.
+//
+// Description:
+//
+// Calls this API operation to query egress proxy rule groups in a specified region by page.
+//
+// You can filter the query results by egress proxy rule group ID, name, status, resource group, or tag.
+//
+// **ListEgressProxyRuleGroups*	- is a synchronous API operation that returns the list of egress proxy rule groups that meet the conditions in real time. The returned results are paginated by using **MaxResults*	- and **NextToken**:
+//
+// - If **NextToken*	- is empty, all data has been returned.
+//
+// - If **NextToken*	- has a value, you can use it as the **NextToken*	- for the next call to continue the query.
 //
 // @param request - ListEgressProxyRuleGroupsRequest
 //
@@ -2161,7 +2247,19 @@ func (client *Client) ListEgressProxyRuleGroupsWithOptions(request *ListEgressPr
 
 // Summary:
 //
-// 查询出口代理规则组列表
+// Queries egress proxy rule groups.
+//
+// Description:
+//
+// Calls this API operation to query egress proxy rule groups in a specified region by page.
+//
+// You can filter the query results by egress proxy rule group ID, name, status, resource group, or tag.
+//
+// **ListEgressProxyRuleGroups*	- is a synchronous API operation that returns the list of egress proxy rule groups that meet the conditions in real time. The returned results are paginated by using **MaxResults*	- and **NextToken**:
+//
+// - If **NextToken*	- is empty, all data has been returned.
+//
+// - If **NextToken*	- has a value, you can use it as the **NextToken*	- for the next call to continue the query.
 //
 // @param request - ListEgressProxyRuleGroupsRequest
 //
@@ -2179,7 +2277,7 @@ func (client *Client) ListEgressProxyRuleGroups(request *ListEgressProxyRuleGrou
 
 // Summary:
 //
-// Queries the tags bound to the specified resources.
+// Queries the tags associated with the specified resources.
 //
 // @param request - ListTagResourcesRequest
 //
@@ -2242,7 +2340,7 @@ func (client *Client) ListTagResourcesWithOptions(request *ListTagResourcesReque
 
 // Summary:
 //
-// Queries the tags bound to the specified resources.
+// Queries the tags associated with the specified resources.
 //
 // @param request - ListTagResourcesRequest
 //
@@ -2260,11 +2358,11 @@ func (client *Client) ListTagResources(request *ListTagResourcesRequest) (_resul
 
 // Summary:
 //
-// Modifies the resource group to which a resource belongs.
+// Modifies the resource group of a resource.
 //
 // Description:
 //
-// Shifts a resource to another resource group. After the shift, the resource belongs to the new resource group. For valid values of the ResourceType parameter, see the metric description.
+// Moves a resource to another resource group. After the resource is moved, it belongs to the new resource group. For valid values of ResourceType, see the parameter description.
 //
 // @param request - MoveResourceGroupRequest
 //
@@ -2324,11 +2422,11 @@ func (client *Client) MoveResourceGroupWithOptions(request *MoveResourceGroupReq
 
 // Summary:
 //
-// Modifies the resource group to which a resource belongs.
+// Modifies the resource group of a resource.
 //
 // Description:
 //
-// Shifts a resource to another resource group. After the shift, the resource belongs to the new resource group. For valid values of the ResourceType parameter, see the metric description.
+// Moves a resource to another resource group. After the resource is moved, it belongs to the new resource group. For valid values of ResourceType, see the parameter description.
 //
 // @param request - MoveResourceGroupRequest
 //
@@ -2346,7 +2444,29 @@ func (client *Client) MoveResourceGroup(request *MoveResourceGroupRequest) (_res
 
 // Summary:
 //
-// 从出口代理地址池移除IP地址
+// Removes IP addresses from an egress proxy IP address pool.
+//
+// Description:
+//
+// When you call this operation to remove IP addresses from an egress proxy IP address pool, take note of the following items:
+//
+// - You can remove IP addresses only when the egress proxy IP address pool is in the **Available*	- state.
+//
+// - The type of the addresses to be removed must match the address type (AddressType) of the IPAM pool:
+//
+//   - If the IPAM pool uses private endpoints (Intranet), specify the private network IPv4 addresses to be removed by using PrivateIpv4Address.
+//
+//   - If the IPAM pool uses public IP addresses (Internet), specify the elastic IP addresses (EIPs) to be removed by using EipAllocationId.
+//
+// - The addresses to be removed must already exist in the IP address pool. You cannot specify the same address multiple times in a single request.
+//
+// - At least one IP address must be retained in each zone. You cannot remove all addresses in a zone.
+//
+// - The **RemoveIpAddressesFromEgressProxyIpPool*	- operation is asynchronous. After the operation is called, the addresses are not immediately removed, and the removal task is still running in the background. You can call **GetEgressProxyIpPoolAttribute*	- to query the status of the egress proxy IP address pool:
+//
+//   - If the egress proxy IP address pool is in the **Configuring*	- state, the configuration is being changed.
+//
+//   - If the egress proxy IP address pool is in the **Available*	- state, the addresses are removed.
 //
 // @param request - RemoveIpAddressesFromEgressProxyIpPoolRequest
 //
@@ -2405,7 +2525,29 @@ func (client *Client) RemoveIpAddressesFromEgressProxyIpPoolWithOptions(request 
 
 // Summary:
 //
-// 从出口代理地址池移除IP地址
+// Removes IP addresses from an egress proxy IP address pool.
+//
+// Description:
+//
+// When you call this operation to remove IP addresses from an egress proxy IP address pool, take note of the following items:
+//
+// - You can remove IP addresses only when the egress proxy IP address pool is in the **Available*	- state.
+//
+// - The type of the addresses to be removed must match the address type (AddressType) of the IPAM pool:
+//
+//   - If the IPAM pool uses private endpoints (Intranet), specify the private network IPv4 addresses to be removed by using PrivateIpv4Address.
+//
+//   - If the IPAM pool uses public IP addresses (Internet), specify the elastic IP addresses (EIPs) to be removed by using EipAllocationId.
+//
+// - The addresses to be removed must already exist in the IP address pool. You cannot specify the same address multiple times in a single request.
+//
+// - At least one IP address must be retained in each zone. You cannot remove all addresses in a zone.
+//
+// - The **RemoveIpAddressesFromEgressProxyIpPool*	- operation is asynchronous. After the operation is called, the addresses are not immediately removed, and the removal task is still running in the background. You can call **GetEgressProxyIpPoolAttribute*	- to query the status of the egress proxy IP address pool:
+//
+//   - If the egress proxy IP address pool is in the **Configuring*	- state, the configuration is being changed.
+//
+//   - If the egress proxy IP address pool is in the **Available*	- state, the addresses are removed.
 //
 // @param request - RemoveIpAddressesFromEgressProxyIpPoolRequest
 //
@@ -2423,7 +2565,7 @@ func (client *Client) RemoveIpAddressesFromEgressProxyIpPool(request *RemoveIpAd
 
 // Summary:
 //
-// Creates and attaches tags to a specified list of resources.
+// Creates and attaches tags to the specified resources.
 //
 // @param request - TagResourcesRequest
 //
@@ -2486,7 +2628,7 @@ func (client *Client) TagResourcesWithOptions(request *TagResourcesRequest, runt
 
 // Summary:
 //
-// Creates and attaches tags to a specified list of resources.
+// Creates and attaches tags to the specified resources.
 //
 // @param request - TagResourcesRequest
 //
@@ -2589,7 +2731,17 @@ func (client *Client) UntagResources(request *UntagResourcesRequest) (_result *U
 
 // Summary:
 //
-// 更新出口代理配置属性
+// Updates the attributes of an egress proxy configuration.
+//
+// Description:
+//
+// When you call this operation to update an egress proxy configuration, note the following items:
+//
+// - The **UpdateEgressProxyConfigurationAttribute*	- operation is asynchronous. After the system returns a response, the configuration attributes are not yet updated, and the update task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:
+//
+//   - If the egress proxy configuration is in the **Configuring*	- state, the configuration is being updated.
+//
+//   - If the egress proxy configuration is in the **Available*	- state, the configuration is updated.
 //
 // @param request - UpdateEgressProxyConfigurationAttributeRequest
 //
@@ -2660,7 +2812,17 @@ func (client *Client) UpdateEgressProxyConfigurationAttributeWithOptions(request
 
 // Summary:
 //
-// 更新出口代理配置属性
+// Updates the attributes of an egress proxy configuration.
+//
+// Description:
+//
+// When you call this operation to update an egress proxy configuration, note the following items:
+//
+// - The **UpdateEgressProxyConfigurationAttribute*	- operation is asynchronous. After the system returns a response, the configuration attributes are not yet updated, and the update task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:
+//
+//   - If the egress proxy configuration is in the **Configuring*	- state, the configuration is being updated.
+//
+//   - If the egress proxy configuration is in the **Available*	- state, the configuration is updated.
 //
 // @param request - UpdateEgressProxyConfigurationAttributeRequest
 //
@@ -2678,7 +2840,15 @@ func (client *Client) UpdateEgressProxyConfigurationAttribute(request *UpdateEgr
 
 // Summary:
 //
-// 修改出口代理网关属性
+// Modifies the attributes of an egress proxy gateway instance.
+//
+// Description:
+//
+// The **UpdateEgressProxyGatewayAttribute*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the attributes of the egress proxy gateway instance are not immediately modified. The modification task is still running in the background. You can call **GetEgressProxyGatewayAttribute*	- to query the status of the egress proxy gateway instance:
+//
+// - If the egress proxy gateway instance is in the **Configuring*	- state, the attributes are being modified.
+//
+// - If the egress proxy gateway instance is in the **Active*	- state, the attributes are modified.
 //
 // @param request - UpdateEgressProxyGatewayAttributeRequest
 //
@@ -2757,7 +2927,15 @@ func (client *Client) UpdateEgressProxyGatewayAttributeWithOptions(request *Upda
 
 // Summary:
 //
-// 修改出口代理网关属性
+// Modifies the attributes of an egress proxy gateway instance.
+//
+// Description:
+//
+// The **UpdateEgressProxyGatewayAttribute*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the attributes of the egress proxy gateway instance are not immediately modified. The modification task is still running in the background. You can call **GetEgressProxyGatewayAttribute*	- to query the status of the egress proxy gateway instance:
+//
+// - If the egress proxy gateway instance is in the **Configuring*	- state, the attributes are being modified.
+//
+// - If the egress proxy gateway instance is in the **Active*	- state, the attributes are modified.
 //
 // @param request - UpdateEgressProxyGatewayAttributeRequest
 //
@@ -2775,19 +2953,15 @@ func (client *Client) UpdateEgressProxyGatewayAttribute(request *UpdateEgressPro
 
 // Summary:
 //
-// 更新出口代理地址池属性
+// Updates the attributes of an egress proxy IP address pool.
 //
 // Description:
 //
-// ## 请求说明
+// The **UpdateEgressProxyIpPoolAttribute*	- operation is asynchronous. After the operation is called, the attributes of the egress proxy IP address pool are not immediately updated, and the backend update task is still in progress. You can call **GetEgressProxyIpPoolAttribute*	- to query the status of the egress proxy IP address pool:
 //
-// - `EgressProxyIpPoolId` 是必填参数，用来指定要更新的出口地址池ID。
+// - If the egress proxy IP address pool is in the **Configuring*	- state, the attributes are being updated.
 //
-// - `DryRun` 参数可以设置为 `true` 来预检此次请求而不实际执行更改，默认值为 `false`。
-//
-// - `Scheduler` 和 `HashFactor` 参数用于定义出口IP的选择逻辑及相关的哈希因子，可根据具体需求进行设置。
-//
-// - 其他参数如 `EgressProxyIpPoolName`, `Description` 等均为可选项，提供给用户根据需要自定义出口地址池的名字和描述等信息。
+// - If the egress proxy IP address pool is in the **Available*	- state, the attributes are updated.
 //
 // @param request - UpdateEgressProxyIpPoolAttributeRequest
 //
@@ -2859,19 +3033,15 @@ func (client *Client) UpdateEgressProxyIpPoolAttributeWithOptions(request *Updat
 
 // Summary:
 //
-// 更新出口代理地址池属性
+// Updates the attributes of an egress proxy IP address pool.
 //
 // Description:
 //
-// ## 请求说明
+// The **UpdateEgressProxyIpPoolAttribute*	- operation is asynchronous. After the operation is called, the attributes of the egress proxy IP address pool are not immediately updated, and the backend update task is still in progress. You can call **GetEgressProxyIpPoolAttribute*	- to query the status of the egress proxy IP address pool:
 //
-// - `EgressProxyIpPoolId` 是必填参数，用来指定要更新的出口地址池ID。
+// - If the egress proxy IP address pool is in the **Configuring*	- state, the attributes are being updated.
 //
-// - `DryRun` 参数可以设置为 `true` 来预检此次请求而不实际执行更改，默认值为 `false`。
-//
-// - `Scheduler` 和 `HashFactor` 参数用于定义出口IP的选择逻辑及相关的哈希因子，可根据具体需求进行设置。
-//
-// - 其他参数如 `EgressProxyIpPoolName`, `Description` 等均为可选项，提供给用户根据需要自定义出口地址池的名字和描述等信息。
+// - If the egress proxy IP address pool is in the **Available*	- state, the attributes are updated.
 //
 // @param request - UpdateEgressProxyIpPoolAttributeRequest
 //
@@ -2889,7 +3059,17 @@ func (client *Client) UpdateEgressProxyIpPoolAttribute(request *UpdateEgressProx
 
 // Summary:
 //
-// 更新出口代理规则组属性
+// Updates the attributes of an egress rule group.
+//
+// Description:
+//
+// When you call this operation to update the attributes of an egress rule group, take note of the following items:
+//
+// - The **UpdateEgressProxyRuleGroupAttribute*	- operation is asynchronous. After you send the request, the system returns a request ID, but the attributes of the egress rule group are not immediately updated. The update task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:
+//
+//   - If the egress rule group is in the **Configuring*	- state, the rule group is being updated.
+//
+//   - If the egress rule group is in the **Available*	- state, the rule group is updated.
 //
 // @param request - UpdateEgressProxyRuleGroupAttributeRequest
 //
@@ -2928,6 +3108,13 @@ func (client *Client) UpdateEgressProxyRuleGroupAttributeWithOptions(request *Up
 		body["EgressProxyRuleGroupName"] = request.EgressProxyRuleGroupName
 	}
 
+	bodyFlat := map[string]interface{}{}
+	if !dara.IsNil(request.ForwardPolicy) {
+		bodyFlat["ForwardPolicy"] = request.ForwardPolicy
+	}
+
+	body = dara.ToMap(body,
+		openapiutil.Query(bodyFlat))
 	req := &openapiutil.OpenApiRequest{
 		Body: openapiutil.ParseToMap(body),
 	}
@@ -2953,7 +3140,17 @@ func (client *Client) UpdateEgressProxyRuleGroupAttributeWithOptions(request *Up
 
 // Summary:
 //
-// 更新出口代理规则组属性
+// Updates the attributes of an egress rule group.
+//
+// Description:
+//
+// When you call this operation to update the attributes of an egress rule group, take note of the following items:
+//
+// - The **UpdateEgressProxyRuleGroupAttribute*	- operation is asynchronous. After you send the request, the system returns a request ID, but the attributes of the egress rule group are not immediately updated. The update task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:
+//
+//   - If the egress rule group is in the **Configuring*	- state, the rule group is being updated.
+//
+//   - If the egress rule group is in the **Available*	- state, the rule group is updated.
 //
 // @param request - UpdateEgressProxyRuleGroupAttributeRequest
 //
@@ -2971,7 +3168,21 @@ func (client *Client) UpdateEgressProxyRuleGroupAttribute(request *UpdateEgressP
 
 // Summary:
 //
-// 批量更新出口代理规则属性
+// Updates the attributes of egress proxy rules in batches.
+//
+// Description:
+//
+// When you call this operation to batch update the attributes of existing egress rules in a specified egress rule group, note the following items:
+//
+// - When you modify matching conditions, use AddConditions to add conditions and RemoveConditions to remove conditions.
+//
+// - When you modify the priority (Priority), the priorities of rules in the same effective stage of the same egress rule group must be unique. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+//
+// - This operation is asynchronous. After the system returns a request ID, the modification task continues to run in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:
+//
+//   - If the egress rule group is in the **Configuring*	- state, the rules are being modified.
+//
+//   - If the egress rule group is in the **Available*	- state, the rules are successfully modified.
 //
 // @param request - UpdateEgressProxyRulesAttributeRequest
 //
@@ -3030,7 +3241,21 @@ func (client *Client) UpdateEgressProxyRulesAttributeWithOptions(request *Update
 
 // Summary:
 //
-// 批量更新出口代理规则属性
+// Updates the attributes of egress proxy rules in batches.
+//
+// Description:
+//
+// When you call this operation to batch update the attributes of existing egress rules in a specified egress rule group, note the following items:
+//
+// - When you modify matching conditions, use AddConditions to add conditions and RemoveConditions to remove conditions.
+//
+// - When you modify the priority (Priority), the priorities of rules in the same effective stage of the same egress rule group must be unique. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+//
+// - This operation is asynchronous. After the system returns a request ID, the modification task continues to run in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:
+//
+//   - If the egress rule group is in the **Configuring*	- state, the rules are being modified.
+//
+//   - If the egress rule group is in the **Available*	- state, the rules are successfully modified.
 //
 // @param request - UpdateEgressProxyRulesAttributeRequest
 //
@@ -3045,3 +3270,23 @@ func (client *Client) UpdateEgressProxyRulesAttribute(request *UpdateEgressProxy
 	_result = _body
 	return _result, _err
 }
+
+var _darabonbaProductVersion = func() string {
+	info, ok := _uaDebug.ReadBuildInfo()
+	if !ok {
+		return "u"
+	}
+	pkg := _uaReflect.TypeOf((*Client)(nil)).Elem().PkgPath()
+	for _, dep := range info.Deps {
+		if dep.Path != pkg && dep.Path+"/client" != pkg {
+			continue
+		}
+		if dep.Replace != nil {
+			dep = dep.Replace
+		}
+		if _uaStrings.HasPrefix(dep.Version, "v") {
+			return dep.Version
+		}
+	}
+	return "u"
+}()

@@ -14,6 +14,8 @@ type iGetEgressProxyRuleGroupAttributeRequest interface {
 }
 
 type GetEgressProxyRuleGroupAttributeRequest struct {
+	// The ID of the egress proxy rule group.
+	//
 	// This parameter is required.
 	//
 	// example:

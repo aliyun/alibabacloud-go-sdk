@@ -21,6 +21,8 @@ type iCreateEgressProxyRuleGroupRequest interface {
 	GetEgressProxyRuleGroupName() *string
 	SetEgressProxyRules(v *CreateEgressProxyRuleGroupRequestEgressProxyRules) *CreateEgressProxyRuleGroupRequest
 	GetEgressProxyRules() *CreateEgressProxyRuleGroupRequestEgressProxyRules
+	SetForwardPolicy(v *CreateEgressProxyRuleGroupRequestForwardPolicy) *CreateEgressProxyRuleGroupRequest
+	GetForwardPolicy() *CreateEgressProxyRuleGroupRequestForwardPolicy
 	SetResourceGroupId(v string) *CreateEgressProxyRuleGroupRequest
 	GetResourceGroupId() *string
 	SetTag(v []*CreateEgressProxyRuleGroupRequestTag) *CreateEgressProxyRuleGroupRequest
@@ -30,25 +32,25 @@ type iCreateEgressProxyRuleGroupRequest interface {
 type CreateEgressProxyRuleGroupRequest struct {
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+	// You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter can contain only ASCII characters.
 	//
-	// > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
+	// > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.
 	//
 	// example:
 	//
 	// 5A2CFF0E-5718-45B5-9D4D-70B******
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The description of the egress rule group. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+	// The description of the egress rule group. It must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
 	//
 	// example:
 	//
 	// testEpg
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to perform only a dry run. Valid values:
+	// Specifies whether to perform only a dry run on the request. Valid values:
 	//
-	// - **true**: sends a dry run request and does not create the rule group. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+	// - **true**: The system checks the request without creating the rule group. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.
 	//
-	// - **false*	- (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
+	// - **false*	- (default): The system sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.
 	//
 	// example:
 	//
@@ -60,7 +62,7 @@ type CreateEgressProxyRuleGroupRequest struct {
 	//
 	// eppool-gw80d96a96ca0b00****
 	EgressProxyIpPoolId *string `json:"EgressProxyIpPoolId,omitempty" xml:"EgressProxyIpPoolId,omitempty"`
-	// The name of the egress rule group. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
+	// The name of the egress rule group. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
 	//
 	// This parameter is required.
 	//
@@ -68,8 +70,10 @@ type CreateEgressProxyRuleGroupRequest struct {
 	//
 	// testEpg
 	EgressProxyRuleGroupName *string `json:"EgressProxyRuleGroupName,omitempty" xml:"EgressProxyRuleGroupName,omitempty"`
-	// The list of egress rules grouped by phase (PreDns, PreRequest, and PostResponse).
+	// The list of egress rules grouped by effective phase (PreDns, PreRequest, and PostResponse).
 	EgressProxyRules *CreateEgressProxyRuleGroupRequestEgressProxyRules `json:"EgressProxyRules,omitempty" xml:"EgressProxyRules,omitempty" type:"Struct"`
+	// The forwarding policy.
+	ForwardPolicy *CreateEgressProxyRuleGroupRequestForwardPolicy `json:"ForwardPolicy,omitempty" xml:"ForwardPolicy,omitempty" type:"Struct"`
 	// The ID of the resource group.
 	//
 	// example:
@@ -112,6 +116,10 @@ func (s *CreateEgressProxyRuleGroupRequest) GetEgressProxyRules() *CreateEgressP
 	return s.EgressProxyRules
 }
 
+func (s *CreateEgressProxyRuleGroupRequest) GetForwardPolicy() *CreateEgressProxyRuleGroupRequestForwardPolicy {
+	return s.ForwardPolicy
+}
+
 func (s *CreateEgressProxyRuleGroupRequest) GetResourceGroupId() *string {
 	return s.ResourceGroupId
 }
@@ -150,6 +158,11 @@ func (s *CreateEgressProxyRuleGroupRequest) SetEgressProxyRules(v *CreateEgressP
 	return s
 }
 
+func (s *CreateEgressProxyRuleGroupRequest) SetForwardPolicy(v *CreateEgressProxyRuleGroupRequestForwardPolicy) *CreateEgressProxyRuleGroupRequest {
+	s.ForwardPolicy = v
+	return s
+}
+
 func (s *CreateEgressProxyRuleGroupRequest) SetResourceGroupId(v string) *CreateEgressProxyRuleGroupRequest {
 	s.ResourceGroupId = &v
 	return s
@@ -166,6 +179,11 @@ func (s *CreateEgressProxyRuleGroupRequest) Validate() error {
 			return err
 		}
 	}
+	if s.ForwardPolicy != nil {
+		if err := s.ForwardPolicy.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Tag != nil {
 		for _, item := range s.Tag {
 			if item != nil {
@@ -179,11 +197,11 @@ func (s *CreateEgressProxyRuleGroupRequest) Validate() error {
 }
 
 type CreateEgressProxyRuleGroupRequestEgressProxyRules struct {
-	// The list of rules in the PostResponse phase (after the response is returned).
+	// The list of rules for the PostResponse phase (after the response is returned).
 	PostResponse []*CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponse `json:"PostResponse,omitempty" xml:"PostResponse,omitempty" type:"Repeated"`
-	// The list of rules for the Pre-DNS stage (before DNS resolution).
+	// The list of rules for the PreDns phase (before DNS resolution).
 	PreDns []*CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDns `json:"PreDns,omitempty" xml:"PreDns,omitempty" type:"Repeated"`
-	// The list of rules in the PreRequest stage, which is executed before the request is forwarded.
+	// The list of rules for the PreRequest stage (before request forwarding).
 	PreRequest []*CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequest `json:"PreRequest,omitempty" xml:"PreRequest,omitempty" type:"Repeated"`
 }
 
@@ -256,9 +274,9 @@ func (s *CreateEgressProxyRuleGroupRequestEgressProxyRules) Validate() error {
 type CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponse struct {
 	// The action to perform on the matched traffic after the rule is hit. Valid values:
 	//
-	// - **Allow**: allows the traffic that matches the rule.
+	// - **Allow**: Allows the traffic that matches the rule.
 	//
-	// - **Deny**: denies the traffic that matches the rule.
+	// - **Deny**: Blocks the traffic that matches the rule.
 	//
 	// This parameter is required.
 	//
@@ -266,17 +284,17 @@ type CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponse struct {
 	//
 	// Allow
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.
+	// The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator cannot be duplicated within the same rule.
 	//
 	// This parameter is required.
 	Conditions []*CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponseConditions `json:"Conditions,omitempty" xml:"Conditions,omitempty" type:"Repeated"`
-	// The description of the egress rule. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+	// The description of the egress rule. The value must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
 	//
 	// example:
 	//
 	// testEpg
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the egress rule. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
+	// The name of the egress rule. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
 	//
 	// This parameter is required.
 	//
@@ -284,7 +302,7 @@ type CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponse struct {
 	//
 	// testEpg
 	EgressProxyRuleName *string `json:"EgressProxyRuleName,omitempty" xml:"EgressProxyRuleName,omitempty"`
-	// The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. The priority must be unique within the same phase of a rule group.
+	// The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules cannot be duplicated.
 	//
 	// This parameter is required.
 	//
@@ -361,23 +379,23 @@ func (s *CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponse) Validate
 }
 
 type CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponseConditions struct {
-	// The key of the matching condition. The value must match the phase of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:
+	// The key of the matching condition. The value must match the effective phase of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:
 	//
-	// - **request:SourceIp**: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
+	// - **request:SourceIp**: The source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
 	//
-	// - **request:DestinationDomain**: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
+	// - **request:DestinationDomain**: The destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
 	//
-	// - **request:Http:Uri**: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+	// - **request:Http:Uri**: The URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
 	//
-	// - **request:Http:Method**: the HTTP request method. Used with string operators. Supported in the PreRequest phase.
+	// - **request:Http:Method**: The HTTP request method. Used with string operators. Supported in the PreRequest phase.
 	//
-	// - **request:Http:UserAgent**: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+	// - **request:Http:UserAgent**: The User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
 	//
-	// - **request:Http:ContentType**: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+	// - **request:Http:ContentType**: The Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
 	//
-	// - **request:Http:Header**: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.
+	// - **request:Http:Header**: The HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.
 	//
-	// - **request:Protocol**: the request protocol. Used with string operators. Supported in the PreRequest phase.
+	// - **request:Protocol**: The request protocol. Used with string operators. Supported in the PreRequest phase.
 	//
 	// This parameter is required.
 	//
@@ -387,41 +405,41 @@ type CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponseConditions str
 	ConditionKey *string `json:"ConditionKey,omitempty" xml:"ConditionKey,omitempty"`
 	// The operator of the matching condition. It must be used with a condition key (ConditionKey). Valid values:
 	//
-	// - **StringEquals**: exact string match.
+	// - **StringEquals**: The string exactly matches.
 	//
-	// - **StringNotEquals**: string inequality.
+	// - **StringNotEquals**: The string does not match.
 	//
-	// - **StringEqualsIgnoreCase**: case-insensitive exact string match.
+	// - **StringEqualsIgnoreCase**: The string exactly matches regardless of case.
 	//
-	// - **StringNotEqualsIgnoreCase**: case-insensitive string inequality.
+	// - **StringNotEqualsIgnoreCase**: The string does not match regardless of case.
 	//
-	// - **StringPrefixMatch**: string prefix match.
+	// - **StringPrefixMatch**: The string prefix matches.
 	//
-	// - **StringPrefixMatchIgnoreCase**: case-insensitive string prefix match.
+	// - **StringPrefixMatchIgnoreCase**: The string prefix matches regardless of case.
 	//
-	// - **StringPrefixNotMatch**: string prefix mismatch.
+	// - **StringPrefixNotMatch**: The string prefix does not match.
 	//
-	// - **StringPrefixNotMatchIgnoreCase**: case-insensitive string prefix mismatch.
+	// - **StringPrefixNotMatchIgnoreCase**: The string prefix does not match regardless of case.
 	//
-	// - **StringSuffixMatch**: string suffix match.
+	// - **StringSuffixMatch**: The string suffix matches.
 	//
-	// - **StringSuffixMatchIgnoreCase**: case-insensitive string suffix match.
+	// - **StringSuffixMatchIgnoreCase**: The string suffix matches regardless of case.
 	//
-	// - **StringSuffixNotMatch**: string suffix mismatch.
+	// - **StringSuffixNotMatch**: The string suffix does not match.
 	//
-	// - **StringSuffixNotMatchIgnoreCase**: case-insensitive string suffix mismatch.
+	// - **StringSuffixNotMatchIgnoreCase**: The string suffix does not match regardless of case.
 	//
-	// - **StringRegexMatch**: string regular expression match.
+	// - **StringRegexMatch**: The string matches the regular expression.
 	//
-	// - **StringRegexNotMatch**: string regular expression mismatch.
+	// - **StringRegexNotMatch**: The string does not match the regular expression.
 	//
-	// - **StringWildcardMatch**: string wildcard match.
+	// - **StringWildcardMatch**: The string matches the wildcard.
 	//
-	// - **StringWildcardMatchIgnoreCase**: case-insensitive string wildcard match.
+	// - **StringWildcardMatchIgnoreCase**: The string matches the wildcard regardless of case.
 	//
-	// - **StringWildcardNotMatch**: string wildcard mismatch.
+	// - **StringWildcardNotMatch**: The string does not match the wildcard.
 	//
-	// - **StringWildcardNotMatchIgnoreCase**: case-insensitive string wildcard mismatch.
+	// - **StringWildcardNotMatchIgnoreCase**: The string does not match the wildcard regardless of case.
 	//
 	// - **IpAddress**: The source IP address belongs to the specified IP address or CIDR block.
 	//
@@ -481,9 +499,9 @@ func (s *CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponseConditions
 type CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDns struct {
 	// The action to perform on the matched traffic after the rule is hit. Valid values:
 	//
-	// - **Allow**: allows the traffic that matches the rule.
+	// - **Allow**: Allows the traffic that matches the rule.
 	//
-	// - **Deny**: denies the traffic that matches the rule.
+	// - **Deny**: Blocks the traffic that matches the rule.
 	//
 	// This parameter is required.
 	//
@@ -491,7 +509,7 @@ type CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDns struct {
 	//
 	// Allow
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.
+	// The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator cannot be duplicated within the same rule.
 	//
 	// This parameter is required.
 	Conditions []*CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDnsConditions `json:"Conditions,omitempty" xml:"Conditions,omitempty" type:"Repeated"`
@@ -501,7 +519,7 @@ type CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDns struct {
 	//
 	// testEpg
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the egress rule. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
+	// The name of the egress rule. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
 	//
 	// This parameter is required.
 	//
@@ -509,7 +527,7 @@ type CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDns struct {
 	//
 	// testEpg
 	EgressProxyRuleName *string `json:"EgressProxyRuleName,omitempty" xml:"EgressProxyRuleName,omitempty"`
-	// The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. The priority must be unique within the same phase of a rule group.
+	// The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules cannot be duplicated.
 	//
 	// This parameter is required.
 	//
@@ -586,23 +604,23 @@ func (s *CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDns) Validate() err
 }
 
 type CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDnsConditions struct {
-	// The key of the matching condition. The value must match the phase of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:
+	// The key of the matching condition. The value must match the effective phase of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:
 	//
-	// - **request:SourceIp**: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
+	// - **request:SourceIp**: The source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
 	//
-	// - **request:DestinationDomain**: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
+	// - **request:DestinationDomain**: The destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
 	//
-	// - **request:Http:Uri**: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+	// - **request:Http:Uri**: The URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
 	//
-	// - **request:Http:Method**: the HTTP request method. Used with string operators. Supported in the PreRequest phase.
+	// - **request:Http:Method**: The HTTP request method. Used with string operators. Supported in the PreRequest phase.
 	//
-	// - **request:Http:UserAgent**: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+	// - **request:Http:UserAgent**: The User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
 	//
-	// - **request:Http:ContentType**: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+	// - **request:Http:ContentType**: The Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
 	//
-	// - **request:Http:Header**: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.
+	// - **request:Http:Header**: The HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.
 	//
-	// - **request:Protocol**: the request protocol. Used with string operators. Supported in the PreRequest phase.
+	// - **request:Protocol**: The request protocol. Used with string operators. Supported in the PreRequest phase.
 	//
 	// This parameter is required.
 	//
@@ -612,41 +630,41 @@ type CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDnsConditions struct {
 	ConditionKey *string `json:"ConditionKey,omitempty" xml:"ConditionKey,omitempty"`
 	// The operator of the matching condition. It must be used with a condition key (ConditionKey). Valid values:
 	//
-	// - **StringEquals**: exact string match.
+	// - **StringEquals**: The string exactly matches.
 	//
-	// - **StringNotEquals**: string inequality.
+	// - **StringNotEquals**: The string does not match.
 	//
-	// - **StringEqualsIgnoreCase**: case-insensitive exact string match.
+	// - **StringEqualsIgnoreCase**: The string exactly matches regardless of case.
 	//
-	// - **StringNotEqualsIgnoreCase**: case-insensitive string inequality.
+	// - **StringNotEqualsIgnoreCase**: The string does not match regardless of case.
 	//
-	// - **StringPrefixMatch**: string prefix match.
+	// - **StringPrefixMatch**: The string prefix matches.
 	//
-	// - **StringPrefixMatchIgnoreCase**: case-insensitive string prefix match.
+	// - **StringPrefixMatchIgnoreCase**: The string prefix matches regardless of case.
 	//
-	// - **StringPrefixNotMatch**: string prefix mismatch.
+	// - **StringPrefixNotMatch**: The string prefix does not match.
 	//
-	// - **StringPrefixNotMatchIgnoreCase**: case-insensitive string prefix mismatch.
+	// - **StringPrefixNotMatchIgnoreCase**: The string prefix does not match regardless of case.
 	//
-	// - **StringSuffixMatch**: string suffix match.
+	// - **StringSuffixMatch**: The string suffix matches.
 	//
-	// - **StringSuffixMatchIgnoreCase**: case-insensitive string suffix match.
+	// - **StringSuffixMatchIgnoreCase**: The string suffix matches regardless of case.
 	//
-	// - **StringSuffixNotMatch**: string suffix mismatch.
+	// - **StringSuffixNotMatch**: The string suffix does not match.
 	//
-	// - **StringSuffixNotMatchIgnoreCase**: case-insensitive string suffix mismatch.
+	// - **StringSuffixNotMatchIgnoreCase**: The string suffix does not match regardless of case.
 	//
-	// - **StringRegexMatch**: string regular expression match.
+	// - **StringRegexMatch**: The string matches the regular expression.
 	//
-	// - **StringRegexNotMatch**: string regular expression mismatch.
+	// - **StringRegexNotMatch**: The string does not match the regular expression.
 	//
-	// - **StringWildcardMatch**: string wildcard match.
+	// - **StringWildcardMatch**: The string matches the wildcard.
 	//
-	// - **StringWildcardMatchIgnoreCase**: case-insensitive string wildcard match.
+	// - **StringWildcardMatchIgnoreCase**: The string matches the wildcard regardless of case.
 	//
-	// - **StringWildcardNotMatch**: string wildcard mismatch.
+	// - **StringWildcardNotMatch**: The string does not match the wildcard.
 	//
-	// - **StringWildcardNotMatchIgnoreCase**: case-insensitive string wildcard mismatch.
+	// - **StringWildcardNotMatchIgnoreCase**: The string does not match the wildcard regardless of case.
 	//
 	// - **IpAddress**: The source IP address belongs to the specified IP address or CIDR block.
 	//
@@ -706,9 +724,9 @@ func (s *CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDnsConditions) Vali
 type CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequest struct {
 	// The action to perform on the matched traffic after the rule is hit. Valid values:
 	//
-	// - **Allow**: allows the traffic that matches the rule.
+	// - **Allow**: Allows the traffic that matches the rule.
 	//
-	// - **Deny**: denies the traffic that matches the rule.
+	// - **Deny**: Blocks the traffic that matches the rule.
 	//
 	// This parameter is required.
 	//
@@ -716,7 +734,7 @@ type CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequest struct {
 	//
 	// Allow
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.
+	// The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator cannot be duplicated within the same rule.
 	//
 	// This parameter is required.
 	Conditions []*CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequestConditions `json:"Conditions,omitempty" xml:"Conditions,omitempty" type:"Repeated"`
@@ -726,7 +744,7 @@ type CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequest struct {
 	//
 	// testEpg
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the egress rule. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
+	// The name of the egress rule. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
 	//
 	// This parameter is required.
 	//
@@ -734,7 +752,7 @@ type CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequest struct {
 	//
 	// testEpg
 	EgressProxyRuleName *string `json:"EgressProxyRuleName,omitempty" xml:"EgressProxyRuleName,omitempty"`
-	// The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. The priority must be unique within the same phase of a rule group.
+	// The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules cannot be duplicated.
 	//
 	// This parameter is required.
 	//
@@ -811,23 +829,23 @@ func (s *CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequest) Validate()
 }
 
 type CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequestConditions struct {
-	// The key of the matching condition. The value must match the phase of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:
+	// The key of the matching condition. The value must match the effective phase of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:
 	//
-	// - **request:SourceIp**: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
+	// - **request:SourceIp**: The source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
 	//
-	// - **request:DestinationDomain**: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
+	// - **request:DestinationDomain**: The destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
 	//
-	// - **request:Http:Uri**: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+	// - **request:Http:Uri**: The URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
 	//
-	// - **request:Http:Method**: the HTTP request method. Used with string operators. Supported in the PreRequest phase.
+	// - **request:Http:Method**: The HTTP request method. Used with string operators. Supported in the PreRequest phase.
 	//
-	// - **request:Http:UserAgent**: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+	// - **request:Http:UserAgent**: The User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
 	//
-	// - **request:Http:ContentType**: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+	// - **request:Http:ContentType**: The Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
 	//
-	// - **request:Http:Header**: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.
+	// - **request:Http:Header**: The HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.
 	//
-	// - **request:Protocol**: the request protocol. Used with string operators. Supported in the PreRequest phase.
+	// - **request:Protocol**: The request protocol. Used with string operators. Supported in the PreRequest phase.
 	//
 	// This parameter is required.
 	//
@@ -837,41 +855,41 @@ type CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequestConditions struc
 	ConditionKey *string `json:"ConditionKey,omitempty" xml:"ConditionKey,omitempty"`
 	// The operator of the matching condition. It must be used with a condition key (ConditionKey). Valid values:
 	//
-	// - **StringEquals**: exact string match.
+	// - **StringEquals**: The string exactly matches.
 	//
-	// - **StringNotEquals**: string inequality.
+	// - **StringNotEquals**: The string does not match.
 	//
-	// - **StringEqualsIgnoreCase**: case-insensitive exact string match.
+	// - **StringEqualsIgnoreCase**: The string exactly matches regardless of case.
 	//
-	// - **StringNotEqualsIgnoreCase**: case-insensitive string inequality.
+	// - **StringNotEqualsIgnoreCase**: The string does not match regardless of case.
 	//
-	// - **StringPrefixMatch**: string prefix match.
+	// - **StringPrefixMatch**: The string prefix matches.
 	//
-	// - **StringPrefixMatchIgnoreCase**: case-insensitive string prefix match.
+	// - **StringPrefixMatchIgnoreCase**: The string prefix matches regardless of case.
 	//
-	// - **StringPrefixNotMatch**: string prefix mismatch.
+	// - **StringPrefixNotMatch**: The string prefix does not match.
 	//
-	// - **StringPrefixNotMatchIgnoreCase**: case-insensitive string prefix mismatch.
+	// - **StringPrefixNotMatchIgnoreCase**: The string prefix does not match regardless of case.
 	//
-	// - **StringSuffixMatch**: string suffix match.
+	// - **StringSuffixMatch**: The string suffix matches.
 	//
-	// - **StringSuffixMatchIgnoreCase**: case-insensitive string suffix match.
+	// - **StringSuffixMatchIgnoreCase**: The string suffix matches regardless of case.
 	//
-	// - **StringSuffixNotMatch**: string suffix mismatch.
+	// - **StringSuffixNotMatch**: The string suffix does not match.
 	//
-	// - **StringSuffixNotMatchIgnoreCase**: case-insensitive string suffix mismatch.
+	// - **StringSuffixNotMatchIgnoreCase**: The string suffix does not match regardless of case.
 	//
-	// - **StringRegexMatch**: string regular expression match.
+	// - **StringRegexMatch**: The string matches the regular expression.
 	//
-	// - **StringRegexNotMatch**: string regular expression mismatch.
+	// - **StringRegexNotMatch**: The string does not match the regular expression.
 	//
-	// - **StringWildcardMatch**: string wildcard match.
+	// - **StringWildcardMatch**: The string matches the wildcard.
 	//
-	// - **StringWildcardMatchIgnoreCase**: case-insensitive string wildcard match.
+	// - **StringWildcardMatchIgnoreCase**: The string matches the wildcard regardless of case.
 	//
-	// - **StringWildcardNotMatch**: string wildcard mismatch.
+	// - **StringWildcardNotMatch**: The string does not match the wildcard.
 	//
-	// - **StringWildcardNotMatchIgnoreCase**: case-insensitive string wildcard mismatch.
+	// - **StringWildcardNotMatchIgnoreCase**: The string does not match the wildcard regardless of case.
 	//
 	// - **IpAddress**: The source IP address belongs to the specified IP address or CIDR block.
 	//
@@ -925,6 +943,86 @@ func (s *CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequestConditions) 
 }
 
 func (s *CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequestConditions) Validate() error {
+	return dara.Validate(s)
+}
+
+type CreateEgressProxyRuleGroupRequestForwardPolicy struct {
+	// Required when ForwardPolicy is specified. Direct indicates direct forwarding, and UpstreamProxy indicates forwarding through an upstream proxy.
+	//
+	// example:
+	//
+	// Direct
+	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	// The list of associated upstream proxies. This parameter is required when Mode is set to UpstreamProxy and must not be specified when Mode is set to Direct.
+	UpstreamProxies []*CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies `json:"UpstreamProxies,omitempty" xml:"UpstreamProxies,omitempty" type:"Repeated"`
+}
+
+func (s CreateEgressProxyRuleGroupRequestForwardPolicy) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateEgressProxyRuleGroupRequestForwardPolicy) GoString() string {
+	return s.String()
+}
+
+func (s *CreateEgressProxyRuleGroupRequestForwardPolicy) GetMode() *string {
+	return s.Mode
+}
+
+func (s *CreateEgressProxyRuleGroupRequestForwardPolicy) GetUpstreamProxies() []*CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies {
+	return s.UpstreamProxies
+}
+
+func (s *CreateEgressProxyRuleGroupRequestForwardPolicy) SetMode(v string) *CreateEgressProxyRuleGroupRequestForwardPolicy {
+	s.Mode = &v
+	return s
+}
+
+func (s *CreateEgressProxyRuleGroupRequestForwardPolicy) SetUpstreamProxies(v []*CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies) *CreateEgressProxyRuleGroupRequestForwardPolicy {
+	s.UpstreamProxies = v
+	return s
+}
+
+func (s *CreateEgressProxyRuleGroupRequestForwardPolicy) Validate() error {
+	if s.UpstreamProxies != nil {
+		for _, item := range s.UpstreamProxies {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies struct {
+	// The ID of the upstream proxy. When UpstreamProxies is specified, this ID must be provided for each list item.
+	//
+	// example:
+	//
+	// epus-bp1ab2cd3ef4gh****
+	EgressProxyUpstreamId *string `json:"EgressProxyUpstreamId,omitempty" xml:"EgressProxyUpstreamId,omitempty"`
+}
+
+func (s CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies) GoString() string {
+	return s.String()
+}
+
+func (s *CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies) GetEgressProxyUpstreamId() *string {
+	return s.EgressProxyUpstreamId
+}
+
+func (s *CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies) SetEgressProxyUpstreamId(v string) *CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies {
+	s.EgressProxyUpstreamId = &v
+	return s
+}
+
+func (s *CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies) Validate() error {
 	return dara.Validate(s)
 }
 

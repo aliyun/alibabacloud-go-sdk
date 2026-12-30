@@ -22,19 +22,32 @@ type iListEgressProxyGatewaysResponseBody interface {
 }
 
 type ListEgressProxyGatewaysResponseBody struct {
+	// The list of egress proxy gateway instances.
 	EgressProxyGateways []*ListEgressProxyGatewaysResponseBodyEgressProxyGateways `json:"EgressProxyGateways,omitempty" xml:"EgressProxyGateways,omitempty" type:"Repeated"`
+	// The maximum number of entries returned for this request.
+	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The token used to retrieve the next page of results. Valid values:
+	//
+	// - If NextToken is empty, no subsequent query is required.
+	//
+	// - If NextToken is returned, the value indicates the token used to start the next query.
+	//
 	// example:
 	//
 	// FFmyTO70tTpLG6I4FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 01A05AB6-3B8A-561C-8CC6-D061498BDEBC
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of egress proxy gateway instances that meet the query conditions.
+	//
 	// example:
 	//
 	// 4
@@ -108,39 +121,66 @@ func (s *ListEgressProxyGatewaysResponseBody) Validate() error {
 }
 
 type ListEgressProxyGatewaysResponseBodyEgressProxyGateways struct {
+	// The time when the egress proxy gateway instance was created. The time is displayed in UTC in the `YYYY-MM-DDThh:mm:ssZ` format.
+	//
 	// example:
 	//
 	// 2022-07-02T02:49:05Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The ID of the default egress IP pool for the egress proxy gateway instance. Traffic that does not match any egress rules uses the default egress IP pool.
+	//
 	// example:
 	//
 	// eppool-gw80d96a96ca0b00****
 	DefaultEgressProxyIpPoolId *string `json:"DefaultEgressProxyIpPoolId,omitempty" xml:"DefaultEgressProxyIpPoolId,omitempty"`
+	// The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
+	//
 	// example:
 	//
-	// created by epg
+	// testEpg
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The ID of the egress proxy configuration associated with the egress proxy gateway instance.
+	//
 	// example:
 	//
 	// epc-uf609a6a8fdf9f4****
 	EgressProxyConfigurationId *string `json:"EgressProxyConfigurationId,omitempty" xml:"EgressProxyConfigurationId,omitempty"`
+	// The ID of the egress proxy gateway instance.
+	//
 	// example:
 	//
 	// epg-gw80bb6a94f835db****
 	EgressProxyGatewayId *string `json:"EgressProxyGatewayId,omitempty" xml:"EgressProxyGatewayId,omitempty"`
+	// The name of the egress proxy gateway instance. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain Chinese characters, letters, digits, periods (.), underscores (_), and hyphens (-).
+	//
 	// example:
 	//
 	// testEpg
 	EgressProxyGatewayName *string `json:"EgressProxyGatewayName,omitempty" xml:"EgressProxyGatewayName,omitempty"`
+	// The ID of the resource group.
+	//
 	// example:
 	//
 	// rg-acfmypqurk****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The status of the egress proxy gateway instance. Valid values:
+	//
+	// - **Provisioning**: The instance is being created.
+	//
+	// - **Active**: The instance is running.
+	//
+	// - **Configuring**: The instance is being reconfigured.
+	//
+	// - **Inactive**: The instance is stopped.
+	//
 	// example:
 	//
-	// Provisioning
-	Status *string                                                       `json:"Status,omitempty" xml:"Status,omitempty"`
-	Tags   []*ListEgressProxyGatewaysResponseBodyEgressProxyGatewaysTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	// Active
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The list of tags.
+	Tags []*ListEgressProxyGatewaysResponseBodyEgressProxyGatewaysTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	// The ID of the VPC to which the egress proxy gateway instance belongs.
+	//
 	// example:
 	//
 	// vpc-m5e03az9xwn6siqft****
@@ -259,13 +299,17 @@ func (s *ListEgressProxyGatewaysResponseBodyEgressProxyGateways) Validate() erro
 }
 
 type ListEgressProxyGatewaysResponseBodyEgressProxyGatewaysTags struct {
+	// The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	//
 	// example:
 	//
-	// epg
+	// testKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value. The value can be up to 256 characters in length and cannot contain `http://` or `https://`.
+	//
 	// example:
 	//
-	// test
+	// testValue
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

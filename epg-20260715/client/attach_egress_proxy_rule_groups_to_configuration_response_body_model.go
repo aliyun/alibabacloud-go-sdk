@@ -14,7 +14,7 @@ type iAttachEgressProxyRuleGroupsToConfigurationResponseBody interface {
 }
 
 type AttachEgressProxyRuleGroupsToConfigurationResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

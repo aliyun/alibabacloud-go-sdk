@@ -16,7 +16,7 @@ type iCreateEgressProxyRulesResponseBody interface {
 }
 
 type CreateEgressProxyRulesResponseBody struct {
-	// The list of egress rules grouped by effective phase (PreDns, PreRequest, or PostResponse).
+	// The list of egress rules grouped by effective phase (PreDns, PreRequest, and PostResponse).
 	EgressProxyRules *CreateEgressProxyRulesResponseBodyEgressProxyRules `json:"EgressProxyRules,omitempty" xml:"EgressProxyRules,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -64,9 +64,9 @@ func (s *CreateEgressProxyRulesResponseBody) Validate() error {
 type CreateEgressProxyRulesResponseBodyEgressProxyRules struct {
 	// The list of rules in the PostResponse phase (after the response is returned).
 	PostResponse []*CreateEgressProxyRulesResponseBodyEgressProxyRulesPostResponse `json:"PostResponse,omitempty" xml:"PostResponse,omitempty" type:"Repeated"`
-	// The list of rules for the pre-DNS stage (before DNS resolution).
+	// The list of rules for the PreDns phase (before DNS resolution).
 	PreDns []*CreateEgressProxyRulesResponseBodyEgressProxyRulesPreDns `json:"PreDns,omitempty" xml:"PreDns,omitempty" type:"Repeated"`
-	// The list of rules in the PreRequest stage (before request forwarding).
+	// The list of rules for the PreRequest stage (before request forwarding).
 	PreRequest []*CreateEgressProxyRulesResponseBodyEgressProxyRulesPreRequest `json:"PreRequest,omitempty" xml:"PreRequest,omitempty" type:"Repeated"`
 }
 
@@ -143,7 +143,7 @@ type CreateEgressProxyRulesResponseBodyEgressProxyRulesPostResponse struct {
 	//
 	// epr-gw80bb6a91dbb775****
 	EgressProxyRuleId *string `json:"EgressProxyRuleId,omitempty" xml:"EgressProxyRuleId,omitempty"`
-	// The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+	// The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.
 	//
 	// example:
 	//
@@ -188,7 +188,7 @@ type CreateEgressProxyRulesResponseBodyEgressProxyRulesPreDns struct {
 	//
 	// epr-gw80bb6a91dbb775****
 	EgressProxyRuleId *string `json:"EgressProxyRuleId,omitempty" xml:"EgressProxyRuleId,omitempty"`
-	// The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+	// The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.
 	//
 	// example:
 	//
@@ -233,7 +233,7 @@ type CreateEgressProxyRulesResponseBodyEgressProxyRulesPreRequest struct {
 	//
 	// epr-gw80bb6a91dbb775****
 	EgressProxyRuleId *string `json:"EgressProxyRuleId,omitempty" xml:"EgressProxyRuleId,omitempty"`
-	// The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+	// The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.
 	//
 	// example:
 	//

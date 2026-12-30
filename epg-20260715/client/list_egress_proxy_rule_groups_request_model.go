@@ -28,29 +28,56 @@ type iListEgressProxyRuleGroupsRequest interface {
 }
 
 type ListEgressProxyRuleGroupsRequest struct {
-	EgressProxyRuleGroupIds   []*string `json:"EgressProxyRuleGroupIds,omitempty" xml:"EgressProxyRuleGroupIds,omitempty" type:"Repeated"`
+	// The list of egress proxy rule group IDs.
+	EgressProxyRuleGroupIds []*string `json:"EgressProxyRuleGroupIds,omitempty" xml:"EgressProxyRuleGroupIds,omitempty" type:"Repeated"`
+	// The list of egress proxy rule group names.
 	EgressProxyRuleGroupNames []*string `json:"EgressProxyRuleGroupNames,omitempty" xml:"EgressProxyRuleGroupNames,omitempty" type:"Repeated"`
+	// The maximum number of entries per page. Valid values: 0 to 1000. Default value: 20.
+	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The token for the next query. Valid values:
+	//
+	// - Leave this parameter empty for the first query or when no next query is required.
+	//
+	// - If a next query is required, set the value to the NextToken value returned by the previous API call.
+	//
 	// example:
 	//
 	// FFmyTO70tTpLG6I3FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The ID of the resource group.
+	//
 	// example:
 	//
 	// rg-acfmwk2r5tq****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The number of entries to skip. The value must be greater than or equal to 0. Default value: 0.
+	//
 	// example:
 	//
 	// 0
 	Skip *int32 `json:"Skip,omitempty" xml:"Skip,omitempty"`
+	// Filters the results by the status of the egress proxy rule group. Valid values:
+	//
+	// - **Provisioning**: being created
+	//
+	// - **Available**: available
+	//
+	// - **Configuring**: being modified
+	//
+	// - **Attaching**: being associated
+	//
+	// - **Detaching**: being disassociated
+	//
 	// example:
 	//
 	// Available
-	Status *string                                `json:"Status,omitempty" xml:"Status,omitempty"`
-	Tag    []*ListEgressProxyRuleGroupsRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The list of tags used to filter the results.
+	Tag []*ListEgressProxyRuleGroupsRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
 func (s ListEgressProxyRuleGroupsRequest) String() string {
@@ -147,13 +174,17 @@ func (s *ListEgressProxyRuleGroupsRequest) Validate() error {
 }
 
 type ListEgressProxyRuleGroupsRequestTag struct {
+	// The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	//
 	// example:
 	//
-	// epg
+	// testKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value. The value can be up to 256 characters in length and cannot contain `http://` or `https://`.
+	//
 	// example:
 	//
-	// test
+	// testValue
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

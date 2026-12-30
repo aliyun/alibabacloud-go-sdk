@@ -14,6 +14,8 @@ type iAddIpAddressesToEgressProxyIpPoolResponseBody interface {
 }
 
 type AddIpAddressesToEgressProxyIpPoolResponseBody struct {
+	// The request ID.
+	//
 	// example:
 	//
 	// C79118A9-CA6D-5359-B53E-111BE8A03DCF

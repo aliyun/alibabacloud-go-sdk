@@ -22,19 +22,32 @@ type iListEgressProxyIpPoolsResponseBody interface {
 }
 
 type ListEgressProxyIpPoolsResponseBody struct {
+	// The list of egress proxy IP pools.
 	EgressProxyIpPools []*ListEgressProxyIpPoolsResponseBodyEgressProxyIpPools `json:"EgressProxyIpPools,omitempty" xml:"EgressProxyIpPools,omitempty" type:"Repeated"`
+	// The maximum number of entries returned per page in the current query.
+	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The token for the next query. Valid values:
+	//
+	// - If NextToken is empty, no next query is required.
+	//
+	// - If NextToken has a value, the value is the token for the next query.
+	//
 	// example:
 	//
-	// FFydY8mmse+9oiDWdR7XiKw/GLUmEZbYNsGL0evBky1i+FT5KS4q2RSGRQDNmuSWlq6KV1PiloZen3lB3ZXwB0vA==
+	// caeba0bbb2be03f8****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// C79118A9-CA6D-5359-B53E-111BE8A03DCF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of egress proxy IP pools that meet the conditions.
+	//
 	// example:
 	//
 	// 3
@@ -108,47 +121,88 @@ func (s *ListEgressProxyIpPoolsResponseBody) Validate() error {
 }
 
 type ListEgressProxyIpPoolsResponseBodyEgressProxyIpPools struct {
+	// The address type of the egress proxy IP pool. Valid values:
+	//
+	// - **Intranet**: Private network address. Only private network IPv4 addresses (PrivateIpv4Address) in a vSwitch can be added.
+	//
+	// - **Internet**: Public IP address. Only elastic IP addresses (EipAllocationId) can be added.
+	//
 	// example:
 	//
 	// Intranet
 	AddressType *string `json:"AddressType,omitempty" xml:"AddressType,omitempty"`
+	// The time when the egress proxy IP pool was created. The time is displayed in UTC in the `YYYY-MM-DDThh:mm:ssZ` format.
+	//
 	// example:
 	//
-	// 2026-03-11T11:18:35
+	// 2022-07-02T02:49:05Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The description of the egress proxy IP pool. The description must be 2 to 256 characters in length and can contain letters and Chinese characters. It can also contain digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
+	//
 	// example:
 	//
-	// {\\"Type\\": \\"text\\", \\"Value\\": \\"Ensures that assets are protected by Cloud Firewall. Requirement: Enable the Internet Firewall feature.\\"}
+	// testEpg
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The ID of the egress proxy gateway to which the egress proxy IP pool belongs.
+	//
 	// example:
 	//
 	// epg-gw80bb6a94f835db****
 	EgressProxyGatewayId *string `json:"EgressProxyGatewayId,omitempty" xml:"EgressProxyGatewayId,omitempty"`
+	// The ID of the egress proxy IP pool.
+	//
 	// example:
 	//
 	// eppool-gw80d96a96ca0b00****
 	EgressProxyIpPoolId *string `json:"EgressProxyIpPoolId,omitempty" xml:"EgressProxyIpPoolId,omitempty"`
+	// The name of the egress proxy IP pool. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
+	//
 	// example:
 	//
 	// testEpg
 	EgressProxyIpPoolName *string `json:"EgressProxyIpPoolName,omitempty" xml:"EgressProxyIpPoolName,omitempty"`
+	// The hash factor used for consistent hashing scheduling. This parameter is returned only when the Scheduler parameter is set to ConsistentHash. Valid values:
+	//
+	// - **SourceIP**: Source IP address.
+	//
+	// - **FiveTuple**: 5-tuple.
+	//
+	// - **HttpHeader**: HTTP request header.
+	//
 	// example:
 	//
 	// SourceIP
 	HashFactor *string `json:"HashFactor,omitempty" xml:"HashFactor,omitempty"`
+	// The name of the custom hash request header. This parameter is returned only when the HashFactor parameter is set to HttpHeader.
+	//
 	// example:
 	//
 	// X-Forwarded-For
 	HashHeaderName *string `json:"HashHeaderName,omitempty" xml:"HashHeaderName,omitempty"`
+	// The scheduling algorithm for egress IP addresses, which determines how an egress IP address is selected from the IP pool. Valid values:
+	//
+	// - **Random**: Random scheduling.
+	//
+	// - **ConsistentHash**: Consistent hashing. If this value is used, the HashFactor parameter is also returned.
+	//
 	// example:
 	//
 	// Random
 	Scheduler *string `json:"Scheduler,omitempty" xml:"Scheduler,omitempty"`
+	// The status of the egress proxy IP pool. Valid values:
+	//
+	// - **Provisioning**: The IP pool is being created.
+	//
+	// - **Available**: The IP pool is available.
+	//
+	// - **Configuring**: The IP pool is being modified.
+	//
 	// example:
 	//
-	// Active
-	Status *string                                                     `json:"Status,omitempty" xml:"Status,omitempty"`
-	Tags   []*ListEgressProxyIpPoolsResponseBodyEgressProxyIpPoolsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	// Available
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The list of tags.
+	Tags []*ListEgressProxyIpPoolsResponseBodyEgressProxyIpPoolsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 
 func (s ListEgressProxyIpPoolsResponseBodyEgressProxyIpPools) String() string {
@@ -272,13 +326,17 @@ func (s *ListEgressProxyIpPoolsResponseBodyEgressProxyIpPools) Validate() error 
 }
 
 type ListEgressProxyIpPoolsResponseBodyEgressProxyIpPoolsTags struct {
+	// The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	//
 	// example:
 	//
-	// Physical_QPS,Thread_Detail,Logic_RT,Physical_RT,Slow_RequestCount
+	// testKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value. The value can be up to 256 characters in length, and cannot contain `http://` or `https://`.
+	//
 	// example:
 	//
-	// 1770104466
+	// testValue
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

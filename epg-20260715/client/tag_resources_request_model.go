@@ -24,9 +24,9 @@ type iTagResourcesRequest interface {
 type TagResourcesRequest struct {
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+	// You can generate the value of this parameter on the client side. Make sure that the value is unique across different requests. The client token can contain only ASCII characters.
 	//
-	// > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is unique.
+	// > Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
 	//
 	// example:
 	//
@@ -34,9 +34,9 @@ type TagResourcesRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// Specifies whether to perform a dry run. Valid values:
 	//
-	// - **true**: performs a dry run and does not attach tags to resources. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the dry run, an error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+	// - **true**: Performs a dry run and does not attach tags to the resources. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
 	//
-	// - **false*	- (default): does not perform a dry run. The system sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.
+	// - **false*	- (default): Performs a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
 	//
 	// example:
 	//
@@ -48,13 +48,13 @@ type TagResourcesRequest struct {
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	// The resource type. Valid values:
 	//
-	// - **EgressProxyGateway**: egress proxy gateway instance
+	// - **EgressProxyGateway**: Egress proxy gateway instance.
 	//
-	// - **EgressProxyIpPool**: egress proxy IP address pool
+	// - **EgressProxyIpPool**: Egress proxy IP address pool.
 	//
-	// - **EgressProxyConfiguration**: egress proxy configuration
+	// - **EgressProxyConfiguration**: Egress configuration.
 	//
-	// - **EgressProxyRuleGroup**: egress proxy rule group
+	// - **EgressProxyRuleGroup**: Egress rule group.
 	//
 	// This parameter is required.
 	//
@@ -135,7 +135,7 @@ func (s *TagResourcesRequest) Validate() error {
 }
 
 type TagResourcesRequestTag struct {
-	// The tag key. The key can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// This parameter is required.
 	//

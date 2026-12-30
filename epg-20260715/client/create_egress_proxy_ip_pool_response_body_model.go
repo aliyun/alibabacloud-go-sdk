@@ -16,10 +16,14 @@ type iCreateEgressProxyIpPoolResponseBody interface {
 }
 
 type CreateEgressProxyIpPoolResponseBody struct {
+	// The ID of the created egress proxy IP pool.
+	//
 	// example:
 	//
 	// eppool-gw80d96a96ca0b00****
 	EgressProxyIpPoolId *string `json:"EgressProxyIpPoolId,omitempty" xml:"EgressProxyIpPoolId,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 01A05AB7-6C14-5A12-94E7-F20F9F69AE3D

@@ -14,6 +14,8 @@ type iUpdateEgressProxyRulesAttributeResponseBody interface {
 }
 
 type UpdateEgressProxyRulesAttributeResponseBody struct {
+	// The ID of the request.
+	//
 	// example:
 	//
 	// 01A05AB5-5BED-56ED-8EE9-304FBC2F8537

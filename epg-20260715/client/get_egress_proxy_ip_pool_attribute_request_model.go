@@ -14,6 +14,8 @@ type iGetEgressProxyIpPoolAttributeRequest interface {
 }
 
 type GetEgressProxyIpPoolAttributeRequest struct {
+	// The ID of the egress proxy IP pool.
+	//
 	// This parameter is required.
 	//
 	// example:

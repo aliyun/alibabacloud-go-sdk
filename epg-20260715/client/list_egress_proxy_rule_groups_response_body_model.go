@@ -22,19 +22,32 @@ type iListEgressProxyRuleGroupsResponseBody interface {
 }
 
 type ListEgressProxyRuleGroupsResponseBody struct {
+	// The list of egress proxy rule groups.
 	EgressProxyRuleGroups []*ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups `json:"EgressProxyRuleGroups,omitempty" xml:"EgressProxyRuleGroups,omitempty" type:"Repeated"`
+	// The maximum number of entries returned for this request.
+	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The token for the next query. Valid values:
+	//
+	// - If NextToken is empty, no next query is required.
+	//
+	// - If NextToken has a value, the value is the token used to start the next query.
+	//
 	// example:
 	//
 	// FFmyTO70tTpLG6I3FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The ID of the request.
+	//
 	// example:
 	//
 	// 01A05AB5-5BED-56ED-8EE9-304FBC2F8537
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of egress proxy rule groups that meet the query conditions.
+	//
 	// example:
 	//
 	// 3
@@ -108,35 +121,62 @@ func (s *ListEgressProxyRuleGroupsResponseBody) Validate() error {
 }
 
 type ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups struct {
+	// The time when the egress proxy rule group was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.
+	//
 	// example:
 	//
 	// 2026-08-06T03:18:12Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The description of the egress proxy rule group. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+	//
 	// example:
 	//
 	// testEpg
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The ID of the egress IP pool associated with the egress proxy rule group.
+	//
 	// example:
 	//
 	// eppool-2ze06f6a9a2067ae****
 	EgressProxyIpPoolId *string `json:"EgressProxyIpPoolId,omitempty" xml:"EgressProxyIpPoolId,omitempty"`
+	// The ID of the egress proxy rule group.
+	//
 	// example:
 	//
 	// eprg-uf60966a9633667c****
 	EgressProxyRuleGroupId *string `json:"EgressProxyRuleGroupId,omitempty" xml:"EgressProxyRuleGroupId,omitempty"`
+	// The name of the egress proxy rule group. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
+	//
 	// example:
 	//
 	// testEpg
 	EgressProxyRuleGroupName *string `json:"EgressProxyRuleGroupName,omitempty" xml:"EgressProxyRuleGroupName,omitempty"`
+	// The forwarding policy. This field is not returned when the forwarding mode is Direct and no upstream proxy is associated.
+	ForwardPolicy *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicy `json:"ForwardPolicy,omitempty" xml:"ForwardPolicy,omitempty" type:"Struct"`
+	// The ID of the resource group.
+	//
 	// example:
 	//
 	// rg-acfmwj4y6s7***
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The status of the egress proxy rule group. Valid values:
+	//
+	// - **Provisioning**: being created
+	//
+	// - **Available**: available
+	//
+	// - **Configuring**: being modified
+	//
+	// - **Attaching**: being associated
+	//
+	// - **Detaching**: being disassociated
+	//
 	// example:
 	//
 	// Available
-	Status *string                                                           `json:"Status,omitempty" xml:"Status,omitempty"`
-	Tags   []*ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The list of tags.
+	Tags []*ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 
 func (s ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups) String() string {
@@ -165,6 +205,10 @@ func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups) GetEgressPr
 
 func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups) GetEgressProxyRuleGroupName() *string {
 	return s.EgressProxyRuleGroupName
+}
+
+func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups) GetForwardPolicy() *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicy {
+	return s.ForwardPolicy
 }
 
 func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups) GetResourceGroupId() *string {
@@ -204,6 +248,11 @@ func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups) SetEgressPr
 	return s
 }
 
+func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups) SetForwardPolicy(v *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicy) *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups {
+	s.ForwardPolicy = v
+	return s
+}
+
 func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups) SetResourceGroupId(v string) *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups {
 	s.ResourceGroupId = &v
 	return s
@@ -220,6 +269,11 @@ func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups) SetTags(v [
 }
 
 func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups) Validate() error {
+	if s.ForwardPolicy != nil {
+		if err := s.ForwardPolicy.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Tags != nil {
 		for _, item := range s.Tags {
 			if item != nil {
@@ -232,14 +286,98 @@ func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups) Validate() 
 	return nil
 }
 
+type ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicy struct {
+	// The forwarding mode. Valid values: Direct (direct forwarding) and UpstreamProxy (forwarding through an upstream proxy).
+	//
+	// example:
+	//
+	// Direct
+	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	// The list of associated upstream proxies.
+	UpstreamProxies []*ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicyUpstreamProxies `json:"UpstreamProxies,omitempty" xml:"UpstreamProxies,omitempty" type:"Repeated"`
+}
+
+func (s ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicy) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicy) GoString() string {
+	return s.String()
+}
+
+func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicy) GetMode() *string {
+	return s.Mode
+}
+
+func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicy) GetUpstreamProxies() []*ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicyUpstreamProxies {
+	return s.UpstreamProxies
+}
+
+func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicy) SetMode(v string) *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicy {
+	s.Mode = &v
+	return s
+}
+
+func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicy) SetUpstreamProxies(v []*ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicyUpstreamProxies) *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicy {
+	s.UpstreamProxies = v
+	return s
+}
+
+func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicy) Validate() error {
+	if s.UpstreamProxies != nil {
+		for _, item := range s.UpstreamProxies {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicyUpstreamProxies struct {
+	// The ID of the upstream proxy.
+	//
+	// example:
+	//
+	// epus-bp1ab2cd3ef4gh****
+	EgressProxyUpstreamId *string `json:"EgressProxyUpstreamId,omitempty" xml:"EgressProxyUpstreamId,omitempty"`
+}
+
+func (s ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicyUpstreamProxies) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicyUpstreamProxies) GoString() string {
+	return s.String()
+}
+
+func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicyUpstreamProxies) GetEgressProxyUpstreamId() *string {
+	return s.EgressProxyUpstreamId
+}
+
+func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicyUpstreamProxies) SetEgressProxyUpstreamId(v string) *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicyUpstreamProxies {
+	s.EgressProxyUpstreamId = &v
+	return s
+}
+
+func (s *ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicyUpstreamProxies) Validate() error {
+	return dara.Validate(s)
+}
+
 type ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsTags struct {
+	// The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	//
 	// example:
 	//
-	// epg
+	// testKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value. The value can be up to 256 characters in length and cannot contain `http://` or `https://`.
+	//
 	// example:
 	//
-	// test
+	// testValue
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

@@ -32,17 +32,17 @@ type ListEgressProxyConfigurationsRequest struct {
 	EgressProxyConfigurationIds []*string `json:"EgressProxyConfigurationIds,omitempty" xml:"EgressProxyConfigurationIds,omitempty" type:"Repeated"`
 	// The list of egress proxy configuration names.
 	EgressProxyConfigurationNames []*string `json:"EgressProxyConfigurationNames,omitempty" xml:"EgressProxyConfigurationNames,omitempty" type:"Repeated"`
-	// The maximum number of entries to return per page during paging in a paged query. Valid values: 0 to 1000. Default value: 20.
+	// The maximum number of entries to return per page for paging. Valid values: 0 to 1000. Default value: 20.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. Valid values:
+	// The token used to query the next page of results. Valid values:
 	//
-	// - Leave this parameter empty for the first query or when no next query is required.
+	// - Leave this parameter empty for the first query or when no subsequent query is required.
 	//
-	// - If a next query is required, set this parameter to the value of NextToken returned from the previous API call.
+	// - If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListEgressProxyConfigurationsRequest struct {
 	//
 	// rg-acfm4jcyx5e****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The number of entries to skip during paging in a paged query. The value must be greater than or equal to 0. Default value: 0.
+	// The number of entries to skip for paging. The value must be greater than or equal to 0. Default value: 0.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type ListEgressProxyConfigurationsRequest struct {
 	//
 	// - **Available**: The egress proxy configuration is available.
 	//
-	// - **Configuring**: The specifications of the egress proxy configuration are being changed.
+	// - **Configuring**: The egress proxy configuration is being modified.
 	//
 	// example:
 	//

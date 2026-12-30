@@ -32,31 +32,58 @@ type iListEgressProxyGatewaysRequest interface {
 }
 
 type ListEgressProxyGatewaysRequest struct {
+	// The IDs of the egress proxy configurations.
 	EgressProxyConfigurationIds []*string `json:"EgressProxyConfigurationIds,omitempty" xml:"EgressProxyConfigurationIds,omitempty" type:"Repeated"`
-	EgressProxyGatewayIds       []*string `json:"EgressProxyGatewayIds,omitempty" xml:"EgressProxyGatewayIds,omitempty" type:"Repeated"`
-	EgressProxyGatewayNames     []*string `json:"EgressProxyGatewayNames,omitempty" xml:"EgressProxyGatewayNames,omitempty" type:"Repeated"`
+	// The IDs of the egress proxy gateway instances.
+	EgressProxyGatewayIds []*string `json:"EgressProxyGatewayIds,omitempty" xml:"EgressProxyGatewayIds,omitempty" type:"Repeated"`
+	// The names of the egress proxy gateway instances.
+	EgressProxyGatewayNames []*string `json:"EgressProxyGatewayNames,omitempty" xml:"EgressProxyGatewayNames,omitempty" type:"Repeated"`
+	// The maximum number of entries to return per page during paging for a paged query. Valid values: 1 to 1000. Default value: 20.
+	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The token used to retrieve the next page of results. Valid values:
+	//
+	// - Leave this parameter empty for the first query or when no subsequent query is required.
+	//
+	// - If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.
+	//
 	// example:
 	//
 	// FFmyTO70tTpLG6I4FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The ID of the resource group.
+	//
 	// example:
 	//
 	// rg-acfm4jcyx5e****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The number of entries to skip during paging for a paged query. The value must be greater than or equal to 0. Default value: 0.
+	//
 	// example:
 	//
 	// 0
 	Skip *int32 `json:"Skip,omitempty" xml:"Skip,omitempty"`
+	// Filters the results by the instance status. Valid values:
+	//
+	// - **Provisioning**: The instance is being created.
+	//
+	// - **Active**: The instance is running.
+	//
+	// - **Configuring**: The instance is being reconfigured.
+	//
+	// - **Inactive**: The instance is stopped.
+	//
 	// example:
 	//
 	// Active
-	Status *string                              `json:"Status,omitempty" xml:"Status,omitempty"`
-	Tag    []*ListEgressProxyGatewaysRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	VpcIds []*string                            `json:"VpcIds,omitempty" xml:"VpcIds,omitempty" type:"Repeated"`
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The list of tags used to filter the results.
+	Tag []*ListEgressProxyGatewaysRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
+	// The IDs of the virtual private clouds (VPCs) to which the instances belong.
+	VpcIds []*string `json:"VpcIds,omitempty" xml:"VpcIds,omitempty" type:"Repeated"`
 }
 
 func (s ListEgressProxyGatewaysRequest) String() string {
@@ -171,13 +198,17 @@ func (s *ListEgressProxyGatewaysRequest) Validate() error {
 }
 
 type ListEgressProxyGatewaysRequestTag struct {
+	// The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	//
 	// example:
 	//
-	// epg
+	// testKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value. The value can be up to 256 characters in length and cannot contain `http://` or `https://`.
+	//
 	// example:
 	//
-	// test
+	// testValue
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

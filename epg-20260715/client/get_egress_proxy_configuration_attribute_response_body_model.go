@@ -32,7 +32,7 @@ type iGetEgressProxyConfigurationAttributeResponseBody interface {
 }
 
 type GetEgressProxyConfigurationAttributeResponseBody struct {
-	// The creation time of the egress proxy configuration. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.
+	// The time when the egress proxy configuration was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -214,7 +214,7 @@ func (s *GetEgressProxyConfigurationAttributeResponseBody) Validate() error {
 }
 
 type GetEgressProxyConfigurationAttributeResponseBodyDefaultRulePhaseActions struct {
-	// The default action executed in the PostResponse phase (after a response is returned) when traffic does not match any rules. This phase only supports the value **Allow*	- (default), which indicates that the traffic is allowed.
+	// The default action executed in the PostResponse phase (after the response is returned) when traffic does not match any rules. This phase only supports the **Allow*	- value, which allows the traffic. This is the default value.
 	//
 	// example:
 	//
@@ -222,19 +222,19 @@ type GetEgressProxyConfigurationAttributeResponseBodyDefaultRulePhaseActions str
 	PostResponse *string `json:"PostResponse,omitempty" xml:"PostResponse,omitempty"`
 	// The default action executed in the PreDns phase (before DNS resolution) when traffic does not match any rules. Valid values:
 	//
-	// - **Allow*	- (default): allows the traffic.
+	// - **Allow**: Allows the traffic. This is the default value.
 	//
-	// - **Deny**: denies the traffic.
+	// - **Deny**: Denies the traffic.
 	//
 	// example:
 	//
 	// Allow
 	PreDns *string `json:"PreDns,omitempty" xml:"PreDns,omitempty"`
-	// The default action executed in the PreRequest phase (before a request is forwarded) when traffic does not match any rules. Valid values:
+	// The default action executed in the PreRequest phase (before request forwarding) when traffic does not match any rules. Valid values:
 	//
-	// - **Allow*	- (default): allows the traffic.
+	// - **Allow**: Allows the traffic. This is the default value.
 	//
-	// - **Deny**: denies the traffic.
+	// - **Deny**: Denies the traffic.
 	//
 	// example:
 	//
@@ -327,7 +327,7 @@ func (s *GetEgressProxyConfigurationAttributeResponseBodyRuleGroups) Validate() 
 }
 
 type GetEgressProxyConfigurationAttributeResponseBodyTags struct {
-	// The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+	// The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

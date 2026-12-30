@@ -34,49 +34,92 @@ type iCreateEgressProxyIpPoolRequest interface {
 }
 
 type CreateEgressProxyIpPoolRequest struct {
+	// The address type of the egress proxy IP pool. The address type cannot be modified after creation. Valid values:
+	//
+	// - **Intranet**: private network address. Only private network IPv4 addresses (PrivateIpv4Address) in a vSwitch are supported.
+	//
+	// - **Internet**: public IP address. Only elastic IP addresses (EipAllocationId) are supported.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// Intranet
 	AddressType *string `json:"AddressType,omitempty" xml:"AddressType,omitempty"`
+	// The client token that is used to ensure the idempotence of the request.
+	//
+	// You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter supports only ASCII characters.
+	//
+	// > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.
+	//
 	// example:
 	//
 	// 5A2CFF0E-5718-45B5-9D4D-70B******
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// The description of the egress proxy address pool. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
+	//
 	// example:
 	//
-	// created by epg
+	// testIpPool
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// Specifies whether to perform only a dry run on the request. Valid values:
+	//
+	// - **true**: performs a dry run and does not create the egress proxy IP pool. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+	//
+	// - **false*	- (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
+	//
 	// example:
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	// The ID of the egress proxy gateway to which the egress proxy IP pool belongs.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// epg-gw80bb6a94f835db****
 	EgressProxyGatewayId *string `json:"EgressProxyGatewayId,omitempty" xml:"EgressProxyGatewayId,omitempty"`
+	// The name of the egress proxy address pool. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-).
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// testIpPool
 	EgressProxyIpPoolName *string `json:"EgressProxyIpPoolName,omitempty" xml:"EgressProxyIpPoolName,omitempty"`
+	// The hash factor used for consistent hash scheduling. This parameter is required when the Scheduler parameter is set to ConsistentHash. Valid values:
+	//
+	// - **SourceIP**: source IP address.
+	//
+	// - **FiveTuple**: 5-tuple.
+	//
+	// - **HttpHeader**: HTTP request header. If this value is used, you must also specify the corresponding HTTP request header name.
+	//
 	// example:
 	//
 	// SourceIP
 	HashFactor *string `json:"HashFactor,omitempty" xml:"HashFactor,omitempty"`
+	// The name of the custom hash request header. This parameter is required when the HashFactor parameter is set to HttpHeader. The name must be 1 to 128 characters in length.
+	//
 	// example:
 	//
 	// X-Forwarded-For
 	HashHeaderName *string `json:"HashHeaderName,omitempty" xml:"HashHeaderName,omitempty"`
+	// The scheduling algorithm for egress IP addresses, which specifies how an egress IP address is selected from the IP pool. Valid values:
+	//
+	// - **Random*	- (default): random scheduling.
+	//
+	// - **ConsistentHash**: consistent hashing. If this value is used, you must specify the HashFactor parameter.
+	//
 	// example:
 	//
 	// Random
-	Scheduler *string                              `json:"Scheduler,omitempty" xml:"Scheduler,omitempty"`
-	Tag       []*CreateEgressProxyIpPoolRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
+	Scheduler *string `json:"Scheduler,omitempty" xml:"Scheduler,omitempty"`
+	// The list of tags.
+	Tag []*CreateEgressProxyIpPoolRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
+	// The mappings between zones and vSwitches, which are used to specify the zones, vSwitches, and IP addresses for the deployment of the egress proxy IP pool.
+	//
 	// This parameter is required.
 	ZoneMappings []*CreateEgressProxyIpPoolRequestZoneMappings `json:"ZoneMappings,omitempty" xml:"ZoneMappings,omitempty" type:"Repeated"`
 }
@@ -211,10 +254,14 @@ func (s *CreateEgressProxyIpPoolRequest) Validate() error {
 }
 
 type CreateEgressProxyIpPoolRequestTag struct {
+	// The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	//
 	// example:
 	//
 	// epg
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value. The value can be up to 256 characters in length, and cannot contain `http://` or `https://`.
+	//
 	// example:
 	//
 	// test
@@ -252,17 +299,30 @@ func (s *CreateEgressProxyIpPoolRequestTag) Validate() error {
 }
 
 type CreateEgressProxyIpPoolRequestZoneMappings struct {
+	// The list of IP addresses. You can specify up to 100 IP addresses for each zone.
+	//
+	// - If the AddressType parameter is set to Internet (public IP address), specify EipAllocationId.
+	//
+	// - If the AddressType parameter is set to Intranet (private network address), specify PrivateIpv4Address.
 	IpAddresses []*CreateEgressProxyIpPoolRequestZoneMappingsIpAddresses `json:"IpAddresses,omitempty" xml:"IpAddresses,omitempty" type:"Repeated"`
+	// The number of private IPv4 addresses to be automatically allocated. This parameter takes effect only when the AddressType parameter is set to Intranet. The system automatically allocates the specified number of private IPv4 addresses in the vSwitch corresponding to the zone.
+	//
+	// > Note If you specify both PrivateIpv4Address in IpAddresses and IpCount, the number of specified PrivateIpv4Address values cannot exceed the value of IpCount.
+	//
 	// example:
 	//
 	// 12
 	IpCount *int32 `json:"IpCount,omitempty" xml:"IpCount,omitempty"`
+	// The ID of the vSwitch corresponding to the zone. Private IPv4 addresses are allocated from the CIDR block of the vSwitch.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// vsw-0jl8x3ridfqbikax5o****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
+	// The zone ID. You can call the DescribeZones operation to query the zone information corresponding to the zone ID.
+	//
 	// This parameter is required.
 	//
 	// example:
@@ -329,10 +389,14 @@ func (s *CreateEgressProxyIpPoolRequestZoneMappings) Validate() error {
 }
 
 type CreateEgressProxyIpPoolRequestZoneMappingsIpAddresses struct {
+	// The ID of the elastic IP address (EIP) instance. Specify this parameter only when the AddressType parameter is set to Internet.
+	//
 	// example:
 	//
 	// eip-2zep1zbmxnvoyt1vs****
 	EipAllocationId *string `json:"EipAllocationId,omitempty" xml:"EipAllocationId,omitempty"`
+	// The private network IPv4 address. The address must be an active address in the vSwitch CIDR block. Specify this parameter only when the AddressType parameter is set to Intranet.
+	//
 	// example:
 	//
 	// 192.168.10.1
