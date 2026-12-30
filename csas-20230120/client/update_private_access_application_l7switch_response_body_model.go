@@ -88,7 +88,7 @@ type UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch struct {
 	//
 	// Disabled
 	DownloadAuditStatus *string `json:"DownloadAuditStatus,omitempty" xml:"DownloadAuditStatus,omitempty"`
-	// The effective port ranges for Layer 7 access, which are the intersection of the ports specified in this request and the port ranges already configured for the internal access application. An empty set is returned when Status is set to **Disabled**.
+	// The effective port ranges for Layer 7 access, which are the intersection of the ports specified in this request and the configured port ranges of the internal access application. If Status is set to **Disabled**, an empty set is returned.
 	PortRanges []*UpdatePrivateAccessApplicationL7SwitchResponseBodyL7SwitchPortRanges `json:"PortRanges,omitempty" xml:"PortRanges,omitempty" type:"Repeated"`
 	// The source IP marking switch. Valid values:
 	//
@@ -116,7 +116,19 @@ type UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch struct {
 	//
 	// 60
 	TimeoutSec *int32 `json:"TimeoutSec,omitempty" xml:"TimeoutSec,omitempty"`
-	// The URL access whitelist rules for the application. This parameter takes effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when the request path and the method meet any group of rules at the same time. Otherwise, the request is blocked. Passing the URL check does not allow requests that are already blocked by an access policy.
+	// The URL list type of the application. Allow indicates a whitelist, which allows only requests that match any rule group. Block indicates a blacklist, which blocks only requests that match any rule group. If no valid rules exist, access is not restricted.
+	//
+	// example:
+	//
+	// Allow
+	UrlAccessMode *string `json:"UrlAccessMode,omitempty" xml:"UrlAccessMode,omitempty"`
+	// The maximum number of paths that the current tenant can configure in each URL rule group. Default value: 20. Exact paths and wildcard paths are counted together. A value of 0 indicates that only request methods can be configured.
+	//
+	// example:
+	//
+	// 20
+	UrlAccessPathLimit *int64 `json:"UrlAccessPathLimit,omitempty" xml:"UrlAccessPathLimit,omitempty"`
+	// The URL access whitelist rules for the application. This parameter takes effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when both the request path and the method match any rule group. Otherwise, the request is blocked. Passing the URL check does not allow requests that are already blocked by the access policy.
 	UrlAccessPaths []*UpdatePrivateAccessApplicationL7SwitchResponseBodyL7SwitchUrlAccessPaths `json:"UrlAccessPaths,omitempty" xml:"UrlAccessPaths,omitempty" type:"Repeated"`
 	// The user marking switch. Valid values:
 	//
@@ -128,7 +140,7 @@ type UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch struct {
 	//
 	// Enabled
 	UserMarkStatus *string `json:"UserMarkStatus,omitempty" xml:"UserMarkStatus,omitempty"`
-	// The host bypass prevention switch. Valid values:
+	// The host anti-bypass switch. Valid values:
 	//
 	// - **Enabled**: Enabled.
 	//
@@ -176,6 +188,14 @@ func (s *UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch) GetTimeoutS
 	return s.TimeoutSec
 }
 
+func (s *UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch) GetUrlAccessMode() *string {
+	return s.UrlAccessMode
+}
+
+func (s *UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch) GetUrlAccessPathLimit() *int64 {
+	return s.UrlAccessPathLimit
+}
+
 func (s *UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch) GetUrlAccessPaths() []*UpdatePrivateAccessApplicationL7SwitchResponseBodyL7SwitchUrlAccessPaths {
 	return s.UrlAccessPaths
 }
@@ -220,6 +240,16 @@ func (s *UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch) SetStatus(v
 
 func (s *UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch) SetTimeoutSec(v int32) *UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch {
 	s.TimeoutSec = &v
+	return s
+}
+
+func (s *UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch) SetUrlAccessMode(v string) *UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch {
+	s.UrlAccessMode = &v
+	return s
+}
+
+func (s *UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch) SetUrlAccessPathLimit(v int64) *UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch {
+	s.UrlAccessPathLimit = &v
 	return s
 }
 
@@ -308,7 +338,7 @@ func (s *UpdatePrivateAccessApplicationL7SwitchResponseBodyL7SwitchPortRanges) V
 type UpdatePrivateAccessApplicationL7SwitchResponseBodyL7SwitchUrlAccessPaths struct {
 	// The list of HTTP request methods allowed for the paths in this group. An empty value indicates that request methods are not restricted.
 	AllowMethods []*string `json:"AllowMethods,omitempty" xml:"AllowMethods,omitempty" type:"Repeated"`
-	// The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part in the request, excluding the protocol, domain name, and query parameters.
+	// The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part of the request, excluding the protocol, domain name, and query parameters.
 	Urls []*string `json:"Urls,omitempty" xml:"Urls,omitempty" type:"Repeated"`
 }
 

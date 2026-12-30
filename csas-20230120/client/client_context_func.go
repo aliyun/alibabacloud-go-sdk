@@ -7659,7 +7659,7 @@ func (client *Client) ListPopTrafficStatisticsWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the Layer 7 switches for internal access applications.
+// Queries the Layer 7 switches for internal access applications in batches.
 //
 // @param request - ListPrivateAccessApplicationL7SwitchesRequest
 //
@@ -10996,18 +10996,24 @@ func (client *Client) UpdatePrivateAccessApplicationWithContext(ctx context.Cont
 //
 // Updates the Layer 7 switch for an internal access application.
 //
-// @param request - UpdatePrivateAccessApplicationL7SwitchRequest
+// @param tmpReq - UpdatePrivateAccessApplicationL7SwitchRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return UpdatePrivateAccessApplicationL7SwitchResponse
-func (client *Client) UpdatePrivateAccessApplicationL7SwitchWithContext(ctx context.Context, request *UpdatePrivateAccessApplicationL7SwitchRequest, runtime *dara.RuntimeOptions) (_result *UpdatePrivateAccessApplicationL7SwitchResponse, _err error) {
+func (client *Client) UpdatePrivateAccessApplicationL7SwitchWithContext(ctx context.Context, tmpReq *UpdatePrivateAccessApplicationL7SwitchRequest, runtime *dara.RuntimeOptions) (_result *UpdatePrivateAccessApplicationL7SwitchResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &UpdatePrivateAccessApplicationL7SwitchShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.UrlAccessPathsV2) {
+		request.UrlAccessPathsV2Shrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.UrlAccessPathsV2, dara.String("UrlAccessPathsV2"), dara.String("json"))
+	}
+
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.ApplicationId) {
 		body["ApplicationId"] = request.ApplicationId
@@ -11038,8 +11044,16 @@ func (client *Client) UpdatePrivateAccessApplicationL7SwitchWithContext(ctx cont
 		body["TimeoutSec"] = request.TimeoutSec
 	}
 
+	if !dara.IsNil(request.UrlAccessMode) {
+		body["UrlAccessMode"] = request.UrlAccessMode
+	}
+
 	if !dara.IsNil(request.UrlAccessPaths) {
 		bodyFlat["UrlAccessPaths"] = request.UrlAccessPaths
+	}
+
+	if !dara.IsNil(request.UrlAccessPathsV2Shrink) {
+		body["UrlAccessPathsV2"] = request.UrlAccessPathsV2Shrink
 	}
 
 	if !dara.IsNil(request.UserMarkStatus) {

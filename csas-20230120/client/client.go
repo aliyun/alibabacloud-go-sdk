@@ -6,6 +6,9 @@ import (
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
+	_uaReflect "reflect"
+	_uaDebug "runtime/debug"
+	_uaStrings "strings"
 )
 
 type Client struct {
@@ -25,6 +28,7 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	_endpointSource := dara.StringValue(client.Endpoint)
 	client.ProductId = dara.String("csas")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
@@ -46,6 +50,16 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		return _err
 	}
 
+	if client.AttributeMap != nil && client.AttributeMap.Key != nil {
+		client.AttributeMap.Key["productVersion"] = dara.String(_darabonbaProductVersion)
+		if dara.StringValue(client.Endpoint) == "" {
+			client.AttributeMap.Key["endpointSource"] = dara.String("u")
+		} else if dara.StringValue(client.Endpoint) != _endpointSource {
+			client.AttributeMap.Key["endpointSource"] = dara.String("l")
+		} else {
+			client.AttributeMap.Key["endpointSource"] = dara.String("p")
+		}
+	}
 	return nil
 }
 
@@ -10528,7 +10542,7 @@ func (client *Client) ListPopTrafficStatistics(request *ListPopTrafficStatistics
 
 // Summary:
 //
-// Queries the Layer 7 switches for internal access applications.
+// Queries the Layer 7 switches for internal access applications in batches.
 //
 // @param request - ListPrivateAccessApplicationL7SwitchesRequest
 //
@@ -10568,7 +10582,7 @@ func (client *Client) ListPrivateAccessApplicationL7SwitchesWithOptions(request 
 
 // Summary:
 //
-// Queries the Layer 7 switches for internal access applications.
+// Queries the Layer 7 switches for internal access applications in batches.
 //
 // @param request - ListPrivateAccessApplicationL7SwitchesRequest
 //
@@ -15002,18 +15016,24 @@ func (client *Client) UpdatePrivateAccessApplication(request *UpdatePrivateAcces
 //
 // Updates the Layer 7 switch for an internal access application.
 //
-// @param request - UpdatePrivateAccessApplicationL7SwitchRequest
+// @param tmpReq - UpdatePrivateAccessApplicationL7SwitchRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return UpdatePrivateAccessApplicationL7SwitchResponse
-func (client *Client) UpdatePrivateAccessApplicationL7SwitchWithOptions(request *UpdatePrivateAccessApplicationL7SwitchRequest, runtime *dara.RuntimeOptions) (_result *UpdatePrivateAccessApplicationL7SwitchResponse, _err error) {
+func (client *Client) UpdatePrivateAccessApplicationL7SwitchWithOptions(tmpReq *UpdatePrivateAccessApplicationL7SwitchRequest, runtime *dara.RuntimeOptions) (_result *UpdatePrivateAccessApplicationL7SwitchResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &UpdatePrivateAccessApplicationL7SwitchShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.UrlAccessPathsV2) {
+		request.UrlAccessPathsV2Shrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.UrlAccessPathsV2, dara.String("UrlAccessPathsV2"), dara.String("json"))
+	}
+
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.ApplicationId) {
 		body["ApplicationId"] = request.ApplicationId
@@ -15044,8 +15064,16 @@ func (client *Client) UpdatePrivateAccessApplicationL7SwitchWithOptions(request 
 		body["TimeoutSec"] = request.TimeoutSec
 	}
 
+	if !dara.IsNil(request.UrlAccessMode) {
+		body["UrlAccessMode"] = request.UrlAccessMode
+	}
+
 	if !dara.IsNil(request.UrlAccessPaths) {
 		bodyFlat["UrlAccessPaths"] = request.UrlAccessPaths
+	}
+
+	if !dara.IsNil(request.UrlAccessPathsV2Shrink) {
+		body["UrlAccessPathsV2"] = request.UrlAccessPathsV2Shrink
 	}
 
 	if !dara.IsNil(request.UserMarkStatus) {
@@ -16677,3 +16705,23 @@ func (client *Client) UpdateVulScanScheduledStrategy(request *UpdateVulScanSched
 	_result = _body
 	return _result, _err
 }
+
+var _darabonbaProductVersion = func() string {
+	info, ok := _uaDebug.ReadBuildInfo()
+	if !ok {
+		return "u"
+	}
+	pkg := _uaReflect.TypeOf((*Client)(nil)).Elem().PkgPath()
+	for _, dep := range info.Deps {
+		if dep.Path != pkg && dep.Path+"/client" != pkg {
+			continue
+		}
+		if dep.Replace != nil {
+			dep = dep.Replace
+		}
+		if _uaStrings.HasPrefix(dep.Version, "v") {
+			return dep.Version
+		}
+	}
+	return "u"
+}()
