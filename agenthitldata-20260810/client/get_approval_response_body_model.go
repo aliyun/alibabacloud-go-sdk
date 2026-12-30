@@ -33,6 +33,8 @@ type iGetApprovalResponseBody interface {
 	GetDescription() *string
 	SetExpiredAt(v string) *GetApprovalResponseBody
 	GetExpiredAt() *string
+	SetPostApprovalExecution(v *GetApprovalResponseBodyPostApprovalExecution) *GetApprovalResponseBody
+	GetPostApprovalExecution() *GetApprovalResponseBodyPostApprovalExecution
 	SetRegionId(v string) *GetApprovalResponseBody
 	GetRegionId() *string
 	SetRequestId(v string) *GetApprovalResponseBody
@@ -64,7 +66,7 @@ type GetApprovalResponseBody struct {
 	//
 	// - Call DeleteInstance 1 time (version: 2014-05-26)
 	ActionPlan *string `json:"ActionPlan,omitempty" xml:"ActionPlan,omitempty"`
-	// The execution scenario of the agent.
+	// The execution scenario of the agent. Valid values:
 	//
 	// - Chat
 	//
@@ -74,37 +76,37 @@ type GetApprovalResponseBody struct {
 	//
 	// Chat
 	AgentScene *string `json:"AgentScene,omitempty" xml:"AgentScene,omitempty"`
-	// The ID of the approval ticket. You can use this ID to query the details of the approval ticket or process the approval ticket.
+	// The ID of the approval request. You can use this ID to query the details of the approval request or process the approval request.
 	//
 	// example:
 	//
 	// APR-cn-hangzhou-00000000-0000-4000-8000-000000000001
 	ApprovalReqId *string `json:"ApprovalReqId,omitempty" xml:"ApprovalReqId,omitempty"`
-	// The time when the approval ticket was actually processed. This field may have a value when the ticket is approved, rejected, or recalled. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.
+	// The time when the approval request was actually processed. This field may have a value when the request is approved, rejected, or recalled. Approval requests created in a region use UTC time. The Z in the example indicates UTC.
 	//
 	// example:
 	//
 	// 2026-09-09T11:50:00Z
 	ApprovedAt *string `json:"ApprovedAt,omitempty" xml:"ApprovedAt,omitempty"`
-	// The identifier of the principal that actually performed the approve, reject, or recall operation.
+	// The ID of the principal that actually approved, rejected, or recalled the request.
 	//
 	// example:
 	//
 	// 20000001****
 	ApproverPrincipalId *string `json:"ApproverPrincipalId,omitempty" xml:"ApproverPrincipalId,omitempty"`
-	// The RAM username of the user who actually processed the approval ticket. This field is returned only when the username can be queried.
+	// The name of the RAM user who actually processed the approval request. This field is returned only when the username can be queried.
 	//
 	// example:
 	//
 	// demo-approver
 	ApproverPrincipalName *string `json:"ApproverPrincipalName,omitempty" xml:"ApproverPrincipalName,omitempty"`
-	// The type of the principal that actually processed the approval ticket. This type and ApproverPrincipalId together identify the actual processor.
+	// The type of the principal that actually processed the approval request. This type is used together with ApproverPrincipalId to identify the actual processor.
 	//
 	// example:
 	//
 	// sub
 	ApproverPrincipalType *string `json:"ApproverPrincipalType,omitempty" xml:"ApproverPrincipalType,omitempty"`
-	// The information about the assigned approvers configured for the approval ticket.
+	// The information about the assigned approvers configured for the approval request.
 	AssignedApproverInfo *GetApprovalResponseBodyAssignedApproverInfo `json:"AssignedApproverInfo,omitempty" xml:"AssignedApproverInfo,omitempty" type:"Struct"`
 	// The name of the client agent that initiated the operation.
 	//
@@ -112,49 +114,51 @@ type GetApprovalResponseBody struct {
 	//
 	// demo-client-agent
 	ClientAgentName *string `json:"ClientAgentName,omitempty" xml:"ClientAgentName,omitempty"`
-	// The creation time of the approval ticket. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.
+	// The time when the approval request was created. Approval requests created in a region use UTC time. The Z in the example indicates UTC.
 	//
 	// example:
 	//
 	// 2026-09-09T11:45:00Z
 	CreatedAt *string `json:"CreatedAt,omitempty" xml:"CreatedAt,omitempty"`
-	// The description of the action plan provided by the initiator when submitting the approval ticket.
+	// The description of the action plan provided by the initiator when submitting the approval request.
 	//
 	// example:
 	//
 	// Clean up temporary ECS instances after testing is complete
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The expiration time of the approval ticket. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.
+	// The expiration time of the approval request. Approval requests created in a region use UTC time. The Z in the example indicates UTC.
 	//
 	// example:
 	//
 	// 2026-09-09T12:00:00Z
 	ExpiredAt *string `json:"ExpiredAt,omitempty" xml:"ExpiredAt,omitempty"`
-	// The ID of the Alibaba Cloud region to which the approval ticket belongs.
+	// The information about the post-approval execution policy, including the supported execution modes, the default execution mode, and the selected execution mode after approval. This field is returned only when a post-approval execution policy is configured during the creation of the approval request.
+	PostApprovalExecution *GetApprovalResponseBodyPostApprovalExecution `json:"PostApprovalExecution,omitempty" xml:"PostApprovalExecution,omitempty" type:"Struct"`
+	// The ID of the Alibaba Cloud region to which the approval request belongs.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the request. You can use the ID to associate requests and troubleshoot issues.
+	// The ID of the request. You can use the ID to correlate requests and troubleshoot issues.
 	//
 	// example:
 	//
 	// 00000000-0000-4000-8000-000000000002
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The identifier of the principal that initiated the approval ticket. This ID and RequesterPrincipalType together identify the initiator.
+	// The ID of the principal that initiated the approval request. This ID is used together with RequesterPrincipalType to identify the initiator.
 	//
 	// example:
 	//
 	// 20000000****
 	RequesterPrincipalId *string `json:"RequesterPrincipalId,omitempty" xml:"RequesterPrincipalId,omitempty"`
-	// The RAM username of the user who initiated the approval. This field is returned only when the username can be queried.
+	// The name of the RAM user who initiated the approval request. This field is returned only when the username can be queried.
 	//
 	// example:
 	//
 	// demo-requester
 	RequesterPrincipalName *string `json:"RequesterPrincipalName,omitempty" xml:"RequesterPrincipalName,omitempty"`
-	// The type of the principal that initiated the approval ticket. Valid values:
+	// The type of the principal that initiated the approval request. Valid values:
 	//
 	// - sub: RAM user.
 	//
@@ -178,23 +182,23 @@ type GetApprovalResponseBody struct {
 	//
 	// demo-server-agent
 	ServerAgentName *string `json:"ServerAgentName,omitempty" xml:"ServerAgentName,omitempty"`
-	// The current status of the approval ticket. Valid values:
+	// The current status of the approval request. Valid values:
 	//
-	// - PENDING: Pending.
+	// - PENDING: The request is pending.
 	//
-	// - APPROVED: Approved.
+	// - APPROVED: The request is approved.
 	//
-	// - REJECTED: Rejected.
+	// - REJECTED: The request is rejected.
 	//
-	// - RECALLED: Recalled.
+	// - RECALLED: The request is recalled.
 	//
-	// - EXPIRED: Expired.
+	// - EXPIRED: The request has expired.
 	//
 	// example:
 	//
 	// APPROVED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The title of the approval ticket, which summarizes the action plan submitted for approval.
+	// The title of the approval request, which summarizes the action plan submitted for approval.
 	//
 	// example:
 	//
@@ -256,6 +260,10 @@ func (s *GetApprovalResponseBody) GetDescription() *string {
 
 func (s *GetApprovalResponseBody) GetExpiredAt() *string {
 	return s.ExpiredAt
+}
+
+func (s *GetApprovalResponseBody) GetPostApprovalExecution() *GetApprovalResponseBodyPostApprovalExecution {
+	return s.PostApprovalExecution
 }
 
 func (s *GetApprovalResponseBody) GetRegionId() *string {
@@ -354,6 +362,11 @@ func (s *GetApprovalResponseBody) SetExpiredAt(v string) *GetApprovalResponseBod
 	return s
 }
 
+func (s *GetApprovalResponseBody) SetPostApprovalExecution(v *GetApprovalResponseBodyPostApprovalExecution) *GetApprovalResponseBody {
+	s.PostApprovalExecution = v
+	return s
+}
+
 func (s *GetApprovalResponseBody) SetRegionId(v string) *GetApprovalResponseBody {
 	s.RegionId = &v
 	return s
@@ -405,11 +418,16 @@ func (s *GetApprovalResponseBody) Validate() error {
 			return err
 		}
 	}
+	if s.PostApprovalExecution != nil {
+		if err := s.PostApprovalExecution.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
 type GetApprovalResponseBodyAssignedApproverInfo struct {
-	// The list of assigned approvers. Each item describes a principal assigned to process the approval ticket.
+	// The list of assigned approvers. Each item describes a principal assigned to process the request.
 	Approvers []*GetApprovalResponseBodyAssignedApproverInfoApprovers `json:"Approvers,omitempty" xml:"Approvers,omitempty" type:"Repeated"`
 }
 
@@ -444,19 +462,19 @@ func (s *GetApprovalResponseBodyAssignedApproverInfo) Validate() error {
 }
 
 type GetApprovalResponseBodyAssignedApproverInfoApprovers struct {
-	// The principal identifier of the assigned approver.
+	// The ID of the assigned approver.
 	//
 	// example:
 	//
 	// 20000001****
 	ApproverPrincipalId *string `json:"ApproverPrincipalId,omitempty" xml:"ApproverPrincipalId,omitempty"`
-	// The RAM username of the assigned approver. This field is returned only when the username can be queried.
+	// The name of the RAM user who is the assigned approver. This field is returned only when the username can be queried.
 	//
 	// example:
 	//
 	// demo-approver
 	ApproverPrincipalName *string `json:"ApproverPrincipalName,omitempty" xml:"ApproverPrincipalName,omitempty"`
-	// The principal type of the assigned approver.
+	// The type of the assigned approver.
 	//
 	// example:
 	//
@@ -500,5 +518,69 @@ func (s *GetApprovalResponseBodyAssignedApproverInfoApprovers) SetApproverPrinci
 }
 
 func (s *GetApprovalResponseBodyAssignedApproverInfoApprovers) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetApprovalResponseBodyPostApprovalExecution struct {
+	// The default post-approval execution mode for the approval request. This default value is used when you call ProcessApproval to approve the request without specifying an execution mode. Valid values:
+	//
+	// - RequireConfirm: Secondary confirmation is required before execution after the request is approved.
+	//
+	// - AutoExecute: The request is automatically executed after approval without secondary confirmation.
+	//
+	// example:
+	//
+	// RequireConfirm
+	DefaultMode *string `json:"DefaultMode,omitempty" xml:"DefaultMode,omitempty"`
+	// The actual post-approval execution mode selected when the request is approved. This field is returned only when the status of the approval request is APPROVED and the execution mode is recorded. Valid values:
+	//
+	// - RequireConfirm: Secondary confirmation is required before execution after the request is approved.
+	//
+	// - AutoExecute: The request is automatically executed after approval without secondary confirmation.
+	//
+	// example:
+	//
+	// AutoExecute
+	SelectedMode *string `json:"SelectedMode,omitempty" xml:"SelectedMode,omitempty"`
+	// The list of post-approval execution modes supported by the approval request.
+	SupportedModes []*string `json:"SupportedModes,omitempty" xml:"SupportedModes,omitempty" type:"Repeated"`
+}
+
+func (s GetApprovalResponseBodyPostApprovalExecution) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetApprovalResponseBodyPostApprovalExecution) GoString() string {
+	return s.String()
+}
+
+func (s *GetApprovalResponseBodyPostApprovalExecution) GetDefaultMode() *string {
+	return s.DefaultMode
+}
+
+func (s *GetApprovalResponseBodyPostApprovalExecution) GetSelectedMode() *string {
+	return s.SelectedMode
+}
+
+func (s *GetApprovalResponseBodyPostApprovalExecution) GetSupportedModes() []*string {
+	return s.SupportedModes
+}
+
+func (s *GetApprovalResponseBodyPostApprovalExecution) SetDefaultMode(v string) *GetApprovalResponseBodyPostApprovalExecution {
+	s.DefaultMode = &v
+	return s
+}
+
+func (s *GetApprovalResponseBodyPostApprovalExecution) SetSelectedMode(v string) *GetApprovalResponseBodyPostApprovalExecution {
+	s.SelectedMode = &v
+	return s
+}
+
+func (s *GetApprovalResponseBodyPostApprovalExecution) SetSupportedModes(v []*string) *GetApprovalResponseBodyPostApprovalExecution {
+	s.SupportedModes = v
+	return s
+}
+
+func (s *GetApprovalResponseBodyPostApprovalExecution) Validate() error {
 	return dara.Validate(s)
 }

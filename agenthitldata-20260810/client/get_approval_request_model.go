@@ -14,7 +14,7 @@ type iGetApprovalRequest interface {
 }
 
 type GetApprovalRequest struct {
-	// The ID of the approval ticket. The ID can be up to 128 characters in length.
+	// The ID of the approval request. The ID can be up to 128 characters in length.
 	//
 	// This parameter is required.
 	//

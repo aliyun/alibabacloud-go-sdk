@@ -16,7 +16,7 @@ type iProcessApprovalResponseBody interface {
 }
 
 type ProcessApprovalResponseBody struct {
-	// The ID of the API request, which is used to correlate requests and troubleshoot issues.
+	// The ID of the request. The ID is used to correlate requests and troubleshoot issues.
 	//
 	// example:
 	//
@@ -24,11 +24,11 @@ type ProcessApprovalResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The approval status after the action is performed. Valid values:
 	//
-	// - APPROVED: The request is approved.
+	// - APPROVED: The ticket is approved.
 	//
-	// - REJECTED: The request is rejected.
+	// - REJECTED: The ticket is rejected.
 	//
-	// - RECALLED: The request is recalled.
+	// - RECALLED: The ticket is recalled.
 	//
 	// example:
 	//

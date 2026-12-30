@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// Queries the details of an approval ticket by approval ticket ID, including the action plan, risk summary, approval status, assigned approvers, and actual processing records. You can obtain the approval ticket ID by calling ListApprovals.
+// Queries the details of an approval request based on the approval request ID, including the action plan, risk summary, approval status, assigned approvers, and actual processing records. You can obtain the approval request ID by calling ListApprovals.
 //
 // @param request - GetApprovalRequest
 //
@@ -109,7 +109,7 @@ func (client *Client) ListApprovalsWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Approves, rejects, or recalls a pending approval request and returns the updated status. You can call GetApprovalDetail to view the operation plan, current status, and designated approvers.
+// Approves, rejects, or recalls a pending approval ticket and returns the processed status. You can use GetApprovalDetail to view the operation plan, current status, and designated approvers.
 //
 // @param request - ProcessApprovalRequest
 //
@@ -130,6 +130,10 @@ func (client *Client) ProcessApprovalWithContext(ctx context.Context, request *P
 
 	if !dara.IsNil(request.Decision) {
 		query["Decision"] = request.Decision
+	}
+
+	if !dara.IsNil(request.PostApprovalExecutionMode) {
+		query["PostApprovalExecutionMode"] = request.PostApprovalExecutionMode
 	}
 
 	req := &openapiutil.OpenApiRequest{
