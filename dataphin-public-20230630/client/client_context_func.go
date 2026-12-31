@@ -1391,6 +1391,178 @@ func (client *Client) CheckResourcePermissionWithContext(ctx context.Context, tm
 
 // Summary:
 //
+// Clears the knowledge graph data.
+//
+// @param tmpReq - ClearKgDataRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ClearKgDataResponse
+func (client *Client) ClearKgDataWithContext(ctx context.Context, tmpReq *ClearKgDataRequest, runtime *dara.RuntimeOptions) (_result *ClearKgDataResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ClearKgDataShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ClearCommand) {
+		request.ClearCommandShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ClearCommand, dara.String("ClearCommand"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.OpTenantId) {
+		query["OpTenantId"] = request.OpTenantId
+	}
+
+	if !dara.IsNil(request.OpUserId) {
+		query["OpUserId"] = request.OpUserId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ClearCommandShrink) {
+		body["ClearCommand"] = request.ClearCommandShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ClearKgData"),
+		Version:     dara.String("2023-06-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ClearKgDataResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Compares the basic information, scheduling configurations, and pipeline configurations of two versions, and returns the configuration snapshots for the left and right sides along with the consistency status of each part.
+//
+// Description:
+//
+// If only PipelineId is provided, the current draft is compared with the online version. For BASIC projects, the latest submitted version is used. For dual-environment projects, the latest published version is used. If no online version exists, specify RightVersion.
+//
+// To compare two historical commits, first query the commit version numbers by using ListPipelineVersions, and then specify both LeftVersion and RightVersion. For example, set LeftVersion to 7 and RightVersion to 8 to compare the 7th and 8th versions.
+//
+// The JSON strings in the left and right snapshots are normalized. Personnel are compared by ID. The arrangement order of steps and connections does not affect the result, but ordered configurations such as field mappings retain their original order. You can first determine which part has changed based on the three equality flags, and then view the corresponding snapshot.
+//
+// Assume that the online version and the draft differ only in the daily scheduling time. You can verify this as follows.
+//
+// ```json
+//
+// {
+//
+//	"CompareCommand": {
+//
+//	  "PipelineId": 12345
+//
+//	}
+//
+// }
+//
+// ```
+//
+// The corresponding response snippet.
+//
+// ```json
+//
+// {
+//
+//	"Data": {
+//
+//	  "BasicInfoEqual": true,
+//
+//	  "ScheduleConfigEqual": false,
+//
+//	  "PipelineConfigEqual": true
+//
+//	}
+//
+// }
+//
+// ```
+//
+// @param tmpReq - ComparePipelineVersionsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ComparePipelineVersionsResponse
+func (client *Client) ComparePipelineVersionsWithContext(ctx context.Context, tmpReq *ComparePipelineVersionsRequest, runtime *dara.RuntimeOptions) (_result *ComparePipelineVersionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ComparePipelineVersionsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.CompareCommand) {
+		request.CompareCommandShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.CompareCommand, dara.String("CompareCommand"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Context) {
+		request.ContextShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Context, dara.String("Context"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.OpTenantId) {
+		query["OpTenantId"] = request.OpTenantId
+	}
+
+	if !dara.IsNil(request.OpUserId) {
+		query["OpUserId"] = request.OpUserId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CompareCommandShrink) {
+		body["CompareCommand"] = request.CompareCommandShrink
+	}
+
+	if !dara.IsNil(request.ContextShrink) {
+		body["Context"] = request.ContextShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ComparePipelineVersions"),
+		Version:     dara.String("2023-06-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ComparePipelineVersionsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates an ad hoc query file.
 //
 // @param tmpReq - CreateAdHocFileRequest
@@ -2959,6 +3131,66 @@ func (client *Client) CreateKgRelationWithContext(ctx context.Context, tmpReq *C
 		BodyType:    dara.String("json"),
 	}
 	_result = &CreateKgRelationResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a knowledge graph workspace.
+//
+// @param tmpReq - CreateKgWorkspaceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateKgWorkspaceResponse
+func (client *Client) CreateKgWorkspaceWithContext(ctx context.Context, tmpReq *CreateKgWorkspaceRequest, runtime *dara.RuntimeOptions) (_result *CreateKgWorkspaceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateKgWorkspaceShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.CreateCommand) {
+		request.CreateCommandShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.CreateCommand, dara.String("CreateCommand"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.OpTenantId) {
+		query["OpTenantId"] = request.OpTenantId
+	}
+
+	if !dara.IsNil(request.OpUserId) {
+		query["OpUserId"] = request.OpUserId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CreateCommandShrink) {
+		body["CreateCommand"] = request.CreateCommandShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateKgWorkspace"),
+		Version:     dara.String("2023-06-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateKgWorkspaceResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -5539,6 +5771,70 @@ func (client *Client) DeleteKgRelationWithContext(ctx context.Context, request *
 		BodyType:    dara.String("json"),
 	}
 	_result = &DeleteKgRelationResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes table management synchronously.
+//
+// @param tmpReq - DeleteManageTableRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteManageTableResponse
+func (client *Client) DeleteManageTableWithContext(ctx context.Context, tmpReq *DeleteManageTableRequest, runtime *dara.RuntimeOptions) (_result *DeleteManageTableResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &DeleteManageTableShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.DeleteCommand) {
+		request.DeleteCommandShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.DeleteCommand, dara.String("DeleteCommand"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.OpTenantId) {
+		query["OpTenantId"] = request.OpTenantId
+	}
+
+	if !dara.IsNil(request.OpUserId) {
+		query["OpUserId"] = request.OpUserId
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		query["ProjectId"] = request.ProjectId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DeleteCommandShrink) {
+		body["DeleteCommand"] = request.DeleteCommandShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteManageTable"),
+		Version:     dara.String("2023-06-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteManageTableResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -11093,6 +11389,58 @@ func (client *Client) GetKgAuthorizedWorkspacesWithContext(ctx context.Context, 
 
 // Summary:
 //
+// Retrieves the knowledge graph data purge results.
+//
+// @param request - GetKgDataClearResultRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetKgDataClearResultResponse
+func (client *Client) GetKgDataClearResultWithContext(ctx context.Context, request *GetKgDataClearResultRequest, runtime *dara.RuntimeOptions) (_result *GetKgDataClearResultResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.OpTenantId) {
+		query["OpTenantId"] = request.OpTenantId
+	}
+
+	if !dara.IsNil(request.OpUserId) {
+		query["OpUserId"] = request.OpUserId
+	}
+
+	if !dara.IsNil(request.TaskId) {
+		query["TaskId"] = request.TaskId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetKgDataClearResult"),
+		Version:     dara.String("2023-06-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetKgDataClearResultResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the details of a knowledge graph entity record. Available since version 6.1.1.
 //
 // @param request - GetKgEntityRequest
@@ -15713,6 +16061,66 @@ func (client *Client) GrantResourcePermissionWithContext(ctx context.Context, tm
 
 // Summary:
 //
+// Processes an approval task by approving or rejecting it. Only approval tasks in the internal approval system are supported. For approval tasks in external approval systems such as DingTalk, Lark, or third-party systems, process them in the corresponding systems.
+//
+// @param tmpReq - HandleApprovalTaskRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return HandleApprovalTaskResponse
+func (client *Client) HandleApprovalTaskWithContext(ctx context.Context, tmpReq *HandleApprovalTaskRequest, runtime *dara.RuntimeOptions) (_result *HandleApprovalTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &HandleApprovalTaskShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.HandleCommand) {
+		request.HandleCommandShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.HandleCommand, dara.String("HandleCommand"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.OpTenantId) {
+		query["OpTenantId"] = request.OpTenantId
+	}
+
+	if !dara.IsNil(request.OpUserId) {
+		query["OpUserId"] = request.OpUserId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.HandleCommandShrink) {
+		body["HandleCommand"] = request.HandleCommandShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("HandleApprovalTask"),
+		Version:     dara.String("2023-06-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &HandleApprovalTaskResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Imports the knowledge graph model definition. Release version: v6.1.1.
 //
 // @param tmpReq - ImportKgSchemaRequest
@@ -18337,6 +18745,128 @@ func (client *Client) ListOperationRecordWithContext(ctx context.Context, tmpReq
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListOperationRecordResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the submit records of a task by pipeline, file, or scheduling node ID, returning up to 100 records.
+//
+// Description:
+//
+// Specify only one of PipelineId, FileId, or NodeId in QueryId. The result includes the version number, submitter, submission time, comment, and publish status, but does not include unsubmitted drafts or the version configuration body. You can use the returned Version as the LeftVersion or RightVersion for ComparePipelineVersions.
+//
+// Use a pipeline ID to query version records.
+//
+// ```json
+//
+// {
+//
+//	"QueryId": {
+//
+//	  "PipelineId": 12345
+//
+//	}
+//
+// }
+//
+// ```
+//
+// Corresponding response snippet.
+//
+// ```json
+//
+// {
+//
+//	"Data": {
+//
+//	  "Versions": [
+//
+//	    {
+//
+//	      "Version": 8,
+//
+//	      "Published": true
+//
+//	    },
+//
+//	    {
+//
+//	      "Version": 7,
+//
+//	      "Published": true
+//
+//	    }
+//
+//	  ]
+//
+//	}
+//
+// }
+//
+// ```
+//
+// @param tmpReq - ListPipelineVersionsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListPipelineVersionsResponse
+func (client *Client) ListPipelineVersionsWithContext(ctx context.Context, tmpReq *ListPipelineVersionsRequest, runtime *dara.RuntimeOptions) (_result *ListPipelineVersionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListPipelineVersionsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Context) {
+		request.ContextShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Context, dara.String("Context"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.QueryId) {
+		request.QueryIdShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.QueryId, dara.String("QueryId"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.OpTenantId) {
+		query["OpTenantId"] = request.OpTenantId
+	}
+
+	if !dara.IsNil(request.OpUserId) {
+		query["OpUserId"] = request.OpUserId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ContextShrink) {
+		body["Context"] = request.ContextShrink
+	}
+
+	if !dara.IsNil(request.QueryIdShrink) {
+		body["QueryId"] = request.QueryIdShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListPipelineVersions"),
+		Version:     dara.String("2023-06-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListPipelineVersionsResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -21969,6 +22499,66 @@ func (client *Client) QueryPipelineSubmitResultWithContext(ctx context.Context, 
 
 // Summary:
 //
+// Refreshes the metadata of a table by using manual synchronization based on the asset inventory.
+//
+// @param tmpReq - RefreshTableMetadataRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RefreshTableMetadataResponse
+func (client *Client) RefreshTableMetadataWithContext(ctx context.Context, tmpReq *RefreshTableMetadataRequest, runtime *dara.RuntimeOptions) (_result *RefreshTableMetadataResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &RefreshTableMetadataShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.RefreshCommand) {
+		request.RefreshCommandShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.RefreshCommand, dara.String("RefreshCommand"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.OpTenantId) {
+		query["OpTenantId"] = request.OpTenantId
+	}
+
+	if !dara.IsNil(request.OpUserId) {
+		query["OpUserId"] = request.OpUserId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.RefreshCommandShrink) {
+		body["RefreshCommand"] = request.RefreshCommandShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RefreshTableMetadata"),
+		Version:     dara.String("2023-06-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RefreshTableMetadataResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes a regular member from a data service application. Only the application owner can perform this operation. Available since v6.0.0.
 //
 // @param tmpReq - RemoveDataServiceAppMemberRequest
@@ -23887,6 +24477,66 @@ func (client *Client) SubmitRectifyFlowForReviewWithContext(ctx context.Context,
 		BodyType:    dara.String("json"),
 	}
 	_result = &SubmitRectifyFlowForReviewResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Switches the type of an offline task between scheduled and manual tasks (supported only for tasks in the draft state).
+//
+// @param tmpReq - SwitchBatchTaskTypeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SwitchBatchTaskTypeResponse
+func (client *Client) SwitchBatchTaskTypeWithContext(ctx context.Context, tmpReq *SwitchBatchTaskTypeRequest, runtime *dara.RuntimeOptions) (_result *SwitchBatchTaskTypeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &SwitchBatchTaskTypeShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.SwitchCommand) {
+		request.SwitchCommandShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.SwitchCommand, dara.String("SwitchCommand"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.OpTenantId) {
+		query["OpTenantId"] = request.OpTenantId
+	}
+
+	if !dara.IsNil(request.OpUserId) {
+		query["OpUserId"] = request.OpUserId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.SwitchCommandShrink) {
+		body["SwitchCommand"] = request.SwitchCommandShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SwitchBatchTaskType"),
+		Version:     dara.String("2023-06-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SwitchBatchTaskTypeResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -26345,6 +26995,230 @@ func (client *Client) UpdatePipelineByAsyncWithContext(ctx context.Context, tmpR
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdatePipelineByAsyncResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Synchronously modifies the basic information, scheduling configuration, or runtime settings of a specified task. Fields that are not provided remain unchanged. If a non-empty pipeline graph or script is provided, it replaces the entire existing configuration.
+//
+// Description:
+//
+// Applies to existing integration pipelines and workflows. Workflows are supported only in basic projects. Permissions and configurable items are validated based on the actual task type. This operation does not support switching task types or configuration modes.
+//
+// - In NodeInfo, specify only one of the following identifiers: PipelineId, FileId, or NodeId. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.
+//
+// - Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null is not used to clear configurations.
+//
+// - Within the same scheduling cycle, you can modify only the cronExpression. When switching cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed through basic templates, modify the time in the template.
+//
+// - In graph mode, a non-empty PipelineConfig replaces all steps and hops. For example, to delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.
+//
+// - When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, submission validation is performed and the system attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+//
+// For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following snippet of business parameters. Pass the tenant and Context separately, and replace the task identifier.
+//
+// ```json
+//
+// {"UpdateCommand":{"NodeInfo":{"PipelineId":12345},"ScheduleConfig":"{\\"cronExpression\\":\\"0 0 4 	- 	- ?\\"}","Submit":false}}
+//
+// ```
+//
+// To turn off the allow rerun switch separately, you can call the operation as follows. The spelling of rerunable follows the API definition and is configured separately from the automatic rerun count and interval.
+//
+// ```json
+//
+// {
+//
+//	"UpdateCommand": {
+//
+//	  "NodeInfo": {
+//
+//	    "PipelineId": 12345
+//
+//	  },
+//
+//	  "ScheduleConfig": "{\\"rerunable\\":false}"
+//
+//	}
+//
+// }
+//
+// ```
+//
+// **Move a task and modify the scheduling time at the same time**
+//
+// The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.
+//
+// ```json
+//
+// {
+//
+//	"UpdateCommand": {
+//
+//	  "NodeInfo": {
+//
+//	    "PipelineId": 12345,
+//
+//	    "Directory": "/orders"
+//
+//	  },
+//
+//	  "ScheduleConfig": "{\\"cronExpression\\":\\"0 0 4 	- 	- ?\\"}",
+//
+//	  "Submit": false
+//
+//	}
+//
+// }
+//
+// ```
+//
+// A combined update saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the completed save or submission is not automatically rolled back. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+//
+// **Construct a scheduling increment**
+//
+// Java callers can use the following method to generate a string that contains only one scheduling field.
+//
+// ```java
+//
+// String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+//
+//	.cronExpression("0 0 4 	- 	- ?")
+//
+//	.build()
+//
+//	.toJsonString();
+//
+// ```
+//
+// **Construct steps in graph mode**
+//
+// The following is a snippet of a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.
+//
+// ```json
+//
+// {
+//
+//	"StepName": "read_orders",
+//
+//	"StepType": "input",
+//
+//	"Key": "mysqlinput",
+//
+//	"PluginConfig": "{\\"column\\":[{\\"name\\":\\"id\\",\\"type\\":\\"BIGINT\\"}],\\"dataSourceCategory\\":\\"DATA_SOURCE\\",\\"dsId\\":\\"123\\",\\"multiTable\\":false,\\"prefix\\":\\"orders\\",\\"tables\\":[\\"orders\\"],\\"timeZoneFrom\\":\\"datasource\\"}"
+//
+// }
+//
+// ```
+//
+// Java callers can use OAStepConfig.builder().stepName("read_orders").pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns filled in. This method automatically fills in StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+//
+// **Combination rules for scheduling fields**
+//
+// The following fields are located in ScheduleConfig and are case-sensitive. When you modify only the scheduling configuration, omit PipelineConfig and PipelineJson.
+//
+// - To pause scheduling, pass `{"paused":true}`. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.
+//
+// - opsOwnerList and developOwnerList are string arrays of user IDs for O&M and development owners, respectively. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.
+//
+// - rerunable is the allow rerun switch. In executeRerunConfig, followSystem specifies whether to follow the system settings. customRerunTimes and customRerunInterval are the custom rerun count and interval, respectively, and are both represented as strings. Refer to VdmExecuteRerunConfig.
+//
+// - validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.
+//
+// - When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. For each time period, fill in startTime, endTime, customInterval, and customIntervalUnit according to VdmCustomIntervalConfig.
+//
+// - After you modify the primary cronExpression, conditions in conditionScheduleParamDTOList where followScheduleParam is true are updated synchronously. Independent conditions continue to use their own expressions. For the condition structure, refer to VdmConditionScheduleParam.
+//
+// - Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, fill in nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. When you modify only the scheduling time, omit this list. When you replace the graph or script at the same time, dependencies are re-parsed. For dependency items, refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig.
+//
+// The preceding types starting with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+//
+// The following snippet of business parameters sets the custom rerun count to 4 and the concurrency to 5, while retaining the original rerun interval.
+//
+// ```json
+//
+// {
+//
+//	"UpdateCommand": {
+//
+//	  "NodeInfo": {
+//
+//	    "PipelineId": 12345
+//
+//	  },
+//
+//	  "ScheduleConfig": "{\\"executeRerunConfig\\":{\\"followSystem\\":false,\\"customRerunTimes\\":\\"4\\"}}",
+//
+//	  "Settings": "{\\"speed\\":{\\"concurrent\\":5}}"
+//
+//	}
+//
+// }
+//
+// ```
+//
+// @param tmpReq - UpdatePipelineIncrementallyRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdatePipelineIncrementallyResponse
+func (client *Client) UpdatePipelineIncrementallyWithContext(ctx context.Context, tmpReq *UpdatePipelineIncrementallyRequest, runtime *dara.RuntimeOptions) (_result *UpdatePipelineIncrementallyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdatePipelineIncrementallyShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Context) {
+		request.ContextShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Context, dara.String("Context"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.UpdateCommand) {
+		request.UpdateCommandShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.UpdateCommand, dara.String("UpdateCommand"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.OpTenantId) {
+		query["OpTenantId"] = request.OpTenantId
+	}
+
+	if !dara.IsNil(request.OpUserId) {
+		query["OpUserId"] = request.OpUserId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ContextShrink) {
+		body["Context"] = request.ContextShrink
+	}
+
+	if !dara.IsNil(request.UpdateCommandShrink) {
+		body["UpdateCommand"] = request.UpdateCommandShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdatePipelineIncrementally"),
+		Version:     dara.String("2023-06-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdatePipelineIncrementallyResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

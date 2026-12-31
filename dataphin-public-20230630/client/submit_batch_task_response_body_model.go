@@ -24,7 +24,7 @@ type iSubmitBatchTaskResponseBody interface {
 }
 
 type SubmitBatchTaskResponseBody struct {
-	// The error code returned. A value of OK indicates that the request is normal.
+	// The error code. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type SubmitBatchTaskResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The error message returned.
+	// The error message.
 	//
 	// example:
 	//
