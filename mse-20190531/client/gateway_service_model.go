@@ -28,33 +28,33 @@ type iGatewayService interface {
 }
 
 type GatewayService struct {
-	// The traffic policy of the service.
+	// The service policy.
 	GatewayTrafficPolicy *TrafficPolicy `json:"GatewayTrafficPolicy,omitempty" xml:"GatewayTrafficPolicy,omitempty"`
-	// The unique ID of the gateway.
+	// The gateway instance ID.
 	//
 	// example:
 	//
 	// gw-913a49bab6c5461187a3305fb8da****
 	GatewayUniqueId *string `json:"GatewayUniqueId,omitempty" xml:"GatewayUniqueId,omitempty"`
-	// The name of the group to which the service belongs.
+	// The group to which the service belongs.
 	//
 	// example:
 	//
 	// DEFAULT_GROUP
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The ID of the service.
+	// The service ID.
 	//
 	// example:
 	//
 	// 1
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The metadata of the service.
+	// The service address information when the service source is DNS or a static address.
 	//
 	// example:
 	//
 	// [\"192.168.0.xxx:80\"]
 	MetaInfo *string `json:"MetaInfo,omitempty" xml:"MetaInfo,omitempty"`
-	// The name of the service.
+	// The service name.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type GatewayService struct {
 	//
 	// public
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The source type of the service.
+	// The service source.
 	//
 	// example:
 	//

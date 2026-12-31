@@ -23,10 +23,6 @@ type iCreateOrUpdateSwimmingLaneGroupResponseBody interface {
 
 type CreateOrUpdateSwimmingLaneGroupResponseBody struct {
 	// The data overview.
-	//
-	// example:
-	//
-	// {}
 	Data *CreateOrUpdateSwimmingLaneGroupResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error code.
 	//

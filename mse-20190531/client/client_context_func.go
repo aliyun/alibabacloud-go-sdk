@@ -15529,6 +15529,98 @@ func (client *Client) UpdateGatewayDomainWithContext(ctx context.Context, tmpReq
 
 // Summary:
 //
+// Updates the elastic policy of a cloud-native gateway.
+//
+// Description:
+//
+// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/mse/product-overview/billing-overview-2/) of cloud-native gateways.**
+//
+// You can set the target number of nodes for each time period based on time, or configure the scaling policy based on load watermarks. Elastic nodes are billed separately based on the number of nodes and usage duration. Disabling auto scaling does not release existing elastic nodes, and these nodes continue to incur charges.
+//
+// Before you modify the policy, confirm that the gateway is active and has been scaled in to the fixed number of nodes. You can invoke [GetGateway](https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-getgateway) to query the current elastic policy and the number of nodes.
+//
+// When you update a scheduled policy, submit all time periods that you want to retain at a time. The target number of nodes for each time period is calculated separately and includes the fixed nodes. For more information, see [Configure auto scaling for a cloud-native gateway](https://www.alibabacloud.com/help/en/mse/user-guide/enable-automatic-gateway-elasticity).
+//
+// @param tmpReq - UpdateGatewayElasticPolicyRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateGatewayElasticPolicyResponse
+func (client *Client) UpdateGatewayElasticPolicyWithContext(ctx context.Context, tmpReq *UpdateGatewayElasticPolicyRequest, runtime *dara.RuntimeOptions) (_result *UpdateGatewayElasticPolicyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdateGatewayElasticPolicyShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.EnableScaleTimePolicyList) {
+		request.EnableScaleTimePolicyListShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.EnableScaleTimePolicyList, dara.String("EnableScaleTimePolicyList"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.TimePolicyList) {
+		request.TimePolicyListShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.TimePolicyList, dara.String("TimePolicyList"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AcceptLanguage) {
+		query["AcceptLanguage"] = request.AcceptLanguage
+	}
+
+	if !dara.IsNil(request.Elastic) {
+		query["Elastic"] = request.Elastic
+	}
+
+	if !dara.IsNil(request.ElasticType) {
+		query["ElasticType"] = request.ElasticType
+	}
+
+	if !dara.IsNil(request.EnableScaleTimePolicyListShrink) {
+		query["EnableScaleTimePolicyList"] = request.EnableScaleTimePolicyListShrink
+	}
+
+	if !dara.IsNil(request.GatewayUniqueId) {
+		query["GatewayUniqueId"] = request.GatewayUniqueId
+	}
+
+	if !dara.IsNil(request.LoadWarningThreshold) {
+		query["LoadWarningThreshold"] = request.LoadWarningThreshold
+	}
+
+	if !dara.IsNil(request.MaxReplica) {
+		query["MaxReplica"] = request.MaxReplica
+	}
+
+	if !dara.IsNil(request.TimePolicyListShrink) {
+		query["TimePolicyList"] = request.TimePolicyListShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateGatewayElasticPolicy"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateGatewayElasticPolicyResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates a throttling rule of a gateway.
 //
 // @param request - UpdateGatewayFlowRuleRequest

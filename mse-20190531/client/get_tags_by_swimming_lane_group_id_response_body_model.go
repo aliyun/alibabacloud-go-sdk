@@ -23,10 +23,6 @@ type iGetTagsBySwimmingLaneGroupIdResponseBody interface {
 
 type GetTagsBySwimmingLaneGroupIdResponseBody struct {
 	// The tag data.
-	//
-	// example:
-	//
-	// ["gray"]
 	Data []*string `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The error code.
 	//

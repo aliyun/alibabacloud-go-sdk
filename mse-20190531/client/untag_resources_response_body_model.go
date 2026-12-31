@@ -30,19 +30,19 @@ type UntagResourcesResponseBody struct {
 	//
 	// example:
 	//
-	// Request processed successfully
+	// The request is processed successfully
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 58E06A0A-BD2C-47A0-99C2-B100F353****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - `true`: The request was successful.
+	// - `true`: The request is successful.
 	//
-	// - `false`: The request failed.
+	// - `false`: The request fails.
 	//
 	// example:
 	//

@@ -39,10 +39,6 @@ type DeleteFlowRulesRequest struct {
 	// spring-cloud-a
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
 	// The IDs of the rules to be deleted.
-	//
-	// example:
-	//
-	// [1,2]
 	Ids []*int64 `json:"Ids,omitempty" xml:"Ids,omitempty" type:"Repeated"`
 	// The microservice namespace to which the application belongs.
 	//

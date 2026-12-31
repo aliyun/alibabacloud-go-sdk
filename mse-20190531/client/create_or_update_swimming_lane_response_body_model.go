@@ -33,10 +33,6 @@ type CreateOrUpdateSwimmingLaneResponseBody struct {
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The data overview.
-	//
-	// example:
-	//
-	// {}
 	Data *CreateOrUpdateSwimmingLaneResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error code.
 	//

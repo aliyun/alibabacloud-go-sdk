@@ -143,10 +143,6 @@ type GetGatewayServiceDetailResponseBodyData struct {
 	// 1
 	GatewayId *int64 `json:"GatewayId,omitempty" xml:"GatewayId,omitempty"`
 	// The service traffic policy.
-	//
-	// example:
-	//
-	// {}
 	GatewayTrafficPolicy *TrafficPolicy `json:"GatewayTrafficPolicy,omitempty" xml:"GatewayTrafficPolicy,omitempty"`
 	// The unique ID of the gateway.
 	//
