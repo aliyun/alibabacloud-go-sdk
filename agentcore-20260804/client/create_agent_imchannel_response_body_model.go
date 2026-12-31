@@ -30,7 +30,7 @@ type CreateAgentIMChannelResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The IM channel information after creation.
+	// The information about the created IM channel.
 	Data *CreateAgentIMChannelResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code. The value is 200 if the request is successful.
 	//
@@ -38,7 +38,7 @@ type CreateAgentIMChannelResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The request processing result message.
+	// The message about the request processing result.
 	//
 	// example:
 	//
@@ -132,7 +132,7 @@ type CreateAgentIMChannelResponseBodyData struct {
 	//
 	// agent-1
 	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
-	// The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
+	// The protocol that is configured for the channel in AppFlow. The value is null if no connection flow is configured.
 	//
 	// if can be null:
 	// true
@@ -141,7 +141,7 @@ type CreateAgentIMChannelResponseBodyData struct {
 	//
 	// OPENAI_CHAT_COMPLETIONS
 	AppliedProtocolType *string `json:"appliedProtocolType,omitempty" xml:"appliedProtocolType,omitempty"`
-	// The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.
+	// The channel behavior configuration.
 	ChannelConfig *CreateAgentIMChannelResponseBodyDataChannelConfig `json:"channelConfig,omitempty" xml:"channelConfig,omitempty" type:"Struct"`
 	// The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
 	//
@@ -155,11 +155,11 @@ type CreateAgentIMChannelResponseBodyData struct {
 	//
 	// 2026-01-01T00:00:00Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The channel credential summary. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
+	// The summary of the channel credentials. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
 	CredentialSummary *CreateAgentIMChannelResponseBodyDataCredentialSummary `json:"credentialSummary,omitempty" xml:"credentialSummary,omitempty" type:"Struct"`
 	// Specifies whether to enable the IM channel. Default value: true.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The public network access address of the attached ServiceEndpoint.
+	// The public network access address of the attached service endpoint.
 	//
 	// example:
 	//
@@ -171,13 +171,25 @@ type CreateAgentIMChannelResponseBodyData struct {
 	//
 	// imc-1
 	ImChannelId *string `json:"imChannelId,omitempty" xml:"imChannelId,omitempty"`
-	// The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
+	// The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
 	//
 	// example:
 	//
 	// se-1
 	ServiceEndpointId *string `json:"serviceEndpointId,omitempty" xml:"serviceEndpointId,omitempty"`
-	// The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).
+	// The IM channel status. Valid values:
+	//
+	// - CREATING: creating
+	//
+	// - READY: ready
+	//
+	// - UPDATING: updating
+	//
+	// - FAILED: failed
+	//
+	// - DELETING: deleting
+	//
+	// - DELETE_FAILED: deletion failed
 	//
 	// example:
 	//
@@ -195,6 +207,12 @@ type CreateAgentIMChannelResponseBodyData struct {
 	//
 	// 2026-01-01T00:00:00Z
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+	// This parameter is returned only when you call GetAgentIMChannel to query a ready TEAMS channel and the query is successful. Configure this address as the message endpoint for the Teams bot.
+	//
+	// example:
+	//
+	// https://hooks.example.com/teams
+	WebhookUrl *string `json:"webhookUrl,omitempty" xml:"webhookUrl,omitempty"`
 	// The workspace ID.
 	//
 	// example:
@@ -261,6 +279,10 @@ func (s *CreateAgentIMChannelResponseBodyData) GetStatusReason() *string {
 
 func (s *CreateAgentIMChannelResponseBodyData) GetUpdateTime() *string {
 	return s.UpdateTime
+}
+
+func (s *CreateAgentIMChannelResponseBodyData) GetWebhookUrl() *string {
+	return s.WebhookUrl
 }
 
 func (s *CreateAgentIMChannelResponseBodyData) GetWorkspaceId() *string {
@@ -332,6 +354,11 @@ func (s *CreateAgentIMChannelResponseBodyData) SetUpdateTime(v string) *CreateAg
 	return s
 }
 
+func (s *CreateAgentIMChannelResponseBodyData) SetWebhookUrl(v string) *CreateAgentIMChannelResponseBodyData {
+	s.WebhookUrl = &v
+	return s
+}
+
 func (s *CreateAgentIMChannelResponseBodyData) SetWorkspaceId(v string) *CreateAgentIMChannelResponseBodyData {
 	s.WorkspaceId = &v
 	return s
@@ -352,6 +379,12 @@ func (s *CreateAgentIMChannelResponseBodyData) Validate() error {
 }
 
 type CreateAgentIMChannelResponseBodyDataChannelConfig struct {
+	// Specifies whether members in the same group chat share the session context. This feature is disabled by default.
+	//
+	// example:
+	//
+	// false
+	GroupSession *bool `json:"groupSession,omitempty" xml:"groupSession,omitempty"`
 	// Specifies whether to display the thinking process in IM messages. Default value: false.
 	ShowThinking *bool `json:"showThinking,omitempty" xml:"showThinking,omitempty"`
 	// Specifies whether to display the tool calling process in IM messages. Default value: false.
@@ -366,12 +399,21 @@ func (s CreateAgentIMChannelResponseBodyDataChannelConfig) GoString() string {
 	return s.String()
 }
 
+func (s *CreateAgentIMChannelResponseBodyDataChannelConfig) GetGroupSession() *bool {
+	return s.GroupSession
+}
+
 func (s *CreateAgentIMChannelResponseBodyDataChannelConfig) GetShowThinking() *bool {
 	return s.ShowThinking
 }
 
 func (s *CreateAgentIMChannelResponseBodyDataChannelConfig) GetShowToolCalls() *bool {
 	return s.ShowToolCalls
+}
+
+func (s *CreateAgentIMChannelResponseBodyDataChannelConfig) SetGroupSession(v bool) *CreateAgentIMChannelResponseBodyDataChannelConfig {
+	s.GroupSession = &v
+	return s
 }
 
 func (s *CreateAgentIMChannelResponseBodyDataChannelConfig) SetShowThinking(v bool) *CreateAgentIMChannelResponseBodyDataChannelConfig {

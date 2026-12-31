@@ -24,7 +24,7 @@ type iGetAgentIMChannelResponseBody interface {
 }
 
 type GetAgentIMChannelResponseBody struct {
-	// The business status code. The value is SUCCESS for a successful request.
+	// The business status code. The value is SUCCESS if the request is successful.
 	//
 	// example:
 	//
@@ -32,13 +32,13 @@ type GetAgentIMChannelResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The IM channel details.
 	Data *GetAgentIMChannelResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code. The value is 200 for a successful request.
+	// The HTTP status code. The value is 200 if the request is successful.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The request processing result message.
+	// The message about the request processing result.
 	//
 	// example:
 	//
@@ -159,7 +159,7 @@ type GetAgentIMChannelResponseBodyData struct {
 	CredentialSummary *GetAgentIMChannelResponseBodyDataCredentialSummary `json:"credentialSummary,omitempty" xml:"credentialSummary,omitempty" type:"Struct"`
 	// Specifies whether the IM channel is enabled. Default value: true.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The public network access URL of the attached service endpoint.
+	// The public network access URL of the attached ServiceEndpoint.
 	//
 	// example:
 	//
@@ -171,7 +171,7 @@ type GetAgentIMChannelResponseBodyData struct {
 	//
 	// imc-1
 	ImChannelId *string `json:"imChannelId,omitempty" xml:"imChannelId,omitempty"`
-	// The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
+	// The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the Ready state, and have a public IP address.
 	//
 	// example:
 	//
@@ -195,6 +195,12 @@ type GetAgentIMChannelResponseBodyData struct {
 	//
 	// 2026-01-01T00:00:00Z
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+	// Returned only when GetAgentIMChannel successfully queries a ready TEAMS channel. Configure this URL as the message endpoint for the Teams bot.
+	//
+	// example:
+	//
+	// https://hooks.example.com/teams
+	WebhookUrl *string `json:"webhookUrl,omitempty" xml:"webhookUrl,omitempty"`
 	// The workspace ID.
 	//
 	// example:
@@ -261,6 +267,10 @@ func (s *GetAgentIMChannelResponseBodyData) GetStatusReason() *string {
 
 func (s *GetAgentIMChannelResponseBodyData) GetUpdateTime() *string {
 	return s.UpdateTime
+}
+
+func (s *GetAgentIMChannelResponseBodyData) GetWebhookUrl() *string {
+	return s.WebhookUrl
 }
 
 func (s *GetAgentIMChannelResponseBodyData) GetWorkspaceId() *string {
@@ -332,6 +342,11 @@ func (s *GetAgentIMChannelResponseBodyData) SetUpdateTime(v string) *GetAgentIMC
 	return s
 }
 
+func (s *GetAgentIMChannelResponseBodyData) SetWebhookUrl(v string) *GetAgentIMChannelResponseBodyData {
+	s.WebhookUrl = &v
+	return s
+}
+
 func (s *GetAgentIMChannelResponseBodyData) SetWorkspaceId(v string) *GetAgentIMChannelResponseBodyData {
 	s.WorkspaceId = &v
 	return s
@@ -352,6 +367,12 @@ func (s *GetAgentIMChannelResponseBodyData) Validate() error {
 }
 
 type GetAgentIMChannelResponseBodyDataChannelConfig struct {
+	// Specifies whether members in the same group chat share the session context. Disabled by default.
+	//
+	// example:
+	//
+	// false
+	GroupSession *bool `json:"groupSession,omitempty" xml:"groupSession,omitempty"`
 	// Specifies whether to display the thinking process in IM messages. Default value: false.
 	ShowThinking *bool `json:"showThinking,omitempty" xml:"showThinking,omitempty"`
 	// Specifies whether to display the tool calling process in IM messages. Default value: false.
@@ -366,12 +387,21 @@ func (s GetAgentIMChannelResponseBodyDataChannelConfig) GoString() string {
 	return s.String()
 }
 
+func (s *GetAgentIMChannelResponseBodyDataChannelConfig) GetGroupSession() *bool {
+	return s.GroupSession
+}
+
 func (s *GetAgentIMChannelResponseBodyDataChannelConfig) GetShowThinking() *bool {
 	return s.ShowThinking
 }
 
 func (s *GetAgentIMChannelResponseBodyDataChannelConfig) GetShowToolCalls() *bool {
 	return s.ShowToolCalls
+}
+
+func (s *GetAgentIMChannelResponseBodyDataChannelConfig) SetGroupSession(v bool) *GetAgentIMChannelResponseBodyDataChannelConfig {
+	s.GroupSession = &v
+	return s
 }
 
 func (s *GetAgentIMChannelResponseBodyDataChannelConfig) SetShowThinking(v bool) *GetAgentIMChannelResponseBodyDataChannelConfig {
@@ -389,7 +419,7 @@ func (s *GetAgentIMChannelResponseBodyDataChannelConfig) Validate() error {
 }
 
 type GetAgentIMChannelResponseBodyDataCredentialSummary struct {
-	// The list of configured secret field names. Secret values are not included.
+	// The list of configured secret field names, excluding secret values.
 	ConfiguredSecretFields []*string `json:"configuredSecretFields,omitempty" xml:"configuredSecretFields,omitempty" type:"Repeated"`
 	// The non-sensitive credential fields and their values.
 	NonSecretFields map[string]*string `json:"nonSecretFields,omitempty" xml:"nonSecretFields,omitempty"`

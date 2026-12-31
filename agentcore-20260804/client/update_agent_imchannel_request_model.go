@@ -64,9 +64,9 @@ func (s *UpdateAgentIMChannelRequest) Validate() error {
 type UpdateAgentIMChannelRequestBody struct {
 	// The channel behavior configuration. If provided, it fully replaces the existing configuration. An empty object restores the default values.
 	ChannelConfig *UpdateAgentIMChannelRequestBodyChannelConfig `json:"channelConfig,omitempty" xml:"channelConfig,omitempty" type:"Struct"`
-	// Specifies whether to enable the IM channel. Default value: true.
+	// Specifies whether the IM channel is enabled. Default value: true.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// Optional. If omitted, the original protocol is retained. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after saving.
+	// Optional. If omitted, the original protocol is used. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after the configuration is saved.
 	//
 	// example:
 	//
@@ -134,6 +134,12 @@ func (s *UpdateAgentIMChannelRequestBody) Validate() error {
 }
 
 type UpdateAgentIMChannelRequestBodyChannelConfig struct {
+	// Specifies whether members in the same group chat share the session context. Default value: false.
+	//
+	// example:
+	//
+	// false
+	GroupSession *bool `json:"groupSession,omitempty" xml:"groupSession,omitempty"`
 	// Specifies whether to display the thinking process in IM messages. Default value: false.
 	ShowThinking *bool `json:"showThinking,omitempty" xml:"showThinking,omitempty"`
 	// Specifies whether to display the tool calling process in IM messages. Default value: false.
@@ -148,12 +154,21 @@ func (s UpdateAgentIMChannelRequestBodyChannelConfig) GoString() string {
 	return s.String()
 }
 
+func (s *UpdateAgentIMChannelRequestBodyChannelConfig) GetGroupSession() *bool {
+	return s.GroupSession
+}
+
 func (s *UpdateAgentIMChannelRequestBodyChannelConfig) GetShowThinking() *bool {
 	return s.ShowThinking
 }
 
 func (s *UpdateAgentIMChannelRequestBodyChannelConfig) GetShowToolCalls() *bool {
 	return s.ShowToolCalls
+}
+
+func (s *UpdateAgentIMChannelRequestBodyChannelConfig) SetGroupSession(v bool) *UpdateAgentIMChannelRequestBodyChannelConfig {
+	s.GroupSession = &v
+	return s
 }
 
 func (s *UpdateAgentIMChannelRequestBodyChannelConfig) SetShowThinking(v bool) *UpdateAgentIMChannelRequestBodyChannelConfig {

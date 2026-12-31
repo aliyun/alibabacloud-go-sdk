@@ -157,7 +157,7 @@ type UpdateAgentIMChannelResponseBodyData struct {
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
 	// The channel credential summary. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
 	CredentialSummary *UpdateAgentIMChannelResponseBodyDataCredentialSummary `json:"credentialSummary,omitempty" xml:"credentialSummary,omitempty" type:"Struct"`
-	// Specifies whether to enable the IM channel. Default value: true.
+	// Specifies whether the IM channel is enabled. Default value: true.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// The public network access address of the attached ServiceEndpoint.
 	//
@@ -177,7 +177,7 @@ type UpdateAgentIMChannelResponseBodyData struct {
 	//
 	// se-1
 	ServiceEndpointId *string `json:"serviceEndpointId,omitempty" xml:"serviceEndpointId,omitempty"`
-	// The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).
+	// The IM channel status. Valid values: CREATING, READY, UPDATING, FAILED, DELETING, and DELETE_FAILED.
 	//
 	// example:
 	//
@@ -195,6 +195,12 @@ type UpdateAgentIMChannelResponseBodyData struct {
 	//
 	// 2026-01-01T00:00:00Z
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+	// Returned only when a ready TEAMS channel is successfully queried by using GetAgentIMChannel. Configure this address as the message endpoint for the Teams bot.
+	//
+	// example:
+	//
+	// https://hooks.example.com/teams
+	WebhookUrl *string `json:"webhookUrl,omitempty" xml:"webhookUrl,omitempty"`
 	// The workspace ID.
 	//
 	// example:
@@ -261,6 +267,10 @@ func (s *UpdateAgentIMChannelResponseBodyData) GetStatusReason() *string {
 
 func (s *UpdateAgentIMChannelResponseBodyData) GetUpdateTime() *string {
 	return s.UpdateTime
+}
+
+func (s *UpdateAgentIMChannelResponseBodyData) GetWebhookUrl() *string {
+	return s.WebhookUrl
 }
 
 func (s *UpdateAgentIMChannelResponseBodyData) GetWorkspaceId() *string {
@@ -332,6 +342,11 @@ func (s *UpdateAgentIMChannelResponseBodyData) SetUpdateTime(v string) *UpdateAg
 	return s
 }
 
+func (s *UpdateAgentIMChannelResponseBodyData) SetWebhookUrl(v string) *UpdateAgentIMChannelResponseBodyData {
+	s.WebhookUrl = &v
+	return s
+}
+
 func (s *UpdateAgentIMChannelResponseBodyData) SetWorkspaceId(v string) *UpdateAgentIMChannelResponseBodyData {
 	s.WorkspaceId = &v
 	return s
@@ -352,6 +367,12 @@ func (s *UpdateAgentIMChannelResponseBodyData) Validate() error {
 }
 
 type UpdateAgentIMChannelResponseBodyDataChannelConfig struct {
+	// Specifies whether members in the same group chat share the session context. Default value: false.
+	//
+	// example:
+	//
+	// false
+	GroupSession *bool `json:"groupSession,omitempty" xml:"groupSession,omitempty"`
 	// Specifies whether to display the thinking process in IM messages. Default value: false.
 	ShowThinking *bool `json:"showThinking,omitempty" xml:"showThinking,omitempty"`
 	// Specifies whether to display the tool calling process in IM messages. Default value: false.
@@ -366,12 +387,21 @@ func (s UpdateAgentIMChannelResponseBodyDataChannelConfig) GoString() string {
 	return s.String()
 }
 
+func (s *UpdateAgentIMChannelResponseBodyDataChannelConfig) GetGroupSession() *bool {
+	return s.GroupSession
+}
+
 func (s *UpdateAgentIMChannelResponseBodyDataChannelConfig) GetShowThinking() *bool {
 	return s.ShowThinking
 }
 
 func (s *UpdateAgentIMChannelResponseBodyDataChannelConfig) GetShowToolCalls() *bool {
 	return s.ShowToolCalls
+}
+
+func (s *UpdateAgentIMChannelResponseBodyDataChannelConfig) SetGroupSession(v bool) *UpdateAgentIMChannelResponseBodyDataChannelConfig {
+	s.GroupSession = &v
+	return s
 }
 
 func (s *UpdateAgentIMChannelResponseBodyDataChannelConfig) SetShowThinking(v bool) *UpdateAgentIMChannelResponseBodyDataChannelConfig {
@@ -389,7 +419,7 @@ func (s *UpdateAgentIMChannelResponseBodyDataChannelConfig) Validate() error {
 }
 
 type UpdateAgentIMChannelResponseBodyDataCredentialSummary struct {
-	// The list of configured secret field names, excluding secret values.
+	// The list of configured secret field names. Secret values are not included.
 	ConfiguredSecretFields []*string `json:"configuredSecretFields,omitempty" xml:"configuredSecretFields,omitempty" type:"Repeated"`
 	// The non-sensitive credential fields and their values.
 	NonSecretFields map[string]*string `json:"nonSecretFields,omitempty" xml:"nonSecretFields,omitempty"`

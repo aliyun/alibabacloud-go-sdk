@@ -15,6 +15,8 @@ type iListAgentIMChannelsRequest interface {
 	GetMaxResults() *int32
 	SetNextToken(v string) *ListAgentIMChannelsRequest
 	GetNextToken() *string
+	SetServiceEndpointId(v string) *ListAgentIMChannelsRequest
+	GetServiceEndpointId() *string
 	SetStatus(v string) *ListAgentIMChannelsRequest
 	GetStatus() *string
 }
@@ -32,13 +34,19 @@ type ListAgentIMChannelsRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token. Leave this parameter empty for the first call. For subsequent calls, use the nextToken value returned in the previous response.
+	// The pagination token. You do not need to specify this parameter for the first call. For subsequent calls, use the nextToken value returned in the previous response.
 	//
 	// example:
 	//
 	// next-token-1
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
+	// Filters the results by the destination endpoint currently configured for the channel, excluding original endpoints retained only by rebind snapshots. If this parameter is not specified, all channels of the agent are queried.
+	//
+	// example:
+	//
+	// se-123456
+	ServiceEndpointId *string `json:"serviceEndpointId,omitempty" xml:"serviceEndpointId,omitempty"`
+	// The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
 	//
 	// example:
 	//
@@ -66,6 +74,10 @@ func (s *ListAgentIMChannelsRequest) GetNextToken() *string {
 	return s.NextToken
 }
 
+func (s *ListAgentIMChannelsRequest) GetServiceEndpointId() *string {
+	return s.ServiceEndpointId
+}
+
 func (s *ListAgentIMChannelsRequest) GetStatus() *string {
 	return s.Status
 }
@@ -82,6 +94,11 @@ func (s *ListAgentIMChannelsRequest) SetMaxResults(v int32) *ListAgentIMChannels
 
 func (s *ListAgentIMChannelsRequest) SetNextToken(v string) *ListAgentIMChannelsRequest {
 	s.NextToken = &v
+	return s
+}
+
+func (s *ListAgentIMChannelsRequest) SetServiceEndpointId(v string) *ListAgentIMChannelsRequest {
+	s.ServiceEndpointId = &v
 	return s
 }
 

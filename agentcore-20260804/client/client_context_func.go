@@ -321,11 +321,11 @@ func (client *Client) BatchValidateVirtualMcpToolsWithContext(ctx context.Contex
 
 // Summary:
 //
-// 申请知识库资产上传地址
+// Requests a temporary upload URL for a knowledge base asset. After you upload the file by using a PUT request, call CompleteAssetUpload to confirm the upload.
 //
 // Description:
 //
-// 创建或复用资产上传会话。收到 uploadUrl 后，携带返回的 headers，用 PUT 直接上传非空文件的二进制内容，再使用 assetId 和 uploadId 调用 CompleteAssetUpload。普通平台库的文档原件上限为 150 MiB（157286400 字节），含图片的文档按文档计。独立图片、音频和视频原件上限均为 1 GiB（1073741824 字节）。覆盖已有资产须设置 overwrite=true。新结果发布前，原有结果仍可检索。
+// Creates or reuses an asset upload session. After receiving the uploadUrl, use a PUT request with the returned headers to directly upload the binary content of a non-empty file, and then call CompleteAssetUpload with the assetId and uploadId. For standard platform libraries, the maximum size of a document original is 150 MiB (157,286,400 bytes), and documents with embedded images are counted as documents. The maximum size of standalone image, audio, and video originals is 1 GiB (1,073,741,824 bytes). To overwrite an existing asset, set overwrite to true. The original results remain retrievable until the new results are published.
 //
 // @param tmpReq - BeginAssetUploadRequest
 //
@@ -870,11 +870,13 @@ func (client *Client) CreateAgentFileUploadWithContext(ctx context.Context, work
 
 // Summary:
 //
-// Creates an IM channel for a specified agent and binds it to a publicly accessible ServiceEndpoint.
+// Creates an IM channel for a specified agent and binds it to a publicly accessible service endpoint.
 //
 // Description:
 //
-// Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. During creation, a publicly accessible service endpoint (`ServiceEndpoint`) is bound. After the channel is created, you can query its configuration and status by calling [GetAgentIMChannel](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel).
+// Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
+//
+// When you create the channel, a publicly accessible service endpoint (`ServiceEndpoint`) is bound to it. After the channel is created, you can call [GetAgentIMChannel](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel) to query its configurations and status.
 //
 // @param tmpReq - CreateAgentIMChannelRequest
 //
@@ -1640,7 +1642,7 @@ func (client *Client) CreateExternalAgentBootstrapTokenWithContext(ctx context.C
 
 // Summary:
 //
-// Integrates DingTalk, Lark, or a custom identity source into a workspace for enterprise account logon and user synchronization.
+// Binds an external identity provider such as DingTalk, Lark, or a custom identity source to a workspace for enterprise account logon and user synchronization.
 //
 // Description:
 //
@@ -1658,11 +1660,11 @@ func (client *Client) CreateExternalAgentBootstrapTokenWithContext(ctx context.C
 //
 // | Custom identity source (CustomSSO) | The enterprise wants to integrate its own identity authentication and user management system. | Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration. |
 //
-// A user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon. SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.
+// The user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.
 //
 // ### Bind DingTalk or Lark
 //
-// Enter the enterprise application credentials in metadata. DingTalk requires appKey, appSecret, and corpId. Lark requires appId and appSecret.
+// Enter the enterprise application credentials in metadata: DingTalk requires appKey, appSecret, and corpId, while Lark requires appId and appSecret.
 //
 // Logon is enabled by default. A user synchronization task is executed by default upon the first binding. If you want to select departments before synchronization, set syncOnBind to false.
 //
@@ -1670,7 +1672,7 @@ func (client *Client) CreateExternalAgentBootstrapTokenWithContext(ctx context.C
 //
 // ### Bind a custom identity source
 //
-// When you create a CustomSSO binding, you only need to specify the identity source type:
+// When creating a CustomSSO binding, you only need to specify the identity source type:
 //
 // ```http
 //
@@ -1680,15 +1682,15 @@ func (client *Client) CreateExternalAgentBootstrapTokenWithContext(ctx context.C
 //
 // ```
 //
-// This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in metadata or enable loginEnabled and syncEnabled during creation.
+// This call only creates the user pool. Logon and user synchronization are disabled by default. Do not fill in metadata or enable loginEnabled and syncEnabled during creation.
 //
-// After creation, query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). A return value of WAITING_CONFIGURATION indicates that the user pool is created and you can proceed with the integration configuration:
+// After creation, query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). A return value of WAITING_CONFIGURATION indicates that the user pool has been created and you can proceed with the integration configuration:
 //
 // - **Integrate enterprise account logon**: Call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the SAML integration information of AgentCore and configure it in the enterprise identity system. Then, call [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider) to save the SAML configuration of the enterprise identity system and enable logon as needed.
 //
-// - **Integrate user synchronization**: Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After the external configuration is complete, call [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM) to enable AgentCore user synchronization.
+// - **Integrate user synchronization**: Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After completing the external configuration, call [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM) to enable AgentCore user synchronization.
 //
-// The two processes are independent of each other. You can select one or both based on your business requirements.
+// The two processes are independent of each other. You can select one or integrate both based on your business requirements.
 //
 // @param tmpReq - CreateIdentityProviderRequest
 //
@@ -1962,11 +1964,11 @@ func (client *Client) CreateImageCacheWithContext(ctx context.Context, tmpReq *C
 
 // Summary:
 //
-// Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenantId and workspaceId. The creation is an asynchronous process, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+// Creates a knowledge base in a specified workspace. The creation task runs asynchronously. You can call GetKnowledgeBase to query the progress.
 //
 // Description:
 //
-// Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use standalone media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+// Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use independent media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError fields by calling GetKnowledgeBase or ListKnowledgeBases.
 //
 // @param tmpReq - CreateKnowledgeBaseRequest
 //
@@ -6594,11 +6596,11 @@ func (client *Client) GetImageCacheWithContext(ctx context.Context, imageId *str
 
 // Summary:
 //
-// Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant, and retrieves the creation and deletion progress and failure causes through the status and lastError fields.
+// Queries the configuration and status of a knowledge base. If creation fails, you can view the cause in lastError.
 //
 // Description:
 //
-// Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and refer to the lastError field for the reasons for failed operations. The intelligent pattern does not return specific model, vector dimensions, and chunking configurations.
+// Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and the lastError field for the cause if it failed. The intelligent pattern does not return specific model, vector dimensions, and chunking configurations.
 //
 // @param request - GetKnowledgeBaseRequest
 //
@@ -8076,11 +8078,11 @@ func (client *Client) ListAgentFileEntriesWithContext(ctx context.Context, works
 
 // Summary:
 //
-// Queries the IM channels for a specified agent.
+// Queries the IM channels of a specified agent.
 //
 // Description:
 //
-// Queries the IM channels for a specified agent.
+// Queries the IM channels of a specified agent.
 //
 // @param request - ListAgentIMChannelsRequest
 //
@@ -8107,6 +8109,10 @@ func (client *Client) ListAgentIMChannelsWithContext(ctx context.Context, worksp
 
 	if !dara.IsNil(request.NextToken) {
 		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.ServiceEndpointId) {
+		query["serviceEndpointId"] = request.ServiceEndpointId
 	}
 
 	if !dara.IsNil(request.Status) {
@@ -9222,11 +9228,11 @@ func (client *Client) ListImageCachesWithContext(ctx context.Context, request *L
 
 // Summary:
 //
-// Performs a paged query on knowledge bases in a specified workspace of the current tenant. The paging response includes the status and lastError fields for each item, which are active for tracking the create and delete progress and identifying the cause of failed operations.
+// Performs a paged query of knowledge bases in a specified workspace. This paging operation allows you to view the configuration and creation status of each knowledge base.
 //
 // Description:
 //
-// Performs a paged query on knowledge bases in a specified workspace. You can use the status field to check the creation progress, and the lastError field to view the cause of failed operations. The paging results in the intelligent pattern do not return specific models, vector dimensions, and chunking configurations.
+// Performs a paged query of knowledge bases in a specified workspace. This paging operation allows you to check the creation progress by using the status field and refer to lastError for the cause of a failed creation. In the intelligent pattern, specific models, vector dimensions, and chunking configurations are not returned.
 //
 // @param request - ListKnowledgeBasesRequest
 //
@@ -11870,11 +11876,11 @@ func (client *Client) RevokeMemoryWithContext(ctx context.Context, workspaceId *
 
 // Summary:
 //
-// Queries published and authorized results in a specified knowledge base by using keyword, vector, or hybrid search. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. The search provides eventual consistency. Newly published results can be queried after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+// Retrieves knowledge base content by using text, images, audio, or video, or by combining text with a media file.
 //
 // Description:
 //
-// Performs keyword, vector, or hybrid search in a knowledge base. Returns only published and accessible results. The actual number of results may be less than the topK value. You may need to wait briefly before newly published results can be queried. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Try again later. If a 409 VersionConflict error is returned, retry the request.
+// Performs keyword, vector, or hybrid retrieval in a knowledge base. Only published and accessible results are returned, and the actual number of results may be less than the topK value. Newly published results may require a short wait before they can be retrieved. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Retry the query later. If a 409 VersionConflict error is returned, retry the request.
 //
 // @param tmpReq - SearchKnowledgeBaseRequest
 //
@@ -12222,13 +12228,13 @@ func (client *Client) UpdateAgentIMChannelWithContext(ctx context.Context, works
 
 // Summary:
 //
-// Updates all channel credentials for a specified IM channel. Secrets are not returned in the response.
+// Updates the channel credentials of a specified IM channel. Secrets are not returned in the response.
 //
 // Description:
 //
-// Replaces all access credentials for an IM channel to rotate keys or correct authentication configurations.
+// Replaces the access credentials of an IM channel in full to rotate keys or correct authentication configurations.
 //
-// Submit complete new credentials. The response does not return secrets in plaintext.
+// Submit the complete new credentials. The response does not return secrets in plaintext.
 //
 // @param tmpReq - UpdateAgentIMChannelCredentialRequest
 //
@@ -13221,11 +13227,11 @@ func (client *Client) UpdateIdentityProviderSCIMWithContext(ctx context.Context,
 
 // Summary:
 //
-// Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
+// Updates the name, description, default retrieval configuration, or chunking configuration in custom mode of a knowledge base.
 //
 // Description:
 //
-// Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, embedding model, and embedding dimensions cannot be modified after creation. Chunking configuration modifications are not supported in intelligent mode. In custom mode, the new chunking configuration applies only to subsequently uploaded or reprocessed assets and does not automatically reprocess existing assets.
+// Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, vector model, and dimensions cannot be modified after creation. Chunking configuration cannot be modified in intelligent mode. In custom mode, the new chunking configuration applies only to subsequently uploaded or reprocessed assets and does not automatically reprocess existing assets.
 //
 // @param tmpReq - UpdateKnowledgeBaseRequest
 //

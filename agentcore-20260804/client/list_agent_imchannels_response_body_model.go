@@ -44,7 +44,7 @@ type ListAgentIMChannelsResponseBody struct {
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
 	// The list of IM channels.
 	Items []*ListAgentIMChannelsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The maximum number of entries returned on a single page for this request.
+	// The maximum number of entries returned on a single page for the current request.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type ListAgentIMChannelsResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 	// Indicates whether the request is successful.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of records that match the query conditions.
+	// The total number of records that meet the specified conditions.
 	//
 	// example:
 	//
@@ -210,11 +210,11 @@ type ListAgentIMChannelsResponseBodyItems struct {
 	//
 	// 2026-01-01T00:00:00Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
+	// The summary of the channel credentials. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
 	CredentialSummary *ListAgentIMChannelsResponseBodyItemsCredentialSummary `json:"credentialSummary,omitempty" xml:"credentialSummary,omitempty" type:"Struct"`
 	// Indicates whether the IM channel is enabled. Default value: true.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The public network access URL of the attached ServiceEndpoint.
+	// The public network access address of the attached service endpoint.
 	//
 	// example:
 	//
@@ -226,13 +226,13 @@ type ListAgentIMChannelsResponseBodyItems struct {
 	//
 	// imc-1
 	ImChannelId *string `json:"imChannelId,omitempty" xml:"imChannelId,omitempty"`
-	// The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public network address.
+	// The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
 	//
 	// example:
 	//
 	// se-1
 	ServiceEndpointId *string `json:"serviceEndpointId,omitempty" xml:"serviceEndpointId,omitempty"`
-	// The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
+	// The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
 	//
 	// example:
 	//
@@ -407,6 +407,12 @@ func (s *ListAgentIMChannelsResponseBodyItems) Validate() error {
 }
 
 type ListAgentIMChannelsResponseBodyItemsChannelConfig struct {
+	// If enabled, members in the same group chat share the session context. Disabled by default.
+	//
+	// example:
+	//
+	// false
+	GroupSession *bool `json:"groupSession,omitempty" xml:"groupSession,omitempty"`
 	// Indicates whether to display the thinking process in IM messages. Default value: false.
 	ShowThinking *bool `json:"showThinking,omitempty" xml:"showThinking,omitempty"`
 	// Indicates whether to display the tool calling process in IM messages. Default value: false.
@@ -421,12 +427,21 @@ func (s ListAgentIMChannelsResponseBodyItemsChannelConfig) GoString() string {
 	return s.String()
 }
 
+func (s *ListAgentIMChannelsResponseBodyItemsChannelConfig) GetGroupSession() *bool {
+	return s.GroupSession
+}
+
 func (s *ListAgentIMChannelsResponseBodyItemsChannelConfig) GetShowThinking() *bool {
 	return s.ShowThinking
 }
 
 func (s *ListAgentIMChannelsResponseBodyItemsChannelConfig) GetShowToolCalls() *bool {
 	return s.ShowToolCalls
+}
+
+func (s *ListAgentIMChannelsResponseBodyItemsChannelConfig) SetGroupSession(v bool) *ListAgentIMChannelsResponseBodyItemsChannelConfig {
+	s.GroupSession = &v
+	return s
 }
 
 func (s *ListAgentIMChannelsResponseBodyItemsChannelConfig) SetShowThinking(v bool) *ListAgentIMChannelsResponseBodyItemsChannelConfig {
