@@ -6,6 +6,9 @@ import (
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
+	_uaReflect "reflect"
+	_uaDebug "runtime/debug"
+	_uaStrings "strings"
 )
 
 type Client struct {
@@ -25,6 +28,7 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	_endpointSource := dara.StringValue(client.Endpoint)
 	client.ProductId = dara.String("VpcIpam")
 	gatewayClient, _err := gatewayclient.NewClient()
 	if _err != nil {
@@ -42,6 +46,16 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		return _err
 	}
 
+	if client.AttributeMap != nil && client.AttributeMap.Key != nil {
+		client.AttributeMap.Key["productVersion"] = dara.String(_darabonbaProductVersion)
+		if dara.StringValue(client.Endpoint) == "" {
+			client.AttributeMap.Key["endpointSource"] = dara.String("u")
+		} else if dara.StringValue(client.Endpoint) != _endpointSource {
+			client.AttributeMap.Key["endpointSource"] = dara.String("l")
+		} else {
+			client.AttributeMap.Key["endpointSource"] = dara.String("p")
+		}
+	}
 	return nil
 }
 
@@ -636,7 +650,7 @@ func (client *Client) CreateIpam(request *CreateIpamRequest) (_result *CreateIpa
 //
 // Description:
 //
-// - By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.
+// - By default, the maximum number of public IPv6 top-level pools for each ISP type in each region is 1.
 //
 // @param request - CreateIpamPoolRequest
 //
@@ -693,6 +707,10 @@ func (client *Client) CreateIpamPoolWithOptions(request *CreateIpamPoolRequest, 
 
 	if !dara.IsNil(request.Ipv6Isp) {
 		query["Ipv6Isp"] = request.Ipv6Isp
+	}
+
+	if !dara.IsNil(request.Ipv6NetworkBorderGroup) {
+		query["Ipv6NetworkBorderGroup"] = request.Ipv6NetworkBorderGroup
 	}
 
 	if !dara.IsNil(request.OwnerAccount) {
@@ -760,7 +778,7 @@ func (client *Client) CreateIpamPoolWithOptions(request *CreateIpamPoolRequest, 
 //
 // Description:
 //
-// - By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.
+// - By default, the maximum number of public IPv6 top-level pools for each ISP type in each region is 1.
 //
 // @param request - CreateIpamPoolRequest
 //
@@ -2509,6 +2527,10 @@ func (client *Client) ListIpamPoolsWithOptions(request *ListIpamPoolsRequest, ru
 		query["Ipv6Isp"] = request.Ipv6Isp
 	}
 
+	if !dara.IsNil(request.Ipv6NetworkBorderGroup) {
+		query["Ipv6NetworkBorderGroup"] = request.Ipv6NetworkBorderGroup
+	}
+
 	if !dara.IsNil(request.IsShared) {
 		query["IsShared"] = request.IsShared
 	}
@@ -4249,3 +4271,23 @@ func (client *Client) UpdateIpamScope(request *UpdateIpamScopeRequest) (_result 
 	_result = _body
 	return _result, _err
 }
+
+var _darabonbaProductVersion = func() string {
+	info, ok := _uaDebug.ReadBuildInfo()
+	if !ok {
+		return "u"
+	}
+	pkg := _uaReflect.TypeOf((*Client)(nil)).Elem().PkgPath()
+	for _, dep := range info.Deps {
+		if dep.Path != pkg && dep.Path+"/client" != pkg {
+			continue
+		}
+		if dep.Replace != nil {
+			dep = dep.Replace
+		}
+		if _uaStrings.HasPrefix(dep.Version, "v") {
+			return dep.Version
+		}
+	}
+	return "u"
+}()

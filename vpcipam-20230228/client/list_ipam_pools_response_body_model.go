@@ -38,11 +38,11 @@ type ListIpamPoolsResponseBody struct {
 	//
 	// 10
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query. Valid values:
+	// The token for the next query. Valid values:
 	//
 	// - If **NextToken*	- is empty, no next query is required.
 	//
-	// - If **NextToken*	- returns a value, the value is the token for the next query.
+	// - If **NextToken*	- returns a value, the value indicates the token for the next query.
 	//
 	// example:
 	//
@@ -138,33 +138,33 @@ func (s *ListIpamPoolsResponseBody) Validate() error {
 }
 
 type ListIpamPoolsResponseBodyIpamPools struct {
-	// The default network mask to allocate from the IPAM pool.
+	// The default network mask allocated from the IPAM pool.
 	//
 	// example:
 	//
 	// 28
 	AllocationDefaultCidrMask *int32 `json:"AllocationDefaultCidrMask,omitempty" xml:"AllocationDefaultCidrMask,omitempty"`
-	// The maximum network mask to allocate from the IPAM pool.
+	// The maximum network mask allocated from the IPAM pool.
 	//
 	// example:
 	//
 	// 32
 	AllocationMaxCidrMask *int32 `json:"AllocationMaxCidrMask,omitempty" xml:"AllocationMaxCidrMask,omitempty"`
-	// The minimum network mask to allocate from the IPAM pool.
+	// The minimum network mask allocated from the IPAM pool.
 	//
 	// example:
 	//
 	// 8
 	AllocationMinCidrMask *int32 `json:"AllocationMinCidrMask,omitempty" xml:"AllocationMinCidrMask,omitempty"`
-	// Indicates whether the automatic import feature is enabled for the IPAM pool.
+	// Indicates whether the automatic import feature is enabled for the pool.
 	//
 	// example:
 	//
 	// true
 	AutoImport *bool `json:"AutoImport,omitempty" xml:"AutoImport,omitempty"`
-	// The preset CIDR blocks of the IPAM pool.
+	// The preset CIDR blocks of the pool.
 	Cidrs []*string `json:"Cidrs,omitempty" xml:"Cidrs,omitempty" type:"Repeated"`
-	// The time when the IPAM pool was created. The time is in ISO 8601 format and in the UTC time zone.
+	// The time when the IPAM pool was created. The time follows the ISO 8601 standard in the UTC time zone.
 	//
 	// example:
 	//
@@ -238,6 +238,12 @@ type ListIpamPoolsResponseBodyIpamPools struct {
 	//
 	// BGP
 	Ipv6Isp *string `json:"Ipv6Isp,omitempty" xml:"Ipv6Isp,omitempty"`
+	// The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	Ipv6NetworkBorderGroup *string `json:"Ipv6NetworkBorderGroup,omitempty" xml:"Ipv6NetworkBorderGroup,omitempty"`
 	// Specifies whether the IPAM pool is shared.
 	//
 	// example:
@@ -262,7 +268,7 @@ type ListIpamPoolsResponseBodyIpamPools struct {
 	//
 	// cn-hangzhou
 	PoolRegionId *string `json:"PoolRegionId,omitempty" xml:"PoolRegionId,omitempty"`
-	// The ID of the current region for the query request.
+	// The region ID of the request.
 	//
 	// example:
 	//
@@ -282,21 +288,21 @@ type ListIpamPoolsResponseBodyIpamPools struct {
 	SourceIpamPoolId *string `json:"SourceIpamPoolId,omitempty" xml:"SourceIpamPoolId,omitempty"`
 	// The status of the IPAM pool. Valid values:
 	//
-	// - **Creating**: The IPAM pool is being created.
+	// - **Creating**: The pool is being created.
 	//
-	// - **Created**: The IPAM pool is created.
+	// - **Created**: The pool is created.
 	//
-	// - **Modifying**: The IPAM pool is being modified.
+	// - **Modifying**: The pool is being modified.
 	//
-	// - **Deleting**: The IPAM pool is being deleted.
+	// - **Deleting**: The pool is being deleted.
 	//
-	// - **Deleted**: The IPAM pool is deleted.
+	// - **Deleted**: The pool is deleted.
 	//
 	// example:
 	//
 	// Created
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tags.
+	// The tag list.
 	Tags []*ListIpamPoolsResponseBodyIpamPoolsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 
@@ -370,6 +376,10 @@ func (s *ListIpamPoolsResponseBodyIpamPools) GetIpamScopeType() *string {
 
 func (s *ListIpamPoolsResponseBodyIpamPools) GetIpv6Isp() *string {
 	return s.Ipv6Isp
+}
+
+func (s *ListIpamPoolsResponseBodyIpamPools) GetIpv6NetworkBorderGroup() *string {
+	return s.Ipv6NetworkBorderGroup
 }
 
 func (s *ListIpamPoolsResponseBodyIpamPools) GetIsShared() *bool {
@@ -485,6 +495,11 @@ func (s *ListIpamPoolsResponseBodyIpamPools) SetIpamScopeType(v string) *ListIpa
 
 func (s *ListIpamPoolsResponseBodyIpamPools) SetIpv6Isp(v string) *ListIpamPoolsResponseBodyIpamPools {
 	s.Ipv6Isp = &v
+	return s
+}
+
+func (s *ListIpamPoolsResponseBodyIpamPools) SetIpv6NetworkBorderGroup(v string) *ListIpamPoolsResponseBodyIpamPools {
+	s.Ipv6NetworkBorderGroup = &v
 	return s
 }
 

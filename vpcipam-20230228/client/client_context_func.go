@@ -437,7 +437,7 @@ func (client *Client) CreateIpamWithContext(ctx context.Context, request *Create
 //
 // Description:
 //
-// - By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.
+// - By default, the maximum number of public IPv6 top-level pools for each ISP type in each region is 1.
 //
 // @param request - CreateIpamPoolRequest
 //
@@ -494,6 +494,10 @@ func (client *Client) CreateIpamPoolWithContext(ctx context.Context, request *Cr
 
 	if !dara.IsNil(request.Ipv6Isp) {
 		query["Ipv6Isp"] = request.Ipv6Isp
+	}
+
+	if !dara.IsNil(request.Ipv6NetworkBorderGroup) {
+		query["Ipv6NetworkBorderGroup"] = request.Ipv6NetworkBorderGroup
 	}
 
 	if !dara.IsNil(request.OwnerAccount) {
@@ -1884,6 +1888,10 @@ func (client *Client) ListIpamPoolsWithContext(ctx context.Context, request *Lis
 
 	if !dara.IsNil(request.Ipv6Isp) {
 		query["Ipv6Isp"] = request.Ipv6Isp
+	}
+
+	if !dara.IsNil(request.Ipv6NetworkBorderGroup) {
+		query["Ipv6NetworkBorderGroup"] = request.Ipv6NetworkBorderGroup
 	}
 
 	if !dara.IsNil(request.IsShared) {
